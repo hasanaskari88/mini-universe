@@ -18,8 +18,8 @@ Daftar ini memuat hal yang perlu diselesaikan. Isu tidak dianggap selesai sebelu
 - [ ] Definisikan autentikasi dan peran admin/pemain.
 
 ## Operasional
-
-- [ ] **Koneksi GitHub–Vercel:** Vercel menolak pembuatan proyek Git-linked karena akun GitHub belum memiliki Login Connection yang diperlukan. Pemilik akun perlu mengotorisasi GitHub melalui pengaturan akun Vercel, kemudian ulangi pengaitan repository dan verifikasi deployment preview.
+- [x] **Koneksi GitHub–Vercel:** repository `hasanaskari88/mini-universe` berhasil dihubungkan setelah pengguna memberi akses repository ke Vercel.
+- [ ] **Verifikasi Preview:** deployment dari branch `preview/initial` telah dibuat dan teridentifikasi sebagai target Preview, tetapi status terakhir masih `BUILDING`. Periksa hingga `READY` dan uji URL sebelum menandai selesai.
 - [ ] Tentukan kebutuhan domain dan hosting.
 - [ ] Tentukan kebijakan privasi, moderasi, retensi, dan perlindungan pengguna anak.
 - [ ] Susun strategi backup dan pemulihan.
