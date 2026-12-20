@@ -204,3 +204,15 @@ Ringkasan perubahan proyek yang terlihat oleh pengembang/pengguna. Detail teknis
 ### Pending
 - Uji login/logout melalui browser dan akses panel admin.
 - Provisioning akun pemain dan reset password masih membutuhkan fungsi server/Edge Function terproteksi.
+
+## [0.9.0-printable-login-cards] — 2026-12-21
+### Added
+- Password sementara acak dibuat otomatis saat akun pemain dibuat atau di-reset.
+- Kartu login pemain dapat dicetak dari panel admin dan disalin untuk penyerahan pribadi.
+- Daftar pemain menyediakan pintasan memilih akun untuk reset password.
+### Security
+- Password plaintext hanya dikembalikan satu kali ke admin yang terautentikasi; tidak disimpan ke database, daftar pemain, atau log.
+- Reset mengganti password lama; kartu sebelumnya tidak berlaku.
+### Verification
+- Supabase Edge Function versi 2 aktif dengan JWT verification tetap aktif.
+- CI, deployment Vercel, dan uji login/print browser masih menunggu.
