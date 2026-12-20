@@ -1,9 +1,9 @@
 # ARSIP INDUK PROYEK MINI UNIVERSE
 ## Educational Multiplayer World
 
-- Versi: 3.0
-- Diperbarui: 20 Desember 2026
-- Status: Homepage Grisan Universe, Lounge ringkas, login kode pemain, profil dengan pengaturan nama/avatar, role `player/admin`, dan panel admin terproteksi tersedia di main. Supabase Grisan terpisah aktif; satu pengguna Auth pengelola sudah ada dan profil `admin` kini dipasangkan. Pendaftaran mandiri ditutup; akun pemain disiapkan pengelola. Uji login/logout dan akses panel melalui browser masih diperlukan. CI/deployment perubahan terbaru menunggu verifikasi. Preview otomatis dinonaktifkan; Vercel SSO tetap aktif.
+- Versi: 3.1
+- Diperbarui: 21 Desember 2026
+- Status: panel `/admin` dan pengelolaan pemain telah diimplementasikan; CI TypeScript + production build sukses dan deployment Production terbaru berstatus READY. Uji browser oleh pengelola, pembuatan satu akun uji, cetak kartu A6, dan verifikasi login pemain masih diperlukan. Preview otomatis dinonaktifkan; Vercel SSO tetap aktif.
 - Repository: https://github.com/hasanaskari88/mini-universe
 
 > Dokumen ini adalah sumber rujukan utama proyek. Semua dokumen turunan wajib ditautkan di bagian indeks.
@@ -193,7 +193,7 @@ Berkas implementasi: `app/admin/player-manager.tsx`, `app/admin/page.tsx`, `supa
 
 Dokumentasi terkait: [Kontrak API](API.md), [Keamanan](SECURITY.md), [Roadmap](ROADMAP.md), [Masalah Diketahui](KNOWN_ISSUES.md), [Log Pengembangan](DEVELOPMENT_LOG.md), dan [Catatan Perubahan](CHANGELOG.md).
 
-Status verifikasi: Edge Function aktif dan JWT verification aktif; CI, deployment Vercel, serta uji browser lintas role masih pending.
+Status verifikasi 21 Desember 2026: CI run `50696165769` sukses pada TypeScript check dan production build; deployment Production commit `b366e7e487e16640ac51d94023abbe0f74261d6e` berstatus READY. Edge Function aktif dengan verifikasi JWT. Uji browser oleh pengelola, pembuatan akun uji, cetak kartu, dan uji akses role player masih pending.
 
 
 ## 20. Kartu login pemain dan pemulihan akses
