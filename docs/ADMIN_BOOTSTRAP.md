@@ -1,11 +1,11 @@
 # Bootstrap Pengelola Pertama
 
-<small>Status 20 Desember 2026: akun pengelola pertama sudah dibuat dan profilnya terverifikasi. Panduan ini dipertahankan sebagai catatan operasional; jangan membuat akun admin kedua.</small>
+<small>Status 20 Desember 2026: satu pengguna Auth pengelola sudah ada; profil `admin` dipasangkan ke pengguna tersebut. Jangan mendaftar atau membuat akun admin kedua.</small>
 
 Panduan ini hanya untuk membuat satu akun pengelola awal. Jangan gunakan email pribadi siswa dan jangan mengirim password melalui chat.
 
 ## Status akun pertama
-Pengguna Auth internal sudah dibuat dan terkonfirmasi. Profil `admin` sudah terpasang pada `public.game_profiles` dengan role `admin`. Password dan UUID tidak dicatat di dokumen ini.
+Pengguna Auth internal `admin@players.grisan.invalid` sudah ada dan terkonfirmasi. Pemeriksaan database menemukan profil belum ada; profil `admin` kemudian dibuat dan diverifikasi pada `public.game_profiles` dengan role `admin`. Password dan UUID tidak dicatat di dokumen ini.
 
 ## 1. Buat pengguna Auth (langkah selesai; tidak perlu diulang)
 
@@ -19,9 +19,9 @@ Pengguna Auth internal sudah dibuat dan terkonfirmasi. Profil `admin` sudah terp
 
 Alamat `.invalid` hanya identifier internal untuk login kode pemain, bukan alamat email untuk menerima pesan. Jangan gunakan opsi invitation/email.
 
-## 2. Buat profil administrator
+## 2. Status profil administrator
 
-Buka **SQL Editor → New query**, lalu jalankan SQL berikut dengan mengganti UUID dan nama tampilan. Jangan masukkan password ke SQL.
+Langkah ini sudah selesai pada 20 Desember 2026. Profil `admin` dipasangkan ke pengguna Auth yang sudah ada. Jangan jalankan ulang insert contoh di bawah atau membuat akun kedua. SQL berikut dipertahankan sebagai referensi saja; jangan digunakan tanpa pemeriksaan database terlebih dahulu.
 
 ```sql
 insert into public.game_profiles (id, username, display_name, role)
@@ -42,6 +42,10 @@ Jika SQL melaporkan UUID tidak valid, pastikan UUID disalin utuh dari baris peng
 3. Setelah masuk, profil harus menampilkan tombol **Buka Panel Pengelola**.
 4. Buka panel. Halaman harus menampilkan identitas administrator.
 5. Keluar. Jangan bagikan password atau UUID akun.
+
+## Pendaftaran setelah admin pertama
+
+Pendaftaran publik ditutup. Halaman `/register` hanya menjelaskan status tersebut dan mengarahkan pengguna ke login. Akun pemain akan disiapkan oleh pengelola melalui fungsi provisioning yang aman setelah modul panel admin selesai. Jangan membuka sign-up publik atau memberi role admin dari browser.
 
 ## Batas kemampuan saat ini
 
