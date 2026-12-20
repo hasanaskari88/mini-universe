@@ -3,7 +3,7 @@
 
 - Versi: 3.2
 - Diperbarui: 21 Desember 2026
-- Status: panel `/admin` telah diperbaiki untuk validasi token, mendukung input massal hingga 100 pemain, pencarian, reset password, dan cetak kartu massal A4. Edge Function versi 3 ACTIVE; CI dan deployment perubahan terbaru masih harus diverifikasi. Uji browser dan login pemain masih diperlukan. Preview otomatis dinonaktifkan; Vercel SSO tetap aktif.
+- Status: panel `/admin` telah diperbaiki untuk validasi token, mendukung input massal hingga 100 pemain, pencarian, reset password, dan cetak kartu massal A4. Edge Function versi 3 ACTIVE; GitHub Actions run `50697188675` lulus (TypeScript + production build), deployment Production `dpl_22AQTVbtEBA3LmbVcsDASGVGMAUw` READY, dan Edge Function versi 3 ACTIVE. Uji browser dan login pemain masih diperlukan. Preview otomatis dinonaktifkan; Vercel SSO tetap aktif.
 - Repository: https://github.com/hasanaskari88/mini-universe
 
 > Dokumen ini adalah sumber rujukan utama proyek. Semua dokumen turunan wajib ditautkan di bagian indeks.
