@@ -62,3 +62,11 @@ Lakukan review RLS, secret scanning, dependency audit, uji otorisasi, dan pemeri
 - UI menyediakan printout dan salin data login; admin bertanggung jawab menyerahkan kartu secara pribadi dan menjaga hasilnya.
 - Jika password hilang, admin harus melakukan reset. Reset mengganti password lama dan membuat kartu baru; password lama tidak dapat dipulihkan.
 - Jangan memotret, mengunggah, atau menyimpan salinan kartu login di lokasi publik.
+
+
+## Verifikasi token dan provisioning massal — 21 Desember 2026
+- Edge Function memotong awalan `Bearer ` secara eksplisit sebelum memanggil `auth.getUser(token)`. Jangan menggunakan regex string yang ter-escape ganda untuk pemrosesan header ini.
+- JWT verification gateway tetap aktif; fungsi juga memverifikasi token melalui Auth dan memeriksa role admin dari database.
+- Bulk provisioning dibatasi maksimal 100 baris per permintaan. Setiap akun dibuat melalui Auth Admin lalu profil role player disisipkan; jika insert profil gagal, akun Auth yang baru dibuat dibatalkan.
+- Kredensial hanya dikembalikan untuk baris yang berhasil; jangan menyimpan plaintext ke log, database, atau arsip.
+- Kartu cetak berisi data login dan harus dibagikan secara pribadi; hasil cetak/clipboard harus dijaga oleh pengelola.
