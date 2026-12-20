@@ -1,5 +1,18 @@
 # Catatan Perubahan
 
+## [0.5.0-guest-play-demo] — 2026-12-20
+### Added
+- Mode tamu tanpa login melalui halaman `/play`.
+- Demo kuis tiga pertanyaan dengan umpan balik, skor, hasil akhir, dan main ulang.
+- Tombol utama homepage kini memulai permainan; login pemain tetap tersedia sebagai opsi.
+### Security and scope
+- Panel `/admin` tetap memerlukan autentikasi dan role admin.
+- Progres demo tidak disimpan; database Grisan dan CBT tidak diubah.
+- Vercel SSO Protection tetap aktif.
+### Verification
+- Menunggu hasil CI dan deployment Production.
+
+
 ## [0.1.3-preview-safety] — 2026-12-20
 - Menambahkan `vercel.json` untuk menonaktifkan deployment otomatis dari branch `main`.
 - Mengaktifkan Vercel SSO Protection untuk semua target deployment.
