@@ -194,3 +194,7 @@ Berkas implementasi: `app/admin/player-manager.tsx`, `app/admin/page.tsx`, `supa
 Dokumentasi terkait: [Kontrak API](API.md), [Keamanan](SECURITY.md), [Roadmap](ROADMAP.md), [Masalah Diketahui](KNOWN_ISSUES.md), [Log Pengembangan](DEVELOPMENT_LOG.md), dan [Catatan Perubahan](CHANGELOG.md).
 
 Status verifikasi: Edge Function aktif dan JWT verification aktif; CI, deployment Vercel, serta uji browser lintas role masih pending.
+
+
+## 20. Kartu login pemain dan pemulihan akses
+Panel admin membuat password sementara otomatis saat akun dibuat. Kredensial ditampilkan satu kali dalam kartu login yang dapat dicetak (A6). Jika pemain lupa password atau kartu hilang, admin melakukan reset untuk membuat password baru dan mencetak kartu pengganti. Password lama tidak dapat dipulihkan karena tidak disimpan sebagai teks biasa. Password sementara tidak disimpan di database, daftar pemain, log, atau arsip. Edge Function versi 2 telah aktif dengan verifikasi JWT; pengujian browser/printer dan login hasil kartu masih pending.
