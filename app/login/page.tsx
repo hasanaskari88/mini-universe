@@ -54,7 +54,7 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
           />
           <button className="auth-submit" type="submit">Masuk dan mulai bermain <span aria-hidden="true">➜</span></button>
         </form>
-        <p className="auth-help">Belum punya akun? Minta kode pemain kepada pengelola.</p>
+        <p className="auth-help">Akun pemain dibuat oleh pengelola. Jika belum memiliki kode pemain, hubungi pengelola Grisan Universe.</p>
         <Link className="auth-back" href="/">← Kembali ke beranda</Link>
       </div>
     </main>
