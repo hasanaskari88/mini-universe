@@ -421,3 +421,20 @@ Catatan kronologis sesi kerja. Setiap entri mencatat tujuan, perubahan, hasil ve
 **Batas verifikasi:** belum ada pengujian login/logout browser dari sisi pengguna; belum dapat menyatakan alur autentikasi end-to-end lulus sampai pemilik proyek mencoba masuk. Panel belum menyediakan CRUD akun pemain atau reset password.
 
 **Langkah berikutnya:** pengguna login memakai kode `admin` dan password yang dibuatnya sendiri; periksa profil, buka `/admin`, lalu logout. Setelah itu lanjutkan fungsi provisioning pemain melalui endpoint server/Edge Function yang memeriksa admin pada setiap permintaan.
+
+
+## 20 Desember 2026 — Sesi 8: Demo permainan mode tamu
+
+**Keputusan pengguna:** untuk tahap prototipe, pengunjung boleh mencoba permainan tanpa kode pemain dan password. Fokus dipindahkan dari penyelesaian autentikasi ke pengalaman bermain awal.
+
+**Perubahan kode:**
+- Menambahkan route `/play` sebagai demo kuis edukatif yang dapat dimainkan tanpa sesi Supabase.
+- Demo memuat tiga pertanyaan contoh, pilihan jawaban, umpan balik benar/salah, skor langsung, hasil akhir, dan tombol main ulang.
+- Homepage mengarahkan CTA utama dan navigasi ke mode tamu; login akun tetap tersedia sebagai opsi terpisah.
+- Tidak ada data demo yang disimpan ke database. Soal demo bukan data dari CBT.
+
+**Batas keamanan:** route `/admin` tetap dilindungi autentikasi dan pemeriksaan role server-side. Tidak ada perubahan hak akses database, akun admin, maupun Supabase Auth. Vercel SSO Protection tetap aktif sehingga deployment belum menjadi website publik.
+
+**Verifikasi:** perubahan kode sudah dikirim ke branch `main`; pemeriksaan GitHub Actions dan status deployment Production masih harus dipantau sebelum demo dinyatakan siap diuji.
+
+**Langkah berikutnya:** pantau CI dan deployment; setelah READY, buka `/play` dan coba satu sesi kuis tanpa login.
