@@ -1,9 +1,9 @@
 # ARSIP INDUK PROYEK MINI UNIVERSE
 ## Educational Multiplayer World
 
-- Versi: 1.4
+- Versi: 1.5
 - Diperbarui: 20 Desember 2026
-- Status: Fondasi Next.js lolos CI; proyek Vercel terhubung ke GitHub; deployment Preview awal berstatus READY dan halaman utama mengembalikan HTTP 200.
+- Status: Fondasi Next.js lolos CI; deployment Preview awal READY dan teruji HTTP 200; deployment otomatis dari main dinonaktifkan dan SSO Protection aktif untuk semua target.
 - Repository: https://github.com/hasanaskari88/mini-universe
 
 > Dokumen ini adalah sumber rujukan utama proyek. Semua dokumen turunan wajib ditautkan di bagian indeks.
