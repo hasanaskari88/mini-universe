@@ -41,7 +41,7 @@ Ringkasan perubahan proyek yang terlihat oleh pengembang/pengguna. Detail teknis
 - Branding antarmuka dan metadata diubah menjadi **Grisan Universe**; nama repository tetap `mini-universe`.
 - Menambahkan pemilih empat tema: Candy, Space, Jungle, dan Ocean.
 ### Pending
-- Integrasi animasi eksternal menunggu konfirmasi nama aplikasi, jenis aset, format ekspor, dan lisensi.
+- Catatan ini telah diperbarui: aplikasi animasi sudah dikonfirmasi sebagai Rive; aset .riv, format/struktur animasi, dan pemeriksaan lisensi masih menunggu.
 
 
 ## [Unreleased] — 20 Desember 2026
