@@ -209,3 +209,21 @@ Catatan kronologis sesi kerja. Setiap entri mencatat tujuan, perubahan, hasil ve
 **Dokumentasi:** Arsip Induk, Keputusan, Log Pengembangan, dan Catatan Perubahan diperbarui agar keputusan terbaru menggantikan arah Rive sebelumnya. Riwayat pembahasan Rive dipertahankan sebagai catatan historis.
 
 **Langkah berikutnya:** lanjutkan pengembangan fondasi UI/fitur inti. Saat ada kebutuhan animasi konkret, implementasikan CSS terlebih dahulu; tambahkan Lottie hanya untuk komponen yang memang membutuhkan animasi siap pakai.
+
+
+## 20 Desember 2026 — Sesi 8: Animasi CSS ringan dan sinkronisasi CI Preview
+
+**Tujuan:** memberi homepage sedikit kehidupan tanpa menambah dependensi, menjaga aksesibilitas gerak, dan memastikan branch Preview ikut diperiksa otomatis.
+
+**Perubahan kode pada `preview/initial`:**
+- Menambahkan animasi CSS sederhana untuk kilau bintang, gerakan awan, dan gerak mengambang planet pada ilustrasi homepage.
+- Menonaktifkan animasi dekoratif saat pengguna mengaktifkan preferensi `prefers-reduced-motion`.
+- Memperluas pemicu GitHub Actions agar push dan pull request pada `preview/**` ikut menjalankan typecheck dan production build, selain `main`.
+
+**Berkas:** `app/globals.css`, `.github/workflows/ci.yml`.
+
+**Batasan:** tidak menambahkan Lottie, Rive, Three.js, library animasi, database, atau integrasi CBT. Animasi hanya dekorasi UI; tidak mengubah alur permainan yang direncanakan.
+
+**Verifikasi:** commit kode dan workflow berhasil dibuat di branch Preview. Run GitHub Actions #40 dan deployment Preview untuk commit dokumentasi terbaru sedang berjalan; status sukses belum boleh diasumsikan.
+
+**Langkah berikutnya:** periksa CI dan deployment Preview. Jika lulus, tandai fondasi UI awal terverifikasi dan lanjutkan satu fitur inti paling sederhana.
