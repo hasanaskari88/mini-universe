@@ -8,22 +8,23 @@ export default function HomePage() {
   return (
     <main className="page-shell">
       <header className="site-header">
-        <a className="brand" href="/" aria-label="Mini Universe beranda">
+        <a className="brand" href="/" aria-label="Grisan Universe beranda">
           <span className="brand-mark" aria-hidden="true">✦</span>
-          <span>mini universe<span className="brand-period">.</span></span>
+          <span>grisan universe<span className="brand-period">.</span></span>
         </a>
         <nav className="header-nav" aria-label="Navigasi utama">
           <a href="#dunia">Dunia</a>
           <a href="#fitur">Cara bermain</a>
           <a className="nav-pill" href="https://github.com/hasanaskari88/mini-universe">Di balik layar ↗</a>
         </nav>
+        <ThemePicker />
       </header>
 
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero-copy-wrap">
           <span className="eyebrow"><span className="eyebrow-sparkle">✦</span> TEMPAT PETUALANGAN DIMULAI</span>
           <h1 id="hero-title">Siap bermain,<br /><span className="gradient-text">siap jadi hebat!</span></h1>
-          <p className="hero-copy">Masuk ke dunia penuh warna, tantangan, dan kejutan. Belajar bukan cuma duduk dan membaca — di Mini Universe, setiap jawaban bisa jadi awal petualangan baru!</p>
+          <p className="hero-copy">Masuk ke dunia penuh warna, tantangan, dan kejutan. Belajar bukan cuma duduk dan membaca — di Grisan Universe, setiap jawaban bisa jadi awal petualangan baru!</p>
           <div className="hero-actions">
             <a className="primary-link" href="#fitur">Yuk, jelajahi! <span aria-hidden="true">➜</span></a>
             <span className="hero-note">🌟 Belajar • Bermain • Bertumbuh</span>
@@ -33,7 +34,7 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="universe-scene" id="dunia" aria-label="Ilustrasi dunia Mini Universe">
+        <div className="universe-scene" id="dunia" aria-label="Ilustrasi dunia Grisan Universe">
           <span className="scene-label">WELCOME, EXPLORER!</span>
           <span className="scene-star star-a">✦</span><span className="scene-star star-b">✧</span><span className="scene-star star-c">✦</span>
           <span className="cloud cloud-a" /><span className="cloud cloud-b" />
@@ -58,7 +59,7 @@ export default function HomePage() {
         </div>
       </section>
       <section className="bottom-banner"><span className="banner-mascot">🪐</span><div><b>Petualangan hebat dimulai dari rasa ingin tahu!</b><p>Terus belajar, terus mencoba, dan temukan kejutan berikutnya.</p></div><span className="banner-sparkle">✦</span></section>
-      <footer className="site-footer"><span>© 2026 mini universe</span><span>Dunia kecil untuk mimpi dan ide yang besar ✨</span></footer>
+      <footer className="site-footer"><span>© 2026 grisan universe</span><span>Dunia kecil untuk mimpi dan ide yang besar ✨</span></footer>
     </main>
   );
 }
