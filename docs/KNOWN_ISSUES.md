@@ -16,10 +16,10 @@ Daftar ini memuat hal yang perlu diselesaikan. Isu tidak dianggap selesai sebelu
 - [x] Hak INSERT/UPDATE/DELETE pemain dicabut; akses anon dicabut; verifikasi privilege dan security check lulus.
 - [x] Environment variables URL dan publishable key ditambahkan ke Vercel Production dan Development.
 - [x] Menetapkan login kode pemain + password melalui identifier internal server-side; tidak meminta email pribadi siswa.
-- [x] Membuat halaman login dan profil dasar; tidak menyediakan pendaftaran mandiri.
+- [x] Membuat halaman login, Lounge sederhana, dan halaman informasi pendaftaran tertutup.
 - [x] Tambahkan role player/admin dengan default player dan halaman /admin yang memeriksa role di server.
-- [ ] Buat alur provisioning akun oleh admin/pengelola dan reset password terkelola melalui server/Edge Function.
-- [x] Buat akun Auth pengelola pertama dan pasangkan profil role admin; data diverifikasi melalui join Auth–profil.
+- [ ] Buat alur provisioning akun pemain dan reset password terkelola melalui server/Edge Function.
+- [x] Pengguna Auth pengelola pertama sudah ada; profil `admin` yang sebelumnya belum ada kini dipasangkan dan diverifikasi.
 - [ ] Uji login/logout melalui browser dan pastikan akses /admin berhasil untuk akun admin.
 - [ ] Buat akun uji pemain biasa dan pastikan akun non-admin ditolak dari /admin.
 - [ ] Tentukan kebijakan privasi, moderasi, retensi, dan perlindungan pengguna anak.
@@ -36,7 +36,7 @@ Daftar ini memuat hal yang perlu diselesaikan. Isu tidak dianggap selesai sebelu
 - [x] Repository Grisan Universe terpisah dari CBT sumber.
 - [x] Koneksi GitHub–Vercel untuk repository Grisan Universe.
 - [x] Fondasi Next.js dan GitHub Actions.
-- [x] Homepage Grisan Universe, empat tema, dan animasi CSS ringan telah disiapkan untuk main.
+- [x] Homepage Grisan Universe, Lounge ringkas, empat tema, dan animasi CSS ringan telah disiapkan untuk main.
 - [x] Strategi Production-first disetujui; Preview deployment dinonaktifkan.
 - [x] Proyek Supabase Grisan terpisah dibuat dan migration profil awal diverifikasi.
 - [x] Vercel SSO Protection tetap aktif untuk semua target.
