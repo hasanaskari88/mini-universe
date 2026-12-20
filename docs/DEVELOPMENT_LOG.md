@@ -347,3 +347,9 @@ Catatan kronologis sesi kerja. Setiap entri mencatat tujuan, perubahan, hasil ve
 - Build pertama setelah perbaikan menunjukkan SDK mengembalikan objek `data` dengan payload JWT di properti `data.claims`; `sub` berada pada `data.claims.sub`.
 - Pembacaan profil diperbaiki agar menggunakan subject yang sudah diverifikasi dari `getClaims()`.
 - Run CI #59 dan deployment pertama untuk commit tersebut gagal pada typecheck karena asumsi struktur respons. Perubahan berikutnya harus lulus sebelum dinyatakan selesai.
+
+
+**Perbaikan prerender halaman profil — 20 Desember 2026:**
+- Setelah typecheck lulus, production build mengungkap halaman `/profile` mencoba membuat klien Supabase saat static prerender di lingkungan CI yang memang tidak memiliki kredensial.
+- Halaman profil ditetapkan dinamis (`force-dynamic`) agar pemeriksaan sesi dan koneksi Supabase baru berjalan saat ada permintaan pengguna, bukan pada waktu build.
+- Ini juga sesuai kebutuhan halaman privat yang bergantung pada cookie sesi.
