@@ -61,3 +61,10 @@ Dokumen ini mencatat keputusan penting, konteks, alasan, dan statusnya. Keputusa
 **Alasan:** Pengguna menyatakan Public atau Private sama-sama dapat diterima dan memilih melanjutkan tanpa mengubah pengaturan. Tinjau ulang sebelum menyimpan kode sensitif atau bila kebutuhan kolaborasi berubah.
 
 Lihat [Arsip Induk](PROJECT_MASTER.md) untuk ringkasan dan indeks dokumentasi.
+
+
+## ADR-014 — Animasi awal yang sederhana
+**Status:** Disetujui, 20 Desember 2026. Menggantikan arah eksplorasi Rive sebelumnya untuk kebutuhan tahap awal.
+**Keputusan:** Gunakan CSS Animation untuk gerakan sederhana dan Lottie untuk animasi siap pakai yang diperlukan. Jangan memasang runtime Lottie sampai ada aset/kasus penggunaan pertama. Three.js tetap direncanakan untuk dunia 3D pada fase berikutnya. Rive ditunda dan bukan dependensi proyek saat ini.
+**Alasan:** Mengurangi kompleksitas, biaya integrasi, dan kebutuhan membuat aset khusus; memungkinkan pengembangan UI dan fitur inti berjalan lebih dahulu.
+**Batasan:** Periksa lisensi aset, ukuran file, performa, aksesibilitas, dan dukungan reduced-motion sebelum penggunaan.
