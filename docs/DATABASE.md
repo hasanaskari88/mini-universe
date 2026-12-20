@@ -13,13 +13,14 @@
 Proyek ini khusus untuk Grisan Universe. Database CBT sumber tidak dipakai sebagai database aplikasi dan tidak boleh diubah oleh Grisan Universe.
 
 ## Migration yang sudah diterapkan
-Migration `20261220132757_create_game_profiles` serta dua migration penguncian hak tulis berhasil diterapkan dan diverifikasi pada 20 Desember 2026.
+Migration `20261220132757_create_game_profiles`, dua migration penguncian hak tulis, dan `20261220140753_add_player_roles` berhasil diterapkan dan diverifikasi pada 20 Desember 2026.
 
 Tabel `public.game_profiles`:
 - `id`: UUID, primary key, foreign key ke `auth.users.id`, cascade delete.
 - `username`: kode pemain unik, huruf kecil, 3–20 karakter, hanya huruf, angka, dan underscore.
 - `display_name`: 1–40 karakter.
 - `avatar_key`: default `explorer-01`.
+- `role`: `player` atau `admin`, default `player`; role ditetapkan pengelola, bukan pemain.
 - `created_at`, `updated_at`: timestamp.
 
 RLS aktif. Hanya ada policy SELECT yang mengizinkan pengguna terautentikasi membaca profil miliknya sendiri. Hak INSERT, UPDATE, DELETE dicabut dari anon dan authenticated; grant SELECT diberikan hanya kepada authenticated. Anon tidak memiliki grant. Provisioning profil dilakukan pengelola melalui jalur admin/SQL Editor sampai panel admin tersedia. Tabel belum memiliki baris pemain.
@@ -29,6 +30,7 @@ File SQL yang disimpan di repository:
 `supabase/migrations/20261220132757_create_game_profiles.sql`
 `supabase/migrations/20261220140500_lock_profile_writes_to_admin.sql`
 `supabase/migrations/20261220140600_revoke_anonymous_profile_access.sql`
+`supabase/migrations/20261220140753_add_player_roles.sql`
 
 ## Model login kode pemain
 
@@ -68,4 +70,4 @@ values ('00000000-0000-0000-0000-000000000000', 'pemain_01', 'Pemain 01');
 - Provisioning akun admin yang aman, reset password terkelola, dan pengujian login nyata.
 - Panel admin dan peran admin/pemain.
 
-Lihat [Arsip Induk](PROJECT_MASTER.md), [Keamanan](SECURITY.md), dan [Keputusan](DECISIONS.md).
+Lihat [Panduan Pengelola Pertama](ADMIN_BOOTSTRAP.md), [Arsip Induk](PROJECT_MASTER.md), [Keamanan](SECURITY.md), dan [Keputusan](DECISIONS.md).

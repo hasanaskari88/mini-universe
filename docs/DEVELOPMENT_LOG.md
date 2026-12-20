@@ -366,3 +366,23 @@ Catatan kronologis sesi kerja. Setiap entri mencatat tujuan, perubahan, hasil ve
 - Tidak ada perubahan pada repository atau database CBT.
 
 **Langkah berikutnya:** buat satu akun uji terkelola melalui Supabase Dashboard, buat profilnya melalui SQL Editor, lalu uji login/logout. Setelah itu bangun panel admin minimal untuk provisioning dan reset password.
+
+
+## 20 Desember 2026 — Sesi 6: Role pemain dan fondasi panel pengelola
+
+**Tujuan:** menyiapkan jalur admin tanpa membuka hak tulis tabel profil kepada pemain.
+
+**Perubahan database:**
+- Migration Supabase `20261220140753_add_player_roles` diterapkan.
+- Kolom `game_profiles.role` ditambahkan dengan nilai `player/admin`, default `player`.
+- Hak tabel tetap: authenticated SELECT saja; authenticated tidak dapat INSERT/UPDATE; anon tidak dapat SELECT.
+- Migration tercatat di Supabase dan source SQL disimpan pada repository.
+
+**Perubahan aplikasi:**
+- Halaman profil membaca role dan menampilkan tautan panel hanya untuk admin.
+- Route `/admin` dinamis, memverifikasi claims server-side, membaca profil milik pengguna, dan menolak pengguna tanpa role admin.
+- Panel saat ini hanya fondasi aman; pembuatan akun pemain dan reset password belum tersedia.
+
+**Verifikasi database:** migration tercatat sebagai `20261220140753 add_player_roles`; privilege authenticated SELECT=true, INSERT=false, UPDATE=false; anon SELECT=false. Belum ada akun Auth atau profil pemain yang dibuat.
+
+**Langkah berikutnya:** buat satu akun pengelola pertama melalui Dashboard dan pasangkan profil ber-role admin menggunakan panduan `ADMIN_BOOTSTRAP.md`; uji login/logout dan akses /admin sebelum membuat fungsi provisioning pemain.

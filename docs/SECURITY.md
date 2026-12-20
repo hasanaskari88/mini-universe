@@ -36,3 +36,12 @@ Rancang privasi dan moderasi secara konservatif. Batasi data profil publik, sedi
 
 ## Sebelum rilis
 Lakukan review RLS, secret scanning, dependency audit, uji otorisasi, dan pemeriksaan log.
+
+
+## Role administrator
+- Role disimpan pada kolom `game_profiles.role` dengan constraint `player/admin`.
+- Default semua profil baru adalah `player`.
+- Role dibaca pada server setelah verifikasi JWT dan pembatasan RLS ke profil milik pengguna.
+- Hak INSERT/UPDATE/DELETE pada tabel profil tetap dicabut untuk anon dan authenticated; perubahan role hanya dilakukan melalui jalur pengelola yang tepercaya.
+- Jangan memakai `user_metadata` sebagai dasar otorisasi. Supabase menegaskan metadata tersebut dapat diubah pengguna; role otorisasi harus berada pada sumber tepercaya seperti database terlindungi atau `app_metadata`. <https://supabase.com/docs/guides/auth/managing-user-data>
+- Route `/admin` saat ini hanya halaman dasar terproteksi. Fungsi membuat akun pemain harus memakai Edge Function/server tepercaya dengan secret key, memeriksa role admin setiap request, dan tidak pernah mengirim secret ke browser.

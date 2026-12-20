@@ -149,3 +149,9 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .profile-details dt { color:#8490a9; font-size:.84rem; }
 .profile-details dd { margin:0; color:#34466c; font-size:.86rem; font-weight:900; }
 @media(max-width:520px) { .auth-card { padding:25px 20px; border-radius:24px; } }
+
+.admin-action-link { display:block; margin:18px 0 0; padding:13px 15px; border:1px solid #dce7ff; border-radius:13px; color:#4e70b5; background:#f4f7ff; font-size:.88rem; font-weight:950; text-align:center; }
+.admin-status,.admin-next { display:grid; gap:8px; margin:18px 0; padding:16px; border:1px solid #e5eafb; border-radius:15px; background:#fbfcff; color:#52617f; font-size:.88rem; }
+.admin-status strong,.admin-next strong { color:#34466c; }
+.admin-next p { margin:0; line-height:1.65; }
+.admin-card h1 { margin-top:16px; }

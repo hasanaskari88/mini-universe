@@ -16,7 +16,7 @@ export default async function PlayerProfilePage() {
 
   const { data: profile, error } = await supabase
     .from("game_profiles")
-    .select("username, display_name, avatar_key")
+    .select("username, display_name, avatar_key, role")
     .eq("id", userId)
     .maybeSingle();
 
@@ -53,6 +53,7 @@ export default async function PlayerProfilePage() {
           <div><dt>Avatar</dt><dd>{profile.avatar_key}</dd></div>
         </dl>
         <p className="profile-coming-soon">Level, XP, koleksi, dan dunia permainan akan hadir pada tahap berikutnya.</p>
+        {profile.role === "admin" ? <Link className="admin-action-link" href="/admin">Buka Panel Pengelola →</Link> : null}
         <form action={logoutPlayer}>
           <button className="auth-submit" type="submit">Keluar</button>
         </form>

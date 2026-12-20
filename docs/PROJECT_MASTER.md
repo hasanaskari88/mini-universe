@@ -1,9 +1,9 @@
 # ARSIP INDUK PROYEK MINI UNIVERSE
 ## Educational Multiplayer World
 
-- Versi: 2.3
+- Versi: 2.4
 - Diperbarui: 20 Desember 2026
-- Status: Homepage Grisan Universe, empat tema, dan animasi CSS ringan tersedia di main. Proyek Supabase khusus Grisan Universe aktif; migration profil awal dan RLS sudah diterapkan; helper Supabase SSR serta environment variables Vercel telah disiapkan. Halaman login kode pemain dan profil dasar sudah dibuat menggunakan Supabase Auth; RLS profil sudah dikunci read-only untuk pemain; provisioning akun admin dan uji login nyata masih menjadi pekerjaan berikutnya. Preview otomatis dinonaktifkan; SSO tetap aktif.
+- Status: Homepage Grisan Universe, empat tema, dan animasi CSS ringan tersedia di main. Proyek Supabase khusus Grisan Universe aktif; migration profil awal dan RLS sudah diterapkan; helper Supabase SSR serta environment variables Vercel telah disiapkan. Halaman login kode pemain dan profil dasar sudah dibuat menggunakan Supabase Auth; RLS profil sudah dikunci read-only untuk pemain; role `player/admin` tersedia; halaman `/admin` dilindungi pemeriksaan role server-side. Pembuatan akun pengelola pertama dan uji login nyata masih menjadi langkah berikutnya. Preview otomatis dinonaktifkan; SSO tetap aktif.
 - Repository: https://github.com/hasanaskari88/mini-universe
 
 > Dokumen ini adalah sumber rujukan utama proyek. Semua dokumen turunan wajib ditautkan di bagian indeks.
@@ -44,7 +44,7 @@ Pendekatan awal: **Modular Monolith**. Fondasi kode saat ini memakai Next.js App
 Account; Player Profile; Avatar; Learning; Game Engine; Battle Arena; Adventure World; Rewards; Inventory; Leaderboard; Social Interaction; Moderation; Admin.
 
 ## 7. Database dan rancangan data
-**Status implementasi:** proyek Supabase `grisan-universe` aktif di region Singapore, project ref `zkafqrtlobkelyaprncx`, PostgreSQL 17.12. Migration `create_game_profiles` serta dua migration penguncian hak tulis telah diterapkan. Tabel `public.game_profiles` memakai RLS: pemain terautentikasi hanya dapat membaca profil miliknya; anon tidak memiliki grant; insert/update/delete pemain dicabut. Belum ada data pemain; UI login dan profil dasar tersedia, tetapi akun uji/provisioning belum dibuat.
+**Status implementasi:** proyek Supabase `grisan-universe` aktif di region Singapore, project ref `zkafqrtlobkelyaprncx`, PostgreSQL 17.12. Migration `create_game_profiles`, penguncian hak tulis, dan `add_player_roles` telah diterapkan. Tabel `public.game_profiles` memakai RLS: pemain terautentikasi hanya dapat membaca profil miliknya; anon tidak memiliki grant; insert/update/delete pemain dicabut. Belum ada data pemain; UI login dan profil dasar tersedia, tetapi akun uji/provisioning belum dibuat.
 
 `game_profiles`, `player_settings`, `avatars`, `player_progress`, `player_wallets`, `wallet_transactions`, `game_items`, `player_inventory`, `player_rewards`, `question_packages`, `question_cache`, `question_sync_logs`, `game_rooms`, `matches`, `match_players`, `game_answers`, `quests`, `quest_progress`, `admin_settings`, `moderation_logs`.
 
@@ -74,7 +74,8 @@ mini-universe/
 ├── supabase/migrations/
 │   ├── 20261220132757_create_game_profiles.sql
 │   ├── 20261220140500_lock_profile_writes_to_admin.sql
-│   └── 20261220140600_revoke_anonymous_profile_access.sql
+│   ├── 20261220140600_revoke_anonymous_profile_access.sql
+│   └── 20261220140753_add_player_roles.sql
 ├── docs/
 ├── proxy.ts
 ├── .env.example
@@ -155,3 +156,9 @@ Migration pengamanan tambahan:
 - `20261220140600_revoke_anonymous_profile_access.sql`: mencabut seluruh privilege anon pada tabel profil.
 
 Verifikasi SQL: authenticated SELECT=true, INSERT=false, UPDATE=false; anon SELECT=false; satu policy SELECT kepemilikan tetap aktif; RLS aktif. Security checks tidak melaporkan warning. CI run #61 sukses untuk TypeScript dan production build; Vercel deployment `dpl_9nLrX3KcLDg498b3JA2TLSaB6xgR` READY. SSO tetap aktif, sehingga ini belum merupakan peluncuran publik. Akun uji belum dibuat; login nyata dan provisioning admin masih harus diuji.
+
+
+## 19. Role dan panel pengelola — 20 Desember 2026
+Migration `20261220140753_add_player_roles` menambahkan `game_profiles.role` dengan nilai terbatas `player` atau `admin`, default `player`. Hak tulis tabel tetap dicabut dari role anon dan authenticated; pemain tidak dapat menaikkan perannya sendiri. Route `/admin` memverifikasi session claims dan membaca role profil milik pengguna dari server. Profil admin menampilkan tautan ke panel. Panel saat ini adalah fondasi terproteksi, belum menyediakan CRUD akun.
+
+Panduan pembuatan pengelola pertama ada di [ADMIN_BOOTSTRAP.md](ADMIN_BOOTSTRAP.md). Jangan membuat akun Auth tanpa membuat baris profil pasangannya. Password ditetapkan sendiri di Dashboard dan tidak boleh dikirim lewat chat atau disimpan di arsip.

@@ -129,3 +129,15 @@ Ringkasan perubahan proyek yang terlihat oleh pengembang/pengguna. Detail teknis
 - Deployment Vercel Production `dpl_9nLrX3KcLDg498b3JA2TLSaB6xgR` berstatus READY; SSO tetap aktif.
 - Verifikasi privilege: authenticated SELECT=true, INSERT/UPDATE=false; anon SELECT=false; RLS aktif.
 - Login nyata belum diuji karena akun uji belum dibuat.
+
+
+## [0.4.2-admin-role-foundation] — 2026-12-20
+### Added
+- Kolom role `player/admin` pada profil dengan default `player`.
+- Route `/admin` dengan pemeriksaan sesi dan role di server.
+- Tautan panel pengelola hanya ditampilkan pada profil ber-role admin.
+- Panduan bootstrap akun pengelola pertama.
+### Security
+- Hak tulis profil tetap dicabut dari anon/authenticated; role tidak dapat diubah oleh pemain.
+### Pending
+- Bootstrap akun admin pertama, verifikasi login nyata, dan Edge Function terproteksi untuk provisioning/reset akun pemain.

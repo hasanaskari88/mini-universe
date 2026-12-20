@@ -17,8 +17,9 @@ Daftar ini memuat hal yang perlu diselesaikan. Isu tidak dianggap selesai sebelu
 - [x] Environment variables URL dan publishable key ditambahkan ke Vercel Production dan Development.
 - [x] Menetapkan login kode pemain + password melalui identifier internal server-side; tidak meminta email pribadi siswa.
 - [x] Membuat halaman login dan profil dasar; tidak menyediakan pendaftaran mandiri.
+- [x] Tambahkan role player/admin dengan default player dan halaman /admin yang memeriksa role di server.
 - [ ] Buat alur provisioning akun oleh admin/pengelola dan reset password terkelola.
-- [ ] Buat satu akun uji dan verifikasi login/logout nyata.
+- [ ] Buat akun pengelola pertama melalui panduan ADMIN_BOOTSTRAP.md dan verifikasi login/logout serta pembatasan akses /admin.
 - [ ] Buat akun uji melalui Supabase Dashboard dan verifikasi login, logout, serta akses profil.
 - [ ] Tentukan kebijakan privasi, moderasi, retensi, dan perlindungan pengguna anak.
 
