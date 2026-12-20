@@ -31,7 +31,7 @@ File SQL yang disimpan di repository:
 `supabase/migrations/20261220140500_lock_profile_writes_to_admin.sql`
 `supabase/migrations/20261220140600_revoke_anonymous_profile_access.sql`
 `supabase/migrations/20261220140753_add_player_roles.sql`
-`supabase/migrations/20261220140754_allow_safe_profile_edits.sql`
+`supabase/migrations/20261220143759_allow_safe_profile_edits.sql`
 
 ## Model login kode pemain
 
