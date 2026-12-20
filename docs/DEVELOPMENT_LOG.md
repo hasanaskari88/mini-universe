@@ -96,15 +96,19 @@ Catatan kronologis sesi kerja. Setiap entri mencatat tujuan, perubahan, hasil ve
 **Pengendalian lingkungan deployment:**
 - Percobaan otomatis pertama menghasilkan deployment dengan target `production`, padahal lingkup persetujuan hanya Preview.
 - Deployment tersebut segera dibatalkan sebelum selesai. Deployment ID: `dpl_J7V8CAkpBtmNiW6a4iUKaxTVfhcW`; status akhir terverifikasi: `CANCELED`.
-- Untuk menghindari pengulangan, dibuat branch GitHub terpisah `preview/initial` dari commit `fee0ed0080de01b9c1ba17025b74b2e0d99fe5c9`.
+- Untuk menghindari pengulangan, dibuat branch GitHub terpisah `preview/initial` dari commit `fee0ed0080de01b9c1ba17025b74e2b0e0`.
 - Deployment kedua dibuat dari branch non-production tersebut.
 - Deployment ID: `dpl_B53N9DTPrM3rTaQzLK3GY5737vud`.
 - URL Preview: https://mini-universe-i7lvq9pqs-heins14-6684.vercel.app
 - URL branch alias: https://mini-universe-git-preview-initial-heins14-6684.vercel.app
-- Pemeriksaan Vercel mengidentifikasi deployment kedua sebagai **target preview**, branch `preview/initial`, commit `fee0ed0080de01b9c1ba17025b74b2e0d99fe5c9`.
+- Deployment kedua terverifikasi sebagai target **preview**, branch `preview/initial`, commit `fee0ed0080de01b9c1ba17025b74e2b0e0`.
 
-**Status verifikasi:** pada pemeriksaan terakhir, deployment Preview masih `BUILDING`. Belum boleh dinyatakan berhasil/READY sampai status berubah dan halaman dapat diperiksa.
+**Verifikasi akhir:**
+- Status deployment Vercel: **READY**.
+- Permintaan halaman utama menghasilkan HTTP **200 OK**.
+- HTML yang diterima memuat judul Mini Universe, tagline “Belajar lebih seru. Jelajahi semesta.”, serta bagian Battle Arena, Adventure World, dan Level & Rewards.
+- Verifikasi ini memastikan halaman berhasil disajikan; belum menggantikan pengujian visual manual lintas perangkat/browser.
 
 **Batasan:** tidak ada domain khusus yang dikonfigurasi; tidak ada kredensial rahasia yang dimasukkan; tidak ada Supabase/CBT yang dihubungkan; tidak ada perubahan ke repository CBT.
 
-**Langkah berikutnya:** periksa status build Preview dan uji halaman awal melalui URL Preview. Setelah READY, catat hasil pemeriksaan visual dan teknis sebelum melanjutkan integrasi database.
+**Langkah berikutnya:** pengguna memeriksa tampilan Preview di browser dan memberi catatan visual. Setelah itu lanjutkan fondasi UI/UX dan rancang database Mini Universe secara terpisah.
