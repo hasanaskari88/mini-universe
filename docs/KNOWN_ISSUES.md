@@ -18,7 +18,10 @@ Daftar ini memuat hal yang perlu diselesaikan. Isu tidak dianggap selesai sebelu
 - [x] Menetapkan login kode pemain + password melalui identifier internal server-side; tidak meminta email pribadi siswa.
 - [x] Membuat halaman login, Lounge sederhana, dan halaman informasi pendaftaran tertutup.
 - [x] Tambahkan role player/admin dengan default player dan halaman /admin yang memeriksa role di server.
-- [x] Implementasi Edge Function admin untuk daftar pemain, membuat akun pemain, dan reset password; pengujian browser dan otorisasi lintas role masih pending.
+- [x] Implementasi Edge Function admin untuk daftar pemain, membuat akun pemain, dan reset password.
+- [x] Memperbaiki TypeScript check agar folder Supabase Edge Function berbasis Deno tidak ikut diperiksa oleh Next.js.
+- [ ] Verifikasi CI dan deployment terbaru, lalu uji halaman `/admin` melalui browser.
+- [ ] Uji cetak kartu A6, login menggunakan kredensial kartu, dan penolakan akses untuk role player.
 - [x] Pengguna Auth pengelola pertama sudah ada; profil `admin` yang sebelumnya belum ada kini dipasangkan dan diverifikasi.
 - [ ] Uji login/logout melalui browser dan pastikan akses /admin berhasil untuk akun admin.
 - [ ] Buat akun uji pemain biasa dan pastikan akun non-admin ditolak dari /admin serta Edge Function menolak permintaan non-admin.
