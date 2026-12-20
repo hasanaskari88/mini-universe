@@ -1,15 +1,17 @@
 # ARSIP INDUK PROYEK MINI UNIVERSE
 ## Educational Multiplayer World
 
-- Versi: 1.2
+- Versi: 2.0
 - Diperbarui: 20 Desember 2026
-- Status: Fondasi kode Next.js dan workflow CI telah ditambahkan; verifikasi build pertama menunggu GitHub Actions.
+- Status: Fondasi Next.js lolos CI; homepage Grisan Universe tersedia pada branch Preview; animasi CSS ringan telah ditambahkan dan sedang diverifikasi. Deployment Production tetap terkunci.
 - Repository: https://github.com/hasanaskari88/mini-universe
 
 > Dokumen ini adalah sumber rujukan utama proyek. Semua dokumen turunan wajib ditautkan di bagian indeks.
 
 ## 1. Identitas dan tujuan
-Mini Universe adalah website permainan edukatif berbasis dunia virtual 3D. Pembelajaran, latihan soal, eksplorasi, misi, dan interaksi pemain menjadi bagian dari pengalaman bermain. Mini Universe berdiri sendiri, bukan pengganti atau modifikasi website CBT sumber.
+Nama produk yang digunakan pada antarmuka adalah **Grisan Universe**. Nama repository teknis tetap `mini-universe` agar riwayat dan integrasi Git tidak berubah.
+
+Grisan Universe adalah website permainan edukatif berbasis dunia virtual 3D. Pembelajaran, latihan soal, eksplorasi, misi, dan interaksi pemain menjadi bagian dari pengalaman bermain. Mini Universe berdiri sendiri, bukan pengganti atau modifikasi website CBT sumber.
 
 ## 2. Visi fitur
 Akun dan profil pemain; avatar; lobby dan dunia virtual 3D; Battle Arena 1 lawan 1 atau tim dengan tantangan soal; Adventure World; XP, level, koin, lencana, inventory, item, leaderboard; emote dan chat dengan moderasi; panel admin.
@@ -51,6 +53,8 @@ Belum ada tabel Mini Universe yang dibuat. Struktur final harus melalui desain, 
 mini-universe/
 ├── .github/workflows/ci.yml
 ├── app/
+│   ├── components/
+│   │   └── theme-picker.tsx
 │   ├── globals.css
 │   ├── layout.tsx
 │   └── page.tsx
@@ -61,8 +65,7 @@ mini-universe/
 ├── next-env.d.ts
 ├── package.json
 ├── postcss.config.mjs
-├── tsconfig.json
-└── README.md
+└── tsconfig.json
 ```
 Struktur modul domain, integrasi CBT, database, dan fitur permainan belum dibuat. Struktur ini akan berkembang secara bertahap.
 
@@ -100,11 +103,18 @@ Struktur modul domain, integrasi CBT, database, dan fitur permainan belum dibuat
 | Masalah | [KNOWN_ISSUES](KNOWN_ISSUES.md) | Isu terbuka |
 
 ## 12. Keputusan utama
-ADR-001: Mini Universe terpisah dari CBT. ADR-002: database terpisah. ADR-003: CBT hanya sumber soal via akses baca. ADR-004: validasi jawaban dan reward di server. ADR-005: Modular Monolith. ADR-006: Next.js dan TypeScript. ADR-007: Supabase kandidat database utama. ADR-008: realtime ditambahkan pada fase khusus. ADR-009: bertahap dan memperhatikan biaya. ADR-010: dokumentasi bersama kode di GitHub. ADR-011: lingkup dijaga dan perubahan dicatat. ADR-012: repository tetap Public untuk saat ini; dapat ditinjau ulang. ADR-013: pengembangan aplikasi dilakukan langsung melalui GitHub, tanpa ketergantungan Codespaces; pemeriksaan otomatis dijalankan melalui GitHub Actions.
+ADR-001: Mini Universe terpisah dari CBT. ADR-002: database terpisah. ADR-003: CBT hanya sumber soal via akses baca. ADR-004: validasi jawaban dan reward di server. ADR-005: Modular Monolith. ADR-006: Next.js dan TypeScript. ADR-007: Supabase kandidat database utama. ADR-008: realtime ditambahkan pada fase khusus. ADR-009: bertahap dan memperhatikan biaya. ADR-010: dokumentasi bersama kode di GitHub. ADR-011: lingkup dijaga dan perubahan dicatat. ADR-012: repository tetap Public untuk saat ini; dapat ditinjau ulang. ADR-013: pengembangan aplikasi dilakukan langsung melalui GitHub, tanpa ketergantungan Codespaces; pemeriksaan otomatis dijalankan melalui GitHub Actions. ADR-014: pendekatan animasi awal adalah CSS Animation + Lottie; Rive ditunda dan bukan dependensi proyek saat ini.
 
-Lihat [DECISIONS.md](DECISIONS.md) untuk alasan dan status.
+## 13. Arah visual dan pengalaman pengguna
 
-## 13. Aturan pengembangan
+Nama produk pada UI diperbarui menjadi Grisan Universe. Sistem tema awal menyediakan empat pilihan palet yang dapat diganti pemain: Candy, Space, Jungle, dan Ocean. Pemisahan palet melalui token CSS dan komponen pemilih tema menjadi fondasi untuk penambahan tema serta aset animasi di masa mendatang. Pilihan tema saat ini bersifat sementara per sesi dan belum disimpan ke profil.
+
+Homepage diarahkan ke gaya ceria, ramah anak, penuh warna, dan terasa seperti dunia petualangan: latar terang hangat, aksen pastel biru/merah muda/kuning/hijau, sudut membulat, tipografi tegas yang bersahabat, ilustrasi dunia/planet, serta kartu fitur yang ekspresif. Antarmuka harus tetap mudah dibaca, responsif, ringan, dan tidak terlalu ramai. Ini merupakan arah visual awal yang akan dievaluasi melalui Preview dan masukan pengguna. Arah animasi awal yang disetujui adalah **CSS Animation + Lottie**. CSS digunakan untuk gerakan dekorasi dunia, tombol, transisi, dan feedback visual sederhana. Lottie digunakan secara selektif untuk animasi siap pakai seperti ikon, hadiah, loading, dan karakter sederhana; runtime/komponen Lottie baru ditambahkan saat aset dan kebutuhan pertamanya tersedia. Aset harus diperiksa lisensi, ukuran, performa, aksesibilitas, dan dukungan reduced-motion. Rive pernah dipertimbangkan, tetapi berdasarkan keputusan 20 Desember 2026 tidak menjadi kebutuhan atau dependensi proyek saat ini. Three.js tetap direncanakan untuk dunia 3D pada fase berikutnya.
+
+## 14. Catatan implementasi terbaru
+Pada branch `preview/initial`, dekorasi homepage kini memakai animasi CSS ringan untuk bintang, awan, dan planet. Animasi mengikuti preferensi `prefers-reduced-motion`. Tidak ada runtime/dependensi baru. GitHub Actions kini dikonfigurasi untuk memeriksa `main` dan `preview/**`, sehingga perubahan pada jalur Preview juga dapat diuji sebelum diselaraskan ke branch utama. Perubahan ini belum dianggap lulus sampai hasil CI dan deployment Preview dibaca kembali.
+
+## 15. Aturan pengembangan
 Setiap sesi: baca arsip dan status; pilih satu pekerjaan; implementasikan; uji; catat file, alasan, hasil, dan kendala; perbarui dokumen; tautkan dokumen baru di indeks; tentukan satu langkah berikutnya. Keputusan lama tidak dihapus, tetapi ditandai direvisi/digantikan beserta alasan. Ide baru masuk daftar rencana dan tidak otomatis mengubah pekerjaan aktif.
 
 ---
