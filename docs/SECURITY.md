@@ -7,7 +7,7 @@ Baseline diterapkan sebagian. Proyek Supabase terpisah aktif; RLS pada `public.g
 - Database Grisan Universe terpisah dari CBT; project ref `zkafqrtlobkelyaprncx`.
 - URL dan publishable key disimpan sebagai environment variables Vercel untuk Production dan Development. Publishable key memang dapat berada di sisi klien; RLS tetap menjadi batas akses.
 - Gunakan RLS dan pemeriksaan otorisasi server-side.
-- `game_profiles` hanya mengizinkan pengguna terautentikasi membaca profil miliknya sendiri. Hak INSERT/UPDATE/DELETE pemain dicabut; anon tidak memiliki grant. Provisioning profil tetap melalui pengelola sampai panel admin aman tersedia.
+- `game_profiles` hanya mengizinkan pengguna terautentikasi membaca profil miliknya sendiri. Pendaftaran/INSERT dan DELETE tetap dicabut dari anon/authenticated. UPDATE hanya diizinkan untuk kolom `display_name`, `avatar_key`, dan `updated_at`, dengan policy yang membatasi baris ke `auth.uid() = id`; `username` dan `role` tidak dapat diubah pemain.
 - Jangan menambahkan kolom XP/koin ke tabel profil yang dapat diperbarui pemain.
 - Service-role key hanya di server dan tidak pernah menggunakan prefix variabel publik.
 - Jangan meminta, menyimpan, atau mencatat password CBT.
@@ -15,7 +15,7 @@ Baseline diterapkan sebagian. Proyek Supabase terpisah aktif; RLS pada `public.g
 - Jangan mengekspos kunci jawaban, skor internal, atau data pemain lain ke klien.
 - Gunakan validasi input, rate limiting, dan batas ukuran payload.
 - Login kode pemain dipetakan server-side ke identifier internal `.invalid`; tidak memakai email pribadi siswa.
-- Jangan membuat pendaftaran mandiri; akun dibuat oleh pengelola.
+- Pendaftaran mandiri ditutup setelah akun pengelola pertama tersedia; akun pemain dibuat oleh pengelola.
 - Pesan login gagal dibuat generik agar tidak membocorkan keberadaan kode pemain.
 - Password hanya dikirim ke Supabase Auth melalui server action; tidak dicatat atau disimpan pada tabel profil.
 
@@ -42,6 +42,6 @@ Lakukan review RLS, secret scanning, dependency audit, uji otorisasi, dan pemeri
 - Role disimpan pada kolom `game_profiles.role` dengan constraint `player/admin`.
 - Default semua profil baru adalah `player`.
 - Role dibaca pada server setelah verifikasi JWT dan pembatasan RLS ke profil milik pengguna.
-- Hak INSERT/UPDATE/DELETE pada tabel profil tetap dicabut untuk anon dan authenticated; perubahan role hanya dilakukan melalui jalur pengelola yang tepercaya.
+- INSERT/DELETE tetap dicabut untuk anon/authenticated. UPDATE hanya dibuka pada kolom tampilan yang aman; role dan username tetap tidak dapat diubah pemain. Perubahan role hanya dilakukan melalui jalur pengelola yang tepercaya.
 - Jangan memakai `user_metadata` sebagai dasar otorisasi. Supabase menegaskan metadata tersebut dapat diubah pengguna; role otorisasi harus berada pada sumber tepercaya seperti database terlindungi atau `app_metadata`. <https://supabase.com/docs/guides/auth/managing-user-data>
 - Route `/admin` saat ini hanya halaman dasar terproteksi. Fungsi membuat akun pemain harus memakai Edge Function/server tepercaya dengan secret key, memeriksa role admin setiap request, dan tidak pernah mengirim secret ke browser.
