@@ -27,19 +27,7 @@ Catatan kronologis sesi kerja. Setiap entri mencatat tujuan, perubahan, hasil ve
 
 ## Verifikasi dokumentasi — 20 Desember 2026
 
-**Pemeriksaan:** seluruh 12 file berikut berhasil dibaca kembali dari branch default repository:
-- `README.md`
-- `docs/PROJECT_MASTER.md`
-- `docs/DECISIONS.md`
-- `docs/DEVELOPMENT_LOG.md`
-- `docs/CHANGELOG.md`
-- `docs/ARCHITECTURE.md`
-- `docs/DATABASE.md`
-- `docs/API.md`
-- `docs/SECURITY.md`
-- `docs/TESTING.md`
-- `docs/ROADMAP.md`
-- `docs/KNOWN_ISSUES.md`
+**Pemeriksaan:** seluruh 12 file dokumentasi awal berhasil dibaca kembali dari branch default repository, termasuk README, Arsip Induk, keputusan, log, changelog, arsitektur, database, API, keamanan, pengujian, roadmap, dan masalah terbuka.
 
 **Hasil:** semua file ditemukan dan dapat diakses melalui koneksi GitHub. Arsip Induk memuat indeks tautan untuk seluruh dokumen turunan.
 
@@ -84,14 +72,158 @@ Catatan kronologis sesi kerja. Setiap entri mencatat tujuan, perubahan, hasil ve
 - Job mencakup pemeriksaan TypeScript dan production build.
 - Run #1 berstatus cancelled karena digantikan run berikutnya; bukan hasil kegagalan build.
 
-**Pemeriksaan Vercel:**
+**Pemeriksaan Vercel awal:**
 - Koneksi Vercel terdeteksi pada tim Hobby `heins14-6684's projects`.
-- Repository `hasanaskari88/mini-universe` belum terhubung sebagai proyek Vercel.
-- Upaya membuat proyek Git-linked ditolak oleh Vercel dengan pesan bahwa akun GitHub perlu menambahkan **Login Connection** terlebih dahulu.
-- Proyek Vercel belum berhasil dibuat; tidak ada deployment atau perubahan produksi.
-- Tidak ada kredensial yang diminta atau disimpan.
-- Tidak ada perubahan pada repository CBT `hasanaskari88/tka-platform`.
+- Upaya awal menghubungkan GitHub tertahan karena Login Connection GitHub belum diotorisasi.
+- Setelah pengguna menyelesaikan koneksi Login Connection, percobaan berikutnya menunjukkan GitHub App belum mendapat akses repository.
+- Pengguna kemudian memberikan akses Vercel ke seluruh repository GitHub.
+- Repository CBT `hasanaskari88/tka-platform` tidak diubah.
 
-**Tindakan lanjutan yang diperlukan:** pemilik akun perlu membuka pengaturan akun Vercel, menambahkan/mengotorisasi koneksi login GitHub, lalu mengulangi proses pengaitan repository. Setelah koneksi tersedia, buat deployment pengujian/preview terlebih dahulu dan verifikasi hasilnya sebelum mempertimbangkan produksi.
+**Status saat sesi ini ditutup:** CI lulus. Koneksi Vercel masih perlu dicoba ulang setelah akses repository diberikan.
 
-**Status akhir sesi:** fondasi aplikasi telah lolos CI. Deployment masih tertahan oleh prasyarat otorisasi GitHub di Vercel. Database dan fitur aplikasi belum dibuat.
+
+## 20 Desember 2026 — Sesi 3: Vercel terhubung dan Preview deployment
+
+**Tujuan:** menghubungkan proyek Mini Universe ke Vercel dan membuat deployment pengujian saja, tanpa meluncurkan Production.
+
+**Hasil koneksi:**
+- Vercel berhasil membuat proyek `mini-universe`.
+- Project ID: `prj_hq9ApEPnMmDvI8kdHw3ruCLTXGSG`.
+- Repository terhubung: `hasanaskari88/mini-universe`.
+- Framework terdeteksi: Next.js.
+- Production branch Vercel: `main`.
+
+**Pengendalian lingkungan deployment:**
+- Percobaan otomatis pertama menghasilkan deployment dengan target `production`, padahal lingkup persetujuan hanya Preview.
+- Deployment tersebut segera dibatalkan sebelum selesai. Deployment ID: `dpl_J7V8CAkpBtmNiW6a4iUKaxTVfhcW`; status akhir terverifikasi: `CANCELED`.
+- Untuk menghindari pengulangan, dibuat branch GitHub terpisah `preview/initial` dari commit `fee0ed0080de01b9c1ba17025b74b2e0d99fe5c9`.
+- Deployment kedua dibuat dari branch non-production tersebut.
+- Deployment ID: `dpl_B53N9DTPrM3rTaQzLK3GY5737vud`.
+- URL Preview: https://mini-universe-i7lvq9pqs-heins14-6684.vercel.app
+- URL branch alias: https://mini-universe-git-preview-initial-heins14-6684.vercel.app
+- Deployment kedua terverifikasi sebagai target **preview**, branch `preview/initial`, commit `fee0ed0080de01b9c1ba17025b74b2e0d99fe5c9`.
+
+**Verifikasi akhir:**
+- Status deployment Vercel: **READY**.
+- Permintaan halaman utama menghasilkan HTTP **200 OK**.
+- HTML yang diterima memuat judul Mini Universe, tagline “Belajar lebih seru. Jelajahi semesta.”, serta bagian Battle Arena, Adventure World, dan Level & Rewards.
+- Verifikasi ini memastikan halaman berhasil disajikan; belum menggantikan pengujian visual manual lintas perangkat/browser.
+
+**Batasan:** tidak ada domain khusus yang dikonfigurasi; tidak ada kredensial rahasia yang dimasukkan; tidak ada Supabase/CBT yang dihubungkan; tidak ada perubahan ke repository CBT.
+
+**Langkah berikutnya:** pengguna memeriksa tampilan Preview di browser dan memberi catatan visual. Setelah itu lanjutkan fondasi UI/UX dan rancang database Mini Universe secara terpisah.
+
+
+## Catatan pengamanan deployment — 20 Desember 2026
+
+**Temuan penting setelah integrasi Git:** pembaruan dokumen pada branch `main` memicu deployment otomatis Vercel bertarget Production. Hal ini terjadi karena koneksi Git proyek telah aktif dan branch `main` merupakan production branch Vercel. Ini tidak sesuai dengan lingkup uji coba Preview yang disepakati.
+
+**Tindakan pengamanan:**
+- Membatalkan deployment Production yang masih dapat dibatalkan.
+- Pemeriksaan riwayat menunjukkan tiga deployment Production telah mencapai status `READY`; deployment terbaru di antaranya memiliki alias `mini-universe.vercel.app`. Deployment tersebut merupakan artefak deployment, bukan persetujuan peluncuran publik.
+- Mengubah Vercel Deployment Protection menjadi SSO untuk **semua** target (`deploymentType: all`).
+- Verifikasi pengaturan proyek menunjukkan `live: false`; alias deployment tidak dibuka untuk publik tanpa autentikasi tim.
+- Menambahkan `vercel.json` dengan `git.deploymentEnabled.main = false`, agar push pada branch `main` tidak lagi memicu deployment otomatis.
+- Deployment Preview yang sudah diverifikasi tetap berstatus `READY`.
+
+**Batasan platform:** upaya mengatur Deployment Policy granular melalui API ditolak karena fitur tersebut memerlukan paket Pro/Enterprise. Tidak dilakukan upgrade paket.
+
+**Verifikasi pengamanan:** setelah `vercel.json` ditambahkan, pemeriksaan riwayat tidak menunjukkan deployment baru untuk commit konfigurasi tersebut. Status proyek tetap `live: false` dan SSO Protection tetap aktif untuk semua target.
+
+**Catatan sisa:** tiga deployment Production berstatus READY masih tercatat di riwayat Vercel. Akses proyek telah dilindungi SSO untuk semua target, tetapi riwayat deployment tersebut tidak dihapus. Jangan promosikan atau membuka akses publik. Bila nanti ingin peluncuran Production, harus ada persetujuan eksplisit dan pemeriksaan sebelum tindakan.
+
+
+## 20 Desember 2026 — Sesi 4: Penyegaran visual homepage
+
+**Tujuan:** menanggapi umpan balik bahwa tampilan awal terlalu kaku untuk Mini Universe yang ditujukan kepada anak-anak.
+
+**Perubahan pada branch `preview/initial`:**
+- Menata ulang homepage dengan bahasa visual yang lebih ceria, ramah anak, dan berorientasi petualangan.
+- Mengganti palet gelap menjadi latar terang hangat dengan aksen pastel biru, merah muda, kuning, dan hijau.
+- Memperkenalkan ilustrasi dunia/planet berbasis CSS, elemen dekoratif awan/bintang, tombol lebih ekspresif, kartu fitur berwarna, dan banner ajakan.
+- Memperbarui teks antarmuka agar lebih mengundang anak untuk menjelajah.
+- Menjaga tata letak responsif dan menghormati preferensi reduced motion.
+
+**Berkas:** `app/page.tsx`, `app/globals.css`.
+
+**Status verifikasi:** perubahan berhasil dikomit ke branch Preview. Vercel membuat deployment Preview baru; pada pemeriksaan awal status masih `QUEUED`. Belum dinyatakan READY atau teruji visual sampai build selesai dan halaman diperiksa di browser.
+
+**Batasan:** belum menambahkan model 3D, animasi kompleks, autentikasi, atau fitur permainan aktif. Ilustrasi saat ini merupakan dekorasi CSS ringan untuk tahap desain awal.
+
+**Langkah berikutnya:** tunggu deployment Preview selesai, periksa tampilan desktop dan ponsel, lalu kumpulkan umpan balik sebelum mengembangkan komponen UI berikutnya.
+
+
+## 20 Desember 2026 — Sesi 5: Rebranding Grisan Universe dan fondasi multi-tema
+
+**Permintaan pengguna:** mengganti nama tampilan menjadi Grisan Universe, mendukung beberapa tema, dan mempertimbangkan animasi dari aplikasi yang akan dikonfirmasi.
+
+**Perubahan pada branch `preview/initial`:**
+- Mengganti branding antarmuka dan metadata halaman menjadi **Grisan Universe**; nama repository GitHub tetap `mini-universe` untuk menjaga identitas teknis dan integrasi yang sudah berjalan.
+- Menambahkan pemilih tema interaktif: Candy, Space, Jungle, dan Ocean.
+- Menambahkan komponen `app/components/theme-picker.tsx` dan token/palet tema pada `app/globals.css`.
+- Tema dapat diganti saat halaman digunakan. Persistensi pilihan ke profil atau penyimpanan browser belum diterapkan.
+- Animasi eksternal belum diintegrasikan; aplikasi sumber, jenis animasi, format ekspor, dan ketentuan lisensinya masih perlu dikonfirmasi.
+
+**Berkas kode:** `app/page.tsx`, `app/layout.tsx`, `app/components/theme-picker.tsx`, `app/globals.css`.
+
+**Status verifikasi:** perubahan telah dikirim ke branch Preview. Pemeriksaan build dan tampilan akhir belum selesai; tidak menyatakan siap sebelum status deployment dan halaman diperiksa.
+
+**Langkah berikutnya:** periksa deployment Preview, lalu tentukan aplikasi animasi yang dimaksud sebelum memilih format integrasi.
+
+
+## 20 Desember 2026 — Sesi 6: Konfirmasi Rive untuk animasi
+
+**Konfirmasi pengguna:** aplikasi animasi yang dimaksud adalah **Rive** (https://rive.app).
+
+**Hasil penelusuran dokumentasi resmi:**
+- Rive menyediakan runtime web dan React untuk memuat file animasi .riv.
+- State Machine memungkinkan animasi merespons input seperti boolean, angka, dan trigger; ini cocok untuk menghubungkan animasi karakter/UI dengan event permainan.
+- Runtime Rive bersifat open-source MIT dan tidak mengenakan runtime fee/royalti menurut informasi resmi yang diperiksa.
+- Paket Free mengizinkan ekspor runtime, tetapi hasil ekspor menampilkan splash screen Rive. Ketentuan plan perlu diperiksa kembali saat akan menerbitkan aset.
+
+**Rencana penggunaan di Grisan Universe:**
+- Kandidat awal: karakter maskot/pendamping, ekspresi karakter, tombol/interaksi UI, feedback benar/salah, dan animasi reward.
+- Rive melengkapi ilustrasi CSS dan rencana dunia 3D; tidak menggantikan engine 3D atau sistem multiplayer.
+- Aset .riv akan diletakkan pada folder aset khusus setelah tersedia dan ditinjau.
+- Integrasi React harus diuji terhadap versi React/Next.js yang digunakan sebelum memilih paket runtime final.
+- Tidak memasukkan animasi ke semua komponen sekaligus; mulai dari satu komponen kecil, ukur ukuran aset dan performa, lalu evaluasi.
+
+**Status:** aplikasi telah dikonfirmasi, tetapi belum ada file .riv, paket runtime, atau kode integrasi yang ditambahkan. Belum ada perubahan deployment pada sesi ini.
+
+**Langkah berikutnya:** pengguna dapat menyiapkan atau memilih satu animasi Rive pertama untuk maskot/karakter. Setelah file .riv tersedia, lakukan uji integrasi kecil pada branch Preview dan catat hasilnya.
+
+
+## 20 Desember 2026 — Sesi 7: Penyederhanaan pendekatan animasi
+
+**Keputusan pengguna:** memilih pendekatan yang lebih sederhana daripada Rive.
+
+**Keputusan arah teknologi:**
+- CSS Animation menjadi pilihan utama untuk dekorasi dunia, gerakan elemen UI, transisi, dan feedback visual sederhana.
+- Lottie digunakan untuk animasi siap pakai secara selektif, misalnya ikon, loading, hadiah, dan karakter sederhana.
+- Tidak memasang runtime/dependensi Lottie sebelum aset dan kasus penggunaan pertama tersedia.
+- Three.js tetap berada di roadmap untuk dunia virtual 3D pada tahap lanjutan.
+- Rive ditunda dan tidak menjadi kebutuhan maupun dependensi proyek saat ini.
+
+**Dampak:** tidak ada paket baru, file animasi, atau perubahan kode aplikasi pada sesi ini. Keputusan ini menjaga fondasi tetap ringan dan menghindari pekerjaan karakter khusus sebelum fitur inti siap.
+
+**Dokumentasi:** Arsip Induk, Keputusan, Log Pengembangan, dan Catatan Perubahan diperbarui agar keputusan terbaru menggantikan arah Rive sebelumnya. Riwayat pembahasan Rive dipertahankan sebagai catatan historis.
+
+**Langkah berikutnya:** lanjutkan pengembangan fondasi UI/fitur inti. Saat ada kebutuhan animasi konkret, implementasikan CSS terlebih dahulu; tambahkan Lottie hanya untuk komponen yang memang membutuhkan animasi siap pakai.
+
+
+## 20 Desember 2026 — Sesi 8: Animasi CSS ringan dan sinkronisasi CI Preview
+
+**Tujuan:** memberi homepage sedikit kehidupan tanpa menambah dependensi, menjaga aksesibilitas gerak, dan memastikan branch Preview ikut diperiksa otomatis.
+
+**Perubahan kode pada `preview/initial`:**
+- Menambahkan animasi CSS sederhana untuk kilau bintang, gerakan awan, dan gerak mengambang planet pada ilustrasi homepage.
+- Menonaktifkan animasi dekoratif saat pengguna mengaktifkan preferensi `prefers-reduced-motion`.
+- Memperluas pemicu GitHub Actions agar push dan pull request pada `preview/**` ikut menjalankan typecheck dan production build, selain `main`.
+
+**Berkas:** `app/globals.css`, `.github/workflows/ci.yml`.
+
+**Batasan:** tidak menambahkan Lottie, Rive, Three.js, library animasi, database, atau integrasi CBT. Animasi hanya dekorasi UI; tidak mengubah alur permainan yang direncanakan.
+
+**Verifikasi:** commit kode dan workflow berhasil dibuat di branch Preview. Hasil GitHub Actions dan deployment Preview masih menunggu pemeriksaan; status sukses belum boleh diasumsikan.
+
+**Langkah berikutnya:** periksa CI dan deployment Preview. Jika lulus, sinkronkan catatan sesi ini ke arsip utama dan lanjutkan satu fitur inti yang paling sederhana.
