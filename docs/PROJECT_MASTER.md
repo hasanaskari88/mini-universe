@@ -1,7 +1,7 @@
 # ARSIP INDUK PROYEK MINI UNIVERSE
 ## Educational Multiplayer World
 
-- Versi: 2.9
+- Versi: 3.0
 - Diperbarui: 20 Desember 2026
 - Status: Homepage Grisan Universe, Lounge ringkas, login kode pemain, profil dengan pengaturan nama/avatar, role `player/admin`, dan panel admin terproteksi tersedia di main. Supabase Grisan terpisah aktif; satu pengguna Auth pengelola sudah ada dan profil `admin` kini dipasangkan. Pendaftaran mandiri ditutup; akun pemain disiapkan pengelola. Uji login/logout dan akses panel melalui browser masih diperlukan. CI/deployment perubahan terbaru menunggu verifikasi. Preview otomatis dinonaktifkan; Vercel SSO tetap aktif.
 - Repository: https://github.com/hasanaskari88/mini-universe
@@ -184,3 +184,13 @@ Panduan pembuatan pengelola pertama ada di [ADMIN_BOOTSTRAP.md](ADMIN_BOOTSTRAP.
 **Batas prototipe:** Lounge saat ini merupakan hub antarmuka 2D, belum dunia 3D, belum ada pemain online sungguhan, chat, room multiplayer, avatar tersimpan, XP/koin persisten, atau progres tersimpan. Angka status adalah placeholder. SSO Vercel tetap aktif; login pemain tidak diwajibkan untuk demo, tetapi panel admin tetap terlindungi.
 
 **Langkah berikutnya:** verifikasi CI dan deployment, lalu tinjau Lounge di desktop/ponsel. Berikutnya fokus pada identitas avatar dan progres demo sebelum integrasi soal CBT baca-saja.\n\n## 20 Desember 2026 — Penyederhanaan Lounge dan alur akun (versi 2.9)\n\nLounge disederhanakan menjadi ruang berkumpul yang lebih lapang: sapaan, ilustrasi lounge, satu tombol masuk, dan satu tujuan permainan aktif (Battle Arena demo). Kartu-kartu status/fitur yang sebelumnya membuat halaman terasa seperti dashboard dihapus. Tautan info pendaftaran tersedia, tetapi menjelaskan bahwa pendaftaran mandiri ditutup.\n\n**Koreksi status akun setelah pemeriksaan database:** Auth sudah memiliki satu pengguna internal pengelola yang terkonfirmasi, tetapi tabel `game_profiles` ternyata kosong. Profil admin kemudian dipasangkan pada pengguna Auth tersebut; tidak dibuat akun Auth admin kedua. Karena akun admin sudah ada, halaman `/register` hanya menyampaikan bahwa pendaftaran mandiri ditutup dan mengarahkan ke login. Akun pemain nantinya dibuat oleh admin melalui jalur provisioning terproteksi.\n\nHalaman `/profile` kini memungkinkan pengguna mengubah nama tampilan dan memilih avatar. Migration `20261220143759_allow_safe_profile_edits.sql` membatasi hak UPDATE ke kolom `display_name`, `avatar_key`, dan `updated_at` dengan policy kepemilikan. Username dan role tetap tidak dapat diubah pemain. Password admin tidak diubah.\n\nDokumen turunan yang diperbarui: README, DEVELOPMENT_LOG, CHANGELOG, ROADMAP, DATABASE, SECURITY, ADMIN_BOOTSTRAP, dan KNOWN_ISSUES. Database CBT tidak disentuh. Vercel SSO tetap aktif.
+
+## Pembaruan 21 Desember 2026 — Pengelolaan akun pemain
+
+Panel `/admin` kini menyediakan pembuatan akun pemain, daftar pemain, dan pengaturan ulang password. Proses sensitif dijalankan melalui Supabase Edge Function `admin-player-management` yang memverifikasi JWT dan role admin pada setiap request. Service-role key tetap berada di runtime Edge Function. Pendaftaran publik, pembuatan admin, perubahan role, dan penghapusan akun tidak disediakan.
+
+Berkas implementasi: `app/admin/player-manager.tsx`, `app/admin/page.tsx`, `supabase/functions/admin-player-management/index.ts`, serta styling di `app/globals.css`.
+
+Dokumentasi terkait: [Kontrak API](API.md), [Keamanan](SECURITY.md), [Roadmap](ROADMAP.md), [Masalah Diketahui](KNOWN_ISSUES.md), [Log Pengembangan](DEVELOPMENT_LOG.md), dan [Catatan Perubahan](CHANGELOG.md).
+
+Status verifikasi: Edge Function aktif dan JWT verification aktif; CI, deployment Vercel, serta uji browser lintas role masih pending.
