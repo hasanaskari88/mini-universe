@@ -544,3 +544,10 @@ Catatan kronologis sesi kerja. Setiap entri mencatat tujuan, perubahan, hasil ve
 - Layout cetak menggunakan lembar A4 dua kolom; password tetap hanya tampil satu kali saat dibuat/direset.
 
 **Verifikasi:** Edge Function versi 3 berstatus ACTIVE. Commit aplikasi dibuat pada branch `main`; CI dan deployment Production perlu dipantau. Belum membuat akun uji tanpa persetujuan pengguna.
+
+
+**Verifikasi rilis perbaikan panel — 21 Desember 2026:**
+- GitHub Actions run `50697188675` selesai **success**; TypeScript check dan production build lulus.
+- Vercel Production deployment `dpl_22AQTVbtEBA3LmbVcsDASGVGMAUw` berstatus **READY** pada commit `0fee9f668570211ed8070d9d21b5fe304b9bd46d`.
+- Supabase Edge Function `admin-player-management` versi 3 berstatus ACTIVE dengan `verify_jwt=true`.
+- Belum ada akun uji dibuat. Pengujian daftar pemain, bulk create, cetak kartu, dan login masih memerlukan sesi browser admin.
