@@ -50,3 +50,12 @@ Ringkasan perubahan proyek yang terlihat oleh pengembang/pengguna. Detail teknis
 - Memperbarui Arsip Induk dengan rencana runtime React, format .riv, state machine, dan pertimbangan paket/lisensi.
 ### Pending
 - Belum memasang runtime atau menambahkan aset .riv; menunggu aset awal dan uji kompatibilitas dengan versi React proyek.
+
+
+## [Unreleased] — 20 Desember 2026
+### Changed
+- Menetapkan CSS Animation + Lottie sebagai pendekatan animasi awal yang lebih sederhana.
+- Menunda Rive dan tidak menjadikannya dependensi proyek saat ini.
+- Mempertahankan Three.js sebagai teknologi dunia 3D untuk fase lanjutan.
+### Notes
+- Belum ada runtime Lottie atau aset animasi yang ditambahkan; integrasi menunggu kebutuhan konkret dan aset yang telah ditinjau.
