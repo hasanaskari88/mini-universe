@@ -1,9 +1,9 @@
 # ARSIP INDUK PROYEK MINI UNIVERSE
 ## Educational Multiplayer World
 
-- Versi: 1.2
+- Versi: 1.3
 - Diperbarui: 20 Desember 2026
-- Status: Fondasi kode Next.js dan workflow CI telah ditambahkan; verifikasi build pertama menunggu GitHub Actions.
+- Status: Fondasi Next.js lolos CI; proyek Vercel terhubung ke GitHub; deployment Preview dari branch `preview/initial` sedang dibangun dan belum dinyatakan READY.
 - Repository: https://github.com/hasanaskari88/mini-universe
 
 > Dokumen ini adalah sumber rujukan utama proyek. Semua dokumen turunan wajib ditautkan di bagian indeks.
@@ -61,8 +61,7 @@ mini-universe/
 ├── next-env.d.ts
 ├── package.json
 ├── postcss.config.mjs
-├── tsconfig.json
-└── README.md
+└── tsconfig.json
 ```
 Struktur modul domain, integrasi CBT, database, dan fitur permainan belum dibuat. Struktur ini akan berkembang secara bertahap.
 
@@ -101,8 +100,6 @@ Struktur modul domain, integrasi CBT, database, dan fitur permainan belum dibuat
 
 ## 12. Keputusan utama
 ADR-001: Mini Universe terpisah dari CBT. ADR-002: database terpisah. ADR-003: CBT hanya sumber soal via akses baca. ADR-004: validasi jawaban dan reward di server. ADR-005: Modular Monolith. ADR-006: Next.js dan TypeScript. ADR-007: Supabase kandidat database utama. ADR-008: realtime ditambahkan pada fase khusus. ADR-009: bertahap dan memperhatikan biaya. ADR-010: dokumentasi bersama kode di GitHub. ADR-011: lingkup dijaga dan perubahan dicatat. ADR-012: repository tetap Public untuk saat ini; dapat ditinjau ulang. ADR-013: pengembangan aplikasi dilakukan langsung melalui GitHub, tanpa ketergantungan Codespaces; pemeriksaan otomatis dijalankan melalui GitHub Actions.
-
-Lihat [DECISIONS.md](DECISIONS.md) untuk alasan dan status.
 
 ## 13. Aturan pengembangan
 Setiap sesi: baca arsip dan status; pilih satu pekerjaan; implementasikan; uji; catat file, alasan, hasil, dan kendala; perbarui dokumen; tautkan dokumen baru di indeks; tentukan satu langkah berikutnya. Keputusan lama tidak dihapus, tetapi ditandai direvisi/digantikan beserta alasan. Ide baru masuk daftar rencana dan tidak otomatis mengubah pekerjaan aktif.
