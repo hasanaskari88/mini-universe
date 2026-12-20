@@ -14,7 +14,10 @@ Daftar ini memuat hal yang perlu diselesaikan. Isu tidak dianggap selesai sebelu
 - [x] Membuat proyek Supabase terpisah `grisan-universe` di Singapore; estimasi biaya pembuatan US$0/bulan pada paket Free.
 - [x] Migration awal `game_profiles` diterapkan; RLS dan policy kepemilikan diverifikasi.
 - [x] Environment variables URL dan publishable key ditambahkan ke Vercel Production dan Development.
-- [ ] Tentukan model akun pemain, provisioning admin/wali, dan peran admin/pemain sebelum membuat UI autentikasi.
+- [x] Menetapkan login kode pemain + password melalui identifier internal server-side; tidak meminta email pribadi siswa.
+- [x] Membuat halaman login dan profil dasar; tidak menyediakan pendaftaran mandiri.
+- [ ] Buat alur provisioning akun oleh admin/pengelola dan reset password terkelola.
+- [ ] Buat akun uji melalui Supabase Dashboard dan verifikasi login, logout, serta akses profil.
 - [ ] Tentukan kebijakan privasi, moderasi, retensi, dan perlindungan pengguna anak.
 
 ## Audit dan integrasi CBT

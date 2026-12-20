@@ -14,6 +14,10 @@ Baseline diterapkan sebagian. Proyek Supabase terpisah aktif; RLS pada `public.g
 - Jangan menyalin token rahasia CBT/Google Drive.
 - Jangan mengekspos kunci jawaban, skor internal, atau data pemain lain ke klien.
 - Gunakan validasi input, rate limiting, dan batas ukuran payload.
+- Login kode pemain dipetakan server-side ke identifier internal `.invalid`; tidak memakai email pribadi siswa.
+- Jangan membuat pendaftaran mandiri; akun dibuat oleh pengelola.
+- Pesan login gagal dibuat generik agar tidak membocorkan keberadaan kode pemain.
+- Password hanya dikirim ke Supabase Auth melalui server action; tidak dicatat atau disimpan pada tabel profil.
 
 ## Skor dan ekonomi permainan
 - XP, koin, inventory, dan reward dihitung serta diubah melalui server.

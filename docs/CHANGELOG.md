@@ -103,3 +103,18 @@ Ringkasan perubahan proyek yang terlihat oleh pengembang/pengguna. Detail teknis
 - Commit `4d63b675edefb1a6fd6f8e76a1facc8a80542147` pada main terverifikasi.
 - GitHub Actions run #56 sukses untuk instalasi dependensi, TypeScript check, dan production build.
 - Deployment Vercel Production `dpl_8tAU6xVieG31bxMAwhWP5366zeSp` berstatus READY; SSO tetap aktif.
+
+## [0.4.0-player-login-foundation] — 2026-12-20
+### Added
+- Halaman login pemain menggunakan kode pemain dan password.
+- Pemetaan server-side dari kode pemain ke identifier internal Supabase Auth pada domain `.invalid`, sehingga siswa tidak perlu email pribadi.
+- Halaman profil dasar yang membaca data hanya untuk pengguna yang sedang login.
+- Logout melalui Server Action.
+### Security
+- Tidak ada pendaftaran mandiri.
+- Pesan kredensial gagal dibuat generik.
+- Password tidak disimpan pada tabel profil.
+### Pending
+- Provisioning akun pemain oleh admin/pengelola.
+- Pembuatan akun uji dan verifikasi login/logout nyata.
+- Panel admin dan reset password terkelola.

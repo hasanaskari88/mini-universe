@@ -17,7 +17,7 @@ Migration `20261220132757_create_game_profiles` berhasil diterapkan dan diverifi
 
 Tabel `public.game_profiles`:
 - `id`: UUID, primary key, foreign key ke `auth.users.id`, cascade delete.
-- `username`: unik, huruf kecil, 3–20 karakter, hanya huruf, angka, dan underscore.
+- `username`: kode pemain unik, huruf kecil, 3–20 karakter, hanya huruf, angka, dan underscore.
 - `display_name`: 1–40 karakter.
 - `avatar_key`: default `explorer-01`.
 - `created_at`, `updated_at`: timestamp.
@@ -27,6 +27,28 @@ RLS aktif. Policy hanya mengizinkan pengguna terautentikasi membaca, membuat, da
 ## Migration source
 File SQL yang disimpan di repository:
 `supabase/migrations/20261220132757_create_game_profiles.sql`
+
+## Model login kode pemain
+
+Supabase Auth password sign-in menerima email atau nomor telepon. Agar pemain tetap masuk dengan kode pemain tanpa email pribadi, aplikasi mengubah kode pemain menjadi identifier internal deterministik: `<kode>@players.grisan.invalid`. Domain `.invalid` adalah domain khusus yang tidak ditujukan untuk pengiriman email. Pemetaan dilakukan di server action; browser hanya mengirim kode pemain dan password. Password tetap diverifikasi oleh Supabase Auth dan tidak disimpan pada tabel profil.
+
+- Tidak ada pendaftaran mandiri pada halaman login.
+- Akun pemain harus dibuat oleh admin/pengelola melalui proses provisioning yang terlindungi.
+- Kode pemain pada `game_profiles.username` harus sama dengan bagian sebelum `@players.grisan.invalid`.
+- Identifier internal harus ditandai confirmed saat provisioning karena tidak dapat menerima email.
+- Pemulihan/reset password dilakukan oleh pengelola sampai panel admin tersedia.
+
+### Provisioning manual awal (sementara)
+1. Di Supabase Dashboard, buat Auth user dengan email internal `kodepemain@players.grisan.invalid` dan password awal yang diberikan secara aman kepada pemain; tandai email sebagai confirmed karena alamat internal tidak menerima email.
+2. Salin UUID user dari Auth Users.
+3. Jalankan insert profil melalui SQL Editor menggunakan UUID, kode pemain yang sama, nama tampilan, dan avatar. Jangan memasukkan password ke SQL atau tabel.
+4. Uji login dari halaman `/login`; pastikan profil tampil di `/profile`.
+
+Contoh SQL untuk profil (ganti nilai contoh dengan data yang benar):
+```sql
+insert into public.game_profiles (id, username, display_name)
+values ('00000000-0000-0000-0000-000000000000', 'pemain_01', 'Pemain 01');
+```
 
 ## Prinsip desain berikutnya
 - Progres, XP, koin, inventori, dan reward tidak boleh dapat diubah langsung oleh pemain melalui browser.
@@ -40,6 +62,7 @@ File SQL yang disimpan di repository:
 - Tabel progres, wallet, inventory, quest, match, dan cache soal.
 - Backup/restore dan kebijakan retensi.
 - Uji akses lintas pengguna dan review RLS lanjutan.
-- Alur autentikasi dan provisioning akun pemain. Sebelum UI dibuat, tentukan mekanisme akun yang sesuai untuk pengguna usia sekolah serta peran admin/wali.
+- Provisioning akun admin yang aman, reset password terkelola, dan pengujian login nyata.
+- Panel admin dan peran admin/pemain.
 
 Lihat [Arsip Induk](PROJECT_MASTER.md), [Keamanan](SECURITY.md), dan [Keputusan](DECISIONS.md).

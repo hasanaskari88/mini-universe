@@ -3,7 +3,7 @@
 
 - Versi: 2.2
 - Diperbarui: 20 Desember 2026
-- Status: Homepage Grisan Universe, empat tema, dan animasi CSS ringan tersedia di main. Proyek Supabase khusus Grisan Universe aktif; migration profil awal dan RLS sudah diterapkan; helper Supabase SSR serta environment variables Vercel telah disiapkan. UI autentikasi dan provisioning akun pemain masih menunggu penetapan model akun yang aman untuk pengguna usia sekolah. Preview otomatis dinonaktifkan; SSO tetap aktif.
+- Status: Homepage Grisan Universe, empat tema, dan animasi CSS ringan tersedia di main. Proyek Supabase khusus Grisan Universe aktif; migration profil awal dan RLS sudah diterapkan; helper Supabase SSR serta environment variables Vercel telah disiapkan. Halaman login kode pemain dan profil dasar sudah dibuat menggunakan Supabase Auth; provisioning akun oleh admin dan uji login nyata masih menjadi pekerjaan berikutnya. Preview otomatis dinonaktifkan; SSO tetap aktif.
 - Repository: https://github.com/hasanaskari88/mini-universe
 
 > Dokumen ini adalah sumber rujukan utama proyek. Semua dokumen turunan wajib ditautkan di bagian indeks.
@@ -44,7 +44,7 @@ Pendekatan awal: **Modular Monolith**. Fondasi kode saat ini memakai Next.js App
 Account; Player Profile; Avatar; Learning; Game Engine; Battle Arena; Adventure World; Rewards; Inventory; Leaderboard; Social Interaction; Moderation; Admin.
 
 ## 7. Database dan rancangan data
-**Status implementasi:** proyek Supabase `grisan-universe` aktif di region Singapore, project ref `zkafqrtlobkelyaprncx`, PostgreSQL 17.12. Migration awal `20261220132757_create_game_profiles` telah diterapkan. Tabel `public.game_profiles` tersedia dengan RLS dan policy kepemilikan pengguna. Belum ada data pemain.
+**Status implementasi:** proyek Supabase `grisan-universe` aktif di region Singapore, project ref `zkafqrtlobkelyaprncx`, PostgreSQL 17.12. Migration awal `20261220132757_create_game_profiles` telah diterapkan. Tabel `public.game_profiles` tersedia dengan RLS dan policy kepemilikan pengguna. Belum ada data pemain; UI login dan profil dasar telah dibuat, tetapi belum ada akun uji/provisioning pemain.
 
 `game_profiles`, `player_settings`, `avatars`, `player_progress`, `player_wallets`, `wallet_transactions`, `game_items`, `player_inventory`, `player_rewards`, `question_packages`, `question_cache`, `question_sync_logs`, `game_rooms`, `matches`, `match_players`, `game_answers`, `quests`, `quest_progress`, `admin_settings`, `moderation_logs`.
 
@@ -57,10 +57,15 @@ mini-universe/
 ├── app/
 │   ├── components/
 │   │   └── theme-picker.tsx
+│   ├── login/
+│   │   ├── actions.ts
+│   │   └── page.tsx
+│   ├── profile/page.tsx
 │   ├── globals.css
 │   ├── layout.tsx
 │   └── page.tsx
 ├── src/
+│   ├── lib/auth/player-login.ts
 │   ├── lib/supabase/
 │   │   ├── client.ts
 │   │   ├── server.ts
@@ -78,7 +83,7 @@ mini-universe/
 ├── postcss.config.mjs
 └── tsconfig.json
 ```
-Helper Supabase SSR dan migration awal sudah dibuat. Struktur modul domain, UI autentikasi, integrasi CBT, dan fitur permainan akan berkembang secara bertahap.
+Helper Supabase SSR, halaman login kode pemain, halaman profil, dan migration awal sudah dibuat. Provisioning akun oleh admin, integrasi CBT, dan fitur permainan akan berkembang secara bertahap.
 
 ## 9. Alur sistem rencana
 **Pemain:** membuat akun Mini Universe → profil/avatar → lobby → memilih mode → bergabung room → menerima soal → server memvalidasi → server menghitung skor/reward → progres disimpan di database Mini Universe.
@@ -89,7 +94,7 @@ Helper Supabase SSR dan migration awal sudah dibuat. Struktur modul domain, UI a
 
 ## 10. Roadmap
 - Fase 0: perencanaan, audit CBT, arsitektur, keamanan, dokumentasi.
-- Fase 1: repository, Next.js, desain dasar, proyek Supabase terpisah, migration profil awal, helper SSR; UI autentikasi dan provisioning akun masih berjalan.
+- Fase 1: repository, Next.js, desain dasar, proyek Supabase terpisah, migration profil awal, helper SSR, UI login kode pemain, dan profil dasar selesai; provisioning akun admin dan uji login nyata masih berjalan.
 - Fase 2: profil, avatar, XP, level, koin, inventory.
 - Fase 3: API baca CBT, sinkronisasi, cache, validator server.
 - Fase 4: satu game edukatif dan reward.
@@ -137,4 +142,4 @@ Dokumen ini merupakan sumber rujukan utama seluruh pengembangan Mini Universe.
 
 
 ## 17. Database dan koneksi Supabase — 20 Desember 2026
-Proyek `grisan-universe` dibuat khusus untuk aplikasi Grisan Universe pada organisasi Heins14, region Singapore, project ref `zkafqrtlobkelyaprncx`. Proyek berstatus ACTIVE_HEALTHY dan memakai PostgreSQL 17.12. Migration `20261220132757_create_game_profiles` membuat tabel `public.game_profiles`; RLS aktif dan policy membatasi akses hanya ke profil pengguna yang terautentikasi. Pemeriksaan Security, Performance, dan Health tidak melaporkan temuan warning/critical. URL dan publishable key ditambahkan ke environment Vercel untuk Production dan Development; tidak ada secret key di repository. Alur login/registrasi belum diimplementasikan karena model akun pemain harus mempertimbangkan pengguna usia sekolah, privasi, dan pengelolaan oleh admin/wali. Rincian ada di [DATABASE](DATABASE.md), [SECURITY](SECURITY.md), [DEVELOPMENT_LOG](DEVELOPMENT_LOG.md), dan [CHANGELOG](CHANGELOG.md).
+Proyek `grisan-universe` dibuat khusus untuk aplikasi Grisan Universe pada organisasi Heins14, region Singapore, project ref `zkafqrtlobkelyaprncx`. Proyek berstatus ACTIVE_HEALTHY dan memakai PostgreSQL 17.12. Migration `20261220132757_create_game_profiles` membuat tabel `public.game_profiles`; RLS aktif dan policy membatasi akses hanya ke profil pengguna yang terautentikasi. Pemeriksaan Security, Performance, dan Health tidak melaporkan temuan warning/critical. URL dan publishable key ditambahkan ke environment Vercel untuk Production dan Development; tidak ada secret key di repository. UI login kode pemain dan profil dasar telah dibuat. Kode pemain dipetakan server-side ke identifier email internal domain `.invalid` agar siswa tidak perlu email pribadi; akun hanya dibuat oleh admin dan tidak ada pendaftaran mandiri. Provisioning akun dan uji login nyata belum selesai. Rincian ada di [DATABASE](DATABASE.md), [SECURITY](SECURITY.md), [DEVELOPMENT_LOG](DEVELOPMENT_LOG.md), dan [CHANGELOG](CHANGELOG.md).

@@ -308,3 +308,30 @@ Catatan kronologis sesi kerja. Setiap entri mencatat tujuan, perubahan, hasil ve
 - URL deployment: https://mini-universe-4kl6pmfvf-heins14-6684.vercel.app
 - Vercel SSO Protection tetap aktif; website belum menjadi peluncuran publik.
 - Preview otomatis tetap dinonaktifkan.
+
+
+## 20 Desember 2026 — Sesi 5: Fondasi login kode pemain dan profil
+
+**Tujuan:** membangun pintu masuk akun Grisan Universe tanpa meminta email pribadi siswa, tetap menggunakan Supabase Auth untuk password dan sesi.
+
+**Temuan teknis:** Supabase Auth password sign-in menerima email atau nomor telepon; tidak ada identifier username khusus pada alur password standar. Karena kebutuhan produk adalah kode pemain + password, dipilih pemetaan server-side deterministik dari kode pemain ke identifier internal `<kode>@players.grisan.invalid`. Domain `.invalid` tidak ditujukan untuk menerima email. Keputusan dicatat pada ADR-017.
+
+**Perubahan kode:**
+- Menambahkan helper normalisasi kode pemain dan pemetaan identifier Auth di `src/lib/auth/player-login.ts`.
+- Menambahkan Server Action login dan logout pada `app/login/actions.ts`.
+- Menambahkan halaman login `app/login/page.tsx` dengan kode pemain + password; tidak ada pendaftaran mandiri.
+- Menambahkan halaman profil `app/profile/page.tsx` yang memverifikasi claims dan membaca profil hanya milik pengguna login.
+- Menghubungkan tombol masuk homepage ke `/login`.
+- Menambahkan gaya responsif halaman login/profil pada `app/globals.css`.
+
+**Keamanan dan batasan:**
+- Password tetap diverifikasi Supabase Auth; tidak disimpan pada tabel profil.
+- Browser tidak mengetahui service-role key dan tidak ada service-role key yang ditambahkan.
+- Pesan login gagal bersifat generik.
+- Akun harus dibuat dan dikonfirmasi oleh admin/pengelola. Panel provisioning dan reset password belum dibuat.
+- Belum ada akun uji, sehingga login nyata belum diverifikasi.
+- Tidak ada perubahan ke database CBT atau repository CBT.
+
+**Verifikasi yang harus dilakukan:** GitHub Actions typecheck dan production build; deployment Vercel READY; setelah itu buat satu akun uji melalui Supabase Dashboard dan uji login/logout serta RLS.
+
+**Langkah berikutnya:** selesaikan CI/deployment, lalu provisioning akun uji dan verifikasi alur login.

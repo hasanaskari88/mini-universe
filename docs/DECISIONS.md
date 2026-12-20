@@ -82,3 +82,10 @@ Lihat [Arsip Induk](PROJECT_MASTER.md) untuk ringkasan dan indeks dokumentasi.
 **Keputusan:** Proyek Supabase baru khusus Grisan Universe dibuat di organisasi Heins14. Database CBT sumber tidak dipakai ulang dan tidak diubah. Migration awal hanya membuat tabel `game_profiles` dengan RLS kepemilikan.
 **Alasan:** Memastikan isolasi data dan menghindari risiko terhadap database CBT yang sudah disempurnakan.
 **Batasan:** UI autentikasi dan provisioning akun pemain belum dibuat. Model akun harus mempertimbangkan pengguna usia sekolah, privasi, dan pengelolaan oleh admin/wali.
+
+
+## ADR-017 — Login kode pemain tanpa email pribadi
+**Status:** Dipilih untuk fondasi akun, 20 Desember 2026.
+**Keputusan:** Pemain memasukkan kode pemain dan password. Server mengubah kode tersebut menjadi identifier Auth internal deterministik `<kode>@players.grisan.invalid`, lalu menggunakan Supabase Auth untuk memverifikasi password dan mengelola sesi. Kolom `game_profiles.username` menjadi kode pemain. Pendaftaran mandiri tidak disediakan; akun dibuat oleh pengelola.
+**Alasan:** Supabase Auth password sign-in mendukung email atau nomor telepon, bukan username khusus. Identifier internal memungkinkan pengalaman kode pemain tanpa mengumpulkan email pribadi siswa, sementara password tetap ditangani Supabase Auth.
+**Batasan:** identifier internal tidak menerima email; akun harus diprovisikan/ditandai confirmed oleh pengelola. Panel provisioning, reset password, dan uji akun nyata belum tersedia. Jangan menganggap UI login sudah membuktikan alur akun siap produksi.
