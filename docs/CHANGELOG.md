@@ -232,3 +232,18 @@ Ringkasan perubahan proyek yang terlihat oleh pengembang/pengguna. Detail teknis
 ### Verification
 - Supabase Edge Function versi 2 aktif dengan JWT verification tetap aktif.
 - CI, deployment Vercel, dan uji login/print browser masih menunggu.
+
+
+## [0.9.1-admin-bulk-players] — 2026-12-21
+### Fixed
+- Memperbaiki pembacaan token Authorization di Edge Function: token dipotong dengan pemeriksaan awalan Bearer yang eksplisit, bukan regex yang sebelumnya mempertahankan teks "Bearer " sehingga validasi Auth gagal.
+### Added
+- Formulir input massal hingga 100 pemain dengan format satu baris: kode_pemain | Nama Lengkap.
+- Pembuatan akun berjalan per baris; kode duplikat atau baris tidak valid dilaporkan tanpa membatalkan baris lain.
+- Kartu login hasil bulk dapat dicetak sekaligus pada lembar A4 dan disalin dalam satu tindakan.
+- Daftar pemain dilengkapi pencarian dan pemilihan akun untuk reset password.
+### Security
+- Token pengguna tetap diverifikasi dengan Supabase Auth; role admin tetap diperiksa dari tabel game_profiles pada setiap permintaan.
+- Password acak tetap hanya dikembalikan satu kali dan tidak disimpan di database atau arsip.
+### Verification
+- Edge Function versi 3 berhasil dideploy dan berstatus ACTIVE; pengujian browser/CI masih perlu diverifikasi.
