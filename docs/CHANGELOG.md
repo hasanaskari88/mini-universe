@@ -28,3 +28,9 @@ Ringkasan perubahan proyek yang terlihat oleh pengembang/pengguna. Detail teknis
 - Menambahkan catatan keputusan awal, roadmap, arsitektur konseptual, database konseptual, keamanan, API, pengujian, dan masalah terbuka.
 - Mencatat repository tetap Public untuk saat ini.
 - Belum ada migrasi database atau fitur permainan.
+
+
+## [Unreleased] — 20 Desember 2026
+### Changed
+- Penyegaran homepage pada branch `preview/initial` dengan tema ceria dan ramah anak, ilustrasi dunia berbasis CSS, palet pastel, kartu fitur berwarna, dan penyesuaian responsif.
+- Arah visual awal didokumentasikan di Arsip Induk.
