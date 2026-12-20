@@ -9,7 +9,7 @@ Deno.serve(async(req:Request)=>{
  const url=Deno.env.get("SUPABASE_URL"), anon=Deno.env.get("SUPABASE_ANON_KEY"), service=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY"), header=req.headers.get("Authorization");
  if(!url||!anon||!service||!header) return reply({error:"Konfigurasi layanan belum lengkap."},500);
  const auth=createClient(url,anon,{auth:{persistSession:false}});
- const {data:userData,error:userError}=await auth.auth.getUser(header.replace(/^Bearer\\s+/i,""));
+ const {data:userData,error:userError}=await auth.auth.getUser((header.startsWith("Bearer ")?header.slice(7):header));
  if(userError||!userData.user) return reply({error:"Sesi login tidak valid."},401);
  const admin=createClient(url,service,{auth:{persistSession:false}});
  const {data:profile,error:profileError}=await admin.from("game_profiles").select("role").eq("id",userData.user.id).maybeSingle();
