@@ -1,0 +1,112 @@
+# ARSIP INDUK PROYEK MINI UNIVERSE
+## Educational Multiplayer World
+
+- Versi: 1.1
+- Diperbarui: 20 Desember 2026
+- Status: Fondasi dokumentasi dimulai; implementasi aplikasi belum dimulai.
+- Repository: https://github.com/hasanaskari88/mini-universe
+
+> Dokumen ini adalah sumber rujukan utama proyek. Semua dokumen turunan wajib ditautkan di bagian indeks.
+
+## 1. Identitas dan tujuan
+Mini Universe adalah website permainan edukatif berbasis dunia virtual 3D. Pembelajaran, latihan soal, eksplorasi, misi, dan interaksi pemain menjadi bagian dari pengalaman bermain. Mini Universe berdiri sendiri, bukan pengganti atau modifikasi website CBT sumber.
+
+## 2. Visi fitur
+Akun dan profil pemain; avatar; lobby dan dunia virtual 3D; Battle Arena 1 lawan 1 atau tim dengan tantangan soal; Adventure World; XP, level, koin, lencana, inventory, item, leaderboard; emote dan chat dengan moderasi; panel admin.
+
+Target awal pengujian adalah 20–100 pemain bersamaan. Ini target uji beban, bukan jaminan kapasitas sebelum pengujian.
+
+## 3. Batas integrasi CBT
+Repository CBT sumber: https://github.com/hasanaskari88/tka-platform
+
+- CBT hanya menjadi sumber bank soal melalui API baca khusus.
+- Repository, aplikasi, autentikasi, dan database Mini Universe terpisah.
+- Tidak menulis aktivitas permainan ke database CBT.
+- Password CBT tidak disalin ke Mini Universe.
+- Soal disinkronkan secara terkontrol ke cache Mini Universe.
+- Kunci jawaban tidak dikirim ke browser.
+- Validasi jawaban, skor, XP, dan reward dilakukan di server Mini Universe.
+- Beban akses CBT dibatasi; hindari polling terus-menerus dan retry tanpa batas.
+
+Alur: CBT → API baca khusus → sinkronisasi terkontrol → cache soal Mini Universe → server permainan.
+
+## 4. Temuan audit awal CBT
+Data audit yang telah dilaporkan: 13 paket, 472 soal; 10 paket terbit dan 3 belum terbit. Jenis: multiple choice 351, complex multiple choice 63, true/false matrix 51, maze game 5, essay 2.
+
+Catatan terbuka: struktur `correct_answers` perlu diperiksa; sebagian soal matriks belum memiliki properti `correct_val`; makna `correct_option` pada essay dan maze perlu ditelusuri; validator tiap jenis soal harus dipahami sebelum implementasi. Temuan ini berasal dari audit terdahulu yang dilaporkan, bukan pemeriksaan ulang pada sesi dokumentasi ini.
+
+## 5. Arsitektur dan teknologi
+Pendekatan awal: **Modular Monolith**. Teknologi rencana: Next.js, React, TypeScript, Tailwind CSS, Three.js / React Three Fiber, Supabase PostgreSQL dan Auth, Vercel, API baca CBT, Cloudflare Workers dan Durable Objects untuk realtime pada fase lanjutan, serta Cloudflare R2 bila aset memerlukannya. Layanan tambahan hanya dipasang bila ada kebutuhan terukur; kuota dan biaya diverifikasi sebelum dipakai.
+
+## 6. Modul utama
+Account; Player Profile; Avatar; Learning; Game Engine; Battle Arena; Adventure World; Rewards; Inventory; Leaderboard; Social Interaction; Moderation; Admin.
+
+## 7. Rancangan database awal
+`game_profiles`, `player_settings`, `avatars`, `player_progress`, `player_wallets`, `wallet_transactions`, `game_items`, `player_inventory`, `player_rewards`, `question_packages`, `question_cache`, `question_sync_logs`, `game_rooms`, `matches`, `match_players`, `game_answers`, `quests`, `quest_progress`, `admin_settings`, `moderation_logs`.
+
+Belum ada tabel Mini Universe yang dibuat. Struktur final harus melalui desain, review keamanan, dan migration.
+
+## 8. Struktur folder rencana
+```text
+mini-universe/
+├── app/ (public, auth, player, game, admin)
+├── src/
+│   ├── modules/
+│   ├── components/
+│   ├── services/
+│   ├── integrations/cbt/
+│   ├── config/
+│   ├── types/
+│   └── lib/
+├── public/ (images, models, animations, sounds)
+├── supabase/ (migrations, seed)
+├── tests/
+├── docs/
+├── .env.example
+├── package.json
+└── README.md
+```
+Ini rancangan, bukan struktur implementasi yang sudah tersedia.
+
+## 9. Alur sistem rencana
+**Pemain:** membuat akun Mini Universe → profil/avatar → lobby → memilih mode → bergabung room → menerima soal → server memvalidasi → server menghitung skor/reward → progres disimpan di database Mini Universe.
+
+**Sinkronisasi soal:** admin/proses terjadwal memulai sinkronisasi → server mengakses API CBT dengan hak baca terbatas → data divalidasi dan dinormalisasi → cache diperbarui → log dicatat. Kunci jawaban hanya tersedia di server.
+
+**Multiplayer:** pemain masuk room → layanan realtime mengelola room dan giliran → event permainan divalidasi → hasil dikirim ke backend → progres/reward disimpan secara konsisten.
+
+## 10. Roadmap
+- Fase 0: perencanaan, audit CBT, arsitektur, keamanan, dokumentasi.
+- Fase 1: repository, Next.js, desain dasar, Supabase terpisah, autentikasi.
+- Fase 2: profil, avatar, XP, level, koin, inventory.
+- Fase 3: API baca CBT, sinkronisasi, cache, validator server.
+- Fase 4: satu game edukatif dan reward.
+- Fase 5: room realtime, Battle Arena, load test 20–100 pemain.
+- Fase 6: Adventure World, event, leaderboard, sosial, moderasi, mode tambahan.
+
+## 11. Indeks dokumentasi
+| Dokumen | Tautan | Fungsi |
+|---|---|---|
+| README | [README](../README.md) | Pintu masuk repository |
+| Arsip Induk | [PROJECT_MASTER](PROJECT_MASTER.md) | Rujukan utama |
+| Keputusan | [DECISIONS](DECISIONS.md) | Keputusan dan alasan |
+| Log Pengembangan | [DEVELOPMENT_LOG](DEVELOPMENT_LOG.md) | Riwayat sesi |
+| Catatan Perubahan | [CHANGELOG](CHANGELOG.md) | Ringkasan perubahan |
+| Arsitektur | [ARCHITECTURE](ARCHITECTURE.md) | Komponen dan alur |
+| Database | [DATABASE](DATABASE.md) | Rancangan data |
+| API | [API](API.md) | Kontrak integrasi |
+| Keamanan | [SECURITY](SECURITY.md) | Perlindungan data |
+| Pengujian | [TESTING](TESTING.md) | Strategi uji |
+| Roadmap | [ROADMAP](ROADMAP.md) | Tahapan kerja |
+| Masalah | [KNOWN_ISSUES](KNOWN_ISSUES.md) | Isu terbuka |
+
+## 12. Keputusan utama
+ADR-001: Mini Universe terpisah dari CBT. ADR-002: database terpisah. ADR-003: CBT hanya sumber soal via akses baca. ADR-004: validasi jawaban dan reward di server. ADR-005: Modular Monolith. ADR-006: Next.js dan TypeScript. ADR-007: Supabase kandidat database utama. ADR-008: realtime ditambahkan pada fase khusus. ADR-009: bertahap dan memperhatikan biaya. ADR-010: dokumentasi bersama kode di GitHub. ADR-011: lingkup dijaga dan perubahan dicatat. ADR-012: repository tetap Public untuk saat ini; dapat ditinjau ulang.
+
+Lihat [DECISIONS.md](DECISIONS.md) untuk alasan dan status.
+
+## 13. Aturan pengembangan
+Setiap sesi: baca arsip dan status; pilih satu pekerjaan; implementasikan; uji; catat file, alasan, hasil, dan kendala; perbarui dokumen; tautkan dokumen baru di indeks; tentukan satu langkah berikutnya. Keputusan lama tidak dihapus, tetapi ditandai direvisi/digantikan beserta alasan. Ide baru masuk daftar rencana dan tidak otomatis mengubah pekerjaan aktif.
+
+---
+Dokumen ini merupakan sumber rujukan utama seluruh pengembangan Mini Universe.
