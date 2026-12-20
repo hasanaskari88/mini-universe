@@ -1,9 +1,9 @@
 # ARSIP INDUK PROYEK MINI UNIVERSE
 ## Educational Multiplayer World
 
-- Versi: 2.4
+- Versi: 2.5
 - Diperbarui: 20 Desember 2026
-- Status: Homepage Grisan Universe, empat tema, dan animasi CSS ringan tersedia di main. Proyek Supabase khusus Grisan Universe aktif; migration profil awal dan RLS sudah diterapkan; helper Supabase SSR serta environment variables Vercel telah disiapkan. Halaman login kode pemain dan profil dasar sudah dibuat menggunakan Supabase Auth; RLS profil sudah dikunci read-only untuk pemain; role `player/admin` tersedia; halaman `/admin` dilindungi pemeriksaan role server-side. Pembuatan akun pengelola pertama dan uji login nyata masih menjadi langkah berikutnya. Preview otomatis dinonaktifkan; SSO tetap aktif.
+- Status: Homepage Grisan Universe, empat tema, dan animasi CSS ringan tersedia di main. Proyek Supabase khusus Grisan Universe aktif; migration profil awal dan RLS sudah diterapkan; helper Supabase SSR serta environment variables Vercel telah disiapkan. Halaman login kode pemain dan profil dasar sudah dibuat menggunakan Supabase Auth; RLS profil sudah dikunci read-only untuk pemain; role `player/admin` tersedia; halaman `/admin` dilindungi pemeriksaan role server-side. TypeScript dan production build untuk role admin sudah lulus pada CI #64; deployment Production terbaru READY. Pembuatan akun pengelola pertama dan uji login nyata masih menjadi langkah berikutnya. Preview otomatis dinonaktifkan; SSO tetap aktif.
 - Repository: https://github.com/hasanaskari88/mini-universe
 
 > Dokumen ini adalah sumber rujukan utama proyek. Semua dokumen turunan wajib ditautkan di bagian indeks.

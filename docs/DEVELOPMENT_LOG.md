@@ -392,3 +392,15 @@ Catatan kronologis sesi kerja. Setiap entri mencatat tujuan, perubahan, hasil ve
 - Deployment pertama untuk commit `315831a0c50cf58e39dc2da6c618b932164bfee9` gagal saat TypeScript karena file `src/types/database.ts` belum memuat kolom `role` yang baru ditambahkan ke Supabase.
 - Skema database sudah benar; akar masalah adalah tipe aplikasi yang tertinggal.
 - Tipe TypeScript kini diambil ulang dari skema Supabase aktif. Commit perbaikan harus menjalani CI dan deployment ulang sebelum dinyatakan berhasil.
+
+
+**Verifikasi akhir sesi 6 — 20 Desember 2026:**
+- Commit awal role admin `315831a0c50cf58e39dc2da6c618b932164bfee9` gagal build karena tipe TypeScript belum disinkronkan dengan kolom role. Temuan diperbaiki dengan mengambil ulang tipe langsung dari skema Supabase.
+- Commit perbaikan: `e9c79463f87aec85f2206b10b11f27f76fcb96b0`.
+- GitHub Actions run #64 (`50635526988`) **success**: TypeScript check dan production build lulus.
+- Deployment Vercel Production `dpl_5S6oPY9oLNtou6xYLNqtUQDaeGrg` **READY** untuk branch main.
+- Query verifikasi: `game_profiles` masih kosong (0 profil, 0 admin, 0 player); belum ada pengguna dibuat.
+- Environment variables Vercel `NEXT_PUBLIC_SUPABASE_URL` dan `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` diverifikasi ada untuk Production dan Development. Tidak ada secret key yang dibaca atau dimasukkan ke browser.
+- Satu commit role pertama sempat gagal build; ini sudah diperbaiki sebelum sesi dinyatakan lulus. Tidak ada perubahan pada repository/database CBT.
+
+**Langkah berikutnya yang diperlukan dari pemilik proyek:** buat satu Auth user pengelola dan baris profil role admin mengikuti `docs/ADMIN_BOOTSTRAP.md`. Jangan kirim password, token, atau secret melalui chat. Setelah langkah itu, uji login dan halaman `/admin`; panel CRUD siswa belum dibuat.

@@ -139,5 +139,8 @@ Ringkasan perubahan proyek yang terlihat oleh pengembang/pengguna. Detail teknis
 - Panduan bootstrap akun pengelola pertama.
 ### Security
 - Hak tulis profil tetap dicabut dari anon/authenticated; role tidak dapat diubah oleh pemain.
+### Verification
+- GitHub Actions run #64 sukses untuk TypeScript dan production build setelah tipe database digenerasi ulang.
+- Deployment Vercel Production `dpl_5S6oPY9oLNtou6xYLNqtUQDaeGrg` berstatus READY.
 ### Pending
 - Bootstrap akun admin pertama, verifikasi login nyata, dan Edge Function terproteksi untuk provisioning/reset akun pemain.
