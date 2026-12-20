@@ -1,3 +1,11 @@
+## [0.9.1-admin-build-fix] — 2026-12-21
+### Fixed
+- Mengecualikan `supabase/functions` dari TypeScript check Next.js karena file Edge Function menggunakan runtime Deno dan di-typecheck oleh toolchain Supabase.
+- Mempertahankan kode Edge Function dan deployment Supabase; hanya cakupan pemeriksaan TypeScript aplikasi yang diperbaiki.
+### Pending verification
+- CI dan deployment Production setelah perbaikan.
+- Uji browser untuk halaman `/admin`, pembuatan akun, kartu login, reset password, dan akses role non-admin.
+
 ## [0.8.0-admin-player-management] — 2026-12-21
 ### Added
 - Panel `/admin` kini menampilkan daftar pemain, formulir pembuatan akun, dan pengaturan ulang password.
