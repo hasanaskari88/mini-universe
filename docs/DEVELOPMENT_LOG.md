@@ -169,3 +169,25 @@ Catatan kronologis sesi kerja. Setiap entri mencatat tujuan, perubahan, hasil ve
 **Status verifikasi:** perubahan telah dikirim ke branch Preview. Pemeriksaan build dan tampilan akhir belum selesai; tidak menyatakan siap sebelum status deployment dan halaman diperiksa.
 
 **Langkah berikutnya:** periksa deployment Preview, lalu tentukan aplikasi animasi yang dimaksud sebelum memilih format integrasi.
+
+
+## 20 Desember 2026 — Sesi 6: Konfirmasi Rive untuk animasi
+
+**Konfirmasi pengguna:** aplikasi animasi yang dimaksud adalah **Rive** (https://rive.app).
+
+**Hasil penelusuran dokumentasi resmi:**
+- Rive menyediakan runtime web dan React untuk memuat file animasi .riv.
+- State Machine memungkinkan animasi merespons input seperti boolean, angka, dan trigger; ini cocok untuk menghubungkan animasi karakter/UI dengan event permainan.
+- Runtime Rive bersifat open-source MIT dan tidak mengenakan runtime fee/royalti menurut informasi resmi yang diperiksa.
+- Paket Free mengizinkan ekspor runtime, tetapi hasil ekspor menampilkan splash screen Rive. Ketentuan plan perlu diperiksa kembali saat akan menerbitkan aset.
+
+**Rencana penggunaan di Grisan Universe:**
+- Kandidat awal: karakter maskot/pendamping, ekspresi karakter, tombol/interaksi UI, feedback benar/salah, dan animasi reward.
+- Rive melengkapi ilustrasi CSS dan rencana dunia 3D; tidak menggantikan engine 3D atau sistem multiplayer.
+- Aset .riv akan diletakkan pada folder aset khusus setelah tersedia dan ditinjau.
+- Integrasi React harus diuji terhadap versi React/Next.js yang digunakan sebelum memilih paket runtime final.
+- Tidak memasukkan animasi ke semua komponen sekaligus; mulai dari satu komponen kecil, ukur ukuran aset dan performa, lalu evaluasi.
+
+**Status:** aplikasi telah dikonfirmasi, tetapi belum ada file .riv, paket runtime, atau kode integrasi yang ditambahkan. Belum ada perubahan deployment pada sesi ini.
+
+**Langkah berikutnya:** pengguna dapat menyiapkan atau memilih satu animasi Rive pertama untuk maskot/karakter. Setelah file .riv tersedia, lakukan uji integrasi kecil pada branch Preview dan catat hasilnya.
