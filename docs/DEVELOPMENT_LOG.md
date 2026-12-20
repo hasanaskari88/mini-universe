@@ -519,3 +519,12 @@ Catatan kronologis sesi kerja. Setiap entri mencatat tujuan, perubahan, hasil ve
 **Kredensial cetak:** alur kartu login sudah tersedia di komponen admin. Password acak hanya dikembalikan satu kali saat create/reset; tidak disimpan ke tabel atau arsip. Reset password menerbitkan kartu pengganti.
 
 **Verifikasi:** perubahan konfigurasi dikirim ke branch `main`. CI dan deployment Production baru harus lulus sebelum halaman dinyatakan siap. Pengujian browser dan printer tetap belum dilakukan.
+
+
+## 21 Desember 2026 — Verifikasi build dan deployment panel admin
+
+- GitHub Actions run `50696165769`: seluruh langkah sukses, termasuk TypeScript check dan production build.
+- Deployment Vercel Production commit `b366e7e487e16640ac51d94023abbe0f74261d6e`: status READY; alias Production aktif.
+- Halaman admin berada pada route `/admin`; komponen menyediakan pembuatan pemain, daftar, reset password, dan kartu login A6 siap cetak.
+- Belum dilakukan pengujian browser menggunakan sesi admin pengguna. Tidak membuat akun pemain uji tanpa konfirmasi pengguna.
+- Langkah berikutnya: pengelola membuka `/admin`, membuat satu akun uji, mencetak kartu, lalu memeriksa login dan pembatasan role.
