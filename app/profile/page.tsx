@@ -5,7 +5,7 @@ import { logoutPlayer } from "../login/actions";
 
 export default async function PlayerProfilePage() {
   const supabase = await createClient();
-  const { data: { claims } } = await supabase.auth.getClaims();
+  const { data: claims } = await supabase.auth.getClaims();
 
   if (!claims || typeof claims.sub !== "string") {
     redirect("/login");

@@ -335,3 +335,9 @@ Catatan kronologis sesi kerja. Setiap entri mencatat tujuan, perubahan, hasil ve
 **Verifikasi yang harus dilakukan:** GitHub Actions typecheck dan production build; deployment Vercel READY; setelah itu buat satu akun uji melalui Supabase Dashboard dan uji login/logout serta RLS.
 
 **Langkah berikutnya:** selesaikan CI/deployment, lalu provisioning akun uji dan verifikasi alur login.
+
+
+**Catatan perbaikan CI — 20 Desember 2026:**
+- GitHub Actions run #58 menemukan satu kesalahan tipe pada pembacaan hasil `supabase.auth.getClaims()` di halaman profil.
+- Bentuk respons diperbaiki agar membaca `data` langsung sebagai claims, sesuai tipe aktual SDK.
+- Perbaikan dicatat pada commit berikutnya dan harus diverifikasi ulang melalui TypeScript check serta production build.
