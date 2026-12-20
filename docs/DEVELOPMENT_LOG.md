@@ -151,3 +151,21 @@ Catatan kronologis sesi kerja. Setiap entri mencatat tujuan, perubahan, hasil ve
 **Batasan:** belum menambahkan model 3D, animasi kompleks, autentikasi, atau fitur permainan aktif. Ilustrasi saat ini merupakan dekorasi CSS ringan untuk tahap desain awal.
 
 **Langkah berikutnya:** tunggu deployment Preview selesai, periksa tampilan desktop dan ponsel, lalu kumpulkan umpan balik sebelum mengembangkan komponen UI berikutnya.
+
+
+## 20 Desember 2026 — Sesi 5: Rebranding Grisan Universe dan fondasi multi-tema
+
+**Permintaan pengguna:** mengganti nama tampilan menjadi Grisan Universe, mendukung beberapa tema, dan mempertimbangkan animasi dari aplikasi yang akan dikonfirmasi.
+
+**Perubahan pada branch `preview/initial`:**
+- Mengganti branding antarmuka dan metadata halaman menjadi **Grisan Universe**; nama repository GitHub tetap `mini-universe` untuk menjaga identitas teknis dan integrasi yang sudah berjalan.
+- Menambahkan pemilih tema interaktif: Candy, Space, Jungle, dan Ocean.
+- Menambahkan komponen `app/components/theme-picker.tsx` dan token/palet tema pada `app/globals.css`.
+- Tema dapat diganti saat halaman digunakan. Persistensi pilihan ke profil atau penyimpanan browser belum diterapkan.
+- Animasi eksternal belum diintegrasikan; aplikasi sumber, jenis animasi, format ekspor, dan ketentuan lisensinya masih perlu dikonfirmasi.
+
+**Berkas kode:** `app/page.tsx`, `app/layout.tsx`, `app/components/theme-picker.tsx`, `app/globals.css`.
+
+**Status verifikasi:** perubahan telah dikirim ke branch Preview. Pemeriksaan build dan tampilan akhir belum selesai; tidak menyatakan siap sebelum status deployment dan halaman diperiksa.
+
+**Langkah berikutnya:** periksa deployment Preview, lalu tentukan aplikasi animasi yang dimaksud sebelum memilih format integrasi.
