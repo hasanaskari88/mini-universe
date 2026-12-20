@@ -1,5 +1,11 @@
 # Catatan Perubahan
 
+## [0.1.3-preview-safety] — 2026-12-20
+- Menambahkan `vercel.json` untuk menonaktifkan deployment otomatis dari branch `main`.
+- Mengaktifkan Vercel SSO Protection untuk semua target deployment.
+- Mencatat dan membatasi deployment Production yang sempat dipicu oleh sinkronisasi Git; tidak ada persetujuan peluncuran publik.
+
+
 Ringkasan perubahan proyek yang terlihat oleh pengembang/pengguna. Detail teknis sesi dicatat di [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md).
 
 ## [0.1.2-preview-setup] — 2026-12-20
