@@ -528,3 +528,19 @@ Catatan kronologis sesi kerja. Setiap entri mencatat tujuan, perubahan, hasil ve
 - Halaman admin berada pada route `/admin`; komponen menyediakan pembuatan pemain, daftar, reset password, dan kartu login A6 siap cetak.
 - Belum dilakukan pengujian browser menggunakan sesi admin pengguna. Tidak membuat akun pemain uji tanpa konfirmasi pengguna.
 - Langkah berikutnya: pengelola membuka `/admin`, membuat satu akun uji, mencetak kartu, lalu memeriksa login dan pembatasan role.
+
+
+## 21 Desember 2026 — Perbaikan daftar pemain dan input massal
+
+**Keluhan pengguna:** daftar pemain pada panel admin tidak dapat dimuat. Pengguna juga meminta alur yang lebih sederhana, input beberapa pemain sekaligus, dan cetak kartu.
+
+**Diagnosis:** log Edge Function menunjukkan request admin sampai ke fungsi dengan sesi Auth, tetapi fungsi mengembalikan 401 saat memvalidasi token. Pemeriksaan source menemukan ekstraksi token memakai regex dengan escape ganda sehingga awalan `Bearer ` tidak terhapus. Fungsi kemudian mengirim seluruh header sebagai token kepada `auth.getUser`.
+
+**Perbaikan:**
+- Mengganti ekstraksi token dengan pemeriksaan awalan `Bearer ` dan pemotongan tujuh karakter secara eksplisit.
+- Mempertahankan JWT verification gateway dan pemeriksaan role admin di database.
+- Menambahkan aksi `bulk-create` maksimal 100 pemain per request; hasil sukses dan gagal dilaporkan per baris.
+- Menyederhanakan panel menjadi input massal, daftar yang dapat dicari, reset password, serta kartu login multi-cetak.
+- Layout cetak menggunakan lembar A4 dua kolom; password tetap hanya tampil satu kali saat dibuat/direset.
+
+**Verifikasi:** Edge Function versi 3 berstatus ACTIVE. Commit aplikasi dibuat pada branch `main`; CI dan deployment Production perlu dipantau. Belum membuat akun uji tanpa persetujuan pengguna.
