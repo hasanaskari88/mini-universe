@@ -1,9 +1,9 @@
 # ARSIP INDUK PROYEK MINI UNIVERSE
 ## Educational Multiplayer World
 
-- Versi: 2.6
+- Versi: 2.7
 - Diperbarui: 20 Desember 2026
-- Status: Homepage Grisan Universe, empat tema, dan animasi CSS ringan tersedia di main. Proyek Supabase khusus Grisan Universe aktif; migration profil awal dan RLS sudah diterapkan; helper Supabase SSR serta environment variables Vercel telah disiapkan. Halaman login kode pemain dan profil dasar sudah dibuat menggunakan Supabase Auth; RLS profil sudah dikunci read-only untuk pemain; role `player/admin` tersedia; halaman `/admin` dilindungi pemeriksaan role server-side. TypeScript dan production build untuk role admin sudah lulus pada CI #64; deployment Production terbaru READY. Akun pengelola pertama sudah dibuat dan profil admin terverifikasi di database; uji login/logout dan akses panel melalui browser masih menjadi langkah berikutnya. Preview otomatis dinonaktifkan; SSO tetap aktif.
+- Status: Homepage Grisan Universe, empat tema, animasi CSS ringan, dan demo permainan mode tamu tanpa login tersedia di main. Proyek Supabase khusus Grisan Universe aktif; migration profil awal dan RLS sudah diterapkan; helper Supabase SSR serta environment variables Vercel telah disiapkan. Halaman login kode pemain dan profil dasar sudah dibuat menggunakan Supabase Auth; RLS profil sudah dikunci read-only untuk pemain; role `player/admin` tersedia; halaman `/admin` dilindungi pemeriksaan role server-side. TypeScript dan production build untuk role admin sudah lulus pada CI #64; deployment Production terbaru READY. Akun pengelola pertama sudah dibuat dan profil admin terverifikasi di database; uji login/logout dan akses panel melalui browser masih menjadi langkah berikutnya. Preview otomatis dinonaktifkan; SSO tetap aktif.
 - Repository: https://github.com/hasanaskari88/mini-universe
 
 > Dokumen ini adalah sumber rujukan utama proyek. Semua dokumen turunan wajib ditautkan di bagian indeks.
@@ -163,3 +163,13 @@ Verifikasi SQL: authenticated SELECT=true, INSERT=false, UPDATE=false; anon SELE
 Migration `20261220140753_add_player_roles` menambahkan `game_profiles.role` dengan nilai terbatas `player` atau `admin`, default `player`. Hak tulis tabel tetap dicabut dari role anon dan authenticated; pemain tidak dapat menaikkan perannya sendiri. Route `/admin` memverifikasi session claims dan membaca role profil milik pengguna dari server. Profil admin menampilkan tautan ke panel. Panel saat ini adalah fondasi terproteksi, belum menyediakan CRUD akun.
 
 Panduan pembuatan pengelola pertama ada di [ADMIN_BOOTSTRAP.md](ADMIN_BOOTSTRAP.md). Akun Auth internal `admin@players.grisan.invalid` sudah dibuat dengan email terkonfirmasi dan profil `username=admin`, `role=admin`, `avatar_key=explorer-01` berhasil dipasangkan. Password dan UUID tidak dicatat di arsip. Login/logout dan akses panel tetap harus diuji melalui browser.
+
+
+## Pembaruan 20 Desember 2026 — Mode tamu untuk prototipe
+
+- Pengguna menyetujui penyederhanaan tahap awal: pengunjung dapat mencoba permainan tanpa membuat akun atau memasukkan password.
+- Homepage kini mengarahkan tombol utama ke `/play`; halaman login tetap tersedia sebagai jalur akun pemain, tetapi bukan syarat mencoba demo.
+- `/play` berisi demo kuis singkat tiga pertanyaan dengan umpan balik dan skor langsung. Skor belum disimpan dan soal merupakan konten demo, bukan bank soal CBT.
+- `/admin` tetap mewajibkan autentikasi dan pemeriksaan role admin di server. Tidak ada akses admin tanpa password.
+- Vercel SSO Protection tetap aktif; mode tamu pada aplikasi tidak dengan sendirinya membuat deployment dapat diakses publik.
+- Tidak ada perubahan database Supabase maupun repository/database CBT.
