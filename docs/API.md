@@ -34,3 +34,10 @@ Lihat [Arsip Induk](PROJECT_MASTER.md) dan [Keamanan](SECURITY.md).
 - JWT diverifikasi di gateway dan token diverifikasi ulang. Role admin diperiksa di database pada setiap request.
 - Service-role key hanya digunakan pada runtime Edge Function, tidak pernah dikirim ke browser.
 - Pendaftaran mandiri tetap tertutup; tidak ada aksi membuat admin atau mengubah role.
+
+
+## Kartu login pemain (pembaruan 21 Desember 2026)
+- Aksi create dan reset-password kini membuat password sementara acak di Edge Function dan mengembalikan kredensial satu kali kepada admin yang terautentikasi.
+- Password tidak disimpan di tabel profil, tidak dicatat, dan tidak dapat diambil kembali setelah respons/halaman ditutup.
+- UI admin menampilkan kartu login yang dapat dicetak. Reset password menerbitkan password baru sehingga kartu sebelumnya tidak berlaku.
+- Admin harus menyerahkan kartu secara pribadi; jangan menyimpan hasil kredensial dalam arsip atau log.
