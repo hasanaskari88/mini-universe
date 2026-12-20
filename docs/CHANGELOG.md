@@ -68,4 +68,4 @@ Ringkasan perubahan proyek yang terlihat oleh pengembang/pengguna. Detail teknis
 - Memperluas GitHub Actions agar branch `preview/**` ikut menjalani typecheck dan production build.
 ### Notes
 - Belum menambahkan dependensi animasi eksternal; Lottie tetap menunggu aset/kebutuhan pertama.
-- Verifikasi CI dan deployment Preview untuk commit ini masih berjalan.
+- GitHub Actions run #40 sukses (typecheck dan production build); deployment Vercel terbaru berstatus READY pada target Preview. Pemeriksaan visual manual masih diperlukan.
