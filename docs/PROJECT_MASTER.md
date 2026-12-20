@@ -1,7 +1,7 @@
 # ARSIP INDUK PROYEK MINI UNIVERSE
 ## Educational Multiplayer World
 
-- Versi: 1.6
+- Versi: 1.7
 - Diperbarui: 20 Desember 2026
 - Status: Fondasi Next.js lolos CI; deployment Preview awal READY dan teruji HTTP 200; deployment otomatis dari main dinonaktifkan dan SSO Protection aktif untuk semua target.
 - Repository: https://github.com/hasanaskari88/mini-universe
@@ -9,7 +9,9 @@
 > Dokumen ini adalah sumber rujukan utama proyek. Semua dokumen turunan wajib ditautkan di bagian indeks.
 
 ## 1. Identitas dan tujuan
-Mini Universe adalah website permainan edukatif berbasis dunia virtual 3D. Pembelajaran, latihan soal, eksplorasi, misi, dan interaksi pemain menjadi bagian dari pengalaman bermain. Mini Universe berdiri sendiri, bukan pengganti atau modifikasi website CBT sumber.
+Nama produk yang digunakan pada antarmuka adalah **Grisan Universe**. Nama repository teknis tetap `mini-universe` agar riwayat dan integrasi Git tidak berubah.
+
+Grisan Universe adalah website permainan edukatif berbasis dunia virtual 3D. Pembelajaran, latihan soal, eksplorasi, misi, dan interaksi pemain menjadi bagian dari pengalaman bermain. Mini Universe berdiri sendiri, bukan pengganti atau modifikasi website CBT sumber.
 
 ## 2. Visi fitur
 Akun dan profil pemain; avatar; lobby dan dunia virtual 3D; Battle Arena 1 lawan 1 atau tim dengan tantangan soal; Adventure World; XP, level, koin, lencana, inventory, item, leaderboard; emote dan chat dengan moderasi; panel admin.
@@ -103,7 +105,9 @@ ADR-001: Mini Universe terpisah dari CBT. ADR-002: database terpisah. ADR-003: C
 
 ## 13. Arah visual dan pengalaman pengguna
 
-Homepage diarahkan ke gaya ceria, ramah anak, penuh warna, dan terasa seperti dunia petualangan: latar terang hangat, aksen pastel biru/merah muda/kuning/hijau, sudut membulat, tipografi tegas yang bersahabat, ilustrasi dunia/planet, serta kartu fitur yang ekspresif. Antarmuka harus tetap mudah dibaca, responsif, ringan, dan tidak terlalu ramai. Ini merupakan arah visual awal yang akan dievaluasi melalui Preview dan masukan pengguna.
+Nama produk pada UI diperbarui menjadi Grisan Universe. Sistem tema awal menyediakan empat pilihan palet yang dapat diganti pemain: Candy, Space, Jungle, dan Ocean. Pemisahan palet melalui token CSS dan komponen pemilih tema menjadi fondasi untuk penambahan tema serta aset animasi di masa mendatang. Pilihan tema saat ini bersifat sementara per sesi dan belum disimpan ke profil.
+
+Homepage diarahkan ke gaya ceria, ramah anak, penuh warna, dan terasa seperti dunia petualangan: latar terang hangat, aksen pastel biru/merah muda/kuning/hijau, sudut membulat, tipografi tegas yang bersahabat, ilustrasi dunia/planet, serta kartu fitur yang ekspresif. Antarmuka harus tetap mudah dibaca, responsif, ringan, dan tidak terlalu ramai. Ini merupakan arah visual awal yang akan dievaluasi melalui Preview dan masukan pengguna. Integrasi animasi dari aplikasi eksternal belum dilakukan karena nama aplikasi dan format/jenis aset yang dimaksud perlu dikonfirmasi terlebih dahulu; jangan mengasumsikan lisensi, format ekspor, atau kompatibilitas.
 
 ## 14. Aturan pengembangan
 Setiap sesi: baca arsip dan status; pilih satu pekerjaan; implementasikan; uji; catat file, alasan, hasil, dan kendala; perbarui dokumen; tautkan dokumen baru di indeks; tentukan satu langkah berikutnya. Keputusan lama tidak dihapus, tetapi ditandai direvisi/digantikan beserta alasan. Ide baru masuk daftar rencana dan tidak otomatis mengubah pekerjaan aktif.
