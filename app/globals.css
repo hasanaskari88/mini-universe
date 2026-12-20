@@ -96,3 +96,31 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .theme-option:hover { transform:translateY(-2px); }
 .theme-option.active { border-color:var(--theme-accent); background:color-mix(in srgb,var(--theme-accent) 12%,white); color:var(--theme-ink); box-shadow:0 2px 0 color-mix(in srgb,var(--theme-accent) 25%,white); }
 @media (max-width:760px) { .site-header { flex-wrap:wrap; } .theme-picker { width:100%; justify-content:space-between; } .theme-options { justify-content:flex-end; } }
+
+
+/* Lightweight CSS motion for the first world scene. */
+@keyframes scene-twinkle {
+  0%, 100% { opacity: .72; transform: scale(.92); }
+  50% { opacity: 1; transform: scale(1.12); }
+}
+@keyframes cloud-drift {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 10px -4px; }
+}
+@keyframes planet-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -8px; }
+}
+.scene-star { animation: scene-twinkle 3.2s ease-in-out infinite; }
+.star-b { animation-delay: .8s; }
+.star-c { animation-delay: 1.6s; }
+.cloud-a { animation: cloud-drift 8s ease-in-out infinite; }
+.cloud-b { animation: cloud-drift 10s ease-in-out infinite reverse; }
+.planet-main { animation: planet-float 5s ease-in-out infinite; }
+.planet-back { animation: planet-float 6.5s ease-in-out infinite reverse; }
+.planet-small { animation: planet-float 4.5s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .scene-star, .cloud-a, .cloud-b, .planet-main, .planet-back, .planet-small {
+    animation: none !important;
+  }
+}
