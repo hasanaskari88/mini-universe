@@ -1,3 +1,15 @@
+## [0.6.0-universe-lounge] — 2026-12-20
+### Added
+- Menambahkan `/lounge` sebagai pusat masuk Grisan Universe dengan avatar Explorer, status pemain demo, pilihan dunia, misi awal, dan area komunitas.
+- Battle Arena menjadi tujuan aktif yang membuka demo tantangan `/play`.
+### Changed
+- CTA homepage kini masuk ke Universe Lounge; arena bukan lagi halaman awal.
+- Navigasi kembali dari demo arena menuju Lounge.
+### Scope
+- Adventure World, Koleksi, multiplayer, penyimpanan progres, dan avatar akun nyata masih tahap berikutnya.
+- Tidak mengubah database Grisan, database CBT, atau repository CBT.
+- Vercel SSO Protection tetap aktif.
+
 # Catatan Perubahan
 
 ## [0.5.0-guest-play-demo] — 2026-12-20
