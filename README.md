@@ -5,7 +5,7 @@
 **Educational Multiplayer World** — dunia virtual edukatif yang menggabungkan pembelajaran, eksplorasi, tantangan, dan interaksi antarpemain.
 
 ## Status
-Fondasi Next.js, homepage Grisan Universe, pemilih empat tema, dan animasi CSS ringan disatukan pada branch main. Setiap perubahan pada main menjalankan GitHub Actions untuk pemeriksaan TypeScript dan production build, kemudian satu deployment Vercel Production. Preview deployment dinonaktifkan untuk menghindari deployment ganda. Deployment Production tetap dilindungi Vercel SSO; belum menjadi peluncuran publik.
+Fondasi Next.js, homepage Grisan Universe, pemilih empat tema, dan animasi CSS ringan telah terpasang pada main. GitHub Actions run #54 sukses; deployment Vercel target Production berstatus READY. Preview deployment dinonaktifkan. Perubahan dokumentasi saja dikecualikan dari deployment Vercel, tetapi CI tetap berjalan. Deployment Production tetap dilindungi Vercel SSO; belum menjadi peluncuran publik.
 
 ## Prinsip utama
 - Aplikasi dan database Grisan Universe terpisah dari CBT sumber.

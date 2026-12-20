@@ -247,6 +247,15 @@ Catatan kronologis sesi kerja. Setiap entri mencatat tujuan, perubahan, hasil ve
 - Mempertahankan Vercel SSO Protection untuk semua target; perubahan ini bukan persetujuan untuk membuka website ke publik.
 - Repository CBT tidak disentuh; Supabase dan layanan lain belum dihubungkan.
 
-**Verifikasi:** kode dan arsip disiapkan untuk satu commit rilis. GitHub Actions dan deployment Production untuk commit konsolidasi harus diperiksa setelah push. Status READY, alamat Production, dan akses publik tidak boleh diasumsikan sebelum hasil Vercel dibaca kembali.
+**Verifikasi akhir:**
+- Commit konsolidasi pada main: `bbc8d9cb9a0d857d557dc1de57c6211409557adc`.
+- GitHub Actions run #54 (`50629753014`) selesai dengan status **success**; TypeScript check dan production build keduanya sukses.
+- Deployment Vercel `dpl_CxAixLE1jPBRB2sWL9oy2xnVdcpC` selesai dengan status **READY**, target **production**, branch `main`.
+- URL deployment: https://mini-universe-hc525192i-heins14-6684.vercel.app
+- Vercel SSO Protection tetap aktif untuk semua target. Deployment Production bukan peluncuran publik.
+- Preview deployment otomatis dinonaktifkan pada proyek.
+- Project-level Ignored Build Step diatur agar perubahan yang hanya mengubah `docs/**` atau `README.md` tidak membuat deployment Vercel baru; GitHub Actions tetap memeriksa commit. Perilaku skip perlu dipastikan pada push dokumentasi berikutnya.
+
+**Catatan:** akses ke deployment tetap memerlukan autentikasi tim Vercel. Pemeriksaan visual manual lintas perangkat belum dilakukan.
 
 **Langkah berikutnya:** setelah deployment Production terverifikasi, lanjutkan fondasi akun dan profil pemain dengan database Grisan Universe terpisah. Periksa biaya/kuota Supabase sebelum membuat proyek atau tabel.

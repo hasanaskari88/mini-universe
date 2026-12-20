@@ -3,11 +3,11 @@
 Daftar ini memuat hal yang perlu diselesaikan. Isu tidak dianggap selesai sebelum diverifikasi.
 
 ## Fondasi dan deployment
-- [ ] Verifikasi GitHub Actions untuk commit konsolidasi pada main.
-- [ ] Verifikasi deployment Vercel Production untuk commit konsolidasi dan pastikan SSO tetap aktif.
+- [x] GitHub Actions run #54 untuk commit konsolidasi sukses.
+- [x] Deployment Vercel Production berstatus READY; SSO Protection aktif untuk semua target.
 - [ ] Periksa tampilan homepage dan pemilih tema secara visual pada desktop dan ponsel.
 - [ ] Tentukan kebutuhan domain khusus setelah persetujuan peluncuran publik.
-- [ ] Evaluasi pengaturan agar perubahan dokumentasi saja tidak memicu build Production, tanpa melemahkan pemeriksaan kode.
+- [x] Mengatur Ignored Build Step agar perubahan docs/** dan README.md tidak memicu deployment Vercel; CI GitHub Actions tetap berjalan. Verifikasi skip pertama masih perlu dilakukan.
 - [ ] Susun strategi backup dan pemulihan sebelum database digunakan.
 
 ## Akun, data, dan keamanan

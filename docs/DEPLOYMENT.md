@@ -10,6 +10,7 @@ Menggunakan satu jalur deployment langsung ke Vercel Production agar setiap rili
 4. GitHub Actions menjalankan TypeScript check dan production build.
 5. Vercel membuat satu deployment Production dari main.
 6. Periksa status deployment, commit, dan log build sebelum menyatakan rilis selesai.
+7. Untuk pembaruan dokumentasi saja, Vercel Ignored Build Step melewati deployment; GitHub Actions tetap berjalan.
 
 ## Pengaturan
 - Repository: hasanaskari88/mini-universe.
@@ -17,6 +18,7 @@ Menggunakan satu jalur deployment langsung ke Vercel Production agar setiap rili
 - Vercel project: mini-universe.
 - Project ID: prj_hq9ApEPnMmDvI8kdHw3ruCLTXGSG.
 - Preview deployment otomatis: dinonaktifkan.
+- Ignored Build Step: Vercel mengabaikan deployment bila tidak ada perubahan selain docs/** dan README.md; GitHub Actions tetap menjalankan pemeriksaan.
 - Vercel SSO Protection: aktif untuk semua target.
 - Domain khusus: belum ditetapkan.
 - Repository CBT: tidak terhubung ke deployment ini dan tidak boleh diubah.
@@ -36,4 +38,4 @@ Website saat ini masih fondasi homepage. Login, profil pemain, database, permain
 Jika deployment Production gagal, baca build log dan perbaiki sumber pada branch kerja. Jika rilis berhasil tetapi menimbulkan gangguan, gunakan fitur rollback Vercel ke deployment Production terakhir yang diketahui baik. Catat ID deployment, commit, alasan rollback, dan tindak lanjut pada DEVELOPMENT_LOG.md.
 
 ## Riwayat
-- 20 Desember 2026: strategi awal Preview dipakai untuk pengujian, kemudian diganti atas persetujuan pengguna menjadi Production-first untuk menghindari deployment ganda. SSO tetap aktif.
+- 20 Desember 2026: strategi awal Preview dipakai untuk pengujian, kemudian diganti atas persetujuan pengguna menjadi Production-first untuk menghindari deployment ganda. Commit `bbc8d9c` telah terdeploy READY di Production; CI run #54 sukses; SSO tetap aktif.
