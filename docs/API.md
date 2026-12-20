@@ -41,3 +41,11 @@ Lihat [Arsip Induk](PROJECT_MASTER.md) dan [Keamanan](SECURITY.md).
 - Password tidak disimpan di tabel profil, tidak dicatat, dan tidak dapat diambil kembali setelah respons/halaman ditutup.
 - UI admin menampilkan kartu login yang dapat dicetak. Reset password menerbitkan password baru sehingga kartu sebelumnya tidak berlaku.
 - Admin harus menyerahkan kartu secara pribadi; jangan menyimpan hasil kredensial dalam arsip atau log.
+
+
+## Pembaruan pengelolaan pemain — 21 Desember 2026
+- `POST { action: "bulk-create", players: [{ username, displayName }] }` membuat hingga 100 akun pemain per permintaan.
+- Hasil memuat `credentials` untuk akun yang berhasil dan `failed` untuk baris yang gagal; satu baris gagal tidak membatalkan baris lain.
+- Password acak tiap akun hanya dikembalikan sekali kepada admin. UI dapat mencetak seluruh kartu sekaligus atau menyalin daftar kredensial.
+- Daftar pemain tetap menggunakan `action: "list"`; reset tetap menggunakan `action: "reset-password"`.
+- Token Bearer dipotong secara eksplisit sebelum validasi Auth; JWT gateway tetap aktif dan role admin diverifikasi di fungsi.
