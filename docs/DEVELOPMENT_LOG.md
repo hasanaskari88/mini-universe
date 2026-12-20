@@ -438,3 +438,18 @@ Catatan kronologis sesi kerja. Setiap entri mencatat tujuan, perubahan, hasil ve
 **Verifikasi:** perubahan kode sudah dikirim ke branch `main`; pemeriksaan GitHub Actions dan status deployment Production masih harus dipantau sebelum demo dinyatakan siap diuji.
 
 **Langkah berikutnya:** pantau CI dan deployment; setelah READY, buka `/play` dan coba satu sesi kuis tanpa login.
+
+
+## 20 Desember 2026 — Sesi 9: Universe Lounge sebagai hub utama
+
+**Temuan:** route demo `/play` sebelumnya hanya berupa kuis singkat. Itu berguna sebagai uji interaksi soal, tetapi belum memenuhi konsep dunia virtual edukatif dan tidak boleh dijadikan halaman utama produk.
+
+**Perubahan:**
+- Membuat route `/lounge` sebagai pusat dunia Grisan Universe.
+- Menambahkan area sambutan, avatar Explorer demo, status level/XP/koin contoh, kartu Battle Arena, Adventure World, Koleksi & Hadiah, misi awal, dan panel komunitas.
+- Homepage diarahkan ke Lounge; Battle Arena menjadi mode aktif pertama melalui `/play`.
+- Menambahkan styling responsif dan mengikuti sistem tema.
+
+**Batasan:** ini masih Lounge 2D berbasis antarmuka, bukan dunia 3D interaktif. Belum ada room, pemain online nyata, chat, penyimpanan avatar/progres, XP/koin persisten, atau integrasi CBT. Angka status adalah placeholder. Tidak ada perubahan database Supabase atau CBT.
+
+**Verifikasi:** perubahan dikirim ke `main`; CI dan deployment Production harus diperiksa. Vercel SSO Protection tetap aktif.
