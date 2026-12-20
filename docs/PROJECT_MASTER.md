@@ -3,7 +3,7 @@
 
 - Versi: 2.0
 - Diperbarui: 20 Desember 2026
-- Status: Fondasi Next.js lolos CI; homepage Grisan Universe tersedia di Preview; animasi CSS ringan telah ditambahkan pada branch `preview/initial`, sementara CI dan deployment perubahan terbaru sedang diverifikasi. Deployment Production tetap terkunci.
+- Status: Fondasi Next.js lolos CI; homepage Grisan Universe tersedia di Preview; animasi CSS ringan telah ditambahkan pada branch `preview/initial`; GitHub Actions run #40 sukses dan deployment Preview terbaru berstatus READY. Pemeriksaan visual manual lintas perangkat masih diperlukan. Deployment Production tetap terkunci.
 - Repository: https://github.com/hasanaskari88/mini-universe
 
 > Dokumen ini adalah sumber rujukan utama proyek. Semua dokumen turunan wajib ditautkan di bagian indeks.
@@ -112,7 +112,7 @@ Nama produk pada UI diperbarui menjadi Grisan Universe. Sistem tema awal menyedi
 Homepage diarahkan ke gaya ceria, ramah anak, penuh warna, dan terasa seperti dunia petualangan: latar terang hangat, aksen pastel biru/merah muda/kuning/hijau, sudut membulat, tipografi tegas yang bersahabat, ilustrasi dunia/planet, serta kartu fitur yang ekspresif. Antarmuka harus tetap mudah dibaca, responsif, ringan, dan tidak terlalu ramai. Ini merupakan arah visual awal yang akan dievaluasi melalui Preview dan masukan pengguna. Arah animasi awal yang disetujui adalah **CSS Animation + Lottie**. CSS digunakan untuk gerakan dekorasi dunia, tombol, transisi, dan feedback visual sederhana. Lottie digunakan secara selektif untuk animasi siap pakai seperti ikon, hadiah, loading, dan karakter sederhana; runtime/komponen Lottie baru ditambahkan saat aset dan kebutuhan pertamanya tersedia. Aset harus diperiksa lisensi, ukuran, performa, aksesibilitas, dan dukungan reduced-motion. Rive pernah dipertimbangkan, tetapi berdasarkan keputusan 20 Desember 2026 tidak menjadi kebutuhan atau dependensi proyek saat ini. Three.js tetap direncanakan untuk dunia 3D pada fase berikutnya.
 
 ## 14. Catatan implementasi terbaru
-Pada branch `preview/initial`, dekorasi homepage memakai animasi CSS ringan untuk bintang, awan, dan planet. Animasi mengikuti preferensi `prefers-reduced-motion`. Tidak ada runtime/dependensi baru. GitHub Actions kini dikonfigurasi untuk memeriksa `main` dan `preview/**`, sehingga perubahan pada jalur Preview juga dapat diuji sebelum diselaraskan ke branch utama. Hasil CI dan deployment untuk perubahan terbaru masih menunggu.
+Pada branch `preview/initial`, dekorasi homepage memakai animasi CSS ringan untuk bintang, awan, dan planet. Animasi mengikuti preferensi `prefers-reduced-motion`. Tidak ada runtime/dependensi baru. GitHub Actions kini dikonfigurasi untuk memeriksa `main` dan `preview/**`, sehingga perubahan pada jalur Preview juga dapat diuji sebelum diselaraskan ke branch utama. GitHub Actions run #40 untuk branch Preview telah sukses pada typecheck dan production build; deployment Vercel terbaru berstatus READY. Pemeriksaan visual manual lintas perangkat masih diperlukan.
 
 ## 15. Aturan pengembangan
 Setiap sesi: baca arsip dan status; pilih satu pekerjaan; implementasikan; uji; catat file, alasan, hasil, dan kendala; perbarui dokumen; tautkan dokumen baru di indeks; tentukan satu langkah berikutnya. Keputusan lama tidak dihapus, tetapi ditandai direvisi/digantikan beserta alasan. Ide baru masuk daftar rencana dan tidak otomatis mengubah pekerjaan aktif.
