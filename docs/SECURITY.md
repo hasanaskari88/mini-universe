@@ -54,3 +54,11 @@ Lakukan review RLS, secret scanning, dependency audit, uji otorisasi, dan pemeri
 - Fungsi hanya mengizinkan daftar pemain, pembuatan role player, dan reset password pemain. Tidak ada aksi membuat admin, mengubah role, atau menghapus akun.
 - Jika pembuatan profil gagal setelah Auth user dibuat, fungsi mencoba menghapus Auth user tersebut.
 - Pengujian otorisasi lintas akun dan percobaan form melalui browser masih diperlukan.
+
+
+## Kartu login dan password sementara
+- Password akun pemain dibuat acak di Edge Function pada saat pembuatan akun atau reset; password plaintext hanya dikirim satu kali dalam respons HTTPS ke admin yang lolos pemeriksaan role.
+- Password tidak disimpan dalam tabel aplikasi, daftar pemain, log, atau repository.
+- UI menyediakan printout dan salin data login; admin bertanggung jawab menyerahkan kartu secara pribadi dan menjaga hasilnya.
+- Jika password hilang, admin harus melakukan reset. Reset mengganti password lama dan membuat kartu baru; password lama tidak dapat dipulihkan.
+- Jangan memotret, mengunggah, atau menyimpan salinan kartu login di lokasi publik.
