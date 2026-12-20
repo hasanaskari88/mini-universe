@@ -1,3 +1,5 @@
+import ThemePicker from "./components/theme-picker";
+
 const features = [
   { icon: "⚔️", tag: "MAIN GAME", title: "Battle Arena", description: "Adu strategi dan jawab tantangan seru bersama teman. Setiap jawaban benar membawamu makin dekat ke kemenangan!", tone: "peach" },
   { icon: "🚀", tag: "EXPLORE", title: "Adventure World", description: "Jelajahi pulau-pulau ajaib, temukan kejutan, dan selesaikan misi belajar di setiap sudut semesta.", tone: "mint" },
