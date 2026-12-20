@@ -81,7 +81,7 @@ export default function GuestPlayPage() {
             )}
           </>
         )}
-        <Link className="auth-back" href="/">← Kembali ke beranda</Link>
+        <Link className="auth-back" href="/lounge">← Kembali ke Universe Lounge</Link>
         <p className="auth-help">Mode tamu adalah demo awal. Akun pemain dan penyimpanan progres akan menyusul.</p>
       </section>
     </main>
