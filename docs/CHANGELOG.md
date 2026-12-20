@@ -1,17 +1,71 @@
 # Catatan Perubahan
 
+## [0.1.3-preview-safety] — 2026-12-20
+- Menambahkan `vercel.json` untuk menonaktifkan deployment otomatis dari branch `main`.
+- Mengaktifkan Vercel SSO Protection untuk semua target deployment.
+- Mencatat dan membatasi deployment Production yang sempat dipicu oleh sinkronisasi Git; tidak ada persetujuan peluncuran publik.
+
+
 Ringkasan perubahan proyek yang terlihat oleh pengembang/pengguna. Detail teknis sesi dicatat di [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md).
+
+## [0.1.2-preview-setup] — 2026-12-20
+- Menghubungkan proyek Vercel `mini-universe` dengan repository GitHub.
+- Membuat branch `preview/initial` untuk memisahkan deployment pengujian dari branch produksi `main`.
+- Membatalkan deployment pertama yang secara tidak terduga ditandai sebagai Production; tidak diteruskan.
+- Membuat deployment dari branch `preview/initial` dengan target Preview.
+- Deployment Preview berstatus READY; halaman utama mengembalikan HTTP 200 dan memuat konten beranda yang diharapkan.
 
 ## [0.1.1-foundation] — 2026-12-20
 - Menambahkan fondasi Next.js App Router, React, TypeScript, dan Tailwind CSS.
 - Menambahkan halaman awal Mini Universe dengan tampilan pengenalan konsep.
 - Menambahkan workflow GitHub Actions untuk typecheck dan production build.
 - Menambahkan panduan pengembangan tanpa Codespaces.
-- Build pertama menunggu hasil eksekusi CI.
+- CI berhasil menjalankan pemeriksaan TypeScript dan production build.
 
 ## [0.1.0-docs] — 2026-12-20
 - Menetapkan README sebagai pintu masuk dokumentasi.
 - Menambahkan Arsip Induk dan indeks dokumen.
 - Menambahkan catatan keputusan awal, roadmap, arsitektur konseptual, database konseptual, keamanan, API, pengujian, dan masalah terbuka.
 - Mencatat repository tetap Public untuk saat ini.
-- Belum ada kode aplikasi atau migrasi database.
+- Belum ada migrasi database atau fitur permainan.
+
+
+## [Unreleased] — 20 Desember 2026
+### Changed
+- Penyegaran homepage pada branch `preview/initial` dengan tema ceria dan ramah anak, ilustrasi dunia berbasis CSS, palet pastel, kartu fitur berwarna, dan penyesuaian responsif.
+- Arah visual awal didokumentasikan di Arsip Induk.
+
+
+## [Unreleased] — 20 Desember 2026
+### Changed
+- Branding antarmuka dan metadata diubah menjadi **Grisan Universe**; nama repository tetap `mini-universe`.
+- Menambahkan pemilih empat tema: Candy, Space, Jungle, dan Ocean.
+### Pending
+- Catatan ini telah diperbarui: aplikasi animasi sudah dikonfirmasi sebagai Rive; aset .riv, format/struktur animasi, dan pemeriksaan lisensi masih menunggu.
+
+
+## [Unreleased] — 20 Desember 2026
+### Changed
+- Mengonfirmasi Rive (rive.app) sebagai kandidat platform animasi interaktif Grisan Universe.
+- Memperbarui Arsip Induk dengan rencana runtime React, format .riv, state machine, dan pertimbangan paket/lisensi.
+### Pending
+- Belum memasang runtime atau menambahkan aset .riv; menunggu aset awal dan uji kompatibilitas dengan versi React proyek.
+
+
+## [Unreleased] — 20 Desember 2026
+### Changed
+- Menetapkan CSS Animation + Lottie sebagai pendekatan animasi awal yang lebih sederhana.
+- Menunda Rive dan tidak menjadikannya dependensi proyek saat ini.
+- Mempertahankan Three.js sebagai teknologi dunia 3D untuk fase lanjutan.
+### Notes
+- Belum ada runtime Lottie atau aset animasi yang ditambahkan; integrasi menunggu kebutuhan konkret dan aset yang telah ditinjau.
+
+
+## [Unreleased] — 20 Desember 2026
+### Changed
+- Menambahkan animasi CSS ringan pada bintang, awan, dan planet di ilustrasi homepage.
+- Menghormati preferensi aksesibilitas `prefers-reduced-motion`.
+- Memperluas GitHub Actions agar branch `preview/**` ikut menjalani typecheck dan production build.
+### Notes
+- Belum menambahkan dependensi animasi eksternal; Lottie tetap menunggu aset/kebutuhan pertama.
+- Verifikasi CI dan deployment Preview untuk commit ini masih menunggu.
