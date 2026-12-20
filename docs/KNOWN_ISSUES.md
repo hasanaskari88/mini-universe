@@ -22,6 +22,8 @@ Daftar ini memuat hal yang perlu diselesaikan. Isu tidak dianggap selesai sebelu
 - [x] Memperbaiki TypeScript check agar folder Supabase Edge Function berbasis Deno tidak ikut diperiksa oleh Next.js.
 - [x] CI run `50696165769` sukses untuk TypeScript check dan production build; deployment Production terbaru berstatus READY.
 - [ ] Pengelola membuka `/admin` melalui browser dan mengonfirmasi panel tampil.
+- [ ] Uji pemuatan daftar pemain setelah perbaikan token Bearer.
+- [ ] Uji bulk-create untuk beberapa akun, termasuk satu kode duplikat dan satu baris tidak valid.
 - [ ] Uji cetak kartu A6, login menggunakan kredensial kartu, dan penolakan akses untuk role player.
 - [x] Pengguna Auth pengelola pertama sudah ada; profil `admin` yang sebelumnya belum ada kini dipasangkan dan diverifikasi.
 - [ ] Uji login/logout melalui browser dan pastikan akses /admin berhasil untuk akun admin.
@@ -47,5 +49,7 @@ Daftar ini memuat hal yang perlu diselesaikan. Isu tidak dianggap selesai sebelu
 
 Lihat Arsip Induk, Keputusan, dan Deployment untuk konteks lengkap.
 
-- [x] Pembuatan akun dan reset password kini menghasilkan kredensial sementara satu kali serta kartu login siap cetak.
-- [ ] Uji printout kartu login di browser/printer (ukuran A6) dan verifikasi password hasil kartu dapat dipakai login.
+- [x] Pembuatan akun dan reset password menghasilkan kredensial sementara satu kali serta kartu login siap cetak.
+- [x] Perbaikan ekstraksi token Bearer pada Edge Function dan penambahan input massal hingga 100 akun per proses.
+- [x] Daftar pemain mendapat pencarian; kartu login dapat dicetak sekaligus dan disalin.
+- [ ] Uji cetak massal kartu login pada lembar A4 dan verifikasi password hasil kartu dapat dipakai login.
