@@ -23,7 +23,7 @@ Tabel `public.game_profiles`:
 - `role`: `player` atau `admin`, default `player`; role ditetapkan pengelola, bukan pemain.
 - `created_at`, `updated_at`: timestamp.
 
-RLS aktif. Hanya ada policy SELECT yang mengizinkan pengguna terautentikasi membaca profil miliknya sendiri. Hak INSERT, UPDATE, DELETE dicabut dari anon dan authenticated; grant SELECT diberikan hanya kepada authenticated. Anon tidak memiliki grant. Provisioning profil dilakukan pengelola melalui jalur admin/SQL Editor sampai panel admin tersedia. Tabel belum memiliki baris pemain.
+RLS aktif. Policy SELECT mengizinkan pengguna terautentikasi membaca profil miliknya sendiri. INSERT dan DELETE tetap dicabut dari anon/authenticated. UPDATE hanya diberikan untuk kolom `display_name`, `avatar_key`, dan `updated_at`, dengan policy kepemilikan `auth.uid() = id`; username dan role tidak dapat diubah pemain. Anon tidak memiliki grant. Satu profil admin sudah dipasangkan dengan pengguna Auth internal yang telah ada; akun pemain belum dibuat.
 
 ## Migration source
 File SQL yang disimpan di repository:
@@ -31,12 +31,13 @@ File SQL yang disimpan di repository:
 `supabase/migrations/20261220140500_lock_profile_writes_to_admin.sql`
 `supabase/migrations/20261220140600_revoke_anonymous_profile_access.sql`
 `supabase/migrations/20261220140753_add_player_roles.sql`
+`supabase/migrations/20261220140754_allow_safe_profile_edits.sql`
 
 ## Model login kode pemain
 
 Supabase Auth password sign-in menerima email atau nomor telepon. Agar pemain tetap masuk dengan kode pemain tanpa email pribadi, aplikasi mengubah kode pemain menjadi identifier internal deterministik: `<kode>@players.grisan.invalid`. Domain `.invalid` adalah domain khusus yang tidak ditujukan untuk pengiriman email. Pemetaan dilakukan di server action; browser hanya mengirim kode pemain dan password. Password tetap diverifikasi oleh Supabase Auth dan tidak disimpan pada tabel profil.
 
-- Tidak ada pendaftaran mandiri pada halaman login.
+- Pendaftaran mandiri ditutup setelah akun admin pertama tersedia; `/register` hanya menampilkan informasi penutupan.
 - Akun pemain harus dibuat oleh admin/pengelola melalui proses provisioning yang terlindungi.
 - Kode pemain pada `game_profiles.username` harus sama dengan bagian sebelum `@players.grisan.invalid`.
 - Identifier internal harus ditandai confirmed saat provisioning karena tidak dapat menerima email.
@@ -64,10 +65,10 @@ values ('00000000-0000-0000-0000-000000000000', 'pemain_01', 'Pemain 01');
 
 ## Belum dikerjakan
 - Tabel progres, wallet, inventory, quest, match, dan cache soal.
-- Panel provisioning akun dan alur reset password yang aman.
+- Panel provisioning akun pemain dan alur reset password yang aman.
 - Backup/restore dan kebijakan retensi.
 - Uji akses lintas pengguna dan review RLS lanjutan.
-- Provisioning akun admin yang aman, reset password terkelola, dan pengujian login nyata.
+- Pengujian login nyata admin, provisioning akun pemain, dan reset password terkelola.
 - Panel admin dan peran admin/pemain.
 
 Lihat [Panduan Pengelola Pertama](ADMIN_BOOTSTRAP.md), [Arsip Induk](PROJECT_MASTER.md), [Keamanan](SECURITY.md), dan [Keputusan](DECISIONS.md).
