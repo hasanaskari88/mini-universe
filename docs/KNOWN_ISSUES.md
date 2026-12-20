@@ -20,7 +20,8 @@ Daftar ini memuat hal yang perlu diselesaikan. Isu tidak dianggap selesai sebelu
 - [x] Tambahkan role player/admin dengan default player dan halaman /admin yang memeriksa role di server.
 - [x] Implementasi Edge Function admin untuk daftar pemain, membuat akun pemain, dan reset password.
 - [x] Memperbaiki TypeScript check agar folder Supabase Edge Function berbasis Deno tidak ikut diperiksa oleh Next.js.
-- [ ] Verifikasi CI dan deployment terbaru, lalu uji halaman `/admin` melalui browser.
+- [x] CI run `50696165769` sukses untuk TypeScript check dan production build; deployment Production terbaru berstatus READY.
+- [ ] Pengelola membuka `/admin` melalui browser dan mengonfirmasi panel tampil.
 - [ ] Uji cetak kartu A6, login menggunakan kredensial kartu, dan penolakan akses untuk role player.
 - [x] Pengguna Auth pengelola pertama sudah ada; profil `admin` yang sebelumnya belum ada kini dipasangkan dan diverifikasi.
 - [ ] Uji login/logout melalui browser dan pastikan akses /admin berhasil untuk akun admin.
