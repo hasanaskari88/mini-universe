@@ -15,6 +15,7 @@ Daftar ini memuat hal yang perlu diselesaikan. Isu tidak dianggap selesai sebelu
 - [ ] Buat proyek Supabase terpisah setelah biaya/kuota diverifikasi.
 - [ ] Desain ERD final dan migration awal.
 - [ ] Definisikan autentikasi dan peran admin/pemain.
+- [ ] Verifikasi CI dan deployment Preview untuk animasi CSS terbaru.
 - [ ] Lakukan pemeriksaan visual manual Preview pada desktop dan perangkat mobile.
 
 ## Operasional
