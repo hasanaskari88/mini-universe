@@ -1,9 +1,9 @@
 # ARSIP INDUK PROYEK MINI UNIVERSE
 ## Educational Multiplayer World
 
-- Versi: 2.7
+- Versi: 2.8
 - Diperbarui: 20 Desember 2026
-- Status: Homepage Grisan Universe, empat tema, animasi CSS ringan, dan demo permainan mode tamu tanpa login tersedia di main. Proyek Supabase khusus Grisan Universe aktif; migration profil awal dan RLS sudah diterapkan; helper Supabase SSR serta environment variables Vercel telah disiapkan. Halaman login kode pemain dan profil dasar sudah dibuat menggunakan Supabase Auth; RLS profil sudah dikunci read-only untuk pemain; role `player/admin` tersedia; halaman `/admin` dilindungi pemeriksaan role server-side. TypeScript dan production build untuk role admin sudah lulus pada CI #64; deployment Production terbaru READY. Akun pengelola pertama sudah dibuat dan profil admin terverifikasi di database; uji login/logout dan akses panel melalui browser masih menjadi langkah berikutnya. Preview otomatis dinonaktifkan; SSO tetap aktif.
+- Status: Homepage Grisan Universe, empat tema, Universe Lounge sebagai pusat dunia, dan demo Battle Arena mode tamu tersedia di main. Proyek Supabase khusus Grisan Universe aktif; migration profil awal dan RLS sudah diterapkan; helper Supabase SSR serta environment variables Vercel telah disiapkan. Halaman login kode pemain dan profil dasar sudah dibuat menggunakan Supabase Auth; RLS profil sudah dikunci read-only untuk pemain; role `player/admin` tersedia; halaman `/admin` dilindungi pemeriksaan role server-side. TypeScript dan production build untuk role admin sudah lulus pada CI #64; deployment Production terbaru READY. Akun pengelola pertama sudah dibuat dan profil admin terverifikasi di database; uji login/logout dan akses panel melalui browser masih menjadi langkah berikutnya. Preview otomatis dinonaktifkan; SSO tetap aktif.
 - Repository: https://github.com/hasanaskari88/mini-universe
 
 > Dokumen ini adalah sumber rujukan utama proyek. Semua dokumen turunan wajib ditautkan di bagian indeks.
@@ -173,3 +173,14 @@ Panduan pembuatan pengelola pertama ada di [ADMIN_BOOTSTRAP.md](ADMIN_BOOTSTRAP.
 - `/admin` tetap mewajibkan autentikasi dan pemeriksaan role admin di server. Tidak ada akses admin tanpa password.
 - Vercel SSO Protection tetap aktif; mode tamu pada aplikasi tidak dengan sendirinya membuat deployment dapat diakses publik.
 - Tidak ada perubahan database Supabase maupun repository/database CBT.
+
+
+## 20 Desember 2026 — Universe Lounge sebagai pusat dunia
+
+**Koreksi arah produk:** demo `/play` sebelumnya masih berupa kuis mandiri dan belum mewakili pengalaman Universe. Homepage kini mengarahkan pemain ke `/lounge`, bukan langsung ke kuis.
+
+**Fondasi Lounge:** area sambutan World 001 dengan avatar Explorer; status level/XP/koin contoh; pilihan Battle Arena, Adventure World, dan Koleksi & Hadiah; panel misi awal dan area komunitas; tampilan responsif dengan empat tema. Battle Arena membuka demo `/play` dan kembali ke Lounge.
+
+**Batas prototipe:** Lounge saat ini merupakan hub antarmuka 2D, belum dunia 3D, belum ada pemain online sungguhan, chat, room multiplayer, avatar tersimpan, XP/koin persisten, atau progres tersimpan. Angka status adalah placeholder. SSO Vercel tetap aktif; login pemain tidak diwajibkan untuk demo, tetapi panel admin tetap terlindungi.
+
+**Langkah berikutnya:** verifikasi CI dan deployment, lalu tinjau Lounge di desktop/ponsel. Berikutnya fokus pada identitas avatar dan progres demo sebelum integrasi soal CBT baca-saja.
