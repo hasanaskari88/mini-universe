@@ -131,3 +131,23 @@ Catatan kronologis sesi kerja. Setiap entri mencatat tujuan, perubahan, hasil ve
 **Verifikasi pengamanan:** setelah `vercel.json` ditambahkan, pemeriksaan riwayat tidak menunjukkan deployment baru untuk commit konfigurasi tersebut. Status proyek tetap `live: false` dan SSO Protection tetap aktif untuk semua target.
 
 **Catatan sisa:** tiga deployment Production berstatus READY masih tercatat di riwayat Vercel. Akses proyek telah dilindungi SSO untuk semua target, tetapi riwayat deployment tersebut tidak dihapus. Jangan promosikan atau membuka akses publik. Bila nanti ingin peluncuran Production, harus ada persetujuan eksplisit dan pemeriksaan sebelum tindakan.
+
+
+## 20 Desember 2026 — Sesi 4: Penyegaran visual homepage
+
+**Tujuan:** menanggapi umpan balik bahwa tampilan awal terlalu kaku untuk Mini Universe yang ditujukan kepada anak-anak.
+
+**Perubahan pada branch `preview/initial`:**
+- Menata ulang homepage dengan bahasa visual yang lebih ceria, ramah anak, dan berorientasi petualangan.
+- Mengganti palet gelap menjadi latar terang hangat dengan aksen pastel biru, merah muda, kuning, dan hijau.
+- Memperkenalkan ilustrasi dunia/planet berbasis CSS, elemen dekoratif awan/bintang, tombol lebih ekspresif, kartu fitur berwarna, dan banner ajakan.
+- Memperbarui teks antarmuka agar lebih mengundang anak untuk menjelajah.
+- Menjaga tata letak responsif dan menghormati preferensi reduced motion.
+
+**Berkas:** `app/page.tsx`, `app/globals.css`.
+
+**Status verifikasi:** perubahan berhasil dikomit ke branch Preview. Vercel membuat deployment Preview baru; pada pemeriksaan awal status masih `QUEUED`. Belum dinyatakan READY atau teruji visual sampai build selesai dan halaman diperiksa di browser.
+
+**Batasan:** belum menambahkan model 3D, animasi kompleks, autentikasi, atau fitur permainan aktif. Ilustrasi saat ini merupakan dekorasi CSS ringan untuk tahap desain awal.
+
+**Langkah berikutnya:** tunggu deployment Preview selesai, periksa tampilan desktop dan ponsel, lalu kumpulkan umpan balik sebelum mengembangkan komponen UI berikutnya.
