@@ -480,3 +480,24 @@ Catatan kronologis sesi kerja. Setiap entri mencatat tujuan, perubahan, hasil ve
 **Hasil dan batasan:** akun admin dan profilnya kini terpasang, tetapi login browser belum diuji dan password tidak diubah. Pendaftaran pemain publik tetap ditutup. Provisioning akun pemain oleh admin belum dibuat. XP, koin, multiplayer, chat, dan progres permainan belum tersedia. Database CBT tidak disentuh; Vercel SSO tetap aktif.
 
 **Langkah berikutnya:** verifikasi CI/deployment, lalu pengguna menguji login akun admin dan menyimpan nama/avatar profil. Setelah itu bangun provisioning akun pemain dari panel admin.
+
+
+## 21 Desember 2026 — Sesi 11: Panel pengelolaan akun pemain
+
+**Tujuan:** menutup kebutuhan operasional setelah admin berhasil login: pengelola dapat membuat akun pemain tanpa membuka pendaftaran mandiri.
+
+**Pemeriksaan awal:** panel `/admin` sebelumnya hanya menampilkan status akun admin. Belum ada Edge Function pada proyek Grisan. Tidak ada perubahan pada akun admin atau database CBT.
+
+**Implementasi:**
+- Deploy Edge Function `admin-player-management` pada Supabase Grisan; status `ACTIVE`, `verify_jwt=true`.
+- Fungsi memverifikasi token Supabase dan memeriksa role `admin` dari `game_profiles` pada setiap request.
+- Aksi tersedia: daftar pemain, membuat akun role `player`, dan mengatur ulang password pemain.
+- Akun Auth menggunakan email internal `{kode}@players.grisan.invalid`; profil dibuat pada `game_profiles`. Jika insert profil gagal, akun Auth baru dibatalkan.
+- Panel `/admin` diperbarui dengan form tambah pemain, daftar pemain, tombol muat ulang, dan form reset password.
+- Source fungsi disimpan pada `supabase/functions/admin-player-management/index.ts`.
+
+**Keamanan dan batasan:** service-role key hanya digunakan pada runtime Edge Function. Tidak ada endpoint pendaftaran publik, pembuatan admin, perubahan role, atau penghapusan akun. Kode pemain 3–20 karakter lowercase/angka/underscore; nama 1–40 karakter; password minimal 8 karakter. Password tidak disimpan pada `game_profiles`. Vercel SSO tetap aktif; database dan repository CBT tidak disentuh.
+
+**Verifikasi:** Edge Function berhasil dideploy dan berstatus `ACTIVE` dengan JWT verification aktif. CI GitHub Actions dan deployment Vercel untuk perubahan panel masih harus diperiksa. Pengujian browser pembuatan akun, login pemain, reset password, serta penolakan role non-admin belum dilakukan.
+
+**Langkah berikutnya:** setelah CI/deployment berhasil, admin membuat satu akun uji pemain, menguji login dan profil pemain, lalu memastikan akun player tidak dapat membuka `/admin` atau menjalankan Edge Function.
