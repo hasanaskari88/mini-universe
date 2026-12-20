@@ -48,7 +48,7 @@ Account; Player Profile; Avatar; Learning; Game Engine; Battle Arena; Adventure 
 
 `game_profiles`, `player_settings`, `avatars`, `player_progress`, `player_wallets`, `wallet_transactions`, `game_items`, `player_inventory`, `player_rewards`, `question_packages`, `question_cache`, `question_sync_logs`, `game_rooms`, `matches`, `match_players`, `game_answers`, `quests`, `quest_progress`, `admin_settings`, `moderation_logs`.
 
-Belum ada tabel Mini Universe yang dibuat. Struktur final harus melalui desain, review keamanan, dan migration.
+Tabel awal `public.game_profiles` sudah dibuat melalui migration dan dilindungi RLS. Tabel lain pada daftar di atas masih berupa rancangan; setiap tabel berikutnya harus melalui desain, review keamanan, dan migration.
 
 ## 8. Struktur repository saat ini
 ```text
@@ -60,7 +60,16 @@ mini-universe/
 │   ├── globals.css
 │   ├── layout.tsx
 │   └── page.tsx
+├── src/
+│   ├── lib/supabase/
+│   │   ├── client.ts
+│   │   ├── server.ts
+│   │   └── proxy.ts
+│   └── types/database.ts
+├── supabase/migrations/
+│   └── 20261220132757_create_game_profiles.sql
 ├── docs/
+├── proxy.ts
 ├── .env.example
 ├── .gitignore
 ├── next.config.ts

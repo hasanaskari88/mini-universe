@@ -23,7 +23,7 @@ Menggunakan satu jalur deployment langsung ke Vercel Production agar setiap rili
 
 ## Batas akses dan peluncuran publik
 Target Production adalah lingkungan deployment, bukan otomatis berarti akses publik. SSO Protection tetap dipertahankan sehingga pengunjung perlu autentikasi tim Vercel. Jangan mengubah SSO menjadi terbuka atau menambahkan domain publik tanpa persetujuan eksplisit terpisah.
-Website saat ini masih fondasi homepage. Login, profil pemain, database, permainan, integrasi CBT, kebijakan privasi, dan moderasi belum selesai. Deployment Production tidak boleh digambarkan sebagai produk permainan yang sudah lengkap.
+Website saat ini masih berada pada tahap fondasi. Homepage, proyek database Supabase, tabel profil dasar, helper koneksi, dan konfigurasi environment sudah tersedia. UI login/profil, provisioning akun pemain, permainan, integrasi CBT, kebijakan privasi, dan moderasi belum selesai. Deployment Production tidak boleh digambarkan sebagai produk permainan yang sudah lengkap.
 
 ## Hemat kuota dan disiplin rilis
 - Hindari push kecil berulang ke main; gabungkan perubahan terkait menjadi satu commit rilis.

@@ -98,3 +98,8 @@ Ringkasan perubahan proyek yang terlihat oleh pengembang/pengguna. Detail teknis
 - Tabel `public.game_profiles` terdeteksi dengan RLS aktif.
 - Supabase Security, Performance, dan Health checks selesai tanpa temuan warning/critical.
 - UI autentikasi dan provisioning akun pemain belum dibuat.
+
+### Verification update
+- Commit `4d63b675edefb1a6fd6f8e76a1facc8a80542147` pada main terverifikasi.
+- GitHub Actions run #56 sukses untuk instalasi dependensi, TypeScript check, dan production build.
+- Deployment Vercel Production `dpl_8tAU6xVieG31bxMAwhWP5366zeSp` berstatus READY; SSO tetap aktif.

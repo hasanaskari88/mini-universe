@@ -299,3 +299,12 @@ Catatan kronologis sesi kerja. Setiap entri mencatat tujuan, perubahan, hasil ve
 - Belum ada integrasi CBT, realtime, atau fitur permainan yang diaktifkan.
 
 **Langkah berikutnya:** pasang helper Supabase pada source, jalankan CI, verifikasi deployment Production, lalu tentukan alur akun pemain yang aman sebelum membangun UI autentikasi.
+
+
+**Verifikasi setelah commit sesi 4:**
+- Commit GitHub: `4d63b675edefb1a6fd6f8e76a1facc8a80542147`.
+- GitHub Actions run #56 (`50631660791`) selesai **success**; dependency install, TypeScript check, dan production build semuanya lulus.
+- Deployment Vercel `dpl_8tAU6xVieG31bxMAwhWP5366zeSp` selesai **READY**, target Production, branch main.
+- URL deployment: https://mini-universe-4kl6pmfvf-heins14-6684.vercel.app
+- Vercel SSO Protection tetap aktif; website belum menjadi peluncuran publik.
+- Preview otomatis tetap dinonaktifkan.
