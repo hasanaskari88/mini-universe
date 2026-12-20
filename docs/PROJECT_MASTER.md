@@ -1,7 +1,7 @@
 # ARSIP INDUK PROYEK MINI UNIVERSE
 ## Educational Multiplayer World
 
-- Versi: 1.5
+- Versi: 1.6
 - Diperbarui: 20 Desember 2026
 - Status: Fondasi Next.js lolos CI; deployment Preview awal READY dan teruji HTTP 200; deployment otomatis dari main dinonaktifkan dan SSO Protection aktif untuk semua target.
 - Repository: https://github.com/hasanaskari88/mini-universe
@@ -101,7 +101,11 @@ Struktur modul domain, integrasi CBT, database, dan fitur permainan belum dibuat
 ## 12. Keputusan utama
 ADR-001: Mini Universe terpisah dari CBT. ADR-002: database terpisah. ADR-003: CBT hanya sumber soal via akses baca. ADR-004: validasi jawaban dan reward di server. ADR-005: Modular Monolith. ADR-006: Next.js dan TypeScript. ADR-007: Supabase kandidat database utama. ADR-008: realtime ditambahkan pada fase khusus. ADR-009: bertahap dan memperhatikan biaya. ADR-010: dokumentasi bersama kode di GitHub. ADR-011: lingkup dijaga dan perubahan dicatat. ADR-012: repository tetap Public untuk saat ini; dapat ditinjau ulang. ADR-013: pengembangan aplikasi dilakukan langsung melalui GitHub, tanpa ketergantungan Codespaces; pemeriksaan otomatis dijalankan melalui GitHub Actions.
 
-## 13. Aturan pengembangan
+## 13. Arah visual dan pengalaman pengguna
+
+Homepage diarahkan ke gaya ceria, ramah anak, penuh warna, dan terasa seperti dunia petualangan: latar terang hangat, aksen pastel biru/merah muda/kuning/hijau, sudut membulat, tipografi tegas yang bersahabat, ilustrasi dunia/planet, serta kartu fitur yang ekspresif. Antarmuka harus tetap mudah dibaca, responsif, ringan, dan tidak terlalu ramai. Ini merupakan arah visual awal yang akan dievaluasi melalui Preview dan masukan pengguna.
+
+## 14. Aturan pengembangan
 Setiap sesi: baca arsip dan status; pilih satu pekerjaan; implementasikan; uji; catat file, alasan, hasil, dan kendala; perbarui dokumen; tautkan dokumen baru di indeks; tentukan satu langkah berikutnya. Keputusan lama tidak dihapus, tetapi ditandai direvisi/digantikan beserta alasan. Ide baru masuk daftar rencana dan tidak otomatis mengubah pekerjaan aktif.
 
 ---
