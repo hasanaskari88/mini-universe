@@ -12,14 +12,14 @@ Daftar ini memuat hal yang perlu diselesaikan. Isu tidak dianggap selesai sebelu
 
 ## Fondasi Mini Universe
 - [ ] Tentukan MVP game pertama.
-- [ ] Buat aplikasi Next.js dan periksa build.
 - [ ] Buat proyek Supabase terpisah setelah biaya/kuota diverifikasi.
 - [ ] Desain ERD final dan migration awal.
 - [ ] Definisikan autentikasi dan peran admin/pemain.
+- [ ] Lakukan pemeriksaan visual manual Preview pada desktop dan perangkat mobile.
 
 ## Operasional
 - [x] **Koneksi GitHub–Vercel:** repository `hasanaskari88/mini-universe` berhasil dihubungkan setelah pengguna memberi akses repository ke Vercel.
-- [ ] **Verifikasi Preview:** deployment dari branch `preview/initial` telah dibuat dan teridentifikasi sebagai target Preview, tetapi status terakhir masih `BUILDING`. Periksa hingga `READY` dan uji URL sebelum menandai selesai.
+- [x] **Deployment Preview awal:** deployment dari branch `preview/initial` berstatus `READY`; URL mengembalikan HTTP 200 dan memuat konten beranda yang diharapkan.
 - [ ] Tentukan kebutuhan domain dan hosting.
 - [ ] Tentukan kebijakan privasi, moderasi, retensi, dan perlindungan pengguna anak.
 - [ ] Susun strategi backup dan pemulihan.
