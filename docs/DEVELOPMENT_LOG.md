@@ -501,3 +501,10 @@ Catatan kronologis sesi kerja. Setiap entri mencatat tujuan, perubahan, hasil ve
 **Verifikasi:** Edge Function berhasil dideploy dan berstatus `ACTIVE` dengan JWT verification aktif. CI GitHub Actions dan deployment Vercel untuk perubahan panel masih harus diperiksa. Pengujian browser pembuatan akun, login pemain, reset password, serta penolakan role non-admin belum dilakukan.
 
 **Langkah berikutnya:** setelah CI/deployment berhasil, admin membuat satu akun uji pemain, menguji login dan profil pemain, lalu memastikan akun player tidak dapat membuka `/admin` atau menjalankan Edge Function.
+
+
+## 21 Desember 2026 — Kartu login cetak dan reset password
+**Tujuan:** memudahkan admin membagikan kredensial awal dan membantu pemain yang lupa password.
+**Perubahan:** Edge Function membuat password sementara acak pada create/reset dan mengembalikannya satu kali kepada admin. Panel admin menampilkan kartu login, tombol cetak, salin data login, dan pintasan memilih pemain untuk reset. Print layout diarahkan ke ukuran A6.
+**Keamanan:** plaintext tidak disimpan di database, log, daftar pemain, atau arsip. Reset mengganti password sebelumnya; kartu lama tidak berlaku.
+**Verifikasi:** Edge Function admin-player-management versi 2 berhasil dideploy dan berstatus ACTIVE dengan verify_jwt=true. CI/Vercel serta uji browser/printer dan login hasil kartu masih perlu diverifikasi.
