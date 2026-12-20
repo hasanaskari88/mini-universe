@@ -118,3 +118,14 @@ Ringkasan perubahan proyek yang terlihat oleh pengembang/pengguna. Detail teknis
 - Provisioning akun pemain oleh admin/pengelola.
 - Pembuatan akun uji dan verifikasi login/logout nyata.
 - Panel admin dan reset password terkelola.
+
+## [0.4.1-profile-access-hardening] — 2026-12-20
+### Changed
+- Membatasi `game_profiles` menjadi baca-saja bagi pemain; insert/update/delete hanya melalui pengelola.
+- Mencabut privilege anon pada tabel profil.
+- Menetapkan halaman profil sebagai dynamic rendering agar sesi diverifikasi pada request, bukan static prerender.
+### Verification
+- GitHub Actions run #61 sukses: TypeScript check dan production build.
+- Deployment Vercel Production `dpl_9nLrX3KcLDg498b3JA2TLSaB6xgR` berstatus READY; SSO tetap aktif.
+- Verifikasi privilege: authenticated SELECT=true, INSERT/UPDATE=false; anon SELECT=false; RLS aktif.
+- Login nyata belum diuji karena akun uji belum dibuat.

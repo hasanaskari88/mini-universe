@@ -13,7 +13,7 @@
 Proyek ini khusus untuk Grisan Universe. Database CBT sumber tidak dipakai sebagai database aplikasi dan tidak boleh diubah oleh Grisan Universe.
 
 ## Migration yang sudah diterapkan
-Migration `20261220132757_create_game_profiles` berhasil diterapkan dan diverifikasi pada 20 Desember 2026.
+Migration `20261220132757_create_game_profiles` serta dua migration penguncian hak tulis berhasil diterapkan dan diverifikasi pada 20 Desember 2026.
 
 Tabel `public.game_profiles`:
 - `id`: UUID, primary key, foreign key ke `auth.users.id`, cascade delete.
@@ -22,11 +22,13 @@ Tabel `public.game_profiles`:
 - `avatar_key`: default `explorer-01`.
 - `created_at`, `updated_at`: timestamp.
 
-RLS aktif. Policy hanya mengizinkan pengguna terautentikasi membaca, membuat, dan memperbarui profil miliknya sendiri. Tidak ada policy publik. Tabel belum memiliki baris pemain.
+RLS aktif. Hanya ada policy SELECT yang mengizinkan pengguna terautentikasi membaca profil miliknya sendiri. Hak INSERT, UPDATE, DELETE dicabut dari anon dan authenticated; grant SELECT diberikan hanya kepada authenticated. Anon tidak memiliki grant. Provisioning profil dilakukan pengelola melalui jalur admin/SQL Editor sampai panel admin tersedia. Tabel belum memiliki baris pemain.
 
 ## Migration source
 File SQL yang disimpan di repository:
 `supabase/migrations/20261220132757_create_game_profiles.sql`
+`supabase/migrations/20261220140500_lock_profile_writes_to_admin.sql`
+`supabase/migrations/20261220140600_revoke_anonymous_profile_access.sql`
 
 ## Model login kode pemain
 
@@ -41,7 +43,7 @@ Supabase Auth password sign-in menerima email atau nomor telepon. Agar pemain te
 ### Provisioning manual awal (sementara)
 1. Di Supabase Dashboard, buat Auth user dengan email internal `kodepemain@players.grisan.invalid` dan password awal yang diberikan secara aman kepada pemain; tandai email sebagai confirmed karena alamat internal tidak menerima email.
 2. Salin UUID user dari Auth Users.
-3. Jalankan insert profil melalui SQL Editor menggunakan UUID, kode pemain yang sama, nama tampilan, dan avatar. Jangan memasukkan password ke SQL atau tabel.
+3. Jalankan insert profil melalui SQL Editor menggunakan UUID, kode pemain yang sama, nama tampilan, dan avatar. Hak tulis pemain melalui Data API sengaja dicabut; hanya pengelola berwenang yang membuat profil. Jangan memasukkan password ke SQL atau tabel.
 4. Uji login dari halaman `/login`; pastikan profil tampil di `/profile`.
 
 Contoh SQL untuk profil (ganti nilai contoh dengan data yang benar):
@@ -60,6 +62,7 @@ values ('00000000-0000-0000-0000-000000000000', 'pemain_01', 'Pemain 01');
 
 ## Belum dikerjakan
 - Tabel progres, wallet, inventory, quest, match, dan cache soal.
+- Panel provisioning akun dan alur reset password yang aman.
 - Backup/restore dan kebijakan retensi.
 - Uji akses lintas pengguna dan review RLS lanjutan.
 - Provisioning akun admin yang aman, reset password terkelola, dan pengujian login nyata.

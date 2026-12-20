@@ -7,7 +7,7 @@ Baseline diterapkan sebagian. Proyek Supabase terpisah aktif; RLS pada `public.g
 - Database Grisan Universe terpisah dari CBT; project ref `zkafqrtlobkelyaprncx`.
 - URL dan publishable key disimpan sebagai environment variables Vercel untuk Production dan Development. Publishable key memang dapat berada di sisi klien; RLS tetap menjadi batas akses.
 - Gunakan RLS dan pemeriksaan otorisasi server-side.
-- `game_profiles` hanya mengizinkan pengguna terautentikasi membaca/mengubah profilnya sendiri; tidak ada akses publik.
+- `game_profiles` hanya mengizinkan pengguna terautentikasi membaca profil miliknya sendiri. Hak INSERT/UPDATE/DELETE pemain dicabut; anon tidak memiliki grant. Provisioning profil tetap melalui pengelola sampai panel admin aman tersedia.
 - Jangan menambahkan kolom XP/koin ke tabel profil yang dapat diperbarui pemain.
 - Service-role key hanya di server dan tidak pernah menggunakan prefix variabel publik.
 - Jangan meminta, menyimpan, atau mencatat password CBT.

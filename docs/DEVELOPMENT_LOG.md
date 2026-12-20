@@ -353,3 +353,16 @@ Catatan kronologis sesi kerja. Setiap entri mencatat tujuan, perubahan, hasil ve
 - Setelah typecheck lulus, production build mengungkap halaman `/profile` mencoba membuat klien Supabase saat static prerender di lingkungan CI yang memang tidak memiliki kredensial.
 - Halaman profil ditetapkan dinamis (`force-dynamic`) agar pemeriksaan sesi dan koneksi Supabase baru berjalan saat ada permintaan pengguna, bukan pada waktu build.
 - Ini juga sesuai kebutuhan halaman privat yang bergantung pada cookie sesi.
+
+
+**Verifikasi akhir sesi 5 — 20 Desember 2026:**
+- Commit kode profil dinamis: `5e881ce2b79619def952d11a3cbab4867f0d9da6`.
+- GitHub Actions run #61 (`50634894595`) selesai **success**; TypeScript check dan production build keduanya lulus.
+- Deployment Vercel `dpl_9nLrX3KcLDg498b3JA2TLSaB6xgR` selesai **READY**, target Production, branch main.
+- Project Vercel diverifikasi tetap `live: false` dan SSO Protection aktif untuk semua target; tidak ada peluncuran publik.
+- Dua migration pengamanan profil diterapkan: `lock_profile_writes_to_admin` dan `revoke_anonymous_profile_access`.
+- Verifikasi SQL: authenticated dapat SELECT tetapi tidak INSERT/UPDATE; anon tidak memiliki SELECT grant; RLS aktif dengan satu policy SELECT kepemilikan. Security check selesai tanpa warning.
+- Tidak ada akun pemain uji atau baris profil yang dibuat. Alur login UI sudah lolos build, tetapi autentikasi nyata belum dapat dinyatakan teruji sampai provisioning akun uji dilakukan.
+- Tidak ada perubahan pada repository atau database CBT.
+
+**Langkah berikutnya:** buat satu akun uji terkelola melalui Supabase Dashboard, buat profilnya melalui SQL Editor, lalu uji login/logout. Setelah itu bangun panel admin minimal untuk provisioning dan reset password.
