@@ -186,3 +186,31 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .lounge-footer { display:flex; justify-content:space-between; gap:12px; padding:22px 0 5px; color:#929bb0; font-size:.75rem; font-weight:800; }.lounge-footer a { color:#6d83b3; }
 @media(max-width:760px) { .lounge-shell { width:min(100% - 28px,560px); }.lounge-header { align-items:flex-start; }.lounge-nav { margin-left:auto; }.lounge-header .theme-picker { width:100%; }.lounge-welcome { grid-template-columns:1fr; padding:25px 20px; }.lounge-avatar-scene { min-height:205px; }.lounge-playerbar { flex-wrap:wrap; gap:16px; }.lounge-player { flex-basis:100%; }.lounge-stat { flex:1; }.lounge-destination-grid,.lounge-bottom-grid { grid-template-columns:1fr; }.lounge-destination { min-height:205px; }.lounge-section-heading { align-items:flex-start; }.lounge-footer { flex-direction:column; } }
 @media(prefers-reduced-motion:reduce) { .lounge-avatar { animation:none; } }
+
+
+/* Simplified social-style lounge and player profile setup. */
+.simple-lounge { width:min(1060px,calc(100% - 40px)); margin:0 auto; padding-bottom:24px; }
+.simple-lounge-header { display:flex; align-items:center; justify-content:space-between; gap:18px; padding:20px 0; }
+.simple-lounge-actions { display:flex; align-items:center; gap:16px; }
+.lounge-room-label { display:flex; align-items:center; gap:8px; color:#7e8aa4; font-size:.68rem; font-weight:1000; letter-spacing:.1em; }
+.lounge-room-label i { width:8px; height:8px; border-radius:50%; background:#65c88a; box-shadow:0 0 0 4px #65c88a22; }
+.simple-login-link { padding:10px 17px; border-radius:99px; color:white; background:#647ed0; font-size:.83rem; font-weight:900; }
+.simple-lounge-hero { display:grid; grid-template-columns:1.05fr .95fr; align-items:center; gap:30px; min-height:360px; padding:36px 38px; border:2px solid white; border-radius:30px; background:linear-gradient(115deg,#fff0e9,#f2efff 58%,#e8f8ff); box-shadow:0 8px 0 #e8edf8; }
+.simple-lounge-copy h1 { margin:14px 0; font-size:clamp(2.8rem,6vw,4.6rem); line-height:.98; letter-spacing:-.075em; }
+.simple-lounge-copy p { max-width:490px; color:#6e7894; line-height:1.75; }
+.simple-lounge-buttons { display:flex; align-items:center; flex-wrap:wrap; gap:16px; margin:23px 0 13px; }
+.simple-secondary-link { color:#647ed0; font-size:.85rem; font-weight:900; }
+.simple-lounge-note { color:#929bb0; font-size:.75rem; }
+.simple-lounge-art { position:relative; display:flex; align-items:flex-end; justify-content:center; min-height:265px; overflow:hidden; border:2px solid #ffffffd9; border-radius:26px; background:linear-gradient(#b8e6ff 0%,#e5dcff 67%,#c4e8d0 68%); }
+.lounge-window { position:absolute; top:23px; left:50%; display:flex; justify-content:space-around; width:74%; height:105px; padding:13px; border:7px solid #ffffffb8; border-radius:18px; background:linear-gradient(140deg,#647fbc,#9b9be2); transform:translateX(-50%); color:white; font-size:1.3rem; }
+.lounge-sofa { z-index:2; display:flex; align-items:center; justify-content:space-around; width:76%; height:90px; margin-bottom:31px; border:7px solid #ffffffb8; border-radius:28px 28px 17px 17px; background:linear-gradient(110deg,#ff9e9a,#ff83b3); box-shadow:0 10px 0 #d46c9b; font-size:2.6rem; }
+.lounge-coffee { position:absolute; z-index:3; bottom:23px; left:12%; font-size:2rem; }.lounge-rug { position:absolute; bottom:-48px; width:86%; height:105px; border-radius:50%; background:#ffffff80; }
+.simple-lounge-room { display:grid; grid-template-columns:1fr .85fr; align-items:center; gap:22px; padding:35px 7px; }
+.simple-lounge-room h2 { margin:8px 0; color:#34466c; font-size:1.55rem; letter-spacing:-.04em; }.simple-lounge-room p { max-width:490px; color:#78839c; font-size:.87rem; line-height:1.7; }
+.simple-arena-card { display:flex; align-items:center; gap:14px; padding:19px; border:1px solid #ffe1d5; border-radius:20px; background:#fff1ea; color:#34466c; }.simple-arena-card>span { display:grid; width:48px; height:48px; place-items:center; border-radius:15px; background:white; font-size:1.6rem; }.simple-arena-card div { flex:1; }.simple-arena-card strong,.simple-arena-card small { display:block; }.simple-arena-card small { margin-top:5px; color:#8993a8; font-size:.72rem; }.simple-arena-card>b { color:#e88487; }
+.simple-lounge-footer { display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; padding:18px 0; border-top:1px solid #e8edf7; color:#8c96aa; font-size:.75rem; }.simple-lounge-footer a { color:#6d83b3; font-weight:800; }
+.auth-submit-link { display:flex; align-items:center; justify-content:center; text-decoration:none; }
+.profile-form select { width:100%; padding:13px 14px; border:1px solid #dfe5f1; border-radius:12px; background:white; color:#34466c; font:inherit; }
+.profile-success { padding:10px 12px; border-radius:10px; color:#28774b; background:#eaf8ef; font-size:.84rem; font-weight:800; }
+.profile-logout { width:100%; border:0; background:transparent; cursor:pointer; }
+@media(max-width:760px) { .simple-lounge { width:min(100% - 28px,560px); }.simple-lounge-header { flex-wrap:wrap; }.simple-lounge-header .theme-picker { width:100%; }.simple-lounge-actions { margin-left:auto; }.simple-lounge-hero { grid-template-columns:1fr; padding:26px 21px; }.simple-lounge-art { min-height:220px; }.simple-lounge-room { grid-template-columns:1fr; padding:28px 0; }.simple-lounge-footer { flex-direction:column; } }
