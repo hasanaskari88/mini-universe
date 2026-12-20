@@ -404,3 +404,20 @@ Catatan kronologis sesi kerja. Setiap entri mencatat tujuan, perubahan, hasil ve
 - Satu commit role pertama sempat gagal build; ini sudah diperbaiki sebelum sesi dinyatakan lulus. Tidak ada perubahan pada repository/database CBT.
 
 **Langkah berikutnya yang diperlukan dari pemilik proyek:** buat satu Auth user pengelola dan baris profil role admin mengikuti `docs/ADMIN_BOOTSTRAP.md`. Jangan kirim password, token, atau secret melalui chat. Setelah langkah itu, uji login dan halaman `/admin`; panel CRUD siswa belum dibuat.
+
+
+## 20 Desember 2026 — Sesi 7: Bootstrap akun pengelola pertama
+
+**Tujuan:** mengaktifkan akun administrator pertama agar fondasi autentikasi dan panel dapat diuji.
+
+**Tindakan:**
+- Pemilik proyek membuat pengguna Auth internal `admin@players.grisan.invalid` melalui Supabase Dashboard.
+- Pemeriksaan read-only pada Auth mengonfirmasi satu pengguna dengan email terkonfirmasi.
+- Profil dipasangkan pada `public.game_profiles` menggunakan UUID Auth yang sama, username `admin`, display name `Pengelola Grisan`, avatar default `explorer-01`, dan role `admin`.
+- Password tidak dibaca, tidak diminta, dan tidak dicatat dalam repository atau arsip.
+
+**Verifikasi database:** join antara `auth.users` dan `public.game_profiles` mengembalikan satu akun yang sesuai; `auth_email_confirmed=true`, `role=admin`. Profil kini bukan lagi kosong.
+
+**Batas verifikasi:** belum ada pengujian login/logout browser dari sisi pengguna; belum dapat menyatakan alur autentikasi end-to-end lulus sampai pemilik proyek mencoba masuk. Panel belum menyediakan CRUD akun pemain atau reset password.
+
+**Langkah berikutnya:** pengguna login memakai kode `admin` dan password yang dibuatnya sendiri; periksa profil, buka `/admin`, lalu logout. Setelah itu lanjutkan fungsi provisioning pemain melalui endpoint server/Edge Function yang memeriksa admin pada setiap permintaan.

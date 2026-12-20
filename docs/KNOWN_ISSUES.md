@@ -18,9 +18,10 @@ Daftar ini memuat hal yang perlu diselesaikan. Isu tidak dianggap selesai sebelu
 - [x] Menetapkan login kode pemain + password melalui identifier internal server-side; tidak meminta email pribadi siswa.
 - [x] Membuat halaman login dan profil dasar; tidak menyediakan pendaftaran mandiri.
 - [x] Tambahkan role player/admin dengan default player dan halaman /admin yang memeriksa role di server.
-- [ ] Buat alur provisioning akun oleh admin/pengelola dan reset password terkelola.
-- [ ] Buat akun pengelola pertama melalui panduan ADMIN_BOOTSTRAP.md dan verifikasi login/logout serta pembatasan akses /admin.
-- [ ] Buat akun uji melalui Supabase Dashboard dan verifikasi login, logout, serta akses profil.
+- [ ] Buat alur provisioning akun oleh admin/pengelola dan reset password terkelola melalui server/Edge Function.
+- [x] Buat akun Auth pengelola pertama dan pasangkan profil role admin; data diverifikasi melalui join Auth–profil.
+- [ ] Uji login/logout melalui browser dan pastikan akses /admin berhasil untuk akun admin.
+- [ ] Buat akun uji pemain biasa dan pastikan akun non-admin ditolak dari /admin.
 - [ ] Tentukan kebijakan privasi, moderasi, retensi, dan perlindungan pengguna anak.
 
 ## Audit dan integrasi CBT

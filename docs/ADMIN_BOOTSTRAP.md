@@ -1,8 +1,13 @@
 # Bootstrap Pengelola Pertama
 
+<small>Status 20 Desember 2026: akun pengelola pertama sudah dibuat dan profilnya terverifikasi. Panduan ini dipertahankan sebagai catatan operasional; jangan membuat akun admin kedua.</small>
+
 Panduan ini hanya untuk membuat satu akun pengelola awal. Jangan gunakan email pribadi siswa dan jangan mengirim password melalui chat.
 
-## 1. Buat pengguna Auth
+## Status akun pertama
+Pengguna Auth internal sudah dibuat dan terkonfirmasi. Profil `admin` sudah terpasang pada `public.game_profiles` dengan role `admin`. Password dan UUID tidak dicatat di dokumen ini.
+
+## 1. Buat pengguna Auth (langkah selesai; tidak perlu diulang)
 
 1. Buka Supabase Dashboard dan pilih proyek `grisan-universe`.
 2. Buka **Authentication → Users**.

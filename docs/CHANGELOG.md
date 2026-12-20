@@ -144,3 +144,15 @@ Ringkasan perubahan proyek yang terlihat oleh pengembang/pengguna. Detail teknis
 - Deployment Vercel Production `dpl_5S6oPY9oLNtou6xYLNqtUQDaeGrg` berstatus READY.
 ### Pending
 - Bootstrap akun admin pertama, verifikasi login nyata, dan Edge Function terproteksi untuk provisioning/reset akun pemain.
+
+
+## [0.4.3-first-admin-provisioned] — 2026-12-20
+### Changed
+- Membuat akun Auth pengelola pertama melalui Supabase Dashboard.
+- Memasangkan profil `admin` dengan UUID Auth yang sama.
+### Verification
+- Email Auth terkonfirmasi dan join Auth–profil menunjukkan `role=admin`.
+- Password dan UUID tidak disimpan dalam arsip.
+### Pending
+- Uji login/logout melalui browser dan akses panel admin.
+- Provisioning akun pemain dan reset password masih membutuhkan fungsi server/Edge Function terproteksi.
