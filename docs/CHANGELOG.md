@@ -1,3 +1,11 @@
+## [0.9.2-admin-ci-production-verified] — 2026-12-21
+### Verified
+- GitHub Actions run `50696165769` lulus pada TypeScript check dan production build.
+- Deployment Vercel Production untuk commit `b366e7e487e16640ac51d94023abbe0f74261d6e` berstatus READY.
+- Route `/admin` menyediakan pengelolaan akun dan kartu login cetak A6.
+### Pending
+- Pengujian browser oleh pemilik akun admin, akun pemain uji, cetak fisik, dan uji role non-admin.
+
 ## [0.9.1-admin-build-fix] — 2026-12-21
 ### Fixed
 - Mengecualikan `supabase/functions` dari TypeScript check Next.js karena file Edge Function menggunakan runtime Deno dan di-typecheck oleh toolchain Supabase.
