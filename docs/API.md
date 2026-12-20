@@ -1,7 +1,7 @@
 # Kontrak API
 
 ## Status
-Belum ada endpoint bisnis yang dibuat. Koneksi Supabase dan helper SSR sudah tersedia; kontrak endpoint akun, permainan, dan integrasi CBT tetap konseptual.
+Endpoint pengelolaan akun pemain pertama telah tersedia melalui Supabase Edge Function `admin-player-management`. Endpoint memverifikasi JWT dan memeriksa `game_profiles.role=admin` pada setiap permintaan. Kontrak permainan dan integrasi CBT tetap konseptual.
 
 ## Integrasi CBT
 Mini Universe membutuhkan API baca khusus dari CBT. Endpoint, autentikasi antarsistem, skema respons, batas akses, dan versi API harus disepakati sebelum implementasi.
@@ -25,3 +25,12 @@ Nama, metode HTTP, payload, skema error, otorisasi, dan rate limit akan ditetapk
 - Log tanpa menyimpan secret atau data sensitif yang tidak diperlukan.
 
 Lihat [Arsip Induk](PROJECT_MASTER.md) dan [Keamanan](SECURITY.md).
+
+
+## Supabase Edge Function: admin-player-management
+- `POST { action: "list" }` mengembalikan data profil dengan role player saja.
+- `POST { action: "create", username, displayName, password }` membuat akun Auth internal dan profil role player. Kode 3–20 karakter lowercase/angka/underscore; nama 1–40 karakter; password minimal 8 karakter.
+- `POST { action: "reset-password", username, password }` mengatur password baru untuk akun role player; minimal 8 karakter.
+- JWT diverifikasi di gateway dan token diverifikasi ulang. Role admin diperiksa di database pada setiap request.
+- Service-role key hanya digunakan pada runtime Edge Function, tidak pernah dikirim ke browser.
+- Pendaftaran mandiri tetap tertutup; tidak ada aksi membuat admin atau mengubah role.
