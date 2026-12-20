@@ -1,9 +1,9 @@
 # ARSIP INDUK PROYEK MINI UNIVERSE
 ## Educational Multiplayer World
 
-- Versi: 2.8
+- Versi: 2.9
 - Diperbarui: 20 Desember 2026
-- Status: Homepage Grisan Universe, empat tema, Universe Lounge sebagai pusat dunia, dan demo Battle Arena mode tamu tersedia di main. Proyek Supabase khusus Grisan Universe aktif; migration profil awal dan RLS sudah diterapkan; helper Supabase SSR serta environment variables Vercel telah disiapkan. Halaman login kode pemain dan profil dasar sudah dibuat menggunakan Supabase Auth; RLS profil sudah dikunci read-only untuk pemain; role `player/admin` tersedia; halaman `/admin` dilindungi pemeriksaan role server-side. TypeScript dan production build untuk role admin sudah lulus pada CI #64; deployment Production terbaru READY. Akun pengelola pertama sudah dibuat dan profil admin terverifikasi di database; uji login/logout dan akses panel melalui browser masih menjadi langkah berikutnya. Preview otomatis dinonaktifkan; SSO tetap aktif.
+- Status: Homepage Grisan Universe, Lounge ringkas, login kode pemain, profil dengan pengaturan nama/avatar, role `player/admin`, dan panel admin terproteksi tersedia di main. Supabase Grisan terpisah aktif; satu pengguna Auth pengelola sudah ada dan profil `admin` kini dipasangkan. Pendaftaran mandiri ditutup; akun pemain disiapkan pengelola. Uji login/logout dan akses panel melalui browser masih diperlukan. CI/deployment perubahan terbaru menunggu verifikasi. Preview otomatis dinonaktifkan; Vercel SSO tetap aktif.
 - Repository: https://github.com/hasanaskari88/mini-universe
 
 > Dokumen ini adalah sumber rujukan utama proyek. Semua dokumen turunan wajib ditautkan di bagian indeks.
@@ -44,7 +44,7 @@ Pendekatan awal: **Modular Monolith**. Fondasi kode saat ini memakai Next.js App
 Account; Player Profile; Avatar; Learning; Game Engine; Battle Arena; Adventure World; Rewards; Inventory; Leaderboard; Social Interaction; Moderation; Admin.
 
 ## 7. Database dan rancangan data
-**Status implementasi:** proyek Supabase `grisan-universe` aktif di region Singapore, project ref `zkafqrtlobkelyaprncx`, PostgreSQL 17.12. Migration `create_game_profiles`, penguncian hak tulis, dan `add_player_roles` telah diterapkan. Tabel `public.game_profiles` memakai RLS: pemain terautentikasi hanya dapat membaca profil miliknya; anon tidak memiliki grant; insert/update/delete pemain dicabut. Satu akun pengelola pertama telah diprovisikan dan diverifikasi; akun pemain/siswa belum dibuat. UI login dan profil dasar tersedia; login nyata menunggu pengujian browser.
+**Status implementasi:** proyek Supabase `grisan-universe` aktif di region Singapore, project ref `zkafqrtlobkelyaprncx`, PostgreSQL 17.12. Migration `create_game_profiles`, penguncian hak tulis, dan `add_player_roles` telah diterapkan. Tabel `public.game_profiles` memakai RLS: pemain terautentikasi hanya dapat membaca profil miliknya; INSERT/DELETE tetap dicabut; UPDATE hanya diizinkan pada `display_name`, `avatar_key`, dan `updated_at` untuk baris miliknya. Username dan role tidak dapat diubah pemain. Satu pengguna Auth pengelola yang sudah ada kini memiliki profil role `admin`; akun pemain belum dibuat. Login dan profil dapat digunakan setelah sesi Auth berhasil.
 
 `game_profiles`, `player_settings`, `avatars`, `player_progress`, `player_wallets`, `wallet_transactions`, `game_items`, `player_inventory`, `player_rewards`, `question_packages`, `question_cache`, `question_sync_logs`, `game_rooms`, `matches`, `match_players`, `game_answers`, `quests`, `quest_progress`, `admin_settings`, `moderation_logs`.
 
@@ -60,7 +60,7 @@ mini-universe/
 │   ├── login/
 │   │   ├── actions.ts
 │   │   └── page.tsx
-│   ├── profile/page.tsx
+│   ├── profile/\n│   │   ├── actions.ts\n│   │   └── page.tsx\n│   ├── lounge/page.tsx\n│   ├── register/page.tsx
 │   ├── globals.css
 │   ├── layout.tsx
 │   └── page.tsx
@@ -97,7 +97,7 @@ Helper Supabase SSR, halaman login kode pemain, halaman profil, dan migration aw
 
 ## 10. Roadmap
 - Fase 0: perencanaan, audit CBT, arsitektur, keamanan, dokumentasi.
-- Fase 1: repository, Next.js, desain dasar, proyek Supabase terpisah, migration profil awal, helper SSR, UI login kode pemain, dan profil dasar selesai; provisioning akun admin dan uji login nyata masih berjalan.
+- Fase 1: repository, Next.js, Supabase terpisah, login kode pemain, akun Auth admin pertama, panel admin dasar, dan profil dengan pengaturan nama/avatar tersedia; uji login browser dan provisioning akun pemain masih berjalan.
 - Fase 2: profil, avatar, XP, level, koin, inventory.
 - Fase 3: API baca CBT, sinkronisasi, cache, validator server.
 - Fase 4: satu game edukatif dan reward.
@@ -183,4 +183,4 @@ Panduan pembuatan pengelola pertama ada di [ADMIN_BOOTSTRAP.md](ADMIN_BOOTSTRAP.
 
 **Batas prototipe:** Lounge saat ini merupakan hub antarmuka 2D, belum dunia 3D, belum ada pemain online sungguhan, chat, room multiplayer, avatar tersimpan, XP/koin persisten, atau progres tersimpan. Angka status adalah placeholder. SSO Vercel tetap aktif; login pemain tidak diwajibkan untuk demo, tetapi panel admin tetap terlindungi.
 
-**Langkah berikutnya:** verifikasi CI dan deployment, lalu tinjau Lounge di desktop/ponsel. Berikutnya fokus pada identitas avatar dan progres demo sebelum integrasi soal CBT baca-saja.
+**Langkah berikutnya:** verifikasi CI dan deployment, lalu tinjau Lounge di desktop/ponsel. Berikutnya fokus pada identitas avatar dan progres demo sebelum integrasi soal CBT baca-saja.\n\n## 20 Desember 2026 — Penyederhanaan Lounge dan alur akun (versi 2.9)\n\nLounge disederhanakan menjadi ruang berkumpul yang lebih lapang: sapaan, ilustrasi lounge, satu tombol masuk, dan satu tujuan permainan aktif (Battle Arena demo). Kartu-kartu status/fitur yang sebelumnya membuat halaman terasa seperti dashboard dihapus. Tautan info pendaftaran tersedia, tetapi menjelaskan bahwa pendaftaran mandiri ditutup.\n\n**Koreksi status akun setelah pemeriksaan database:** Auth sudah memiliki satu pengguna internal pengelola yang terkonfirmasi, tetapi tabel `game_profiles` ternyata kosong. Profil admin kemudian dipasangkan pada pengguna Auth tersebut; tidak dibuat akun Auth admin kedua. Karena akun admin sudah ada, halaman `/register` hanya menyampaikan bahwa pendaftaran mandiri ditutup dan mengarahkan ke login. Akun pemain nantinya dibuat oleh admin melalui jalur provisioning terproteksi.\n\nHalaman `/profile` kini memungkinkan pengguna mengubah nama tampilan dan memilih avatar. Migration `20261220140754_allow_safe_profile_edits` membatasi hak UPDATE ke kolom `display_name`, `avatar_key`, dan `updated_at` dengan policy kepemilikan. Username dan role tetap tidak dapat diubah pemain. Password admin tidak diubah.\n\nDokumen turunan yang diperbarui: README, DEVELOPMENT_LOG, CHANGELOG, ROADMAP, DATABASE, SECURITY, ADMIN_BOOTSTRAP, dan KNOWN_ISSUES. Database CBT tidak disentuh. Vercel SSO tetap aktif.
