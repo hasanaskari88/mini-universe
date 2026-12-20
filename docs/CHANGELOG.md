@@ -34,3 +34,11 @@ Ringkasan perubahan proyek yang terlihat oleh pengembang/pengguna. Detail teknis
 ### Changed
 - Penyegaran homepage pada branch `preview/initial` dengan tema ceria dan ramah anak, ilustrasi dunia berbasis CSS, palet pastel, kartu fitur berwarna, dan penyesuaian responsif.
 - Arah visual awal didokumentasikan di Arsip Induk.
+
+
+## [Unreleased] — 20 Desember 2026
+### Changed
+- Branding antarmuka dan metadata diubah menjadi **Grisan Universe**; nama repository tetap `mini-universe`.
+- Menambahkan pemilih empat tema: Candy, Space, Jungle, dan Ocean.
+### Pending
+- Integrasi animasi eksternal menunggu konfirmasi nama aplikasi, jenis aset, format ekspor, dan lisensi.
