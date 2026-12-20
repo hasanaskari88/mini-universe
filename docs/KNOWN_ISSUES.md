@@ -22,7 +22,8 @@ Daftar ini memuat hal yang perlu diselesaikan. Isu tidak dianggap selesai sebelu
 - [x] Memperbaiki TypeScript check agar folder Supabase Edge Function berbasis Deno tidak ikut diperiksa oleh Next.js.
 - [x] CI run `50696165769` sukses untuk TypeScript check dan production build; deployment Production terbaru berstatus READY.
 - [ ] Pengelola membuka `/admin` melalui browser dan mengonfirmasi panel tampil.
-- [ ] Uji pemuatan daftar pemain setelah perbaikan token Bearer.
+- [x] Perbaikan panel bulk-player lulus GitHub Actions run `50697188675` dan Vercel Production deployment `dpl_22AQTVbtEBA3LmbVcsDASGVGMAUw` READY.
+- [ ] Uji pemuatan daftar pemain setelah perbaikan token Bearer di browser admin.
 - [ ] Uji bulk-create untuk beberapa akun, termasuk satu kode duplikat dan satu baris tidak valid.
 - [ ] Uji cetak kartu A6, login menggunakan kredensial kartu, dan penolakan akses untuk role player.
 - [x] Pengguna Auth pengelola pertama sudah ada; profil `admin` yang sebelumnya belum ada kini dipasangkan dan diverifikasi.
