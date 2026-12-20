@@ -230,8 +230,10 @@ Ringkasan perubahan proyek yang terlihat oleh pengembang/pengguna. Detail teknis
 - Password plaintext hanya dikembalikan satu kali ke admin yang terautentikasi; tidak disimpan ke database, daftar pemain, atau log.
 - Reset mengganti password lama; kartu sebelumnya tidak berlaku.
 ### Verification
-- Supabase Edge Function versi 2 aktif dengan JWT verification tetap aktif.
-- CI, deployment Vercel, dan uji login/print browser masih menunggu.
+- Supabase Edge Function versi 3 aktif dengan JWT verification tetap aktif.
+- CI run `50697188675` sukses; deployment Production `dpl_22AQTVbtEBA3LmbVcsDASGVGMAUw` READY.
+- CI run `50697188675` sukses untuk TypeScript check dan production build.
+- Deployment Vercel Production `dpl_22AQTVbtEBA3LmbVcsDASGVGMAUw` berstatus READY.
 
 
 ## [0.9.1-admin-bulk-players] — 2026-12-21
