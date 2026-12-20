@@ -11,10 +11,10 @@
 | 6 | Adventure World, event, leaderboard, sosial, moderasi | Belum dimulai |
 
 ## Fokus aktif
-Fokus aktif: uji pembuatan akun pemain, login pemain, dan penolakan akses admin untuk role player. Setelah alur akun terverifikasi, lanjutkan ke satu game edukatif yang memakai cache soal CBT baca-saja. Multiplayer penuh tetap tahap lanjutan; panel admin tetap terlindungi.
+Fokus aktif: verifikasi pemuatan daftar pemain, uji bulk provisioning dan cetak kartu massal, login pemain, serta penolakan akses admin untuk role player. Setelah alur akun terverifikasi, lanjutkan ke satu game edukatif yang memakai cache soal CBT baca-saja. Multiplayer penuh tetap tahap lanjutan; panel admin tetap terlindungi.
 
 Perubahan urutan harus dicatat di [DECISIONS.md](DECISIONS.md) dan [Arsip Induk](PROJECT_MASTER.md).
 
 
 ## Pembaruan alur akun
-Panel admin kini membuat password sementara otomatis dan menyediakan kartu login cetak. Jika kartu hilang, admin melakukan reset untuk menerbitkan password baru; password lama tidak bisa ditampilkan kembali. Uji browser/printer dan login kredensial hasil kartu masih harus dilakukan.
+Panel admin kini menerima daftar massal hingga 100 pemain (format kode | nama), membuat password sementara otomatis, menampilkan hasil sukses/gagal per baris, menyediakan pencarian pemain, dan mencetak kartu secara massal. Jika kartu hilang, admin melakukan reset untuk menerbitkan password baru; password lama tidak bisa ditampilkan kembali. Uji browser/printer dan login kredensial hasil kartu masih harus dilakukan.
