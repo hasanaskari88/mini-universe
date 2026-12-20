@@ -198,3 +198,12 @@ Status verifikasi: Edge Function aktif dan JWT verification aktif; CI, deploymen
 
 ## 20. Kartu login pemain dan pemulihan akses
 Panel admin membuat password sementara otomatis saat akun dibuat. Kredensial ditampilkan satu kali dalam kartu login yang dapat dicetak (A6). Jika pemain lupa password atau kartu hilang, admin melakukan reset untuk membuat password baru dan mencetak kartu pengganti. Password lama tidak dapat dipulihkan karena tidak disimpan sebagai teks biasa. Password sementara tidak disimpan di database, daftar pemain, log, atau arsip. Edge Function versi 2 telah aktif dengan verifikasi JWT; pengujian browser/printer dan login hasil kartu masih pending.
+
+
+## Pembaruan 21 Desember 2026 — Perbaikan tampilan panel pengelola
+
+Panel Kelola Pemain telah dibuat pada route `/admin`, termasuk formulir tambah pemain, daftar pemain, reset password, dan kartu login cetak. Alasan halaman belum terlihat adalah build Vercel sebelumnya gagal karena TypeScript Next.js ikut memeriksa file Supabase Edge Function yang menggunakan runtime Deno. `tsconfig.json` kini mengecualikan `supabase/functions` dari pemeriksaan TypeScript aplikasi; Edge Function tetap berada di Supabase.
+
+Kartu login menampilkan kode pemain dan password sementara satu kali saat akun dibuat atau password direset. Password tidak disimpan dalam bentuk plaintext. Jika kartu hilang, admin melakukan reset untuk mencetak kartu baru; kartu lama tidak berlaku.
+
+**Status saat pembaruan:** perbaikan sudah dikirim ke branch `main`; CI dan deployment terbaru masih harus diverifikasi. Belum boleh menganggap halaman sudah bisa dibuka sampai deployment berstatus READY. Setelah itu, admin menguji `/admin`, membuat satu akun uji, dan memverifikasi login serta akses role player.
