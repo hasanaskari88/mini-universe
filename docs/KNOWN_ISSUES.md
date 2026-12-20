@@ -18,10 +18,10 @@ Daftar ini memuat hal yang perlu diselesaikan. Isu tidak dianggap selesai sebelu
 - [x] Menetapkan login kode pemain + password melalui identifier internal server-side; tidak meminta email pribadi siswa.
 - [x] Membuat halaman login, Lounge sederhana, dan halaman informasi pendaftaran tertutup.
 - [x] Tambahkan role player/admin dengan default player dan halaman /admin yang memeriksa role di server.
-- [ ] Buat alur provisioning akun pemain dan reset password terkelola melalui server/Edge Function.
+- [x] Implementasi Edge Function admin untuk daftar pemain, membuat akun pemain, dan reset password; pengujian browser dan otorisasi lintas role masih pending.
 - [x] Pengguna Auth pengelola pertama sudah ada; profil `admin` yang sebelumnya belum ada kini dipasangkan dan diverifikasi.
 - [ ] Uji login/logout melalui browser dan pastikan akses /admin berhasil untuk akun admin.
-- [ ] Buat akun uji pemain biasa dan pastikan akun non-admin ditolak dari /admin.
+- [ ] Buat akun uji pemain biasa dan pastikan akun non-admin ditolak dari /admin serta Edge Function menolak permintaan non-admin.
 - [ ] Tentukan kebijakan privasi, moderasi, retensi, dan perlindungan pengguna anak.
 
 ## Audit dan integrasi CBT
