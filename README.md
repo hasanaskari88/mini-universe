@@ -5,7 +5,7 @@
 **Educational Multiplayer World** — dunia virtual edukatif yang menggabungkan pembelajaran, eksplorasi, tantangan, dan interaksi antarpemain.
 
 ## Status
-Fondasi aplikasi Next.js sudah ditambahkan ke repository. Halaman awal dan workflow pemeriksaan otomatis telah disiapkan. Hasil build pertama masih menunggu eksekusi GitHub Actions.
+Fondasi aplikasi Next.js telah lolos pemeriksaan TypeScript dan production build melalui GitHub Actions. Deployment Preview awal di Vercel berstatus READY dan halaman utama mengembalikan HTTP 200.\n\n**Preview (memerlukan akses Vercel tim):** https://mini-universe-i7lvq9pqs-heins14-6684.vercel.app\n\nDeployment otomatis dari branch `main` dinonaktifkan; Vercel SSO Protection aktif untuk semua target. Belum ada peluncuran publik.
 
 ## Prinsip utama
 - Aplikasi dan database Mini Universe terpisah dari CBT sumber.
@@ -29,7 +29,7 @@ Fondasi aplikasi Next.js sudah ditambahkan ke repository. Halaman awal dan workf
 - [Masalah Diketahui](docs/KNOWN_ISSUES.md)
 
 ## Teknologi fondasi
-Next.js, React, TypeScript, dan Tailwind CSS. Integrasi Supabase, CBT, layanan realtime, serta deployment akan ditambahkan pada fase berikutnya setelah kebutuhan dan konfigurasi diverifikasi.
+Next.js, React, TypeScript, dan Tailwind CSS. Integrasi Supabase, CBT, dan layanan realtime akan ditambahkan pada fase berikutnya setelah kebutuhan dan konfigurasi diverifikasi.
 
 ## Repository
 https://github.com/hasanaskari88/mini-universe
