@@ -1,3 +1,14 @@
+## [0.7.0-lounge-auth-profile] — 2026-12-20
+### Changed
+- Menyederhanakan `/lounge` menjadi ruang berkumpul dengan satu ajakan masuk, identitas visual, dan tautan ke demo Battle Arena.
+- Memperjelas bahwa akun pemain disiapkan pengelola; pendaftaran mandiri ditutup karena akun admin pertama sudah tersedia.
+- Menambahkan halaman `/register` informatif yang menjelaskan pendaftaran mandiri ditutup dan mengarahkan pengguna ke login.
+- Menambahkan pengaturan nama tampilan dan avatar pada `/profile`.
+### Security
+- Memasangkan profil admin ke akun Auth pengelola yang sudah ada; tidak membuat akun admin kedua.
+- Memberi hak update hanya untuk kolom `display_name`, `avatar_key`, dan `updated_at`, dengan policy kepemilikan berdasarkan `auth.uid()`. Username dan role tidak dapat diubah pemain.
+- Database CBT dan repository CBT tidak disentuh; Vercel SSO tetap aktif.
+
 ## [0.6.0-universe-lounge] — 2026-12-20
 ### Added
 - Menambahkan `/lounge` sebagai pusat masuk Grisan Universe dengan avatar Explorer, status pemain demo, pilihan dunia, misi awal, dan area komunitas.
