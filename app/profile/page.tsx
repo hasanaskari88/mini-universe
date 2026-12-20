@@ -5,16 +5,17 @@ import { logoutPlayer } from "../login/actions";
 
 export default async function PlayerProfilePage() {
   const supabase = await createClient();
-  const { data: claims } = await supabase.auth.getClaims();
+  const { data } = await supabase.auth.getClaims();
+  const userId = data?.claims?.sub;
 
-  if (!claims || typeof claims.sub !== "string") {
+  if (typeof userId !== "string") {
     redirect("/login");
   }
 
   const { data: profile, error } = await supabase
     .from("game_profiles")
     .select("username, display_name, avatar_key")
-    .eq("id", claims.sub)
+    .eq("id", userId)
     .maybeSingle();
 
   if (error || !profile) {

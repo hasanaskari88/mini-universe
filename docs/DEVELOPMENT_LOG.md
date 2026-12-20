@@ -341,3 +341,9 @@ Catatan kronologis sesi kerja. Setiap entri mencatat tujuan, perubahan, hasil ve
 - GitHub Actions run #58 menemukan satu kesalahan tipe pada pembacaan hasil `supabase.auth.getClaims()` di halaman profil.
 - Bentuk respons diperbaiki agar membaca `data` langsung sebagai claims, sesuai tipe aktual SDK.
 - Perbaikan dicatat pada commit berikutnya dan harus diverifikasi ulang melalui TypeScript check serta production build.
+
+
+**Koreksi lanjutan pembacaan claims — 20 Desember 2026:**
+- Build pertama setelah perbaikan menunjukkan SDK mengembalikan objek `data` dengan payload JWT di properti `data.claims`; `sub` berada pada `data.claims.sub`.
+- Pembacaan profil diperbaiki agar menggunakan subject yang sudah diverifikasi dari `getClaims()`.
+- Run CI #59 dan deployment pertama untuk commit tersebut gagal pada typecheck karena asumsi struktur respons. Perubahan berikutnya harus lulus sebelum dinyatakan selesai.
