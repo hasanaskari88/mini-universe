@@ -45,3 +45,12 @@ Lakukan review RLS, secret scanning, dependency audit, uji otorisasi, dan pemeri
 - INSERT/DELETE tetap dicabut untuk anon/authenticated. UPDATE hanya dibuka pada kolom tampilan yang aman; role dan username tetap tidak dapat diubah pemain. Perubahan role hanya dilakukan melalui jalur pengelola yang tepercaya.
 - Jangan memakai `user_metadata` sebagai dasar otorisasi. Supabase menegaskan metadata tersebut dapat diubah pengguna; role otorisasi harus berada pada sumber tepercaya seperti database terlindungi atau `app_metadata`. <https://supabase.com/docs/guides/auth/managing-user-data>
 - Route `/admin` saat ini hanya halaman dasar terproteksi. Fungsi membuat akun pemain harus memakai Edge Function/server tepercaya dengan secret key, memeriksa role admin setiap request, dan tidak pernah mengirim secret ke browser.
+
+
+## Pengelolaan akun pemain melalui Edge Function
+- Fungsi `admin-player-management` aktif dengan JWT verification dan verifikasi token ulang melalui Supabase Auth.
+- Setiap request memeriksa `game_profiles.role=admin` sebelum menjalankan aksi.
+- Service-role key hanya dibaca dari environment Edge Function; tidak dimasukkan ke GitHub, Vercel client bundle, atau browser.
+- Fungsi hanya mengizinkan daftar pemain, pembuatan role player, dan reset password pemain. Tidak ada aksi membuat admin, mengubah role, atau menghapus akun.
+- Jika pembuatan profil gagal setelah Auth user dibuat, fungsi mencoba menghapus Auth user tersebut.
+- Pengujian otorisasi lintas akun dan percobaan form melalui browser masih diperlukan.
