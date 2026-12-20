@@ -1,7 +1,7 @@
 # Arsitektur Sistem
 
 ## Status
-Rancangan konseptual. Belum ada aplikasi atau layanan yang diimplementasikan.
+Fondasi Next.js App Router sudah ditambahkan. Domain bisnis, database, autentikasi, integrasi CBT, dan layanan realtime masih berupa rancangan.
 
 ## Prinsip
 - Modular Monolith pada fase awal.
@@ -15,15 +15,16 @@ Rancangan konseptual. Belum ada aplikasi atau layanan yang diimplementasikan.
 Browser Pemain
    | HTTPS
    v
-Next.js Application
-   |-- Account / Profile
-   |-- Learning / Question Delivery
-   |-- Game / Battle / Adventure
-   |-- Rewards / Inventory
-   |-- Admin / Moderation
+Next.js Application (fondasi saat ini)
+   |-- Public pages (halaman awal saat ini)
+   |-- Account / Profile (rencana)
+   |-- Learning / Question Delivery (rencana)
+   |-- Game / Battle / Adventure (rencana)
+   |-- Rewards / Inventory (rencana)
+   |-- Admin / Moderation (rencana)
    |
-   |-- Supabase (data persisten Mini Universe)
-   |-- CBT Integration (server-to-server, read-only)
+   |-- Supabase (data persisten Mini Universe; rencana)
+   |-- CBT Integration (server-to-server, read-only; rencana)
    |       |
    |       v
    |     CBT API
@@ -45,4 +46,7 @@ Klien mengirim aksi pemain; layanan room memeriksa aturan dan urutan event; hasi
 ## Rencana pemisahan modul
 Account, Avatar, Learning, Game Engine, Battle, Adventure, Rewards, Inventory, Social, Moderation, dan Admin.
 
-Lihat [Arsip Induk](PROJECT_MASTER.md) dan [Keputusan](DECISIONS.md).
+## Pemeriksaan otomatis
+Workflow `.github/workflows/ci.yml` menjalankan instalasi dependensi, TypeScript typecheck, dan production build. Status lulus/gagal harus diperiksa di tab Actions; keberadaan file workflow saja bukan bukti build sukses.
+
+Lihat [Arsip Induk](PROJECT_MASTER.md), [Panduan Pengembangan](DEVELOPMENT_SETUP.md), dan [Keputusan](DECISIONS.md).

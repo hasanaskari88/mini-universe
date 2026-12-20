@@ -3,7 +3,7 @@
 **Educational Multiplayer World** — dunia virtual edukatif yang menggabungkan pembelajaran, eksplorasi, tantangan, dan interaksi antarpemain.
 
 ## Status
-Tahap persiapan fondasi dokumentasi. Fitur aplikasi dan database Mini Universe belum diimplementasikan.
+Fondasi aplikasi Next.js sudah ditambahkan ke repository. Halaman awal dan workflow pemeriksaan otomatis telah disiapkan. Hasil build pertama masih menunggu eksekusi GitHub Actions.
 
 ## Prinsip utama
 - Aplikasi dan database Mini Universe terpisah dari CBT sumber.
@@ -14,6 +14,7 @@ Tahap persiapan fondasi dokumentasi. Fitur aplikasi dan database Mini Universe b
 
 ## Dokumentasi proyek
 - [Arsip Induk](docs/PROJECT_MASTER.md) — rujukan utama proyek.
+- [Panduan pengembangan tanpa Codespaces](docs/DEVELOPMENT_SETUP.md)
 - [Keputusan Arsitektur](docs/DECISIONS.md)
 - [Log Pengembangan](docs/DEVELOPMENT_LOG.md)
 - [Catatan Perubahan](docs/CHANGELOG.md)
@@ -25,8 +26,8 @@ Tahap persiapan fondasi dokumentasi. Fitur aplikasi dan database Mini Universe b
 - [Roadmap](docs/ROADMAP.md)
 - [Masalah Diketahui](docs/KNOWN_ISSUES.md)
 
-## Teknologi yang direncanakan
-Next.js, React, TypeScript, Tailwind CSS, Three.js / React Three Fiber, Supabase, Vercel, serta layanan realtime yang ditambahkan pada fase multiplayer.
+## Teknologi fondasi
+Next.js, React, TypeScript, dan Tailwind CSS. Integrasi Supabase, CBT, layanan realtime, serta deployment akan ditambahkan pada fase berikutnya setelah kebutuhan dan konfigurasi diverifikasi.
 
 ## Repository
 https://github.com/hasanaskari88/mini-universe

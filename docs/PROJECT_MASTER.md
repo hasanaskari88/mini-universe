@@ -1,9 +1,9 @@
 # ARSIP INDUK PROYEK MINI UNIVERSE
 ## Educational Multiplayer World
 
-- Versi: 1.1
+- Versi: 1.2
 - Diperbarui: 20 Desember 2026
-- Status: Fondasi dokumentasi dimulai; implementasi aplikasi belum dimulai.
+- Status: Fondasi kode Next.js dan workflow CI telah ditambahkan; verifikasi build pertama menunggu GitHub Actions.
 - Repository: https://github.com/hasanaskari88/mini-universe
 
 > Dokumen ini adalah sumber rujukan utama proyek. Semua dokumen turunan wajib ditautkan di bagian indeks.
@@ -33,10 +33,10 @@ Alur: CBT → API baca khusus → sinkronisasi terkontrol → cache soal Mini Un
 ## 4. Temuan audit awal CBT
 Data audit yang telah dilaporkan: 13 paket, 472 soal; 10 paket terbit dan 3 belum terbit. Jenis: multiple choice 351, complex multiple choice 63, true/false matrix 51, maze game 5, essay 2.
 
-Catatan terbuka: struktur `correct_answers` perlu diperiksa; sebagian soal matriks belum memiliki properti `correct_val`; makna `correct_option` pada essay dan maze perlu ditelusuri; validator tiap jenis soal harus dipahami sebelum implementasi. Temuan ini berasal dari audit terdahulu yang dilaporkan, bukan pemeriksaan ulang pada sesi dokumentasi ini.
+Catatan terbuka: struktur `correct_answers` perlu diperiksa; sebagian soal matriks belum memiliki properti `correct_val`; makna `correct_option` pada essay dan maze perlu ditelusuri; validator tiap jenis soal harus dipahami sebelum implementasi. Temuan ini berasal dari audit terdahulu yang dilaporkan, bukan pemeriksaan ulang pada sesi ini.
 
 ## 5. Arsitektur dan teknologi
-Pendekatan awal: **Modular Monolith**. Teknologi rencana: Next.js, React, TypeScript, Tailwind CSS, Three.js / React Three Fiber, Supabase PostgreSQL dan Auth, Vercel, API baca CBT, Cloudflare Workers dan Durable Objects untuk realtime pada fase lanjutan, serta Cloudflare R2 bila aset memerlukannya. Layanan tambahan hanya dipasang bila ada kebutuhan terukur; kuota dan biaya diverifikasi sebelum dipakai.
+Pendekatan awal: **Modular Monolith**. Fondasi kode saat ini memakai Next.js App Router, React, TypeScript, dan Tailwind CSS. Teknologi rencana berikutnya: Three.js / React Three Fiber, Supabase PostgreSQL dan Auth, Vercel, API baca CBT, Cloudflare Workers dan Durable Objects untuk realtime pada fase lanjutan, serta Cloudflare R2 bila aset memerlukannya. Layanan tambahan hanya dipasang bila ada kebutuhan terukur; kuota dan biaya diverifikasi sebelum dipakai.
 
 ## 6. Modul utama
 Account; Player Profile; Avatar; Learning; Game Engine; Battle Arena; Adventure World; Rewards; Inventory; Leaderboard; Social Interaction; Moderation; Admin.
@@ -46,27 +46,25 @@ Account; Player Profile; Avatar; Learning; Game Engine; Battle Arena; Adventure 
 
 Belum ada tabel Mini Universe yang dibuat. Struktur final harus melalui desain, review keamanan, dan migration.
 
-## 8. Struktur folder rencana
+## 8. Struktur repository saat ini
 ```text
 mini-universe/
-├── app/ (public, auth, player, game, admin)
-├── src/
-│   ├── modules/
-│   ├── components/
-│   ├── services/
-│   ├── integrations/cbt/
-│   ├── config/
-│   ├── types/
-│   └── lib/
-├── public/ (images, models, animations, sounds)
-├── supabase/ (migrations, seed)
-├── tests/
+├── .github/workflows/ci.yml
+├── app/
+│   ├── globals.css
+│   ├── layout.tsx
+│   └── page.tsx
 ├── docs/
 ├── .env.example
+├── .gitignore
+├── next.config.ts
+├── next-env.d.ts
 ├── package.json
+├── postcss.config.mjs
+├── tsconfig.json
 └── README.md
 ```
-Ini rancangan, bukan struktur implementasi yang sudah tersedia.
+Struktur modul domain, integrasi CBT, database, dan fitur permainan belum dibuat. Struktur ini akan berkembang secara bertahap.
 
 ## 9. Alur sistem rencana
 **Pemain:** membuat akun Mini Universe → profil/avatar → lobby → memilih mode → bergabung room → menerima soal → server memvalidasi → server menghitung skor/reward → progres disimpan di database Mini Universe.
@@ -89,6 +87,7 @@ Ini rancangan, bukan struktur implementasi yang sudah tersedia.
 |---|---|---|
 | README | [README](../README.md) | Pintu masuk repository |
 | Arsip Induk | [PROJECT_MASTER](PROJECT_MASTER.md) | Rujukan utama |
+| Panduan pengembangan | [DEVELOPMENT_SETUP](DEVELOPMENT_SETUP.md) | Cara kerja tanpa Codespaces dan CI |
 | Keputusan | [DECISIONS](DECISIONS.md) | Keputusan dan alasan |
 | Log Pengembangan | [DEVELOPMENT_LOG](DEVELOPMENT_LOG.md) | Riwayat sesi |
 | Catatan Perubahan | [CHANGELOG](CHANGELOG.md) | Ringkasan perubahan |
@@ -101,7 +100,7 @@ Ini rancangan, bukan struktur implementasi yang sudah tersedia.
 | Masalah | [KNOWN_ISSUES](KNOWN_ISSUES.md) | Isu terbuka |
 
 ## 12. Keputusan utama
-ADR-001: Mini Universe terpisah dari CBT. ADR-002: database terpisah. ADR-003: CBT hanya sumber soal via akses baca. ADR-004: validasi jawaban dan reward di server. ADR-005: Modular Monolith. ADR-006: Next.js dan TypeScript. ADR-007: Supabase kandidat database utama. ADR-008: realtime ditambahkan pada fase khusus. ADR-009: bertahap dan memperhatikan biaya. ADR-010: dokumentasi bersama kode di GitHub. ADR-011: lingkup dijaga dan perubahan dicatat. ADR-012: repository tetap Public untuk saat ini; dapat ditinjau ulang.
+ADR-001: Mini Universe terpisah dari CBT. ADR-002: database terpisah. ADR-003: CBT hanya sumber soal via akses baca. ADR-004: validasi jawaban dan reward di server. ADR-005: Modular Monolith. ADR-006: Next.js dan TypeScript. ADR-007: Supabase kandidat database utama. ADR-008: realtime ditambahkan pada fase khusus. ADR-009: bertahap dan memperhatikan biaya. ADR-010: dokumentasi bersama kode di GitHub. ADR-011: lingkup dijaga dan perubahan dicatat. ADR-012: repository tetap Public untuk saat ini; dapat ditinjau ulang. ADR-013: pengembangan aplikasi dilakukan langsung melalui GitHub, tanpa ketergantungan Codespaces; pemeriksaan otomatis dijalankan melalui GitHub Actions.
 
 Lihat [DECISIONS.md](DECISIONS.md) untuk alasan dan status.
 
