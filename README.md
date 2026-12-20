@@ -1,5 +1,7 @@
 # Mini Universe
 
+![Mini Universe CI](https://github.com/hasanaskari88/mini-universe/actions/workflows/ci.yml/badge.svg)
+
 **Educational Multiplayer World** — dunia virtual edukatif yang menggabungkan pembelajaran, eksplorasi, tantangan, dan interaksi antarpemain.
 
 ## Status
