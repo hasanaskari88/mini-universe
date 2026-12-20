@@ -1,9 +1,9 @@
 # ARSIP INDUK PROYEK MINI UNIVERSE
 ## Educational Multiplayer World
 
-- Versi: 3.1
+- Versi: 3.2
 - Diperbarui: 21 Desember 2026
-- Status: panel `/admin` dan pengelolaan pemain telah diimplementasikan; CI TypeScript + production build sukses dan deployment Production terbaru berstatus READY. Uji browser oleh pengelola, pembuatan satu akun uji, cetak kartu A6, dan verifikasi login pemain masih diperlukan. Preview otomatis dinonaktifkan; Vercel SSO tetap aktif.
+- Status: panel `/admin` telah diperbaiki untuk validasi token, mendukung input massal hingga 100 pemain, pencarian, reset password, dan cetak kartu massal A4. Edge Function versi 3 ACTIVE; CI dan deployment perubahan terbaru masih harus diverifikasi. Uji browser dan login pemain masih diperlukan. Preview otomatis dinonaktifkan; Vercel SSO tetap aktif.
 - Repository: https://github.com/hasanaskari88/mini-universe
 
 > Dokumen ini adalah sumber rujukan utama proyek. Semua dokumen turunan wajib ditautkan di bagian indeks.
@@ -86,7 +86,7 @@ mini-universe/
 ├── postcss.config.mjs
 └── tsconfig.json
 ```
-Helper Supabase SSR, halaman login kode pemain, halaman profil, dan migration awal sudah dibuat. Provisioning akun oleh admin, integrasi CBT, dan fitur permainan akan berkembang secara bertahap.
+Helper Supabase SSR, halaman login kode pemain, halaman profil, dan migration awal sudah dibuat. Provisioning massal akun pemain tersedia melalui panel admin. Integrasi CBT dan fitur permainan akan berkembang secara bertahap.
 
 ## 9. Alur sistem rencana
 **Pemain:** membuat akun Mini Universe → profil/avatar → lobby → memilih mode → bergabung room → menerima soal → server memvalidasi → server menghitung skor/reward → progres disimpan di database Mini Universe.
@@ -207,3 +207,7 @@ Panel Kelola Pemain telah dibuat pada route `/admin`, termasuk formulir tambah p
 Kartu login menampilkan kode pemain dan password sementara satu kali saat akun dibuat atau password direset. Password tidak disimpan dalam bentuk plaintext. Jika kartu hilang, admin melakukan reset untuk mencetak kartu baru; kartu lama tidak berlaku.
 
 **Status saat pembaruan:** perbaikan sudah dikirim ke branch `main`; CI dan deployment terbaru masih harus diverifikasi. Belum boleh menganggap halaman sudah bisa dibuka sampai deployment berstatus READY. Setelah itu, admin menguji `/admin`, membuat satu akun uji, dan memverifikasi login serta akses role player.
+
+
+## Pembaruan panel pengelola — 21 Desember 2026
+Penyebab daftar pemain gagal dimuat telah ditemukan pada ekstraksi header Bearer di Edge Function dan diperbaiki. Panel kini menerima daftar pemain massal (maksimal 100 baris, format `kode | nama`), menampilkan baris gagal secara terpisah, menyediakan pencarian, reset password, dan cetak kartu login massal pada A4. Password tidak disimpan; hasil hanya tampil sekali. Edge Function versi 3 ACTIVE. CI, deployment, serta uji browser masih menunggu.
