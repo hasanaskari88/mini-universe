@@ -68,3 +68,11 @@ Lihat [Arsip Induk](PROJECT_MASTER.md) untuk ringkasan dan indeks dokumentasi.
 **Keputusan:** Gunakan CSS Animation untuk gerakan sederhana dan Lottie untuk animasi siap pakai yang diperlukan. Jangan memasang runtime Lottie sampai ada aset/kasus penggunaan pertama. Three.js tetap direncanakan untuk dunia 3D pada fase berikutnya. Rive ditunda dan bukan dependensi proyek saat ini.
 **Alasan:** Mengurangi kompleksitas, biaya integrasi, dan kebutuhan membuat aset khusus; memungkinkan pengembangan UI dan fitur inti berjalan lebih dahulu.
 **Batasan:** Periksa lisensi aset, ukuran file, performa, aksesibilitas, dan dukungan reduced-motion sebelum penggunaan.
+
+
+## ADR-015 — Satu jalur deployment langsung ke Production
+**Status:** Disetujui pengguna, 20 Desember 2026.
+**Keputusan:** Branch main menjadi satu-satunya jalur rilis ke Vercel Production. Preview deployment otomatis dinonaktifkan. Setiap perubahan pada main harus melewati pemeriksaan GitHub Actions (TypeScript dan production build). Vercel SSO Protection tetap aktif untuk semua target sampai ada persetujuan terpisah untuk peluncuran publik.
+**Alasan:** Menghindari dua deployment untuk perubahan yang sama, mengurangi penggunaan kuota deployment Vercel, dan menyederhanakan alur kerja.
+**Batasan:** Deployment Production tetap bisa dilindungi SSO dan tidak berarti website sudah siap digunakan sebagai aplikasi penuh. Fitur akun, database, game, integrasi CBT, kebijakan privasi, dan pengujian tetap mengikuti roadmap.
+**Konsekuensi:** Commit ke main memicu deployment Production; perubahan harus ditinjau lebih teliti sebelum commit. Perubahan dokumentasi saja juga dapat memicu deployment jika konfigurasi Vercel tidak mengabaikannya.

@@ -11,6 +11,6 @@
 | 6 | Adventure World, event, leaderboard, sosial, moderasi | Belum dimulai |
 
 ## Fokus aktif
-Fokus aktif: verifikasi UI dan deployment Preview, lalu implementasikan autentikasi dan database terpisah setelah kuota/biaya diverifikasi. Jangan melompat ke multiplayer sebelum game edukatif pertama tervalidasi.
+Fokus aktif: setelah jalur Production-first dan homepage terverifikasi, bangun akun serta profil pemain dengan database Grisan Universe terpisah. Verifikasi kuota/biaya Supabase sebelum aktivasi. Jangan melompat ke multiplayer sebelum game edukatif pertama tervalidasi.
 
 Perubahan urutan harus dicatat di [DECISIONS.md](DECISIONS.md) dan [Arsip Induk](PROJECT_MASTER.md).

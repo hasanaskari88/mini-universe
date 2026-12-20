@@ -1,0 +1,39 @@
+# Panduan Deployment Grisan Universe
+
+## Tujuan
+Menggunakan satu jalur deployment langsung ke Vercel Production agar setiap rilis tidak perlu membuat Preview lalu Production untuk perubahan yang sama.
+
+## Jalur resmi
+1. Kode dan dokumentasi disiapkan pada branch kerja.
+2. Periksa diff dan pastikan perubahan memang siap masuk rilis.
+3. Masukkan perubahan yang disetujui ke branch main.
+4. GitHub Actions menjalankan TypeScript check dan production build.
+5. Vercel membuat satu deployment Production dari main.
+6. Periksa status deployment, commit, dan log build sebelum menyatakan rilis selesai.
+
+## Pengaturan
+- Repository: hasanaskari88/mini-universe.
+- Branch Production: main.
+- Vercel project: mini-universe.
+- Project ID: prj_hq9ApEPnMmDvI8kdHw3ruCLTXGSG.
+- Preview deployment otomatis: dinonaktifkan.
+- Vercel SSO Protection: aktif untuk semua target.
+- Domain khusus: belum ditetapkan.
+- Repository CBT: tidak terhubung ke deployment ini dan tidak boleh diubah.
+
+## Batas akses dan peluncuran publik
+Target Production adalah lingkungan deployment, bukan otomatis berarti akses publik. SSO Protection tetap dipertahankan sehingga pengunjung perlu autentikasi tim Vercel. Jangan mengubah SSO menjadi terbuka atau menambahkan domain publik tanpa persetujuan eksplisit terpisah.
+Website saat ini masih fondasi homepage. Login, profil pemain, database, permainan, integrasi CBT, kebijakan privasi, dan moderasi belum selesai. Deployment Production tidak boleh digambarkan sebagai produk permainan yang sudah lengkap.
+
+## Hemat kuota dan disiplin rilis
+- Hindari push kecil berulang ke main; gabungkan perubahan terkait menjadi satu commit rilis.
+- Branch kerja tidak menghasilkan Preview deployment karena Preview dinonaktifkan pada proyek.
+- GitHub Actions tetap digunakan untuk pemeriksaan kode; ia bukan deployment Vercel.
+- Perubahan dokumentasi pada main dapat memicu deployment. Gabungkan pembaruan arsip dengan perubahan kode dalam commit yang sama bila memungkinkan.
+- Jangan menambahkan service atau database sebelum kebutuhan dan biaya diperiksa.
+
+## Pemulihan
+Jika deployment Production gagal, baca build log dan perbaiki sumber pada branch kerja. Jika rilis berhasil tetapi menimbulkan gangguan, gunakan fitur rollback Vercel ke deployment Production terakhir yang diketahui baik. Catat ID deployment, commit, alasan rollback, dan tindak lanjut pada DEVELOPMENT_LOG.md.
+
+## Riwayat
+- 20 Desember 2026: strategi awal Preview dipakai untuk pengujian, kemudian diganti atas persetujuan pengguna menjadi Production-first untuk menghindari deployment ganda. SSO tetap aktif.

@@ -227,3 +227,26 @@ Catatan kronologis sesi kerja. Setiap entri mencatat tujuan, perubahan, hasil ve
 **Verifikasi:** commit kode dan workflow berhasil dibuat di branch Preview. GitHub Actions run #40 selesai dengan status **success**; langkah TypeScript check dan production build keduanya sukses. Deployment Vercel `dpl_DpRG5LkbrXDP1H3FMxoVgV7teC5R` berstatus **READY**, target `preview`, branch `preview/initial`, commit `0f94fe79a5bef3191d20df9d456c0851d4705e89`. Pemeriksaan halaman melalui web checker tidak dapat mengakses URL deployment yang dilindungi; HTTP 200 untuk deployment terbaru belum diklaim. Pemeriksaan visual manual di browser pengguna masih diperlukan.
 
 **Langkah berikutnya:** periksa CI dan deployment Preview. Jika lulus, tandai fondasi UI awal terverifikasi dan lanjutkan satu fitur inti paling sederhana.
+
+
+## 20 Desember 2026 — Sesi 9: Konsolidasi kode dan perubahan ke Production-first
+
+**Keputusan pengguna:** langsung menggunakan Production agar satu perubahan tidak perlu menghasilkan deployment Preview lalu Production.
+
+**Alasan dan dampak:** strategi Preview ke Production diganti menjadi satu jalur rilis. Branch main menjadi sumber deployment Production; Preview otomatis dinonaktifkan pada proyek Vercel. GitHub Actions tetap menjadi pemeriksaan TypeScript dan production build. Dengan demikian, perubahan kode yang disetujui menghasilkan satu deployment Vercel, bukan dua.
+
+**Konsolidasi kode:** tampilan terbaru yang sebelumnya hanya berada di branch pengembangan disalin ke main dalam satu commit terkoordinasi:
+- Homepage Grisan Universe dan ilustrasi dunia.
+- Pemilih tema Candy, Space, Jungle, dan Ocean.
+- Metadata dan bahasa halaman Grisan Universe.
+- Animasi CSS ringan untuk bintang, awan, dan planet, termasuk dukungan prefers-reduced-motion.
+
+**Konfigurasi deployment:**
+- Mengaktifkan deployment dari main pada vercel.json.
+- Menonaktifkan Preview deployment pada pengaturan proyek Vercel.
+- Mempertahankan Vercel SSO Protection untuk semua target; perubahan ini bukan persetujuan untuk membuka website ke publik.
+- Repository CBT tidak disentuh; Supabase dan layanan lain belum dihubungkan.
+
+**Verifikasi:** kode dan arsip disiapkan untuk satu commit rilis. GitHub Actions dan deployment Production untuk commit konsolidasi harus diperiksa setelah push. Status READY, alamat Production, dan akses publik tidak boleh diasumsikan sebelum hasil Vercel dibaca kembali.
+
+**Langkah berikutnya:** setelah deployment Production terverifikasi, lanjutkan fondasi akun dan profil pemain dengan database Grisan Universe terpisah. Periksa biaya/kuota Supabase sebelum membuat proyek atau tabel.

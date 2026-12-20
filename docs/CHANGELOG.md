@@ -69,3 +69,14 @@ Ringkasan perubahan proyek yang terlihat oleh pengembang/pengguna. Detail teknis
 ### Notes
 - Belum menambahkan dependensi animasi eksternal; Lottie tetap menunggu aset/kebutuhan pertama.
 - GitHub Actions run #40 sukses (typecheck dan production build); deployment Vercel terbaru berstatus READY pada target Preview. Pemeriksaan visual manual masih diperlukan.
+
+
+## [0.2.0-production-path] — 2026-12-20
+### Changed
+- Menyatukan homepage Grisan Universe, empat tema, dan animasi CSS dari branch pengembangan ke main.
+- Mengubah strategi menjadi satu deployment langsung dari main ke Vercel Production.
+- Menonaktifkan Preview deployment otomatis untuk menghindari deployment ganda.
+- Mempertahankan Vercel SSO Protection untuk semua target; belum ada peluncuran publik.
+- Menambahkan panduan operasional docs/DEPLOYMENT.md.
+### Verification
+- CI dan deployment Production untuk commit konsolidasi harus diperiksa setelah push; status akhir dicatat setelah hasil aktual tersedia.

@@ -2,40 +2,34 @@
 
 Daftar ini memuat hal yang perlu diselesaikan. Isu tidak dianggap selesai sebelum diverifikasi.
 
-## Audit CBT
-- [ ] Periksa struktur JSON `correct_answers` per jenis soal.
-- [ ] Telusuri 30 soal matriks yang belum memiliki `correct_val`.
-- [ ] Telusuri makna `correct_option` untuk essay dan maze.
+## Fondasi dan deployment
+- [ ] Verifikasi GitHub Actions untuk commit konsolidasi pada main.
+- [ ] Verifikasi deployment Vercel Production untuk commit konsolidasi dan pastikan SSO tetap aktif.
+- [ ] Periksa tampilan homepage dan pemilih tema secara visual pada desktop dan ponsel.
+- [ ] Tentukan kebutuhan domain khusus setelah persetujuan peluncuran publik.
+- [ ] Evaluasi pengaturan agar perubahan dokumentasi saja tidak memicu build Production, tanpa melemahkan pemeriksaan kode.
+- [ ] Susun strategi backup dan pemulihan sebelum database digunakan.
+
+## Akun, data, dan keamanan
+- [ ] Verifikasi kuota/biaya Supabase sebelum membuat proyek terpisah.
+- [ ] Desain ERD final dan migration awal.
+- [ ] Definisikan autentikasi dan peran admin/pemain.
+- [ ] Tentukan kebijakan privasi, moderasi, retensi, dan perlindungan pengguna anak.
+
+## Audit dan integrasi CBT
+- [ ] Periksa struktur JSON correct_answers per jenis soal.
+- [ ] Telusuri soal matriks yang belum memiliki correct_val.
+- [ ] Telusuri makna correct_option untuk essay dan maze.
 - [ ] Periksa kode sumber evaluator jawaban tiap jenis soal.
 - [ ] Tentukan API baca aman dan siapa yang mengelolanya.
 - [ ] Audit RLS dan akses data sensitif CBT tanpa menampilkan secret.
 
-## Fondasi Mini Universe
-- [ ] Tentukan MVP game pertama.
-- [ ] Buat proyek Supabase terpisah setelah biaya/kuota diverifikasi.
-- [ ] Desain ERD final dan migration awal.
-- [ ] Definisikan autentikasi dan peran admin/pemain.
-- [x] CI dan deployment Preview untuk animasi CSS terbaru: GitHub Actions run #40 sukses; deployment berstatus READY.
-- [ ] Periksa tampilan animasi terbaru secara visual pada desktop dan ponsel melalui browser.
-- [ ] Lakukan pemeriksaan visual manual Preview pada desktop dan perangkat mobile.
+## Catatan yang sudah diselesaikan
+- [x] Repository Grisan Universe terpisah dari CBT sumber.
+- [x] Koneksi GitHub–Vercel untuk repository Grisan Universe.
+- [x] Fondasi Next.js dan GitHub Actions.
+- [x] Homepage Grisan Universe, empat tema, dan animasi CSS ringan telah disiapkan untuk main.
+- [x] Strategi Production-first disetujui; Preview deployment dinonaktifkan.
+- [x] Vercel SSO Protection tetap aktif untuk semua target.
 
-## Operasional
-- [x] **Koneksi GitHub–Vercel:** repository `hasanaskari88/mini-universe` berhasil dihubungkan setelah pengguna memberi akses repository ke Vercel.
-- [x] **Deployment Preview awal:** deployment dari branch `preview/initial` berstatus `READY`; URL mengembalikan HTTP 200 dan memuat konten beranda yang diharapkan.
-- [x] **Pencegahan deployment otomatis dari main:** `vercel.json` menetapkan `git.deploymentEnabled.main = false`. Pemeriksaan riwayat tidak menemukan deployment baru untuk commit konfigurasi tersebut.
-- [x] **Perlindungan akses:** Vercel SSO Protection diatur untuk semua target; status proyek `live: false`.
-- [ ] **Riwayat Production:** tiga deployment yang sebelumnya dipicu otomatis telah mencapai status READY dan masih tercatat di riwayat Vercel. Akses kini dilindungi SSO untuk semua target; jangan promosikan atau buka akses publik. Tinjau penghapusan/penonaktifan artefak tersebut secara manual bila diperlukan.
-- [ ] Lakukan pemeriksaan visual manual Preview pada desktop dan perangkat mobile.
-- [ ] Tentukan kebutuhan domain dan hosting setelah persetujuan peluncuran.
-- [ ] Tentukan kebijakan privasi, moderasi, retensi, dan perlindungan pengguna anak.
-- [ ] Susun strategi backup dan pemulihan.
-
-Lihat [Arsip Induk](PROJECT_MASTER.md) untuk konteks dan [Roadmap](ROADMAP.md) untuk urutan kerja.
-
-- [x] **Koneksi GitHub–Vercel:** repository `hasanaskari88/mini-universe` berhasil dihubungkan setelah pengguna memberi akses repository ke Vercel.
-- [x] **Deployment Preview awal:** deployment dari branch `preview/initial` berstatus `READY`; URL mengembalikan HTTP 200 dan memuat konten beranda yang diharapkan.
-- [ ] Tentukan kebutuhan domain dan hosting.
-- [ ] Tentukan kebijakan privasi, moderasi, retensi, dan perlindungan pengguna anak.
-- [ ] Susun strategi backup dan pemulihan.
-
-Lihat [Arsip Induk](PROJECT_MASTER.md) untuk konteks dan [Roadmap](ROADMAP.md) untuk urutan kerja.
+Lihat Arsip Induk, Keputusan, dan Deployment untuk konteks lengkap.

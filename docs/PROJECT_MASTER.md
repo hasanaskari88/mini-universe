@@ -1,9 +1,9 @@
 # ARSIP INDUK PROYEK MINI UNIVERSE
 ## Educational Multiplayer World
 
-- Versi: 2.0
+- Versi: 2.1
 - Diperbarui: 20 Desember 2026
-- Status: Fondasi Next.js lolos CI; homepage Grisan Universe tersedia di Preview; animasi CSS ringan telah ditambahkan pada branch `preview/initial`; GitHub Actions run #40 sukses dan deployment Preview terbaru berstatus READY. Pemeriksaan visual manual lintas perangkat masih diperlukan. Deployment Production tetap terkunci.
+- Status: Kode homepage Grisan Universe, empat tema, dan animasi CSS ringan sedang dikonsolidasikan ke main. Strategi deployment diubah menjadi langsung ke Production dari main; Preview otomatis dinonaktifkan untuk menghindari deployment ganda. SSO tetap aktif untuk semua target. Deployment Production untuk commit konsolidasi menunggu verifikasi.
 - Repository: https://github.com/hasanaskari88/mini-universe
 
 > Dokumen ini adalah sumber rujukan utama proyek. Semua dokumen turunan wajib ditautkan di bagian indeks.
@@ -89,6 +89,7 @@ Struktur modul domain, integrasi CBT, database, dan fitur permainan belum dibuat
 | Dokumen | Tautan | Fungsi |
 |---|---|---|
 | README | [README](../README.md) | Pintu masuk repository |
+| Deployment | [DEPLOYMENT](DEPLOYMENT.md) | Aturan deployment Production-first dan perlindungan akses |
 | Arsip Induk | [PROJECT_MASTER](PROJECT_MASTER.md) | Rujukan utama |
 | Panduan pengembangan | [DEVELOPMENT_SETUP](DEVELOPMENT_SETUP.md) | Cara kerja tanpa Codespaces dan CI |
 | Keputusan | [DECISIONS](DECISIONS.md) | Keputusan dan alasan |
@@ -103,7 +104,7 @@ Struktur modul domain, integrasi CBT, database, dan fitur permainan belum dibuat
 | Masalah | [KNOWN_ISSUES](KNOWN_ISSUES.md) | Isu terbuka |
 
 ## 12. Keputusan utama
-ADR-001: Mini Universe terpisah dari CBT. ADR-002: database terpisah. ADR-003: CBT hanya sumber soal via akses baca. ADR-004: validasi jawaban dan reward di server. ADR-005: Modular Monolith. ADR-006: Next.js dan TypeScript. ADR-007: Supabase kandidat database utama. ADR-008: realtime ditambahkan pada fase khusus. ADR-009: bertahap dan memperhatikan biaya. ADR-010: dokumentasi bersama kode di GitHub. ADR-011: lingkup dijaga dan perubahan dicatat. ADR-012: repository tetap Public untuk saat ini; dapat ditinjau ulang. ADR-013: pengembangan aplikasi dilakukan langsung melalui GitHub, tanpa ketergantungan Codespaces; pemeriksaan otomatis dijalankan melalui GitHub Actions. ADR-014: pendekatan animasi awal adalah CSS Animation + Lottie; Rive ditunda dan bukan dependensi proyek saat ini.
+ADR-001: Mini Universe terpisah dari CBT. ADR-002: database terpisah. ADR-003: CBT hanya sumber soal via akses baca. ADR-004: validasi jawaban dan reward di server. ADR-005: Modular Monolith. ADR-006: Next.js dan TypeScript. ADR-007: Supabase kandidat database utama. ADR-008: realtime ditambahkan pada fase khusus. ADR-009: bertahap dan memperhatikan biaya. ADR-010: dokumentasi bersama kode di GitHub. ADR-011: lingkup dijaga dan perubahan dicatat. ADR-012: repository tetap Public untuk saat ini; dapat ditinjau ulang. ADR-013: pengembangan aplikasi dilakukan langsung melalui GitHub, tanpa ketergantungan Codespaces; pemeriksaan otomatis dijalankan melalui GitHub Actions. ADR-014: pendekatan animasi awal adalah CSS Animation + Lottie; Rive ditunda dan bukan dependensi proyek saat ini. ADR-015: branch main menjadi satu-satunya jalur deployment Production; Preview deployment dinonaktifkan untuk menghindari deployment ganda; SSO tetap aktif.
 
 ## 13. Arah visual dan pengalaman pengguna
 
@@ -112,9 +113,12 @@ Nama produk pada UI diperbarui menjadi Grisan Universe. Sistem tema awal menyedi
 Homepage diarahkan ke gaya ceria, ramah anak, penuh warna, dan terasa seperti dunia petualangan: latar terang hangat, aksen pastel biru/merah muda/kuning/hijau, sudut membulat, tipografi tegas yang bersahabat, ilustrasi dunia/planet, serta kartu fitur yang ekspresif. Antarmuka harus tetap mudah dibaca, responsif, ringan, dan tidak terlalu ramai. Ini merupakan arah visual awal yang akan dievaluasi melalui Preview dan masukan pengguna. Arah animasi awal yang disetujui adalah **CSS Animation + Lottie**. CSS digunakan untuk gerakan dekorasi dunia, tombol, transisi, dan feedback visual sederhana. Lottie digunakan secara selektif untuk animasi siap pakai seperti ikon, hadiah, loading, dan karakter sederhana; runtime/komponen Lottie baru ditambahkan saat aset dan kebutuhan pertamanya tersedia. Aset harus diperiksa lisensi, ukuran, performa, aksesibilitas, dan dukungan reduced-motion. Rive pernah dipertimbangkan, tetapi berdasarkan keputusan 20 Desember 2026 tidak menjadi kebutuhan atau dependensi proyek saat ini. Three.js tetap direncanakan untuk dunia 3D pada fase berikutnya.
 
 ## 14. Catatan implementasi terbaru
-Pada branch `preview/initial`, dekorasi homepage memakai animasi CSS ringan untuk bintang, awan, dan planet. Animasi mengikuti preferensi `prefers-reduced-motion`. Tidak ada runtime/dependensi baru. GitHub Actions kini dikonfigurasi untuk memeriksa `main` dan `preview/**`, sehingga perubahan pada jalur Preview juga dapat diuji sebelum diselaraskan ke branch utama. GitHub Actions run #40 untuk branch Preview telah sukses pada typecheck dan production build; deployment Vercel terbaru berstatus READY. Pemeriksaan visual manual lintas perangkat masih diperlukan.
+Kode terbaru dari branch pengembangan disatukan ke main: homepage Grisan Universe, pemilih tema Candy/Space/Jungle/Ocean, serta animasi CSS ringan untuk bintang, awan, dan planet. Animasi menghormati prefers-reduced-motion; tidak ada runtime/dependensi animasi baru. Pemeriksaan CI run #40 pada kode pengembangan sebelumnya sukses untuk TypeScript dan production build. Perubahan strategi deployment dicatat pada ADR-015 dan DEPLOYMENT.md. Status deployment Production untuk commit konsolidasi harus dibaca dari Vercel sebelum dinyatakan selesai.
 
-## 15. Aturan pengembangan
+## 15. Model deployment
+Branch main adalah jalur rilis tunggal ke Vercel Production. Preview deployment otomatis dinonaktifkan untuk menghindari biaya/deploy ganda. GitHub Actions tetap menjalankan typecheck dan production build. SSO Protection dipertahankan untuk semua target sampai pengguna secara terpisah menyetujui peluncuran publik. Detail ada di DEPLOYMENT.md.
+
+## 16. Aturan pengembangan
 Setiap sesi: baca arsip dan status; pilih satu pekerjaan; implementasikan; uji; catat file, alasan, hasil, dan kendala; perbarui dokumen; tautkan dokumen baru di indeks; tentukan satu langkah berikutnya. Keputusan lama tidak dihapus, tetapi ditandai direvisi/digantikan beserta alasan. Ide baru masuk daftar rencana dan tidak otomatis mengubah pekerjaan aktif.
 
 ---
