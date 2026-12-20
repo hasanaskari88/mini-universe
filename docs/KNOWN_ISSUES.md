@@ -42,3 +42,6 @@ Daftar ini memuat hal yang perlu diselesaikan. Isu tidak dianggap selesai sebelu
 - [x] Vercel SSO Protection tetap aktif untuk semua target.
 
 Lihat Arsip Induk, Keputusan, dan Deployment untuk konteks lengkap.
+
+- [x] Pembuatan akun dan reset password kini menghasilkan kredensial sementara satu kali serta kartu login siap cetak.
+- [ ] Uji printout kartu login di browser/printer (ukuran A6) dan verifikasi password hasil kartu dapat dipakai login.
