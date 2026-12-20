@@ -386,3 +386,9 @@ Catatan kronologis sesi kerja. Setiap entri mencatat tujuan, perubahan, hasil ve
 **Verifikasi database:** migration tercatat sebagai `20261220140753 add_player_roles`; privilege authenticated SELECT=true, INSERT=false, UPDATE=false; anon SELECT=false. Belum ada akun Auth atau profil pemain yang dibuat.
 
 **Langkah berikutnya:** buat satu akun pengelola pertama melalui Dashboard dan pasangkan profil ber-role admin menggunakan panduan `ADMIN_BOOTSTRAP.md`; uji login/logout dan akses /admin sebelum membuat fungsi provisioning pemain.
+
+
+**Catatan CI #63 — sinkronisasi tipe database — 20 Desember 2026:**
+- Deployment pertama untuk commit `315831a0c50cf58e39dc2da6c618b932164bfee9` gagal saat TypeScript karena file `src/types/database.ts` belum memuat kolom `role` yang baru ditambahkan ke Supabase.
+- Skema database sudah benar; akar masalah adalah tipe aplikasi yang tertinggal.
+- Tipe TypeScript kini diambil ulang dari skema Supabase aktif. Commit perbaikan harus menjalani CI dan deployment ulang sebelum dinyatakan berhasil.
