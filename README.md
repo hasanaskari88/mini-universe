@@ -38,3 +38,5 @@ https://github.com/hasanaskari88/mini-universe
 
 ## Aturan kontribusi
 Periksa Arsip Induk sebelum mengubah arsitektur atau lingkup. Setiap perubahan pada main akan dideploy ke Production; tinjau diff sebelum commit dan pastikan CI berhasil. Jangan menaruh secret, token, password, atau kunci jawaban di repository maupun kode sisi klien.
+
+Fitur pengelolaan pemain juga menyediakan kartu login siap cetak. Password sementara dibuat otomatis, ditampilkan satu kali kepada admin, dan tidak disimpan sebagai teks biasa. Jika pemain lupa password, admin dapat melakukan reset untuk menerbitkan kartu baru.
