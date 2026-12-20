@@ -1,3 +1,15 @@
+## [0.8.0-admin-player-management] — 2026-12-21
+### Added
+- Panel `/admin` kini menampilkan daftar pemain, formulir pembuatan akun, dan pengaturan ulang password.
+- Menambahkan Supabase Edge Function `admin-player-management` dengan verifikasi JWT dan pemeriksaan role admin per request.
+### Security
+- Service-role key hanya digunakan dalam runtime Edge Function; tidak masuk ke source browser atau repository.
+- Endpoint tidak menyediakan pendaftaran publik, pembuatan admin, perubahan role, atau penghapusan akun.
+- Jika pembuatan profil gagal, Auth user baru dibatalkan.
+### Verification
+- Deployment Edge Function berstatus ACTIVE dengan `verify_jwt=true`.
+- CI dan pengujian alur browser masih menunggu.
+
 ## [0.7.0-lounge-auth-profile] — 2026-12-20
 ### Changed
 - Menyederhanakan `/lounge` menjadi ruang berkumpul dengan satu ajakan masuk, identitas visual, dan tautan ke demo Battle Arena.
