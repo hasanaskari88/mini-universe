@@ -191,3 +191,21 @@ Catatan kronologis sesi kerja. Setiap entri mencatat tujuan, perubahan, hasil ve
 **Status:** aplikasi telah dikonfirmasi, tetapi belum ada file .riv, paket runtime, atau kode integrasi yang ditambahkan. Belum ada perubahan deployment pada sesi ini.
 
 **Langkah berikutnya:** pengguna dapat menyiapkan atau memilih satu animasi Rive pertama untuk maskot/karakter. Setelah file .riv tersedia, lakukan uji integrasi kecil pada branch Preview dan catat hasilnya.
+
+
+## 20 Desember 2026 — Sesi 7: Penyederhanaan pendekatan animasi
+
+**Keputusan pengguna:** memilih pendekatan yang lebih sederhana daripada Rive.
+
+**Keputusan arah teknologi:**
+- CSS Animation menjadi pilihan utama untuk dekorasi dunia, gerakan elemen UI, transisi, dan feedback visual sederhana.
+- Lottie digunakan untuk animasi siap pakai secara selektif, misalnya ikon, loading, hadiah, dan karakter sederhana.
+- Tidak memasang runtime/dependensi Lottie sebelum aset dan kasus penggunaan pertama tersedia.
+- Three.js tetap berada di roadmap untuk dunia virtual 3D pada tahap lanjutan.
+- Rive ditunda dan tidak menjadi kebutuhan maupun dependensi proyek saat ini.
+
+**Dampak:** tidak ada paket baru, file animasi, atau perubahan kode aplikasi pada sesi ini. Keputusan ini menjaga fondasi tetap ringan dan menghindari pekerjaan karakter khusus sebelum fitur inti siap.
+
+**Dokumentasi:** Arsip Induk, Keputusan, Log Pengembangan, dan Catatan Perubahan diperbarui agar keputusan terbaru menggantikan arah Rive sebelumnya. Riwayat pembahasan Rive dipertahankan sebagai catatan historis.
+
+**Langkah berikutnya:** lanjutkan pengembangan fondasi UI/fitur inti. Saat ada kebutuhan animasi konkret, implementasikan CSS terlebih dahulu; tambahkan Lottie hanya untuk komponen yang memang membutuhkan animasi siap pakai.
