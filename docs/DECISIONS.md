@@ -1,0 +1,63 @@
+# Keputusan Arsitektur (ADR)
+
+Dokumen ini mencatat keputusan penting, konteks, alasan, dan statusnya. Keputusan yang berubah tidak dihapus; tandai sebagai direvisi atau digantikan.
+
+## ADR-001 — Mini Universe aplikasi terpisah
+**Status:** Disetujui.  
+**Keputusan:** Mini Universe dibuat sebagai website pendamping yang terpisah dari CBT.  
+**Alasan:** Menghindari gangguan terhadap sistem CBT yang sudah berjalan dan menjaga batas tanggung jawab.
+
+## ADR-002 — Database terpisah
+**Status:** Disetujui.  
+**Keputusan:** Seluruh akun dan aktivitas permainan disimpan di database Mini Universe.  
+**Alasan:** Isolasi data, keamanan, dan kemandirian pengembangan.
+
+## ADR-003 — CBT hanya sumber soal baca
+**Status:** Disetujui.  
+**Keputusan:** Akses CBT melalui API baca khusus dan sinkronisasi terkontrol.  
+**Alasan:** Melindungi CBT dari perubahan dan beban query berlebihan.
+
+## ADR-004 — Validasi jawaban di server
+**Status:** Disetujui.  
+**Keputusan:** Kunci jawaban, validasi, skor, XP, dan reward tidak dipercayakan kepada browser.  
+**Alasan:** Mencegah manipulasi hasil permainan.
+
+## ADR-005 — Modular Monolith
+**Status:** Disetujui untuk fase awal.  
+**Keputusan:** Satu aplikasi dengan modul domain terpisah; layanan realtime khusus ditambahkan saat dibutuhkan.  
+**Alasan:** Lebih sederhana dan hemat biaya daripada microservices terlalu dini.
+
+## ADR-006 — Next.js dan TypeScript
+**Status:** Disetujui sebagai fondasi web.  
+**Alasan:** Mendukung aplikasi web full-stack, struktur modular, dan pemeriksaan tipe.
+
+## ADR-007 — Supabase sebagai kandidat database
+**Status:** Dipilih untuk evaluasi/implementasi fase fondasi; belum dibuat.  
+**Alasan:** PostgreSQL, autentikasi, dan kebijakan akses terintegrasi. Biaya dan kuota perlu dicek sebelum aktivasi.
+
+## ADR-008 — Realtime pada fase multiplayer
+**Status:** Disetujui sebagai arah, belum diimplementasikan.  
+**Keputusan:** Evaluasi Cloudflare Workers dan Durable Objects untuk room realtime.  
+**Alasan:** State permainan realtime tidak semestinya ditulis ke database pada setiap frame.
+
+## ADR-009 — Pengembangan bertahap dan hemat biaya
+**Status:** Disetujui.  
+**Keputusan:** Mulai dari fondasi dan satu game edukatif sederhana.  
+**Alasan:** Membatasi risiko dan biaya sebelum skala bertambah.
+
+## ADR-010 — Dokumentasi bersama kode
+**Status:** Disetujui.  
+**Keputusan:** Dokumen utama dan dokumen turunan berada di repository GitHub.  
+**Alasan:** Riwayat, review, dan kolaborasi lebih mudah ditelusuri.
+
+## ADR-011 — Disiplin lingkup
+**Status:** Disetujui.  
+**Keputusan:** Pekerjaan aktif mengikuti roadmap; ide baru dicatat sebagai backlog.  
+**Alasan:** Menjaga fokus dan mencegah proyek melebar.
+
+## ADR-012 — Visibilitas repository Public
+**Status:** Disetujui sementara, 20 Desember 2026.  
+**Keputusan:** Repository `mini-universe` tetap Public.  
+**Alasan:** Pengguna menyatakan Public atau Private sama-sama dapat diterima dan memilih melanjutkan tanpa mengubah pengaturan. Tinjau ulang sebelum menyimpan kode sensitif atau bila kebutuhan kolaborasi berubah.
+
+Lihat [Arsip Induk](PROJECT_MASTER.md) untuk ringkasan dan indeks dokumentasi.
