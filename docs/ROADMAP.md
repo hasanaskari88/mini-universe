@@ -14,3 +14,7 @@
 Fokus aktif: uji pembuatan akun pemain, login pemain, dan penolakan akses admin untuk role player. Setelah alur akun terverifikasi, lanjutkan ke satu game edukatif yang memakai cache soal CBT baca-saja. Multiplayer penuh tetap tahap lanjutan; panel admin tetap terlindungi.
 
 Perubahan urutan harus dicatat di [DECISIONS.md](DECISIONS.md) dan [Arsip Induk](PROJECT_MASTER.md).
+
+
+## Pembaruan alur akun
+Panel admin kini membuat password sementara otomatis dan menyediakan kartu login cetak. Jika kartu hilang, admin melakukan reset untuk menerbitkan password baru; password lama tidak bisa ditampilkan kembali. Uji browser/printer dan login kredensial hasil kartu masih harus dilakukan.
