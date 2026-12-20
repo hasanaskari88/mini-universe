@@ -17,7 +17,7 @@ export default function HomePage() {
         <nav className="header-nav" aria-label="Navigasi utama">
           <a href="#dunia">Dunia</a>
           <a href="#fitur">Cara bermain</a>
-          <a className="nav-pill" href="/play">Coba tanpa login ↗</a>
+          <a className="nav-pill" href="/lounge">Masuk Universe ↗</a>
         </nav>
         <ThemePicker />
       </header>
@@ -28,7 +28,7 @@ export default function HomePage() {
           <h1 id="hero-title">Siap bermain,<br /><span className="gradient-text">siap jadi hebat!</span></h1>
           <p className="hero-copy">Masuk ke dunia penuh warna, tantangan, dan kejutan. Belajar bukan cuma duduk dan membaca — di Grisan Universe, setiap jawaban bisa jadi awal petualangan baru!</p>
           <div className="hero-actions">
-            <a className="primary-link" href="/play">Mulai bermain gratis <span aria-hidden="true">➜</span></a>
+            <a className="primary-link" href="/lounge">Masuk Universe <span aria-hidden="true">➜</span></a>
             <a className="hero-note" href="/login">Sudah punya akun pemain? Masuk di sini</a>
             <span className="hero-note">🌟 Belajar • Bermain • Bertumbuh</span>
           </div>
