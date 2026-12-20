@@ -453,3 +453,30 @@ Catatan kronologis sesi kerja. Setiap entri mencatat tujuan, perubahan, hasil ve
 **Batasan:** ini masih Lounge 2D berbasis antarmuka, bukan dunia 3D interaktif. Belum ada room, pemain online nyata, chat, penyimpanan avatar/progres, XP/koin persisten, atau integrasi CBT. Angka status adalah placeholder. Tidak ada perubahan database Supabase atau CBT.
 
 **Verifikasi:** perubahan dikirim ke `main`; CI dan deployment Production harus diperiksa. Vercel SSO Protection tetap aktif.
+
+
+## 20 Desember 2026 — Sesi 10: Lounge ringkas, pendaftaran tertutup, dan profil pemain
+
+**Tujuan:** menyederhanakan Lounge agar terasa seperti ruang berkumpul, memperjelas alur akun, dan memungkinkan pengguna menyiapkan identitas profil.
+
+**Pemeriksaan database:**
+- Supabase Auth sudah memiliki satu pengguna internal pengelola `admin@players.grisan.invalid` yang terkonfirmasi.
+- Pemeriksaan `public.game_profiles` menemukan belum ada baris profil. Ini berbeda dari catatan arsip sebelumnya; tidak dibuat akun Auth admin baru.
+- Profil `admin` dipasangkan ke pengguna Auth yang sudah ada dengan nama tampilan `Pengelola Grisan` dan role `admin`.
+
+**Perubahan aplikasi:**
+- Menyederhanakan `/lounge` menjadi ruang utama dengan sapaan, ilustrasi ruang, tombol masuk, dan satu kartu Battle Arena demo.
+- Menambahkan `/register` sebagai halaman informasi bahwa pendaftaran mandiri ditutup. Tidak ada pendaftaran publik atau pembuatan admin kedua.
+- Memperjelas pada halaman login bahwa akun pemain disiapkan pengelola.
+- Menambahkan form profil untuk mengubah nama tampilan dan memilih avatar.
+- Menambahkan Server Action yang memvalidasi nama dan daftar avatar yang diizinkan.
+
+**Perubahan keamanan database:**
+- Migration `20261220140754_allow_safe_profile_edits` diterapkan dan dicatat di repository.
+- Hak UPDATE hanya diberikan pada kolom `display_name`, `avatar_key`, dan `updated_at` untuk role authenticated.
+- Policy UPDATE membatasi baris pada `auth.uid() = id`; username dan role tidak dapat diubah melalui form pemain.
+- Tidak menambahkan service-role key ke frontend atau source code.
+
+**Hasil dan batasan:** akun admin dan profilnya kini terpasang, tetapi login browser belum diuji dan password tidak diubah. Pendaftaran pemain publik tetap ditutup. Provisioning akun pemain oleh admin belum dibuat. XP, koin, multiplayer, chat, dan progres permainan belum tersedia. Database CBT tidak disentuh; Vercel SSO tetap aktif.
+
+**Langkah berikutnya:** verifikasi CI/deployment, lalu pengguna menguji login akun admin dan menyimpan nama/avatar profil. Setelah itu bangun provisioning akun pemain dari panel admin.
