@@ -216,53 +216,8 @@ a, button { -webkit-tap-highlight-color: transparent; }
 @media(max-width:760px) { .simple-lounge { width:min(100% - 28px,560px); }.simple-lounge-header { flex-wrap:wrap; }.simple-lounge-header .theme-picker { width:100%; }.simple-lounge-actions { margin-left:auto; }.simple-lounge-hero { grid-template-columns:1fr; padding:26px 21px; }.simple-lounge-art { min-height:220px; }.simple-lounge-room { grid-template-columns:1fr; padding:28px 0; }.simple-lounge-footer { flex-direction:column; } }
 
 
-/* Admin player management */
-.admin-wide-card { width:min(100%,760px); }
-.player-manager { margin:26px 0; padding:20px; border:1px solid #e5eafb; border-radius:19px; background:#fbfcff; text-align:left; }
-.player-manager-heading,.player-list-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; }
-.player-manager-heading h2 { margin:10px 0 4px; color:#34466c; font-size:1.55rem; letter-spacing:-.04em; }
-.player-manager-heading p { margin:0; color:#78839c; font-size:.82rem; }
-.player-count { padding:8px 11px; border-radius:99px; color:#5470b4; background:#edf2ff; font-size:.75rem; font-weight:900; white-space:nowrap; }
-.player-manager-grid { display:grid; grid-template-columns:1fr 1fr; gap:13px; margin-top:20px; }
-.player-manager-form { display:grid; align-content:start; gap:9px; padding:15px; border:1px solid #e8edf8; border-radius:15px; background:white; }
-.player-manager-form h3,.player-list-heading h3 { margin:0 0 6px; color:#34466c; font-size:1rem; }
-.player-manager-form label { margin-top:5px; color:#52617f; font-size:.78rem; font-weight:900; }
-.player-manager-form input { width:100%; min-height:43px; padding:0 11px; border:1px solid #dfe6f5; border-radius:11px; background:#fbfcff; color:#26345a; font:inherit; font-size:.86rem; }
-.player-manager-form input:focus { outline:2px solid #a9c0ff; outline-offset:1px; }
-.player-manager-form small { color:#8791aa; font-size:.69rem; line-height:1.4; }
-.player-manager-form .auth-submit { min-height:45px; margin-top:7px; font-size:.8rem; }
-.player-manager-form .auth-submit:disabled { opacity:.65; cursor:wait; }
-.player-list-heading { margin-top:24px; }
-.player-refresh { padding:7px 11px; border:1px solid #dfe6f5; border-radius:10px; color:#5874b4; background:white; font:inherit; font-size:.75rem; font-weight:900; cursor:pointer; }
-.player-empty { padding:16px; border:1px dashed #dce4f2; border-radius:12px; color:#8490a9; font-size:.82rem; text-align:center; }
-.player-list { display:grid; gap:8px; margin:12px 0 0; padding:0; list-style:none; }
-.player-list li { display:flex; align-items:center; gap:11px; padding:11px; border:1px solid #e8edf8; border-radius:12px; background:white; }
-.player-list-avatar { display:grid; width:39px; height:39px; place-items:center; border-radius:12px; background:#f0f3ff; font-size:1.35rem; }
-.player-list li strong,.player-list li small { display:block; }
-.player-list li strong { color:#34466c; font-size:.85rem; }
-.player-list li small { margin-top:3px; color:#8791aa; font-size:.7rem; }
-@media(max-width:620px) { .player-manager { padding:14px; }.player-manager-grid { grid-template-columns:1fr; }.player-manager-heading { align-items:flex-start; } }
 
-
-/* One-time printable login card. Never persist generated passwords. */
-.credential-result { margin:18px 0; padding:16px; border:1px solid #dce7ff; border-radius:16px; background:#f5f8ff; }
-.credential-card { width:min(100%,420px); margin:0 auto; padding:24px; border:2px dashed #9bb4e8; border-radius:18px; background:white; color:#26345a; }
-.credential-brand { color:#6685c5; font-size:.75rem; font-weight:1000; letter-spacing:.12em; }
-.credential-card h3 { margin:13px 0 5px; font-size:1.15rem; letter-spacing:.04em; }
-.credential-name { margin:0 0 15px; color:#75829e; font-weight:800; }
-.credential-card dl { display:grid; gap:9px; margin:0; }
-.credential-card dl div { padding:10px 12px; border-radius:10px; background:#f4f7ff; }
-.credential-card dt { color:#8792aa; font-size:.67rem; font-weight:900; text-transform:uppercase; }
-.credential-card dd { margin:4px 0 0; color:#34466c; font-size:1rem; font-weight:1000; overflow-wrap:anywhere; }
-.credential-card .credential-password { font-family:ui-monospace,monospace; letter-spacing:.06em; }
-.credential-url { margin:15px 0 5px; color:#5f75a4; font-size:.72rem; font-weight:900; }
-.credential-card>small { color:#8a94a9; font-size:.62rem; line-height:1.4; }
-.credential-actions { display:flex; flex-wrap:wrap; gap:10px; width:min(100%,420px); margin:13px auto 0; }
-.credential-actions .auth-submit { flex:1; width:auto; min-width:160px; margin:0; padding:0 12px; }
-.credential-warning { margin:12px 0 0; color:#7d88a0; font-size:.73rem; line-height:1.5; text-align:center; }
-@media print {
- @page { size:A6 portrait; margin:10mm; }
- body * { visibility:hidden!important; }
- #print-login-card,#print-login-card * { visibility:visible!important; }
- #print-login-card { position:absolute; inset:0 auto auto 0; width:100%; max-width:none; border:1px solid #777; box-shadow:none; break-inside:avoid; }
-}
+/* Admin player management — simple bulk workflow */
+.admin-wide-card{width:min(100%,820px)}.player-manager{margin:26px 0;padding:20px;border:1px solid #e5eafb;border-radius:19px;background:#fbfcff;text-align:left}.player-manager-heading,.player-list-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}.player-manager-heading h2{margin:10px 0 4px;color:#34466c;font-size:1.55rem;letter-spacing:-.04em}.player-manager-heading p,.player-help{margin:0;color:#78839c;font-size:.82rem}.player-count{padding:8px 11px;border-radius:99px;color:#5470b4;background:#edf2ff;font-size:.75rem;font-weight:900;white-space:nowrap}.player-manager-form{display:grid;align-content:start;gap:9px;margin-top:18px;padding:16px;border:1px solid #e8edf8;border-radius:15px;background:white}.player-manager-form h3,.player-list-heading h3,.credential-result-heading h3{margin:0 0 4px;color:#34466c;font-size:1rem}.player-manager-form label{margin-top:5px;color:#52617f;font-size:.78rem;font-weight:900}.player-manager-form input,.player-manager-form textarea,.player-search{width:100%;min-height:43px;padding:10px 11px;border:1px solid #dfe6f5;border-radius:11px;background:#fbfcff;color:#26345a;font:inherit;font-size:.86rem}.player-manager-form textarea{resize:vertical;line-height:1.65;font-family:ui-monospace,monospace}.player-manager-form input:focus,.player-manager-form textarea:focus,.player-search:focus{outline:2px solid #a9c0ff;outline-offset:1px}.player-manager-form small{color:#8791aa;font-size:.69rem;line-height:1.5}.player-manager-form .auth-submit{min-height:45px;margin-top:7px;font-size:.8rem}.player-manager-form .auth-submit:disabled{opacity:.65;cursor:wait}.player-example{padding:10px 12px;border-radius:10px;background:#f2f6ff;color:#63749b;font-size:.76rem;line-height:1.6}.player-list-heading{margin-top:24px}.player-refresh{padding:7px 11px;border:1px solid #dfe6f5;border-radius:10px;color:#5874b4;background:white;font:inherit;font-size:.75rem;font-weight:900;cursor:pointer}.player-refresh:disabled{opacity:.6;cursor:wait}.player-search{margin-top:10px}.player-empty{padding:16px;border:1px dashed #dce4f2;border-radius:12px;color:#8490a9;font-size:.82rem;text-align:center}.player-list{display:grid;gap:8px;margin:12px 0 0;padding:0;list-style:none}.player-list li{display:flex;align-items:center;gap:11px;padding:11px;border:1px solid #e8edf8;border-radius:12px;background:white}.player-list-avatar{display:grid;width:39px;height:39px;flex:none;place-items:center;border-radius:12px;background:#f0f3ff;font-size:1.35rem}.player-list-name{flex:1;min-width:0}.player-list li strong,.player-list li small{display:block}.player-list li strong{color:#34466c;font-size:.85rem}.player-list li small{margin-top:3px;color:#8791aa;font-size:.7rem}.player-reset-form{margin-top:20px}.credential-result{margin:18px 0;padding:16px;border:1px solid #dce7ff;border-radius:16px;background:#f5f8ff}.credential-result-heading{margin-bottom:14px}.credential-result-heading p{margin:4px 0 0;color:#78839c;font-size:.78rem}.credential-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.credential-card{min-width:0;padding:17px;border:1px dashed #9bb4e8;border-radius:14px;background:white;color:#26345a}.credential-brand{color:#6685c5;font-size:.68rem;font-weight:1000;letter-spacing:.12em}.credential-card h3{margin:10px 0 4px;font-size:.9rem;letter-spacing:.04em}.credential-name{margin:0 0 11px;color:#75829e;font-size:.82rem;font-weight:800}.credential-card dl{display:grid;gap:7px;margin:0}.credential-card dl div{padding:8px 10px;border-radius:9px;background:#f4f7ff}.credential-card dt{color:#8792aa;font-size:.61rem;font-weight:900;text-transform:uppercase}.credential-card dd{margin:3px 0 0;color:#34466c;font-size:.9rem;font-weight:1000;overflow-wrap:anywhere}.credential-card .credential-password{font-family:ui-monospace,monospace;letter-spacing:.04em}.credential-url{margin:11px 0 4px;color:#5f75a4;font-size:.65rem;font-weight:900}.credential-card>small{color:#8a94a9;font-size:.58rem}.credential-actions{display:flex;flex-wrap:wrap;gap:10px;margin:13px 0 0}.credential-actions .auth-submit{flex:1;width:auto;min-width:160px;margin:0;padding:0 12px}.credential-warning{margin:12px 0 0;color:#7d88a0;font-size:.73rem;line-height:1.5}.player-failures{margin-top:14px;padding:13px;border:1px solid #f0d9c8;border-radius:12px;background:#fffaf6}.player-failures h3{margin:0 0 8px;color:#875b3c;font-size:.88rem}.player-failures ul{margin:0;padding-left:18px;color:#8a654a;font-size:.76rem}.player-failures li{margin:5px 0}.player-failures li span{margin-left:6px}
+@media(max-width:620px){.player-manager{padding:14px}.player-manager-heading{align-items:flex-start}.credential-grid{grid-template-columns:1fr}.player-list li{flex-wrap:wrap}}
+@media print{@page{size:A4 portrait;margin:9mm}body *{visibility:hidden!important}#print-login-cards,#print-login-cards *{visibility:visible!important}#print-login-cards{position:absolute;inset:0;width:100%;display:grid!important;grid-template-columns:repeat(2,1fr);gap:5mm}#print-login-cards .credential-card{width:100%;min-height:58mm;border:1px solid #777;border-radius:3mm;padding:4mm;break-inside:avoid;box-shadow:none}#print-login-cards .credential-card h3{font-size:9pt}#print-login-cards .credential-name{font-size:8pt}#print-login-cards .credential-card dd{font-size:9pt}#print-login-cards .credential-card dt{font-size:6pt}#print-login-cards .credential-url{font-size:6pt}}
