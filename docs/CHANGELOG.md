@@ -59,3 +59,13 @@ Ringkasan perubahan proyek yang terlihat oleh pengembang/pengguna. Detail teknis
 - Mempertahankan Three.js sebagai teknologi dunia 3D untuk fase lanjutan.
 ### Notes
 - Belum ada runtime Lottie atau aset animasi yang ditambahkan; integrasi menunggu kebutuhan konkret dan aset yang telah ditinjau.
+
+
+## [Unreleased] — 20 Desember 2026
+### Changed
+- Menambahkan animasi CSS ringan pada bintang, awan, dan planet di ilustrasi homepage.
+- Menghormati preferensi aksesibilitas `prefers-reduced-motion`.
+- Memperluas GitHub Actions agar branch `preview/**` ikut menjalani typecheck dan production build.
+### Notes
+- Belum menambahkan dependensi animasi eksternal; Lottie tetap menunggu aset/kebutuhan pertama.
+- Verifikasi CI dan deployment Preview untuk commit ini masih berjalan.
