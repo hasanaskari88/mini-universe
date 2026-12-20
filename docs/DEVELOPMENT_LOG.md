@@ -472,7 +472,7 @@ Catatan kronologis sesi kerja. Setiap entri mencatat tujuan, perubahan, hasil ve
 - Menambahkan Server Action yang memvalidasi nama dan daftar avatar yang diizinkan.
 
 **Perubahan keamanan database:**
-- Migration `20261220140754_allow_safe_profile_edits` diterapkan dan dicatat di repository.
+- Migration `20261220143759_allow_safe_profile_edits.sql` diterapkan dan dicatat di repository.
 - Hak UPDATE hanya diberikan pada kolom `display_name`, `avatar_key`, dan `updated_at` untuk role authenticated.
 - Policy UPDATE membatasi baris pada `auth.uid() = id`; username dan role tidak dapat diubah melalui form pemain.
 - Tidak menambahkan service-role key ke frontend atau source code.
