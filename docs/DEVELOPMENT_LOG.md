@@ -508,3 +508,14 @@ Catatan kronologis sesi kerja. Setiap entri mencatat tujuan, perubahan, hasil ve
 **Perubahan:** Edge Function membuat password sementara acak pada create/reset dan mengembalikannya satu kali kepada admin. Panel admin menampilkan kartu login, tombol cetak, salin data login, dan pintasan memilih pemain untuk reset. Print layout diarahkan ke ukuran A6.
 **Keamanan:** plaintext tidak disimpan di database, log, daftar pemain, atau arsip. Reset mengganti password sebelumnya; kartu lama tidak berlaku.
 **Verifikasi:** Edge Function admin-player-management versi 2 berhasil dideploy dan berstatus ACTIVE dengan verify_jwt=true. CI/Vercel serta uji browser/printer dan login hasil kartu masih perlu diverifikasi.
+
+
+## 21 Desember 2026 — Perbaikan build panel pengelola
+
+**Temuan:** halaman `/admin` dan komponen Kelola Pemain sudah ada di repository, tetapi pengguna belum dapat melihatnya karena deployment sebelumnya gagal pada pemeriksaan TypeScript. Penyebabnya adalah `tsconfig.json` memasukkan file Supabase Edge Function berbasis Deno ke pemeriksaan TypeScript Next.js.
+
+**Perbaikan:** mengecualikan folder `supabase/functions` dari TypeScript check aplikasi Next.js. Edge Function tetap dikelola dan dideploy melalui runtime Supabase; file sumbernya tidak dihapus atau dipindahkan.
+
+**Kredensial cetak:** alur kartu login sudah tersedia di komponen admin. Password acak hanya dikembalikan satu kali saat create/reset; tidak disimpan ke tabel atau arsip. Reset password menerbitkan kartu pengganti.
+
+**Verifikasi:** perubahan konfigurasi dikirim ke branch `main`. CI dan deployment Production baru harus lulus sebelum halaman dinyatakan siap. Pengujian browser dan printer tetap belum dilakukan.
