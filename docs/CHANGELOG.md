@@ -42,3 +42,11 @@ Ringkasan perubahan proyek yang terlihat oleh pengembang/pengguna. Detail teknis
 - Menambahkan pemilih empat tema: Candy, Space, Jungle, dan Ocean.
 ### Pending
 - Integrasi animasi eksternal menunggu konfirmasi nama aplikasi, jenis aset, format ekspor, dan lisensi.
+
+
+## [Unreleased] — 20 Desember 2026
+### Changed
+- Mengonfirmasi Rive (rive.app) sebagai kandidat platform animasi interaktif Grisan Universe.
+- Memperbarui Arsip Induk dengan rencana runtime React, format .riv, state machine, dan pertimbangan paket/lisensi.
+### Pending
+- Belum memasang runtime atau menambahkan aset .riv; menunggu aset awal dan uji kompatibilitas dengan versi React proyek.
