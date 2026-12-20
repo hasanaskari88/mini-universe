@@ -96,12 +96,12 @@ Catatan kronologis sesi kerja. Setiap entri mencatat tujuan, perubahan, hasil ve
 **Pengendalian lingkungan deployment:**
 - Percobaan otomatis pertama menghasilkan deployment dengan target `production`, padahal lingkup persetujuan hanya Preview.
 - Deployment tersebut segera dibatalkan sebelum selesai. Deployment ID: `dpl_J7V8CAkpBtmNiW6a4iUKaxTVfhcW`; status akhir terverifikasi: `CANCELED`.
-- Untuk menghindari pengulangan, dibuat branch GitHub terpisah `preview/initial` dari commit `fee0ed0080de01b9c1ba17025b74e2b0e0`.
+- Untuk menghindari pengulangan, dibuat branch GitHub terpisah `preview/initial` dari commit `fee0ed0080de01b9c1ba17025b74b2e0d99fe5c9`.
 - Deployment kedua dibuat dari branch non-production tersebut.
 - Deployment ID: `dpl_B53N9DTPrM3rTaQzLK3GY5737vud`.
 - URL Preview: https://mini-universe-i7lvq9pqs-heins14-6684.vercel.app
 - URL branch alias: https://mini-universe-git-preview-initial-heins14-6684.vercel.app
-- Deployment kedua terverifikasi sebagai target **preview**, branch `preview/initial`, commit `fee0ed0080de01b9c1ba17025b74e2b0e0`.
+- Deployment kedua terverifikasi sebagai target **preview**, branch `preview/initial`, commit `fee0ed0080de01b9c1ba17025b74b2e0d99fe5c9`.
 
 **Verifikasi akhir:**
 - Status deployment Vercel: **READY**.
