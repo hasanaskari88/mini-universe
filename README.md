@@ -5,7 +5,7 @@
 **Educational Multiplayer World** — dunia virtual edukatif yang menggabungkan pembelajaran, eksplorasi, tantangan, dan interaksi antarpemain.
 
 ## Status
-Fondasi Next.js, homepage, Lounge sederhana, login kode pemain, profil dengan pengaturan nama/avatar, role player/admin, dan panel pengelola terproteksi sudah tersedia. Akun Auth pengelola pertama sudah ada dan profil admin telah dipasangkan pada `game_profiles`. Pendaftaran mandiri ditutup; akun pemain disiapkan oleh pengelola. Login/logout nyata tetap perlu diuji melalui browser. Setiap commit ke main dapat memicu deployment Production; Preview otomatis dinonaktifkan dan SSO tetap aktif.
+Fondasi Next.js, Lounge, login kode pemain, profil, dan panel pengelola sudah tersedia. Panel admin kini dapat membuat akun pemain, melihat daftar pemain, dan mengatur ulang password melalui Supabase Edge Function yang memverifikasi sesi serta role admin. Akun Auth pengelola pertama sudah ada dan profil admin telah dipasangkan pada `game_profiles`. Pendaftaran mandiri ditutup; akun pemain disiapkan oleh pengelola. Login/logout nyata tetap perlu diuji melalui browser. Setiap commit ke main dapat memicu deployment Production; Preview otomatis dinonaktifkan dan SSO tetap aktif.
 
 ## Prinsip utama
 - Aplikasi dan database Grisan Universe terpisah dari CBT sumber.
