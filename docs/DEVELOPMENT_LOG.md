@@ -112,3 +112,22 @@ Catatan kronologis sesi kerja. Setiap entri mencatat tujuan, perubahan, hasil ve
 **Batasan:** tidak ada domain khusus yang dikonfigurasi; tidak ada kredensial rahasia yang dimasukkan; tidak ada Supabase/CBT yang dihubungkan; tidak ada perubahan ke repository CBT.
 
 **Langkah berikutnya:** pengguna memeriksa tampilan Preview di browser dan memberi catatan visual. Setelah itu lanjutkan fondasi UI/UX dan rancang database Mini Universe secara terpisah.
+
+
+## Catatan pengamanan deployment — 20 Desember 2026
+
+**Temuan penting setelah integrasi Git:** pembaruan dokumen pada branch `main` memicu deployment otomatis Vercel bertarget Production. Hal ini terjadi karena koneksi Git proyek telah aktif dan branch `main` merupakan production branch Vercel. Ini tidak sesuai dengan lingkup uji coba Preview yang disepakati.
+
+**Tindakan pengamanan:**
+- Membatalkan deployment Production yang masih dapat dibatalkan.
+- Pemeriksaan riwayat menunjukkan tiga deployment Production telah mencapai status `READY`; deployment terbaru di antaranya memiliki alias `mini-universe.vercel.app`. Deployment tersebut merupakan artefak deployment, bukan persetujuan peluncuran publik.
+- Mengubah Vercel Deployment Protection menjadi SSO untuk **semua** target (`deploymentType: all`).
+- Verifikasi pengaturan proyek menunjukkan `live: false`; alias deployment tidak dibuka untuk publik tanpa autentikasi tim.
+- Menambahkan `vercel.json` dengan `git.deploymentEnabled.main = false`, agar push pada branch `main` tidak lagi memicu deployment otomatis.
+- Deployment Preview yang sudah diverifikasi tetap berstatus `READY`.
+
+**Batasan platform:** upaya mengatur Deployment Policy granular melalui API ditolak karena fitur tersebut memerlukan paket Pro/Enterprise. Tidak dilakukan upgrade paket.
+
+**Verifikasi pengamanan:** setelah `vercel.json` ditambahkan, pemeriksaan riwayat tidak menunjukkan deployment baru untuk commit konfigurasi tersebut. Status proyek tetap `live: false` dan SSO Protection tetap aktif untuk semua target.
+
+**Catatan sisa:** tiga deployment Production berstatus READY masih tercatat di riwayat Vercel. Akses proyek telah dilindungi SSO untuk semua target, tetapi riwayat deployment tersebut tidak dihapus. Jangan promosikan atau membuka akses publik. Bila nanti ingin peluncuran Production, harus ada persetujuan eksplisit dan pemeriksaan sebelum tindakan.
