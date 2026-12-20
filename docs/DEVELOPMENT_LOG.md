@@ -224,6 +224,6 @@ Catatan kronologis sesi kerja. Setiap entri mencatat tujuan, perubahan, hasil ve
 
 **Batasan:** tidak menambahkan Lottie, Rive, Three.js, library animasi, database, atau integrasi CBT. Animasi hanya dekorasi UI; tidak mengubah alur permainan yang direncanakan.
 
-**Verifikasi:** commit kode dan workflow berhasil dibuat di branch Preview. Run GitHub Actions #40 dan deployment Preview untuk commit dokumentasi terbaru sedang berjalan; status sukses belum boleh diasumsikan.
+**Verifikasi:** commit kode dan workflow berhasil dibuat di branch Preview. GitHub Actions run #40 selesai dengan status **success**; langkah TypeScript check dan production build keduanya sukses. Deployment Vercel `dpl_DpRG5LkbrXDP1H3FMxoVgV7teC5R` berstatus **READY**, target `preview`, branch `preview/initial`, commit `0f94fe79a5bef3191d20df9d456c0851d4705e89`. Pemeriksaan halaman melalui web checker tidak dapat mengakses URL deployment yang dilindungi; HTTP 200 untuk deployment terbaru belum diklaim. Pemeriksaan visual manual di browser pengguna masih diperlukan.
 
 **Langkah berikutnya:** periksa CI dan deployment Preview. Jika lulus, tandai fondasi UI awal terverifikasi dan lanjutkan satu fitur inti paling sederhana.
