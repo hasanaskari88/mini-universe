@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Mini Universe — Belajar, Bermain, Bertualang",
+  title: "Grisan Universe — Belajar, Bermain, Bertualang",
   description:
     "Dunia virtual edukatif untuk belajar, menyelesaikan tantangan, dan bermain bersama."
 };
