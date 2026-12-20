@@ -7,7 +7,7 @@ Ringkasan perubahan proyek yang terlihat oleh pengembang/pengguna. Detail teknis
 - Membuat branch `preview/initial` untuk memisahkan deployment pengujian dari branch produksi `main`.
 - Membatalkan deployment pertama yang secara tidak terduga ditandai sebagai Production; tidak diteruskan.
 - Membuat deployment dari branch `preview/initial` dengan target Preview.
-- Status build terakhir saat dicatat: BUILDING; belum dinyatakan READY.
+- Deployment Preview berstatus READY; halaman utama mengembalikan HTTP 200 dan memuat konten beranda yang diharapkan.
 
 ## [0.1.1-foundation] — 2026-12-20
 - Menambahkan fondasi Next.js App Router, React, TypeScript, dan Tailwind CSS.
