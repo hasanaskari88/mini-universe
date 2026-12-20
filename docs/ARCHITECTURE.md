@@ -1,7 +1,7 @@
 # Arsitektur Sistem
 
 ## Status
-Fondasi Next.js App Router sudah ditambahkan. Domain bisnis, database, autentikasi, integrasi CBT, dan layanan realtime masih berupa rancangan.
+Fondasi Next.js App Router tersedia. Proyek Supabase Grisan Universe aktif, tabel profil awal sudah diterapkan dengan RLS, dan helper Supabase SSR tersedia. UI autentikasi, domain permainan, integrasi CBT, dan layanan realtime belum dibuat.
 
 ## Prinsip
 - Modular Monolith pada fase awal.
@@ -17,13 +17,13 @@ Browser Pemain
    v
 Next.js Application (fondasi saat ini)
    |-- Public pages (halaman awal saat ini)
-   |-- Account / Profile (rencana)
+   |-- Account / Profile (helper Supabase SSR tersedia; alur UI dan provisioning akun belum dibuat)
    |-- Learning / Question Delivery (rencana)
    |-- Game / Battle / Adventure (rencana)
    |-- Rewards / Inventory (rencana)
    |-- Admin / Moderation (rencana)
    |
-   |-- Supabase (data persisten Mini Universe; rencana)
+   |-- Supabase PostgreSQL/Auth (proyek khusus Grisan; game_profiles aktif)
    |-- CBT Integration (server-to-server, read-only; rencana)
    |       |
    |       v

@@ -1,7 +1,7 @@
 # Kontrak API
 
 ## Status
-Belum ada endpoint yang dibuat. Ini catatan kontrak tingkat konseptual.
+Belum ada endpoint bisnis yang dibuat. Koneksi Supabase dan helper SSR sudah tersedia; kontrak endpoint akun, permainan, dan integrasi CBT tetap konseptual.
 
 ## Integrasi CBT
 Mini Universe membutuhkan API baca khusus dari CBT. Endpoint, autentikasi antarsistem, skema respons, batas akses, dan versi API harus disepakati sebelum implementasi.

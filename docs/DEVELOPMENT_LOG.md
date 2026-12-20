@@ -259,3 +259,43 @@ Catatan kronologis sesi kerja. Setiap entri mencatat tujuan, perubahan, hasil ve
 **Catatan:** akses ke deployment tetap memerlukan autentikasi tim Vercel. Pemeriksaan visual manual lintas perangkat belum dilakukan.
 
 **Langkah berikutnya:** setelah deployment Production terverifikasi, lanjutkan fondasi akun dan profil pemain dengan database Grisan Universe terpisah. Periksa biaya/kuota Supabase sebelum membuat proyek atau tabel.
+
+## 20 Desember 2026 — Sesi 4: Database Supabase dan fondasi koneksi
+
+**Tujuan:** menyiapkan database terpisah untuk Grisan Universe tanpa menyentuh database CBT sumber.
+
+**Keputusan dan provisioning:**
+- Pengguna menyetujui penghapusan salah satu atau kedua proyek lama, tetapi agar isolasi data lebih jelas dipilih membuat proyek baru.
+- Proyek `grisan-universe` dibuat pada organisasi `Heins14`.
+- Project ref: `zkafqrtlobkelyaprncx`.
+- Region: Singapore (`ap-southeast-1`).
+- Paket organisasi: Free; estimasi biaya pembuatan proyek saat provisioning: US$0/bulan.
+- Status diverifikasi `ACTIVE_HEALTHY`; PostgreSQL 17.12.
+- Database CBT `tka-platform` tidak disentuh. Proyek lama tidak digunakan ulang oleh Grisan.
+
+**Migration:**
+- Migration `20261220132757_create_game_profiles` berhasil diterapkan.
+- Tabel `public.game_profiles` dibuat dengan foreign key ke `auth.users`.
+- RLS aktif; policy SELECT, INSERT, UPDATE hanya untuk baris dengan `auth.uid() = id`.
+- Tabel diverifikasi melalui daftar tabel; saat verifikasi belum ada baris pemain.
+- Security, Performance, dan Health checks Supabase selesai tanpa temuan warning/critical.
+- Sumber SQL migration disimpan pada `supabase/migrations/20261220132757_create_game_profiles.sql`.
+
+**Koneksi aplikasi:**
+- Menambahkan dependensi `@supabase/ssr` dan `@supabase/supabase-js` dengan versi tetap.
+- Menyiapkan helper browser, server, dan Next.js Proxy.
+- Menambahkan environment variables `NEXT_PUBLIC_SUPABASE_URL` dan `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` pada proyek Vercel `mini-universe`, target Production dan Development.
+- Nilai key tidak disimpan di repository atau ditulis dalam arsip.
+
+**Koreksi arsip deployment:**
+- Menghapus klaim bahwa perubahan docs saja dikecualikan dari deployment.
+- Ignored Build Step sudah tidak digunakan; setiap commit main, termasuk dokumentasi saja, dapat memicu Production deployment.
+- Pembaruan kode dan arsip digabung dalam satu commit rilis untuk mengurangi deployment yang tidak perlu.
+
+**Batasan dan keputusan lanjutan:**
+- UI login/registrasi belum dibuat.
+- Model akun pemain perlu diputuskan sebelum UI dibuat, dengan mempertimbangkan pengguna usia sekolah, privasi, dan provisioning oleh admin/wali.
+- XP, koin, dan reward tidak dimasukkan ke tabel profil yang dapat diperbarui pemain.
+- Belum ada integrasi CBT, realtime, atau fitur permainan yang diaktifkan.
+
+**Langkah berikutnya:** pasang helper Supabase pada source, jalankan CI, verifikasi deployment Production, lalu tentukan alur akun pemain yang aman sebelum membangun UI autentikasi.

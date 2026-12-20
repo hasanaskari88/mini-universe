@@ -7,13 +7,14 @@ Daftar ini memuat hal yang perlu diselesaikan. Isu tidak dianggap selesai sebelu
 - [x] Deployment Vercel Production berstatus READY; SSO Protection aktif untuk semua target.
 - [ ] Periksa tampilan homepage dan pemilih tema secara visual pada desktop dan ponsel.
 - [ ] Tentukan kebutuhan domain khusus setelah persetujuan peluncuran publik.
-- [x] Mengatur Ignored Build Step agar perubahan docs/** dan README.md tidak memicu deployment Vercel; CI GitHub Actions tetap berjalan. Verifikasi skip pertama masih perlu dilakukan.
-- [ ] Susun strategi backup dan pemulihan sebelum database digunakan.
+- [x] Memastikan konfigurasi Ignored Build Step tidak digunakan sebagai cara menghemat kuota; perubahan docs saja dapat memicu deployment Production.
+- [ ] Susun strategi backup dan pemulihan sebelum database menyimpan data pemain.
 
 ## Akun, data, dan keamanan
-- [ ] Verifikasi kuota/biaya Supabase sebelum membuat proyek terpisah.
-- [ ] Desain ERD final dan migration awal.
-- [ ] Definisikan autentikasi dan peran admin/pemain.
+- [x] Membuat proyek Supabase terpisah `grisan-universe` di Singapore; estimasi biaya pembuatan US$0/bulan pada paket Free.
+- [x] Migration awal `game_profiles` diterapkan; RLS dan policy kepemilikan diverifikasi.
+- [x] Environment variables URL dan publishable key ditambahkan ke Vercel Production dan Development.
+- [ ] Tentukan model akun pemain, provisioning admin/wali, dan peran admin/pemain sebelum membuat UI autentikasi.
 - [ ] Tentukan kebijakan privasi, moderasi, retensi, dan perlindungan pengguna anak.
 
 ## Audit dan integrasi CBT
@@ -30,6 +31,7 @@ Daftar ini memuat hal yang perlu diselesaikan. Isu tidak dianggap selesai sebelu
 - [x] Fondasi Next.js dan GitHub Actions.
 - [x] Homepage Grisan Universe, empat tema, dan animasi CSS ringan telah disiapkan untuk main.
 - [x] Strategi Production-first disetujui; Preview deployment dinonaktifkan.
+- [x] Proyek Supabase Grisan terpisah dibuat dan migration profil awal diverifikasi.
 - [x] Vercel SSO Protection tetap aktif untuk semua target.
 
 Lihat Arsip Induk, Keputusan, dan Deployment untuk konteks lengkap.

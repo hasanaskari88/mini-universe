@@ -1,9 +1,9 @@
 # ARSIP INDUK PROYEK MINI UNIVERSE
 ## Educational Multiplayer World
 
-- Versi: 2.1
+- Versi: 2.2
 - Diperbarui: 20 Desember 2026
-- Status: Kode homepage Grisan Universe, empat tema, dan animasi CSS ringan sedang dikonsolidasikan ke main. Strategi deployment diubah menjadi langsung ke Production dari main; Preview otomatis dinonaktifkan untuk menghindari deployment ganda. SSO tetap aktif untuk semua target. Deployment Production untuk commit konsolidasi menunggu verifikasi.
+- Status: Homepage Grisan Universe, empat tema, dan animasi CSS ringan tersedia di main. Proyek Supabase khusus Grisan Universe aktif; migration profil awal dan RLS sudah diterapkan; helper Supabase SSR serta environment variables Vercel telah disiapkan. UI autentikasi dan provisioning akun pemain masih menunggu penetapan model akun yang aman untuk pengguna usia sekolah. Preview otomatis dinonaktifkan; SSO tetap aktif.
 - Repository: https://github.com/hasanaskari88/mini-universe
 
 > Dokumen ini adalah sumber rujukan utama proyek. Semua dokumen turunan wajib ditautkan di bagian indeks.
@@ -38,12 +38,14 @@ Data audit yang telah dilaporkan: 13 paket, 472 soal; 10 paket terbit dan 3 belu
 Catatan terbuka: struktur `correct_answers` perlu diperiksa; sebagian soal matriks belum memiliki properti `correct_val`; makna `correct_option` pada essay dan maze perlu ditelusuri; validator tiap jenis soal harus dipahami sebelum implementasi. Temuan ini berasal dari audit terdahulu yang dilaporkan, bukan pemeriksaan ulang pada sesi ini.
 
 ## 5. Arsitektur dan teknologi
-Pendekatan awal: **Modular Monolith**. Fondasi kode saat ini memakai Next.js App Router, React, TypeScript, dan Tailwind CSS. Teknologi rencana berikutnya: Three.js / React Three Fiber, Supabase PostgreSQL dan Auth, Vercel, API baca CBT, Cloudflare Workers dan Durable Objects untuk realtime pada fase lanjutan, serta Cloudflare R2 bila aset memerlukannya. Layanan tambahan hanya dipasang bila ada kebutuhan terukur; kuota dan biaya diverifikasi sebelum dipakai.
+Pendekatan awal: **Modular Monolith**. Fondasi kode saat ini memakai Next.js App Router, React, TypeScript, dan Tailwind CSS. Teknologi rencana berikutnya: Three.js / React Three Fiber, Supabase PostgreSQL dan Auth (proyek khusus Grisan sudah aktif), Vercel, API baca CBT, Cloudflare Workers dan Durable Objects untuk realtime pada fase lanjutan, serta Cloudflare R2 bila aset memerlukannya. Layanan tambahan hanya dipasang bila ada kebutuhan terukur; kuota dan biaya diverifikasi sebelum dipakai.
 
 ## 6. Modul utama
 Account; Player Profile; Avatar; Learning; Game Engine; Battle Arena; Adventure World; Rewards; Inventory; Leaderboard; Social Interaction; Moderation; Admin.
 
-## 7. Rancangan database awal
+## 7. Database dan rancangan data
+**Status implementasi:** proyek Supabase `grisan-universe` aktif di region Singapore, project ref `zkafqrtlobkelyaprncx`, PostgreSQL 17.12. Migration awal `20261220132757_create_game_profiles` telah diterapkan. Tabel `public.game_profiles` tersedia dengan RLS dan policy kepemilikan pengguna. Belum ada data pemain.
+
 `game_profiles`, `player_settings`, `avatars`, `player_progress`, `player_wallets`, `wallet_transactions`, `game_items`, `player_inventory`, `player_rewards`, `question_packages`, `question_cache`, `question_sync_logs`, `game_rooms`, `matches`, `match_players`, `game_answers`, `quests`, `quest_progress`, `admin_settings`, `moderation_logs`.
 
 Belum ada tabel Mini Universe yang dibuat. Struktur final harus melalui desain, review keamanan, dan migration.
@@ -67,7 +69,7 @@ mini-universe/
 ├── postcss.config.mjs
 └── tsconfig.json
 ```
-Struktur modul domain, integrasi CBT, database, dan fitur permainan belum dibuat. Struktur ini akan berkembang secara bertahap.
+Helper Supabase SSR dan migration awal sudah dibuat. Struktur modul domain, UI autentikasi, integrasi CBT, dan fitur permainan akan berkembang secara bertahap.
 
 ## 9. Alur sistem rencana
 **Pemain:** membuat akun Mini Universe → profil/avatar → lobby → memilih mode → bergabung room → menerima soal → server memvalidasi → server menghitung skor/reward → progres disimpan di database Mini Universe.
@@ -78,7 +80,7 @@ Struktur modul domain, integrasi CBT, database, dan fitur permainan belum dibuat
 
 ## 10. Roadmap
 - Fase 0: perencanaan, audit CBT, arsitektur, keamanan, dokumentasi.
-- Fase 1: repository, Next.js, desain dasar, Supabase terpisah, autentikasi.
+- Fase 1: repository, Next.js, desain dasar, proyek Supabase terpisah, migration profil awal, helper SSR; UI autentikasi dan provisioning akun masih berjalan.
 - Fase 2: profil, avatar, XP, level, koin, inventory.
 - Fase 3: API baca CBT, sinkronisasi, cache, validator server.
 - Fase 4: satu game edukatif dan reward.
@@ -104,7 +106,7 @@ Struktur modul domain, integrasi CBT, database, dan fitur permainan belum dibuat
 | Masalah | [KNOWN_ISSUES](KNOWN_ISSUES.md) | Isu terbuka |
 
 ## 12. Keputusan utama
-ADR-001: Mini Universe terpisah dari CBT. ADR-002: database terpisah. ADR-003: CBT hanya sumber soal via akses baca. ADR-004: validasi jawaban dan reward di server. ADR-005: Modular Monolith. ADR-006: Next.js dan TypeScript. ADR-007: Supabase kandidat database utama. ADR-008: realtime ditambahkan pada fase khusus. ADR-009: bertahap dan memperhatikan biaya. ADR-010: dokumentasi bersama kode di GitHub. ADR-011: lingkup dijaga dan perubahan dicatat. ADR-012: repository tetap Public untuk saat ini; dapat ditinjau ulang. ADR-013: pengembangan aplikasi dilakukan langsung melalui GitHub, tanpa ketergantungan Codespaces; pemeriksaan otomatis dijalankan melalui GitHub Actions. ADR-014: pendekatan animasi awal adalah CSS Animation + Lottie; Rive ditunda dan bukan dependensi proyek saat ini. ADR-015: branch main menjadi satu-satunya jalur deployment Production; Preview deployment dinonaktifkan untuk menghindari deployment ganda; SSO tetap aktif.
+ADR-001: Mini Universe terpisah dari CBT. ADR-002: database terpisah. ADR-003: CBT hanya sumber soal via akses baca. ADR-004: validasi jawaban dan reward di server. ADR-005: Modular Monolith. ADR-006: Next.js dan TypeScript. ADR-007: Supabase database utama dan proyek khusus Grisan sudah aktif. ADR-008: realtime ditambahkan pada fase khusus. ADR-009: bertahap dan memperhatikan biaya. ADR-010: dokumentasi bersama kode di GitHub. ADR-011: lingkup dijaga dan perubahan dicatat. ADR-012: repository tetap Public untuk saat ini; dapat ditinjau ulang. ADR-013: pengembangan aplikasi dilakukan langsung melalui GitHub, tanpa ketergantungan Codespaces; pemeriksaan otomatis dijalankan melalui GitHub Actions. ADR-014: pendekatan animasi awal adalah CSS Animation + Lottie; Rive ditunda dan bukan dependensi proyek saat ini. ADR-015: branch main menjadi satu-satunya jalur deployment Production; Preview deployment dinonaktifkan untuk menghindari deployment ganda; SSO tetap aktif.
 
 ## 13. Arah visual dan pengalaman pengguna
 
@@ -113,13 +115,17 @@ Nama produk pada UI diperbarui menjadi Grisan Universe. Sistem tema awal menyedi
 Homepage diarahkan ke gaya ceria, ramah anak, penuh warna, dan terasa seperti dunia petualangan: latar terang hangat, aksen pastel biru/merah muda/kuning/hijau, sudut membulat, tipografi tegas yang bersahabat, ilustrasi dunia/planet, serta kartu fitur yang ekspresif. Antarmuka harus tetap mudah dibaca, responsif, ringan, dan tidak terlalu ramai. Ini merupakan arah visual awal yang akan dievaluasi melalui Preview dan masukan pengguna. Arah animasi awal yang disetujui adalah **CSS Animation + Lottie**. CSS digunakan untuk gerakan dekorasi dunia, tombol, transisi, dan feedback visual sederhana. Lottie digunakan secara selektif untuk animasi siap pakai seperti ikon, hadiah, loading, dan karakter sederhana; runtime/komponen Lottie baru ditambahkan saat aset dan kebutuhan pertamanya tersedia. Aset harus diperiksa lisensi, ukuran, performa, aksesibilitas, dan dukungan reduced-motion. Rive pernah dipertimbangkan, tetapi berdasarkan keputusan 20 Desember 2026 tidak menjadi kebutuhan atau dependensi proyek saat ini. Three.js tetap direncanakan untuk dunia 3D pada fase berikutnya.
 
 ## 14. Catatan implementasi terbaru
-Kode terbaru dari branch pengembangan disatukan ke main: homepage Grisan Universe, pemilih tema Candy/Space/Jungle/Ocean, serta animasi CSS ringan untuk bintang, awan, dan planet. Animasi menghormati prefers-reduced-motion; tidak ada runtime/dependensi animasi baru. Pemeriksaan CI run #40 pada kode pengembangan sebelumnya sukses untuk TypeScript dan production build. Perubahan strategi deployment dicatat pada ADR-015 dan DEPLOYMENT.md. Verifikasi akhir: GitHub Actions run #54 sukses untuk TypeScript dan production build. Deployment Production `dpl_CxAixLE1jPBRB2sWL9oy2xnVdcpC` berstatus READY. Vercel SSO Protection tetap aktif untuk semua target. Perubahan dokumentasi saja dikecualikan dari deployment Vercel; pemeriksaan CI tetap berjalan.
+Kode terbaru dari branch pengembangan disatukan ke main: homepage Grisan Universe, pemilih tema Candy/Space/Jungle/Ocean, serta animasi CSS ringan untuk bintang, awan, dan planet. Animasi menghormati prefers-reduced-motion; tidak ada runtime/dependensi animasi baru. Pemeriksaan CI run #40 pada kode pengembangan sebelumnya sukses untuk TypeScript dan production build. Perubahan strategi deployment dicatat pada ADR-015 dan DEPLOYMENT.md. Verifikasi akhir: GitHub Actions run #54 sukses untuk TypeScript dan production build. Deployment Production `dpl_CxAixLE1jPBRB2sWL9oy2xnVdcpC` berstatus READY. Vercel SSO Protection tetap aktif untuk semua target. Ignored Build Step sudah dihapus; perubahan dokumentasi saja dapat memicu Production deployment.
 
 ## 15. Model deployment
-Branch main adalah jalur rilis tunggal ke Vercel Production. Preview deployment otomatis dinonaktifkan untuk menghindari biaya/deploy ganda. GitHub Actions tetap menjalankan typecheck dan production build. SSO Protection dipertahankan untuk semua target sampai pengguna secara terpisah menyetujui peluncuran publik. Detail ada di DEPLOYMENT.md.
+Branch main adalah jalur rilis tunggal ke Vercel Production. Preview deployment otomatis dinonaktifkan untuk menghindari biaya/deploy ganda. GitHub Actions tetap menjalankan typecheck dan production build. SSO Protection dipertahankan untuk semua target sampai pengguna secara terpisah menyetujui peluncuran publik. Setiap commit main, termasuk docs-only, dapat memicu Production deployment. Detail ada di DEPLOYMENT.md.
 
 ## 16. Aturan pengembangan
 Setiap sesi: baca arsip dan status; pilih satu pekerjaan; implementasikan; uji; catat file, alasan, hasil, dan kendala; perbarui dokumen; tautkan dokumen baru di indeks; tentukan satu langkah berikutnya. Keputusan lama tidak dihapus, tetapi ditandai direvisi/digantikan beserta alasan. Ide baru masuk daftar rencana dan tidak otomatis mengubah pekerjaan aktif.
 
 ---
 Dokumen ini merupakan sumber rujukan utama seluruh pengembangan Mini Universe.
+
+
+## 17. Database dan koneksi Supabase — 20 Desember 2026
+Proyek `grisan-universe` dibuat khusus untuk aplikasi Grisan Universe pada organisasi Heins14, region Singapore, project ref `zkafqrtlobkelyaprncx`. Proyek berstatus ACTIVE_HEALTHY dan memakai PostgreSQL 17.12. Migration `20261220132757_create_game_profiles` membuat tabel `public.game_profiles`; RLS aktif dan policy membatasi akses hanya ke profil pengguna yang terautentikasi. Pemeriksaan Security, Performance, dan Health tidak melaporkan temuan warning/critical. URL dan publishable key ditambahkan ke environment Vercel untuk Production dan Development; tidak ada secret key di repository. Alur login/registrasi belum diimplementasikan karena model akun pemain harus mempertimbangkan pengguna usia sekolah, privasi, dan pengelolaan oleh admin/wali. Rincian ada di [DATABASE](DATABASE.md), [SECURITY](SECURITY.md), [DEVELOPMENT_LOG](DEVELOPMENT_LOG.md), dan [CHANGELOG](CHANGELOG.md).

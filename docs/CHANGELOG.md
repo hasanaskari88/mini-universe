@@ -83,3 +83,18 @@ Ringkasan perubahan proyek yang terlihat oleh pengembang/pengguna. Detail teknis
 - Deployment Vercel target Production berstatus READY pada branch main.
 - SSO tetap aktif; belum ada peluncuran publik.
 - Preview deployment dinonaktifkan dan perubahan dokumentasi saja dikecualikan dari deployment Vercel.
+
+## [0.3.0-foundation] — 2026-12-20
+### Added
+- Membuat proyek Supabase khusus Grisan Universe di Singapore.
+- Membuat migration `create_game_profiles` dan mengaktifkan RLS serta policy kepemilikan profil.
+- Menambahkan tipe TypeScript database dan helper Supabase SSR untuk browser, server, dan Next.js Proxy.
+- Menambahkan URL dan publishable key sebagai environment variables Vercel untuk Production dan Development.
+### Changed
+- Memilih Supabase sebagai database utama Grisan Universe; tidak menggunakan ulang database CBT.
+- Memperbaiki arsip deployment: Ignored Build Step telah dihapus dan perubahan dokumentasi saja dapat memicu Production deployment.
+### Verification
+- Proyek Supabase berstatus ACTIVE_HEALTHY; PostgreSQL 17.12.
+- Tabel `public.game_profiles` terdeteksi dengan RLS aktif.
+- Supabase Security, Performance, dan Health checks selesai tanpa temuan warning/critical.
+- UI autentikasi dan provisioning akun pemain belum dibuat.

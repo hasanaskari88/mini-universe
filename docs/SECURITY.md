@@ -1,11 +1,14 @@
 # Baseline Keamanan
 
 ## Status
-Aturan desain awal; implementasi dan audit keamanan belum dilakukan.
+Baseline diterapkan sebagian. Proyek Supabase terpisah aktif; RLS pada `public.game_profiles` aktif dan policy membatasi akses ke baris milik pengguna yang terautentikasi. Audit menyeluruh dan uji lintas akun masih diperlukan.
 
 ## Data dan akses
-- Database Mini Universe terpisah dari CBT.
+- Database Grisan Universe terpisah dari CBT; project ref `zkafqrtlobkelyaprncx`.
+- URL dan publishable key disimpan sebagai environment variables Vercel untuk Production dan Development. Publishable key memang dapat berada di sisi klien; RLS tetap menjadi batas akses.
 - Gunakan RLS dan pemeriksaan otorisasi server-side.
+- `game_profiles` hanya mengizinkan pengguna terautentikasi membaca/mengubah profilnya sendiri; tidak ada akses publik.
+- Jangan menambahkan kolom XP/koin ke tabel profil yang dapat diperbarui pemain.
 - Service-role key hanya di server dan tidak pernah menggunakan prefix variabel publik.
 - Jangan meminta, menyimpan, atau mencatat password CBT.
 - Jangan menyalin token rahasia CBT/Google Drive.

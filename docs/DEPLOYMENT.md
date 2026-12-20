@@ -10,7 +10,6 @@ Menggunakan satu jalur deployment langsung ke Vercel Production agar setiap rili
 4. GitHub Actions menjalankan TypeScript check dan production build.
 5. Vercel membuat satu deployment Production dari main.
 6. Periksa status deployment, commit, dan log build sebelum menyatakan rilis selesai.
-7. Untuk pembaruan dokumentasi saja, Vercel Ignored Build Step melewati deployment; GitHub Actions tetap berjalan.
 
 ## Pengaturan
 - Repository: hasanaskari88/mini-universe.
@@ -18,7 +17,6 @@ Menggunakan satu jalur deployment langsung ke Vercel Production agar setiap rili
 - Vercel project: mini-universe.
 - Project ID: prj_hq9ApEPnMmDvI8kdHw3ruCLTXGSG.
 - Preview deployment otomatis: dinonaktifkan.
-- Ignored Build Step: Vercel mengabaikan deployment bila tidak ada perubahan selain docs/** dan README.md; GitHub Actions tetap menjalankan pemeriksaan.
 - Vercel SSO Protection: aktif untuk semua target.
 - Domain khusus: belum ditetapkan.
 - Repository CBT: tidak terhubung ke deployment ini dan tidak boleh diubah.
@@ -31,11 +29,13 @@ Website saat ini masih fondasi homepage. Login, profil pemain, database, permain
 - Hindari push kecil berulang ke main; gabungkan perubahan terkait menjadi satu commit rilis.
 - Branch kerja tidak menghasilkan Preview deployment karena Preview dinonaktifkan pada proyek.
 - GitHub Actions tetap digunakan untuk pemeriksaan kode; ia bukan deployment Vercel.
-- Perubahan dokumentasi pada main dapat memicu deployment. Gabungkan pembaruan arsip dengan perubahan kode dalam commit yang sama bila memungkinkan.
+- Setiap commit pada main, termasuk perubahan dokumentasi saja, dapat memicu deployment Production. Gabungkan pembaruan arsip dengan perubahan kode dalam commit yang sama bila memungkinkan.
+- Jangan mengandalkan Ignored Build Step untuk menghemat kuota; konfigurasi tersebut telah dihapus.
 - Jangan menambahkan service atau database sebelum kebutuhan dan biaya diperiksa.
 
 ## Pemulihan
 Jika deployment Production gagal, baca build log dan perbaiki sumber pada branch kerja. Jika rilis berhasil tetapi menimbulkan gangguan, gunakan fitur rollback Vercel ke deployment Production terakhir yang diketahui baik. Catat ID deployment, commit, alasan rollback, dan tindak lanjut pada DEVELOPMENT_LOG.md.
 
 ## Riwayat
+- 20 Desember 2026: koreksi operasional. Ignored Build Step sudah dihapus; commit dokumentasi saja sebelumnya tetap memicu deployment Production. Pembaruan arsip dan kode harus digabung dalam satu commit rilis bila memungkinkan.
 - 20 Desember 2026: strategi awal Preview dipakai untuk pengujian, kemudian diganti atas persetujuan pengguna menjadi Production-first untuk menghindari deployment ganda. Commit `bbc8d9c` telah terdeploy READY di Production; CI run #54 sukses; SSO tetap aktif.

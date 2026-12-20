@@ -5,7 +5,7 @@
 **Educational Multiplayer World** — dunia virtual edukatif yang menggabungkan pembelajaran, eksplorasi, tantangan, dan interaksi antarpemain.
 
 ## Status
-Fondasi Next.js, homepage Grisan Universe, pemilih empat tema, dan animasi CSS ringan telah terpasang pada main. GitHub Actions run #54 sukses; deployment Vercel target Production berstatus READY. Preview deployment dinonaktifkan. Perubahan dokumentasi saja dikecualikan dari deployment Vercel, tetapi CI tetap berjalan. Deployment Production tetap dilindungi Vercel SSO; belum menjadi peluncuran publik.
+Fondasi Next.js, homepage Grisan Universe, empat tema, dan animasi CSS ringan telah terpasang. Proyek Supabase khusus Grisan Universe aktif di region Singapore; tabel `game_profiles` telah dibuat dengan RLS. Helper Supabase SSR dan variabel lingkungan Vercel telah disiapkan. UI autentikasi dan provisioning akun pemain belum diaktifkan; model akun pemain dan pengelolaan akun anak perlu diputuskan sebelum UI autentikasi dibuat. Setiap commit ke main, termasuk dokumentasi saja, dapat memicu deployment Production. Preview otomatis dinonaktifkan dan SSO tetap aktif.
 
 ## Prinsip utama
 - Aplikasi dan database Grisan Universe terpisah dari CBT sumber.
@@ -30,7 +30,7 @@ Fondasi Next.js, homepage Grisan Universe, pemilih empat tema, dan animasi CSS r
 - [Masalah Diketahui](docs/KNOWN_ISSUES.md)
 
 ## Teknologi fondasi
-Next.js, React, TypeScript, Tailwind CSS, dan CSS Animation. Supabase, integrasi CBT, Three.js, serta layanan realtime ditambahkan pada fase berikutnya setelah kebutuhan, keamanan, kuota, dan biaya diverifikasi.
+Next.js, React, TypeScript, Tailwind CSS, Supabase PostgreSQL/Auth, dan CSS Animation. Integrasi CBT, Three.js, serta layanan realtime ditambahkan pada fase berikutnya setelah kebutuhan, keamanan, kuota, dan biaya diverifikasi.
 
 ## Repository
 https://github.com/hasanaskari88/mini-universe

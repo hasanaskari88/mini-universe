@@ -76,3 +76,9 @@ Lihat [Arsip Induk](PROJECT_MASTER.md) untuk ringkasan dan indeks dokumentasi.
 **Alasan:** Menghindari dua deployment untuk perubahan yang sama, mengurangi penggunaan kuota deployment Vercel, dan menyederhanakan alur kerja.
 **Batasan:** Deployment Production tetap bisa dilindungi SSO dan tidak berarti website sudah siap digunakan sebagai aplikasi penuh. Fitur akun, database, game, integrasi CBT, kebijakan privasi, dan pengujian tetap mengikuti roadmap.
 **Konsekuensi:** Commit ke main memicu deployment Production; perubahan harus ditinjau lebih teliti sebelum commit. Perubahan dokumentasi saja juga dapat memicu deployment jika konfigurasi Vercel tidak mengabaikannya.
+
+## ADR-016 — Provisioning database Grisan Universe
+**Status:** Diimplementasikan, 20 Desember 2026.
+**Keputusan:** Proyek Supabase baru khusus Grisan Universe dibuat di organisasi Heins14. Database CBT sumber tidak dipakai ulang dan tidak diubah. Migration awal hanya membuat tabel `game_profiles` dengan RLS kepemilikan.
+**Alasan:** Memastikan isolasi data dan menghindari risiko terhadap database CBT yang sudah disempurnakan.
+**Batasan:** UI autentikasi dan provisioning akun pemain belum dibuat. Model akun harus mempertimbangkan pengguna usia sekolah, privasi, dan pengelolaan oleh admin/wali.

@@ -1,31 +1,45 @@
-# Rancangan Database
+# Database Grisan Universe
 
-## Status
-Belum ada proyek database Mini Universe yang dibuat dan belum ada tabel yang dimigrasikan. Daftar berikut adalah rancangan awal untuk review.
+## Proyek aktif
+- Nama: `grisan-universe`
+- Project ref: `zkafqrtlobkelyaprncx`
+- Organisasi: `Heins14`
+- Region: `ap-southeast-1` (Singapore)
+- Status terakhir diverifikasi: `ACTIVE_HEALTHY`
+- PostgreSQL: 17.12
+- URL API: `https://zkafqrtlobkelyaprncx.supabase.co`
+- Biaya pembuatan yang dikutip saat provisioning: US$0/bulan pada paket organisasi Free. Pemakaian aktual tetap mengikuti kuota dan kebijakan paket Supabase.
 
-## Kelompok entitas
-- Pemain: `game_profiles`, `player_settings`, `avatars`.
-- Progres dan ekonomi: `player_progress`, `player_wallets`, `wallet_transactions`, `player_rewards`.
-- Item: `game_items`, `player_inventory`.
-- Pembelajaran: `question_packages`, `question_cache`, `question_sync_logs`.
-- Permainan: `game_rooms`, `matches`, `match_players`, `game_answers`.
-- Misi: `quests`, `quest_progress`.
-- Administrasi: `admin_settings`, `moderation_logs`.
+Proyek ini khusus untuk Grisan Universe. Database CBT sumber tidak dipakai sebagai database aplikasi dan tidak boleh diubah oleh Grisan Universe.
 
-## Prinsip desain
-- Gunakan UUID untuk identitas entitas bila sesuai.
-- Relasi pemain harus memiliki aturan kepemilikan dan RLS.
-- Wallet dan transaksi harus dapat diaudit.
-- Perubahan XP/koin harus melalui server dan transaksi database.
-- Simpan metadata sumber soal dan waktu sinkronisasi.
-- Jangan menyimpan secret CBT atau token Google Drive di tabel yang dapat diakses klien.
-- Hindari menyimpan kunci jawaban pada payload yang dikirim ke browser.
+## Migration yang sudah diterapkan
+Migration `20261220132757_create_game_profiles` berhasil diterapkan dan diverifikasi pada 20 Desember 2026.
 
-## Pekerjaan sebelum migration
-1. Tentukan kebutuhan data per fitur MVP.
-2. Buat ERD dan constraint.
-3. Tentukan indeks dan strategi penghapusan/retensi.
-4. Review RLS dan akses service role.
-5. Tulis migration dan uji pada database pengembangan.
+Tabel `public.game_profiles`:
+- `id`: UUID, primary key, foreign key ke `auth.users.id`, cascade delete.
+- `username`: unik, huruf kecil, 3–20 karakter, hanya huruf, angka, dan underscore.
+- `display_name`: 1–40 karakter.
+- `avatar_key`: default `explorer-01`.
+- `created_at`, `updated_at`: timestamp.
 
-Lihat [Arsip Induk](PROJECT_MASTER.md).
+RLS aktif. Policy hanya mengizinkan pengguna terautentikasi membaca, membuat, dan memperbarui profil miliknya sendiri. Tidak ada policy publik. Tabel belum memiliki baris pemain.
+
+## Migration source
+File SQL yang disimpan di repository:
+`supabase/migrations/20261220132757_create_game_profiles.sql`
+
+## Prinsip desain berikutnya
+- Progres, XP, koin, inventori, dan reward tidak boleh dapat diubah langsung oleh pemain melalui browser.
+- Perubahan ekonomi permainan harus melalui proses server dan transaksi yang dapat diaudit.
+- Tabel yang diekspos melalui Data API wajib memakai RLS dan grant minimum.
+- Data bank soal disinkronkan dari API CBT baca-saja ke cache Grisan Universe.
+- Kunci jawaban tetap berada di server dan tidak dikirim ke browser.
+- Jangan menyimpan password atau token rahasia CBT.
+
+## Belum dikerjakan
+- Tabel progres, wallet, inventory, quest, match, dan cache soal.
+- Backup/restore dan kebijakan retensi.
+- Uji akses lintas pengguna dan review RLS lanjutan.
+- Alur autentikasi dan provisioning akun pemain. Sebelum UI dibuat, tentukan mekanisme akun yang sesuai untuk pengguna usia sekolah serta peran admin/wali.
+
+Lihat [Arsip Induk](PROJECT_MASTER.md), [Keamanan](SECURITY.md), dan [Keputusan](DECISIONS.md).
