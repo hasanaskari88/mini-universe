@@ -27,19 +27,7 @@ Catatan kronologis sesi kerja. Setiap entri mencatat tujuan, perubahan, hasil ve
 
 ## Verifikasi dokumentasi — 20 Desember 2026
 
-**Pemeriksaan:** seluruh 12 file berikut berhasil dibaca kembali dari branch default repository:
-- `README.md`
-- `docs/PROJECT_MASTER.md`
-- `docs/DECISIONS.md`
-- `docs/DEVELOPMENT_LOG.md`
-- `docs/CHANGELOG.md`
-- `docs/ARCHITECTURE.md`
-- `docs/DATABASE.md`
-- `docs/API.md`
-- `docs/SECURITY.md`
-- `docs/TESTING.md`
-- `docs/ROADMAP.md`
-- `docs/KNOWN_ISSUES.md`
+**Pemeriksaan:** seluruh 12 file dokumentasi awal berhasil dibaca kembali dari branch default repository, termasuk README, Arsip Induk, keputusan, log, changelog, arsitektur, database, API, keamanan, pengujian, roadmap, dan masalah terbuka.
 
 **Hasil:** semua file ditemukan dan dapat diakses melalui koneksi GitHub. Arsip Induk memuat indeks tautan untuk seluruh dokumen turunan.
 
@@ -84,14 +72,39 @@ Catatan kronologis sesi kerja. Setiap entri mencatat tujuan, perubahan, hasil ve
 - Job mencakup pemeriksaan TypeScript dan production build.
 - Run #1 berstatus cancelled karena digantikan run berikutnya; bukan hasil kegagalan build.
 
-**Pemeriksaan Vercel:**
+**Pemeriksaan Vercel awal:**
 - Koneksi Vercel terdeteksi pada tim Hobby `heins14-6684's projects`.
-- Repository `hasanaskari88/mini-universe` belum terhubung sebagai proyek Vercel.
-- Upaya membuat proyek Git-linked ditolak oleh Vercel dengan pesan bahwa akun GitHub perlu menambahkan **Login Connection** terlebih dahulu.
-- Proyek Vercel belum berhasil dibuat; tidak ada deployment atau perubahan produksi.
-- Tidak ada kredensial yang diminta atau disimpan.
-- Tidak ada perubahan pada repository CBT `hasanaskari88/tka-platform`.
+- Upaya awal menghubungkan GitHub tertahan karena Login Connection GitHub belum diotorisasi.
+- Setelah pengguna menyelesaikan koneksi Login Connection, percobaan berikutnya menunjukkan GitHub App belum mendapat akses repository.
+- Pengguna kemudian memberikan akses Vercel ke seluruh repository GitHub.
+- Repository CBT `hasanaskari88/tka-platform` tidak diubah.
 
-**Tindakan lanjutan yang diperlukan:** pemilik akun perlu membuka pengaturan akun Vercel, menambahkan/mengotorisasi koneksi login GitHub, lalu mengulangi proses pengaitan repository. Setelah koneksi tersedia, buat deployment pengujian/preview terlebih dahulu dan verifikasi hasilnya sebelum mempertimbangkan produksi.
+**Status saat sesi ini ditutup:** CI lulus. Koneksi Vercel masih perlu dicoba ulang setelah akses repository diberikan.
 
-**Status akhir sesi:** fondasi aplikasi telah lolos CI. Deployment masih tertahan oleh prasyarat otorisasi GitHub di Vercel. Database dan fitur aplikasi belum dibuat.
+
+## 20 Desember 2026 — Sesi 3: Vercel terhubung dan Preview deployment
+
+**Tujuan:** menghubungkan proyek Mini Universe ke Vercel dan membuat deployment pengujian saja, tanpa meluncurkan Production.
+
+**Hasil koneksi:**
+- Vercel berhasil membuat proyek `mini-universe`.
+- Project ID: `prj_hq9ApEPnMmDvI8kdHw3ruCLTXGSG`.
+- Repository terhubung: `hasanaskari88/mini-universe`.
+- Framework terdeteksi: Next.js.
+- Production branch Vercel: `main`.
+
+**Pengendalian lingkungan deployment:**
+- Percobaan otomatis pertama menghasilkan deployment dengan target `production`, padahal lingkup persetujuan hanya Preview.
+- Deployment tersebut segera dibatalkan sebelum selesai. Deployment ID: `dpl_J7V8CAkpBtmNiW6a4iUKaxTVfhcW`; status akhir terverifikasi: `CANCELED`.
+- Untuk menghindari pengulangan, dibuat branch GitHub terpisah `preview/initial` dari commit `fee0ed0080de01b9c1ba17025b74b2e0d99fe5c9`.
+- Deployment kedua dibuat dari branch non-production tersebut.
+- Deployment ID: `dpl_B53N9DTPrM3rTaQzLK3GY5737vud`.
+- URL Preview: https://mini-universe-i7lvq9pqs-heins14-6684.vercel.app
+- URL branch alias: https://mini-universe-git-preview-initial-heins14-6684.vercel.app
+- Pemeriksaan Vercel mengidentifikasi deployment kedua sebagai **target preview**, branch `preview/initial`, commit `fee0ed0080de01b9c1ba17025b74b2e0d99fe5c9`.
+
+**Status verifikasi:** pada pemeriksaan terakhir, deployment Preview masih `BUILDING`. Belum boleh dinyatakan berhasil/READY sampai status berubah dan halaman dapat diperiksa.
+
+**Batasan:** tidak ada domain khusus yang dikonfigurasi; tidak ada kredensial rahasia yang dimasukkan; tidak ada Supabase/CBT yang dihubungkan; tidak ada perubahan ke repository CBT.
+
+**Langkah berikutnya:** periksa status build Preview dan uji halaman awal melalui URL Preview. Setelah READY, catat hasil pemeriksaan visual dan teknis sebelum melanjutkan integrasi database.
