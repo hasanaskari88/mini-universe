@@ -227,3 +227,6 @@ Arsip desain poin dan peringkat: [SCORING_AND_LEADERBOARD.md](SCORING_AND_LEADER
 
 ## Status verifikasi terbaru — 21 Desember 2026
 Commit penyederhanaan panel admin `d557190` gagal pada pemeriksaan TypeScript karena pemisah baris JSX tersimpan sebagai teks literal. Perbaikan dilakukan pada commit `845260d80fd989646006f946768f5120eca33004`. CI untuk commit perbaikan belum tersedia saat arsip ini diperbarui; jangan menganggap build atau deployment telah lulus. Tidak ada perubahan database atau deployment pada perbaikan tersebut.
+
+
+Status panel admin: setelah pemeriksaan CI menemukan dua kesalahan JSX lanjutan, pemisah kondisi tab dan penutup kondisi tab Kartu PIN diperbaiki pada commit `9e86ae9f3b3679c7900842d88dd3ffe70d6bf03e`. Verifikasi TypeScript dan production build untuk commit ini masih menunggu.
