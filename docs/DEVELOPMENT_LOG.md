@@ -804,3 +804,14 @@ Catatan kronologis sesi kerja. Setiap entri mencatat tujuan, perubahan, hasil ve
 - Source: `heins14/grisan-universe`, branch `main`, commit `229e1527dd2363905a3b8bfb1c60775c656848f8`.
 - Build berhasil hingga tahap deploy output; tidak ada error build.
 - CI run kode game `50763015311` tetap SUCCESS untuk TypeScript check dan production build pada commit `700e8c4`.
+
+
+## 21 Desember 2026 — Perbaikan ulang muat Papan Peringkat
+
+**Temuan:** tombol “Coba lagi” pada `/leaderboard` hanya menetapkan ulang nilai mode dan lingkup yang sama. Karena state tidak berubah, React tidak menjalankan ulang pemuatan data.
+
+**Perubahan:** menambahkan state pemicu `reloadKey`; tombol sekarang menaikkan nilainya dan efek pemuatan menjalankan ulang pemeriksaan sesi serta pemanggilan Edge Function leaderboard. Tidak ada perubahan pada kontrak API, database, ledger poin, atau aturan peringkat.
+
+**Verifikasi:** commit kode `ed56de29d617a5511e1f7c1a7622d8e5a013f476` memicu GitHub Actions. Hasil CI harus diperiksa sebelum dinyatakan lulus. Tidak ada deployment Vercel manual; SSO dan Production-first tetap dipertahankan.
+
+**Langkah berikutnya:** pastikan CI sukses, lalu uji `/leaderboard` menggunakan akun admin/pemain yang memang tersedia. Jangan membuat akun uji tanpa persetujuan.
