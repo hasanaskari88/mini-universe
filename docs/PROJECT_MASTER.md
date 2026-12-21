@@ -307,3 +307,7 @@ CI untuk perbaikan tab admin lulus (TypeScript dan production build), dan Vercel
 - CI halaman admin-play masih perlu diverifikasi; Vercel Production belum diubah.
 
 **Verifikasi akhir admin-play — 21 Desember 2026:** CI run `50738464484` sukses (TypeScript check dan production build). Fungsi Supabase `racing-game` v3 dan `leaderboard` v3 ACTIVE, keduanya JWT verification aktif. Profil admin terverifikasi tersedia; saat ini belum memiliki kelas. Belum ada deployment Vercel, jadi perubahan UI belum tampak di Production.
+
+
+## Pembaruan leaderboard multi-mode — 21 Desember 2026
+Papan peringkat tidak lagi menganggap semua permainan memiliki ukuran keberhasilan yang sama. Total poin menjadi ringkasan lintas permainan, sedangkan tiap game memiliki papan khusus sesuai metriknya. Grisan Racing saat ini menilai akurasi terlebih dahulu, kemudian BOOST dari kecepatan menjawab, lalu durasi total. Time Attack dan Point Battle baru diaktifkan setelah game masing-masing tersedia dan metriknya tervalidasi.
