@@ -267,3 +267,10 @@ Ringkasan perubahan proyek yang terlihat oleh pengembang/pengguna. Detail teknis
 - Vercel Production deployment `dpl_24HaJ2g6ck2D5tApoGeQLrhGvvxw` pada commit `35b036440c32cce5d3512576f0a76efc36e2ad90` berstatus READY.
 - TypeScript check, kompilasi Next.js, dan pembuatan halaman produksi lulus pada build Vercel.
 - GitHub Actions untuk commit sebelumnya dibatalkan saat ada commit baru; deployment Production menjadi verifikasi build terakhir.
+
+
+## [0.9.5-admin-jsx-fix] — 2026-12-21
+### Fixed
+- Memperbaiki pemisah baris JSX pada pusat pengelolaan admin agar lolos parsing TypeScript.
+### Verification
+- Workflow untuk commit sebelumnya gagal pada tahap TypeScript; commit perbaikan menunggu workflow baru. Production build belum dinyatakan lulus.
