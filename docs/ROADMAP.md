@@ -61,5 +61,7 @@ Panel admin kini menerima daftar massal hingga 100 pemain (format kode | nama), 
 ## Status verifikasi Racing — 21 Desember 2026
 - [x] Perbaikan sintaks client Racing dan TypeScript check.
 - [x] Workflow CI memakai placeholder environment khusus build dan tidak terpicu oleh perubahan docs saja.
-- [ ] Verifikasi hasil workflow run `50736469305` sampai production build selesai.
+- [x] GitHub Actions run `50736469305` sukses untuk TypeScript check dan production build.
 - [ ] Setelah CI lulus, lanjutkan uji game menggunakan akun pemain yang sudah ada; jangan membuat akun uji otomatis.
+
+- [ ] Rilis Vercel Production tetap menunggu persetujuan eksplisit; SSO tidak boleh diubah.
