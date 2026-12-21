@@ -84,3 +84,10 @@ Jika deployment Production gagal, baca build log dan perbaiki sumber pada branch
 
 
 **Pembaruan status rilis — 21 Desember 2026:** GitHub Actions run `50739174474` sukses untuk perubahan leaderboard multi-mode. Edge Function `leaderboard` v4 aktif. Vercel API menolak pembuatan deployment baru karena batas harian `api-deployments-free-per-day` (HTTP 402). Deployment Production READY yang terakhir memakai commit `0a054e1373b25344c0bb98db2a23d16cc7dbe2cd`, sehingga tidak mencakup UI admin-play/leaderboard multi-mode terbaru. Tidak ada deployment baru yang berhasil dibuat; SSO Protection tetap aktif.
+
+
+## Migrasi Three.js — 21 Desember 2026
+- Dependency `three` dan scene WebGL Lounge/Racing sudah masuk branch `main`.
+- Deployment Production belum diverifikasi untuk commit Three.js. Sebelumnya Vercel API menolak deployment karena kuota harian; periksa ulang status deployment sebelum menyatakan rilis.
+- Tidak mengubah SSO Protection, environment variables, project setting, atau domain.
+- CI TypeScript/build dan uji browser/perangkat masih menjadi gerbang sebelum menyatakan visual 3D stabil.
