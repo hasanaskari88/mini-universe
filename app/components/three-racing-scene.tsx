@@ -21,14 +21,14 @@ export default function ThreeRacingScene({chase=0,boost=0,lane=1,jumping=false,s
     const gold=mat("#ffd34e",.35),stone=mat("#777d80"),thorn=mat("#d94e57"),skin=mat("#f0bd91"),shirt=mat("#3f8ce8"),pants=mat("#33446d");
     const green=mat("#39ad58"),greenLight=mat("#65cf70"),darkGreen=mat("#176c43"),white=mat("#fff9e9"),black=mat("#263044"),pink=mat("#f28c91");
     const ground=new THREE.Mesh(new THREE.PlaneGeometry(70,80),grass);ground.rotation.x=-Math.PI/2;ground.position.set(0,-.42,-12);scene.add(ground);
-    const road=new THREE.Mesh(new THREE.BoxGeometry(7.5,.16,42),dirt);road.position.set(0,-.28,-10);scene.add(road);
-    for(const x of [-1.25,1.25]){const line=new THREE.Mesh(new THREE.BoxGeometry(.055,.025,42),mat("#f7dfad"));line.position.set(x,-.18,-10);scene.add(line);}
-    const edge=new THREE.Mesh(new THREE.BoxGeometry(.22,.28,42),wood);edge.position.set(-3.85,-.1,-10);scene.add(edge);const edge2=edge.clone();edge2.position.x=3.85;scene.add(edge2);
+    const road=new THREE.Mesh(new THREE.BoxGeometry(7.5,.16,120),dirt);road.position.set(0,-.28,-52);scene.add(road);
+    for(const x of [-1.25,1.25]){const line=new THREE.Mesh(new THREE.BoxGeometry(.055,.025,120),mat("#f7dfad"));line.position.set(x,-.18,-10);scene.add(line);}
+    const edge=new THREE.Mesh(new THREE.BoxGeometry(.22,.28,120),wood);edge.position.set(-3.85,-.1,-10);scene.add(edge);const edge2=edge.clone();edge2.position.x=3.85;scene.add(edge2);
     const trees:THREE.Group[]=[];
     function makeTree(x:number,z:number,scale:number){const g=new THREE.Group();const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.18*scale,.27*scale,1.8*scale,7),wood);trunk.position.y=.5*scale;g.add(trunk);for(let i=0;i<3;i++){const crown=new THREE.Mesh(new THREE.DodecahedronGeometry((1.05-i*.12)*scale,0),[leafA,leafB,leafC][i]);crown.position.set((i-1)*.35*scale,1.65*scale+i*.38*scale,0);g.add(crown);}g.position.set(x,-.3,z);scene.add(g);trees.push(g);}
     for(let i=0;i<9;i++){makeTree(-5.2-(i%2)*.7,-25+i*4.2,.85+(i%3)*.13);makeTree(5.2+(i%2)*.7,-23+i*4.2,.9+((i+1)%3)*.12);}
     for(let i=0;i<18;i++){const bush=new THREE.Mesh(new THREE.DodecahedronGeometry(.42,0),i%2?leafA:leafB);bush.position.set((i%2?1:-1)*(4.1+(i%3)*.3),-.05,-22+i*2.5);scene.add(bush);}
-    const roadMarks:THREE.Mesh[]=[];for(let i=0;i<14;i++){const mark=new THREE.Mesh(new THREE.BoxGeometry(.1,.035,.9),white);mark.position.set(0,-.17,2-i*2.8);scene.add(mark);roadMarks.push(mark);}
+    const roadMarks:THREE.Mesh[]=[];for(let i=0;i<28;i++){const mark=new THREE.Mesh(new THREE.BoxGeometry(.1,.035,.9),white);mark.position.set(0,-.17,2-i*3);scene.add(mark);roadMarks.push(mark);}
     const runner=new THREE.Group();runner.position.set(0,0,.5);scene.add(runner);
     const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.34,.7,4,8),shirt);torso.position.y=1.18;runner.add(torso);const head=new THREE.Mesh(new THREE.SphereGeometry(.34,12,10),skin);head.position.y=1.9;runner.add(head);
     const hat=new THREE.Group();const hatTop=new THREE.Mesh(new THREE.CylinderGeometry(.23,.27,.22,8),mat("#d99b42"));hatTop.position.y=2.23;hat.add(hatTop);const brim=new THREE.Mesh(new THREE.CylinderGeometry(.48,.48,.07,12),mat("#f0bd55"));brim.position.y=2.12;hat.add(brim);runner.add(hat);
@@ -55,7 +55,7 @@ export default function ThreeRacingScene({chase=0,boost=0,lane=1,jumping=false,s
       for(const x of [-3.15,3.15]){const pillar=new THREE.Mesh(new THREE.BoxGeometry(.42,3.8,.42),pillarMat);pillar.position.set(x,1.8,0);gate.add(pillar);}
       const beam=new THREE.Mesh(new THREE.BoxGeometry(6.7,.55,.48),mat("#2878e8",.35));beam.position.y=3.55;gate.add(beam);
       const portal=new THREE.Mesh(new THREE.PlaneGeometry(6.1,3.2),new THREE.MeshBasicMaterial({color:"#60a5fa",transparent:true,opacity:.16,side:THREE.DoubleSide}));portal.position.y=1.75;gate.add(portal);
-      gate.position.set(0,-.1,-27-(round-1)*36);scene.add(gate);quizGates.push({group:gate,round,triggered:false});
+      gate.position.set(0,-.1,-88-(round-1)*100);scene.add(gate);quizGates.push({group:gate,round,triggered:false});
     }
     const dust:THREE.Mesh[]=[];for(let i=0;i<12;i++){const p=new THREE.Mesh(new THREE.SphereGeometry(.1,6,5),mat("#d9b58c"));p.position.set((Math.random()-.5)*1.3,.1,5.5+Math.random()*1.5);scene.add(p);dust.push(p);}
     const stars:THREE.Mesh[]=[];for(let i=0;i<16;i++){const p=new THREE.Mesh(new THREE.OctahedronGeometry(.08,0),gold);p.position.set((Math.random()-.5)*1.7,.3+Math.random()*1.8,.5+Math.random()*1.2);runner.add(p);stars.push(p);}
@@ -69,11 +69,11 @@ export default function ThreeRacingScene({chase=0,boost=0,lane=1,jumping=false,s
       raf=requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);elapsed+=dt;
       if(!pauseRef.current&&!stopRef.current){
         const targetX=(laneRef.current-1)*2.5;currentX=THREE.MathUtils.lerp(currentX,targetX,Math.min(1,dt*7));runner.position.x=currentX;
-        const speed=3.2+boostRef.current/22;runner.position.y=jumpRef.current?.9:slideRef.current?-.25:(reduced?0:.035+Math.abs(Math.sin(elapsed*11))*.08);runner.scale.y=slideRef.current?.62:1;
-        legs.forEach((leg,i)=>{leg.rotation.x=Math.sin(elapsed*12+i*Math.PI)*.65;});arms.forEach((arm,i)=>{arm.rotation.x=Math.sin(elapsed*12+i*Math.PI+Math.PI)*.55;});
-        ogre.position.y=Math.abs(Math.sin(elapsed*8))*.08;ogre.position.x=Math.sin(elapsed*2)*.12;ogre.position.z=THREE.MathUtils.lerp(ogre.position.z,Math.max(2.4,5.3-chaseRef.current*.72),Math.min(1,dt*2.8));ogreArms.forEach((arm,i)=>{arm.rotation.x=Math.sin(elapsed*8+i*Math.PI)*.55;});ogreLegs.forEach((leg,i)=>{leg.rotation.x=Math.sin(elapsed*8+i*Math.PI)*.5;});
+        const speed=8.2+boostRef.current/28;runner.position.y=jumpRef.current?.9:slideRef.current?-.25:(reduced?0:.035+Math.abs(Math.sin(elapsed*11))*.08);runner.scale.y=slideRef.current?.62:1;
+        legs.forEach((leg,i)=>{leg.rotation.x=Math.sin(elapsed*17+i*Math.PI)*.65;});arms.forEach((arm,i)=>{arm.rotation.x=Math.sin(elapsed*17+i*Math.PI+Math.PI)*.55;});
+        ogre.position.y=Math.abs(Math.sin(elapsed*10))*.08;ogre.position.x=Math.sin(elapsed*2)*.12;ogre.position.z=THREE.MathUtils.lerp(ogre.position.z,Math.max(2.4,5.3-chaseRef.current*.72),Math.min(1,dt*2.8));ogreArms.forEach((arm,i)=>{arm.rotation.x=Math.sin(elapsed*11+i*Math.PI)*.55;});ogreLegs.forEach((leg,i)=>{leg.rotation.x=Math.sin(elapsed*8+i*Math.PI)*.5;});
         board.visible=boostRef.current>0;board.rotation.z=Math.sin(elapsed*9)*.04;stars.forEach((star,i)=>{star.visible=boostRef.current>0;star.position.y=.3+Math.abs(Math.sin(elapsed*6+i))*.8;});
-        roadMarks.forEach(mark=>{mark.position.z+=dt*speed;if(mark.position.z>4)mark.position.z=-34;});trees.forEach(tree=>{tree.position.z+=dt*speed*.75;if(tree.position.z>8)tree.position.z=-31;});
+        roadMarks.forEach(mark=>{mark.position.z+=dt*speed;if(mark.position.z>4)mark.position.z=-88;});trees.forEach(tree=>{tree.position.z+=dt*speed*.75;if(tree.position.z>8)tree.position.z=-31;});
         obstacles.forEach(item=>{
           item.group.position.z+=dt*speed;
           if(!item.hit&&item.group.position.z>-.1&&item.group.position.z<1.15&&Math.abs(currentX-(item.lane-1)*2.5)<.95){
@@ -91,7 +91,7 @@ export default function ThreeRacingScene({chase=0,boost=0,lane=1,jumping=false,s
         dust.forEach((p,i)=>{p.position.z+=dt*speed*.8;p.position.y=.1+Math.abs(Math.sin(elapsed*5+i))*.4;if(p.position.z>7)p.position.z=4.8-Math.random()*2;});
       }
       if(finishRef.current&&!gateMoving){finish.visible=true;gateMoving=true;finish.position.z=-18;finishTriggered=false;}
-      if(gateMoving&&!stopRef.current&&!pauseRef.current){finish.position.z+=dt*(3.2+boostRef.current/22);if(finish.position.z>1){gateMoving=false;finish.visible=false;if(!finishTriggered){finishTriggered=true;finishCallbackRef.current?.();}}}
+      if(gateMoving&&!stopRef.current&&!pauseRef.current){finish.position.z+=dt*(8.2+boostRef.current/28);if(finish.position.z>1){gateMoving=false;finish.visible=false;if(!finishTriggered){finishTriggered=true;finishCallbackRef.current?.();}}}
       renderer.render(scene,camera);
     };
     mount.appendChild(renderer.domElement);animate();
