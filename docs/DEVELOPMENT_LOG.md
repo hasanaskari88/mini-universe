@@ -994,3 +994,10 @@ Perubahan kode terakhir: \`519347777636f17505bc26fa2bbc7d5e5323c313\`. GitHub Ac
 - Status CI/Production untuk rangkaian perubahan terbaru masih perlu dikonfirmasi; belum ada klaim uji visual browser.
 
 - Penyelarasan akhir jalur koin: kelompok kelima dipindahkan melewati gerbang pertama, dan respawn koin juga menghindari zona 10 unit di sekitar gerbang kuis yang belum dilewati agar koin tidak bertumpuk pada portal.
+
+
+### Verifikasi kode Racing terbaru — 21 Desember 2026
+- GitHub Actions run `50848290356` (run #306) SUCCESS pada commit `bf7b646bfa3357e17c351d9f11d2d2b9e5eb2254`; instalasi dependensi, TypeScript check, dan production build lulus.
+- Commit tersebut memuat perbaikan kamera responsif, gerbang yang terus bergerak setelah memicu kuis, panel soal desktop/ponsel, jalur koin per lajur yang menghindari zona gerbang, serta zona aman rintangan.
+- Vercel Production terbaru yang terverifikasi saat pencatatan masih deployment `dpl_EHdanYToHRt59VDVH3WATNiob26o` READY untuk commit `4aa05f4`; deployment untuk commit `bf7b646` belum ditemukan saat pemeriksaan. Karena itu perubahan paling akhir belum dinyatakan tayang.
+- Uji visual manual di laptop dan HP masih belum dilakukan; jangan menganggap CI sebagai bukti visual/gameplay.
