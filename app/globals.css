@@ -341,7 +341,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
 }
 
 
-/* Dikejar Buto Ijo — forest runner interface */
+/* Dikejar Macan — forest runner interface */
 .buto-page { background:radial-gradient(ellipse at 12% 4%,#e3f8d9 0,transparent 27rem),radial-gradient(ellipse at 88% 12%,#dff4ff 0,transparent 30rem),#f8fff5; }
 .buto-wrap { width:min(1080px,calc(100% - 32px)); }
 .buto-page .racing-title h1 { color:#234a35; letter-spacing:-.065em; }
@@ -371,46 +371,6 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .buto-running-panel .runner-controls button:nth-child(2),.buto-running-panel .runner-controls button:nth-child(3){width:auto;font-size:.75rem}
 @media(max-width:620px){.buto-hud{grid-template-columns:repeat(2,minmax(0,1fr))}.buto-hearts{font-size:.9rem}.buto-three-scene{min-height:300px}}
 
-
-/* Full-screen 3D gameplay with quiz as an on-scene modal. */
-html:has(.buto-playing), body:has(.buto-playing) { height:100%; overflow:hidden; }
-.buto-playing { position:fixed; inset:0; z-index:80; width:100%; height:100dvh; min-height:0; padding:0; overflow:hidden; background:#102b1d; }
-.buto-playing .racing-header,
-.buto-playing .racing-title,
-.buto-playing .race-demo-note { display:none; }
-.buto-playing .buto-wrap { position:absolute; inset:0; width:100%; height:100%; max-width:none; margin:0; padding:0; }
-.buto-playing .buto-scene-touch { position:absolute; inset:0; width:100%; height:100%; touch-action:none; }
-.buto-playing .buto-three-scene { position:absolute; inset:0; width:100%; height:100%; min-height:0; border:0; border-radius:0; box-shadow:none; }
-.buto-playing .buto-three-scene canvas { width:100%!important; height:100%!important; }
-.buto-playing .buto-three-scene .three-scene-caption { top:auto; bottom:14px; left:18px; right:18px; width:auto; opacity:.72; }
-.buto-playing .buto-hud { position:absolute; z-index:4; top:12px; left:12px; right:12px; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; margin:0; padding:10px; border:1px solid #ffffff55; border-radius:18px; background:#102b1dc9; backdrop-filter:blur(12px); box-shadow:0 8px 28px #06170e55; }
-.buto-playing .race-stat { min-width:0; color:#fff; }
-.buto-playing .race-stat small { color:#d5f2d9; font-size:.62rem; }
-.buto-playing .race-stat strong { color:#fff; font-size:1rem; }
-.buto-playing .buto-hearts { font-size:.9rem; }
-.buto-playing .buto-question-card { position:absolute; z-index:6; top:50%; left:50%; width:min(560px,calc(100% - 32px)); max-height:calc(100dvh - 130px); overflow:auto; transform:translate(-50%,-50%); margin:0; padding:clamp(18px,3vw,30px); border:2px solid #ffe08a; border-radius:24px; background:linear-gradient(145deg,#fffef5,#fff2b8); box-shadow:0 18px 70px #06170e99,0 0 0 9999px #06170e36; }
-.buto-playing .buto-question-card h2 { margin:18px 0; color:#26345a; font-size:clamp(1.25rem,3vw,1.8rem); line-height:1.35; text-align:center; }
-.buto-playing .race-question-top { display:flex; align-items:center; justify-content:space-between; gap:12px; }
-.buto-playing .race-choices { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
-.buto-playing .race-choices button { min-height:58px; padding:12px 14px; border:2px solid #f1df9a; border-radius:16px; background:#fff; font-size:1.08rem; font-weight:950; box-shadow:0 4px 0 #eadb9c; }
-.buto-playing .race-choices button:disabled { opacity:1; }
-.buto-playing .race-choices button.is-right { border-color:#42b875; background:#e9fff0; }
-.buto-playing .race-choices button.is-wrong { border-color:#e77c76; background:#fff0ed; }
-.buto-playing .race-choices button span { display:inline-grid; width:28px; height:28px; place-items:center; margin-right:10px; border-radius:9px; color:#704b00; background:#ffdb61; }
-.buto-playing .race-feedback { margin-top:14px; padding:12px; border-radius:14px; background:#fff8df; }
-.buto-playing .race-feedback p { margin:0 0 10px; line-height:1.5; }
-.buto-playing .race-primary { min-height:48px; }
-.buto-playing .buto-running-panel { max-width:540px; }
-@media(max-width:650px) {
- .buto-playing .buto-hud { top:8px; left:8px; right:8px; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; padding:8px; }
- .buto-playing .race-stat small { font-size:.55rem; }
- .buto-playing .race-stat strong { font-size:.88rem; }
- .buto-playing .buto-question-card { top:52%; width:calc(100% - 22px); max-height:calc(100dvh - 112px); padding:17px 14px; border-radius:19px; }
- .buto-playing .buto-question-card h2 { margin:13px 0; font-size:1.2rem; }
- .buto-playing .race-choices { gap:8px; }
- .buto-playing .race-choices button { min-height:52px; padding:9px; font-size:.95rem; }
- .buto-playing .race-choices button span { width:24px; height:24px; margin-right:6px; }
-}
 
 /* Grisan Universe — simple online waiting room */
 .online-lounge{position:fixed;inset:0;display:flex;flex-direction:column;overflow:hidden;background:#102b32;color:#fff}
@@ -457,194 +417,57 @@ html:has(.buto-playing), body:has(.buto-playing) { height:100%; overflow:hidden;
 @media(max-width:650px){.lounge-bottom.lounge-game-controls{left:10px;right:10px;bottom:10px;justify-content:space-between;gap:8px}.lounge-game-controls .lounge-control-pad{grid-template-columns:repeat(3,34px);grid-template-rows:repeat(2,31px);gap:4px}.lounge-control-pad button{font-size:.95rem}.lounge-game-controls .lounge-hint{display:none}.lounge-game-controls .lounge-enter{padding:12px 14px;font-size:.68rem}}
 
 
-/* Game world is the whole Racing experience, including the start and finish screens. */
+/* Dikejar Macan — single responsive full-screen gameplay layout */
+html:has(.buto-playing),body:has(.buto-playing){height:100%;overflow:hidden}
 .buto-playing{position:fixed;inset:0;z-index:80;width:100%;height:100dvh;min-height:0;padding:0;overflow:hidden;background:#102b1d}
 .buto-playing .racing-header,.buto-playing .racing-title,.buto-playing .race-demo-note{display:none}
 .buto-playing .buto-wrap{position:absolute;inset:0;width:100%;height:100%;max-width:none;margin:0;padding:0}
 .buto-playing .buto-scene-touch{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 .buto-playing .buto-three-scene{position:absolute;inset:0;width:100%;height:100%;min-height:0;border:0;border-radius:0;box-shadow:none}
-.buto-playing .buto-three-scene canvas{width:100%!important;height:100%!important}
-.buto-playing .buto-hud{position:absolute;z-index:4;top:12px;left:12px;right:12px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:0;padding:10px;border:1px solid #ffffff55;border-radius:18px;background:#102b1dc9;backdrop-filter:blur(12px);box-shadow:0 8px 28px #06170e55}
+.buto-playing .buto-three-scene canvas{display:block;width:100%!important;height:100%!important}
+.buto-playing .buto-three-scene .three-scene-caption{display:none!important}
+.buto-playing .buto-hud{position:absolute;z-index:12;top:12px;left:12px;right:12px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:0;padding:10px;border:1px solid #ffffff55;border-radius:18px;background:#102b1dc9;backdrop-filter:blur(12px);box-shadow:0 8px 28px #06170e55}
 .buto-playing .race-stat{min-width:0;color:#fff}
-.buto-playing .race-stat small{color:#d5f2d9;font-size:.62rem}
-.buto-playing .race-stat strong{color:#fff;font-size:1rem}
-.buto-playing .buto-question-card{position:absolute;z-index:6;top:50%;left:50%;width:min(560px,calc(100% - 32px));max-height:calc(100dvh - 130px);overflow:auto;transform:translate(-50%,-50%);margin:0;padding:clamp(18px,3vw,30px);border:2px solid #ffe08a;border-radius:24px;background:linear-gradient(145deg,#fffef5,#fff2b8);box-shadow:0 18px 70px #06170e99,0 0 0 9999px #06170e36}
-.buto-playing .buto-question-card h2{margin:18px 0;color:#26345a;font-size:clamp(1.25rem,3vw,1.8rem);line-height:1.35;text-align:center}
+.buto-playing .race-stat small{color:#d5f2d9;font-size:.68rem}
+.buto-playing .race-stat strong{color:#fff;font-size:1.05rem}
+.buto-playing .buto-hearts{font-size:.95rem;letter-spacing:.04em;white-space:nowrap}
+.buto-playing .buto-question-card{position:absolute;z-index:30;top:50%;left:50%;right:auto;bottom:auto;width:min(560px,calc(100vw - 40px));max-height:calc(100dvh - 48px);overflow:auto;transform:translate(-50%,-50%);margin:0;padding:clamp(18px,3vw,28px);border:3px solid #3b82f6;border-radius:24px;background:#fff;box-shadow:0 18px 70px rgba(0,0,0,.35),0 0 0 9999px rgba(0,0,0,.68)}
+.buto-playing .buto-question-card h2{margin:16px 0;color:#26345a;font-size:clamp(1.25rem,2.4vw,1.8rem);line-height:1.35;text-align:left}
 .buto-playing .race-question-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .buto-playing .race-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.buto-playing .race-choices button{min-height:58px;padding:12px 14px;border:2px solid #f1df9a;border-radius:16px;background:#fff}
-.buto-idle .buto-hud{display:none}
-.buto-idle .buto-question-card{top:50%;width:min(480px,calc(100% - 30px));box-shadow:0 18px 70px #06170e88,0 0 0 9999px #06170e25}
-.buto-exit{position:absolute;z-index:12;top:15px;left:15px;padding:9px 13px;border:1px solid #ffffff70;border-radius:999px;background:#102b1dc9;color:#fff;text-decoration:none;font-size:.72rem;font-weight:900;backdrop-filter:blur(10px)}
-.buto-active .buto-exit{top:78px}
+.buto-playing .race-choices button{min-height:56px;padding:12px 14px;border:2px solid #dbe6f6;border-radius:15px;background:#fff;font-size:1rem;font-weight:950;box-shadow:0 4px 0 #e6edf8}
+.buto-playing .race-choices button:disabled{opacity:1}
+.buto-playing .race-choices button.is-right{border-color:#42b875;background:#e9fff0}
+.buto-playing .race-choices button.is-wrong{border-color:#e77c76;background:#fff0ed}
+.buto-playing .race-choices button span{display:inline-grid;width:28px;height:28px;place-items:center;margin-right:10px;border-radius:9px;color:#704b00;background:#ffdb61}
+.buto-playing .race-instruction{margin:6px 0 12px;font-size:.9rem;line-height:1.5}
 .buto-playing .race-feedback{margin-top:14px;padding:12px;border-radius:14px;background:#fff8df}
 .buto-playing .race-feedback p{margin:0 0 10px;line-height:1.5}
-.buto-playing .race-primary{min-height:48px}
+.buto-playing .race-primary{min-height:50px}
 .buto-playing .buto-running-panel{max-width:540px}
-@media(max-width:650px){
- .buto-playing .buto-hud{top:8px;left:8px;right:8px;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:8px}
- .buto-playing .race-stat small{font-size:.55rem}
- .buto-playing .race-stat strong{font-size:.88rem}
- .buto-playing .buto-question-card{top:52%;width:calc(100% - 22px);max-height:calc(100dvh - 112px);padding:17px 14px;border-radius:19px}
- .buto-playing .buto-question-card h2{margin:13px 0;font-size:1.2rem}
- .buto-playing .race-choices{gap:8px}
- .buto-playing .race-choices button{min-height:52px;padding:9px;font-size:.95rem}
- .buto-playing .race-choices button span{width:24px;height:24px;margin-right:6px}
- .buto-active .buto-exit{top:118px;left:10px}
-}
-
-
-.buto-playing .buto-controls{position:absolute;z-index:5;left:50%;bottom:14px;transform:translateX(-50%);margin:0;padding:8px;border:1px solid #ffffff70;border-radius:18px;background:#102b1dc9;backdrop-filter:blur(10px)}
-.buto-playing .buto-controls button{color:#fff;background:#256b45;border-color:#ffffff55}
+.buto-playing .buto-controls{position:absolute;z-index:14;left:auto;right:16px;bottom:16px;display:flex;align-items:center;justify-content:center;gap:8px;margin:0;padding:8px;border:1px solid #ffffff70;border-radius:18px;background:#102b1dc9;backdrop-filter:blur(10px)}
+.buto-playing .buto-controls button{min-width:50px;min-height:50px;border:1px solid #ffffff55;border-radius:13px;color:#fff;background:#256b45;font-size:1.15rem;font-weight:1000;touch-action:manipulation}
 .buto-playing.buto-quiz-visible .buto-controls{display:none}
-
-
-/* The quiz card exists in the DOM between gates; hide its surface and backdrop while the runner is moving. */
 .buto-playing.buto-active:not(.buto-panel-visible) .buto-question-card{display:none!important}
 .buto-playing.buto-active.buto-panel-visible .buto-question-card{display:block}
-
-
-/* Racing usability pass: keep the track visible and make HUD readable. */
-.buto-playing .buto-three-scene .three-scene-caption{display:none!important}
-.buto-playing .buto-hud{
-  z-index:15;
-  grid-template-columns:repeat(5,minmax(0,1fr));
-  gap:7px;
-  padding:9px;
-  border:2px solid #d7f7df;
-  background:rgba(7,35,22,.96);
-  box-shadow:0 5px 18px rgba(0,0,0,.28);
-}
-.buto-playing .buto-hud .race-stat{
-  padding:7px 9px;
-  border:1px solid rgba(220,255,226,.28);
-  border-radius:11px;
-  background:rgba(27,91,52,.82);
-  text-align:center;
-  text-shadow:0 1px 2px rgba(0,0,0,.55);
-}
-.buto-playing .buto-hud .race-stat small{
-  display:block;
-  margin-bottom:3px;
-  color:#e5ffe9;
-  font-size:.7rem;
-  font-weight:950;
-  letter-spacing:.055em;
-}
-.buto-playing .buto-hud .race-stat strong{
-  display:block;
-  color:#fff;
-  font-size:clamp(1rem,1.7vw,1.25rem);
-  line-height:1.25;
-  font-weight:1000;
-}
-.buto-playing .buto-hud .boost-meter{height:7px;margin-top:5px;background:#071b12;border:1px solid #b9efc7;border-radius:99px;overflow:hidden}
-.buto-playing .buto-hud .boost-meter i{display:block;height:100%;background:#ffe16a;border-radius:99px}
-.buto-playing .buto-question-card{
-  z-index:14;
-  top:94px;
-  right:14px;
-  left:auto;
-  width:min(370px,calc(100% - 28px));
-  max-height:calc(100dvh - 150px);
-  transform:none;
-  padding:16px 18px;
-  border:2px solid #ffe08a;
-  border-radius:18px;
-  background:rgba(255,252,231,.97);
-  box-shadow:0 10px 28px rgba(6,23,14,.38);
-}
-.buto-playing .buto-question-card h2{
-  margin:10px 0;
-  color:#26345a;
-  font-size:1.2rem;
-  line-height:1.3;
-  text-align:left;
-}
-.buto-playing .buto-question-card .race-instruction{margin:6px 0 10px;font-size:.82rem}
-.buto-playing .buto-question-card .race-choices{gap:8px}
-.buto-playing .buto-question-card .race-choices button{min-height:46px;padding:8px 10px;font-size:.95rem}
-.buto-playing .buto-question-card .race-feedback{margin-top:9px;padding:9px}
-.buto-playing .buto-question-card .race-primary{min-height:42px;padding:10px 16px}
+.buto-idle .buto-hud{display:none}
+.buto-idle .buto-question-card{top:50%;left:50%;width:min(480px,calc(100vw - 30px));max-height:calc(100dvh - 36px);box-shadow:0 18px 70px #06170e88,0 0 0 9999px #06170e55}
 .buto-active .buto-exit{display:none}
-@media(max-width:650px){
-  .buto-playing .buto-hud{
-    top:8px;left:8px;right:8px;
-    grid-template-columns:repeat(3,minmax(0,1fr));
-    gap:5px;padding:7px;
-  }
-  .buto-playing .buto-hud .race-stat{padding:6px 4px;border-radius:9px}
-  .buto-playing .buto-hud .race-stat small{font-size:.64rem}
-  .buto-playing .buto-hud .race-stat strong{font-size:.96rem}
-  .buto-playing .buto-question-card{
-    top:102px;right:10px;left:auto;
-    width:min(350px,calc(100% - 20px));
-    max-height:44dvh;
-    padding:12px;
-    border-radius:15px;
-  }
-  .buto-playing .buto-question-card h2{margin:7px 0;font-size:1.08rem}
-  .buto-playing .buto-question-card .race-choices{gap:6px}
-  .buto-playing .buto-question-card .race-choices button{min-height:42px;padding:7px;font-size:.9rem}
-}
-
-
-/* Racing layout aligned with the supplied full-screen Dikejar Macan reference. */
-.buto-playing .buto-question-card{
-  position:absolute;z-index:30;top:50%;left:50%;right:auto;bottom:auto;
-  width:min(560px,calc(100vw - 40px));
-  max-height:calc(100dvh - 48px);
-  overflow:auto;transform:translate(-50%,-50%);
-  padding:clamp(18px,3vw,28px);
-  border:3px solid #3b82f6;border-radius:24px;
-  background:#fff;
-  box-shadow:0 18px 70px rgba(0,0,0,.35),0 0 0 9999px rgba(0,0,0,.68);
-}
-.buto-playing .buto-question-card h2{
-  margin:16px 0;color:#26345a;
-  font-size:clamp(1.25rem,2.4vw,1.8rem);
-  line-height:1.35;text-align:left;
-}
-.buto-playing .buto-question-card .race-choices{
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;
-}
-.buto-playing .buto-question-card .race-choices button{
-  min-height:56px;padding:12px 14px;border-radius:15px;font-size:1rem;
-}
-.buto-playing .buto-controls{
-  left:auto;right:16px;bottom:16px;transform:none;
-}
-.buto-playing .buto-controls button{min-width:50px;min-height:50px}
-.buto-playing.buto-quiz-visible .buto-controls{display:none}
 @media(min-width:651px){
-  .buto-playing .buto-hud{grid-template-columns:repeat(5,minmax(0,1fr))}
-  .buto-playing .buto-question-card{width:min(560px,calc(100vw - 48px))}
+ .buto-playing .buto-hud{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .buto-playing .buto-question-card{width:min(560px,calc(100vw - 48px))}
 }
 @media(max-width:650px){
-  .buto-playing .buto-hud{
-    top:8px;left:8px;right:8px;
-    grid-template-columns:repeat(3,minmax(0,1fr));
-    gap:6px;padding:8px;
-  }
-  .buto-playing .buto-hud .race-stat{padding:7px 5px}
-  .buto-playing .buto-hud .race-stat small{font-size:.64rem}
-  .buto-playing .buto-hud .race-stat strong{font-size:.96rem}
-  .buto-playing .buto-question-card{
-    top:50%;left:50%;right:auto;bottom:auto;
-    width:calc(100vw - 24px);
-    max-height:calc(100dvh - 118px);
-    padding:16px 14px;border-radius:19px;
-    transform:translate(-50%,-50%);
-  }
-  .buto-playing .buto-question-card h2{
-    margin:10px 0;font-size:clamp(1.12rem,4.8vw,1.35rem);
-  }
-  .buto-playing .buto-question-card .race-choices{
-    grid-template-columns:1fr;gap:8px;
-  }
-  .buto-playing .buto-question-card .race-choices button{
-    min-height:50px;padding:10px 12px;font-size:1rem;
-  }
-  .buto-playing .buto-controls{right:10px;bottom:10px}
-  .buto-playing .buto-controls button{min-width:44px;min-height:44px}
+ .buto-playing .buto-hud{top:8px;left:8px;right:8px;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:8px}
+ .buto-playing .race-stat{padding:7px 5px;border-radius:9px}
+ .buto-playing .race-stat small{font-size:.64rem}
+ .buto-playing .race-stat strong{font-size:.96rem}
+ .buto-playing .buto-question-card{top:50%;left:50%;right:auto;bottom:auto;width:calc(100vw - 24px);max-height:calc(100dvh - 118px);padding:16px 14px;border-radius:19px;transform:translate(-50%,-50%)}
+ .buto-playing .buto-question-card h2{margin:10px 0;font-size:clamp(1.12rem,4.8vw,1.35rem)}
+ .buto-playing .race-question-top{align-items:flex-start;flex-direction:column}
+ .buto-playing .race-choices{grid-template-columns:1fr;gap:8px}
+ .buto-playing .race-choices button{min-height:50px;padding:10px 12px;font-size:1rem}
+ .buto-playing .race-choices button span{width:25px;height:25px;margin-right:6px}
+ .buto-playing .buto-controls{right:10px;bottom:10px;gap:6px;padding:6px}
+ .buto-playing .buto-controls button{min-width:44px;min-height:44px}
 }
