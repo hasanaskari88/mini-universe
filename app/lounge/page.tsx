@@ -1,5 +1,6 @@
 import Link from "next/link";
 import ThemePicker from "../components/theme-picker";
+import ThreeWorldScene from "../components/three-world-scene";
 
 export default function LoungePage() {
   return (
@@ -12,12 +13,7 @@ export default function LoungePage() {
       <section className="world-stage">
         <div className="world-sky"><span className="world-cloud wc-one"/><span className="world-cloud wc-two"/><span className="world-spark">✦</span><span className="world-spark ws-two">✧</span></div>
         <div className="world-title"><span className="eyebrow">WELCOME, EXPLORER!</span><h1>Temukan duniamu.<br/><em>Mulai petualangan!</em></h1><p>Lounge adalah tempat berkumpul sebelum menjelajahi arena, menyelesaikan tantangan, dan mengumpulkan pengalaman.</p><div className="world-hero-actions"><Link className="primary-link" href="/login">Masuk ke Lounge <span>➜</span></Link><Link className="world-guest-link" href="/racing">Coba balapan matematika ↗</Link></div></div>
-        <div className="world-platform" aria-label="Ilustrasi lounge 3D dengan avatar dan pulau">
-          <div className="world-island-back"/><div className="world-portal portal-purple"><span>✦</span><small>QUEST</small></div><div className="world-portal portal-blue"><span>🏁</span><small>RACING</small></div>
-          <div className="world-tree tree-left">🌳</div><div className="world-tree tree-right">🌴</div>
-          <div className="world-avatar avatar-left"><span>🧑‍🚀</span><i/></div><div className="world-avatar avatar-mid"><span>🧑🏻‍🎤</span><i/></div><div className="world-avatar avatar-right"><span>🧑🏽‍🚀</span><i/></div>
-          <div className="world-bench">🛋️</div><div className="world-platform-label">EXPLORER SOCIAL HUB</div>
-        </div>
+        <div className="world-platform-three"><ThreeWorldScene /></div>
       </section>
       <section className="world-destinations"><div className="world-section-heading"><span className="eyebrow">CHOOSE YOUR WORLD</span><h2>Mau ke mana hari ini?</h2><p>Pilih portal untuk memulai pengalamanmu.</p></div>
         <div className="world-portal-grid">
