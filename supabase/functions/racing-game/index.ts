@@ -45,7 +45,7 @@ Deno.serve(async (req: Request) => {
   const authHeader = req.headers.get("Authorization");
   if (!url || !anon || !service || !authHeader) return reply({ error: "Konfigurasi layanan belum lengkap." }, 500);
   const token = authHeader.replace(/^Bearer\s+/i, "").trim();
-  if (!token) return reply({ error: "Silakan masuk ke akun pemain terlebih dahulu." }, 401);
+  if (!token) return reply({ error: "Silakan masuk terlebih dahulu." }, 401);
 
   const auth = createClient(url, anon, { auth: { persistSession: false, autoRefreshToken: false } });
   const { data: userData, error: userError } = await auth.auth.getUser(token);
@@ -54,7 +54,7 @@ Deno.serve(async (req: Request) => {
   const admin = createClient(url, service, { auth: { persistSession: false, autoRefreshToken: false } });
   const { data: profile, error: profileError } = await admin
     .from("game_profiles").select("role").eq("id", userData.user.id).maybeSingle();
-  if (profileError || profile?.role !== "player") return reply({ error: "Game ini hanya untuk akun pemain." }, 403);
+  if (profileError || !profile || !["player", "admin"].includes(profile.role)) return reply({ error: "Akun ini belum memiliki izin bermain." }, 403);
 
   let body: Record<string, unknown>;
   try { body = await req.json(); } catch { return reply({ error: "Permintaan tidak valid." }, 400); }
