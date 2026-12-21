@@ -99,3 +99,12 @@ Lihat Arsip Induk, Keputusan, dan Deployment untuk konteks lengkap.
 - [ ] CI run `50733746260` dibatalkan runner saat setup Node; perlu dijalankan ulang dari GitHub Actions hingga TypeScript/build selesai.
 - [ ] Belum ada deployment Vercel untuk commit UI terbaru; deployment Production tetap tidak diubah.
 - [ ] Uji end-to-end membutuhkan akun pemain nyata; tidak dibuat akun uji.
+
+## Pembaruan verifikasi Racing dan CI — 21 Desember 2026
+- [x] Memperbaiki karakter `\\n` literal yang tersimpan di `app/racing/page.tsx`.
+- [x] TypeScript check pada commit `c3290abebb955d839f19b4de23b043a2e72d321d` lulus.
+- [x] Menemukan penyebab build: environment Supabase tidak tersedia pada runner CI ketika `/racing` diprerender.
+- [x] Menambahkan placeholder khusus CI untuk build dan mengecualikan perubahan docs dari trigger workflow.
+- [ ] Periksa hasil workflow run `50736469305`; build belum dinyatakan lulus.
+- [ ] Deployment Vercel untuk commit Racing terbaru belum dilakukan; SSO tetap aktif.
+- [ ] Uji end-to-end menunggu akun pemain yang memang akan digunakan; tidak membuat akun uji.
