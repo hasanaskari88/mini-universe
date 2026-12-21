@@ -345,3 +345,15 @@ Ringkasan perubahan proyek yang terlihat oleh pengembang/pengguna. Detail teknis
 ### Verification update — 21 Desember 2026
 - GitHub Actions run `50736469305` berhasil penuh: TypeScript check dan production build lulus.
 - Vercel Production belum diperbarui; SSO tetap aktif.
+
+
+## [0.12.0-player-leaderboard] — 21 Desember 2026
+### Added
+- Halaman `/leaderboard` dengan peringkat Global, Kelas saya, dan Sekolah saya.
+- Portal Papan Peringkat pada Lounge.
+- Edge Function `leaderboard` untuk agregasi poin dari ledger dengan verifikasi JWT dan role pemain.
+### Security
+- Respons hanya memuat nama tampilan, kelas/sekolah, poin, dan peringkat; tidak mengekspos kode pemain, UUID, PIN, email internal, atau jawaban benar.
+### Verification
+- Edge Function aktif versi 1 dengan JWT verification.
+- CI dan uji browser fitur halaman menunggu.
