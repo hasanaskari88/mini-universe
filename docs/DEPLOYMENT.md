@@ -46,3 +46,10 @@ Jika deployment Production gagal, baca build log dan perbaiki sumber pada branch
 - CI run `50733746260` dibatalkan runner pada setup Node sebelum TypeScript/build berjalan; belum ada hasil CI final untuk UI terbaru.
 - Tidak ada deployment Vercel untuk commit `b7d97f98d517abf8979bf6400c6626f15a11eb6a`; Production tidak diubah dan SSO tetap aktif.
 - Uji permainan nyata menunggu akun pemain yang memang akan digunakan; tidak membuat akun uji.
+
+## Pembaruan CI Racing — 21 Desember 2026
+- Commit perbaikan sintaks Racing: `c3290abebb955d839f19b4de23b043a2e72d321d`.
+- TypeScript check lulus; production build gagal pada prerender `/racing` karena environment Supabase tidak tersedia di runner CI.
+- Workflow diperbarui dengan placeholder khusus CI dan trigger `paths-ignore` untuk docs pada commit `08e70929e7440549abf58a5a5661d3a6a9675728`.
+- Workflow run `50736469305` masih menunggu hasil. Jangan menyatakan build atau deployment siap sebelum status final diverifikasi.
+- Vercel Production tidak diubah; SSO Protection tetap aktif.
