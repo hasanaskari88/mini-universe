@@ -895,3 +895,11 @@ CI GitHub Actions run `50775351350` untuk commit avatar 3D `2f5a7e4aa7efbe9c7501
 - Metadata aplikasi diselaraskan menjadi Grisan Universe — Game World.
 - Commit: 23b7b15f8d4171b3044f2a5f4b3de2447d73fde3 dan d8143190ef1f10bfee345440e02b8b6bc5cb1783.
 - CI run untuk commit 23b7b15 sempat dibatalkan oleh push berikutnya; job dijalankan ulang. Perlu cek hasil ulang sebelum menyatakan validasi root selesai. Deployment Production belum ada untuk dua commit tersebut; Vercel masih build-rate-limit.
+
+
+## 21 Desember 2026 — Koreksi overlay soal Racing
+- Audit `app/racing/page.tsx` menemukan soal ditampilkan dalam kartu modal besar di tengah layar, dengan bayangan gelap fullscreen. Ini menutupi lintasan dan rintangan; selain itu, runner berhenti saat soal menunggu jawaban.
+- CSS diubah agar panel soal ringkas, berada di sisi kanan atas di bawah HUD, tanpa backdrop gelap fullscreen; layar awal dan panel hasil tetap menggunakan tata letak tersendiri.
+- Setelah segmen lari selesai, lintasan tetap bergerak saat panel soal tersedia. Setelah pemain menjawab, permainan berhenti sejenak untuk menampilkan feedback, lalu dilanjutkan.
+- Commit UI: `48465d814d0f2edcf0843462e48794dac651d551`, `872608d4b244f46fc9f7f52cc06ef8a622be814c`, `f92201fd42108544e5a94404df059e8aef9a2950`, `1a651bb71d0a33a9d55511559a97bf1a65b165bc`.
+- GitHub Actions run `50779342847` masih pending pada saat pencatatan. Belum ada klaim build lulus atau Production terdeploy; perlu cek CI dan deployment otomatis sebelum uji browser.
