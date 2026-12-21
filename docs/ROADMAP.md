@@ -141,3 +141,7 @@ Panel admin kini menerima daftar massal hingga 100 pemain (format kode | nama), 
 
 ## Status kerja 21 Desember 2026
 Perbaikan fungsi ulang muat leaderboard sudah dikomit dan CI run `50769624582` lulus. Belum ada deployment Production baru untuk commit tersebut. Fokus aktif diperbarui menjadi: (1) pastikan CI terbaru sukses, (2) uji alur nyata memakai akun admin/pemain yang sudah tersedia, (3) rapikan bug yang ditemukan, lalu (4) siapkan API baca CBT dan sinkronisasi cache yang aman. Integrasi CBT tetap read-only; tidak ada akses langsung browser ke database CBT. Multiplayer dan fitur sosial tetap ditunda sampai game solo, rekam poin, serta keamanan akun terverifikasi.
+
+
+## Status 21 Desember 2026 — Racing
+Sumber Edge Function di GitHub telah disamakan dengan Supabase `racing-game` v6. Aturan server lima soal per sesi dan level perkalian sesuai kelas 3–6 sudah dikonfirmasi. Production deployment untuk commit sinkronisasi `c33d3ff` berstatus READY. TypeScript check dan production build pada CI run `50771100110` sukses, walau workflow masih tertahan di langkah cleanup. Fokus berikutnya bukan menambah mode, melainkan uji browser nyata dengan akun yang sudah tersedia untuk alur login, pilih kelas, lima soal, penyelesaian/kehabisan nyawa, serta pencatatan poin. Setelah itu uji visual/performa di perangkat siswa.
