@@ -61,3 +61,16 @@ Edge Function `admin-player-management` versi 4 (JWT verification aktif) menamba
 - `reset-password`: membuat PIN numerik acak 8 digit.
 
 Profil pemain membaca nama kelas dan event poin miliknya sendiri. Total poin dihitung dari seluruh riwayat, bukan hanya sebagian entri.
+
+
+## Game pertama: Grisan Racing (MVP lokal)
+- Halaman `/racing` menghasilkan 8 soal aritmetika secara lokal: perkalian dua faktor 1–10 atau pembagian dari produk faktor 1–10; hasil/jawaban berada pada rentang 1–100.
+- Browser saat ini menerima prompt, pilihan, dan jawaban untuk mekanisme demo; ini hanya bank soal buatan lokal, bukan soal CBT.
+- BOOST dihitung pada klien sebagai demonstrasi dan belum boleh dianggap sebagai reward resmi. Belum ada endpoint submit attempt atau penulisan `player_point_events`.
+
+## Kontrak server yang dibutuhkan sebelum reward resmi
+- Server membuat attempt dan menyimpan set soal/seed serta kunci jawaban di sisi server.
+- Klien hanya menerima prompt dan opsi; jawaban dikirim ke endpoint submit dengan attempt ID dan nonce.
+- Server memeriksa jawaban, waktu, status attempt, batas percobaan, dan idempotency sebelum menghitung BOOST/poin.
+- Server menulis event ke `player_point_events`; browser tidak pernah mengirim nilai poin final atau kunci jawaban.
+- Integrasi CBT tetap memerlukan endpoint baca terpisah, autentikasi antarsistem, cache, dan pemetaan jenis soal. Jangan mengambil data langsung dari database CBT.
