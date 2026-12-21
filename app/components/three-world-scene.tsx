@@ -141,10 +141,6 @@ export default function ThreeWorldScene() {
         portalB.rotation.z = -Math.sin(t * 0.8) * 0.08;
         portalA.rotation.y = t * 0.18;
         portalB.rotation.y = -t * 0.16;
-        explorers.forEach(({ group, offset }) => {
-          group.position.y = 1.15 + Math.sin(t * 1.6 + offset) * 0.06;
-          group.rotation.y = Math.sin(t * 0.55 + offset) * 0.13;
-        });
         clouds.forEach((cloud, i) => { cloud.position.x = -12 + ((t * 0.32 + i * 6) % 30); });
         camera.position.x = Math.sin(t * 0.12) * 0.35;
         camera.lookAt(0, 2.2, 0);
