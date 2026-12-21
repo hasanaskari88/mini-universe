@@ -1,65 +1,92 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import { createClient } from "@/lib/supabase/client";
 
-type Question = { prompt: string; answer: number; choices: number[]; hint: string };
-
-function makeQuestion(): Question {
-  const a = 1 + Math.floor(Math.random() * 10);
-  const b = 1 + Math.floor(Math.random() * 10);
-  const divide = Math.random() > 0.5;
-  const answer = divide ? a : a * b;
-  const prompt = divide ? `${a * b} ÷ ${b} = ?` : `${a} × ${b} = ?`;
-  const values = new Set<number>([answer]);
-  while (values.size < 4) {
-    const offset = Math.floor(Math.random() * 19) - 9;
-    values.add(Math.max(1, Math.min(100, answer + (offset || 3))));
-  }
-  return { prompt, answer, choices: [...values].sort(() => Math.random() - 0.5), hint: divide ? `${a * b} dibagi ${b} sama dengan ${a}.` : `${a} dikali ${b} sama dengan ${answer}.` };
-}
-
-const TOTAL = 8;
+type Question = { prompt: string; choices: number[]; round: number; total: number };
+type AnswerResult = {
+  correct: boolean;
+  gain: number;
+  correctCount: number;
+  boost: number;
+  finished: boolean;
+  points: number | null;
+  hint: string;
+  nextQuestion: Question | null;
+};
 
 export default function RacingPage() {
-  const [question, setQuestion] = useState<Question>(() => makeQuestion());
-  const [round, setRound] = useState(1);
-  const [boost, setBoost] = useState(0);
+  const [question, setQuestion] = useState<Question | null>(null);
+  const [attemptId, setAttemptId] = useState("");
   const [correct, setCorrect] = useState(0);
+  const [boost, setBoost] = useState(0);
   const [answered, setAnswered] = useState<number | null>(null);
   const [feedback, setFeedback] = useState("");
+  const [pendingQuestion, setPendingQuestion] = useState<Question | null>(null);
   const [finished, setFinished] = useState(false);
-  const [startedAt, setStartedAt] = useState(() => Date.now());
+  const [points, setPoints] = useState<number | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [busy, setBusy] = useState(false);
+  const [authRequired, setAuthRequired] = useState(false);
+  const [error, setError] = useState("");
   const [lastGain, setLastGain] = useState(0);
+  const supabase = createClient();
 
-  function answer(value: number) {
-    if (answered !== null || finished) return;
-    const elapsed = (Date.now() - startedAt) / 1000;
-    const right = value === question.answer;
-    const gain = right ? Math.max(8, Math.round(24 - Math.min(elapsed, 8) * 2)) : 0;
-    setAnswered(value);
-    setLastGain(gain);
-    if (right) {
-      setCorrect((v) => v + 1);
-      setBoost((v) => Math.min(100, v + gain));
-      setFeedback(`Mantap! +${gain} BOOST · ${question.hint}`);
-    } else {
-      setFeedback(`Belum tepat, belum ada boost. ${question.hint}`);
+  const startRace = useCallback(async () => {
+    setLoading(true); setError(""); setAuthRequired(false);
+    const { data: userData, error: userError } = await supabase.auth.getUser();
+    if (userError || !userData.user) {
+      setAuthRequired(true); setLoading(false); return;
     }
+    const { data, error: invokeError } = await supabase.functions.invoke("racing-game", { body: { action: "start" } });
+    if (invokeError || !data?.attemptId || !data?.question) {
+      setError(data?.error || invokeError?.message || "Belum dapat memulai balapan. Coba lagi.");
+      setLoading(false); return;
+    }
+    setAttemptId(data.attemptId);
+    setQuestion(data.question as Question);
+    setCorrect(0); setBoost(0); setAnswered(null); setFeedback("");
+    setPendingQuestion(null); setFinished(false); setPoints(null); setLastGain(0);
+    setLoading(false);
+  }, [supabase]);
+
+  useEffect(() => { void startRace(); }, [startRace]);
+
+  async function answer(value: number) {
+    if (!question || answered !== null || busy || finished) return;
+    setBusy(true); setError("");
+    const { data, error: invokeError } = await supabase.functions.invoke("racing-game", {
+      body: { action: "answer", attemptId, choice: value, round: question.round },
+    });
+    if (invokeError || !data) {
+      setError(data?.error || invokeError?.message || "Jawaban belum berhasil dikirim. Coba lagi.");
+      setBusy(false); return;
+    }
+    if (data.error) {
+      setError(data.error); setBusy(false); return;
+    }
+    const result = data as AnswerResult;
+    setAnswered(value);
+    setCorrect(result.correctCount);
+    setBoost(result.boost);
+    setLastGain(result.gain);
+    setPendingQuestion(result.nextQuestion);
+    setFinished(result.finished);
+    setPoints(result.points);
+    setFeedback(result.correct
+      ? `Benar! +${result.gain} BOOST. ${result.hint}`
+      : `Belum tepat, belum ada boost. ${result.hint}`);
+    setBusy(false);
   }
 
   function next() {
-    if (round >= TOTAL) { setFinished(true); return; }
-    setRound((v) => v + 1);
-    setQuestion(makeQuestion());
+    if (!pendingQuestion) return;
+    setQuestion(pendingQuestion);
+    setPendingQuestion(null);
     setAnswered(null);
     setFeedback("");
-    setStartedAt(Date.now());
-  }
-
-  function restart() {
-    setQuestion(makeQuestion()); setRound(1); setBoost(0); setCorrect(0);
-    setAnswered(null); setFeedback(""); setFinished(false); setStartedAt(Date.now()); setLastGain(0);
+    setLastGain(0);
   }
 
   return (
@@ -77,20 +104,26 @@ export default function RacingPage() {
           <div className="race-scene-label"><span>WORLD 01</span><b>GREEN VALLEY CIRCUIT</b></div>
         </div>
         <div className="race-hud">
-          <div className="race-stat"><small>PUTARAN</small><strong>{round}/{TOTAL}</strong></div>
+          <div className="race-stat"><small>PUTARAN</small><strong>{question ? question.round : "–"}/{question?.total ?? 8}</strong></div>
           <div className="race-stat"><small>JAWABAN BENAR</small><strong>{correct}</strong></div>
           <div className="race-stat boost-stat"><small>BOOST POWER</small><strong>{boost}%</strong><div className="boost-meter"><i style={{width: `${boost}%`}}/></div></div>
         </div>
         <section className="race-question-card">
-          {finished ? <div className="race-finish-panel"><span className="finish-trophy">🏆</span><h2>Balapan selesai!</h2><p className="race-final-score">{correct} dari {TOTAL} jawaban benar</p><p>Boost terkumpul: <b>{boost}%</b>. Ketepatan dan kecepatanmu menentukan tenaga kendaraan.</p><button className="race-primary" onClick={restart}>Balapan lagi ↻</button></div> : <>
+          {loading ? <div className="race-finish-panel"><span className="finish-trophy">🏁</span><h2>Menyiapkan balapan…</h2><p>Memeriksa akun dan menyiapkan soal.</p></div>
+          : authRequired ? <div className="race-finish-panel"><span className="finish-trophy">🔐</span><h2>Masuk untuk bermain</h2><p>Hasil balapan akan disimpan pada akun pemainmu.</p><Link className="race-primary" href="/login">Masuk ke akun pemain →</Link></div>
+          : error && !question ? <div className="race-finish-panel"><h2>Belum bisa memulai</h2><p>{error}</p><button className="race-primary" onClick={() => void startRace()}>Coba lagi</button></div>
+          : finished ? <div className="race-finish-panel"><span className="finish-trophy">🏆</span><h2>Balapan selesai!</h2><p className="race-final-score">{correct} dari 8 jawaban benar</p><p>Boost terkumpul: <b>{boost}%</b>.</p><p className="race-final-score">+{points ?? 0} POIN</p><p>Poin sudah dicatat pada riwayat akun pemain.</p><button className="race-primary" onClick={() => void startRace()}>Balapan lagi ↻</button></div>
+          : question ? <>
             <div className="race-question-top"><span>🧠 PIT STOP MATEMATIKA</span><small>Perkalian & Pembagian · 1–10</small></div>
             <h2>{question.prompt}</h2>
             <p className="race-instruction">Pilih jawaban yang paling tepat untuk mendapatkan boost.</p>
-            <div className="race-choices">{question.choices.map((choice, index) => <button key={`${round}-${choice}`} onClick={() => answer(choice)} disabled={answered !== null} className={answered !== null && choice === question.answer ? "is-right" : answered === choice ? "is-wrong" : ""}><span>{String.fromCharCode(65 + index)}</span>{choice}{answered !== null && choice === question.answer ? " ✓" : answered === choice ? " ✕" : ""}</button>)}</div>
-            {feedback ? <div className={answered === question.answer ? "race-feedback good" : "race-feedback"} role="status">{feedback}{lastGain > 0 ? <b> +{lastGain} BOOST</b> : null}<button className="race-primary" onClick={next}>{round === TOTAL ? "Lihat hasil balapan" : "Lanjut balapan →"}</button></div> : null}
-          </>}
+            <div className="race-choices">{question.choices.map((choice, index) => <button key={`${question.round}-${choice}`} onClick={() => void answer(choice)} disabled={answered !== null || busy} className={answered !== null && feedback.startsWith("Benar") && choice === answered ? "is-right" : answered === choice ? "is-wrong" : ""}><span>{String.fromCharCode(65 + index)}</span>{choice}{answered === choice ? (feedback.startsWith("Benar") ? " ✓" : " ✕") : ""}</button>)}</div>
+            {busy ? <p className="race-instruction">Memeriksa jawaban…</p> : null}
+            {feedback ? <div className={feedback.startsWith("Benar") ? "race-feedback good" : "race-feedback"} role="status">{feedback}{lastGain > 0 ? <b> +{lastGain} BOOST</b> : null}<button className="race-primary" onClick={next} disabled={!pendingQuestion}>Lanjut balapan →</button></div> : null}
+          </> : null}
+          {error && question && !finished ? <p className="race-instruction" role="alert">{error}</p> : null}
         </section>
-        <p className="race-demo-note">Mode solo tahap awal · Skor ini masih demo lokal dan belum masuk ke peringkat atau riwayat akun.</p>
+        <p className="race-demo-note">Mode solo · Jawaban diperiksa server dan poin dicatat pada akun pemain.</p>
       </section>
     </main>
   );
