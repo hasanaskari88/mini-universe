@@ -305,3 +305,5 @@ CI untuk perbaikan tab admin lulus (TypeScript dan production build), dan Vercel
 - Leaderboard global mencakup profil admin dan pemain. Scope kelas/sekolah tetap mengikuti kelas/sekolah yang terpasang pada akun.
 - Edge Function `racing-game` versi 3 ACTIVE dan `leaderboard` versi 3 ACTIVE, keduanya `verify_jwt=true`.
 - CI halaman admin-play masih perlu diverifikasi; Vercel Production belum diubah.
+
+**Verifikasi akhir admin-play — 21 Desember 2026:** CI run `50738464484` sukses (TypeScript check dan production build). Fungsi Supabase `racing-game` v3 dan `leaderboard` v3 ACTIVE, keduanya JWT verification aktif. Profil admin terverifikasi tersedia; saat ini belum memiliki kelas. Belum ada deployment Vercel, jadi perubahan UI belum tampak di Production.
