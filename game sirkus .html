@@ -1,0 +1,1777 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Charlie Sirkus 3D - Perkalian Dasar Kelas 6</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+    body, html {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #1a0b2e;
+      font-family: 'Nunito', sans-serif;
+    }
+    .font-title {
+      font-family: 'Fredoka One', cursive;
+      letter-spacing: 1px;
+    }
+    #game-canvas {
+      display: block;
+      width: 100vw;
+      height: 100vh;
+    }
+    .circus-card {
+      background: linear-gradient(180deg, #fffdf7 0%, #fff3d6 100%);
+      border: 4px solid #b91c1c;
+      box-shadow: 0 12px 0 #7f1d1d, 0 20px 40px rgba(0,0,0,0.6);
+    }
+    .circus-stripe {
+      background: repeating-linear-gradient(
+        45deg,
+        #dc2626,
+        #dc2626 14px,
+        #fef08a 14px,
+        #fef08a 28px
+      );
+    }
+    .btn-3d {
+      transition: transform 0.1s, box-shadow 0.1s;
+    }
+    .btn-3d:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 rgba(0,0,0,0.35) !important;
+    }
+    #damage-flash {
+      pointer-events: none;
+      background: radial-gradient(circle, rgba(255,0,0,0) 40%, rgba(220,38,38,0.75) 100%);
+      opacity: 0;
+      transition: opacity 0.15s ease-out;
+    }
+    #fire-flash {
+      pointer-events: none;
+      background: radial-gradient(circle, rgba(254,240,138,0.35) 0%, rgba(249,115,22,0.5) 70%, rgba(220,38,38,0.6) 100%);
+      opacity: 0;
+      transition: opacity 0.25s ease-out;
+    }
+  </style>
+</head>
+<body class="relative overflow-hidden text-slate-900">
+
+  <!-- 3D CANVAS -->
+  <canvas id="game-canvas"></canvas>
+
+  <!-- SCREEN FLASHES -->
+  <div id="damage-flash" class="fixed inset-0 z-20"></div>
+  <div id="fire-flash" class="fixed inset-0 z-20"></div>
+
+  <!-- FLOATING NOTIFICATION -->
+  <div id="toast-banner" class="fixed top-24 left-1/2 -translate-x-1/2 z-30 pointer-events-none opacity-0 transition-all duration-300 transform scale-90">
+    <div id="toast-text" class="bg-amber-400 text-red-900 font-title text-lg md:text-2xl px-6 py-2 rounded-full border-4 border-white shadow-xl whitespace-nowrap">
+      🔥 Ring Api Terakhir Selesai!
+    </div>
+  </div>
+
+  <!-- ==================== HUD ==================== -->
+  <div id="hud" class="fixed inset-0 z-10 pointer-events-none hidden flex-col justify-between p-3 md:p-4">
+    <!-- TOP BAR -->
+    <div class="flex items-start justify-between gap-2 w-full">
+      <!-- KIRI ATAS: PAUSE -->
+      <div class="pointer-events-auto flex items-center gap-2">
+        <button id="btn-pause" onclick="togglePause()" aria-label="Pause"
+          class="btn-3d bg-yellow-400 hover:bg-yellow-300 text-amber-950 font-title text-xl w-12 h-12 md:w-14 md:h-14 rounded-2xl border-4 border-white shadow-[0_5px_0_#b45309] flex items-center justify-center">
+          ||
+        </button>
+      </div>
+
+      <!-- TENGAH ATAS: PROGRES RING API & NYAWA -->
+      <div class="flex flex-col items-center gap-1.5">
+        <div class="bg-red-700/95 border-3 border-yellow-300 text-white px-4 py-1.5 rounded-full shadow-lg flex items-center gap-2 border-2">
+          <span class="text-yellow-300 text-lg">⭐</span>
+          <span class="font-title text-sm md:text-lg tracking-wide">Ring Api: <span id="hud-rings">0</span> / 5</span>
+        </div>
+        <div id="hud-lives" class="flex items-center gap-1.5 bg-black/40 backdrop-blur-sm px-3 py-1 rounded-full border border-white/20">
+          <!-- Hearts/Clowns rendered via JS -->
+        </div>
+      </div>
+
+      <!-- KANAN ATAS: SKOR, KOIN, JARAK -->
+      <div class="flex flex-col items-end gap-1.5">
+        <div class="bg-slate-900/85 border-2 border-yellow-400 text-yellow-300 px-3 md:px-4 py-1 rounded-xl shadow-lg flex items-center gap-2">
+          <span class="text-xs font-extrabold uppercase text-white/80">Skor</span>
+          <span id="hud-score" class="font-title text-lg md:text-2xl tracking-widest">000000</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <div class="bg-amber-500/95 border-2 border-yellow-100 text-white px-3 py-0.5 rounded-xl shadow flex items-center gap-1.5 font-extrabold text-sm md:text-base">
+            <span>🪙</span>
+            <span id="hud-coins">0</span>
+          </div>
+          <div class="bg-emerald-700/95 border-2 border-emerald-200 text-white px-3 py-0.5 rounded-xl shadow flex items-center gap-1 font-title text-sm md:text-base tracking-wider">
+            <span id="hud-distance">100</span>M
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOTTOM BAR: FIRE AURA + TOUCH CONTROLS -->
+    <div class="flex items-end justify-between w-full gap-2 pb-1">
+      <!-- KIRI BAWAH: FIRE AURA BAR -->
+      <div class="flex flex-col gap-2">
+        <div id="aura-container" class="bg-black/60 backdrop-blur-sm border-2 border-orange-400 rounded-2xl px-3 py-2 w-44 md:w-56 opacity-40 transition-opacity duration-300">
+          <div class="flex items-center justify-between text-xs font-extrabold text-orange-200 mb-1">
+            <span>🔥 FIRE AURA SHIELD</span>
+            <span id="aura-timer-text">0.0s</span>
+          </div>
+          <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden border border-orange-300/40">
+            <div id="aura-bar" class="h-full bg-gradient-to-r from-red-500 via-orange-400 to-yellow-300 w-0 transition-all duration-100"></div>
+          </div>
+        </div>
+
+        <!-- ON-SCREEN LEFT/RIGHT (IFP & MOBILE) -->
+        <div class="pointer-events-auto flex items-center gap-2">
+          <button ontouchstart="handleTouchControl(event, 'left')" onmousedown="moveLane(-1)"
+            class="btn-3d bg-white/25 hover:bg-white/40 active:bg-yellow-400/80 backdrop-blur-md border-2 border-white/60 text-white font-title text-2xl w-14 h-14 md:w-16 md:h-16 rounded-2xl flex items-center justify-center shadow-lg">
+            ◀
+          </button>
+          <button ontouchstart="handleTouchControl(event, 'right')" onmousedown="moveLane(1)"
+            class="btn-3d bg-white/25 hover:bg-white/40 active:bg-yellow-400/80 backdrop-blur-md border-2 border-white/60 text-white font-title text-2xl w-14 h-14 md:w-16 md:h-16 rounded-2xl flex items-center justify-center shadow-lg">
+            ▶
+          </button>
+        </div>
+      </div>
+
+      <!-- KANAN BAWAH: JUMP BUTTON -->
+      <div class="pointer-events-auto">
+        <button ontouchstart="handleTouchControl(event, 'jump')" onmousedown="triggerJump()"
+          class="btn-3d bg-orange-500/70 hover:bg-orange-400/90 active:bg-yellow-400 backdrop-blur-md border-4 border-yellow-200 text-white font-title text-lg md:text-xl px-5 h-14 md:h-16 rounded-2xl flex items-center justify-center gap-2 shadow-[0_5px_0_#9a3412]">
+          ▲ LOMPAT
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== START SCREEN ==================== -->
+  <div id="start-screen" class="fixed inset-0 z-40 flex items-center justify-center p-4 bg-gradient-to-b from-purple-950/60 via-transparent to-black/70">
+    <div class="circus-card rounded-3xl max-w-lg w-full overflow-hidden text-center relative">
+      <div class="circus-stripe h-4 w-full"></div>
+      <div class="p-6 md:p-8">
+        <div class="inline-flex items-center gap-2 bg-red-700 text-yellow-200 text-xs md:text-sm font-extrabold px-4 py-1 rounded-full mb-3 shadow">
+          <span>🎓 KELAS 6</span>
+          <span>•</span>
+          <span>✖️ PERKALIAN DASAR</span>
+        </div>
+        <h1 class="font-title text-4xl md:text-5xl text-red-600 drop-shadow-[0_3px_0_#fde047] leading-tight">
+          🎪 CHARLIE<br>SIRKUS 3D
+        </h1>
+        <p class="mt-3 text-slate-700 font-bold text-sm md:text-base leading-relaxed">
+          Tunggangi <span class="text-orange-600 font-extrabold">Badak Perkasa</span> bersama Badut Charlie! Hindari rintangan sirkus, kumpulkan koin bintang, dan jawab <span class="text-red-600 font-extrabold">5 soal perkalian</span> untuk melompati <span class="text-orange-600 font-extrabold">Ring Api Raksasa</span> menuju Podium Finish!
+        </p>
+
+        <div class="mt-4 grid grid-cols-3 gap-2 text-xs font-extrabold text-slate-700 bg-amber-100/90 p-3 rounded-2xl border-2 border-amber-300">
+          <div class="flex flex-col items-center gap-1">
+            <span class="text-xl">⬅️➡️</span>
+            <span>A / D atau Swipe</span>
+          </div>
+          <div class="flex flex-col items-center gap-1">
+            <span class="text-xl">⬆️</span>
+            <span>W / Spasi Lompat</span>
+          </div>
+          <div class="flex flex-col items-center gap-1">
+            <span class="text-xl">🔥</span>
+            <span>5 Pos Ring Api</span>
+          </div>
+        </div>
+
+        <button onclick="startGame()"
+          class="btn-3d mt-6 w-full bg-gradient-to-b from-yellow-400 to-orange-500 hover:from-yellow-300 hover:to-orange-400 text-red-950 font-title text-xl md:text-2xl py-4 rounded-2xl border-4 border-white shadow-[0_6px_0_#9a3412]">
+          🎪 MULAI PERTUNJUKAN!
+        </button>
+      </div>
+      <div class="circus-stripe h-4 w-full"></div>
+    </div>
+  </div>
+
+  <!-- ==================== PAUSE MENU ==================== -->
+  <div id="pause-screen" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-sm">
+    <div class="circus-card rounded-3xl max-w-sm w-full overflow-hidden text-center">
+      <div class="circus-stripe h-3 w-full"></div>
+      <div class="p-6">
+        <h2 class="font-title text-3xl text-red-600 mb-5">⏸️ JEDA</h2>
+        <div class="flex flex-col gap-3">
+          <button onclick="togglePause()"
+            class="btn-3d bg-emerald-500 hover:bg-emerald-400 text-white font-title text-xl py-3 rounded-2xl border-2 border-white shadow-[0_4px_0_#065f46]">
+            ▶️ Lanjutkan
+          </button>
+          <button onclick="toggleMute()" id="btn-mute"
+            class="btn-3d bg-sky-500 hover:bg-sky-400 text-white font-title text-xl py-3 rounded-2xl border-2 border-white shadow-[0_4px_0_#0369a1]">
+            🔊 Audio: NYALA
+          </button>
+          <button onclick="restartGame()"
+            class="btn-3d bg-amber-400 hover:bg-amber-300 text-amber-950 font-title text-xl py-3 rounded-2xl border-2 border-white shadow-[0_4px_0_#b45309]">
+            🔄 Ulangi Game
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== QUIZ MODAL ==================== -->
+  <div id="quiz-screen" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+    <div class="circus-card rounded-3xl max-w-xl w-full overflow-hidden">
+      <div class="bg-red-700 text-yellow-300 px-5 py-3 flex items-center justify-between border-b-4 border-yellow-400">
+        <div class="font-title text-lg md:text-xl flex items-center gap-2">
+          <span>🔥</span>
+          <span id="quiz-pos-label">POS 1 / 5 — RING API</span>
+        </div>
+        <span class="bg-yellow-400 text-red-900 text-xs font-black px-3 py-1 rounded-full">KELAS 6</span>
+      </div>
+
+      <div class="p-5 md:p-6">
+        <p id="quiz-question" class="text-lg md:text-2xl font-extrabold text-slate-900 leading-snug mb-5">
+          Pertanyaan muncul di sini...
+        </p>
+
+        <!-- OPTIONS -->
+        <div id="quiz-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <!-- Buttons generated via JS -->
+        </div>
+
+        <!-- FEEDBACK AREA -->
+        <div id="quiz-feedback" class="hidden mt-5 p-4 rounded-2xl border-2">
+          <div id="feedback-title" class="font-title text-xl mb-1"></div>
+          <p id="feedback-explanation" class="text-sm md:text-base font-bold text-slate-800 leading-relaxed"></p>
+          <button id="btn-after-quiz" onclick="continueAfterQuiz()"
+            class="btn-3d mt-4 w-full font-title text-lg md:text-xl py-3 rounded-2xl border-2 border-white shadow-[0_5px_0_rgba(0,0,0,0.3)]">
+            LOMPAT LEWATI RING API! 🦏
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== GAME OVER SCREEN ==================== -->
+  <div id="gameover-screen" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="circus-card rounded-3xl max-w-md w-full overflow-hidden text-center">
+      <div class="circus-stripe h-4 w-full"></div>
+      <div class="p-6 md:p-8">
+        <div class="text-5xl mb-2">🎪💥</div>
+        <h2 class="font-title text-3xl md:text-4xl text-red-600 mb-2">PERTUNJUKAN TERHENTI</h2>
+        <p class="text-slate-600 font-bold mb-5">Jangan menyerah! Badut Charlie dan badaknya siap mencoba lagi.</p>
+        <div class="grid grid-cols-2 gap-3 mb-6">
+          <div class="bg-amber-100 rounded-2xl p-3 border-2 border-amber-300">
+            <div class="text-xs font-extrabold text-amber-800 uppercase">Skor</div>
+            <div id="go-score" class="font-title text-2xl text-slate-900">0</div>
+          </div>
+          <div class="bg-amber-100 rounded-2xl p-3 border-2 border-amber-300">
+            <div class="text-xs font-extrabold text-amber-800 uppercase">Ring Api</div>
+            <div id="go-rings" class="font-title text-2xl text-red-600">0 / 5</div>
+          </div>
+        </div>
+        <button onclick="restartGame()"
+          class="btn-3d w-full bg-gradient-to-b from-yellow-400 to-orange-500 text-red-950 font-title text-2xl py-4 rounded-2xl border-4 border-white shadow-[0_6px_0_#9a3412]">
+          🔄 Coba Lagi
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== VICTORY SCREEN ==================== -->
+  <div id="victory-screen" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+    <div class="circus-card rounded-3xl max-w-lg w-full overflow-hidden text-center">
+      <div class="circus-stripe h-4 w-full"></div>
+      <div class="p-6 md:p-8">
+        <div class="text-5xl mb-1">🏆🎉</div>
+        <h2 class="font-title text-3xl md:text-4xl text-red-600 drop-shadow-[0_2px_0_#fde047]">PERTUNJUKAN SUKSES!</h2>
+        <p id="victory-message" class="mt-2 text-slate-700 font-extrabold text-sm md:text-base">
+          Luar biasa! Kamu berhasil menaklukkan arena sirkus!
+        </p>
+
+        <div class="grid grid-cols-2 gap-3 my-5">
+          <div class="bg-amber-100 rounded-2xl p-3 border-2 border-amber-300">
+            <div class="text-xs font-extrabold text-amber-800 uppercase">Total Skor</div>
+            <div id="vic-score" class="font-title text-2xl text-slate-900">0</div>
+          </div>
+          <div class="bg-amber-100 rounded-2xl p-3 border-2 border-amber-300">
+            <div class="text-xs font-extrabold text-amber-800 uppercase">Koin Emas</div>
+            <div id="vic-coins" class="font-title text-2xl text-orange-600">0</div>
+          </div>
+          <div class="bg-red-100 rounded-2xl p-3 border-2 border-red-300">
+            <div class="text-xs font-extrabold text-red-800 uppercase">Ring Api Dilompati</div>
+            <div id="vic-rings" class="font-title text-2xl text-red-700">5 / 5</div>
+          </div>
+          <div class="bg-emerald-100 rounded-2xl p-3 border-2 border-emerald-300">
+            <div class="text-xs font-extrabold text-emerald-800 uppercase">Nilai Kuis</div>
+            <div id="vic-grade" class="font-title text-2xl text-emerald-700">100</div>
+          </div>
+        </div>
+
+        <button onclick="restartGame()"
+          class="btn-3d w-full bg-gradient-to-b from-emerald-400 to-emerald-600 hover:from-emerald-300 hover:to-emerald-500 text-white font-title text-2xl py-4 rounded-2xl border-4 border-white shadow-[0_6px_0_#065f46]">
+          🎪 Main Lagi
+        </button>
+      </div>
+      <div class="circus-stripe h-4 w-full"></div>
+    </div>
+  </div>
+
+  <!-- ==================== SCRIPT UTAMA ==================== -->
+  <script>
+    // =========================================================================
+    // 1. BANK SOAL KUIS (MUDAH DIMODIFIKASI GURU)
+    // Jenjang: KELAS 6 | Materi: PERKALIAN DASAR
+    // =========================================================================
+    const QUIZ_DATA = [
+      {
+        question: "Di arena sirkus terdapat 8 kotak properti. Setiap kotak berisi 7 bola sulap. Berapa jumlah seluruh bola sulap tersebut?",
+        options: ["54", "56", "58", "64"],
+        answer: 1,
+        explanation: "8 × 7 = 56. Jadi, jumlah seluruh bola sulap yang ada di dalam kotak adalah 56 buah."
+      },
+      {
+        question: "Panggung sirkus memiliki 9 baris kursi penonton. Setiap baris terisi 6 penonton. Berapa total penonton yang hadir?",
+        options: ["48", "52", "54", "56"],
+        answer: 2,
+        explanation: "9 × 6 = 54. Dapat juga dihitung dengan (10 × 6) - 6 = 60 - 6 = 54 penonton."
+      },
+      {
+        question: "Berapakah hasil dari perkalian 12 × 8?",
+        options: ["84", "86", "94", "96"],
+        answer: 3,
+        explanation: "12 × 8 = (10 × 8) + (2 × 8) = 80 + 16 = 96."
+      },
+      {
+        question: "Seorang badut menyiapkan 7 ikat balon untuk pertunjukan. Jika setiap ikat berisi 9 balon, berapa jumlah semua balon?",
+        options: ["63", "61", "56", "72"],
+        answer: 0,
+        explanation: "7 × 9 = 63. Ingat trik perkalian 9: 7 × 9 = (7 × 10) - 7 = 70 - 7 = 63."
+      },
+      {
+        question: "Di panggung final terdapat 15 lampu sorot di sisi kiri dan kanan yang menyala 6 kali setiap sesi. Berapakah hasil dari 15 × 6?",
+        options: ["75", "80", "90", "95"],
+        answer: 2,
+        explanation: "15 × 6 = (10 × 6) + (5 × 6) = 60 + 30 = 90."
+      }
+    ];
+
+    // =========================================================================
+    // 2. WEB AUDIO API SYNTHESIZER (TANPA FILE EKSTERNAL)
+    // =========================================================================
+    class SoundEngine {
+      constructor() {
+        this.ctx = null;
+        this.muted = false;
+        this.musicTimer = null;
+        this.noteIndex = 0;
+        this.isPlayingMusic = false;
+      }
+
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      }
+
+      playTone(freq, type, duration, vol = 0.12, slideTo = null, delay = 0) {
+        if (this.muted || !this.ctx) return;
+        const now = this.ctx.currentTime + delay;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        if (slideTo !== null) {
+          osc.frequency.exponentialRampToValueAtTime(Math.max(20, slideTo), now + duration);
+        }
+        gain.gain.setValueAtTime(vol, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + duration);
+      }
+
+      playNoiseBurst(duration = 0.4, freq = 900, vol = 0.12, delay = 0) {
+        if (this.muted || !this.ctx) return;
+        const bufferSize = Math.floor(this.ctx.sampleRate * duration);
+        const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.45));
+        }
+        const src = this.ctx.createBufferSource();
+        src.buffer = buffer;
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.value = freq;
+        const gain = this.ctx.createGain();
+        gain.gain.value = vol;
+        src.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.ctx.destination);
+        src.start(this.ctx.currentTime + delay);
+      }
+
+      playCoin() {
+        this.playTone(987.77, 'sine', 0.08, 0.12);
+        this.playTone(1318.51, 'sine', 0.16, 0.12, null, 0.06);
+      }
+
+      playLaneSwitch() {
+        this.playTone(260, 'triangle', 0.08, 0.08, 420);
+      }
+
+      playJump() {
+        this.playTone(220, 'triangle', 0.22, 0.14, 580);
+      }
+
+      playHit() {
+        this.playTone(180, 'sawtooth', 0.25, 0.18, 65);
+        this.playTone(130, 'square', 0.2, 0.1, 50, 0.05);
+      }
+
+      playBuzz() {
+        this.playTone(220, 'sawtooth', 0.18, 0.12, 160);
+        this.playTone(160, 'sawtooth', 0.28, 0.12, 100, 0.16);
+      }
+
+      playRingJumpSuccess() {
+        // Whoosh + fire crackle + fanfare + applause
+        this.playTone(180, 'triangle', 0.35, 0.18, 760);
+        this.playNoiseBurst(0.6, 1200, 0.18, 0.12);
+        const fanfare = [523.25, 659.25, 783.99, 1046.5];
+        fanfare.forEach((f, i) => {
+          this.playTone(f, 'triangle', 0.22, 0.14, null, 0.28 + i * 0.09);
+        });
+        // Applause
+        for (let i = 0; i < 6; i++) {
+          this.playNoiseBurst(0.18, 1600 + Math.random() * 1200, 0.06, 0.45 + i * 0.12);
+        }
+      }
+
+      playVictoryFanfare() {
+        const notes = [523.25, 659.25, 783.99, 659.25, 783.99, 1046.5];
+        const times = [0, 0.12, 0.24, 0.36, 0.48, 0.65];
+        notes.forEach((f, i) => {
+          this.playTone(f, 'triangle', i === notes.length - 1 ? 0.6 : 0.16, 0.16, null, times[i]);
+        });
+        for (let i = 0; i < 10; i++) {
+          this.playNoiseBurst(0.2, 1800 + Math.random() * 1200, 0.06, 0.2 + i * 0.15);
+        }
+      }
+
+      startMusic() {
+        if (this.isPlayingMusic) return;
+        this.isPlayingMusic = true;
+        // Cheerful Circus Charlie-inspired chiptune motif
+        const melody = [
+          523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.00, 698.46,
+          523.25, 659.25, 783.99, 1046.5, 987.77, 880.00, 783.99, 0
+        ];
+        this.musicTimer = setInterval(() => {
+          if (this.muted || gameState !== 'PLAYING') return;
+          const freq = melody[this.noteIndex % melody.length];
+          if (freq > 0) {
+            this.playTone(freq, 'triangle', 0.14, 0.035);
+          }
+          this.noteIndex++;
+        }, 190);
+      }
+
+      stopMusic() {
+        this.isPlayingMusic = false;
+        if (this.musicTimer) {
+          clearInterval(this.musicTimer);
+          this.musicTimer = null;
+        }
+      }
+    }
+
+    const sound = new SoundEngine();
+
+    // =========================================================================
+    // 3. THREE.JS SCENE & VARIABLES
+    // =========================================================================
+    const LANE_X = [-3.0, 0, 3.0];
+    const TOTAL_DISTANCE = 100; // 100M
+    const QUIZ_POS_DISTANCES = [20, 40, 60, 80, 100]; // Every 20M
+    const SPEED_UNIT_PER_METER = 10; // 1 meter = 10 world units
+
+    let scene, camera, renderer, clock;
+    let playerGroup, rhinoGroup, clownGroup, auraGroup;
+    let rhinoLegs = [], rhinoTail, clownLeftArm, clownRightArm;
+    let trackSegments = [], spectators = [], buntingGroups = [];
+    let obstacles = [], coins = [], particles = [], fireRingObj = null, finishGroup = null;
+    let spotLight1, spotLight2;
+
+    // Game State
+    let gameState = 'START'; // START, PLAYING, PAUSED, QUIZ, RING_JUMP, RING_FAIL, FINISH_ANIM, GAMEOVER, VICTORY
+    let score = 0;
+    let coinCount = 0;
+    let lives = 3;
+    let currentLane = 1; // 0: Left, 1: Center, 2: Right
+    let targetX = 0;
+    let playerY = 0;
+    let playerVy = 0;
+    let isJumping = false;
+    let distanceMeters = 0;
+    let baseSpeed = 19;
+    let currentSpeed = 19;
+    let invulnTimer = 0;
+    let auraTimer = 0;
+    let shakeTimer = 0;
+    let shakeIntensity = 0;
+
+    // Quiz / Ring tracking
+    let nextQuizIndex = 0;
+    let ringsCleared = 0;
+    let currentQuizCorrect = false;
+    let activeRingSpawned = false;
+    let spawnTimer = 0;
+    let coinSpawnTimer = 0;
+    let finishSpawned = false;
+    let cinematicTimer = 0;
+    let spectatorCheerTimer = 0;
+    let ringJumpStartZ = 0;
+    let runAnimTime = 0;
+
+    // Touch handling
+    let touchStartX = 0, touchStartY = 0;
+
+    // Shared materials
+    const matGold = new THREE.MeshStandardMaterial({ color: 0xffd700, metalness: 0.7, roughness: 0.25, emissive: 0x553300 });
+    const matRed = new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.6 });
+    const matWhite = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.6 });
+    const matTeal = new THREE.MeshStandardMaterial({ color: 0x0d9488, roughness: 0.6 });
+
+    function initThree() {
+      const canvas = document.getElementById('game-canvas');
+      scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x2a1242);
+      scene.fog = new THREE.FogExp2(0x2a1242, 0.011);
+
+      camera = new THREE.PerspectiveCamera(62, window.innerWidth / window.innerHeight, 0.1, 180);
+      camera.position.set(0, 6.2, 11.5);
+      camera.lookAt(0, 2.0, -8);
+
+      renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+      clock = new THREE.Clock();
+
+      // Lighting
+      const ambient = new THREE.AmbientLight(0xfff5e0, 0.78);
+      scene.add(ambient);
+
+      const dirLight = new THREE.DirectionalLight(0xffffff, 1.0);
+      dirLight.position.set(12, 22, 10);
+      dirLight.castShadow = true;
+      dirLight.shadow.mapSize.width = 1024;
+      dirLight.shadow.mapSize.height = 1024;
+      dirLight.shadow.camera.near = 2;
+      dirLight.shadow.camera.far = 65;
+      dirLight.shadow.camera.left = -16;
+      dirLight.shadow.camera.right = 16;
+      dirLight.shadow.camera.top = 20;
+      dirLight.shadow.camera.bottom = -20;
+      scene.add(dirLight);
+
+      spotLight1 = new THREE.SpotLight(0xffdd66, 1.3, 60, Math.PI / 5, 0.5);
+      spotLight1.position.set(-10, 18, -10);
+      scene.add(spotLight1);
+
+      spotLight2 = new THREE.SpotLight(0x66ffee, 1.1, 60, Math.PI / 5, 0.5);
+      spotLight2.position.set(10, 18, -22);
+      scene.add(spotLight2);
+
+      buildEnvironment();
+      buildPlayer();
+      updateLivesUI();
+
+      window.addEventListener('resize', onResize);
+      window.addEventListener('keydown', onKeyDown);
+      canvas.addEventListener('touchstart', onTouchStart, { passive: true });
+      canvas.addEventListener('touchend', onTouchEnd, { passive: true });
+
+      animate();
+    }
+
+    function onResize() {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    }
+
+    // =========================================================================
+    // 4. PROCEDURAL 3D ASSETS
+    // =========================================================================
+    function buildEnvironment() {
+      // Looping track segments
+      const segLength = 20;
+      const numSegs = 9;
+      for (let i = 0; i < numSegs; i++) {
+        const seg = new THREE.Group();
+        seg.position.z = -i * segLength + 20;
+
+        // Green Circus Carpet
+        const carpet = new THREE.Mesh(
+          new THREE.PlaneGeometry(11, segLength),
+          new THREE.MeshStandardMaterial({ color: 0x16a34a, roughness: 0.85 })
+        );
+        carpet.rotation.x = -Math.PI / 2;
+        carpet.receiveShadow = true;
+        seg.add(carpet);
+
+        // Lane dividers (gold/white)
+        [-1.5, 1.5].forEach(lx => {
+          const line = new THREE.Mesh(
+            new THREE.PlaneGeometry(0.16, segLength),
+            new THREE.MeshStandardMaterial({ color: 0xfef08a, emissive: 0x443300 })
+          );
+          line.rotation.x = -Math.PI / 2;
+          line.position.set(lx, 0.02, 0);
+          seg.add(line);
+        });
+
+        // Red/White side curb fences
+        [-5.7, 5.7].forEach(sx => {
+          for (let j = 0; j < 4; j++) {
+            const curb = new THREE.Mesh(
+              new THREE.BoxGeometry(0.5, 0.7, segLength / 4),
+              j % 2 === 0 ? matRed : matWhite
+            );
+            curb.position.set(sx, 0.35, -segLength / 2 + (j + 0.5) * (segLength / 4));
+            curb.castShadow = true;
+            curb.receiveShadow = true;
+            seg.add(curb);
+          }
+        });
+
+        // Tent Walls & Bleachers (Left & Right)
+        [-1, 1].forEach(side => {
+          // Wall stripes
+          for (let j = 0; j < 2; j++) {
+            const wallMat = (i + j) % 3 === 0 ? matRed : ((i + j) % 3 === 1 ? matWhite : matTeal);
+            const wall = new THREE.Mesh(new THREE.BoxGeometry(1, 14, segLength / 2), wallMat);
+            wall.position.set(side * 12.5, 7, -segLength / 4 + j * (segLength / 2));
+            seg.add(wall);
+          }
+          // Bleacher step
+          const stand = new THREE.Mesh(
+            new THREE.BoxGeometry(5, 1.8, segLength),
+            new THREE.MeshStandardMaterial({ color: 0x7f1d1d, roughness: 0.9 })
+          );
+          stand.position.set(side * 9.0, 0.9, 0);
+          stand.receiveShadow = true;
+          seg.add(stand);
+
+          // Spectators
+          const colors = [0xfef08a, 0x38bdf8, 0xf472b6, 0x4ade80, 0xfb923c, 0xc084fc];
+          for (let s = 0; s < 5; s++) {
+            const spec = new THREE.Group();
+            const c = colors[(i * 7 + s * 3) % colors.length];
+            const body = new THREE.Mesh(
+              new THREE.CylinderGeometry(0.28, 0.36, 0.9, 6),
+              new THREE.MeshStandardMaterial({ color: c })
+            );
+            body.position.y = 0.45;
+            const head = new THREE.Mesh(
+              new THREE.SphereGeometry(0.24, 6, 6),
+              new THREE.MeshStandardMaterial({ color: 0xffd1a9 })
+            );
+            head.position.y = 1.05;
+            spec.add(body, head);
+            spec.position.set(side * (8.0 + (s % 2) * 1.4), 1.8, -segLength / 2 + (s + 0.5) * (segLength / 5));
+            spec.userData.baseY = 1.8;
+            spec.userData.phase = Math.random() * Math.PI * 2;
+            seg.add(spec);
+            spectators.push(spec);
+          }
+        });
+
+        // Overhead Bunting flags
+        if (i % 2 === 0) {
+          const bunting = new THREE.Group();
+          const rope = new THREE.Mesh(
+            new THREE.BoxGeometry(24, 0.08, 0.08),
+            matWhite
+          );
+          rope.position.y = 10.5;
+          bunting.add(rope);
+          const fColors = [0xef4444, 0xfacc15, 0x22c55e, 0x3b82f6, 0xec4899];
+          for (let f = -9; f <= 9; f += 2) {
+            const flag = new THREE.Mesh(
+              new THREE.ConeGeometry(0.45, 0.9, 3),
+              new THREE.MeshStandardMaterial({ color: fColors[Math.abs(f) % fColors.length] })
+            );
+            flag.rotation.z = Math.PI;
+            flag.position.set(f, 10.0, 0);
+            bunting.add(flag);
+          }
+          seg.add(bunting);
+          buntingGroups.push(bunting);
+        }
+
+        // Occasional Elephant peeking curtain on alternate segments
+        if (i % 4 === 1) {
+          const ele = new THREE.Group();
+          const eleMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.7 });
+          const head = new THREE.Mesh(new THREE.SphereGeometry(1.1, 8, 8), eleMat);
+          const earL = new THREE.Mesh(new THREE.SphereGeometry(0.75, 6, 6), eleMat);
+          earL.scale.set(0.25, 1, 0.8);
+          earL.position.set(-1.1, 0.1, 0.2);
+          const earR = earL.clone();
+          earR.position.x = 1.1;
+          const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.14, 1.5, 6), eleMat);
+          trunk.position.set(0, -0.8, 0.85);
+          trunk.rotation.x = 0.5;
+          ele.add(head, earL, earR, trunk);
+          ele.position.set(10.8, 4.5, 0);
+          ele.rotation.y = -Math.PI / 2;
+          seg.add(ele);
+        }
+
+        scene.add(seg);
+        trackSegments.push(seg);
+      }
+    }
+
+    function buildPlayer() {
+      playerGroup = new THREE.Group();
+
+      // ---- GOLDEN-ORANGE RHINO (LION-MANED CARTOON RHINO) ----
+      rhinoGroup = new THREE.Group();
+      const bodyMat = new THREE.MeshStandardMaterial({ color: 0xea580c, roughness: 0.55 });
+      const maneMat = new THREE.MeshStandardMaterial({ color: 0x9a3412, roughness: 0.85 });
+      const hornMat = new THREE.MeshStandardMaterial({ color: 0xfef08a, roughness: 0.35 });
+
+      // Body
+      const body = new THREE.Mesh(new THREE.BoxGeometry(1.5, 1.15, 2.3), bodyMat);
+      body.position.y = 1.3;
+      body.castShadow = true;
+      rhinoGroup.add(body);
+
+      // Mane around neck/head
+      const mane = new THREE.Mesh(new THREE.DodecahedronGeometry(0.95, 0), maneMat);
+      mane.position.set(0, 1.65, -1.15);
+      mane.castShadow = true;
+      rhinoGroup.add(mane);
+
+      // Head
+      const head = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.95, 1.1), bodyMat);
+      head.position.set(0, 1.55, -1.55);
+      head.castShadow = true;
+      rhinoGroup.add(head);
+
+      // Rhino Horn
+      const horn = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.8, 6), hornMat);
+      horn.position.set(0, 2.15, -1.95);
+      horn.rotation.x = -0.35;
+      rhinoGroup.add(horn);
+
+      // 4 Legs
+      const legGeo = new THREE.BoxGeometry(0.42, 0.9, 0.42);
+      const legOffsets = [
+        [-0.48, 0.45, -0.75],
+        [0.48, 0.45, -0.75],
+        [-0.48, 0.45, 0.75],
+        [0.48, 0.45, 0.75]
+      ];
+      rhinoLegs = [];
+      legOffsets.forEach(([lx, ly, lz]) => {
+        const leg = new THREE.Mesh(legGeo, bodyMat);
+        leg.position.set(lx, ly, lz);
+        leg.castShadow = true;
+        rhinoGroup.add(leg);
+        rhinoLegs.push(leg);
+      });
+
+      // Tail with tuft
+      rhinoTail = new THREE.Group();
+      rhinoTail.position.set(0, 1.5, 1.15);
+      const tailStick = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.05, 0.9, 5), bodyMat);
+      tailStick.rotation.x = 0.6;
+      tailStick.position.set(0, -0.25, 0.35);
+      const tailTuft = new THREE.Mesh(new THREE.SphereGeometry(0.2, 6, 6), maneMat);
+      tailTuft.position.set(0, -0.5, 0.7);
+      rhinoTail.add(tailStick, tailTuft);
+      rhinoGroup.add(rhinoTail);
+
+      playerGroup.add(rhinoGroup);
+
+      // ---- CLOWN CHARLIE (STANDING ON BACK) ----
+      clownGroup = new THREE.Group();
+      clownGroup.position.set(0, 1.9, 0.1);
+
+      const suitPink = new THREE.MeshStandardMaterial({ color: 0xec4899, roughness: 0.5 });
+      const suitTeal = new THREE.MeshStandardMaterial({ color: 0x06b6d4, roughness: 0.5 });
+      const skinMat = new THREE.MeshStandardMaterial({ color: 0xffe4c4, roughness: 0.6 });
+
+      // Legs
+      [-0.22, 0.22].forEach(lx => {
+        const cLeg = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.13, 0.55, 6), suitTeal);
+        cLeg.position.set(lx, 0.28, 0);
+        cLeg.castShadow = true;
+        clownGroup.add(cLeg);
+      });
+
+      // Torso
+      const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.42, 0.85, 8), suitPink);
+      torso.position.y = 0.88;
+      torso.castShadow = true;
+      clownGroup.add(torso);
+
+      // Ruffle collar
+      const collar = new THREE.Mesh(
+        new THREE.TorusGeometry(0.32, 0.09, 6, 12),
+        new THREE.MeshStandardMaterial({ color: 0xfacc15 })
+      );
+      collar.rotation.x = Math.PI / 2;
+      collar.position.y = 1.28;
+      clownGroup.add(collar);
+
+      // Head
+      const cHead = new THREE.Mesh(new THREE.SphereGeometry(0.32, 10, 10), skinMat);
+      cHead.position.y = 1.58;
+      cHead.castShadow = true;
+      clownGroup.add(cHead);
+
+      // Clown red hair sides
+      [-0.3, 0.3].forEach(hx => {
+        const hair = new THREE.Mesh(new THREE.SphereGeometry(0.16, 6, 6), matRed);
+        hair.position.set(hx, 1.62, 0.05);
+        clownGroup.add(hair);
+      });
+
+      // Tiny cone hat
+      const hat = new THREE.Mesh(
+        new THREE.ConeGeometry(0.24, 0.55, 8),
+        new THREE.MeshStandardMaterial({ color: 0xfacc15 })
+      );
+      hat.position.set(0, 2.05, 0);
+      const pom = new THREE.Mesh(new THREE.SphereGeometry(0.08, 6, 6), matRed);
+      pom.position.set(0, 2.34, 0);
+      clownGroup.add(hat, pom);
+
+      // Arms outstretched for balance
+      clownLeftArm = new THREE.Group();
+      clownLeftArm.position.set(-0.36, 1.18, 0);
+      const armL = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.08, 0.72, 6), suitTeal);
+      armL.rotation.z = Math.PI / 2;
+      armL.position.x = -0.35;
+      clownLeftArm.add(armL);
+      clownGroup.add(clownLeftArm);
+
+      clownRightArm = new THREE.Group();
+      clownRightArm.position.set(0.36, 1.18, 0);
+      const armR = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.08, 0.72, 6), suitTeal);
+      armR.rotation.z = -Math.PI / 2;
+      armR.position.x = 0.35;
+      clownRightArm.add(armR);
+      clownGroup.add(clownRightArm);
+
+      playerGroup.add(clownGroup);
+
+      // ---- FIRE AURA SHIELD ----
+      auraGroup = new THREE.Group();
+      const auraRing = new THREE.Mesh(
+        new THREE.TorusGeometry(1.75, 0.14, 8, 24),
+        new THREE.MeshBasicMaterial({ color: 0xffa500, transparent: true, opacity: 0.75 })
+      );
+      auraRing.rotation.x = Math.PI / 2;
+      auraRing.position.y = 0.2;
+      const auraDome = new THREE.Mesh(
+        new THREE.SphereGeometry(2.1, 14, 10, 0, Math.PI * 2, 0, Math.PI * 0.6),
+        new THREE.MeshBasicMaterial({ color: 0xf97316, transparent: true, opacity: 0.2, side: THREE.DoubleSide })
+      );
+      auraDome.position.y = 0.1;
+      auraGroup.add(auraRing, auraDome);
+      auraGroup.visible = false;
+      playerGroup.add(auraGroup);
+
+      scene.add(playerGroup);
+    }
+
+    function createCoin(x, y, z) {
+      const coin = new THREE.Group();
+      const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 0.12, 12), matGold);
+      disc.rotation.x = Math.PI / 2;
+      const star = new THREE.Mesh(
+        new THREE.OctahedronGeometry(0.28, 0),
+        new THREE.MeshBasicMaterial({ color: 0xfff8b3 })
+      );
+      coin.add(disc, star);
+      coin.position.set(x, y, z);
+      scene.add(coin);
+      coins.push(coin);
+    }
+
+    function createObstacle(lane, z, type) {
+      const obs = new THREE.Group();
+      obs.position.set(LANE_X[lane], 0, z);
+      obs.userData = { lane, type, jumpable: type !== 'ball', hit: false };
+
+      if (type === 'cauldron') {
+        // Flaming Cauldron
+        const pot = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.75, 0.55, 0.9, 10),
+          new THREE.MeshStandardMaterial({ color: 0x1f2937, metalness: 0.6, roughness: 0.4 })
+        );
+        pot.position.y = 0.45;
+        pot.castShadow = true;
+        const rim = new THREE.Mesh(new THREE.TorusGeometry(0.75, 0.08, 6, 12), matGold);
+        rim.rotation.x = Math.PI / 2;
+        rim.position.y = 0.88;
+        const flameGroup = new THREE.Group();
+        flameGroup.position.y = 1.05;
+        for (let i = 0; i < 4; i++) {
+          const f = new THREE.Mesh(
+            new THREE.ConeGeometry(0.32, 1.05, 6),
+            new THREE.MeshBasicMaterial({ color: i % 2 === 0 ? 0xf97316 : 0xfacc15 })
+          );
+          f.position.set((Math.random() - 0.5) * 0.4, 0.35, (Math.random() - 0.5) * 0.4);
+          flameGroup.add(f);
+        }
+        obs.add(pot, rim, flameGroup);
+        obs.userData.flameGroup = flameGroup;
+      } else if (type === 'ball') {
+        // Circus Ball (must switch lane)
+        const ball = new THREE.Mesh(
+          new THREE.SphereGeometry(1.15, 14, 14),
+          new THREE.MeshStandardMaterial({ color: 0xef4444, roughness: 0.4 })
+        );
+        ball.position.y = 1.15;
+        ball.castShadow = true;
+        const stripe = new THREE.Mesh(
+          new THREE.TorusGeometry(1.16, 0.14, 6, 16),
+          new THREE.MeshStandardMaterial({ color: 0xfacc15 })
+        );
+        stripe.position.y = 1.15;
+        obs.add(ball, stripe);
+      } else {
+        // Circus Hurdle
+        const postL = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 1.4, 6), matWhite);
+        postL.position.set(-1.1, 0.7, 0);
+        const postR = postL.clone();
+        postR.position.x = 1.1;
+        const bar = new THREE.Mesh(new THREE.BoxGeometry(2.3, 0.35, 0.2), matRed);
+        bar.position.y = 1.05;
+        bar.castShadow = true;
+        const starL = new THREE.Mesh(new THREE.OctahedronGeometry(0.22, 0), matGold);
+        starL.position.set(-1.1, 1.5, 0);
+        const starR = starL.clone();
+        starR.position.x = 1.1;
+        obs.add(postL, postR, bar, starL, starR);
+      }
+
+      scene.add(obs);
+      obstacles.push(obs);
+    }
+
+    function createLabelSprite(text, bgColor = '#dc2626', textColor = '#fef08a') {
+      const c = document.createElement('canvas');
+      c.width = 512;
+      c.height = 128;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = bgColor;
+      ctx.fillRect(0, 0, c.width, c.height);
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 10;
+      ctx.strokeRect(5, 5, c.width - 10, c.height - 10);
+      ctx.fillStyle = textColor;
+      ctx.font = 'bold 64px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(text, c.width / 2, c.height / 2 + 4);
+      const tex = new THREE.CanvasTexture(c);
+      const mat = new THREE.MeshBasicMaterial({ map: tex });
+      return new THREE.Mesh(new THREE.PlaneGeometry(4.2, 1.1), mat);
+    }
+
+    function spawnFireRing(posNumber) {
+      if (fireRingObj) scene.remove(fireRingObj.group);
+      const group = new THREE.Group();
+      group.position.set(0, 0, -68);
+
+      // Stand base
+      const stand = new THREE.Mesh(
+        new THREE.BoxGeometry(1.4, 0.8, 1.4),
+        matGold
+      );
+      stand.position.y = 0.4;
+      group.add(stand);
+
+      // Giant Ring Frame
+      const ringRadius = 3.2;
+      const ringMesh = new THREE.Mesh(
+        new THREE.TorusGeometry(ringRadius, 0.28, 10, 32),
+        new THREE.MeshStandardMaterial({ color: 0xb91c1c, emissive: 0x7c2d12, roughness: 0.4 })
+      );
+      ringMesh.position.y = 3.9;
+      group.add(ringMesh);
+
+      // Animated flames around ring
+      const flames = new THREE.Group();
+      flames.position.y = 3.9;
+      for (let i = 0; i < 20; i++) {
+        const angle = (i / 20) * Math.PI * 2;
+        const flame = new THREE.Mesh(
+          new THREE.ConeGeometry(0.45, 1.35, 5),
+          new THREE.MeshBasicMaterial({ color: i % 2 === 0 ? 0xf97316 : 0xfef08a })
+        );
+        flame.position.set(Math.cos(angle) * ringRadius, Math.sin(angle) * ringRadius, 0);
+        flame.rotation.z = angle - Math.PI / 2;
+        flames.add(flame);
+      }
+      group.add(flames);
+
+      // POS Sign
+      const sign = createLabelSprite(`POS ${posNumber}`);
+      sign.position.set(0, 8.2, 0.2);
+      group.add(sign);
+
+      scene.add(group);
+      fireRingObj = { group, flames, ringMesh, active: true, extinguished: false, posNumber };
+      activeRingSpawned = true;
+    }
+
+    function spawnFinishPodium() {
+      if (finishGroup) scene.remove(finishGroup);
+      finishGroup = new THREE.Group();
+      finishGroup.position.set(0, 0, -75);
+
+      // Arch pillars
+      [-5.2, 5.2].forEach(px => {
+        const pillar = new THREE.Mesh(new THREE.BoxGeometry(0.9, 8.5, 0.9), matRed);
+        pillar.position.set(px, 4.25, 0);
+        pillar.castShadow = true;
+        finishGroup.add(pillar);
+      });
+
+      // Banner
+      const banner = createLabelSprite('FINISH', '#111827', '#fef08a');
+      banner.scale.set(2.5, 1.5, 1);
+      banner.position.set(0, 8.2, 0.2);
+      finishGroup.add(banner);
+
+      // Red-Gold Podium behind arch
+      const podium = new THREE.Mesh(
+        new THREE.CylinderGeometry(3.2, 3.6, 1.4, 16),
+        matRed
+      );
+      podium.position.set(0, 0.7, -5.5);
+      podium.receiveShadow = true;
+      const podiumTrim = new THREE.Mesh(
+        new THREE.TorusGeometry(3.22, 0.16, 8, 24),
+        matGold
+      );
+      podiumTrim.rotation.x = Math.PI / 2;
+      podiumTrim.position.set(0, 1.38, -5.5);
+      finishGroup.add(podium, podiumTrim);
+
+      scene.add(finishGroup);
+      finishSpawned = true;
+    }
+
+    function spawnParticles(pos, color, count = 12, speed = 8) {
+      const geo = new THREE.BoxGeometry(0.22, 0.22, 0.22);
+      const mat = new THREE.MeshBasicMaterial({ color });
+      for (let i = 0; i < count; i++) {
+        const p = new THREE.Mesh(geo, mat);
+        p.position.copy(pos);
+        const angle = Math.random() * Math.PI * 2;
+        const elev = Math.random() * Math.PI * 0.8;
+        p.userData = {
+          vx: Math.cos(angle) * Math.sin(elev) * speed,
+          vy: Math.abs(Math.cos(elev)) * speed + 2,
+          vz: Math.sin(angle) * Math.sin(elev) * speed,
+          life: 0.55 + Math.random() * 0.45
+        };
+        scene.add(p);
+        particles.push(p);
+      }
+    }
+
+    // =========================================================================
+    // 5. CONTROLS & UI HELPERS
+    // =========================================================================
+    function onKeyDown(e) {
+      if (gameState !== 'PLAYING') return;
+      if (e.code === 'ArrowLeft' || e.code === 'KeyA') moveLane(-1);
+      else if (e.code === 'ArrowRight' || e.code === 'KeyD') moveLane(1);
+      else if (e.code === 'ArrowUp' || e.code === 'KeyW' || e.code === 'Space') {
+        e.preventDefault();
+        triggerJump();
+      }
+    }
+
+    function onTouchStart(e) {
+      if (!e.touches.length) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    }
+
+    function onTouchEnd(e) {
+      if (gameState !== 'PLAYING' || !e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 35) {
+        moveLane(dx > 0 ? 1 : -1);
+      } else if (dy < -35) {
+        triggerJump();
+      }
+    }
+
+    function handleTouchControl(e, action) {
+      e.preventDefault();
+      if (action === 'left') moveLane(-1);
+      if (action === 'right') moveLane(1);
+      if (action === 'jump') triggerJump();
+    }
+
+    function moveLane(dir) {
+      if (gameState !== 'PLAYING') return;
+      const next = Math.max(0, Math.min(2, currentLane + dir));
+      if (next !== currentLane) {
+        currentLane = next;
+        targetX = LANE_X[currentLane];
+        sound.playLaneSwitch();
+      }
+    }
+
+    function triggerJump() {
+      if (gameState !== 'PLAYING' || isJumping) return;
+      isJumping = true;
+      playerVy = 14.5;
+      sound.playJump();
+    }
+
+    function showToast(msg, duration = 2600) {
+      const banner = document.getElementById('toast-banner');
+      const txt = document.getElementById('toast-text');
+      txt.textContent = msg;
+      banner.classList.remove('opacity-0', 'scale-90');
+      banner.classList.add('opacity-100', 'scale-100');
+      setTimeout(() => {
+        banner.classList.add('opacity-0', 'scale-90');
+        banner.classList.remove('opacity-100', 'scale-100');
+      }, duration);
+    }
+
+    function flashElement(id, duration = 250) {
+      const el = document.getElementById(id);
+      el.style.opacity = '1';
+      setTimeout(() => { el.style.opacity = '0'; }, duration);
+    }
+
+    function updateHUD() {
+      document.getElementById('hud-score').textContent = String(Math.floor(score)).padStart(6, '0');
+      document.getElementById('hud-coins').textContent = coinCount;
+      document.getElementById('hud-rings').textContent = ringsCleared;
+      const rem = Math.max(0, Math.ceil(TOTAL_DISTANCE - distanceMeters));
+      document.getElementById('hud-distance').textContent = rem;
+
+      const auraBox = document.getElementById('aura-container');
+      const auraBar = document.getElementById('aura-bar');
+      const auraTxt = document.getElementById('aura-timer-text');
+      if (auraTimer > 0) {
+        auraBox.style.opacity = '1';
+        auraBar.style.width = `${Math.min(100, (auraTimer / 5) * 100)}%`;
+        auraTxt.textContent = `${auraTimer.toFixed(1)}s`;
+      } else {
+        auraBox.style.opacity = '0.35';
+        auraBar.style.width = '0%';
+        auraTxt.textContent = '0.0s';
+      }
+    }
+
+    function updateLivesUI() {
+      const container = document.getElementById('hud-lives');
+      container.innerHTML = '';
+      for (let i = 0; i < 3; i++) {
+        const span = document.createElement('span');
+        span.className = `text-xl md:text-2xl transition-transform ${i < lives ? '' : 'opacity-25 grayscale scale-90'}`;
+        span.textContent = i < lives ? '❤️' : '🤍';
+        container.appendChild(span);
+      }
+    }
+
+    // =========================================================================
+    // 6. GAME FLOW & QUIZ LOGIC
+    // =========================================================================
+    function startGame() {
+      sound.init();
+      document.getElementById('start-screen').classList.add('hidden');
+      document.getElementById('hud').classList.remove('hidden');
+      document.getElementById('hud').classList.add('flex');
+      resetState();
+      gameState = 'PLAYING';
+      sound.startMusic();
+    }
+
+    function restartGame() {
+      sound.init();
+      document.getElementById('pause-screen').classList.add('hidden');
+      document.getElementById('pause-screen').classList.remove('flex');
+      document.getElementById('gameover-screen').classList.add('hidden');
+      document.getElementById('gameover-screen').classList.remove('flex');
+      document.getElementById('victory-screen').classList.add('hidden');
+      document.getElementById('victory-screen').classList.remove('flex');
+      document.getElementById('hud').classList.remove('hidden');
+      document.getElementById('hud').classList.add('flex');
+      resetState();
+      gameState = 'PLAYING';
+      sound.startMusic();
+    }
+
+    function resetState() {
+      score = 0;
+      coinCount = 0;
+      lives = 3;
+      currentLane = 1;
+      targetX = 0;
+      playerY = 0;
+      playerVy = 0;
+      isJumping = false;
+      distanceMeters = 0;
+      currentSpeed = baseSpeed;
+      invulnTimer = 0;
+      auraTimer = 0;
+      shakeTimer = 0;
+      nextQuizIndex = 0;
+      ringsCleared = 0;
+      activeRingSpawned = false;
+      finishSpawned = false;
+      spawnTimer = 1.0;
+      coinSpawnTimer = 0.5;
+      spectatorCheerTimer = 0;
+
+      playerGroup.position.set(0, 0, 0);
+      playerGroup.rotation.set(0, 0, 0);
+      rhinoGroup.position.set(0, 0, 0);
+      rhinoGroup.rotation.set(0, 0, 0);
+      clownGroup.position.set(0, 1.9, 0.1);
+      auraGroup.visible = false;
+
+      // Clear dynamic objects
+      obstacles.forEach(o => scene.remove(o));
+      obstacles = [];
+      coins.forEach(c => scene.remove(c));
+      coins = [];
+      if (fireRingObj) { scene.remove(fireRingObj.group); fireRingObj = null; }
+      if (finishGroup) { scene.remove(finishGroup); finishGroup = null; }
+
+      updateLivesUI();
+      updateHUD();
+    }
+
+    function togglePause() {
+      if (gameState === 'PLAYING') {
+        gameState = 'PAUSED';
+        document.getElementById('pause-screen').classList.remove('hidden');
+        document.getElementById('pause-screen').classList.add('flex');
+      } else if (gameState === 'PAUSED') {
+        gameState = 'PLAYING';
+        document.getElementById('pause-screen').classList.add('hidden');
+        document.getElementById('pause-screen').classList.remove('flex');
+      }
+    }
+
+    function toggleMute() {
+      sound.muted = !sound.muted;
+      document.getElementById('btn-mute').textContent = sound.muted ? '🔇 Audio: MATI' : '🔊 Audio: NYALA';
+    }
+
+    function openQuizModal(quizIdx) {
+      gameState = 'QUIZ';
+      const q = QUIZ_DATA[quizIdx];
+      document.getElementById('quiz-pos-label').textContent = `POS ${quizIdx + 1} / 5 — RING API`;
+      document.getElementById('quiz-question').textContent = q.question;
+      document.getElementById('quiz-feedback').classList.add('hidden');
+
+      const optsContainer = document.getElementById('quiz-options');
+      optsContainer.innerHTML = '';
+      const labels = ['A', 'B', 'C', 'D'];
+
+      q.options.forEach((optText, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'btn-3d bg-white hover:bg-yellow-100 text-slate-900 font-extrabold text-base md:text-lg py-3 px-4 rounded-2xl border-3 border-amber-400 shadow-[0_4px_0_#d97706] flex items-center gap-3 text-left border-2';
+        btn.innerHTML = `<span class="bg-red-600 text-white font-title w-8 h-8 rounded-lg flex items-center justify-center shrink-0">${labels[i]}</span><span>${optText}</span>`;
+        btn.onclick = () => selectAnswer(i, btn);
+        optsContainer.appendChild(btn);
+      });
+
+      const screen = document.getElementById('quiz-screen');
+      screen.classList.remove('hidden');
+      screen.classList.add('flex');
+    }
+
+    function selectAnswer(selectedIdx, clickedBtn) {
+      const q = QUIZ_DATA[nextQuizIndex];
+      const buttons = document.getElementById('quiz-options').querySelectorAll('button');
+      buttons.forEach((b, i) => {
+        b.disabled = true;
+        if (i === q.answer) {
+          b.className = 'bg-emerald-500 text-white font-extrabold text-base md:text-lg py-3 px-4 rounded-2xl border-2 border-emerald-700 flex items-center gap-3 text-left';
+        } else if (i === selectedIdx && selectedIdx !== q.answer) {
+          b.className = 'bg-red-500 text-white font-extrabold text-base md:text-lg py-3 px-4 rounded-2xl border-2 border-red-700 flex items-center gap-3 text-left';
+        } else {
+          b.classList.add('opacity-50');
+        }
+      });
+
+      const fb = document.getElementById('quiz-feedback');
+      const title = document.getElementById('feedback-title');
+      const exp = document.getElementById('feedback-explanation');
+      const afterBtn = document.getElementById('btn-after-quiz');
+      fb.classList.remove('hidden');
+
+      if (selectedIdx === q.answer) {
+        currentQuizCorrect = true;
+        fb.className = 'mt-5 p-4 rounded-2xl border-2 bg-emerald-50 border-emerald-400';
+        title.className = 'font-title text-xl text-emerald-700 mb-1';
+        title.textContent = 'TEPAT SEKALI! 🔥 (+50 Koin & +200 Skor)';
+        exp.textContent = q.explanation;
+        afterBtn.className = 'btn-3d mt-4 w-full bg-gradient-to-b from-orange-400 to-red-600 text-white font-title text-lg md:text-xl py-3 rounded-2xl border-2 border-white shadow-[0_5px_0_#7f1d1d]';
+        afterBtn.textContent = 'LOMPAT LEWATI RING API! 🦏';
+        coinCount += 50;
+        score += 200;
+        ringsCleared++;
+        sound.playCoin();
+      } else {
+        currentQuizCorrect = false;
+        fb.className = 'mt-5 p-4 rounded-2xl border-2 bg-rose-50 border-rose-400';
+        title.className = 'font-title text-xl text-rose-700 mb-1';
+        title.textContent = 'KURANG TEPAT! Kunci: ' + q.options[q.answer];
+        exp.textContent = q.explanation;
+        afterBtn.className = 'btn-3d mt-4 w-full bg-slate-700 hover:bg-slate-600 text-white font-title text-lg md:text-xl py-3 rounded-2xl border-2 border-white shadow-[0_5px_0_#1e293b]';
+        afterBtn.textContent = 'Lanjutkan Pertunjukan';
+        sound.playBuzz();
+      }
+      updateHUD();
+    }
+
+    function continueAfterQuiz() {
+      document.getElementById('quiz-screen').classList.add('hidden');
+      document.getElementById('quiz-screen').classList.remove('flex');
+      cinematicTimer = 0;
+
+      if (currentQuizCorrect) {
+        gameState = 'RING_JUMP';
+        ringJumpStartZ = fireRingObj ? fireRingObj.group.position.z : -8;
+        sound.playRingJumpSuccess();
+        flashElement('fire-flash', 400);
+        spectatorCheerTimer = 4.0;
+      } else {
+        gameState = 'RING_FAIL';
+        if (fireRingObj) {
+          fireRingObj.extinguished = true;
+          fireRingObj.flames.visible = false;
+          spawnParticles(new THREE.Vector3(0, 3.9, fireRingObj.group.position.z), 0x9ca3af, 24, 9);
+        }
+        shakeTimer = 0.35;
+        shakeIntensity = 0.25;
+      }
+    }
+
+    function finishRingSequence() {
+      if (fireRingObj) {
+        scene.remove(fireRingObj.group);
+        fireRingObj = null;
+      }
+      activeRingSpawned = false;
+      nextQuizIndex++;
+      playerGroup.position.y = 0;
+      playerY = 0;
+      isJumping = false;
+      gameState = 'PLAYING';
+
+      if (nextQuizIndex >= QUIZ_DATA.length) {
+        showToast('🔥 Ring Api Terakhir Selesai! Menuju Podium Finish!', 3200);
+        // Spawn bonus coin trail
+        for (let i = 0; i < 6; i++) {
+          createCoin(0, 1.2, -16 - i * 4.5);
+        }
+        spawnFinishPodium();
+      }
+    }
+
+    function triggerGameOver() {
+      gameState = 'GAMEOVER';
+      document.getElementById('go-score').textContent = Math.floor(score);
+      document.getElementById('go-rings').textContent = `${ringsCleared} / 5`;
+      document.getElementById('gameover-screen').classList.remove('hidden');
+      document.getElementById('gameover-screen').classList.add('flex');
+    }
+
+    function triggerVictory() {
+      gameState = 'VICTORY';
+      sound.playVictoryFanfare();
+      const grade = ringsCleared * 20;
+      document.getElementById('vic-score').textContent = Math.floor(score);
+      document.getElementById('vic-coins').textContent = coinCount;
+      document.getElementById('vic-rings').textContent = `${ringsCleared} / 5`;
+      document.getElementById('vic-grade').textContent = grade;
+      document.getElementById('victory-message').textContent =
+        grade === 100
+          ? 'SEMPURNA! Semua Ring Api berhasil dilompati dengan perkalian tepat!'
+          : 'Hebat! Terus berlatih perkalian agar bisa menembus semua 5 Ring Api!';
+      document.getElementById('victory-screen').classList.remove('hidden');
+      document.getElementById('victory-screen').classList.add('flex');
+    }
+
+    // =========================================================================
+    // 7. MAIN ANIMATION LOOP
+    // =========================================================================
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = Math.min(clock.getDelta(), 0.05);
+      runAnimTime += dt;
+
+      // Dynamic Spotlights
+      spotLight1.position.x = Math.sin(runAnimTime * 1.1) * 10;
+      spotLight2.position.x = Math.cos(runAnimTime * 0.9) * 10;
+
+      // Spectators cheering
+      spectators.forEach(s => {
+        if (spectatorCheerTimer > 0 || gameState === 'VICTORY') {
+          s.position.y = s.userData.baseY + Math.abs(Math.sin(runAnimTime * 10 + s.userData.phase)) * 0.85;
+        } else {
+          s.position.y = s.userData.baseY + Math.abs(Math.sin(runAnimTime * 2.5 + s.userData.phase)) * 0.12;
+        }
+      });
+      if (spectatorCheerTimer > 0) spectatorCheerTimer -= dt;
+
+      // Particles update
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.position.x += p.userData.vx * dt;
+        p.position.y += p.userData.vy * dt;
+        p.position.z += p.userData.vz * dt;
+        p.userData.vy -= 18 * dt;
+        p.userData.life -= dt;
+        if (p.userData.life <= 0) {
+          scene.remove(p);
+          particles.splice(i, 1);
+        }
+      }
+
+      // Start screen idle preview
+      if (gameState === 'START') {
+        animateCharacterRun(dt, 1.0);
+        scrollTrack(dt, 10);
+        camera.position.set(Math.sin(runAnimTime * 0.5) * 1.5, 5.8, 10.5);
+        camera.lookAt(0, 2.0, -5);
+        renderer.render(scene, camera);
+        return;
+      }
+
+      if (gameState === 'PAUSED' || gameState === 'QUIZ' || gameState === 'GAMEOVER') {
+        if (fireRingObj && fireRingObj.active && !fireRingObj.extinguished) {
+          fireRingObj.flames.rotation.z += dt * 1.8;
+        }
+        renderer.render(scene, camera);
+        return;
+      }
+
+      // Victory Celebration on Podium
+      if (gameState === 'VICTORY') {
+        clownGroup.position.y = 1.9 + Math.abs(Math.sin(runAnimTime * 7)) * 0.65;
+        clownLeftArm.rotation.z = Math.sin(runAnimTime * 10) * 0.5;
+        clownRightArm.rotation.z = -Math.sin(runAnimTime * 10) * 0.5;
+        if (Math.random() < 0.25) {
+          spawnParticles(
+            new THREE.Vector3((Math.random() - 0.5) * 10, 5 + Math.random() * 4, -5),
+            [0xfacc15, 0xef4444, 0x38bdf8, 0x4ade80][Math.floor(Math.random() * 4)],
+            6, 7
+          );
+        }
+        renderer.render(scene, camera);
+        return;
+      }
+
+      // Cinematic Ring Jump (Correct Answer)
+      if (gameState === 'RING_JUMP') {
+        cinematicTimer += dt;
+        const dur = 1.25;
+        const t = Math.min(1, cinematicTimer / dur);
+        // Parabolic jump right through center of ring (y = 3.9)
+        const jumpHeight = Math.sin(t * Math.PI) * 3.85;
+        playerGroup.position.y = jumpHeight;
+        playerGroup.position.x = THREE.MathUtils.lerp(playerGroup.position.x, 0, dt * 8);
+        rhinoGroup.rotation.x = Math.cos(t * Math.PI) * 0.3;
+
+        scrollTrack(dt, 28);
+        if (fireRingObj) {
+          fireRingObj.flames.rotation.z += dt * 4.5;
+          fireRingObj.group.position.z = THREE.MathUtils.lerp(ringJumpStartZ, 12, t);
+        }
+        if (t > 0.35 && t < 0.65 && Math.random() < 0.6) {
+          spawnParticles(new THREE.Vector3(0, jumpHeight + 1.5, 0), 0xfacc15, 3, 6);
+        }
+        // Dynamic camera
+        camera.position.set(0, 6.2 + Math.sin(t * Math.PI) * 1.4, 11.5 - Math.sin(t * Math.PI) * 2.0);
+        camera.lookAt(0, 2.2 + jumpHeight * 0.4, -6);
+
+        if (t >= 1) {
+          rhinoGroup.rotation.x = 0;
+          auraTimer = 5.0;
+          auraGroup.visible = true;
+          finishRingSequence();
+        }
+        renderer.render(scene, camera);
+        return;
+      }
+
+      // Cinematic Ring Fail (Wrong Answer)
+      if (gameState === 'RING_FAIL') {
+        cinematicTimer += dt;
+        scrollTrack(dt, 14);
+        animateCharacterRun(dt, 0.8);
+        if (fireRingObj) {
+          fireRingObj.group.position.z += dt * 16;
+        }
+        if (cinematicTimer >= 1.1) {
+          finishRingSequence();
+        }
+        renderer.render(scene, camera);
+        return;
+      }
+
+      // Normal PLAYING state
+      if (auraTimer > 0) {
+        auraTimer -= dt;
+        auraGroup.visible = true;
+        auraGroup.rotation.y += dt * 4;
+        if (Math.random() < 0.4) {
+          spawnParticles(new THREE.Vector3(playerGroup.position.x + (Math.random() - 0.5) * 1.4, 0.3, 0.5), 0xf97316, 1, 3);
+        }
+        if (auraTimer <= 0) {
+          auraTimer = 0;
+          auraGroup.visible = false;
+        }
+      }
+
+      if (invulnTimer > 0) {
+        invulnTimer -= dt;
+        playerGroup.visible = Math.floor(invulnTimer * 14) % 2 === 0;
+      } else {
+        playerGroup.visible = true;
+      }
+
+      // Smooth lane lerp
+      playerGroup.position.x = THREE.MathUtils.lerp(playerGroup.position.x, targetX, dt * 14);
+
+      // Jump physics
+      if (isJumping) {
+        playerY += playerVy * dt;
+        playerVy -= 36 * dt;
+        if (playerY <= 0) {
+          playerY = 0;
+          playerVy = 0;
+          isJumping = false;
+        }
+      }
+      playerGroup.position.y = playerY;
+
+      // Forward progress
+      const moveZ = currentSpeed * dt;
+      if (!activeRingSpawned && distanceMeters < TOTAL_DISTANCE) {
+        distanceMeters += moveZ / SPEED_UNIT_PER_METER;
+        score += moveZ * 0.4;
+      }
+
+      scrollTrack(dt, currentSpeed);
+      animateCharacterRun(dt, isJumping ? 0.3 : 1.0);
+
+      // Check Quiz Pos trigger
+      if (
+        nextQuizIndex < QUIZ_DATA.length &&
+        !activeRingSpawned &&
+        distanceMeters >= QUIZ_POS_DISTANCES[nextQuizIndex] - 4
+      ) {
+        // Clear obstacles ahead
+        obstacles.forEach(o => { if (o.position.z < -20) scene.remove(o); });
+        obstacles = obstacles.filter(o => o.position.z >= -20);
+        spawnFireRing(nextQuizIndex + 1);
+      }
+
+      // Move Fire Ring toward player
+      if (fireRingObj) {
+        fireRingObj.group.position.z += moveZ;
+        if (fireRingObj.active && !fireRingObj.extinguished) {
+          fireRingObj.flames.rotation.z += dt * 2.2;
+        }
+        if (fireRingObj.group.position.z >= -5.5 && gameState === 'PLAYING') {
+          currentLane = 1;
+          targetX = 0;
+          playerGroup.position.x = 0;
+          openQuizModal(nextQuizIndex);
+        }
+      }
+
+      // Move Finish Podium
+      if (finishSpawned && finishGroup) {
+        finishGroup.position.z += moveZ;
+        if (finishGroup.position.z >= 4.0) {
+          playerGroup.position.set(0, 1.4, -1.5);
+          triggerVictory();
+        }
+      }
+
+      // Spawn obstacles & coins (only when not approaching ring or finish)
+      if (!activeRingSpawned && !finishSpawned) {
+        spawnTimer -= dt;
+        if (spawnTimer <= 0) {
+          spawnObstacleWave();
+          spawnTimer = 1.45 + Math.random() * 0.45;
+        }
+        coinSpawnTimer -= dt;
+        if (coinSpawnTimer <= 0) {
+          const cLane = Math.floor(Math.random() * 3);
+          for (let c = 0; c < 4; c++) {
+            createCoin(LANE_X[cLane], 1.1, -68 - c * 2.8);
+          }
+          coinSpawnTimer = 2.1;
+        }
+      }
+
+      // Update Obstacles & Collision
+      for (let i = obstacles.length - 1; i >= 0; i--) {
+        const o = obstacles[i];
+        o.position.z += moveZ;
+        if (o.userData.flameGroup) {
+          o.userData.flameGroup.rotation.y += dt * 5;
+        }
+
+        // Hitbox check
+        if (!o.userData.hit && Math.abs(o.position.z) < 1.15 && Math.abs(o.position.x - playerGroup.position.x) < 1.1) {
+          const clearedByJump = o.userData.jumpable && playerY > 1.25;
+          if (!clearedByJump) {
+            o.userData.hit = true;
+            if (auraTimer > 0) {
+              // Smashed with Fire Aura!
+              spawnParticles(o.position.clone().add(new THREE.Vector3(0, 1, 0)), 0xfacc15, 16, 10);
+              scene.remove(o);
+              obstacles.splice(i, 1);
+              score += 50;
+              sound.playCoin();
+              continue;
+            } else if (invulnTimer <= 0) {
+              lives--;
+              invulnTimer = 2.0;
+              shakeTimer = 0.4;
+              shakeIntensity = 0.4;
+              sound.playHit();
+              flashElement('damage-flash', 280);
+              updateLivesUI();
+              if (lives <= 0) {
+                triggerGameOver();
+              }
+            }
+          }
+        }
+
+        if (o.position.z > 14) {
+          scene.remove(o);
+          obstacles.splice(i, 1);
+        }
+      }
+
+      // Update Coins & Collection
+      for (let i = coins.length - 1; i >= 0; i--) {
+        const c = coins[i];
+        c.position.z += moveZ;
+        c.rotation.y += dt * 3.5;
+
+        if (
+          Math.abs(c.position.z) < 1.2 &&
+          Math.abs(c.position.x - playerGroup.position.x) < 1.25 &&
+          Math.abs(c.position.y - (playerY + 1.2)) < 1.7
+        ) {
+          spawnParticles(c.position, 0xfef08a, 8, 6);
+          scene.remove(c);
+          coins.splice(i, 1);
+          coinCount++;
+          score += 10;
+          sound.playCoin();
+          continue;
+        }
+
+        if (c.position.z > 14) {
+          scene.remove(c);
+          coins.splice(i, 1);
+        }
+      }
+
+      // Camera with subtle shake
+      let sx = 0, sy = 0;
+      if (shakeTimer > 0) {
+        shakeTimer -= dt;
+        sx = (Math.random() - 0.5) * shakeIntensity * 2;
+        sy = (Math.random() - 0.5) * shakeIntensity * 2;
+      }
+      camera.position.set(playerGroup.position.x * 0.35 + sx, 6.2 + sy, 11.5);
+      camera.lookAt(playerGroup.position.x * 0.15, 2.0, -8);
+
+      updateHUD();
+      renderer.render(scene, camera);
+    }
+
+    function scrollTrack(dt, speed) {
+      const segLength = 20;
+      trackSegments.forEach(seg => {
+        seg.position.z += speed * dt;
+        if (seg.position.z > 30) {
+          seg.position.z -= trackSegments.length * segLength;
+        }
+      });
+    }
+
+    function animateCharacterRun(dt, intensity) {
+      const freq = 14;
+      const swing = Math.sin(runAnimTime * freq) * 0.65 * intensity;
+      if (rhinoLegs.length === 4) {
+        rhinoLegs[0].rotation.x = swing;
+        rhinoLegs[1].rotation.x = -swing;
+        rhinoLegs[2].rotation.x = -swing;
+        rhinoLegs[3].rotation.x = swing;
+      }
+      if (rhinoTail) rhinoTail.rotation.y = Math.sin(runAnimTime * 9) * 0.4;
+      clownLeftArm.rotation.z = Math.sin(runAnimTime * 6) * 0.25;
+      clownRightArm.rotation.z = -Math.sin(runAnimTime * 6) * 0.25;
+    }
+
+    function spawnObstacleWave() {
+      const types = ['cauldron', 'ball', 'hurdle'];
+      const freeLane = Math.floor(Math.random() * 3); // Guarantee at least 1 free lane
+      const numObs = Math.random() < 0.45 ? 2 : 1;
+      const candidates = [0, 1, 2].filter(l => l !== freeLane);
+      for (let i = 0; i < numObs; i++) {
+        const lane = candidates[i];
+        const type = types[Math.floor(Math.random() * types.length)];
+        createObstacle(lane, -72, type);
+      }
+    }
+
+    // Boot
+    window.addEventListener('DOMContentLoaded', initThree);
+  </script>
+</body>
+</html>
