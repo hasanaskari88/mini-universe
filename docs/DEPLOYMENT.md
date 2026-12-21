@@ -94,3 +94,23 @@ Jika deployment Production gagal, baca build log dan perbaiki sumber pada branch
 
 
 **Status migrasi Three.js — 21 Desember 2026:** GitHub Actions run `50755270741` sukses (TypeScript check dan production build). Percobaan Vercel Production untuk commit `697692522cc5a2b5ad618bba370ae7c56cfd6012` ditolak HTTP 402 `api-deployments-free-per-day`, dengan batas retry 86400 detik. Deployment build sebelumnya `dpl_G9aSdhEDc4BhQMfoqLCtoCgQMwHU` berstatus ERROR karena kekurangan deklarasi tipe Three.js dan urutan inisialisasi Racing; keduanya telah diperbaiki dan CI terbaru lulus. Belum ada deployment READY untuk kode Three.js; SSO tetap aktif dan tidak ada pengaturan paket/project yang diubah.
+
+
+## Audit deployment ulang — 21 Desember 2026
+Pemeriksaan langsung pada akun Vercel mengonfirmasi:
+- Tim pemilik project: `heins14-6684`, paket **Hobby**; tidak ada tim lain pada koneksi Vercel yang tersedia.
+- Project `mini-universe` benar terhubung ke repository `hasanaskari88/mini-universe`, branch produksi `main`.
+- `vercel.json` mengatur `git.deploymentEnabled.main = true`; Git deployment untuk main aktif. Preview otomatis tetap dinonaktifkan pada konfigurasi project.
+- SSO Protection aktif untuk semua deployment. Tidak diubah.
+- Deployment Production READY terakhir yang terverifikasi masih memakai commit `0a054e1373b25344c0bb98db2a23d16cc7dbe2cd`. Commit Three.js belum READY di Production.
+- GitHub Actions run `50755270741` lulus untuk TypeScript check dan production build pada commit kode Three.js `eddf6247f78ebf43b2d0afba3b18a3526b98d46a`.
+
+### Penjelasan batas deployment
+Ini **bukan larangan khusus untuk Production** dan bukan masalah domain. Namun paket Hobby memang memiliki batas resmi Vercel **100 deployment dalam 24 jam** (serta batas build per jam). REST API mengembalikan HTTP 402 `api-deployments-free-per-day` ketika batas tersebut tercapai. Batas ini berlaku pada pembuatan deployment; mengganti jalur ke CLI atau membuat deployment dari Git reference bukan cara yang sah untuk melewatinya. Rujukan: https://vercel.com/docs/limits dan https://vercel.com/docs/git.
+ 
+### Perbaikan proses rilis
+- Penyebab operasional yang perlu dihindari: perubahan file satu per satu langsung ke `main` menghasilkan banyak commit/pemicu deployment terpisah, termasuk saat source masih berada pada kondisi antara.
+- Mulai sekarang, kumpulkan perubahan kode dan arsip terkait, jalankan CI, lalu kirim sebagai **satu commit rilis** ke `main`. Jangan membuat deployment uji berulang.
+- Setelah jendela batas 24 jam pulih, periksa deployment Git dari commit `main` terbaru. Jika webhook tidak membuat deployment, gunakan jalur Git deployment resmi dari dashboard untuk commit tersebut; tetap satu deployment Production, bukan Preview.
+- Jangan membuat tim/proyek Vercel tambahan, mengganti paket, mengubah SSO, atau mengubah pengaturan keamanan sebagai jalan pintas.
+- Deployment baru belum dibuat pada audit ini karena Vercel masih menyatakan batas harian aktif. Jangan menyebut versi Three.js sudah live sampai ada deployment berstatus READY dan URL Production diverifikasi.
