@@ -261,3 +261,9 @@ Ringkasan perubahan proyek yang terlihat oleh pengembang/pengguna. Detail teknis
 ### Notes
 - Peringkat kelas, global, dan sekolah belum ditampilkan karena game belum menghasilkan event poin. Skema data telah disiapkan agar peringkat dapat dihitung dari ledger yang sama.
 - Setiap siswa tetap perlu akun sendiri supaya data evaluasi tidak bercampur.
+
+
+### Verifikasi build kelas dan rekam poin
+- Vercel Production deployment `dpl_24HaJ2g6ck2D5tApoGeQLrhGvvxw` pada commit `35b036440c32cce5d3512576f0a76efc36e2ad90` berstatus READY.
+- TypeScript check, kompilasi Next.js, dan pembuatan halaman produksi lulus pada build Vercel.
+- GitHub Actions untuk commit sebelumnya dibatalkan saat ada commit baru; deployment Production menjadi verifikasi build terakhir.
