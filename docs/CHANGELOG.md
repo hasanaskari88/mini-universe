@@ -249,3 +249,15 @@ Ringkasan perubahan proyek yang terlihat oleh pengembang/pengguna. Detail teknis
 - Password acak tetap hanya dikembalikan satu kali dan tidak disimpan di database atau arsip.
 ### Verification
 - Edge Function versi 3 berhasil dideploy dan berstatus ACTIVE; pengujian browser/CI masih perlu diverifikasi.
+
+
+## [0.9.4-classes-and-player-records] — 21 Desember 2026
+### Added
+- Pengelolaan nama sekolah dan kelas pada panel admin; akun dapat dibuat massal ke kelas pilihan.
+- Pemindahan kelas pemain melalui daftar pemain.
+- Profil menampilkan kelas, total poin, dan riwayat event poin pribadi.
+- Database memiliki ledger poin append-only untuk rekam jejak per akun dan dasar peringkat.
+- PIN siswa acak 8 digit untuk pembuatan/reset akun; password admin tetap tidak berubah.
+### Notes
+- Peringkat kelas, global, dan sekolah belum ditampilkan karena game belum menghasilkan event poin. Skema data telah disiapkan agar peringkat dapat dihitung dari ledger yang sama.
+- Setiap siswa tetap perlu akun sendiri supaya data evaluasi tidak bercampur.
