@@ -830,3 +830,9 @@ Aturan aktif yang dikonfirmasi: kelas 3 menggunakan perkalian 1–5; kelas 4 1�
 
 
 **Hasil rilis dan pemeriksaan:** Vercel Production deployment `dpl_9BDVjpA6KvAC1bGZjbcEdeiLMvK3` untuk commit `c33d3ffea6283869c53ec7fb54ba1a456b87bca1` berstatus READY. Pada GitHub Actions run `50771100110`, langkah TypeScript check dan production build selesai SUCCESS; status keseluruhan run masih `in_progress` pada langkah cleanup runner, sehingga tidak dicatat sebagai run selesai. Edge Function Supabase `racing-game` tetap ACTIVE versi 6 dan sumbernya sudah disalin ke repository. SSO aktif.
+
+
+## 21 Desember 2026 — Perbaikan layar kuis runner
+Masukan visual menunjukkan soal sebelumnya berada di bawah area permainan sehingga halaman terasa seperti harus di-scroll dan dunia 3D tidak menjadi fokus. UI /racing diubah agar setelah sesi dimulai, halaman permainan menjadi fullscreen: scene Three.js mengisi viewport, HUD menempel di bagian atas, dan soal/pilihan jawaban muncul sebagai modal terpusat di atas scene. Header dan konten halaman non-game disembunyikan selama sesi aktif. CSS juga menyesuaikan ukuran popup dan HUD untuk layar kecil. Perubahan UI saja; tidak mengubah database, Edge Function, sistem poin, atau aturan attempt.
+
+Commit UI: 8c3c698450ef4a8f3f157b09ddc522ba51552cd7 (halaman) dan 45c9df20b5ca7330066617efa7c1287413cc53ed (CSS). GitHub Actions run 50772719346 masih QUEUED saat pencatatan. Vercel belum menemukan deployment untuk SHA CSS tersebut. Belum dilakukan uji browser nyata; hasil visual akhir harus diperiksa setelah deployment READY. SSO tetap aktif dan tidak ada deployment manual.
