@@ -88,7 +88,7 @@ export default function ThreeRacingScene({chase=0,boost=0,lane=1,jumping=false,s
     const checkCanvas=document.createElement("canvas");checkCanvas.width=256;checkCanvas.height=64;const checkCtx=checkCanvas.getContext("2d");if(checkCtx){for(let row=0;row<2;row++){for(let col=0;col<8;col++){checkCtx.fillStyle=(row+col)%2===0?"#ffffff":"#111827";checkCtx.fillRect(col*32,row*32,32,32);}}}
     const checkTexture=new THREE.CanvasTexture(checkCanvas);const finishLine=new THREE.Mesh(new THREE.PlaneGeometry(9.2,1.8),new THREE.MeshBasicMaterial({map:checkTexture}));finishLine.rotation.x=-Math.PI/2;finishLine.position.y=.05;finish.add(finishLine);
     const finishBarrier=new THREE.Mesh(new THREE.BoxGeometry(9.2,1.2,.3),mat("#b45309"));finishBarrier.position.set(0,5,.2);finishBarrier.visible=false;finish.add(finishBarrier);
-    finish.position.set(0,-.1,-18);finish.visible=false;scene.add(finish);
+    finish.position.set(0,-.1,-85);finish.visible=false;scene.add(finish);
     const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches,clock=new THREE.Clock();let raf=0,elapsed=0,currentX=0,invulnerableUntil=0,gateMoving=false,finishTriggered=false;
     const resize=()=>fitCamera();
     const observer=new ResizeObserver(resize);observer.observe(mount);
@@ -121,7 +121,7 @@ export default function ThreeRacingScene({chase=0,boost=0,lane=1,jumping=false,s
         coins.forEach(coin=>{coin.position.z+=dt*speed;coin.rotation.y+=dt*2.8;if(Math.abs(coin.position.z-runner.position.z)<1.75&&Math.abs(currentX-coin.position.x)<1.35){recycleCoin(coin);coinRef.current?.();}else if(coin.position.z>5){recycleCoin(coin);}});
         dust.forEach((p,i)=>{p.position.z+=dt*speed*.8;p.position.y=.1+Math.abs(Math.sin(elapsed*5+i))*.4;if(p.position.z>7)p.position.z=4.8-Math.random()*2;});
         quizGates.forEach(gate=>{gate.group.position.z+=dt*speed;if(!gate.triggered&&gate.group.position.z>=-.5){gate.triggered=true;quizGateRef.current?.(gate.round);}if(gate.triggered&&gate.group.position.z>18)gate.group.visible=false;});
-        if(finishRef.current&&!gateMoving){finish.visible=true;gateMoving=true;finish.position.z=-18;finishTriggered=false;}
+        if(finishRef.current&&!gateMoving){finish.visible=true;gateMoving=true;finish.position.z=-85;finishTriggered=false;}
         if(gateMoving){finish.position.z+=dt*speed;if(finish.position.z>1){gateMoving=false;finishBarrier.visible=true;finishBarrier.position.y=.8;if(!finishTriggered){finishTriggered=true;finishCallbackRef.current?.();}}}
       }
       renderer.render(scene,camera);
