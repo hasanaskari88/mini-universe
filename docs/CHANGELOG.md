@@ -512,3 +512,9 @@ CI GitHub Actions run `50775351350` untuk commit avatar 3D `2f5a7e4aa7efbe9c7501
 - CI dan Production deployment untuk perubahan terakhir menunggu verifikasi.
 
 - Jalur koin juga diberi zona aman di sekitar portal kuis: kelompok awal tidak lagi bertumpuk pada gerbang pertama dan respawn melewati area gerbang yang belum dilewati.
+
+
+### Verification update — Racing gate & responsive pass
+- GitHub Actions run `50848290356` SUCCESS pada commit `bf7b646bfa3357e17c351d9f11d2d2b9e5eb2254` (TypeScript check + production build).
+- Deployment Production untuk commit terbaru belum ditemukan pada pemeriksaan; deployment READY terakhir masih menggunakan commit `4aa05f4`.
+- Uji visual desktop/ponsel dan permainan penuh masih diperlukan.
