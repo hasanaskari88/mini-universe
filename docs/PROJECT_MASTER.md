@@ -370,3 +370,7 @@ GitHub Actions run `50769624582` SUCCESS pada commit `ed56de29d617a5511e1f7c1a76
 
 ## Sinkronisasi kode Racing — 21 Desember 2026
 Audit menemukan sumber `racing-game` pada repository sempat tertinggal dari Edge Function aktif. File GitHub kini disamakan dengan source Edge Function Supabase versi 6 pada commit `c33d3ffea6283869c53ec7fb54ba1a456b87bca1`. Perilaku server aktif yang dikonfirmasi: lima ronde per sesi; tingkat perkalian berdasarkan kelas (kelas 3: 1–5, kelas 4: 1–10, kelas 5: 1–12, kelas 6: 2–15); attempt diberi status `failed` saat pemain kehabisan nyawa. Fungsi tidak perlu dideploy ulang karena perilaku tersebut sudah aktif di Supabase. CI dan uji browser tetap harus diverifikasi. Jangan menyamakan status CI dengan uji end-to-end.
+
+
+### Status verifikasi dan rilis Racing — 21 Desember 2026
+Vercel Production deployment `dpl_9BDVjpA6KvAC1bGZjbcEdeiLMvK3` READY untuk source commit `c33d3ffea6283869c53ec7fb54ba1a456b87bca1`. GitHub Actions run `50771100110`: TypeScript check dan production build sukses; keseluruhan run masih tertahan pada cleanup runner dan belum berstatus completed. Supabase Edge Function `racing-game` ACTIVE versi 6; repository sudah disamakan dengan source aktif. SSO tetap aktif.
