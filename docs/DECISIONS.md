@@ -97,3 +97,10 @@ Lihat [Arsip Induk](PROJECT_MASTER.md) untuk ringkasan dan indeks dokumentasi.
 **Alasan:** CSS 3D sebelumnya hanya ilusi perspektif dan belum memberikan pengalaman dunia 3D yang diminta. Three.js menyediakan scene, kamera, material, dan animasi 3D sungguhan dengan kendali atas kompleksitas aset.
 **Batasan performa:** Batasi pixel ratio, nonaktifkan shadow map, gunakan geometri sederhana, hormati `prefers-reduced-motion`, dan tampilkan fallback saat WebGL tidak tersedia. Pertahankan soal, login, validasi jawaban, skor, dan navigasi sebagai UI/layanan yang sudah ada.
 **Tahap:** Scene Lounge dan Racing dasar; multiplayer, model karakter detail, kontrol kamera bebas, serta aset 3D eksternal tetap backlog sampai versi ringan ini lolos uji perangkat.
+
+## ADR-019 — Grisan Universe sebagai dunia permainan, bukan website sekolah
+**Status:** Disetujui pengguna, 21 Desember 2026.
+**Keputusan:** Semua pengalaman pemain utama harus game-first dan fullscreen. Lounge adalah ruang tunggu/dunia 3D dengan avatar bergerak dan portal. Racing adalah permainan runner 3D dengan pertanyaan sebagai overlay di tengah arena. Hilangkan kartu, panel, teks instruksional panjang, navigasi, dan elemen dashboard yang tidak diperlukan untuk bermain.
+**Alasan:** Tujuan produk adalah pengalaman game edukasi yang dimainkan anak, bukan website sekolah yang diberi latar 3D.
+**Batasan:** Login, profil, admin, soal, validasi jawaban, rekam poin, dan leaderboard tetap tersedia sebagai layanan pendukung; sederhanakan UI pemain tanpa mengorbankan validasi server dan rekam hasil.
+**Implementasi awal:** Racing fullscreen dan soal campuran perkalian/pembagian; Lounge avatar lokal bergerak. Uji perangkat dan sinkronisasi posisi lintas pemain masih terbuka.
