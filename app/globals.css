@@ -442,3 +442,16 @@ html:has(.buto-playing), body:has(.buto-playing) { height:100%; overflow:hidden;
 .lounge-gate>div{width:min(400px,100%);padding:30px;border-radius:24px;background:#fff;text-align:center;box-shadow:0 18px 50px #315b6240}
 .lounge-gate h1{margin:0 0 10px}.lounge-gate p{color:#667891;line-height:1.6}.lounge-gate a{display:inline-block;margin-top:10px;padding:13px 24px;border-radius:999px;background:#283c60;color:#fff;text-decoration:none;font-weight:900}
 @media(max-width:650px){.lounge-topbar{padding:12px 14px}.lounge-brand{font-size:.7rem}.lounge-room-title{top:76px;left:14px}.lounge-player-panel{top:auto;right:12px;bottom:86px;width:190px;max-height:36%;padding:11px}.lounge-bottom{left:12px;right:12px;bottom:12px}.lounge-bottom>span{font-size:.72rem}.lounge-bottom>a{padding:13px 16px;font-size:.7rem;gap:8px}}
+
+
+/* Play-first Lounge controls: no dashboard panel, direct avatar movement. */
+.lounge-bottom.lounge-game-controls{pointer-events:none;justify-content:center;gap:14px;flex-wrap:wrap}
+.lounge-game-controls .lounge-control-pad{pointer-events:auto;display:grid;grid-template-columns:repeat(3,42px);grid-template-rows:repeat(2,38px);gap:5px}
+.lounge-control-pad button{border:1px solid #ffffff8a;border-radius:11px;background:#153b4dcc;color:#fff;font-size:1.1rem;font-weight:900;box-shadow:0 3px 0 #102b32;touch-action:manipulation}
+.lounge-control-pad button:nth-child(1){grid-column:1;grid-row:2}
+.lounge-control-pad button:nth-child(2){grid-column:2;grid-row:1}
+.lounge-control-pad button:nth-child(3){grid-column:2;grid-row:2}
+.lounge-control-pad button:nth-child(4){grid-column:3;grid-row:2}
+.lounge-game-controls .lounge-hint{pointer-events:none;padding:10px 13px;border:1px solid #ffffff45;border-radius:999px;background:#102b32b8;color:#fff;font-size:.65rem;font-weight:1000;letter-spacing:.04em}
+.lounge-game-controls .lounge-enter{pointer-events:auto;border:0;cursor:pointer}
+@media(max-width:650px){.lounge-bottom.lounge-game-controls{left:10px;right:10px;bottom:10px;justify-content:space-between;gap:8px}.lounge-game-controls .lounge-control-pad{grid-template-columns:repeat(3,34px);grid-template-rows:repeat(2,31px);gap:4px}.lounge-control-pad button{font-size:.95rem}.lounge-game-controls .lounge-hint{display:none}.lounge-game-controls .lounge-enter{padding:12px 14px;font-size:.68rem}}
