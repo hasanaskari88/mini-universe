@@ -546,3 +546,8 @@ CI GitHub Actions run `50775351350` untuk commit avatar 3D `2f5a7e4aa7efbe9c7501
 - Rintangan awal tidak lagi berada terlalu dekat dengan portal pertama; pola batu, semak, dan hewan hutan mengikuti jenis rintangan di HTML.
 - Garis finish ditempatkan 85 unit setelah gerbang kuis kelima agar pemain masih memiliki segmen lari setelah menjawab soal terakhir.
 - CI run #313 SUCCESS untuk commit eac6784 (TypeScript + production build).
+
+
+### Racing — CSS consolidation and branding
+- Menghapus CSS fullscreen/modal Racing yang bertumpuk dan menyatukan aturan desktop/ponsel menjadi satu blok.
+- Memperbarui README, judul, dan ikon layar awal agar konsisten memakai Dikejar Macan.

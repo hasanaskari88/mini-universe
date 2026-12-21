@@ -1038,3 +1038,5 @@ Verifikasi:
 - Deployment Production untuk kode terbaru masih tertahan oleh respons Vercel HTTP 402 api-deployments-free-per-day; Production READY saat ini masih commit 318e9ea.
 
 - Verifikasi susulan: GitHub Actions run #313 (50852713312) SUCCESS untuk commit eac678447e3b55bb3aab60521751f987b426b422; TypeScript check dan production build lulus setelah perubahan jarak finish.
+
+- Konsolidasi CSS akhir: aturan fullscreen/modal Racing yang berulang dibersihkan dan diganti satu blok responsif; layar awal dan tautan keluar juga diberi style eksplisit. README dan ikon start diperbarui agar konsisten memakai nama Dikejar Macan.

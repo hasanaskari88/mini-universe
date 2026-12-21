@@ -5,7 +5,7 @@
 **Educational Multiplayer World** — dunia virtual edukatif yang menggabungkan pembelajaran, eksplorasi, tantangan, dan interaksi antarpemain.
 
 ## Status
-Fondasi Next.js, Lounge, login kode pemain, profil, panel pengelola, dan game pertama Dikejar Buto Ijo sudah tersedia di branch main. CI untuk perubahan runner dan leaderboard lulus; deployment Production terbaru masih menunggu konfirmasi Vercel. Panel admin disusun dalam empat menu Ringkasan, Peserta, Kelas, dan Kartu PIN; fungsi provisioning massal, daftar/pencarian pemain, penempatan kelas, reset PIN, dan kartu login menggunakan Supabase Edge Function yang memverifikasi sesi serta role admin. UI bertab terbaru masih menunggu verifikasi build dan browser. Akun Auth pengelola pertama sudah ada dan profil admin telah dipasangkan pada `game_profiles`. Pendaftaran mandiri ditutup; akun pemain disiapkan oleh pengelola. Login/logout nyata tetap perlu diuji melalui browser. Setiap commit ke main dapat memicu deployment Production; Preview otomatis dinonaktifkan dan SSO tetap aktif.
+Fondasi Next.js, Lounge, login kode pemain, profil, panel pengelola, dan game pertama Dikejar Macan sudah tersedia di branch main. CI untuk perubahan runner dan leaderboard lulus; deployment Production terbaru masih menunggu konfirmasi Vercel. Panel admin disusun dalam empat menu Ringkasan, Peserta, Kelas, dan Kartu PIN; fungsi provisioning massal, daftar/pencarian pemain, penempatan kelas, reset PIN, dan kartu login menggunakan Supabase Edge Function yang memverifikasi sesi serta role admin. UI bertab terbaru masih menunggu verifikasi build dan browser. Akun Auth pengelola pertama sudah ada dan profil admin telah dipasangkan pada `game_profiles`. Pendaftaran mandiri ditutup; akun pemain disiapkan oleh pengelola. Login/logout nyata tetap perlu diuji melalui browser. Setiap commit ke main dapat memicu deployment Production; Preview otomatis dinonaktifkan dan SSO tetap aktif.
 
 ## Prinsip utama
 - Aplikasi dan database Grisan Universe terpisah dari CBT sumber.
@@ -31,7 +31,7 @@ Fondasi Next.js, Lounge, login kode pemain, profil, panel pengelola, dan game pe
 - [Masalah Diketahui](docs/KNOWN_ISSUES.md)
 
 ## Teknologi fondasi
-Next.js, React, TypeScript, Tailwind CSS, Three.js, dan Supabase PostgreSQL/Auth. Scene 3D memakai Three.js; game pertama adalah Dikejar Buto Ijo dengan lima pos kuis perkalian kelas 3–6.
+Next.js, React, TypeScript, Tailwind CSS, Three.js, dan Supabase PostgreSQL/Auth. Scene 3D memakai Three.js; game pertama adalah Dikejar Macan dengan lima pos kuis perkalian dan pembagian kelas 3–6.
 
 ## Repository
 https://github.com/heins14/grisan-universe
@@ -43,10 +43,10 @@ Fitur pengelolaan pemain juga menyediakan kartu login siap cetak. Password semen
 
 
 ## Tampilan 3D
-Lounge dan Dikejar Buto Ijo kini menggunakan **Three.js/WebGL** untuk scene 3D real-time. Model awal dibangun dari geometri low-poly sederhana agar tidak membutuhkan aset 3D eksternal. Renderer membatasi pixel ratio, tidak memakai shadow map, dan menghormati preferensi reduced-motion. Perangkat tanpa dukungan WebGL mendapat pesan fallback; kontrol permainan dan soal tetap berupa UI HTML yang dapat digunakan.
+Lounge dan Dikejar Macan kini menggunakan **Three.js/WebGL** untuk scene 3D real-time. Model awal dibangun dari geometri low-poly sederhana agar tidak membutuhkan aset 3D eksternal. Renderer membatasi pixel ratio, tidak memakai shadow map, dan menghormati preferensi reduced-motion. Perangkat tanpa dukungan WebGL mendapat pesan fallback; kontrol permainan dan soal tetap berupa UI HTML yang dapat digunakan.
 
 
-### Pembaruan Dikejar Buto Ijo — 21 Desember 2026
+### Pembaruan Dikejar Macan — 21 Desember 2026
 Runner sekarang memiliki tiga nyawa, tabrakan rintangan, lompat/merunduk, swipe dan keyboard, koin, serta gerbang finish 3D dasar. Status attempt gagal dicatat di server tanpa reward. CI dan deployment untuk commit terakhir masih harus berstatus sukses/READY sebelum fitur dinyatakan live.
 
 Pemeriksaan 21 Desember 2026: GitHub Actions run `50763015311` sukses (TypeScript check dan production build). Perubahan runner sudah ikut dalam source branch `main`; deployment Production terakhir yang diverifikasi berasal dari source `229e152` dan berstatus READY. Uji visual perangkat nyata tetap diperlukan.
@@ -67,3 +67,11 @@ Pemeriksaan 21 Desember 2026: GitHub Actions run `50763015311` sukses (TypeScrip
 - Build Vercel berhasil: kompilasi Next.js, TypeScript, prerender 9 halaman, dan output deployment selesai.
 - Alias yang dikonfirmasi Vercel: `mini-universe.vercel.app`, `grisan-universe-heins14-6684.vercel.app`, dan `grisan-universe-git-main-heins14-6684.vercel.app`.
 - SSO Protection tetap aktif; domain tidak dibuka untuk publik.
+
+
+## Status Racing — 21 Desember 2026
+- Referensi gameplay: game dikejar macan.html di root repository.
+- Kode Racing terbaru: commit eac6784 (kecepatan 18, BOOST +9, lima gerbang dengan jeda 12 detik, dunia pause saat kuis, pengejar macan, tiga jenis rintangan, finish setelah segmen lari lanjutan, dan layout responsif).
+- GitHub Actions run #313 SUCCESS untuk TypeScript dan production build.
+- Production READY saat ini masih commit 318e9ea (unggahan referensi HTML). Deployment source kode terbaru ditolak Vercel dengan HTTP 402 api-deployments-free-per-day (>100 deployment harian; retry 24 jam), bukan kegagalan build/SSO.
+- Uji visual browser dan perangkat nyata belum dilakukan.

@@ -465,7 +465,7 @@ Referensi sumber disimpan di root repository sebagai game dikejar macan.html. Im
 - Koin tersusun dalam kelompok tiga pada satu lajur dan didaur ulang ke jalur lajurnya sendiri; respawn menghindari portal kuis.
 - Jalan utama diperlebar menjadi 9,6 unit. Gerbang kuis memakai pilar/beam/portal lebar seperti referensi.
 - Pengejar dikembalikan menjadi macan kartun. Gerbang finish memiliki spanduk FINISH, garis kotak-kotak, dan palang yang hanya tampil pada akhir permainan.
-- Kamera menyesuaikan rasio layar portrait, normal, dan ultrawide. Panel kuis dipusatkan sebagai modal dengan backdrop; pilihan jawaban dua kolom pada desktop dan satu kolom dengan target sentuh besar pada ponsel. Kontrol gerak berada di kanan bawah.
+- Kamera menyesuaikan rasio layar portrait, normal, dan ultrawide. Panel kuis dipusatkan sebagai modal dengan backdrop; pilihan jawaban dua kolom pada desktop dan satu kolom dengan target sentuh besar pada ponsel. Kontrol gerak berada di kanan bawah. Aturan CSS Racing lama yang saling menimpa sudah diganti satu blok responsif.
 - Validasi soal, BOOST/reward, poin akun, dan riwayat attempt tetap ditangani server; tidak diubah oleh penyesuaian visual ini.
 - Uji visual browser/perangkat nyata masih wajib; CI lulus tidak berarti gameplay visual sudah diuji.
 

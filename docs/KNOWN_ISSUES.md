@@ -417,3 +417,8 @@ Catatan: entri lama yang menyebut CI run `50779342847` masih pending atau menyeb
 - [x] Menempatkan finish 85 unit setelah pos kuis kelima, sesuai referensi HTML.
 - [x] GitHub Actions run #312 (50852541984) SUCCESS untuk commit c7e4756.
 - [x] CI run #313 (50852713312) SUCCESS untuk commit eac6784; TypeScript check dan production build lulus.
+
+
+### Pembersihan CSS Racing — 21 Desember 2026
+- [x] Menghapus blok aturan fullscreen/modal yang berulang dan saling menimpa; kini hanya ada satu blok layout Racing responsif.
+- [x] Memperjelas tampilan layar awal dan tautan kembali; ikon awal menggunakan macan.
