@@ -718,3 +718,16 @@ Catatan kronologis sesi kerja. Setiap entri mencatat tujuan, perubahan, hasil ve
 - Edge Function `leaderboard` versi 4 terverifikasi ACTIVE dengan `verify_jwt=true`.
 - Pemeriksaan database menemukan belum ada attempt Racing; papan Racing akan terisi setelah permainan selesai dengan akun yang sudah tersedia.
 - UI belum dirilis ke Vercel Production karena kuota API deployment harian Vercel (HTTP 402). Deployment terakhir yang READY masih memakai commit `0a054e1373b25344c0bb98db2a23d16cc7dbe2cd`, bukan kode UI terbaru.
+
+
+## 21 Desember 2026 — Beralih dari CSS 3D-style ke Three.js
+**Masalah:** Lounge dan Racing sebelumnya memakai elemen CSS/emoji yang tampak seperti ilustrasi, bukan animasi 3D sungguhan.
+
+**Implementasi:**
+- Menambahkan dependency `three`.
+- Membuat `ThreeWorldScene` pada `app/components/three-world-scene.tsx`: pulau low-poly, pepohonan, portal, avatar, bangku, awan bergerak, dan idle animation.
+- Membuat `ThreeRacingScene` pada `app/components/three-racing-scene.tsx`: lintasan melingkar, batas lintasan, kart low-poly, pengemudi, roda berputar, dan BOOST yang memengaruhi laju.
+- Mengganti scene mock CSS pada `/lounge` dan `/racing`; alur login, soal, validasi server, reward, dan leaderboard tidak diubah.
+- Menambahkan batas pixel ratio 1.5, tanpa shadow map, reduced-motion, ResizeObserver, cleanup renderer/geometry/material, dan fallback tanpa WebGL.
+
+**Status verifikasi:** Perubahan kode telah tersimpan di branch `main`. CI untuk commit Three.js dan uji browser/perangkat masih perlu diverifikasi. Tidak ada deployment Production yang diklaim; SSO tetap dipertahankan.
