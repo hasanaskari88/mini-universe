@@ -474,3 +474,10 @@ html:has(.buto-playing),body:has(.buto-playing){height:100%;overflow:hidden}
  .buto-playing .buto-controls{right:10px;bottom:10px;gap:6px;padding:6px}
  .buto-playing .buto-controls button{min-width:44px;min-height:44px}
 }
+
+/* Grisan Circuit pause overlay */
+.buto-playing .race-pause-card{z-index:34;text-align:center}
+.buto-playing .race-pause-card .race-finish-panel{padding:8px 0}
+.buto-playing .race-secondary{display:block;width:100%;min-height:46px;margin-top:10px;border:1px solid #dce8ef;border-radius:14px;background:#f3f7fa;color:#334155;font-weight:900}
+.buto-playing .buto-controls button:first-child{background:#f2b632;color:#543900}
+@media(max-width:650px){.buto-playing .race-pause-card{max-height:calc(100dvh - 100px)}}

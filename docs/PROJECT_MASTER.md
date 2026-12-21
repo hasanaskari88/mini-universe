@@ -475,3 +475,12 @@ Referensi sumber disimpan di root repository sebagai game dikejar macan.html. Im
 - Source kode terbaru 9bb6e437f1dd19308e4d314916b7a252241ac0df lulus GitHub Actions run #318 (50853823614): TypeScript check dan production build SUCCESS. Model macan dipindahkan lebih dekat ke implementasi createTiger pada HTML referensi.
 - Percobaan Production untuk source terbaru ditolak Vercel dengan HTTP 402 api-deployments-free-per-day: batas jumlah deployment harian (>100) dan retry 24 jam. Ini berbeda dari kuota build/usage dan bukan SSO.
 - Production saat ini masih menggunakan commit 318e9ea; source terbaru tetap tersimpan di main dan belum tayang. Tidak ada klaim uji visual browser.
+
+
+## Koreksi arah Racing — 22 Desember 2026 (otoritatif)
+- Nama pengalaman balapan: **Grisan Circuit**. Tema pengejaran macan dihentikan; nama, HUD, model, dan narasi harus konsisten sebagai balapan.
+- Referensi HTML `game dikejar macan.html` menjadi sumber pola interaksi: start/restart, pause/resume, kontrol keyboard/touch/swipe, rintangan, koin, lima pos kuis, boost, hasil, dan finish. Tema pelarian dari pengejar tidak wajib dipertahankan karena tujuan produk adalah balapan.
+- Mekanik yang dipertahankan: tiga lajur, lompat/merunduk, rintangan terukur, kelompok koin, lima soal dari server, jawaban benar memberi BOOST, dan finish setelah rangkaian soal.
+- Adaptasi visual: gokart pemain, dua rival AI, lintasan lebih lebar, dan tombol pause yang membekukan seluruh dunia. Rival AI bukan multiplayer online.
+- Multiplayer online belum aktif. Tahap berikutnya setelah mode balap stabil adalah ruang balap/matchmaking sederhana dan sinkronisasi posisi/progres melalui Supabase Realtime; hasil/soal tetap divalidasi server. Jangan menyebutnya multiplayer sebelum dua akun/perangkat berbeda diuji dalam satu sesi.
+- Perubahan kode disimpan pada branch `feature/grisan-racing-redesign` agar tidak memicu rilis Production. CI dan review diff wajib sebelum merge. Belum ada klaim deployment atau uji visual.

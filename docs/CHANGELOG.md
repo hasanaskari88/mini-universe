@@ -1,3 +1,14 @@
+## [Unreleased] — 2026-12-22 — Grisan Circuit Racing Redesign
+### Changed
+- Mengubah konsep Racing dari runner dikejar macan menjadi balapan gokart bernama Grisan Circuit.
+- Menambahkan gokart pemain dan dua rival AI pada scene Three.js.
+- Memperlebar lintasan menjadi 14,4 unit dan menyesuaikan marka, rintangan, koin, gerbang, serta finish.
+- Menambahkan tombol jeda, panel resume/keluar, dan shortcut P/Escape; pause menghentikan dunia permainan.
+- Mempertahankan generator soal, validasi jawaban, BOOST, serta pencatatan poin server.
+### Not yet verified
+- CI, browser visual, kontrol perangkat, dan alur penuh belum diverifikasi.
+- Multiplayer online belum aktif; rival saat ini adalah AI lokal.
+
 ## [Unreleased] — 2026-12-21 — Admin Hub Simplification
 ### Changed
 - Mengganti halaman admin panjang dengan empat tab: Ringkasan, Peserta, Kelas, dan Kartu PIN.

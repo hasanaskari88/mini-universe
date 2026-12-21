@@ -1048,3 +1048,14 @@ Verifikasi:
 - GitHub Actions run #318 (50853823614) SUCCESS: TypeScript check dan production build lulus.
 - Vercel Production terbaru tetap deployment READY dpl_HauCd2k2SoBajk17bqKoE7ihYpHX untuk commit 318e9ea; source terbaru belum tayang karena batas deployment harian.
 - Rujukan resmi batas Vercel: https://vercel.com/docs/limits (Hobby 100 deployment per 24 jam; Pro 6000 per 24 jam). Batas ini terpisah dari pemakaian build/traffic biasa.
+
+
+## 22 Desember 2026 — Redesign Racing menjadi Grisan Circuit
+Audit ulang dilakukan terhadap alur `game dikejar macan.html` dan implementasi `/racing`. Keputusan produk: adopsi pola permainan yang berguna, tetapi ubah tema inti menjadi balapan agar nama, kendaraan, arena, dan interaksi konsisten.
+- Mengganti model pengejar macan dengan gokart pemain dan dua rival AI yang bergerak di lintasan.
+- Memperlebar jalan dari 9,6 menjadi 14,4 unit; menggeser marka lajur, rintangan, koin, gerbang kuis, finish, serta dekorasi tepi.
+- Menambahkan tombol jeda dan panel lanjut/keluar. Pause memakai state dunia yang sama dengan kuis sehingga lintasan, rival, koin, dan rintangan berhenti bersama.
+- Menghapus state ancaman/kejaran dan mengganti narasi menjadi salip rival/BOOST/finish.
+- Generator soal, validasi jawaban, idempotensi attempt, dan ledger poin server tidak diubah.
+- Perubahan disiapkan pada branch `feature/grisan-racing-redesign`, bukan main. CI, uji visual browser, dan uji perangkat belum dinyatakan lulus.
+- Multiplayer online belum diimplementasikan. Rival AI hanya membuat arena balap terasa hidup; multiplayer riil memerlukan sinkronisasi pemain melalui Supabase Realtime dan pengujian dua akun/perangkat.

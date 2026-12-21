@@ -75,3 +75,7 @@ Pemeriksaan 21 Desember 2026: GitHub Actions run `50763015311` sukses (TypeScrip
 - GitHub Actions run #318 SUCCESS untuk TypeScript dan production build.
 - Production READY saat ini masih commit 318e9ea (unggahan referensi HTML). Deployment source kode terbaru ditolak Vercel dengan HTTP 402 api-deployments-free-per-day (>100 deployment harian; retry 24 jam), bukan kegagalan build/SSO. Dokumentasi Vercel menyebut batas Hobby 100 deployment/24 jam: https://vercel.com/docs/limits.
 - Uji visual browser dan perangkat nyata belum dilakukan.
+
+
+## Arah Racing — Grisan Circuit (22 Desember 2026)
+Racing dialihkan dari runner bertema pengejaran menjadi balapan gokart. Lintasan diperlebar, kendaraan pemain dan dua rival AI ditampilkan, dan tombol jeda menghentikan dunia permainan. Mekanik kuis lima ronde, BOOST, koin, rintangan, finish, serta validasi/reward server dipertahankan. Perubahan berada di branch `feature/grisan-racing-redesign`; belum menjadi Production dan belum diuji visual di browser. Multiplayer antarpemain nyata masih pekerjaan lanjutan berbasis Supabase Realtime, bukan fitur yang sudah aktif.

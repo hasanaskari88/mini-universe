@@ -423,3 +423,14 @@ Catatan: entri lama yang menyebut CI run `50779342847` masih pending atau menyeb
 ### Pembersihan CSS Racing — 21 Desember 2026
 - [x] Menghapus blok aturan fullscreen/modal yang berulang dan saling menimpa; kini hanya ada satu blok layout Racing responsif.
 - [x] Memperjelas tampilan layar awal dan tautan kembali; ikon awal menggunakan macan.
+
+
+## Grisan Circuit — status redesign 22 Desember 2026
+- [x] Arah produk dikoreksi: balapan gokart, bukan pelarian dari macan.
+- [x] Model gokart pemain dan dua rival AI ditambahkan ke scene.
+- [x] Lebar lintasan, marka, posisi obstacle/koin, gerbang, dan finish disesuaikan.
+- [x] Tombol pause dan resume ditambahkan; scene memakai state paused yang sama dengan kuis.
+- [ ] CI branch redesign harus diperiksa sebelum merge.
+- [ ] Uji visual desktop/ponsel, pause/resume, tabrakan, lima soal, BOOST, dan finish belum dilakukan.
+- [ ] Multiplayer online belum aktif; belum ada sinkronisasi posisi/progres lintas akun/perangkat.
+- [ ] Penyeimbangan AI rival, overtaking, dan interaksi antar pembalap perlu diuji pada gameplay nyata.
