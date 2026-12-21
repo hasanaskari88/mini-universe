@@ -953,3 +953,14 @@ Perubahan kode terakhir: \`519347777636f17505bc26fa2bbc7d5e5323c313\`. GitHub Ac
 - CI run 50843992051 menangkap kesalahan sintaks TS1127 karena karakter newline literal tersisip pada page.tsx saat penambahan class panel. Ini bukan masalah logika game maupun SSO.
 - Mengganti karakter literal tersebut dengan newline sebenarnya sebelum menjalankan validasi ulang.
 - Perubahan gameplay skor lintasan dan tekanan Buto Ijo tetap berada di source; tunggu CI dan deployment terbaru untuk konfirmasi.
+
+
+## 21 Desember 2026 — Audit dan perbaikan kenyamanan Racing
+- Memeriksa konfigurasi project Vercel dan riwayat deployment. ssoProtection.deploymentType=preview; Production tidak dilindungi SSO.
+- Membaca build log dua deployment ERROR: keduanya berhenti pada build Next.js karena Expected unicode escape di app/racing/page.tsx (commit 2ad0673 dan 93751b3), bukan karena SSO. Deployment Production terbaru yang diperiksa sebelum perubahan UI, commit 6599809, berstatus READY; GitHub Actions run 50844259785 SUCCESS.
+- Audit Three.js menemukan kecepatan dasar 3.2 unit/detik dan jarak gerbang 36 unit, sehingga gerak terasa lambat dan jeda antar-kuis terlalu pendek.
+- Menaikkan kecepatan dasar menjadi 8.2 unit/detik dan membuat BOOST menambah kecepatan hingga sekitar 3.6 unit/detik.
+- Memperlebar jarak gerbang menjadi 100 unit setelah gerbang pertama, memperpanjang lintasan dan marka agar jalur tetap berlanjut sampai seluruh ronde.
+- Memindahkan panel kuis ke kanan atas dengan lebar terbatas, menghapus backdrop fullscreen, serta memperbesar kontras dan tipografi HUD. Scene caption dekoratif disembunyikan saat bermain.
+- Commit kode: d20442b, 1a7db9b, 52698ef. CI dan deployment untuk perubahan ini menunggu hasil otomatis dari branch main.
+- Belum melakukan uji browser visual; belum menyatakan bahwa tampilan sudah sesuai sampai scene diuji di desktop dan ponsel.
