@@ -137,3 +137,7 @@ Panel admin kini menerima daftar massal hingga 100 pemain (format kode | nama), 
 - [x] CI TypeScript dan production build untuk commit `700e8c495b25f98f5554e1a8719cbbdfde2a2a73` (run `50763015311`).
 - [ ] Vercel Production deployment READY dan uji visual langsung.
 - [ ] Efek suara sintetis, animasi kemenangan penuh, dan uji visual desktop, ponsel, serta IFP.
+
+
+## Status kerja 21 Desember 2026
+Perbaikan fungsi ulang muat leaderboard sudah dikomit. Fokus aktif diperbarui menjadi: (1) pastikan CI terbaru sukses, (2) uji alur nyata memakai akun admin/pemain yang sudah tersedia, (3) rapikan bug yang ditemukan, lalu (4) siapkan API baca CBT dan sinkronisasi cache yang aman. Integrasi CBT tetap read-only; tidak ada akses langsung browser ke database CBT. Multiplayer dan fitur sosial tetap ditunda sampai game solo, rekam poin, serta keamanan akun terverifikasi.
