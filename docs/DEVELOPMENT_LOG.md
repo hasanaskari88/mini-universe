@@ -667,3 +667,18 @@ Catatan kronologis sesi kerja. Setiap entri mencatat tujuan, perubahan, hasil ve
 
 
 **Hasil lanjutan verifikasi CI — 21 Desember 2026:** GitHub Actions run `50736469305` selesai **success**. Setup Node, install dependencies, TypeScript check, dan production build seluruhnya lulus setelah workflow menyediakan environment placeholder khusus CI. Placeholder hanya untuk build runner; environment Vercel tetap menjadi sumber konfigurasi runtime. Arsip diperbarui dan docs-only tidak lagi memicu CI. Belum ada deployment Vercel untuk kode Racing terbaru.
+
+
+## 21 Desember 2026 — Papan peringkat pemain
+**Tujuan:** mengaktifkan peringkat kelas, sekolah, dan global setelah Grisan Racing menjadi sumber poin pertama.
+
+**Perubahan:**
+- Menambahkan Edge Function `leaderboard` yang memverifikasi JWT dan role `player`, membaca profil/kelas/ledger melalui service role, lalu menghitung total poin.
+- Menambahkan scope Global, Kelas saya, dan Sekolah saya. Peringkat kelas/sekolah hanya menampilkan lingkup milik pemain yang sedang login.
+- Menambahkan halaman `/leaderboard` dengan ringkasan poin dan peringkat pribadi, tab lingkup, serta daftar hingga 100 pemain.
+- Menambahkan portal Papan Peringkat pada Lounge dan CSS responsif.
+- Fungsi dideploy ke Supabase Grisan versi 1 dengan JWT verification aktif.
+
+**Privasi:** respons hanya menampilkan nama tampilan, kelas/sekolah, poin, dan peringkat. UUID, kode pemain, PIN, email internal, dan kunci jawaban tidak dikirim ke browser.
+
+**Verifikasi:** CI untuk commit akhir fitur masih berjalan/menunggu. Pengujian browser menunggu akun pemain nyata; tidak membuat akun uji. Vercel Production tidak diubah dan SSO tetap aktif.
