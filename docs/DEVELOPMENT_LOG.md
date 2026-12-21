@@ -551,3 +551,18 @@ Catatan kronologis sesi kerja. Setiap entri mencatat tujuan, perubahan, hasil ve
 - Vercel Production deployment `dpl_22AQTVbtEBA3LmbVcsDASGVGMAUw` berstatus **READY** pada commit `0fee9f668570211ed8070d9d21b5fe304b9bd46d`.
 - Supabase Edge Function `admin-player-management` versi 3 berstatus ACTIVE dengan `verify_jwt=true`.
 - Belum ada akun uji dibuat. Pengujian daftar pemain, bulk create, cetak kartu, dan login masih memerlukan sesi browser admin.
+
+
+## 21 Desember 2026 — Kelas, PIN sederhana, dan rekam poin
+
+**Kebutuhan:** pengelola meminta kelas untuk tiap pemain, fondasi peringkat kelas/global/sekolah, password siswa yang mudah diingat, serta rekam poin per akun.
+
+**Implementasi:**
+- Migration `20261221003807_add_player_classes_and_points_history` diterapkan ke Supabase.
+- `game_classes` menyimpan nama sekolah + nama kelas; `game_profiles.class_id` menghubungkan pemain ke kelas.
+- Panel admin dapat membuat kelas, menempatkan akun lama, dan membuat batch pemain ke kelas terpilih.
+- Password akun siswa baru/reset berupa PIN acak numerik 8 digit. Password akun admin tidak diubah.
+- `player_point_events` menjadi ledger append-only; pemain hanya dapat membaca riwayatnya sendiri.
+- Profil menampilkan kelas, total poin seluruh riwayat, dan daftar event terakhir.
+
+**Batasan saat ini:** belum ada permainan yang memberi event poin, sehingga total saat ini 0 dan leaderboard belum diaktifkan. Tahap berikutnya adalah game edukatif pertama sebagai sumber poin; peringkat kelas/global/sekolah akan dihitung dari event tersebut.
