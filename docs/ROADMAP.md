@@ -88,3 +88,8 @@ Panel admin kini menerima daftar massal hingga 100 pemain (format kode | nama), 
 - [x] Deploy Edge Functions racing-game v3 dan leaderboard v3 dengan JWT verification.
 - [ ] CI UI terbaru dan uji browser menggunakan akun admin aktif.
 - [ ] Rilis Vercel Production tetap menunggu persetujuan eksplisit.
+
+- [x] CI run `50738464484` sukses untuk UI admin-play (TypeScript check dan production build).
+- [x] Profil admin aktif terverifikasi di database; tidak dibuat akun tambahan dan role tidak diubah.
+- [ ] Deployment Vercel untuk UI admin-play; menunggu persetujuan rilis eksplisit.
+- [ ] Uji end-to-end setelah UI tersedia di deployment menggunakan akun admin yang sudah ada.
