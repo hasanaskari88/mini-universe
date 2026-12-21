@@ -55,3 +55,10 @@ Jika deployment Production gagal, baca build log dan perbaiki sumber pada branch
 - Vercel Production tidak diubah; SSO Protection tetap aktif.
 
 - Status setelah CI: kode lulus build, tetapi belum dinyatakan terdeploy. Vercel Production tidak diubah dan SSO Protection tetap aktif.
+
+
+## Papan peringkat — 21 Desember 2026
+- Supabase Edge Function `leaderboard` dideploy versi 1, ACTIVE, `verify_jwt=true`.
+- Halaman dan portal Lounge telah ditambahkan pada branch main.
+- CI terbaru untuk commit akhir halaman masih menunggu; Vercel Production belum diubah.
+- SSO Protection tetap aktif.
