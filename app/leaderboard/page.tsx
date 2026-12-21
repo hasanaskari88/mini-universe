@@ -60,7 +60,7 @@ export default function LeaderboardPage() {
         <div className="leaderboard-summary">
           <div><small>POIN AKUNMU</small><strong>{result?.myPoints ?? "—"}</strong></div>
           <div><small>PERINGKATMU</small><strong>{result?.myRank ? "#" + result.myRank : "—"}</strong></div>
-          <div><small>PEMAIN DI DAFTAR</small><strong>{result?.totalPlayers ?? "—"}</strong></div>
+          <div><small>PESERTA DI DAFTAR</small><strong>{result?.totalPlayers ?? "—"}</strong></div>
         </div>
         <nav className="leaderboard-tabs" aria-label="Jenis peringkat">
           {(["global", "class", "school"] as Scope[]).map((item) => (
@@ -72,7 +72,7 @@ export default function LeaderboardPage() {
         <section className="leaderboard-card">
           <div className="leaderboard-card-title"><div><span className="eyebrow">RANKING</span><h2>{result?.scopeLabel ?? "Peringkat"}</h2></div><span className="leaderboard-trophy">🏆</span></div>
           {loading ? <p className="leaderboard-empty">Memuat papan peringkat…</p>
-            : authRequired ? <div className="leaderboard-empty"><p>Masuk menggunakan akun pemain untuk melihat peringkat.</p><Link className="leaderboard-primary" href="/login">Masuk sekarang →</Link></div>
+            : authRequired ? <div className="leaderboard-empty"><p>Masuk menggunakan akun pemain atau admin untuk melihat peringkat.</p><Link className="leaderboard-primary" href="/login">Masuk sekarang →</Link></div>
             : error ? <div className="leaderboard-empty" role="alert">{error}<button onClick={() => setScope(scope)}>Coba lagi</button></div>
             : result?.entries.length ? <div className="leaderboard-list">
               {result.entries.map((entry) => (
