@@ -17,7 +17,7 @@ export default function RacingPage() {
   const [finished,setFinished]=useState(false),[finishRun,setFinishRun]=useState(false),[escaped,setEscaped]=useState(false);
   const [points,setPoints]=useState<number|null>(null),[loading,setLoading]=useState(false),[busy,setBusy]=useState(false);
   const [authRequired,setAuthRequired]=useState(false),[error,setError]=useState(""),[lane,setLane]=useState(1);
-  const [started,setStarted]=useState(false),[segmentActive,setSegmentActive]=useState(false),[jumping,setJumping]=useState(false),[sliding,setSliding]=useState(false);
+  const [started,setStarted]=useState(false),[quizOpen,setQuizOpen]=useState(false),[jumping,setJumping]=useState(false),[sliding,setSliding]=useState(false);
   const [lives,setLives]=useState(3),[coins,setCoins]=useState(0),[gameOver,setGameOver]=useState(false),[paused,setPaused]=useState(true);
   const touchStart=useRef<{x:number;y:number}|null>(null),failedRef=useRef(false);
 
@@ -29,17 +29,8 @@ export default function RacingPage() {
     if(invokeError||!data?.attemptId||!data?.question){setError(data?.error||invokeError?.message||"Belum dapat memulai petualangan.");setLoading(false);return;}
     setAttemptId(data.attemptId);setQuestion(data.question as Question);setCorrect(0);setBoost(0);setAnswered(null);setFeedback("");setPendingQuestion(null);
     setFinished(false);setFinishRun(false);setEscaped(false);setPoints(null);setLane(1);setLives(3);setCoins(0);setGameOver(false);
-    setSegmentActive(true);setPaused(false);setStarted(true);failedRef.current=false;setLoading(false);
+    setQuizOpen(false);setFinishRun(false);setPaused(false);setStarted(true);failedRef.current=false;setLoading(false);
   },[grade,supabase]);
-
-  useEffect(()=>{
-    if(!segmentActive)return;
-    const timer=window.setTimeout(()=>{
-      setSegmentActive(false);setPaused(false);
-      if(finishRun){setFinishRun(false);setEscaped(true);}
-    },6500);
-    return()=>window.clearTimeout(timer);
-  },[segmentActive,finishRun]);
 
   useEffect(()=>{
     const down=(e:KeyboardEvent)=>{
@@ -57,7 +48,7 @@ export default function RacingPage() {
   useEffect(()=>{if(!sliding)return;const t=window.setTimeout(()=>setSliding(false),650);return()=>window.clearTimeout(t);},[sliding]);
 
   async function answer(value:number){
-    if(!question||answered!==null||busy||finished||gameOver||segmentActive)return;
+    if(!question||!quizOpen||answered!==null||busy||finished||gameOver)return;
     setBusy(true);setError("");
     const {data,error:invokeError}=await supabase.functions.invoke("racing-game",{body:{action:"answer",attemptId,choice:value,round:question.round}});
     if(invokeError||!data||data.error){setError(data?.error||invokeError?.message||"Jawaban belum berhasil dikirim.");setBusy(false);return;}
@@ -78,11 +69,14 @@ export default function RacingPage() {
     });
   },[attemptId,supabase]);
 
+  const openQuizGate=useCallback(()=>{if(!finished&&!gameOver){setQuizOpen(true);setPaused(true);}},[finished,gameOver]);
+  const finishRace=useCallback(()=>{setFinishRun(false);setEscaped(true);setPaused(true);},[]);
   function nextSegment(){
     if(gameOver)return;
-    if(finished){setFinishRun(true);setSegmentActive(true);setPaused(false);return;}
+    setQuizOpen(false);
+    if(finished){setFinishRun(true);setPaused(false);return;}
     if(pendingQuestion){setQuestion(pendingQuestion);setPendingQuestion(null);setAnswered(null);setFeedback("");}
-    setSegmentActive(true);setPaused(false);
+    setPaused(false);
   }
   function handleTouchEnd(event:TouchEvent<HTMLDivElement>){
     const start=touchStart.current;touchStart.current=null;if(!start||paused||gameOver)return;
@@ -92,13 +86,13 @@ export default function RacingPage() {
     else if(dy<0)setJumping(true);else setSliding(true);
   }
 
-  return <main className={`racing-page buto-page buto-playing ${started ? "buto-active" : "buto-idle"} ${started && question && !segmentActive && !finished && !gameOver && !escaped ? "buto-quiz-visible" : ""}`}>
+  return <main className={`racing-page buto-page buto-playing ${started ? "buto-active" : "buto-idle"} ${started && quizOpen && question && !finished && !gameOver && !escaped ? "buto-quiz-visible" : ""}`}>
     <Link className="buto-exit" href="/lounge" aria-label="Kembali ke Lounge">← Lounge</Link>
     <header className="racing-header"><Link className="brand" href="/lounge"><span className="brand-mark">✦</span><span>grisan universe<span className="brand-period">.</span></span></Link><Link className="racing-back" href="/lounge">← Kembali ke Lounge</Link></header>
     <section className="racing-wrap buto-wrap">
       <div className="racing-title"><span className="eyebrow">👹 FOREST RUNNER · MATH QUEST</span><h1>DIKEJAR <span>BUTO IJO!</span></h1><p>Hindari rintangan, kumpulkan koin, dan jawab perkalian untuk menjauhkan Buto Ijo!</p></div>
       <div className="buto-scene-touch" onTouchStart={e=>{const t=e.touches[0];touchStart.current={x:t.clientX,y:t.clientY};}} onTouchEnd={handleTouchEnd}>
-        <ThreeRacingScene boost={boost} lane={lane} jumping={jumping} sliding={sliding} paused={paused} stopped={gameOver||escaped} finishGate={finishRun} onHit={loseLife} onCoin={()=>setCoins(v=>v+1)}/>
+        <ThreeRacingScene boost={boost} lane={lane} jumping={jumping} sliding={sliding} paused={paused} stopped={gameOver||escaped} finishGate={finishRun} onHit={loseLife} onCoin={()=>setCoins(v=>v+1)} onQuizGate={openQuizGate} onFinish={finishRace}/>
       </div>
       <div className="race-hud buto-hud">
         <div className="race-stat"><small>POS KUIS</small><strong>{question?question.round:0}/5</strong></div>
@@ -113,9 +107,8 @@ export default function RacingPage() {
         :!started?<div className="race-finish-panel buto-start-panel"><span className="finish-trophy">👹</span><h2>Siap dikejar Buto Ijo?</h2><p>Pilih kelas untuk memulai petualangan berhitung.</p><div className="grade-picker" role="group" aria-label="Pilih kelas">{[3,4,5,6].map(value=><button key={value} className={grade===value?"selected":""} onClick={()=>setGrade(value)}>Kelas {value}</button>)}</div><div className="grade-hint">{grade===3?"Perkalian & pembagian dasar":grade===4?"Operasi bilangan 1–10":grade===5?"Operasi bilangan sampai 12":"Operasi bilangan sampai 15"}</div><button className="race-primary" onClick={()=>void startRace()}>MULAI LARI! →</button>{error?<p role="alert" className="race-instruction">{error}</p>:null}</div>
         :gameOver?<div className="race-finish-panel"><span className="finish-trophy">🌿</span><h2>WAKTU ISTIRAHAT!</h2><p>Buto Ijo berhasil menyusul. Coba lagi dan perhatikan rintangannya.</p><p className="race-final-score">{correct}/5 benar · {coins} koin terkumpul</p><button className="race-primary" onClick={()=>{setStarted(false);setQuestion(null);setError("");}}>COBA LAGI ↻</button></div>
         :escaped?<div className="race-finish-panel"><span className="finish-trophy">🏆</span><h2>BERHASIL LOLOS DARI BUTO IJO!</h2><p className="race-final-score">{correct} dari 5 jawaban benar · Nilai {correct*20}/100</p><p className="race-final-score">+{points??0} POIN</p><p>{coins} koin terkumpul. Poin akun sudah dicatat.</p><button className="race-primary" onClick={()=>{setStarted(false);setQuestion(null);setError("");}}>Main lagi ↻</button></div>
-        :segmentActive?<div className="race-finish-panel buto-running-panel"><span className="finish-trophy">{finishRun?"🏁":"🏃"}</span><h2>{finishRun?"MENUJU GARIS FINISH!":"TERUS BERLARI!"}</h2><p>Geser kiri/kanan untuk pindah lajur. Geser ke atas untuk melompat, ke bawah untuk merunduk.</p><div className="runner-controls"><button onClick={()=>setLane(v=>Math.max(0,v-1))} aria-label="Lajur kiri">←</button><button onClick={()=>setJumping(true)} aria-label="Melompat">⬆ LOMPAT</button><button onClick={()=>setSliding(true)} aria-label="Merunduk">⬇ MERUNDUK</button><button onClick={()=>setLane(v=>Math.min(2,v+1))} aria-label="Lajur kanan">→</button></div></div>
         :finished?<div className="race-finish-panel"><span className="finish-trophy">🏁</span><h2>GERBANG FINISH SUDAH DEKAT!</h2><p>{correct}/5 jawaban benar · Nilai {correct*20}/100</p><p>Hadapi lintasan terakhir untuk menyelesaikan petualangan.</p><button className="race-primary" onClick={nextSegment}>LARI KE GARIS FINISH →</button></div>
-        :question?<><div className="race-question-top"><span>⭐ POS KUIS {question.round}/5</span><small>Berhitung · Kelas {grade}</small></div><h2>{question.prompt}</h2><p className="race-instruction">Jawab tepat untuk menambah BOOST dan menjauh dari Buto Ijo!</p>
+        :quizOpen&&question?<><div className="race-question-top"><span>⭐ POS KUIS {question.round}/5</span><small>Berhitung · Kelas {grade}</small></div><h2>{question.prompt}</h2><p className="race-instruction">Jawab tepat untuk menambah BOOST dan menjauh dari Buto Ijo!</p>
           <div className="race-choices">{question.choices.map((choice,index)=><button key={question.round+"-"+choice} onClick={()=>void answer(choice)} disabled={answered!==null||busy} className={answered!==null&&choice===answered?(feedback.startsWith("Benar")?"is-right":"is-wrong"):""}><span>{String.fromCharCode(65+index)}</span>{choice}{answered===choice?(feedback.startsWith("Benar")?" ✓":" ✕"):""}</button>)}</div>
           {busy?<p className="race-instruction">Memeriksa jawaban…</p>:null}
           {feedback?<div className={feedback.startsWith("Benar")?"race-feedback good":"race-feedback"} role="status"><p>{feedback}</p>{pendingQuestion?<button className="race-primary" onClick={nextSegment}>Lanjut berlari →</button>:finished?<button className="race-primary" onClick={nextSegment}>Menuju garis finish →</button>:null}</div>:null}
