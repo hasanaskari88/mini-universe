@@ -54,3 +54,11 @@ Lihat Arsip Induk, Keputusan, dan Deployment untuk konteks lengkap.
 - [x] Perbaikan ekstraksi token Bearer pada Edge Function dan penambahan input massal hingga 100 akun per proses.
 - [x] Daftar pemain mendapat pencarian; kartu login dapat dicetak sekaligus dan disalin.
 - [ ] Uji cetak massal kartu login pada lembar A4 dan verifikasi password hasil kartu dapat dipakai login.
+
+
+## Pembaruan kelas dan rekam poin — 21 Desember 2026
+- [x] Migration kelas dan ledger poin diterapkan; RLS aktif pada kedua tabel.
+- [x] Edge Function admin versi 4 aktif dengan pengelolaan kelas, penempatan akun, PIN 8 digit, dan batch kelas.
+- [x] Profil menampilkan kelas dan total/riwayat poin pribadi.
+- [ ] Uji browser pembuatan kelas dan akun kelas baru, pemindahan kelas, serta cetak kartu PIN.
+- [ ] Game pertama belum menghasilkan poin; leaderboard belum tersedia sampai event poin nyata tercatat.
