@@ -46,8 +46,10 @@ export default function ThreeRacingScene({chase=0,boost=0,lane=1,jumping=false,s
     const ogreLegs:THREE.Mesh[]=[];for(const x of [-.38,.38]){const leg=new THREE.Mesh(new THREE.CapsuleGeometry(.2,.48,3,7),darkGreen);leg.position.set(x,.28,0);ogre.add(leg);ogreLegs.push(leg);}
     type Obstacle={group:THREE.Group;lane:number;kind:"jump"|"slide";hit:boolean};const obstacles:Obstacle[]=[];
     function addObstacle(item:Obstacle){item.group.clear();if(item.kind==="jump"){const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(.62,0),stone);rock.position.y=.25;item.group.add(rock);const shrub=new THREE.Mesh(new THREE.DodecahedronGeometry(.4,0),leafA);shrub.position.set(.3,.3,0);item.group.add(shrub);}else{const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.12,.16,2.3,7),wood);trunk.position.y=1.8;item.group.add(trunk);const branch=new THREE.Mesh(new THREE.BoxGeometry(1.8,.18,.2),leafB);branch.position.y=2.5;item.group.add(branch);}}
-    for(let i=0;i<6;i++){const item:Obstacle={group:new THREE.Group(),lane:i%3,kind:i%2===0?"jump":"slide",hit:false};item.group.position.set((item.lane-1)*2.5,-.15,-10-i*7);addObstacle(item);scene.add(item.group);obstacles.push(item);}
-    const coins:THREE.Group[]=[];for(let i=0;i<12;i++){const coin=new THREE.Group();const disk=new THREE.Mesh(new THREE.CylinderGeometry(.34,.34,.1,16),gold);disk.rotation.x=Math.PI/2;coin.add(disk);const star=new THREE.Mesh(new THREE.OctahedronGeometry(.16,0),mat("#fff4a7",.25));star.position.z=.08;coin.add(star);coin.position.set((i%3-1)*2.5,.75,-7-i*4.3);scene.add(coin);coins.push(coin);}
+    // Rintangan ditempatkan dalam barisan yang terukur, satu lajur terhalang
+    // setiap baris. Jarak cukup untuk membaca pola dan menghindar.
+    for(let i=0;i<6;i++){const item:Obstacle={group:new THREE.Group(),lane:(i*2+1)%3,kind:i%2===0?"jump":"slide",hit:false};item.group.position.set((item.lane-1)*2.5,-.15,-24-i*19);addObstacle(item);scene.add(item.group);obstacles.push(item);}
+    const coins:THREE.Group[]=[];for(let i=0;i<15;i++){const coin=new THREE.Group();const disk=new THREE.Mesh(new THREE.CylinderGeometry(.34,.34,.1,16),gold);disk.rotation.x=Math.PI/2;coin.add(disk);const star=new THREE.Mesh(new THREE.OctahedronGeometry(.16,0),mat("#fff4a7",.25));star.position.z=.08;coin.add(star);const row=Math.floor(i/3),step=i%3;const coinLane=(row+1)%3;coin.position.set((coinLane-1)*2.5,.82,-12-row*19-step*2.8);scene.add(coin);coins.push(coin);}
     const quizGates:{group:THREE.Group;round:number;triggered:boolean}[]=[];
     for(let round=1;round<=5;round++){
       const gate=new THREE.Group();
@@ -76,13 +78,20 @@ export default function ThreeRacingScene({chase=0,boost=0,lane=1,jumping=false,s
         roadMarks.forEach(mark=>{mark.position.z+=dt*speed;if(mark.position.z>4)mark.position.z=-88;});trees.forEach(tree=>{tree.position.z+=dt*speed*.75;if(tree.position.z>8)tree.position.z=-31;});
         obstacles.forEach(item=>{
           item.group.position.z+=dt*speed;
-          if(!item.hit&&item.group.position.z>-.1&&item.group.position.z<1.15&&Math.abs(currentX-(item.lane-1)*2.5)<.95){
+          if(!item.hit&&Math.abs(item.group.position.z-runner.position.z)<1.55&&Math.abs(currentX-(item.lane-1)*2.5)<1.12){
             const avoided=item.kind==="jump"?jumpRef.current:item.kind==="slide"?slideRef.current:false;
             if(!avoided&&performance.now()>invulnerableUntil){item.hit=true;invulnerableUntil=performance.now()+1250;hitRef.current?.();}
           }
-          if(item.group.position.z>5){item.group.position.z=-38-Math.random()*10;item.lane=Math.floor(Math.random()*3);item.hit=false;item.group.position.x=(item.lane-1)*2.5;}
+          if(item.group.position.z>5){
+            const farthest=Math.min(...obstacles.map(other=>other.group.position.z));
+            item.group.position.z=farthest-19;
+            const sequence=Math.round(Math.abs(item.group.position.z)/19);
+            item.lane=(sequence*2+1)%3;
+            item.kind=sequence%2===0?"jump":"slide";
+            item.hit=false;item.group.position.x=(item.lane-1)*2.5;addObstacle(item);
+          }
         });
-        coins.forEach(coin=>{coin.position.z+=dt*speed;coin.rotation.y+=dt*2.8;if(coin.position.z>-.1&&coin.position.z<1.1&&Math.abs(currentX-coin.position.x)<.95){coin.position.z=-42-Math.random()*10;coinRef.current?.();}if(coin.position.z>5)coin.position.z=-42-Math.random()*10;});
+        coins.forEach(coin=>{coin.position.z+=dt*speed;coin.rotation.y+=dt*2.8;if(Math.abs(coin.position.z-runner.position.z)<1.75&&Math.abs(currentX-coin.position.x)<1.35){const farthest=Math.min(...coins.map(other=>other.position.z));coin.position.z=farthest-2.8;coinRef.current?.();}if(coin.position.z>5){const farthest=Math.min(...coins.map(other=>other.position.z));coin.position.z=farthest-2.8;}});
         quizGates.forEach(gate=>{
           if(gate.triggered)return;
           gate.group.position.z+=dt*speed;
