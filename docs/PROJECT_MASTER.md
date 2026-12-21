@@ -218,3 +218,8 @@ Penyebab daftar pemain gagal dimuat telah ditemukan pada ekstraksi header Bearer
 - Panel admin versi terbaru membuat kelas, menempatkan akun lama, dan membuat batch pemain pada kelas pilihan. PIN akun siswa 8 digit numerik; kredensial admin tidak diubah.
 - Profil pemain menampilkan kelas, total poin dari seluruh event, dan riwayat poin pribadi.
 - Peringkat kelas/global/sekolah direncanakan dari ledger yang sama setelah game pertama mulai mencatat poin. Belum ada event poin, jadi leaderboard belum diaktifkan.
+
+
+Verifikasi rilis kelas/poin: Supabase migrations `20261221003807` dan `20261221004045` diterapkan; Edge Function admin v4 ACTIVE; tipe database TypeScript disinkronkan; Vercel Production deployment `dpl_24HaJ2g6ck2D5tApoGeQLrhGvvxw` READY. Build melewati TypeScript dan kompilasi Next.js. GitHub Actions untuk commit terkait dibatalkan karena commit berikutnya masuk saat workflow berjalan.
+
+Arsip desain poin dan peringkat: [SCORING_AND_LEADERBOARD.md](SCORING_AND_LEADERBOARD.md).
