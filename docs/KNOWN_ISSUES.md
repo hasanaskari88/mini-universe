@@ -77,3 +77,14 @@ Lihat Arsip Induk, Keputusan, dan Deployment untuk konteks lengkap.
 - [ ] Integrasikan event poin ke ledger dengan idempotency dan audit.
 - [ ] Tentukan API baca CBT aman; game saat ini belum menggunakan soal CBT.
 - [ ] Scene Lounge masih ilustrasi CSS 3D-style, bukan multiplayer 3D WebGL; avatar dan pemain online belum tersinkron.
+
+
+## Server-side Racing — 21 Desember 2026
+- [x] Pembuatan soal dan pemeriksaan jawaban dipindah ke Edge Function.
+- [x] Attempt disimpan di tabel privat dan tidak dapat diakses browser.
+- [x] Reward permainan ditulis ke ledger dengan idempotency key.
+- [ ] Jalankan CI terbaru untuk seluruh perubahan server-side.
+- [ ] Uji dengan akun pemain yang sudah ada dan konfirmasi event poin tersimpan.
+- [ ] Leaderboard kelas/global belum tersedia.
+- [ ] Multiplayer dan WebGL 3D belum tersedia.
+- [ ] Integrasi bank soal CBT masih menunggu API read-only aman.
