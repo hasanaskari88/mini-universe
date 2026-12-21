@@ -685,3 +685,16 @@ Catatan kronologis sesi kerja. Setiap entri mencatat tujuan, perubahan, hasil ve
 
 
 **Verifikasi papan peringkat — 21 Desember 2026:** GitHub Actions run `50736870155` selesai **success** pada commit kode terakhir `dafe78a2dd7e8b955107a4acb0b92dd831383638`; TypeScript check dan production build lulus. Edge Function `leaderboard` diperbarui ke versi 2 ACTIVE dengan `verify_jwt=true`. Peringkat menghitung posisi akun dari seluruh pemain dalam scope, sementara UI menampilkan hingga 100 entri. Pengujian browser masih menunggu akun pemain nyata. Tidak ada deployment Vercel baru.
+
+
+## 21 Desember 2026 — Admin dapat mencoba Racing
+**Permintaan:** pengelola ingin menguji game menggunakan akun admin yang sudah login, tanpa harus berganti akun pemain.
+
+**Implementasi:**
+- `racing-game` mengizinkan role `player` dan `admin` setelah JWT valid dan role diverifikasi dari database.
+- `leaderboard` mengizinkan admin/player dan mengambil kedua role ke daftar peserta ranking.
+- Attempt Racing dan poin admin tetap terikat pada user ID admin yang sedang login; tidak ada impersonasi atau penulisan ke profil pemain lain.
+- Copy pada Racing dan Leaderboard disesuaikan agar tidak mengasumsikan hanya pemain yang dapat bermain.
+- Edge Functions dideploy: `racing-game` v3 ACTIVE dan `leaderboard` v3 ACTIVE, `verify_jwt=true`.
+
+**Verifikasi:** deployment Edge Functions sukses. CI untuk perubahan UI/TypeScript masih perlu diperiksa. Belum ada deployment Vercel baru; SSO tetap aktif.
