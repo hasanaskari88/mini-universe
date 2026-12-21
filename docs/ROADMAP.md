@@ -93,3 +93,12 @@ Panel admin kini menerima daftar massal hingga 100 pemain (format kode | nama), 
 - [x] Profil admin aktif terverifikasi di database; tidak dibuat akun tambahan dan role tidak diubah.
 - [ ] Deployment Vercel untuk UI admin-play; menunggu persetujuan rilis eksplisit.
 - [ ] Uji end-to-end setelah UI tersedia di deployment menggunakan akun admin yang sudah ada.
+
+
+## Peringkat sesuai tipe permainan — 21 Desember 2026
+- [x] Pisahkan Total Poin lintas game dan papan khusus Grisan Racing.
+- [x] Urutkan Racing berdasarkan akurasi, BOOST dari kecepatan menjawab, lalu waktu total.
+- [x] Tampilkan jumlah benar dan durasi pada papan Racing.
+- [ ] Uji leaderboard dengan akun admin/pemain yang sudah tersedia tanpa membuat akun uji.
+- [ ] Tambahkan Time Attack setelah mode permainan dan sumber waktu terbaik tersedia.
+- [ ] Tambahkan Point Battle setelah mode dan aturan poinnya tersedia.
