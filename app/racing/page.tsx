@@ -35,7 +35,7 @@ export default function RacingPage() {
   useEffect(()=>{
     if(!segmentActive)return;
     const timer=window.setTimeout(()=>{
-      setSegmentActive(false);setPaused(true);
+      setSegmentActive(false);setPaused(false);
       if(finishRun){setFinishRun(false);setEscaped(true);}
     },6500);
     return()=>window.clearTimeout(timer);
