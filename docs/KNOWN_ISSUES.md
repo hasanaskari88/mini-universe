@@ -112,3 +112,8 @@ Lihat Arsip Induk, Keputusan, dan Deployment untuk konteks lengkap.
 - [ ] Deployment Vercel untuk commit kode Racing terbaru masih belum dilakukan; perlu persetujuan rilis eksplisit dan pemeriksaan deployment.
 
 - [ ] Papan peringkat sudah diimplementasikan dan Edge Function aktif v1; CI terbaru masih menunggu, uji browser memerlukan akun pemain nyata.
+
+- [x] CI leaderboard: run `50736870155` sukses (TypeScript check + production build).
+- [x] Edge Function `leaderboard` versi 2 ACTIVE, `verify_jwt=true`.
+- [ ] Uji halaman `/leaderboard` dengan akun pemain nyata; belum ada akun uji dibuat.
+- [ ] Vercel Production belum diperbarui untuk commit fitur leaderboard; SSO tetap aktif.
