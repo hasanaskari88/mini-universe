@@ -37,3 +37,15 @@ Panel admin kini menerima daftar massal hingga 100 pemain (format kode | nama), 
 - [ ] Setelah alur server aman, aktifkan riwayat poin/peringkat.
 - [ ] Integrasikan soal CBT setelah API baca khusus tersedia; jangan akses tabel CBT langsung dari browser.
 - [ ] Multiplayer realtime dan scene 3D WebGL/Three.js tetap tahap lanjutan setelah game solo stabil.
+
+
+## Pembaruan 21 Desember 2026 — Server-side Racing
+- [x] Simpan attempt Racing pada tabel privat dengan akses service-role saja.
+- [x] Pindahkan pembuatan soal dan validasi jawaban ke Edge Function.
+- [x] Catat reward ke ledger poin dengan idempotency key.
+- [x] Hubungkan halaman Racing dengan login pemain.
+- [ ] Luluskan CI terbaru untuk perubahan server-side.
+- [ ] Uji satu alur permainan menggunakan akun pemain yang sudah ada (tanpa membuat akun uji).
+- [ ] Bangun halaman leaderboard kelas/global berdasarkan ledger.
+- [ ] Multiplayer realtime dan scene 3D WebGL tetap tahap berikutnya.
+- [ ] Integrasi soal CBT setelah endpoint baca aman tersedia.
