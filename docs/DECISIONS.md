@@ -89,3 +89,11 @@ Lihat [Arsip Induk](PROJECT_MASTER.md) untuk ringkasan dan indeks dokumentasi.
 **Keputusan:** Pemain memasukkan kode pemain dan password. Server mengubah kode tersebut menjadi identifier Auth internal deterministik `<kode>@players.grisan.invalid`, lalu menggunakan Supabase Auth untuk memverifikasi password dan mengelola sesi. Kolom `game_profiles.username` menjadi kode pemain. Pendaftaran mandiri tidak disediakan; akun dibuat oleh pengelola.
 **Alasan:** Supabase Auth password sign-in mendukung email atau nomor telepon, bukan username khusus. Identifier internal memungkinkan pengalaman kode pemain tanpa mengumpulkan email pribadi siswa, sementara password tetap ditangani Supabase Auth.
 **Batasan:** identifier internal tidak menerima email; akun harus diprovisikan/ditandai confirmed oleh pengelola. Panel provisioning, reset password, dan uji akun nyata belum tersedia. Jangan menganggap UI login sudah membuktikan alur akun siap produksi.
+
+
+## ADR-018 — Three.js untuk scene 3D Grisan Universe
+**Status:** Disetujui dan mulai diimplementasikan, 21 Desember 2026.
+**Keputusan:** Gunakan Three.js/WebGL untuk visual dunia 3D pada Lounge dan Racing. Tahap pertama memakai geometri low-poly yang dibuat langsung di kode; tidak menambahkan model 3D eksternal, physics engine, Rive, atau multiplayer realtime.
+**Alasan:** CSS 3D sebelumnya hanya ilusi perspektif dan belum memberikan pengalaman dunia 3D yang diminta. Three.js menyediakan scene, kamera, material, dan animasi 3D sungguhan dengan kendali atas kompleksitas aset.
+**Batasan performa:** Batasi pixel ratio, nonaktifkan shadow map, gunakan geometri sederhana, hormati `prefers-reduced-motion`, dan tampilkan fallback saat WebGL tidak tersedia. Pertahankan soal, login, validasi jawaban, skor, dan navigasi sebagai UI/layanan yang sudah ada.
+**Tahap:** Scene Lounge dan Racing dasar; multiplayer, model karakter detail, kontrol kamera bebas, serta aset 3D eksternal tetap backlog sampai versi ringan ini lolos uji perangkat.
