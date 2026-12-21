@@ -3,7 +3,7 @@
 
 - Versi: 3.3
 - Diperbarui: 21 Desember 2026
-- Status: panel `/admin` disederhanakan menjadi menu Ringkasan, Peserta, Kelas, dan Kartu PIN; data peserta/kelas ditampilkan sesuai tugas agar tidak menjadi satu formulir panjang. Perubahan UI baru dikomit dan menunggu CI/build serta verifikasi browser.  Edge Function versi 3 ACTIVE; GitHub Actions run `50697188675` lulus (TypeScript + production build), deployment Production `dpl_22AQTVbtEBA3LmbVcsDASGVGMAUw` READY, dan Edge Function versi 3 ACTIVE. Uji browser dan login pemain masih diperlukan. Preview otomatis dinonaktifkan; Vercel SSO tetap aktif.
+- Status: panel `/admin` kini memiliki menu Ringkasan, Peserta, Kelas, dan Kartu PIN. Kode UI dan arsip sudah dikomit; CI untuk commit perbaikan JSX sedang menunggu, sehingga belum dinyatakan lolos build. Uji browser dan login pemain tetap diperlukan. Preview otomatis dinonaktifkan; Vercel SSO tetap aktif.
 - Repository: https://github.com/hasanaskari88/mini-universe
 
 > Dokumen ini adalah sumber rujukan utama proyek. Semua dokumen turunan wajib ditautkan di bagian indeks.
