@@ -869,3 +869,22 @@ CI GitHub Actions run `50775351350` untuk commit avatar 3D `2f5a7e4aa7efbe9c7501
 **Verifikasi:** perubahan tersimpan di branch `main` dalam commit kode `a7685476011b60e313ad42639a8bbf8ae4655fcc`, `8ce18debc474002032a3528a74623bc3ec67f731`, dan `31ec4f36494ab427ddaf18232f4b218aa2ecc9ab`. Pemeriksaan workflow untuk commit terakhir belum mengembalikan run; combined status hanya menampilkan pemeriksaan Vercel gagal karena batas build rate (`build-rate-limit`). TypeScript/build belum dinyatakan lulus. Belum ada verifikasi visual browser.
 
 **Langkah berikutnya:** jalankan TypeScript dan production build melalui CI, perbaiki error jika ada, lalu lanjutkan menyatukan UI pertanyaan Racing menjadi overlay terpusat di atas arena.
+
+## 21 Desember 2026 — Racing game-first dan soal campuran
+
+**Perubahan UI:**
+- /racing sekarang memakai mode fullscreen game dari layar awal. Scene 3D menjadi latar utama; layar mulai, soal, transisi lari, dan hasil tampil sebagai overlay.
+- Header dan teks penjelasan halaman sekolah disembunyikan pada mode game.
+
+**Perubahan server:**
+- Generator racing-game menghasilkan soal perkalian dan pembagian secara acak pada lima ronde.
+- Pembagian selalu menghasilkan bilangan bulat; kunci jawaban tetap di server, validasi opsi dan reward ledger tidak berubah.
+- Supabase Edge Function racing-game berhasil dideploy dan diverifikasi ACTIVE versi 7, verify_jwt=true; isi aktif terkonfirmasi memuat pembagian.
+
+**Verifikasi kode:** GitHub Actions run 50777211870 selesai SUCCESS. TypeScript check dan production build sukses.
+
+**Deployment:** Vercel Production deployment dpl_3ihKgVM5U4rCWQqqgcusT8qZFTcR READY dari commit dbe84a81ca74c60df561e1fe477306686a8136d4 (fullscreen sejak layar awal). CSS lanjutan commit dd4f11be88154aba46b2fc0b1b0cb54b21223d0b dan source server commit 51fb60ab8dde272b657728ba674078bb54097980 belum mendapat deployment Production; pemeriksaan Vercel menunjukkan build-rate-limit. Tidak ada deployment manual.
+
+**Batasan:** pengujian browser/ponsel dan uji end-to-end dengan akun pemain nyata belum dilakukan. SSO Protection tetap aktif. Jangan menyatakan CSS lanjutan atau soal pembagian sudah tersedia di website Production sebelum deployment terbaru READY.
+
+**Langkah berikutnya:** tunggu batas build Vercel pulih, pastikan satu deployment Production dari commit terbaru READY, lalu uji layar awal, lima ronde perkalian/pembagian, hasil, dan pencatatan poin memakai akun yang sudah tersedia.
