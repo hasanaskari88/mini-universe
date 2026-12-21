@@ -389,3 +389,9 @@ Catatan: entri lama yang menyebut CI run `50779342847` masih pending atau menyeb
 - [x] GitHub Actions run `50848290356` SUCCESS untuk commit `bf7b646bfa3357e17c351d9f11d2d2b9e5eb2254` (TypeScript dan production build).
 - [ ] Vercel Production deployment untuk commit `bf7b646` — belum ditemukan saat pemeriksaan; deployment READY terakhir masih pada commit `4aa05f4`.
 - [ ] Uji visual dan permainan langsung di laptop dan HP. CI tidak menggantikan pengujian visual.
+
+
+### Kendala deployment terakhir
+- [x] Penyebab keterlambatan rilis diketahui: Vercel memberi status `Deployment rate limited — retry in 24 hours` pada commit `bf7b646`.
+- [x] Bukan masalah SSO; bukan kegagalan build. GitHub Actions run `50848290356` SUCCESS.
+- [ ] Production perlu mengambil source `bf7b646` setelah batas deployment Vercel pulih. Deployment READY terakhir masih commit `4aa05f4`.
