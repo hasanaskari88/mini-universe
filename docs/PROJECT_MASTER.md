@@ -366,3 +366,7 @@ Perbaikan terbaru pada `/leaderboard` membuat tombol “Coba lagi” benar-benar
 
 ### Verifikasi perbaikan leaderboard — 21 Desember 2026
 GitHub Actions run `50769624582` SUCCESS pada commit `ed56de29d617a5511e1f7c1a7622d8e5a013f476` untuk TypeScript check dan production build. Vercel belum menemukan deployment Production untuk SHA tersebut. Deployment READY terakhir tetap `dpl_Cb8tPzn6UdgukC3X9ET3LaoNR8mB` dari source SHA `229e1527dd2363905a3b8bfb1c60775c656848f8`. SSO aktif; tidak ada deployment manual.
+
+
+## Sinkronisasi kode Racing — 21 Desember 2026
+Audit menemukan sumber `racing-game` pada repository sempat tertinggal dari Edge Function aktif. File GitHub kini disamakan dengan source Edge Function Supabase versi 6 pada commit `c33d3ffea6283869c53ec7fb54ba1a456b87bca1`. Perilaku server aktif yang dikonfirmasi: lima ronde per sesi; tingkat perkalian berdasarkan kelas (kelas 3: 1–5, kelas 4: 1–10, kelas 5: 1–12, kelas 6: 2–15); attempt diberi status `failed` saat pemain kehabisan nyawa. Fungsi tidak perlu dideploy ulang karena perilaku tersebut sudah aktif di Supabase. CI dan uji browser tetap harus diverifikasi. Jangan menyamakan status CI dengan uji end-to-end.
