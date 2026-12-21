@@ -698,3 +698,6 @@ Catatan kronologis sesi kerja. Setiap entri mencatat tujuan, perubahan, hasil ve
 - Edge Functions dideploy: `racing-game` v3 ACTIVE dan `leaderboard` v3 ACTIVE, `verify_jwt=true`.
 
 **Verifikasi:** deployment Edge Functions sukses. CI untuk perubahan UI/TypeScript masih perlu diperiksa. Belum ada deployment Vercel baru; SSO tetap aktif.
+
+
+**Verifikasi akhir admin-play — 21 Desember 2026:** GitHub Actions run `50738464484` selesai success; TypeScript check dan production build lulus. Supabase `racing-game` v3 ACTIVE dan `leaderboard` v3 ACTIVE, keduanya `verify_jwt=true`. Query database memastikan profil admin tersedia dengan role `admin`; belum ada kelas yang ditetapkan. Karena deployment Vercel belum dilakukan, perubahan UI belum tersedia di URL Production. Tidak ada akun baru atau perubahan role.
