@@ -37,19 +37,20 @@ export default function ThreeRacingScene({chase=0,boost=0,lane=1,jumping=false,s
     const legs:THREE.Mesh[]=[];for(const x of [-.19,.19]){const leg=new THREE.Mesh(new THREE.CapsuleGeometry(.13,.5,3,6),pants);leg.position.set(x,.43,0);runner.add(leg);legs.push(leg);}
     const board=new THREE.Group();const deck=new THREE.Mesh(new THREE.BoxGeometry(.9,.12,1.35),mat("#42d8ff",.28));deck.position.y=.12;board.add(deck);const glow=new THREE.PointLight("#54e5ff",1.4,4);glow.position.y=.4;board.add(glow);board.position.y=-.18;runner.add(board);
     const tiger=new THREE.Group();tiger.position.set(0,0,5.3);scene.add(tiger);
-    const tigerFur=mat("#f59e0b"),tigerStripe=mat("#20252d"),tigerBelly=mat("#fff0c5"),tigerPink=mat("#e88b83");
-    const tigerBody=new THREE.Mesh(new THREE.BoxGeometry(1.55,1.15,1.9),tigerFur);tigerBody.position.y=1.05;tiger.add(tigerBody);
-    for(const z of [-.55,0,.55]){const stripe=new THREE.Mesh(new THREE.BoxGeometry(1.6,.16,.22),tigerStripe);stripe.position.set(0,1.58,z);tiger.add(stripe);}
-    const tigerChest=new THREE.Mesh(new THREE.BoxGeometry(1.2,.25,1.5),tigerBelly);tigerChest.position.set(0,.52,0);tiger.add(tigerChest);
-    const tigerHead=new THREE.Mesh(new THREE.BoxGeometry(1.45,1.2,1.2),tigerFur);tigerHead.position.set(0,1.45,-1.25);tiger.add(tigerHead);
-    const tigerSnout=new THREE.Mesh(new THREE.BoxGeometry(.85,.5,.45),tigerBelly);tigerSnout.position.set(0,1.2,-1.85);tiger.add(tigerSnout);
-    const tigerNose=new THREE.Mesh(new THREE.BoxGeometry(.28,.18,.15),mat("#991b1b"));tigerNose.position.set(0,1.38,-2.08);tiger.add(tigerNose);
-    for(const x of [-.48,.48]){const ear=new THREE.Mesh(new THREE.SphereGeometry(.23,8,7),tigerFur);ear.position.set(x,2.08,-1.25);tiger.add(ear);const eye=new THREE.Mesh(new THREE.SphereGeometry(.12,8,7),white);eye.position.set(x*.62,1.58,-1.88);tiger.add(eye);const pupil=new THREE.Mesh(new THREE.SphereGeometry(.055,8,6),black);pupil.position.set(x*.62,1.58,-1.99);tiger.add(pupil);const cheek=new THREE.Mesh(new THREE.SphereGeometry(.25,8,7),tigerBelly);cheek.position.set(x*.68,1.08,-1.78);tiger.add(cheek);}
-    const tigerMouth=new THREE.Mesh(new THREE.BoxGeometry(.38,.09,.08),tigerPink);tigerMouth.position.set(0,.99,-2.03);tiger.add(tigerMouth);
-    const tigerArms:THREE.Mesh[]=[];for(const x of [-.55,.55]){const leg=new THREE.Mesh(new THREE.CapsuleGeometry(.18,.48,3,7),tigerFur);leg.position.set(x,.42,-.58);tiger.add(leg);tigerArms.push(leg);}
-    const tigerLegs:THREE.Mesh[]=[];for(const x of [-.55,.55]){const leg=new THREE.Mesh(new THREE.CapsuleGeometry(.2,.5,3,7),tigerFur);leg.position.set(x,.42,.58);tiger.add(leg);tigerLegs.push(leg);}
-    const tigerTail=new THREE.Mesh(new THREE.CapsuleGeometry(.075,.72,3,6),tigerFur);tigerTail.rotation.x=Math.PI/2;tigerTail.position.set(0,1.22,1.45);tiger.add(tigerTail);
-    const tigerTailTip=new THREE.Mesh(new THREE.SphereGeometry(.12,7,6),tigerStripe);tigerTailTip.position.set(0,1.22,1.9);tiger.add(tigerTailTip);
+    const furMat=mat("#f59e0b"),stripeMat=mat("#1f2937"),bellyMat=mat("#fef3c7");
+    const body=new THREE.Mesh(new THREE.BoxGeometry(1.55,1.15,1.9),furMat);body.position.y=1.05;body.castShadow=true;tiger.add(body);
+    for(let z=-.55;z<=.55;z+=.55){const stripe=new THREE.Mesh(new THREE.BoxGeometry(1.6,.16,.22),stripeMat);stripe.position.set(0,1.58,z);tiger.add(stripe);}
+    const belly=new THREE.Mesh(new THREE.BoxGeometry(1.2,.25,1.5),bellyMat);belly.position.set(0,.52,0);tiger.add(belly);
+    const head=new THREE.Mesh(new THREE.BoxGeometry(1.45,1.2,1.2),furMat);head.position.set(0,1.45,-1.25);head.castShadow=true;tiger.add(head);
+    const snout=new THREE.Mesh(new THREE.BoxGeometry(.85,.5,.45),bellyMat);snout.position.set(0,1.2,-1.85);tiger.add(snout);
+    const nose=new THREE.Mesh(new THREE.BoxGeometry(.28,.18,.15),mat("#991b1b"));nose.position.set(0,1.38,-2.08);tiger.add(nose);
+    for(const x of [-.26,.26]){const fang=new THREE.Mesh(new THREE.ConeGeometry(.09,.36,6),white);fang.rotation.x=Math.PI;fang.position.set(x,.92,-1.95);tiger.add(fang);}
+    const tigerLegs:THREE.Mesh[]=[];
+    for(const x of [-.38,.38]){const eye=new THREE.Mesh(new THREE.SphereGeometry(.16,8,8),white);eye.position.set(x,1.62,-1.82);tiger.add(eye);const pupil=new THREE.Mesh(new THREE.SphereGeometry(.08,6,6),black);pupil.position.set(x,1.62,-1.94);tiger.add(pupil);const brow=new THREE.Mesh(new THREE.BoxGeometry(.38,.1,.12),stripeMat);brow.position.set(x,1.84,-1.86);brow.rotation.z=x<0?-.35:.35;tiger.add(brow);}
+    for(const x of [-.55,.55]){const ear=new THREE.Mesh(new THREE.ConeGeometry(.26,.42,6),furMat);ear.position.set(x,2.2,-1.15);tiger.add(ear);}
+    const tigerTail=new THREE.Mesh(new THREE.CylinderGeometry(.1,.14,1.1,6),furMat);tigerTail.position.set(0,1.4,1.25);tigerTail.rotation.x=.7;tiger.add(tigerTail);
+    const tigerLegGeometry=new THREE.BoxGeometry(.36,.65,.36);
+    for(const [x,y,z] of [[-.5,.32,-.65],[.5,.32,-.65],[-.5,.32,.65],[.5,.32,.65]] as const){const leg=new THREE.Mesh(tigerLegGeometry,furMat);leg.position.set(x,y,z);leg.castShadow=true;tiger.add(leg);tigerLegs.push(leg);}
     type Obstacle={group:THREE.Group;lane:number;kind:"jump"|"bush"|"slide";hit:boolean};const obstacles:Obstacle[]=[];
     function addObstacle(item:Obstacle){
       item.group.clear();
@@ -98,7 +99,7 @@ export default function ThreeRacingScene({chase=0,boost=0,lane=1,jumping=false,s
         const targetX=(laneRef.current-1)*2.5;currentX=THREE.MathUtils.lerp(currentX,targetX,Math.min(1,dt*7));runner.position.x=currentX;
         const speed=18+(boostRef.current>0?9:0);runner.position.y=jumpRef.current?.9:slideRef.current?-.25:(reduced?0:.035+Math.abs(Math.sin(elapsed*11))*.08);runner.scale.y=slideRef.current?.62:1;
         legs.forEach((leg,i)=>{leg.rotation.x=Math.sin(elapsed*17+i*Math.PI)*.65;});arms.forEach((arm,i)=>{arm.rotation.x=Math.sin(elapsed*17+i*Math.PI+Math.PI)*.55;});
-        tiger.position.y=Math.abs(Math.sin(elapsed*10))*.08;tiger.position.x=Math.sin(elapsed*2)*.12;tiger.position.z=THREE.MathUtils.lerp(tiger.position.z,Math.max(2.4,5.3-chaseRef.current*.72),Math.min(1,dt*2.8));tigerArms.forEach((leg,i)=>{leg.rotation.x=Math.sin(elapsed*11+i*Math.PI)*.5;});tigerLegs.forEach((leg,i)=>{leg.rotation.x=Math.sin(elapsed*8+i*Math.PI)*.5;});tigerTail.rotation.z=Math.sin(elapsed*7)*.22;
+        tiger.position.y=Math.abs(Math.sin(elapsed*10))*.08;tiger.position.x=Math.sin(elapsed*2)*.12;tiger.position.z=THREE.MathUtils.lerp(tiger.position.z,Math.max(2.4,5.3-chaseRef.current*.72),Math.min(1,dt*2.8));tigerLegs.forEach((leg,i)=>{leg.rotation.x=Math.sin(elapsed*11+i*Math.PI)*.42;});tigerTail.rotation.y=Math.sin(elapsed*7)*.22;
         board.visible=boostRef.current>0;board.rotation.z=Math.sin(elapsed*9)*.04;stars.forEach((star,i)=>{star.visible=boostRef.current>0;star.position.y=.3+Math.abs(Math.sin(elapsed*6+i))*.8;});
         roadMarks.forEach(mark=>{mark.position.z+=dt*speed;if(mark.position.z>4)mark.position.z=-88;});trees.forEach(tree=>{tree.position.z+=dt*speed*.75;if(tree.position.z>8)tree.position.z=-31;});
         obstacles.forEach(item=>{
