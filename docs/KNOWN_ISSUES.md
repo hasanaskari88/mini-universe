@@ -117,3 +117,6 @@ Lihat Arsip Induk, Keputusan, dan Deployment untuk konteks lengkap.
 - [x] Edge Function `leaderboard` versi 2 ACTIVE, `verify_jwt=true`.
 - [ ] Uji halaman `/leaderboard` dengan akun pemain nyata; belum ada akun uji dibuat.
 - [ ] Vercel Production belum diperbarui untuk commit fitur leaderboard; SSO tetap aktif.
+
+- [ ] Perubahan akses admin bermain sudah diterapkan dan Edge Functions v3 aktif; CI UI serta uji browser admin masih menunggu.
+- [ ] Vercel Production belum diperbarui; SSO tetap aktif.
