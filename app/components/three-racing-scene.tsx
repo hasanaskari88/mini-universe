@@ -94,7 +94,15 @@ export default function ThreeRacingScene({chase=0,boost=0,lane=1,jumping=false,s
         coins.forEach(coin=>{coin.position.z+=dt*speed;coin.rotation.y+=dt*2.8;if(Math.abs(coin.position.z-runner.position.z)<1.75&&Math.abs(currentX-coin.position.x)<1.35){const farthest=Math.min(...coins.map(other=>other.position.z));coin.position.z=farthest-2.8;coinRef.current?.();}if(coin.position.z>5){const farthest=Math.min(...coins.map(other=>other.position.z));coin.position.z=farthest-2.8;}});
         dust.forEach((p,i)=>{p.position.z+=dt*speed*.8;p.position.y=.1+Math.abs(Math.sin(elapsed*5+i))*.4;if(p.position.z>7)p.position.z=4.8-Math.random()*2;});
       }
-      quizGates.forEach(gate=>{\n        if(!gate.triggered){\n          if(!pauseRef.current&&!stopRef.current)gate.group.position.z+=dt*(8.2+boostRef.current/28);\n          if(gate.group.position.z>=-.15){gate.triggered=true;quizGateRef.current?.(gate.round);}\n        }else if(gate.group.visible){\n          gate.group.position.z+=dt*(8.2+boostRef.current/28);\n          if(gate.group.position.z>18)gate.group.visible=false;\n        }\n      });\n      if(finishRef.current&&!gateMoving){finish.visible=true;gateMoving=true;finish.position.z=-18;finishTriggered=false;}
+      quizGates.forEach(gate=>{
+        if(!gate.triggered){
+          if(!pauseRef.current&&!stopRef.current)gate.group.position.z+=dt*(8.2+boostRef.current/28);
+          if(gate.group.position.z>=-.15){gate.triggered=true;quizGateRef.current?.(gate.round);}
+        }else if(gate.group.visible){
+          gate.group.position.z+=dt*(8.2+boostRef.current/28);
+          if(gate.group.position.z>18)gate.group.visible=false;
+        }
+      });\n      if(finishRef.current&&!gateMoving){finish.visible=true;gateMoving=true;finish.position.z=-18;finishTriggered=false;}
       if(gateMoving&&!stopRef.current&&!pauseRef.current){finish.position.z+=dt*(8.2+boostRef.current/28);if(finish.position.z>1){gateMoving=false;finish.visible=false;if(!finishTriggered){finishTriggered=true;finishCallbackRef.current?.();}}}
       renderer.render(scene,camera);
     };
