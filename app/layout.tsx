@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Grisan Universe — Belajar, Bermain, Bertualang",
+  title: "Grisan Universe — Game World",
   description:
-    "Dunia virtual edukatif untuk belajar, menyelesaikan tantangan, dan bermain bersama."
+    "Dunia permainan 3D edukasi: jelajahi Lounge, jawab tantangan, dan mainkan Racing."
 };
 
 export default function RootLayout({
