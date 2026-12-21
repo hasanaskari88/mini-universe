@@ -496,7 +496,7 @@ html:has(.buto-playing), body:has(.buto-playing) { height:100%; overflow:hidden;
 
 /* Compact in-world quiz: keep the racing lane and obstacles visible. */
 .buto-playing.buto-quiz-visible .buto-question-card {
-  position:absolute; z-index:7; top:auto; left:auto; right:18px; bottom:72px;
+  position:absolute; z-index:7; top:88px; left:auto; right:18px; bottom:auto;
   width:min(330px,calc(100% - 36px)); max-height:42dvh; overflow:auto;
   transform:none; margin:0; padding:14px 16px;
   border:1px solid #b8efc9; border-radius:18px;
@@ -524,7 +524,7 @@ html:has(.buto-playing), body:has(.buto-playing) { height:100%; overflow:hidden;
 .buto-playing.buto-quiz-visible .buto-question-card .race-primary { min-height:38px; padding:8px 12px; font-size:.75rem; }
 @media(max-width:650px) {
   .buto-playing.buto-quiz-visible .buto-question-card {
-    right:10px; bottom:58px; width:min(290px,calc(100% - 20px));
+    top:118px; right:10px; bottom:auto; width:min(290px,calc(100% - 20px));
     max-height:34dvh; padding:11px 12px; border-radius:15px;
   }
   .buto-playing.buto-quiz-visible .buto-question-card h2 { margin:7px 0; font-size:1.08rem; }
