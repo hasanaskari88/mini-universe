@@ -306,3 +306,19 @@ Ringkasan perubahan proyek yang terlihat oleh pengembang/pengguna. Detail teknis
 - Soal matematika lokal bukan bank soal CBT; integrasi CBT tetap menunggu endpoint baca khusus yang aman.
 ### Verification
 - CI untuk commit fitur ini menunggu.
+
+
+## [0.11.0-server-racing] — 21 Desember 2026
+### Added
+- Tabel privat `racing_attempts` untuk status permainan server-side.
+- Edge Function `racing-game` untuk membuat soal, memeriksa jawaban, menghitung boost, dan memberi poin dengan idempotency key.
+### Changed
+- `/racing` sekarang memerlukan login pemain dan menampilkan hasil yang diverifikasi server.
+- Skor akhir dicatat ke `player_point_events`: 10 poin per jawaban benar + bonus kecepatan berdasarkan boost.
+### Security
+- Jawaban benar tidak dikirim ke browser.
+- Tabel attempt tidak dapat dibaca/ditulis oleh anon atau authenticated; service role hanya di Edge Function.
+- Edge Function mewajibkan JWT dan role pemain.
+### Verification
+- CI terbaru untuk perubahan server-side menunggu.
+- Tidak ada deployment Production yang diklaim.
