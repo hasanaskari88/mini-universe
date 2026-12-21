@@ -647,3 +647,6 @@ Catatan kronologis sesi kerja. Setiap entri mencatat tujuan, perubahan, hasil ve
 **Aturan reward:** 10 poin untuk setiap jawaban benar ditambah `floor(boost/10)`; boost bertambah hanya untuk jawaban benar dan bonusnya lebih tinggi jika waktu respons lebih cepat. Tidak ada poin jika semua jawaban salah.
 
 **Batas yang masih ada:** game tetap solo, visual lintasan/lounge tetap CSS 3D-style, leaderboard belum dibuat, dan bank soal CBT belum terhubung. CI untuk commit server-side terbaru harus lulus sebelum dinyatakan siap; deployment Vercel tidak otomatis dijamin karena auto deployment main dinonaktifkan.
+
+
+**Pemeriksaan keamanan tambahan:** Edge Function diperbarui ke v2 untuk menolak pilihan di luar opsi yang diterbitkan. Query verifikasi database memastikan RLS aktif, anon/authenticated tidak memiliki SELECT, dan service_role memiliki SELECT. Security Advisor menampilkan INFO RLS tanpa policy (disengaja karena tabel hanya untuk service role) serta WARN Leaked Password Protection nonaktif; pengaturan Auth tersebut belum diubah.
