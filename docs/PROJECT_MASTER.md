@@ -374,3 +374,9 @@ Audit menemukan sumber `racing-game` pada repository sempat tertinggal dari Edge
 
 ### Status verifikasi dan rilis Racing — 21 Desember 2026
 Vercel Production deployment `dpl_9BDVjpA6KvAC1bGZjbcEdeiLMvK3` READY untuk source commit `c33d3ffea6283869c53ec7fb54ba1a456b87bca1`. GitHub Actions run `50771100110`: TypeScript check dan production build sukses; keseluruhan run masih tertahan pada cleanup runner dan belum berstatus completed. Supabase Edge Function `racing-game` ACTIVE versi 6; repository sudah disamakan dengan source aktif. SSO tetap aktif.
+
+
+### Koreksi pengalaman kuis fullscreen — 21 Desember 2026
+Soal kuis yang sebelumnya berada di bawah scene dinilai tidak wajar untuk runner dan memaksa pemain menggulir halaman. Perbaikan UI sekarang membuat mode bermain fullscreen: scene Three.js menjadi latar utama selebar/ setinggi viewport, HUD berada di atas, dan soal tampil sebagai popup di tengah scene. Layout responsif untuk desktop dan HP. Ini perubahan presentasi saja, tanpa mengubah alur server, autentikasi, attempt, atau ledger poin.
+
+Commit: 8c3c698450ef4a8f3f157b09ddc522ba51552cd7 dan 45c9df20b5ca7330066617efa7c1287413cc53ed. CI run 50772719346 masih QUEUED dan deployment Production belum ditemukan pada saat catatan dibuat. Uji browser masih wajib dilakukan setelah deployment READY; jangan menyatakan perbaikan sudah tayang sebelum verifikasi tersebut selesai.
