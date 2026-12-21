@@ -91,3 +91,6 @@ Jika deployment Production gagal, baca build log dan perbaiki sumber pada branch
 - Deployment Production belum diverifikasi untuk commit Three.js. Sebelumnya Vercel API menolak deployment karena kuota harian; periksa ulang status deployment sebelum menyatakan rilis.
 - Tidak mengubah SSO Protection, environment variables, project setting, atau domain.
 - CI TypeScript/build dan uji browser/perangkat masih menjadi gerbang sebelum menyatakan visual 3D stabil.
+
+
+**Status migrasi Three.js — 21 Desember 2026:** GitHub Actions run `50755270741` sukses (TypeScript check dan production build). Percobaan Vercel Production untuk commit `697692522cc5a2b5ad618bba370ae7c56cfd6012` ditolak HTTP 402 `api-deployments-free-per-day`, dengan batas retry 86400 detik. Deployment build sebelumnya `dpl_G9aSdhEDc4BhQMfoqLCtoCgQMwHU` berstatus ERROR karena kekurangan deklarasi tipe Three.js dan urutan inisialisasi Racing; keduanya telah diperbaiki dan CI terbaru lulus. Belum ada deployment READY untuk kode Three.js; SSO tetap aktif dan tidak ada pengaturan paket/project yang diubah.
