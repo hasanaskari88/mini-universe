@@ -453,3 +453,11 @@ Ringkasan perubahan proyek yang terlihat oleh pengembang/pengguna. Detail teknis
 
 ## Koreksi verifikasi Lounge — 21 Desember 2026
 CI GitHub Actions run `50775351350` untuk commit avatar 3D `2f5a7e4aa7efbe9c7501e70968f29f9bce3433e0` selesai **SUCCESS**; langkah TypeScript check dan production build keduanya lulus. Deployment Production yang saat ini tercatat READY adalah `dpl_72fo1UBzeVbkJfrBAM7th4yQ7eTM`, tetapi source SHA-nya `c65c9af732ed791c3ff6cc7c186e032abf79891c` (versi waiting room Presence sebelum avatar 3D). Belum ada deployment untuk SHA avatar terbaru `2f5a7e4`; karena itu avatar 3D belum boleh dinyatakan tayang. Tidak membuat deployment manual. SSO tetap aktif.
+
+## 21 Desember 2026 — Lounge game-first
+- Menambahkan avatar lokal yang dapat bergerak di pulau Lounge menggunakan keyboard.
+- Menambahkan aktivasi portal balapan berdasarkan kedekatan pemain dan tombol E/ketukan.
+- Menghapus panel daftar pemain dari scene dan menggantinya dengan kontrol gerak sentuh minimal.
+- Mempertahankan Supabase Presence dan indikator jumlah pemain online.
+- Status: kode tersimpan di `main`; CI dan deployment belum terverifikasi. Vercel melaporkan batas build rate.
+
