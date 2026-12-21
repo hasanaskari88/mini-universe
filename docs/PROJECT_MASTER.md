@@ -1,9 +1,9 @@
 # ARSIP INDUK PROYEK MINI UNIVERSE
 ## Educational Multiplayer World
 
-- Versi: 3.2
+- Versi: 3.3
 - Diperbarui: 21 Desember 2026
-- Status: panel `/admin` telah diperbaiki untuk validasi token, mendukung input massal hingga 100 pemain, pencarian, reset password, dan cetak kartu massal A4. Edge Function versi 3 ACTIVE; GitHub Actions run `50697188675` lulus (TypeScript + production build), deployment Production `dpl_22AQTVbtEBA3LmbVcsDASGVGMAUw` READY, dan Edge Function versi 3 ACTIVE. Uji browser dan login pemain masih diperlukan. Preview otomatis dinonaktifkan; Vercel SSO tetap aktif.
+- Status: panel `/admin` disederhanakan menjadi menu Ringkasan, Peserta, Kelas, dan Kartu PIN; data peserta/kelas ditampilkan sesuai tugas agar tidak menjadi satu formulir panjang. Perubahan UI baru dikomit dan menunggu CI/build serta verifikasi browser.  Edge Function versi 3 ACTIVE; GitHub Actions run `50697188675` lulus (TypeScript + production build), deployment Production `dpl_22AQTVbtEBA3LmbVcsDASGVGMAUw` READY, dan Edge Function versi 3 ACTIVE. Uji browser dan login pemain masih diperlukan. Preview otomatis dinonaktifkan; Vercel SSO tetap aktif.
 - Repository: https://github.com/hasanaskari88/mini-universe
 
 > Dokumen ini adalah sumber rujukan utama proyek. Semua dokumen turunan wajib ditautkan di bagian indeks.
@@ -95,7 +95,7 @@ Helper Supabase SSR, halaman login kode pemain, halaman profil, dan migration aw
 
 **Multiplayer:** pemain masuk room → layanan realtime mengelola room dan giliran → event permainan divalidasi → hasil dikirim ke backend → progres/reward disimpan secara konsisten.
 
-## 10. Roadmap
+## 10. Panel pengelola — prinsip UX\nPanel admin memakai empat menu terpisah: Ringkasan (jumlah peserta/kelas dan akses cepat), Peserta (input massal, pencarian, penempatan kelas), Kelas (pembuatan dan daftar kelas), serta Kartu PIN (reset dan cetak ulang). Pengelola tidak perlu melihat semua formulir sekaligus. Fitur lanjutan seperti edit/arsip akun, laporan, pengaturan permainan, dan leaderboard belum dianggap tersedia sebelum implementasi dan pengujian.\n\n## 11. Roadmap
 - Fase 0: perencanaan, audit CBT, arsitektur, keamanan, dokumentasi.
 - Fase 1: repository, Next.js, Supabase terpisah, login kode pemain, akun Auth admin pertama, panel admin dasar, dan profil dengan pengaturan nama/avatar tersedia; uji login browser dan provisioning akun pemain masih berjalan.
 - Fase 2: profil, avatar, XP, level, koin, inventory.
@@ -104,7 +104,7 @@ Helper Supabase SSR, halaman login kode pemain, halaman profil, dan migration aw
 - Fase 5: room realtime, Battle Arena, load test 20–100 pemain.
 - Fase 6: Adventure World, event, leaderboard, sosial, moderasi, mode tambahan.
 
-## 11. Indeks dokumentasi
+## 12. Indeks dokumentasi
 | Dokumen | Tautan | Fungsi |
 |---|---|---|
 | README | [README](../README.md) | Pintu masuk repository |
