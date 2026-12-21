@@ -1007,3 +1007,24 @@ Perubahan kode terakhir: \`519347777636f17505bc26fa2bbc7d5e5323c313\`. GitHub Ac
 - Status check Vercel pada commit `bf7b646bfa3357e17c351d9f11d2d2b9e5eb2254` menyatakan `Deployment rate limited — retry in 24 hours`.
 - Ini batas deployment Vercel, bukan SSO dan bukan kegagalan TypeScript/build. GitHub Actions run `50848290356` tetap SUCCESS.
 - Tidak dilakukan deploy manual berulang agar tidak membuang percobaan. Source terbaru aman tersimpan di `main`; Production saat ini masih commit `4aa05f4` sampai batas Vercel pulih.
+
+
+## 21 Desember 2026 — Audit langsung terhadap game dikejar macan.html
+Referensi: file game dikejar macan.html yang diunggah ke root repository pada commit 318e9ea02b0fc1556080b39ed8feb6cc46b8277b.
+
+Perbedaan yang ditemukan sebelum koreksi: kecepatan scene hanya 8,2 unit/detik (referensi 18), interval gerbang hanya 100 unit (referensi sekitar 216 unit), gerbang yang sudah terpicu masih bergerak saat kuis dijeda (berlawanan dengan state gameState quiz pada HTML), pengejar masih Buto Ijo, gerbang kuis dan finish lebih kecil/sederhana, serta aturan CSS panel kuis menumpuk dan saling menimpa.
+
+Perubahan kode yang dibuat:
+- Mengembalikan kecepatan dasar 18 dan BOOST +9 saat aktif.
+- Mengatur lima gerbang pada jarak awal 82 dan interval 216 unit; gerak gerbang dipindah ke loop dunia aktif sehingga seluruh dunia membeku saat kuis dan bergerak kembali setelah lanjut.
+- Menata ulang jarak rintangan ke 24,3 unit dan mempertahankan zona aman portal; koin tetap berupa kelompok tiga dan didaur ulang pada lajur asal.
+- Mengembalikan macan kartun sebagai pengejar, bukan Buto Ijo.
+- Menyesuaikan lebar jalan, ukuran portal kuis, dan finish gate (spanduk, checker line, palang akhir).
+- Menyatukan aturan akhir CSS Racing: modal kuis di tengah, backdrop gelap, opsi dua kolom desktop/satu kolom ponsel, tombol sentuh besar, kontrol kanan bawah.
+- Kamera mengikuti portrait/normal/ultrawide; generator/validasi soal dan ledger skor server tidak diubah.
+
+Verifikasi:
+- GitHub Actions run #311 (50851960002) SUCCESS pada commit kode c1a33db0a13b4fac821095b1d2c25960dd0e31c1; langkah TypeScript check dan production build selesai SUCCESS.
+- Deployment manual Production untuk commit referensi HTML 318e9ea READY: dpl_HauCd2k2SoBajk17bqKoE7ihYpHX.
+- Deployment source terbaru c1a33db ditolak dengan HTTP 402 api-deployments-free-per-day (lebih dari 100 deployment per hari; retry 24 jam). Ini batas deployment, bukan build failure/SSO.
+- Belum dilakukan uji visual manual di laptop/HP dan uji penuh lima gerbang sampai finish.

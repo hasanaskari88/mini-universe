@@ -452,15 +452,26 @@ Panel kuis hanya ditampilkan saat layar awal, pemuatan, hasil, atau ketika gerba
 
 
 ## Racing — tekanan pengejar dan skor lintasan
-Skor lari bertambah 12 poin per detik saat scene bergerak, 10 poin per koin, dan 200 poin per jawaban benar. Jawaban benar mengurangi tingkat ancaman Buto Ijo dan jawaban salah meningkatkannya; tabrakan juga mendekatkan pengejar sekaligus mengurangi nyawa. Gerak Buto Ijo mengikuti tingkat ancaman secara halus. Semua perubahan ancaman dan skor lari hanya memengaruhi tampilan/gameplay lokal; validasi jawaban dan poin akun tetap ditangani Edge Function.
+Skor lari bertambah 12 poin per detik saat scene bergerak, 10 poin per koin, dan 200 poin per jawaban benar. Jawaban benar mengurangi tingkat ancaman Buto Ijo dan jawaban salah meningkatkannya; tabrakan juga mendekatkan pengejar sekaligus mengurangi nyawa. Gerak macan pengejar mengikuti tingkat ancaman secara halus. Semua perubahan ancaman dan skor lari hanya memengaruhi tampilan/gameplay lokal; validasi jawaban dan poin akun tetap ditangani Edge Function.
 
 
-## Racing — perbaikan kecepatan, lintasan, panel kuis, dan HUD (21 Desember 2026)
-- Kecepatan runner dasar dinaikkan dari 3,2 menjadi 8,2 unit/detik; BOOST menambah kecepatan secara proporsional.
-- Jarak gerbang diperlebar: gerbang pertama berada sekitar 88 unit di depan dan interval berikutnya 100 unit, agar lima ronde tidak muncul terlalu rapat.
-- Jalan, marka, dan latar rumput diperpanjang untuk menopang seluruh lima gerbang; pepohonan didistribusikan lebih jauh sepanjang lintasan.
-- Panel kuis dipindahkan dari tengah ke sisi kanan atas, tanpa backdrop fullscreen. Panel hanya tampil saat gerbang memicu kuis; lintasan tetap terlihat di belakangnya.
-- HUD dibuat lebih kontras, teks diperbesar, setiap statistik diberi bidang terpisah, dan caption dekoratif scene disembunyikan saat bermain.
-- Validasi jawaban, boost, reward, dan rekam poin server tidak diubah.
-- Vercel project grisan-universe: SSO Protection terverifikasi hanya untuk Preview. Production bukan penyebab dua build error yang diperiksa; log menunjukkan Expected unicode escape di app/racing/page.tsx pada commit terdahulu.
-- Pengujian browser visual dan perangkat nyata tetap wajib sebelum menyatakan pengalaman bermain selesai.
+## Racing — penyelarasan dengan referensi HTML Dikejar Macan (21 Desember 2026)
+Referensi sumber disimpan di root repository sebagai game dikejar macan.html. Implementasi tetap memakai Next.js/React dan Edge Function agar akun, generator soal, validasi jawaban, serta catatan skor server tetap aman; yang diselaraskan adalah visual dan ritme gameplay.
+
+- Kecepatan dasar runner 18 unit/detik; BOOST aktif menambah 9 unit/detik, mengikuti nilai pada HTML.
+- Lima gerbang kuis dimulai pada jarak 82 unit dan berjarak 216 unit (sekitar 12 detik pada kecepatan normal).
+- Dunia, termasuk gerbang, berhenti saat modal kuis terbuka. Gerbang tetap terlihat di depan pemain dan baru bergerak lagi setelah pemain menekan lanjut; gerbang tidak berjalan sendiri saat sesi soal dijeda.
+- Rintangan memiliki jarak dasar 24,3 unit (mendekati interval spawn HTML 1,35 detik), satu lajur terhalang per baris, dan zona aman di sekitar gerbang.
+- Koin tersusun dalam kelompok tiga pada satu lajur dan didaur ulang ke jalur lajurnya sendiri; respawn menghindari portal kuis.
+- Jalan utama diperlebar menjadi 9,6 unit. Gerbang kuis memakai pilar/beam/portal lebar seperti referensi.
+- Pengejar dikembalikan menjadi macan kartun. Gerbang finish memiliki spanduk FINISH, garis kotak-kotak, dan palang yang hanya tampil pada akhir permainan.
+- Kamera menyesuaikan rasio layar portrait, normal, dan ultrawide. Panel kuis dipusatkan sebagai modal dengan backdrop; pilihan jawaban dua kolom pada desktop dan satu kolom dengan target sentuh besar pada ponsel. Kontrol gerak berada di kanan bawah.
+- Validasi soal, BOOST/reward, poin akun, dan riwayat attempt tetap ditangani server; tidak diubah oleh penyesuaian visual ini.
+- Uji visual browser/perangkat nyata masih wajib; CI lulus tidak berarti gameplay visual sudah diuji.
+
+
+## Status deployment Racing — 21 Desember 2026
+- Deployment Production manual untuk commit referensi HTML 318e9ea02b0fc1556080b39ed8feb6cc46b8277b berhasil: dpl_HauCd2k2SoBajk17bqKoE7ihYpHX READY. Ini memastikan deployment manual dapat berjalan pada saat percobaan tersebut.
+- Source kode terbaru c1a33db0a13b4fac821095b1d2c25960dd0e31c1 lulus GitHub Actions run #311 (50851960002): TypeScript check dan production build SUCCESS.
+- Percobaan Production untuk source terbaru ditolak Vercel dengan HTTP 402 api-deployments-free-per-day: batas jumlah deployment harian (>100) dan retry 24 jam. Ini berbeda dari kuota build/usage dan bukan SSO.
+- Production saat ini masih menggunakan commit 318e9ea; source terbaru tetap tersimpan di main dan belum tayang. Tidak ada klaim uji visual browser.

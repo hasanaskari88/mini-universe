@@ -395,3 +395,17 @@ Catatan: entri lama yang menyebut CI run `50779342847` masih pending atau menyeb
 - [x] Penyebab keterlambatan rilis diketahui: Vercel memberi status `Deployment rate limited — retry in 24 hours` pada commit `bf7b646`.
 - [x] Bukan masalah SSO; bukan kegagalan build. GitHub Actions run `50848290356` SUCCESS.
 - [ ] Production perlu mengambil source `bf7b646` setelah batas deployment Vercel pulih. Deployment READY terakhir masih commit `4aa05f4`.
+
+
+## Status Racing setelah audit HTML — 21 Desember 2026
+- [x] Menjadikan game dikejar macan.html di root repository sebagai referensi implementasi yang dibaca langsung.
+- [x] Menyamakan kecepatan dasar dengan HTML (18) dan BOOST (+9).
+- [x] Menyamakan jarak gerbang: awal 82 unit, interval 216 unit.
+- [x] Membekukan seluruh dunia dan gerbang ketika modal kuis terbuka; gerbang melanjutkan gerak setelah pemain menekan lanjut.
+- [x] Mengembalikan macan kartun sebagai pengejar dan menyelaraskan ukuran quiz gate serta finish gate.
+- [x] Menyatukan CSS modal desktop/ponsel; panel berada di tengah, backdrop aktif, target sentuh ponsel lebih besar.
+- [x] GitHub Actions run #311 (50851960002) SUCCESS: TypeScript dan production build.
+- [x] Deployment Production manual commit 318e9ea READY (dpl_HauCd2k2SoBajk17bqKoE7ihYpHX).
+- [ ] Deployment source terbaru c1a33db — Vercel mengembalikan HTTP 402 api-deployments-free-per-day (>100 deployment harian; retry 24 jam). Source terbaru sudah ada di main, belum tayang.
+- [ ] Uji visual nyata di laptop/HP dan uji gameplay dari start, lima gerbang, game over, sampai finish.
+- Catatan: pembatasan ini khusus jumlah permintaan deployment harian, bukan bukti bahwa kuota build/usage umum habis dan bukan masalah SSO.

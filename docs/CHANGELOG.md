@@ -524,3 +524,19 @@ CI GitHub Actions run `50775351350` untuk commit avatar 3D `2f5a7e4aa7efbe9c7501
 - GitHub Actions run `50848290356` SUCCESS pada source terbaru `bf7b646`.
 - Vercel menolak deployment commit tersebut karena batas deployment harian (`retry in 24 hours`), bukan karena SSO atau build error.
 - Source tetap tersimpan di branch `main`; Production sementara masih menggunakan commit `4aa05f4`.
+
+
+## [Unreleased] — Dikejar Macan HTML fidelity pass (2026-12-21)
+### Fixed
+- Menyelaraskan kecepatan runner (18) dan BOOST (+9) dengan referensi HTML.
+- Menempatkan lima gerbang pada jarak 82 + interval 216 unit; gerbang berhenti bersama dunia saat kuis terbuka dan bergerak lagi setelah lanjut.
+- Mengembalikan macan kartun sebagai pengejar; menyelaraskan ukuran gerbang kuis dan finish.
+- Finish gate kini memakai spanduk, garis checker, dan palang yang hanya muncul di garis akhir.
+- Rintangan berjarak lebih teratur; kelompok koin tetap berada di jalur lajur masing-masing.
+- CSS panel kuis dikonsolidasikan: modal tengah, backdrop, layout desktop/ponsel, dan kontrol sentuh kanan bawah.
+- Jalan lebih lebar dan kamera menyesuaikan rasio layar.
+### Verification
+- GitHub Actions #311 (50851960002) SUCCESS pada commit c1a33db (TypeScript + production build).
+- Production deployment commit referensi HTML 318e9ea READY (dpl_HauCd2k2SoBajk17bqKoE7ihYpHX).
+- Deployment commit kode terbaru c1a33db mendapat HTTP 402 api-deployments-free-per-day (>100 deployment harian; retry 24 jam). Belum tayang.
+- Uji visual desktop/ponsel dan gameplay penuh belum dilakukan.
