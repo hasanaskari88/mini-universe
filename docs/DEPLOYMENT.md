@@ -182,3 +182,10 @@ Deployment untuk commit `b49eabdb4da3c900157aa4f56ef69dca8f380a93` gagal karena 
 - Build log mengonfirmasi Next.js compile sukses, TypeScript selesai, halaman statis dibuat, dan deployment completed.
 - Status CANCELED pada beberapa deployment sebelumnya bukan error SSO/build; deployment tersebut digantikan oleh commit berikutnya.
 - Belum dilakukan verifikasi visual browser. Jangan menyamakan status READY dengan uji gameplay end-to-end.
+
+
+## Status akses dan deployment terakhir — 21 Desember 2026
+- SSO Protection project diatur ke Preview saja; Production tidak lagi memerlukan login anggota tim Vercel.
+- Deployment Production READY setelah perubahan SSO: dpl_C7ucFraZ8e9Ay5YhdVTxcG95M9CH, source SHA 7da15acc52ae3f82fbacd08fa1b33bafcc63a261.
+- Build log menunjukkan proses Next.js dimulai dan deployment selesai. Build untuk commit kode Racing sebelumnya juga telah sukses (GitHub Actions run 50842753177).
+- Setelah perbaikan tampilan panel kuis pada commit berikutnya, verifikasi ulang CI dan deployment sebelum menyebut versi tersebut live.

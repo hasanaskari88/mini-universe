@@ -445,3 +445,7 @@ Perbaikan: cakupan SSO diubah menjadi Preview saja. Artinya deployment Preview t
 - Project setting setelah perbaikan: ssoProtection.deploymentType = preview.
 - Pengaturan diverifikasi ulang melalui Vercel setelah perubahan.
 - Belum ada uji visual browser atau pengujian login pemain setelah perubahan SSO. Status READY membuktikan build dan deployment berhasil, bukan membuktikan seluruh gameplay sudah benar.
+
+
+## Koreksi tampilan Racing — 21 Desember 2026
+Panel kuis hanya ditampilkan saat layar awal, pemuatan, hasil, atau ketika gerbang kuis benar-benar terpicu. Selama pemain berlari di antara gerbang, seluruh panel beserta backdrop-nya disembunyikan agar lintasan dan rintangan terlihat penuh. Kuis ronde kelima tetap menggunakan panel yang sama untuk feedback sebelum pemain melanjutkan ke garis finish. Deskripsi game menyebut perkalian dan pembagian sesuai sumber soal.

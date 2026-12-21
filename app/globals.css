@@ -497,3 +497,8 @@ html:has(.buto-playing), body:has(.buto-playing) { height:100%; overflow:hidden;
 .buto-playing .buto-controls{position:absolute;z-index:5;left:50%;bottom:14px;transform:translateX(-50%);margin:0;padding:8px;border:1px solid #ffffff70;border-radius:18px;background:#102b1dc9;backdrop-filter:blur(10px)}
 .buto-playing .buto-controls button{color:#fff;background:#256b45;border-color:#ffffff55}
 .buto-playing.buto-quiz-visible .buto-controls{display:none}
+
+
+/* The quiz card exists in the DOM between gates; hide its surface and backdrop while the runner is moving. */
+.buto-playing.buto-active:not(.buto-panel-visible) .buto-question-card{display:none!important}
+.buto-playing.buto-active.buto-panel-visible .buto-question-card{display:block}

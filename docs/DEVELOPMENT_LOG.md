@@ -932,3 +932,11 @@ Perubahan kode terakhir: \`519347777636f17505bc26fa2bbc7d5e5323c313\`. GitHub Ac
 - Beberapa deployment dengan status CANCELED merupakan build yang digantikan commit lebih baru saat push beruntun; jangan dicatat sebagai kegagalan build.
 - Production READY saat pemeriksaan: dpl_4azj9dYWME398FcT5sbf3gjmA8bp, SHA 8c5dcaaef95ef48b9f70478fc432dd338b4277e9.
 - Belum dilakukan uji browser visual atau gameplay end-to-end. Berikutnya uji akses publik dan alur game menggunakan akun pemain yang sudah tersedia; jangan membuat akun baru.
+
+
+## 21 Desember 2026 — Perbaikan panel Racing di antara gerbang
+- Audit ulang setelah diagnosis SSO menemukan bug tampilan terpisah: komponen panel kuis selalu ada di DOM, dan CSS memasang backdrop penuh bahkan ketika isi panel kosong. Ini berpotensi membuat lintasan tertutup saat pemain berlari.
+- Menambahkan state class yang menampilkan panel hanya pada layar awal/pemuatan/hasil dan saat kuis dipicu gerbang. Saat berlari di antara gerbang, panel dan backdrop disembunyikan sepenuhnya.
+- Memastikan kondisi kuis terakhir tetap menampilkan feedback dan tombol untuk melanjutkan ke garis finish.
+- Copy instruksi diperjelas menjadi perkalian dan pembagian.
+- Validasi CI, Production deployment, dan uji visual browser menunggu hasil setelah commit ini.

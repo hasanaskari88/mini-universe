@@ -86,11 +86,11 @@ export default function RacingPage() {
     else if(dy<0)setJumping(true);else setSliding(true);
   }
 
-  return <main className={`racing-page buto-page buto-playing ${started ? "buto-active" : "buto-idle"} ${started && quizOpen && question && !finished && !gameOver && !escaped ? "buto-quiz-visible" : ""}`}>
+  const panelVisible = !started || loading || authRequired || quizOpen || gameOver || escaped || (finished && !finishRun);\n\n  return <main className={`racing-page buto-page buto-playing ${started ? "buto-active" : "buto-idle"} ${panelVisible ? "buto-panel-visible" : ""} ${started && quizOpen && question && !gameOver && !escaped ? "buto-quiz-visible" : ""}`}>
     <Link className="buto-exit" href="/lounge" aria-label="Kembali ke Lounge">← Lounge</Link>
     <header className="racing-header"><Link className="brand" href="/lounge"><span className="brand-mark">✦</span><span>grisan universe<span className="brand-period">.</span></span></Link><Link className="racing-back" href="/lounge">← Kembali ke Lounge</Link></header>
     <section className="racing-wrap buto-wrap">
-      <div className="racing-title"><span className="eyebrow">👹 FOREST RUNNER · MATH QUEST</span><h1>DIKEJAR <span>BUTO IJO!</span></h1><p>Hindari rintangan, kumpulkan koin, dan jawab perkalian untuk menjauhkan Buto Ijo!</p></div>
+      <div className="racing-title"><span className="eyebrow">👹 FOREST RUNNER · MATH QUEST</span><h1>DIKEJAR <span>BUTO IJO!</span></h1><p>Hindari rintangan, kumpulkan koin, dan jawab perkalian serta pembagian untuk menjauhkan Buto Ijo!</p></div>
       <div className="buto-scene-touch" onTouchStart={e=>{const t=e.touches[0];touchStart.current={x:t.clientX,y:t.clientY};}} onTouchEnd={handleTouchEnd}>
         <ThreeRacingScene key={attemptId} boost={boost} lane={lane} jumping={jumping} sliding={sliding} paused={paused} stopped={gameOver||escaped} finishGate={finishRun} onHit={loseLife} onCoin={()=>setCoins(v=>v+1)} onQuizGate={openQuizGate} onFinish={finishRace}/>
       </div>

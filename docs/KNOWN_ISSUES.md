@@ -316,3 +316,11 @@ Catatan: entri lama yang menyebut CI run `50779342847` masih pending atau menyeb
 - [ ] Uji akses publik melalui browser setelah perubahan SSO.
 - [ ] Uji login pemain, mulai racing, lima gerbang, jawaban benar/salah, nyawa, boost, koin, finish, dan pencatatan reward end-to-end.
 - [ ] Uji visual desktop dan ponsel.
+
+
+## Panel kuis saat runner bergerak — 21 Desember 2026
+- [x] Penyebab panel kosong/backdrop masih menutupi lintasan ditemukan: elemen kuis selalu dirender dan CSS memberi panel serta backdrop meskipun belum ada soal aktif.
+- [x] Panel kuis kini hanya terlihat saat layar awal/pemuatan/hasil atau ketika trigger gerbang kuis aktif.
+- [x] Kondisi ronde kelima juga tetap menampilkan feedback dan tombol lanjut sebelum gerbang finish.
+- [ ] CI dan deployment Production untuk commit koreksi panel ini.
+- [ ] Uji visual browser dan alur penuh di perangkat desktop/ponsel.
