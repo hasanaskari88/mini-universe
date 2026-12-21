@@ -2,7 +2,6 @@ import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
 const cors={"Access-Control-Allow-Origin":"*","Access-Control-Allow-Headers":"authorization, x-client-info, apikey, content-type","Access-Control-Allow-Methods":"POST, OPTIONS"};
 const reply=(body:Record<string,unknown>,status=200)=>new Response(JSON.stringify(body),{status,headers:{...cors,"Content-Type":"application/json"}});
-// PIN numerik 8 digit: sederhana untuk anak, tetap memenuhi minimum 8 karakter Supabase.
 const makePassword=()=>String(crypto.getRandomValues(new Uint32Array(1))[0]%100000000).padStart(8,"0");
 const validCode=(v:unknown)=>typeof v==="string"&&/^[a-z0-9_]{3,20}$/.test(v.trim().toLowerCase());
 const validId=(v:unknown)=>typeof v==="string"&&/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(v);
@@ -22,12 +21,12 @@ Deno.serve(async(req:Request)=>{
  let body:Record<string,unknown>;try{body=await req.json()}catch{return reply({error:"Data permintaan tidak valid."},400)}
  if(body.action==="list"){
   const [{data:players,error},{data:events}]=await Promise.all([
-   admin.from("game_profiles").select("username,display_name,avatar_key,created_at,class_id,class:game_classes(name,school_name)").eq("role","player").order("created_at",{ascending:false}),
+   admin.from("game_profiles").select("id,username,display_name,avatar_key,created_at,class_id,class:game_classes(name,school_name)").eq("role","player").order("created_at",{ascending:false}),
    admin.from("player_point_events").select("player_id,points_delta")
   ]);
   if(error)return reply({error:"Daftar pemain gagal dimuat. Silakan muat ulang."},500);
   const totals=new Map<string,number>();for(const event of events??[])totals.set(event.player_id,(totals.get(event.player_id)??0)+event.points_delta);
-  return reply({players:(players??[]).map(p=>({...p,points_total:totals.get(p.username?((p as unknown as {id?:string}).id??""):"")??0}))});
+  return reply({players:(players??[]).map(({id,...p})=>({...p,points_total:totals.get(id)??0}))});
  }
  if(body.action==="list-classes"){
   const {data,error}=await admin.from("game_classes").select("id,school_name,name,created_at").order("school_name").order("name");
@@ -54,8 +53,7 @@ Deno.serve(async(req:Request)=>{
   return reply({ok:true,message:"Kelas pemain berhasil diperbarui."});
  }
  if(body.action==="bulk-create"||body.action==="create"){
-  const rows=body.action==="create"?[{username:body.username,displayName:body.displayName}]:body.players;
-  const classId=body.classId;
+  const rows=body.action==="create"?[{username:body.username,displayName:body.displayName}]:body.players,classId=body.classId;
   if(!Array.isArray(rows)||rows.length<1)return reply({error:"Isi minimal satu pemain."},400);
   if(rows.length>100)return reply({error:"Maksimal 100 pemain untuk sekali proses."},400);
   if(!validId(classId))return reply({error:"Pilih kelas terlebih dahulu sebelum membuat akun."},400);
@@ -82,7 +80,7 @@ Deno.serve(async(req:Request)=>{
   const {data:player,error:findError}=await admin.from("game_profiles").select("id,username,display_name,class:game_classes(name)").eq("username",username).eq("role","player").maybeSingle();
   if(findError||!player)return reply({error:"Pemain tidak ditemukan."},404);
   const password=makePassword(),{error}=await admin.auth.admin.updateUserById(player.id,{password});
-  if(error)return reply({error:"Password belum berhasil diperbarui."},400);
+  if(error)return reply({error:"PIN belum berhasil diperbarui."},400);
   return reply({ok:true,message:"PIN login diatur ulang. Kartu lama tidak berlaku; cetak kartu baru.",credentials:[{username:player.username,displayName:player.display_name,password,className:player.class?.name??"Belum ditentukan"}]});
  }
  return reply({error:"Aksi tidak dikenal."},400);
