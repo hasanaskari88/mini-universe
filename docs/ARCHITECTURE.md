@@ -65,3 +65,12 @@ Lihat [Arsip Induk](PROJECT_MASTER.md), [Panduan Pengembangan](DEVELOPMENT_SETUP
 Route /lounge bergabung ke channel Supabase Realtime Presence bersama. Payload hanya memuat display_name dan avatar_key; ThreeWorldScene menerima daftar tersebut sebagai props dan membuat representasi avatar 3D sederhana. Presence hanya untuk status online, bukan sumber otoritatif skor atau hasil pertandingan. Scene memperbarui avatar ketika pemain bergabung/keluar. Jangan menulis frame gerakan ke PostgreSQL.
 
 Batas saat ini: satu waiting room bersama, tanpa room privat, host/ready/countdown, start serentak, atau sinkronisasi gerakan saat balapan. Tombol mulai masih membuka Racing pada masing-masing klien.
+
+## Alur game-first yang aktif — 21 Desember 2026
+- Route /lounge adalah ruang tunggu 3D fullscreen; avatar lokal digerakkan pada klien, Presence menampilkan pemain online. Posisi avatar lokal belum dikirim ke klien lain.
+- Route /racing menampilkan dunia runner 3D fullscreen dari layar awal sampai hasil. UI mulai, pertanyaan, transisi, dan hasil berupa overlay HTML di atas scene.
+- racing-game Edge Function memilih soal, menyimpan attempt privat, memeriksa jawaban, menghitung boost, dan mencatat reward idempotent ke ledger.
+- Generator v7 membuat soal perkalian atau pembagian bilangan bulat berdasarkan rentang kelas. Kunci jawaban tidak dikirim ke browser.
+- Three.js hanya menangani visual dan animasi; tidak menjadi sumber kebenaran untuk soal, poin, atau hasil.
+
+Batas: belum ada physics multiplayer, sinkronisasi avatar lintas perangkat, atau integrasi langsung ke database CBT sumber. Integrasi CBT tetap harus melalui API read-only server-to-server.
