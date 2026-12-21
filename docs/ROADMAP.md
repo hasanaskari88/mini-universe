@@ -74,3 +74,8 @@ Panel admin kini menerima daftar massal hingga 100 pemain (format kode | nama), 
 - [ ] Luluskan CI terbaru untuk halaman dan styling leaderboard.
 - [ ] Uji tampilan dan data menggunakan akun pemain yang sudah ada.
 - [ ] Tambahkan riwayat hasil balapan dan statistik per game setelah leaderboard stabil.
+
+- [x] GitHub Actions run `50736870155` sukses untuk halaman dan styling leaderboard.
+- [x] Edge Function leaderboard versi 2 aktif dengan JWT verification.
+- [ ] Uji fungsional melalui akun pemain nyata dan verifikasi peringkat kelas/sekolah.
+- [ ] Deployment Vercel Production menunggu persetujuan rilis eksplisit.
