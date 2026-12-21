@@ -435,3 +435,10 @@ Ringkasan perubahan proyek yang terlihat oleh pengembang/pengguna. Detail teknis
 - Menyamakan sumber Edge Function `racing-game` di GitHub dengan versi 6 yang sudah aktif di Supabase: lima soal per sesi, rentang perkalian sesuai kelas 3–6, dan status attempt `failed` saat pemain kehabisan nyawa. Tidak ada deploy ulang fungsi karena versi aktif sudah memuat perilaku tersebut.
 
 - Vercel Production deployment `dpl_9BDVjpA6KvAC1bGZjbcEdeiLMvK3` READY untuk commit sinkronisasi `c33d3ff`. Langkah TypeScript check dan production build pada GitHub Actions run `50771100110` sukses; status workflow keseluruhan masih tertahan pada cleanup runner.
+
+
+## 21 Desember 2026 — Rebuild Lounge
+- Lounge lama berbentuk landing page/kumpulan kartu dihapus dari route utama.
+- Lounge baru berupa fullscreen online waiting room dengan scene 3D, daftar pemain realtime, dan tombol mulai.
+- Avatar dekoratif yang bukan pemain sungguhan dihapus.
+- Uji koneksi Realtime, build, dan deployment masih pending.
