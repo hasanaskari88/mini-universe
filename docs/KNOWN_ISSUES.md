@@ -202,6 +202,8 @@ Lihat Arsip Induk, Keputusan, dan Deployment untuk konteks lengkap.
 - [x] Membandingkan sumber GitHub dengan Edge Function `racing-game` yang aktif di Supabase.
 - [x] Menyamakan file GitHub dengan Edge Function aktif versi 6 (commit `c33d3ffea6283869c53ec7fb54ba1a456b87bca1`).
 - [x] Memastikan aturan server: 5 ronde; kelas 3 = perkalian 1–5, kelas 4 = 1–10, kelas 5 = 1–12, kelas 6 = 2–15; attempt gagal ditandai `failed`.
-- [ ] Verifikasi GitHub Actions untuk commit sinkronisasi.
+- [x] Langkah TypeScript check dan production build pada GitHub Actions run `50771100110` selesai SUCCESS; runner masih tertahan pada langkah cleanup sehingga status workflow keseluruhan belum selesai.
 - [ ] Uji browser alur mulai, pilih kelas, jawab 5 soal, hasil, dan rekam poin dengan akun yang tersedia.
 - [ ] Uji frame rate dan kontrol di ponsel/desktop.
+
+- [x] Vercel Production deployment `dpl_9BDVjpA6KvAC1bGZjbcEdeiLMvK3` READY pada source commit `c33d3ffea6283869c53ec7fb54ba1a456b87bca1`; SSO tetap aktif.
