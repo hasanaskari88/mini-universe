@@ -183,3 +183,9 @@ CI GitHub Actions run `50775351350` untuk commit avatar 3D `2f5a7e4aa7efbe9c7501
 - [ ] Uji browser desktop dan ponsel dengan akun yang sudah tersedia; tidak membuat akun uji.
 - [ ] Uji alur penuh lima soal, hasil, dan satu kali pencatatan poin.
 - [ ] Sinkronisasi gerak Lounge antarpemain tetap backlog; jangan menambah multiplayer balapan sebelum game solo stabil.
+
+## Pintu masuk Game World — 21 Desember 2026
+- [x] Menghapus landing page berkartu dari route root.
+- [x] Membuka /lounge langsung saat pemain mengakses root.
+- [ ] Menunggu CI ulang untuk perubahan root dan deployment Production setelah batas Vercel pulih.
+- [ ] Uji alur akun belum login → login → Lounge dengan akun pemain yang sudah tersedia.
