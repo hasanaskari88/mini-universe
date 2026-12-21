@@ -295,3 +295,5 @@ CI untuk perbaikan tab admin lulus (TypeScript dan production build), dan Vercel
 - Edge Function `leaderboard` membaca ledger melalui service role setelah memverifikasi JWT dan role pemain.
 - Browser hanya menerima nama tampilan, kelas/sekolah, poin, dan nomor peringkat; tidak menerima UUID, PIN, email, atau data kunci jawaban.
 - Fungsi aktif versi 1 dengan `verify_jwt=true`; uji fungsional masih menunggu akun pemain nyata.
+
+**Verifikasi papan peringkat:** GitHub Actions run `50736870155` sukses (TypeScript dan production build). Supabase Edge Function `leaderboard` versi 2 ACTIVE dengan JWT verification. Belum ada deployment Vercel baru; SSO tetap aktif.
