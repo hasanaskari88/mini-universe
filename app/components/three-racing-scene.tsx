@@ -91,6 +91,8 @@ export default function ThreeRacingScene({ boost = 0 }: { boost?: number }) {
     scene.add(kart);
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    kart.position.set(Math.cos(progress) * 6.82, 0, Math.sin(progress) * 6.82);
+    kart.rotation.y = Math.PI - progress;
     const clock = new THREE.Clock();
     let raf = 0;
     let progress = Math.PI * 0.52;
@@ -109,7 +111,7 @@ export default function ThreeRacingScene({ boost = 0 }: { boost?: number }) {
         progress += delta * (0.24 + power / 150);
         const radius = 6.82;
         kart.position.set(Math.cos(progress) * radius, 0, Math.sin(progress) * radius);
-        kart.rotation.y = -progress + Math.PI / 2;
+        kart.rotation.y = Math.PI - progress;
         wheels.forEach((wheel) => { wheel.rotation.x += delta * (5 + power / 7); });
         kart.position.y = 0.035 + Math.sin(clock.elapsedTime * 8) * 0.025;
         glow.intensity = power > 0 ? 0.5 + power / 18 : 0;
