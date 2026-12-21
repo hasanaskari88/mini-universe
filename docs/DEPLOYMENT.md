@@ -73,3 +73,11 @@ Jika deployment Production gagal, baca build log dan perbaiki sumber pada branch
 - CI UI dan deployment Vercel untuk commit terbaru masih perlu diverifikasi. SSO Protection tidak diubah.
 
 **Verifikasi admin-play:** CI run `50738464484` sukses; fungsi Supabase `racing-game` v3 dan `leaderboard` v3 ACTIVE dengan `verify_jwt=true`. Belum ada deployment Vercel untuk commit UI; SSO tetap aktif.
+
+
+## Rilis admin-play dan leaderboard mode — 21 Desember 2026
+- Persetujuan pengguna untuk deployment Production telah diberikan.
+- Percobaan deployment commit UI sebelumnya ditolak Vercel dengan HTTP 402 `api-deployments-free-per-day`; kuota API deployment harian telah terpakai. Tidak ada perubahan paket, project setting, atau SSO.
+- CLI fallback tidak dapat digunakan karena tidak ada sandbox/session kerja yang aktif; tidak dibuat sandbox baru agar tidak menambah biaya.
+- Kode UI terbaru untuk leaderboard per game telah masuk `main`; Edge Function `leaderboard` versi 4 ACTIVE dengan JWT verification.
+- Deployment Production perlu dicoba kembali setelah batas harian Vercel pulih. SSO Protection tetap aktif untuk semua target.
