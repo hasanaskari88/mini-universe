@@ -975,3 +975,12 @@ Perubahan kode terakhir: \`519347777636f17505bc26fa2bbc7d5e5323c313\`. GitHub Ac
 - Belum mengubah validasi jawaban, sistem BOOST, pencatatan poin server, atau alur lima gerbang.
 
 - Mengganti rintangan cabang horizontal yang terlihat seperti palang dengan hewan hutan kecil bergaya kura-kura/landak, mengikuti contoh HTML. Aksi lompat atau merunduk dapat menghindarinya; tidak ada lagi batang melintang di jalur sebagai rintangan rutin.
+
+
+## 21 Desember 2026 — Perbaikan gerbang dan responsivitas Racing
+- Memisahkan animasi gerbang kuis dari loop gerak dunia utama. Saat pemain mencapai gerbang, gerbang tetap bergerak melewati kamera walaupun permainan dijeda untuk menjawab soal; gerbang tidak lagi tertahan tepat di depan karakter.
+- Kamera Three.js kini menyesuaikan aspect ratio, field of view, dan jarak pandang berdasarkan ukuran area permainan (ponsel portrait, layar normal, dan layar lebar), serta memperbarui proyeksi saat ukuran berubah.
+- Panel soal tidak lagi dipatok di kanan. Pada layar lebar panel berada di tengah bagian atas; pada ponsel panel memakai lebar layar dengan tombol jawaban lebih besar dan jarak sentuh lebih nyaman.
+- Tidak mengubah generator/validasi soal server, BOOST, skor, nyawa, koin, atau alur lima ronde.
+- Referensi teknis kamera/resizing: panduan resmi Three.js Responsive Design (https://threejs.org/manual/pages/responsive.html) dan PerspectiveCamera (https://threejs.org/docs/pages/PerspectiveCamera.html).
+- Status verifikasi: kode sudah dikomit; CI dan deployment Production menunggu. Uji visual nyata di laptop dan HP belum dilakukan, sehingga belum diklaim lulus.
