@@ -461,3 +461,10 @@ CI GitHub Actions run `50775351350` untuk commit avatar 3D `2f5a7e4aa7efbe9c7501
 - Mempertahankan Supabase Presence dan indikator jumlah pemain online.
 - Status: kode tersimpan di `main`; CI dan deployment belum terverifikasi. Vercel melaporkan batas build rate.
 
+## 21 Desember 2026 — Racing game-first
+- Menjadikan Racing fullscreen dari layar mulai hingga hasil; dunia 3D menjadi latar utama dan pertanyaan berada dalam overlay.
+- Mengurangi teks dan navigasi yang memberi kesan website sekolah.
+- Mengganti generator soal server dari perkalian saja menjadi campuran perkalian dan pembagian dengan hasil bilangan bulat.
+- Supabase Edge Function racing-game versi 7 ACTIVE; validasi jawaban, boost, lima ronde, dan pencatatan poin server tetap dipertahankan.
+- GitHub Actions run 50777211870 SUCCESS (TypeScript + production build).
+- Vercel Production dpl_3ihKgVM5U4rCWQqqgcusT8qZFTcR READY untuk commit dbe84a8; CSS dan server source terbaru masih menunggu deployment akibat build rate limit.
