@@ -220,3 +220,7 @@ Lihat Arsip Induk, Keputusan, dan Deployment untuk konteks lengkap.
 
 ## Lounge online waiting room — status verifikasi
 Perubahan UI Lounge telah dikomit dan menggunakan Presence channel bersama. Risiko yang masih harus diuji: konfigurasi Realtime project, status koneksi ketika tab tidur/terputus, nama tampilan ganda, serta keluar/cleanup channel. Jika Presence belum aktif atau channel gagal, halaman saat ini menampilkan daftar kosong; jangan menganggap itu berarti tidak ada pemain. Build/deploy belum terverifikasi.
+
+
+- [x] Menghapus referensi animasi yang masih menunjuk ke avatar placeholder Lounge yang sudah dihapus (commit 6f004833e194edc59b6be38a9a1e53cb53784cf9).
+- [ ] Verifikasi CI ulang dan Presence melalui dua sesi browser.
