@@ -71,3 +71,5 @@ Jika deployment Production gagal, baca build log dan perbaiki sumber pada branch
 - Edge Function `leaderboard` versi 3 ACTIVE, `verify_jwt=true`.
 - Kedua fungsi memverifikasi role admin/player dari profil database.
 - CI UI dan deployment Vercel untuk commit terbaru masih perlu diverifikasi. SSO Protection tidak diubah.
+
+**Verifikasi admin-play:** CI run `50738464484` sukses; fungsi Supabase `racing-game` v3 dan `leaderboard` v3 ACTIVE dengan `verify_jwt=true`. Belum ada deployment Vercel untuk commit UI; SSO tetap aktif.
