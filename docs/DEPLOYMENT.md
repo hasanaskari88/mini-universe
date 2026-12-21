@@ -81,3 +81,6 @@ Jika deployment Production gagal, baca build log dan perbaiki sumber pada branch
 - CLI fallback tidak dapat digunakan karena tidak ada sandbox/session kerja yang aktif; tidak dibuat sandbox baru agar tidak menambah biaya.
 - Kode UI terbaru untuk leaderboard per game telah masuk `main`; Edge Function `leaderboard` versi 4 ACTIVE dengan JWT verification.
 - Deployment Production perlu dicoba kembali setelah batas harian Vercel pulih. SSO Protection tetap aktif untuk semua target.
+
+
+**Pembaruan status rilis — 21 Desember 2026:** GitHub Actions run `50739174474` sukses untuk perubahan leaderboard multi-mode. Edge Function `leaderboard` v4 aktif. Vercel API menolak pembuatan deployment baru karena batas harian `api-deployments-free-per-day` (HTTP 402). Deployment Production READY yang terakhir memakai commit `0a054e1373b25344c0bb98db2a23d16cc7dbe2cd`, sehingga tidak mencakup UI admin-play/leaderboard multi-mode terbaru. Tidak ada deployment baru yang berhasil dibuat; SSO Protection tetap aktif.
