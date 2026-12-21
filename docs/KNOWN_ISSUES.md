@@ -170,3 +170,8 @@ Lihat Arsip Induk, Keputusan, dan Deployment untuk konteks lengkap.
  - Efek audio sintetis dan animasi kemenangan penuh belum tersedia.
  - Uji visual browser/ponsel/IFP dan deployment Production untuk mekanik terbaru masih menunggu CI.
  
+ 
+## Pembaruan 21 Desember 2026
+- Koin dan bonus skor lari adalah skor lokal sesi, bukan poin akun permanen.
+- Efek suara sintetis dan animasi kemenangan belum tersedia.
+- Uji visual browser, ponsel, dan IFP masih menunggu deployment Production dan pengujian manual.

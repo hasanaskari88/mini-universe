@@ -94,3 +94,7 @@ Akun pemain baru dan reset memakai PIN numerik acak 8 digit yang mudah dibacakan
 
 
 Migration tambahan: `supabase/migrations/20261221004045_restrict_class_and_points_to_authenticated.sql` mencabut semua privilege tabel kelas/ledger dari `anon` dan memberi `SELECT` hanya kepada `authenticated`. Pemeriksaan `information_schema.role_table_grants` mengonfirmasi tidak ada grant untuk `anon`; policy RLS membatasi riwayat poin pada pemiliknya.
+
+ 
+## Racing attempts — status tambahan 21 Desember 2026
+Status `racing_attempts.status` kini menerima `active`, `completed`, dan `failed`. Attempt yang gagal karena tiga tabrakan disimpan sebagai `failed`, tidak memperoleh reward, dan tidak dimasukkan ke leaderboard. Migrasi: `20261221084234_allow_failed_racing_attempts.sql`.

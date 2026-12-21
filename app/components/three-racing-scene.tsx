@@ -58,9 +58,9 @@ export default function ThreeRacingScene({boost=0,lane=1,jumping=false,sliding=f
     const observer=new ResizeObserver(resize);observer.observe(mount);
     const animate=()=>{
       raf=requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);elapsed+=dt;
-      if(!pauseRef.current&&!stopRef.current&&!reduced){
+      if(!pauseRef.current&&!stopRef.current){
         const targetX=(laneRef.current-1)*2.5;currentX=THREE.MathUtils.lerp(currentX,targetX,Math.min(1,dt*7));runner.position.x=currentX;
-        const speed=3.2+boostRef.current/22;runner.position.y=jumpRef.current?.9:slideRef.current?-.25:.035+Math.abs(Math.sin(elapsed*11))*.08;runner.scale.y=slideRef.current?.62:1;
+        const speed=3.2+boostRef.current/22;runner.position.y=jumpRef.current?.9:slideRef.current?-.25:(reduced?0:.035+Math.abs(Math.sin(elapsed*11))*.08);runner.scale.y=slideRef.current?.62:1;
         legs.forEach((leg,i)=>{leg.rotation.x=Math.sin(elapsed*12+i*Math.PI)*.65;});arms.forEach((arm,i)=>{arm.rotation.x=Math.sin(elapsed*12+i*Math.PI+Math.PI)*.55;});
         ogre.position.y=Math.abs(Math.sin(elapsed*8))*.08;ogre.position.x=Math.sin(elapsed*2)*.12;ogreArms.forEach((arm,i)=>{arm.rotation.x=Math.sin(elapsed*8+i*Math.PI)*.55;});ogreLegs.forEach((leg,i)=>{leg.rotation.x=Math.sin(elapsed*8+i*Math.PI)*.5;});
         board.visible=boostRef.current>0;board.rotation.z=Math.sin(elapsed*9)*.04;stars.forEach((star,i)=>{star.visible=boostRef.current>0;star.position.y=.3+Math.abs(Math.sin(elapsed*6+i))*.8;});
@@ -71,7 +71,7 @@ export default function ThreeRacingScene({boost=0,lane=1,jumping=false,sliding=f
             const avoided=item.kind==="jump"?jumpRef.current:item.kind==="slide"?slideRef.current:false;
             if(!avoided&&performance.now()>invulnerableUntil){item.hit=true;invulnerableUntil=performance.now()+1250;hitRef.current?.();}
           }
-          if(item.group.position.z>5){item.group.position.z=-38-Math.random()*10;item.lane=Math.floor(Math.random()*3);item.kind=Math.random()>.5?"jump":"slide";item.hit=false;item.group.position.x=(item.lane-1)*2.5;addObstacle(item);}
+          if(item.group.position.z>5){item.group.position.z=-38-Math.random()*10;item.lane=Math.floor(Math.random()*3);item.hit=false;item.group.position.x=(item.lane-1)*2.5;}
         });
         coins.forEach(coin=>{coin.position.z+=dt*speed;coin.rotation.y+=dt*2.8;if(coin.position.z>-.1&&coin.position.z<1.1&&Math.abs(currentX-coin.position.x)<.95){coin.position.z=-42-Math.random()*10;coinRef.current?.();}if(coin.position.z>5)coin.position.z=-42-Math.random()*10;});
         dust.forEach((p,i)=>{p.position.z+=dt*speed*.8;p.position.y=.1+Math.abs(Math.sin(elapsed*5+i))*.4;if(p.position.z>7)p.position.z=4.8-Math.random()*2;});

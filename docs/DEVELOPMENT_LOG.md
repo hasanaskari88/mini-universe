@@ -751,3 +751,13 @@ Catatan kronologis sesi kerja. Setiap entri mencatat tujuan, perubahan, hasil ve
  - Edge Function `racing-game` versi 7 tetap memvalidasi JWT; status gagal tidak masuk leaderboard karena leaderboard hanya menghitung attempt `completed`.
  - Belum ada klaim deployment Production sebelum CI dan Vercel selesai.
  
+ 
+## 21 Desember 2026 — Perbaikan CI dan mekanik runner
+
+- Memperbaiki dua ekspresi kontrol lajur yang kurang tanda kurung; CI sebelumnya menunjukkan TypeScript gagal dan penyebab sudah ditemukan.
+- Menambahkan tiga nyawa, collision rintangan, lompat dan merunduk, kontrol keyboard, tombol sentuh, serta swipe.
+- Menambahkan jeda permainan saat pos kuis agar soal terbaca dan alur lari berlangsung dalam segmen singkat.
+- Menambahkan gerbang finish 3D dan pencatatan status attempt gagal tanpa poin.
+- Menambahkan migrasi status attempt `failed`; status ini tidak termasuk hasil completed di leaderboard.
+- Koin bernilai 10 dan jawaban benar bernilai 200 pada skor lokal sesi. Poin permanen akun tetap dihitung server sesuai aturan reward yang sudah ada.
+- Edge Function `racing-game` versi 6 ACTIVE dengan `verify_jwt=true`. CI untuk commit mekanik terbaru masih diperiksa.
