@@ -921,3 +921,14 @@ Referensi HTML yang baru diberikan pengguna memperjelas alur yang dimaksud: runn
 Implementasi pada \`app/components/three-racing-scene.tsx\` menambahkan lima gerbang 3D dengan trigger berurutan, callback saat gerbang dilewati, trigger gerbang finish, dan callback finish. \`app/racing/page.tsx\` kini membuka kuis berdasarkan trigger gerbang, menjeda scene saat kuis aktif, mempertahankan feedback jawaban pada gerbang terakhir, melanjutkan runner setelah tombol lanjut, serta mereset scene Three.js untuk attempt baru. Kontrol sentuh arah/lompat/merunduk ditampilkan selama berlari dan disembunyikan saat kuis terbuka. CSS overlay kembali ke panel tengah hanya saat mode kuis aktif; tidak ada panel soal selama lintasan berjalan.
 
 Perubahan kode terakhir: \`519347777636f17505bc26fa2bbc7d5e5323c313\`. GitHub Actions untuk commit tersebut masih antre saat catatan dibuat; deployment Production untuk commit tersebut juga masih antre. Deployment READY untuk commit sebelumnya \`226ac623a45563fe9d226f559ef5cf297779a5b8\` bukan bukti bahwa kode terbaru sudah tayang. Belum dilakukan uji browser visual atau end-to-end. Jangan menyatakan implementasi cocok 100% atau sudah teruji sebelum CI, deployment terbaru, dan pengujian browser selesai.
+
+
+## 21 Desember 2026 — Diagnosis akses Vercel dan koreksi SSO
+- Menelusuri deployment dpl_4azj9dYWME398FcT5sbf3gjmA8bp beserta build events, bukan mengasumsikan status gagal karena SSO.
+- Build log menunjukkan Next.js compiled successfully, TypeScript selesai, static generation selesai, dan deployment completed. Deployment berstatus READY.
+- Menemukan SSO Protection project sebelumnya berlaku untuk semua target deployment. Ini menjelaskan mengapa URL Production meminta autentikasi Vercel; bukan penyebab build gagal.
+- Mengubah SSO Protection menjadi Preview, sehingga Preview tetap privat dan Production bisa diakses pemain umum. Login pemain aplikasi tetap aktif.
+- Verifikasi ulang project settings mengonfirmasi ssoProtection.deploymentType=preview.
+- Beberapa deployment dengan status CANCELED merupakan build yang digantikan commit lebih baru saat push beruntun; jangan dicatat sebagai kegagalan build.
+- Production READY saat pemeriksaan: dpl_4azj9dYWME398FcT5sbf3gjmA8bp, SHA 8c5dcaaef95ef48b9f70478fc432dd338b4277e9.
+- Belum dilakukan uji browser visual atau gameplay end-to-end. Berikutnya uji akses publik dan alur game menggunakan akun pemain yang sudah tersedia; jangan membuat akun baru.
