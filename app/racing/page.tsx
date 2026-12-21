@@ -92,7 +92,7 @@ export default function RacingPage() {
     else if(dy<0)setJumping(true);else setSliding(true);
   }
 
-  return <main className={`racing-page buto-page buto-playing ${started ? "buto-active" : "buto-idle"}`}>
+  return <main className={`racing-page buto-page buto-playing ${started ? "buto-active" : "buto-idle"} ${started && question && !segmentActive && !finished && !gameOver && !escaped ? "buto-quiz-visible" : ""}`}>
     <Link className="buto-exit" href="/lounge" aria-label="Kembali ke Lounge">← Lounge</Link>
     <header className="racing-header"><Link className="brand" href="/lounge"><span className="brand-mark">✦</span><span>grisan universe<span className="brand-period">.</span></span></Link><Link className="racing-back" href="/lounge">← Kembali ke Lounge</Link></header>
     <section className="racing-wrap buto-wrap">
