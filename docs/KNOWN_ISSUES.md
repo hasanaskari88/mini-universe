@@ -190,7 +190,7 @@ Lihat Arsip Induk, Keputusan, dan Deployment untuk konteks lengkap.
 
 ## Pemeriksaan terbaru — 21 Desember 2026
 - [x] Memperbaiki tombol “Coba lagi” pada `/leaderboard` agar benar-benar mengulang pemuatan data.
-- [ ] Verifikasi GitHub Actions untuk commit `ed56de29d617a5511e1f7c1a7622d8e5a013f476`.
+- [x] GitHub Actions run `50769624582` sukses untuk commit `ed56de29d617a5511e1f7c1a7622d8e5a013f476` (TypeScript check dan production build).
 - [ ] Uji ulang halaman leaderboard dengan akun yang sudah tersedia; belum membuat akun uji.
 - [ ] Uji visual/performa Three.js pada ponsel dan desktop masih terbuka.
 - [ ] Integrasi bank soal CBT tetap menunggu API baca khusus; aplikasi CBT sumber tidak disentuh.
