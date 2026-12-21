@@ -50,3 +50,12 @@ Account, Avatar, Learning, Game Engine, Battle, Adventure, Rewards, Inventory, S
 Workflow `.github/workflows/ci.yml` menjalankan instalasi dependensi, TypeScript typecheck, dan production build. Status lulus/gagal harus diperiksa di tab Actions; keberadaan file workflow saja bukan bukti build sukses.
 
 Lihat [Arsip Induk](PROJECT_MASTER.md), [Panduan Pengembangan](DEVELOPMENT_SETUP.md), dan [Keputusan](DECISIONS.md).
+
+
+## Rendering 3D
+- `app/components/three-world-scene.tsx` membuat scene Lounge menggunakan Three.js pada sisi klien.
+- `app/components/three-racing-scene.tsx` membuat lintasan dan kart 3D; prop `boost` dari game mengubah kecepatan animasi.
+- Scene hanya menangani presentasi. Soal, timer validasi, jawaban benar, reward, dan leaderboard tetap dikelola UI/server yang sudah ada.
+- Renderer membatasi pixel ratio maksimum 1.5, tidak mengaktifkan shadow map, membersihkan geometry/material saat unmount, dan menghormati `prefers-reduced-motion`.
+- Perangkat tanpa WebGL menampilkan fallback; interaksi soal tetap HTML biasa.
+- Tidak ada frame gerakan yang ditulis ke database. Multiplayer dan sinkronisasi avatar belum termasuk implementasi ini.
