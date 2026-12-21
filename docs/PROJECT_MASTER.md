@@ -407,3 +407,12 @@ Arah UI diperjelas menjadi **game-first**. Lounge bukan dashboard dan tidak mena
 
 Perubahan kode ada pada `app/components/three-world-scene.tsx`, `app/lounge/room.tsx`, dan `app/globals.css`. Commit kode: `a7685476011b60e313ad42639a8bbf8ae4655fcc`, `8ce18debc474002032a3528a74623bc3ec67f731`, `31ec4f36494ab427ddaf18232f4b218aa2ecc9ab`. Status validasi belum lulus/terkonfirmasi: workflow CI untuk commit terakhir belum ditemukan dan Vercel check melaporkan `build-rate-limit`. Belum ada deployment baru yang dinyatakan READY. Lihat DEVELOPMENT_LOG dan KNOWN_ISSUES untuk batasan serta langkah berikutnya.
 
+## Keputusan produk dan implementasi — game-first (21 Desember 2026)
+
+Grisan Universe diperlakukan sebagai **dunia permainan edukasi**, bukan website sekolah atau dashboard administrasi. Halaman Lounge dan Racing diarahkan menjadi layar dunia game fullscreen. Informasi sekolah, kartu dashboard, penjelasan panjang, dan navigasi website yang tidak diperlukan tidak boleh menjadi fokus tampilan pemain. Login, profil, pengelolaan akun, bank soal, validasi, rekam poin, dan leaderboard tetap menjadi layanan pendukung di belakang pengalaman game.
+
+**Racing:** layar mulai, arena, pertanyaan, transisi, dan hasil memakai scene 3D fullscreen dengan overlay. Lima ronde soal dibuat di server; soal sekarang campuran perkalian dan pembagian, tingkat angka mengikuti kelas 3–6. Kunci jawaban dan validasi tetap di Edge Function. Reward tetap dicatat ke player_point_events dengan idempotency reference yang sama. Edge Function racing-game versi 7 ACTIVE dan verify_jwt=true.
+
+**Verifikasi kode:** GitHub Actions run 50777211870 SUCCESS; TypeScript check dan production build lulus. Vercel Production deployment dpl_3ihKgVM5U4rCWQqqgcusT8qZFTcR READY untuk commit dbe84a81ca74c60df561e1fe477306686a8136d4 yang sudah memuat fullscreen dari layar awal. CSS lanjutan commit dd4f11be88154aba46b2fc0b1b0cb54b21223d0b dan server source commit 51fb60ab8dde272b657728ba674078bb54097980 belum live; Vercel mengembalikan build-rate-limit. Versi Edge Function 7 sudah aktif terpisah di Supabase.
+
+**Batasan terbuka:** belum ada uji browser desktop/ponsel atau end-to-end dengan akun nyata. Sinkronisasi gerak avatar Lounge antarpemain belum ada. SSO tetap aktif; tidak membuat akun uji atau mengubah database CBT sumber.
