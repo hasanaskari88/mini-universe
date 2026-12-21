@@ -24,3 +24,13 @@ Setiap akun pemain memiliki rekam jejak poin sendiri agar pengelola dapat mengev
 
 ## Status
 Fondasi database dan ringkasan profil sudah tersedia. Belum ada sumber aktivitas permainan yang menghasilkan event; karena itu angka awal 0 dan halaman leaderboard belum diterbitkan.
+
+
+## Sumber poin pertama — Grisan Racing (21 Desember 2026)
+- Game pertama yang menulis poin adalah Grisan Racing.
+- Hanya attempt yang selesai penuh yang menghasilkan event.
+- Rumus reward: `10 × jumlah benar + floor(total boost / 10)`.
+- BOOST diberikan hanya untuk jawaban benar; kecepatan respons memengaruhi boost.
+- Pembuatan soal, validasi jawaban, dan penulisan event dilakukan di Edge Function `racing-game`.
+- `reference_key = racing:<attempt-id>` mencegah event hadiah ganda.
+- Leaderboard belum diterbitkan; perlu halaman baca agregat yang aman setelah uji alur akun.
