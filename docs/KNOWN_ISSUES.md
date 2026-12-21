@@ -304,3 +304,15 @@ Catatan: entri lama yang menyebut CI run `50779342847` masih pending atau menyeb
 - [x] Dokumentasi alur gerbang kuis tersimpan pada DEVELOPMENT_LOG dan KNOWN_ISSUES.
 - [ ] Uji visual browser desktop/ponsel belum dilakukan; Vercel SSO Protection tetap aktif.
 - [ ] Uji end-to-end lima gerbang, jawaban benar/salah, nyawa, Buto Ijo, boost, koin, finish, dan pencatatan reward dengan akun pemain nyata belum dilakukan.
+
+
+## Koreksi SSO dan deployment — 21 Desember 2026 (terbaru)
+- [x] Penyebab akses Production terhalang ditemukan: Vercel SSO Protection sebelumnya berlaku untuk semua target.
+- [x] SSO diubah menjadi cakupan Preview; akses Production tidak lagi meminta autentikasi anggota tim Vercel.
+- [x] Pengaturan SSO diverifikasi ulang setelah perubahan.
+- [x] Production deployment dpl_4azj9dYWME398FcT5sbf3gjmA8bp READY untuk SHA 8c5dcaaef95ef48b9f70478fc432dd338b4277e9.
+- [x] Build log menunjukkan compile Next.js, TypeScript, static generation, dan deployment selesai.
+- [x] Status deployment lama CANCELED dijelaskan sebagai digantikan commit berikutnya, bukan kegagalan akibat SSO.
+- [ ] Uji akses publik melalui browser setelah perubahan SSO.
+- [ ] Uji login pemain, mulai racing, lima gerbang, jawaban benar/salah, nyawa, boost, koin, finish, dan pencatatan reward end-to-end.
+- [ ] Uji visual desktop dan ponsel.
