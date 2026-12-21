@@ -449,3 +449,7 @@ Perbaikan: cakupan SSO diubah menjadi Preview saja. Artinya deployment Preview t
 
 ## Koreksi tampilan Racing — 21 Desember 2026
 Panel kuis hanya ditampilkan saat layar awal, pemuatan, hasil, atau ketika gerbang kuis benar-benar terpicu. Selama pemain berlari di antara gerbang, seluruh panel beserta backdrop-nya disembunyikan agar lintasan dan rintangan terlihat penuh. Kuis ronde kelima tetap menggunakan panel yang sama untuk feedback sebelum pemain melanjutkan ke garis finish. Deskripsi game menyebut perkalian dan pembagian sesuai sumber soal.
+
+
+## Racing — tekanan pengejar dan skor lintasan
+Skor lari bertambah 12 poin per detik saat scene bergerak, 10 poin per koin, dan 200 poin per jawaban benar. Jawaban benar mengurangi tingkat ancaman Buto Ijo dan jawaban salah meningkatkannya; tabrakan juga mendekatkan pengejar sekaligus mengurangi nyawa. Gerak Buto Ijo mengikuti tingkat ancaman secara halus. Semua perubahan ancaman dan skor lari hanya memengaruhi tampilan/gameplay lokal; validasi jawaban dan poin akun tetap ditangani Edge Function.

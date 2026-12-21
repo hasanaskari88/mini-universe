@@ -18,7 +18,7 @@ export default function RacingPage() {
   const [points,setPoints]=useState<number|null>(null),[loading,setLoading]=useState(false),[busy,setBusy]=useState(false);
   const [authRequired,setAuthRequired]=useState(false),[error,setError]=useState(""),[lane,setLane]=useState(1);
   const [started,setStarted]=useState(false),[quizOpen,setQuizOpen]=useState(false),[jumping,setJumping]=useState(false),[sliding,setSliding]=useState(false);
-  const [lives,setLives]=useState(3),[coins,setCoins]=useState(0),[gameOver,setGameOver]=useState(false),[paused,setPaused]=useState(true);
+  const [lives,setLives]=useState(3),[coins,setCoins]=useState(0),[distanceScore,setDistanceScore]=useState(0),[chase,setChase]=useState(0),[gameOver,setGameOver]=useState(false),[paused,setPaused]=useState(true);
   const touchStart=useRef<{x:number;y:number}|null>(null),failedRef=useRef(false);
 
   const startRace=useCallback(async()=>{
@@ -28,7 +28,7 @@ export default function RacingPage() {
     const {data,error:invokeError}=await supabase.functions.invoke("racing-game",{body:{action:"start",grade}});
     if(invokeError||!data?.attemptId||!data?.question){setError(data?.error||invokeError?.message||"Belum dapat memulai petualangan.");setLoading(false);return;}
     setAttemptId(data.attemptId);setQuestion(data.question as Question);setCorrect(0);setBoost(0);setAnswered(null);setFeedback("");setPendingQuestion(null);
-    setFinished(false);setFinishRun(false);setEscaped(false);setPoints(null);setLane(1);setLives(3);setCoins(0);setGameOver(false);
+    setFinished(false);setFinishRun(false);setEscaped(false);setPoints(null);setLane(1);setLives(3);setCoins(0);setDistanceScore(0);setChase(0);setGameOver(false);
     setQuizOpen(false);setFinishRun(false);setPaused(false);setStarted(true);failedRef.current=false;setLoading(false);
   },[grade,supabase]);
 
@@ -44,7 +44,7 @@ export default function RacingPage() {
     window.addEventListener("keydown",down);window.addEventListener("keyup",up);
     return()=>{window.removeEventListener("keydown",down);window.removeEventListener("keyup",up);};
   },[started,gameOver,paused]);
-  useEffect(()=>{if(!jumping)return;const t=window.setTimeout(()=>setJumping(false),650);return()=>window.clearTimeout(t);},[jumping]);
+  useEffect(()=>{if(!started||paused||gameOver||escaped)return;const timer=window.setInterval(()=>setDistanceScore(v=>v+12),1000);return()=>window.clearInterval(timer);},[started,paused,gameOver,escaped]);\n  useEffect(()=>{if(!jumping)return;const t=window.setTimeout(()=>setJumping(false),650);return()=>window.clearTimeout(t);},[jumping]);
   useEffect(()=>{if(!sliding)return;const t=window.setTimeout(()=>setSliding(false),650);return()=>window.clearTimeout(t);},[sliding]);
 
   async function answer(value:number){
@@ -53,14 +53,14 @@ export default function RacingPage() {
     const {data,error:invokeError}=await supabase.functions.invoke("racing-game",{body:{action:"answer",attemptId,choice:value,round:question.round}});
     if(invokeError||!data||data.error){setError(data?.error||invokeError?.message||"Jawaban belum berhasil dikirim.");setBusy(false);return;}
     const result=data as AnswerResult;
-    setAnswered(value);setCorrect(result.correctCount);setBoost(result.boost);setPendingQuestion(result.nextQuestion);
+    setAnswered(value);setCorrect(result.correctCount);setBoost(result.boost);setChase(v=>result.correct?Math.max(0,v-1):Math.min(4,v+1));setPendingQuestion(result.nextQuestion);
     setFinished(result.finished);setPoints(result.points);setFeedback((result.correct?"Benar! BOOST bertambah "+result.gain+"%. ":"Belum tepat. ")+result.hint);
     setPaused(true);setBusy(false);
   }
 
   const loseLife=useCallback(()=>{
     setLives(value=>{
-      const next=Math.max(0,value-1);
+      const next=Math.max(0,value-1);setChase(v=>Math.min(4,v+1));
       if(next===0&&!failedRef.current){
         failedRef.current=true;setGameOver(true);setPaused(true);setQuizOpen(false);
         void supabase.functions.invoke("racing-game",{body:{action:"fail",attemptId}});
@@ -92,14 +92,14 @@ export default function RacingPage() {
     <section className="racing-wrap buto-wrap">
       <div className="racing-title"><span className="eyebrow">👹 FOREST RUNNER · MATH QUEST</span><h1>DIKEJAR <span>BUTO IJO!</span></h1><p>Hindari rintangan, kumpulkan koin, dan jawab perkalian serta pembagian untuk menjauhkan Buto Ijo!</p></div>
       <div className="buto-scene-touch" onTouchStart={e=>{const t=e.touches[0];touchStart.current={x:t.clientX,y:t.clientY};}} onTouchEnd={handleTouchEnd}>
-        <ThreeRacingScene key={attemptId} boost={boost} lane={lane} jumping={jumping} sliding={sliding} paused={paused} stopped={gameOver||escaped} finishGate={finishRun} onHit={loseLife} onCoin={()=>setCoins(v=>v+1)} onQuizGate={openQuizGate} onFinish={finishRace}/>
+        <ThreeRacingScene key={attemptId} chase={chase} boost={boost} lane={lane} jumping={jumping} sliding={sliding} paused={paused} stopped={gameOver||escaped} finishGate={finishRun} onHit={loseLife} onCoin={()=>setCoins(v=>v+1)} onQuizGate={openQuizGate} onFinish={finishRace}/>
       </div>
       {started&&!quizOpen&&!gameOver&&!escaped?<div className="runner-controls buto-controls"><button onClick={()=>setLane(v=>Math.max(0,v-1))} aria-label="Lajur kiri">←</button><button onClick={()=>setJumping(true)} aria-label="Melompat">⬆</button><button onClick={()=>setSliding(true)} aria-label="Merunduk">⬇</button><button onClick={()=>setLane(v=>Math.min(2,v+1))} aria-label="Lajur kanan">→</button></div>:null}
       <div className="race-hud buto-hud">
         <div className="race-stat"><small>POS KUIS</small><strong>{question?question.round:0}/5</strong></div>
         <div className="race-stat"><small>NYAWA</small><strong className="buto-hearts">{"❤️".repeat(lives)}{"🤍".repeat(3-lives)}</strong></div>
         <div className="race-stat"><small>KOIN</small><strong>🪙 {coins}</strong></div>
-        <div className="race-stat"><small>SKOR LARI</small><strong>{coins*10+correct*200}</strong></div>
+        <div className="race-stat"><small>SKOR LARI</small><strong>{distanceScore+coins*10+correct*200}</strong></div>
         <div className="race-stat boost-stat"><small>BOOST</small><strong>{boost}%</strong><div className="boost-meter"><i style={{width:boost+"%"}}/></div></div>
       </div>
       <section className="race-question-card buto-question-card">

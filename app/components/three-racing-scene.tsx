@@ -3,12 +3,12 @@
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 
-type Props={boost?:number;lane?:number;jumping?:boolean;sliding?:boolean;paused?:boolean;stopped?:boolean;finishGate?:boolean;onHit?:()=>void;onCoin?:()=>void;onQuizGate?: (round:number)=>void;onFinish?:()=>void};
+type Props={chase?:number;boost?:number;lane?:number;jumping?:boolean;sliding?:boolean;paused?:boolean;stopped?:boolean;finishGate?:boolean;onHit?:()=>void;onCoin?:()=>void;onQuizGate?: (round:number)=>void;onFinish?:()=>void};
 
-export default function ThreeRacingScene({boost=0,lane=1,jumping=false,sliding=false,paused=false,stopped=false,finishGate=false,onHit,onCoin,onQuizGate,onFinish}:Props){
+export default function ThreeRacingScene({chase=0,boost=0,lane=1,jumping=false,sliding=false,paused=false,stopped=false,finishGate=false,onHit,onCoin,onQuizGate,onFinish}:Props){
   const host=useRef<HTMLDivElement>(null);const [supported,setSupported]=useState(true);
-  const boostRef=useRef(boost),laneRef=useRef(lane),jumpRef=useRef(jumping),slideRef=useRef(sliding),pauseRef=useRef(paused),stopRef=useRef(stopped),finishRef=useRef(finishGate),hitRef=useRef(onHit),coinRef=useRef(onCoin),quizGateRef=useRef(onQuizGate),finishCallbackRef=useRef(onFinish);
-  useEffect(()=>{boostRef.current=boost;},[boost]);useEffect(()=>{laneRef.current=lane;},[lane]);useEffect(()=>{jumpRef.current=jumping;},[jumping]);useEffect(()=>{slideRef.current=sliding;},[sliding]);useEffect(()=>{pauseRef.current=paused;},[paused]);useEffect(()=>{stopRef.current=stopped;},[stopped]);useEffect(()=>{finishRef.current=finishGate;},[finishGate]);useEffect(()=>{hitRef.current=onHit;},[onHit]);useEffect(()=>{coinRef.current=onCoin;},[onCoin]);useEffect(()=>{quizGateRef.current=onQuizGate;},[onQuizGate]);useEffect(()=>{finishCallbackRef.current=onFinish;},[onFinish]);
+  const chaseRef=useRef(chase),boostRef=useRef(boost),laneRef=useRef(lane),jumpRef=useRef(jumping),slideRef=useRef(sliding),pauseRef=useRef(paused),stopRef=useRef(stopped),finishRef=useRef(finishGate),hitRef=useRef(onHit),coinRef=useRef(onCoin),quizGateRef=useRef(onQuizGate),finishCallbackRef=useRef(onFinish);
+  useEffect(()=>{chaseRef.current=chase;},[chase]);useEffect(()=>{boostRef.current=boost;},[boost]);useEffect(()=>{laneRef.current=lane;},[lane]);useEffect(()=>{jumpRef.current=jumping;},[jumping]);useEffect(()=>{slideRef.current=sliding;},[sliding]);useEffect(()=>{pauseRef.current=paused;},[paused]);useEffect(()=>{stopRef.current=stopped;},[stopped]);useEffect(()=>{finishRef.current=finishGate;},[finishGate]);useEffect(()=>{hitRef.current=onHit;},[onHit]);useEffect(()=>{coinRef.current=onCoin;},[onCoin]);useEffect(()=>{quizGateRef.current=onQuizGate;},[onQuizGate]);useEffect(()=>{finishCallbackRef.current=onFinish;},[onFinish]);
   useEffect(()=>{
     const mount=host.current;if(!mount)return;let renderer:THREE.WebGLRenderer;
     try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:"low-power"});}catch{setSupported(false);return;}
@@ -71,7 +71,7 @@ export default function ThreeRacingScene({boost=0,lane=1,jumping=false,sliding=f
         const targetX=(laneRef.current-1)*2.5;currentX=THREE.MathUtils.lerp(currentX,targetX,Math.min(1,dt*7));runner.position.x=currentX;
         const speed=3.2+boostRef.current/22;runner.position.y=jumpRef.current?.9:slideRef.current?-.25:(reduced?0:.035+Math.abs(Math.sin(elapsed*11))*.08);runner.scale.y=slideRef.current?.62:1;
         legs.forEach((leg,i)=>{leg.rotation.x=Math.sin(elapsed*12+i*Math.PI)*.65;});arms.forEach((arm,i)=>{arm.rotation.x=Math.sin(elapsed*12+i*Math.PI+Math.PI)*.55;});
-        ogre.position.y=Math.abs(Math.sin(elapsed*8))*.08;ogre.position.x=Math.sin(elapsed*2)*.12;ogreArms.forEach((arm,i)=>{arm.rotation.x=Math.sin(elapsed*8+i*Math.PI)*.55;});ogreLegs.forEach((leg,i)=>{leg.rotation.x=Math.sin(elapsed*8+i*Math.PI)*.5;});
+        ogre.position.y=Math.abs(Math.sin(elapsed*8))*.08;ogre.position.x=Math.sin(elapsed*2)*.12;ogre.position.z=THREE.MathUtils.lerp(ogre.position.z,Math.max(2.4,5.3-chaseRef.current*.72),Math.min(1,dt*2.8));ogreArms.forEach((arm,i)=>{arm.rotation.x=Math.sin(elapsed*8+i*Math.PI)*.55;});ogreLegs.forEach((leg,i)=>{leg.rotation.x=Math.sin(elapsed*8+i*Math.PI)*.5;});
         board.visible=boostRef.current>0;board.rotation.z=Math.sin(elapsed*9)*.04;stars.forEach((star,i)=>{star.visible=boostRef.current>0;star.position.y=.3+Math.abs(Math.sin(elapsed*6+i))*.8;});
         roadMarks.forEach(mark=>{mark.position.z+=dt*speed;if(mark.position.z>4)mark.position.z=-34;});trees.forEach(tree=>{tree.position.z+=dt*speed*.75;if(tree.position.z>8)tree.position.z=-31;});
         obstacles.forEach(item=>{

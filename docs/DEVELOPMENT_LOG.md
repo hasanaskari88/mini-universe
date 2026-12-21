@@ -940,3 +940,10 @@ Perubahan kode terakhir: \`519347777636f17505bc26fa2bbc7d5e5323c313\`. GitHub Ac
 - Memastikan kondisi kuis terakhir tetap menampilkan feedback dan tombol untuk melanjutkan ke garis finish.
 - Copy instruksi diperjelas menjadi perkalian dan pembagian.
 - Validasi CI, Production deployment, dan uji visual browser menunggu hasil setelah commit ini.
+
+
+## 21 Desember 2026 — Menyelaraskan tekanan pengejar dan skor Racing
+- Skor lari lokal kini bertambah seiring waktu ketika runner bergerak, ditambah koin dan jawaban benar.
+- Buto Ijo bergerak mendekati pemain saat jawaban salah atau tabrakan; jawaban benar mengurangi ancaman dan menjauhkannya.
+- Tabrakan tetap mengurangi nyawa. Pencatatan poin akun dan validasi jawaban tidak dipindah ke browser.
+- Menjaga lingkup tetap solo runner, lima gerbang kuis, dan finish; belum menambah sistem multiplayer.

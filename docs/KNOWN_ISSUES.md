@@ -324,3 +324,10 @@ Catatan: entri lama yang menyebut CI run `50779342847` masih pending atau menyeb
 - [x] Kondisi ronde kelima juga tetap menampilkan feedback dan tombol lanjut sebelum gerbang finish.
 - [ ] CI dan deployment Production untuk commit koreksi panel ini.
 - [ ] Uji visual browser dan alur penuh di perangkat desktop/ponsel.
+
+
+## Tekanan pengejar dan skor lintasan — 21 Desember 2026
+- [x] Skor lintasan bertambah saat pemain berlari, serta mendapat tambahan dari koin dan jawaban benar.
+- [x] Jawaban benar menjauhkan Buto Ijo; jawaban salah dan tabrakan mendekatkannya.
+- [x] Tabrakan mengurangi nyawa; semua poin akun tetap melalui validasi server.
+- [ ] CI, deployment, dan uji browser untuk perubahan ini.
