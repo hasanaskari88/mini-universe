@@ -492,3 +492,5 @@ CI GitHub Actions run `50775351350` untuk commit avatar 3D `2f5a7e4aa7efbe9c7501
 - Mengganti susunan rintangan acak dengan pola satu rintangan per baris pada jarak konsisten.
 - Mengatur koin menjadi jalur kelompok yang lebih mudah dibaca dan dikumpulkan.
 - Memperlebar jendela deteksi koin agar pengambilan tidak menuntut posisi yang terlalu presisi.
+
+- Mengganti rintangan cabang melintang yang tampak seperti palang dengan hewan hutan bergaya kura-kura/landak.
