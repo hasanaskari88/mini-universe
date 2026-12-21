@@ -111,9 +111,9 @@ export default function RacingPage() {
         </div>
         <section className="race-question-card">
           {loading ? <div className="race-finish-panel"><span className="finish-trophy">🏁</span><h2>Menyiapkan balapan…</h2><p>Memeriksa akun dan menyiapkan soal.</p></div>
-          : authRequired ? <div className="race-finish-panel"><span className="finish-trophy">🔐</span><h2>Masuk untuk bermain</h2><p>Hasil balapan akan disimpan pada akun pemainmu.</p><Link className="race-primary" href="/login">Masuk ke akun pemain →</Link></div>
+          : authRequired ? <div className="race-finish-panel"><span className="finish-trophy">🔐</span><h2>Masuk untuk bermain</h2><p>Hasil balapan akan disimpan pada akun yang sedang kamu gunakan.</p><Link className="race-primary" href="/login">Masuk ke akun pemain →</Link></div>
           : error && !question ? <div className="race-finish-panel"><h2>Belum bisa memulai</h2><p>{error}</p><button className="race-primary" onClick={() => void startRace()}>Coba lagi</button></div>
-          : finished ? <div className="race-finish-panel"><span className="finish-trophy">🏆</span><h2>Balapan selesai!</h2><p className="race-final-score">{correct} dari 8 jawaban benar</p><p>Boost terkumpul: <b>{boost}%</b>.</p><p className="race-final-score">+{points ?? 0} POIN</p><p>Poin sudah dicatat pada riwayat akun pemain.</p><button className="race-primary" onClick={() => void startRace()}>Balapan lagi ↻</button></div>
+          : finished ? <div className="race-finish-panel"><span className="finish-trophy">🏆</span><h2>Balapan selesai!</h2><p className="race-final-score">{correct} dari 8 jawaban benar</p><p>Boost terkumpul: <b>{boost}%</b>.</p><p className="race-final-score">+{points ?? 0} POIN</p><p>Poin sudah dicatat pada riwayat akunmu.</p><button className="race-primary" onClick={() => void startRace()}>Balapan lagi ↻</button></div>
           : question ? <>
             <div className="race-question-top"><span>🧠 PIT STOP MATEMATIKA</span><small>Perkalian & Pembagian · 1–10</small></div>
             <h2>{question.prompt}</h2>
@@ -124,7 +124,7 @@ export default function RacingPage() {
           </> : null}
           {error && question && !finished ? <p className="race-instruction" role="alert">{error}</p> : null}
         </section>
-        <p className="race-demo-note">Mode solo · Jawaban diperiksa server dan poin dicatat pada akun pemain.</p>
+        <p className="race-demo-note">Mode solo · Pemain dan admin dapat mencoba. Jawaban diperiksa server dan poin dicatat pada akun yang digunakan.</p>
       </section>
     </main>
   );
