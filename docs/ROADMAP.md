@@ -165,3 +165,7 @@ Sumber Edge Function di GitHub telah disamakan dengan Supabase `racing-game` v6.
 - [ ] Luluskan CI avatar terbaru dan pastikan deployment Production otomatis READY.
 - [ ] Uji dua sesi pemain nyata pada browser.
 - [ ] Setelah Lounge stabil, implementasikan ready/host dan sinyal mulai bersama secara minimal; room privat dan sinkronisasi gerakan penuh tetap ditunda.
+
+
+## Koreksi verifikasi Lounge — 21 Desember 2026
+CI GitHub Actions run `50775351350` untuk commit avatar 3D `2f5a7e4aa7efbe9c7501e70968f29f9bce3433e0` selesai **SUCCESS**; langkah TypeScript check dan production build keduanya lulus. Deployment Production yang saat ini tercatat READY adalah `dpl_72fo1UBzeVbkJfrBAM7th4yQ7eTM`, tetapi source SHA-nya `c65c9af732ed791c3ff6cc7c186e032abf79891c` (versi waiting room Presence sebelum avatar 3D). Belum ada deployment untuk SHA avatar terbaru `2f5a7e4`; karena itu avatar 3D belum boleh dinyatakan tayang. Tidak membuat deployment manual. SSO tetap aktif.
