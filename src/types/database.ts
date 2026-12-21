@@ -7,57 +7,99 @@ export type Json =
   | Json[]
 
 export type Database = {
-  // Allows to automatically instantiate createClient with right options
-  // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
-  __InternalSupabase: {
-    PostgrestVersion: "17.2"
-  }
+  __InternalSupabase: { PostgrestVersion: "17.2" }
   public: {
     Tables: {
       game_profiles: {
         Row: {
+          id: string
+          username: string
+          display_name: string
           avatar_key: string
-          created_at: string
-          display_name: string
-          id: string
           role: string
+          class_id: string | null
+          created_at: string
           updated_at: string
-          username: string
         }
-        ComputedFields: never
         Insert: {
-          avatar_key?: string
-          created_at?: string
-          display_name: string
           id: string
-          role?: string
-          updated_at?: string
           username: string
+          display_name: string
+          avatar_key?: string
+          role?: string
+          class_id?: string | null
+          created_at?: string
+          updated_at?: string
         }
         Update: {
-          avatar_key?: string
-          created_at?: string
-          display_name?: string
           id?: string
-          role?: string
-          updated_at?: string
           username?: string
+          display_name?: string
+          avatar_key?: string
+          role?: string
+          class_id?: string | null
+          created_at?: string
+          updated_at?: string
         }
+        Relationships: [
+          {
+            foreignKeyName: "game_profiles_class_id_fkey"
+            columns: ["class_id"]
+            isOneToOne: false
+            referencedRelation: "game_classes"
+            referencedColumns: ["id"]
+          }
+        ]
+      }
+      game_classes: {
+        Row: { id: string; school_name: string; name: string; created_at: string }
+        Insert: { id?: string; school_name?: string; name: string; created_at?: string }
+        Update: { id?: string; school_name?: string; name?: string; created_at?: string }
         Relationships: []
       }
+      player_point_events: {
+        Row: {
+          id: string
+          player_id: string
+          points_delta: number
+          activity_type: string
+          reason: string
+          reference_key: string | null
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          player_id: string
+          points_delta: number
+          activity_type: string
+          reason: string
+          reference_key?: string | null
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          player_id?: string
+          points_delta?: number
+          activity_type?: string
+          reason?: string
+          reference_key?: string | null
+          created_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "player_point_events_player_id_fkey"
+            columns: ["player_id"]
+            isOneToOne: false
+            referencedRelation: "game_profiles"
+            referencedColumns: ["id"]
+          }
+        ]
+      }
     }
-    Views: {
-      [_ in never]: never
-    }
-    Functions: {
-      [_ in never]: never
-    }
-    Enums: {
-      [_ in never]: never
-    }
-    CompositeTypes: {
-      [_ in never]: never
-    }
+    Views: { [_ in never]: never }
+    Functions: { [_ in never]: never }
+    Enums: { [_ in never]: never }
+    CompositeTypes: { [_ in never]: never }
   }
 }
 
