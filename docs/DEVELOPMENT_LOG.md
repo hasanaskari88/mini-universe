@@ -818,3 +818,12 @@ Catatan kronologis sesi kerja. Setiap entri mencatat tujuan, perubahan, hasil ve
 
 
 **Hasil verifikasi lanjutan:** GitHub Actions run `50769624582` selesai SUCCESS untuk commit `ed56de29d617a5511e1f7c1a7622d8e5a013f476`; TypeScript check dan production build lulus. Pemeriksaan Vercel berdasarkan SHA tersebut belum menemukan deployment Production baru. Deployment READY terakhir tetap `dpl_Cb8tPzn6UdgukC3X9ET3LaoNR8mB` pada source SHA `229e1527dd2363905a3b8bfb1c60775c656848f8`. Tidak ada deployment manual dan tidak ada perubahan SSO.
+
+
+## 21 Desember 2026 — Sinkronisasi sumber Grisan Racing
+
+Audit membandingkan `supabase/functions/racing-game/index.ts` di GitHub dengan Edge Function aktif pada proyek Supabase `grisan-universe`. Ditemukan drift: Supabase sudah menjalankan versi 6 dengan lima ronde, tingkat soal berdasarkan kelas, dan penandaan attempt gagal; file GitHub masih berisi versi lama yang tidak sesuai. Sumber GitHub kini disamakan persis dengan `index.ts` dari Edge Function aktif (commit `c33d3ffea6283869c53ec7fb54ba1a456b87bca1`).
+
+Aturan aktif yang dikonfirmasi: kelas 3 menggunakan perkalian 1–5; kelas 4 1–10; kelas 5 1–12; kelas 6 2–15. Setiap sesi berisi 5 soal. Jika pemain kehabisan nyawa, attempt ditandai `failed` oleh server. Edge Function aktif tetap versi 6; tidak perlu deploy ulang karena kode server tidak diubah pada langkah sinkronisasi ini.
+
+**Verifikasi lanjutan:** tunggu CI pada commit sinkronisasi dan pastikan sumber GitHub tetap cocok dengan versi aktif. Uji browser nyata masih memerlukan akun pemain yang tersedia; tidak membuat akun uji.
