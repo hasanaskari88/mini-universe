@@ -18,7 +18,7 @@ Deno.serve(async (req: Request) => {
   const service = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
   const authHeader = req.headers.get("Authorization");
   if (!url || !anon || !service || !authHeader) return reply({ error: "Konfigurasi layanan belum lengkap." }, 500);
-  const token = authHeader.replace(/^Bearer\\s+/i, "").trim();
+  const token = authHeader.replace(/^Bearer\s+/i, "").trim();
   if (!token) return reply({ error: "Silakan masuk terlebih dahulu." }, 401);
 
   const auth = createClient(url, anon, { auth: { persistSession: false, autoRefreshToken: false } });
