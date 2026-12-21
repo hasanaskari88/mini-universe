@@ -173,3 +173,12 @@ Deployment untuk commit `b49eabdb4da3c900157aa4f56ef69dca8f380a93` gagal karena 
 - Route root dialihkan ke /lounge pada commit 23b7b15f8d4171b3044f2a5f4b3de2447d73fde3; metadata Game World pada d8143190ef1f10bfee345440e02b8b6bc5cb1783.
 - Kedua commit belum masuk deployment Production yang terverifikasi. Vercel check masih menunjukkan build-rate-limit.
 - CI run 50777574983 sempat cancelled setelah push berikutnya; job rerun diminta. Catat hasilnya sebelum menyatakan lulus.
+
+
+## Pemeriksaan akses Production — 21 Desember 2026 (terbaru)
+- Root cause akses tertahan ditemukan: Vercel SSO Protection sebelumnya enabled=true, deploymentType=all.
+- SSO Protection sudah diubah menjadi deploymentType=preview; Preview tetap dilindungi, Production tidak lagi mewajibkan login anggota tim Vercel.
+- Deployment Production terbaru dpl_4azj9dYWME398FcT5sbf3gjmA8bp berstatus READY untuk SHA 8c5dcaaef95ef48b9f70478fc432dd338b4277e9.
+- Build log mengonfirmasi Next.js compile sukses, TypeScript selesai, halaman statis dibuat, dan deployment completed.
+- Status CANCELED pada beberapa deployment sebelumnya bukan error SSO/build; deployment tersebut digantikan oleh commit berikutnya.
+- Belum dilakukan verifikasi visual browser. Jangan menyamakan status READY dengan uji gameplay end-to-end.
