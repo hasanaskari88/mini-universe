@@ -416,4 +416,4 @@ Catatan: entri lama yang menyebut CI run `50779342847` masih pending atau menyeb
 - [x] Mengosongkan jarak awal di sekitar gerbang pertama.
 - [x] Menempatkan finish 85 unit setelah pos kuis kelima, sesuai referensi HTML.
 - [x] GitHub Actions run #312 (50852541984) SUCCESS untuk commit c7e4756.
-- [ ] CI untuk commit eac6784 yang memuat jarak finish terbaru.
+- [x] CI run #313 (50852713312) SUCCESS untuk commit eac6784; TypeScript check dan production build lulus.
