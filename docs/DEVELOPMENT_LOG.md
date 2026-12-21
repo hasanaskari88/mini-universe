@@ -973,3 +973,5 @@ Perubahan kode terakhir: \`519347777636f17505bc26fa2bbc7d5e5323c313\`. GitHub Ac
 - Koin disusun dalam kelompok tiga pada satu lajur aman, dengan jarak antar-koin 2,8 unit dan antar-kelompok 19 unit. Jendela pengambilan diperlebar agar tidak harus tepat menyentuh titik tengah.
 - Memperlebar toleransi deteksi tabrakan secara terukur, tetap mempertahankan kebutuhan lompat/merunduk.
 - Belum mengubah validasi jawaban, sistem BOOST, pencatatan poin server, atau alur lima gerbang.
+
+- Mengganti rintangan cabang horizontal yang terlihat seperti palang dengan hewan hutan kecil bergaya kura-kura/landak, mengikuti contoh HTML. Aksi lompat atau merunduk dapat menghindarinya; tidak ada lagi batang melintang di jalur sebagai rintangan rutin.
