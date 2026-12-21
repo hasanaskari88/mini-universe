@@ -76,7 +76,9 @@ Lihat Arsip Induk, Keputusan, dan Deployment untuk konteks lengkap.
 - [ ] Pindahkan validasi jawaban dan reward dari browser ke server sebelum poin dianggap resmi.
 - [ ] Integrasikan event poin ke ledger dengan idempotency dan audit.
 - [ ] Tentukan API baca CBT aman; game saat ini belum menggunakan soal CBT.
-- [ ] Scene Lounge masih ilustrasi CSS 3D-style, bukan multiplayer 3D WebGL; avatar dan pemain online belum tersinkron.
+- [x] Scene Lounge dan Racing telah dipindahkan dari CSS 3D-style ke Three.js/WebGL low-poly.
+- [ ] Uji frame rate dan kompatibilitas WebGL pada ponsel kelas rendah/menengah serta desktop.
+- [ ] Multiplayer dan sinkronisasi avatar online belum tersedia.
 
 
 ## Server-side Racing — 21 Desember 2026
@@ -143,3 +145,13 @@ Lihat Arsip Induk, Keputusan, dan Deployment untuk konteks lengkap.
 - [x] Query agregat memastikan belum ada attempt Racing selesai; ini kondisi data kosong, bukan error.
 - [ ] Uji alur end-to-end memakai akun admin/pemain yang telah tersedia.
 - [ ] Deployment Production setelah batas deployment API Vercel pulih; SSO tetap aktif.
+
+
+## Migrasi Three.js — 21 Desember 2026
+- [x] Dependency Three.js dan dua scene client-side ditambahkan.
+- [x] Lounge menampilkan pulau, portal, avatar, pepohonan, dan animasi idle berbasis WebGL.
+- [x] Racing menampilkan lintasan dan kart 3D; BOOST memengaruhi kecepatan gerak.
+- [x] Fallback WebGL, reduced-motion, resize observer, serta cleanup resource disiapkan.
+- [ ] CI untuk commit Three.js belum diverifikasi.
+- [ ] Uji visual/performa nyata di HP dan desktop belum dilakukan.
+- [ ] Deployment Production belum dilakukan untuk commit Three.js; jangan menganggap scene terbaru sudah tampil di website live.
