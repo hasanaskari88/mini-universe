@@ -376,3 +376,9 @@ Ringkasan perubahan proyek yang terlihat oleh pengembang/pengguna. Detail teknis
 - `racing-game` v3 ACTIVE.
 - `leaderboard` v3 ACTIVE.
 - CI UI dan deployment Vercel masih perlu diverifikasi.
+
+### Verification update — admin-play
+- GitHub Actions run `50738464484` sukses untuk TypeScript check dan production build.
+- Profil admin tersedia dan role tetap `admin`; belum memiliki class assignment.
+- Supabase Edge Functions `racing-game` v3 dan `leaderboard` v3 ACTIVE, JWT verification aktif.
+- UI belum tersedia di Production karena belum ada deployment Vercel.
