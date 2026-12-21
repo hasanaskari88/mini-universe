@@ -120,3 +120,8 @@ Lihat Arsip Induk, Keputusan, dan Deployment untuk konteks lengkap.
 
 - [ ] Perubahan akses admin bermain sudah diterapkan dan Edge Functions v3 aktif; CI UI serta uji browser admin masih menunggu.
 - [ ] Vercel Production belum diperbarui; SSO tetap aktif.
+
+- [x] CI admin-play run `50738464484` sukses (TypeScript + production build).
+- [x] Supabase `racing-game` v3 dan `leaderboard` v3 ACTIVE dengan JWT verification.
+- [x] Profil admin tersedia dan role admin tetap utuh; belum ada kelas.
+- [ ] Vercel Production belum diperbarui untuk UI admin-play; uji browser menunggu rilis yang disetujui.
