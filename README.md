@@ -31,7 +31,7 @@ Fondasi Next.js, Lounge, login kode pemain, profil, dan panel pengelola sudah te
 - [Masalah Diketahui](docs/KNOWN_ISSUES.md)
 
 ## Teknologi fondasi
-Next.js, React, TypeScript, Tailwind CSS, Supabase PostgreSQL/Auth, dan CSS Animation. Integrasi CBT, Three.js, serta layanan realtime ditambahkan pada fase berikutnya setelah kebutuhan, keamanan, kuota, dan biaya diverifikasi.
+Next.js, React, TypeScript, Tailwind CSS, Three.js, dan Supabase PostgreSQL/Auth. Scene 3D awal sudah memakai Three.js; integrasi CBT dan layanan realtime tetap mengikuti roadmap.
 
 ## Repository
 https://github.com/hasanaskari88/mini-universe
