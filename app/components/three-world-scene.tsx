@@ -3,9 +3,14 @@
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 
-export default function ThreeWorldScene() {
+type LoungePlayer = { display_name: string; avatar_key: string };
+
+export default function ThreeWorldScene({ players = [] }: { players?: LoungePlayer[] }) {
   const host = useRef<HTMLDivElement>(null);
   const [supported, setSupported] = useState(true);
+  const playersRef = useRef(players);
+  const playerSignatureRef = useRef("");
+  playersRef.current = players;
 
   useEffect(() => {
     const mount = host.current;
@@ -109,6 +114,58 @@ export default function ThreeWorldScene() {
     bench.position.set(0, 0, 4.4);
     scene.add(bench);
 
+    // Online participants appear as simple 3D explorers in the shared lounge.
+    const avatarLayer = new THREE.Group();
+    scene.add(avatarLayer);
+    const skinMaterial = mat("#ffd2a6");
+    const legMaterial = mat("#334b70");
+    const avatarColors = ["#ff8a65", "#4f9cff", "#a78bfa", "#34c78b", "#ffc94d"];
+    function syncLoungeAvatars() {
+      const current = playersRef.current;
+      const signature = current.map((p) => p.display_name + ":" + p.avatar_key).join("|");
+      if (signature === playerSignatureRef.current) return;
+      playerSignatureRef.current = signature;
+      while (avatarLayer.children.length) {
+        const old = avatarLayer.children[0] as THREE.Group;
+        avatarLayer.remove(old);
+        old.traverse((object) => {
+          if (object instanceof THREE.Mesh) {
+            object.geometry.dispose();
+            const materials = Array.isArray(object.material) ? object.material : [object.material];
+            materials.forEach((material) => material.dispose());
+          }
+        });
+      }
+      current.slice(0, 12).forEach((participant, index) => {
+        const avatar = new THREE.Group();
+        const angle = (index / Math.max(1, Math.min(current.length, 12))) * Math.PI * 2;
+        avatar.position.set(Math.cos(angle) * 2.65, 1.22, Math.sin(angle) * 2.05);
+        const shirt = mat(avatarColors[index % avatarColors.length]);
+        const body = new THREE.Mesh(new THREE.SphereGeometry(0.48, 12, 10), shirt);
+        body.scale.set(0.82, 1.12, 0.58);
+        body.position.y = 0.92;
+        avatar.add(body);
+        const head = new THREE.Mesh(new THREE.SphereGeometry(0.39, 14, 12), skinMaterial);
+        head.position.y = 1.72;
+        avatar.add(head);
+        const hair = new THREE.Mesh(new THREE.SphereGeometry(0.4, 12, 8), mat("#493b35"));
+        hair.scale.set(1, 0.42, 0.95);
+        hair.position.set(0, 2.0, -0.03);
+        avatar.add(hair);
+        for (const side of [-1, 1]) {
+          const arm = new THREE.Mesh(new THREE.CapsuleGeometry(0.12, 0.48, 3, 6), shirt);
+          arm.position.set(side * 0.48, 0.95, 0);
+          arm.rotation.z = side * -0.18;
+          avatar.add(arm);
+          const leg = new THREE.Mesh(new THREE.CapsuleGeometry(0.13, 0.42, 3, 6), legMaterial);
+          leg.position.set(side * 0.19, 0.27, 0);
+          avatar.add(leg);
+        }
+        avatar.userData.bobOffset = index * 0.7;
+        avatarLayer.add(avatar);
+      });
+    }
+
     const clouds: THREE.Mesh[] = [];
     for (let i = 0; i < 5; i++) {
       const cloud = new THREE.Group();
@@ -136,7 +193,11 @@ export default function ThreeWorldScene() {
     const animate = () => {
       raf = requestAnimationFrame(animate);
       const t = clock.getElapsedTime();
+      syncLoungeAvatars();
       if (!reducedMotion) {
+        avatarLayer.children.forEach((avatar) => {
+          avatar.position.y = 1.22 + Math.sin(t * 2 + Number(avatar.userData.bobOffset || 0)) * 0.055;
+        });
         portalA.rotation.z = Math.sin(t * 0.9) * 0.08;
         portalB.rotation.z = -Math.sin(t * 0.8) * 0.08;
         portalA.rotation.y = t * 0.18;
