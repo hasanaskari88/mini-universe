@@ -473,3 +473,14 @@ CI GitHub Actions run `50775351350` untuk commit avatar 3D `2f5a7e4aa7efbe9c7501
 - Route root / sekarang langsung mengarahkan pemain ke Lounge 3D.
 - Landing page pemasaran dengan katalog fitur/kartu dihapus dari jalur utama.
 - Metadata aplikasi diperbarui menjadi Grisan Universe — Game World.
+
+
+## [Unreleased] — 2026-12-21 — Racing usability pass
+### Changed
+- Meningkatkan kecepatan runner dasar dan respons BOOST.
+- Memperpanjang lintasan dan marka, serta memberi jarak gerbang kuis yang lebih wajar.
+- Memindahkan panel kuis ke kanan atas dan menghilangkan backdrop yang menutupi lintasan.
+- Memperjelas HUD dengan kontras lebih tinggi, teks lebih besar, dan tata letak responsif.
+### Verification pending
+- GitHub Actions dan deployment Production untuk commit terbaru.
+- Uji visual desktop/ponsel dan pengujian alur game lima gerbang sampai finish.
