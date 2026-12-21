@@ -186,3 +186,13 @@ Lihat Arsip Induk, Keputusan, dan Deployment untuk konteks lengkap.
 - [ ] Uji visual browser, ponsel, dan IFP untuk fitur runner terbaru masih diperlukan setelah deployment siap.
 - SSO Protection tetap aktif; tidak membuat Preview atau deployment manual.
 
+
+
+## Pemeriksaan terbaru — 21 Desember 2026
+- [x] Memperbaiki tombol “Coba lagi” pada `/leaderboard` agar benar-benar mengulang pemuatan data.
+- [ ] Verifikasi GitHub Actions untuk commit `ed56de29d617a5511e1f7c1a7622d8e5a013f476`.
+- [ ] Uji ulang halaman leaderboard dengan akun yang sudah tersedia; belum membuat akun uji.
+- [ ] Uji visual/performa Three.js pada ponsel dan desktop masih terbuka.
+- [ ] Integrasi bank soal CBT tetap menunggu API baca khusus; aplikasi CBT sumber tidak disentuh.
+
+**Catatan status:** deployment Production READY yang terakhir diverifikasi memakai source commit `229e1527dd2363905a3b8bfb1c60775c656848f8`. Commit kode leaderboard retry yang baru belum dinyatakan live sampai ada deployment READY yang memuatnya. SSO tetap aktif.
