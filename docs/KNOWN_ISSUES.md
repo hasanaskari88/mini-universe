@@ -207,3 +207,12 @@ Lihat Arsip Induk, Keputusan, dan Deployment untuk konteks lengkap.
 - [ ] Uji frame rate dan kontrol di ponsel/desktop.
 
 - [x] Vercel Production deployment `dpl_9BDVjpA6KvAC1bGZjbcEdeiLMvK3` READY pada source commit `c33d3ffea6283869c53ec7fb54ba1a456b87bca1`; SSO tetap aktif.
+
+
+## Perbaikan UI runner — 21 Desember 2026
+- [x] Mengubah pengalaman saat sesi berjalan menjadi fullscreen, dengan scene 3D memenuhi viewport.
+- [x] Memindahkan soal ke popup/modal di tengah layar; HUD tetap terlihat di bagian atas.
+- [x] Menambahkan penyesuaian popup dan HUD untuk layar kecil.
+- [ ] Menunggu CI run 50772719346 (masih QUEUED saat dicatat).
+- [ ] Menunggu deployment Production otomatis untuk commit 45c9df20b5ca7330066617efa7c1287413cc53ed.
+- [ ] Uji visual nyata pada desktop, HP, dan IFP; belum boleh menganggap layout sudah lolos sebelum dilihat di browser.
