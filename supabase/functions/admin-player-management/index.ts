@@ -41,6 +41,16 @@ Deno.serve(async(req:Request)=>{
   if(error)return reply({error:error.code==="23505"?"Kelas tersebut sudah terdaftar.":"Kelas belum berhasil ditambahkan."},400);
   return reply({ok:true,class:data,message:"Kelas berhasil ditambahkan."});
  }
+ if(body.action==="update-player-name"){
+  const username=typeof body.username==="string"?body.username.trim().toLowerCase():"",displayName=typeof body.displayName==="string"?body.displayName.trim():"";
+  if(!validCode(username))return reply({error:"Kode pemain tidak sesuai."},400);
+  if(displayName.length<1||displayName.length>40)return reply({error:"Nama pemain harus 1–40 karakter."},400);
+  const {data:player,error:findError}=await admin.from("game_profiles").select("id").eq("username",username).eq("role","player").maybeSingle();
+  if(findError||!player)return reply({error:"Pemain tidak ditemukan."},404);
+  const {error}=await admin.from("game_profiles").update({display_name:displayName,updated_at:new Date().toISOString()}).eq("id",player.id);
+  if(error)return reply({error:"Nama pemain belum berhasil diperbarui."},400);
+  return reply({ok:true,message:"Nama pemain berhasil diperbarui."});
+ }
  if(body.action==="assign-class"){
   const username=typeof body.username==="string"?body.username.trim().toLowerCase():"",classId=body.classId===null?null:body.classId;
   if(!validCode(username))return reply({error:"Kode pemain tidak sesuai."},400);
