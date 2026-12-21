@@ -25,7 +25,7 @@ export default function RacingPage() {
   const [error, setError] = useState("");
   const [lastGain, setLastGain] = useState(0);
   const [lane, setLane] = useState(1);
-  const [started, setStarted] = useState(false);
+  const [started, setStarted] = useState(false);\n  const [escaped, setEscaped] = useState(false);
   const supabase = useMemo(() => createClient(), []);
 
   const startRace = useCallback(async () => {
@@ -39,7 +39,7 @@ export default function RacingPage() {
     }
     setAttemptId(data.attemptId); setQuestion(data.question as Question);
     setCorrect(0); setBoost(0); setAnswered(null); setFeedback(""); setPendingQuestion(null);
-    setFinished(false); setPoints(null); setLastGain(0); setLane(1); setStarted(true); setLoading(false);
+    setFinished(false); setPoints(null); setLastGain(0); setLane(1); setEscaped(false); setStarted(true); setLoading(false);
   }, [grade, supabase]);
 
   useEffect(() => {

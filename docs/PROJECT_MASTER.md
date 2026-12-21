@@ -1,7 +1,7 @@
 # ARSIP INDUK PROYEK MINI UNIVERSE
 ## Educational Multiplayer World
 
-- Versi: 3.4
+- Versi: 3.5
 - Diperbarui: 21 Desember 2026
 - Status: Grisan Racing telah dipindahkan ke validasi server dan reward ledger. Perbaikan sintaks Racing sudah masuk; TypeScript check dan production build lulus pada GitHub Actions run `50736469305`. Workflow CI memakai placeholder khusus build; Vercel Production belum diperbarui dan SSO tetap aktif.
 - Repository: https://github.com/hasanaskari88/mini-universe
@@ -321,3 +321,4 @@ CSS 3D-style pada Lounge dan Racing diganti dengan scene **Three.js/WebGL**. Lou
 - CI run `50755270741` lulus penuh setelah perbaikan tipe `@types/three` dan urutan inisialisasi kart.
 - Deployment otomatis pertama gagal TypeScript, kemudian diperbaiki. Percobaan rilis ulang Production ditolak Vercel karena kuota API harian (`api-deployments-free-per-day`, retry 86400 detik).
 - Kode Three.js sudah berada di `main`; belum ada deployment READY yang memuatnya dan belum ada uji browser/perangkat.
+\n\n## 16. Status Dikejar Buto Ijo — 21 Desember 2026\n- Source game runner, pemilihan kelas 3–6, lima soal perkalian server-side, UI leaderboard lima soal, dan dokumentasi sudah berada di `main`.\n- Edge Function `racing-game` v5 dan `leaderboard` v5 ACTIVE; keduanya tetap `verify_jwt=true`.\n- GitHub Actions run `50761542504` dan `50761632666` lulus untuk TypeScript check dan production build.\n- Vercel belum membuat deployment untuk commit `68a29d363298ed3434a1040ca346b1b18225e7dc`; Production yang terverifikasi masih commit `1cdc89c37efb0a50e0ed1553bb3e3d9722ab33c0`. Jangan menyebut fitur baru sudah live sebelum deployment READY.\n- Belum selesai: collision/damage dan 3 nyawa, swipe gesture, jump/slide yang terhubung dengan gameplay, Web Audio, gerbang finish 3D yang sesungguhnya, serta uji visual perangkat nyata.\n
