@@ -574,4 +574,28 @@ Catatan kronologis sesi kerja. Setiap entri mencatat tujuan, perubahan, hasil ve
 - Vercel Production deployment `dpl_24HaJ2g6ck2D5tApoGeQLrhGvvxw` berstatus READY. Build berhasil melewati TypeScript, compile, dan generate static pages.
 - Edge Function admin versi 4 ACTIVE dengan JWT verification aktif.
 - Belum ada kelas/akun contoh yang dibuat otomatis; uji fungsional admin tetap menunggu pengguna.
-\n\n## 21 Desember 2026 — Penyederhanaan pusat pengelolaan admin\n\n**Masalah:** panel admin sebelumnya menumpuk pembuatan kelas, input massal peserta, daftar pemain, dan reset PIN dalam satu halaman panjang. Ini menyulitkan operator sekolah.\n\n**Perubahan:**\n- Membagi panel menjadi empat tab: Ringkasan, Peserta, Kelas, dan Kartu PIN.\n- Ringkasan menampilkan jumlah peserta, kelas, dan peserta yang belum memiliki kelas.\n- Memindahkan formulir ke menu sesuai tugas agar pengelola tidak melihat semua kontrol sekaligus.\n- Menambahkan tata letak tab responsif untuk layar ponsel.\n\n**Batasan:** fungsi data tetap memakai endpoint admin yang sudah ada; belum menambahkan edit profil peserta, status aktif/nonaktif, hapus akun, laporan, atau pengaturan permainan. Tidak ada akun/kelas uji yang dibuat dan tidak ada perubahan pada database CBT.\n\n**Verifikasi:** perubahan kode dan dokumentasi dikomit ke branch `main`; CI dan deployment belum dikonfirmasi pada saat pencatatan.\n\n**Langkah berikutnya:** tunggu CI/build, lalu uji keempat menu melalui browser. Setelah stabil, tambahkan operasi edit peserta dan status akun dengan mekanisme aman di Edge Function.\n
+
+
+## 21 Desember 2026 — Penyederhanaan pusat pengelolaan admin
+
+**Masalah:** panel admin sebelumnya menumpuk pembuatan kelas, input massal peserta, daftar pemain, dan reset PIN dalam satu halaman panjang. Ini menyulitkan operator sekolah.
+
+**Perubahan:**
+- Membagi panel menjadi empat tab: Ringkasan, Peserta, Kelas, dan Kartu PIN.
+- Ringkasan menampilkan jumlah peserta, kelas, dan peserta yang belum memiliki kelas.
+- Memindahkan formulir ke menu sesuai tugas agar pengelola tidak melihat semua kontrol sekaligus.
+- Menambahkan tata letak tab responsif untuk layar ponsel.
+
+**Batasan:** fungsi data tetap memakai endpoint admin yang sudah ada; belum menambahkan edit profil peserta, status aktif/nonaktif, hapus akun, laporan, atau pengaturan permainan. Tidak ada akun/kelas uji yang dibuat dan tidak ada perubahan pada database CBT.
+
+**Verifikasi:** perubahan kode dan dokumentasi dikomit ke branch `main`; CI dan deployment belum dikonfirmasi pada saat pencatatan.
+
+**Langkah berikutnya:** tunggu CI/build, lalu uji keempat menu melalui browser. Setelah stabil, tambahkan operasi edit peserta dan status akun dengan mekanisme aman di Edge Function.
+
+
+## 21 Desember 2026 — Perbaikan validasi JSX panel admin
+
+- GitHub Actions menemukan kesalahan sintaks JSX pada `app/admin/player-manager.tsx` akibat karakter newline yang tersimpan sebagai teks literal.
+- Karakter pemisah tersebut diperbaiki menjadi baris baru sebenarnya pada commit `845260d80fd989646006f946768f5120eca33004`.
+- Workflow untuk commit sebelumnya memang gagal pada tahap TypeScript; production build dilewati. Hasil commit perbaikan masih menunggu CI baru.
+- Tidak ada perubahan database, akun, kelas, atau konfigurasi deployment dalam perbaikan ini.
