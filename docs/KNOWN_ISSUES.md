@@ -105,6 +105,8 @@ Lihat Arsip Induk, Keputusan, dan Deployment untuk konteks lengkap.
 - [x] TypeScript check pada commit `c3290abebb955d839f19b4de23b043a2e72d321d` lulus.
 - [x] Menemukan penyebab build: environment Supabase tidak tersedia pada runner CI ketika `/racing` diprerender.
 - [x] Menambahkan placeholder khusus CI untuk build dan mengecualikan perubahan docs dari trigger workflow.
-- [ ] Periksa hasil workflow run `50736469305`; build belum dinyatakan lulus.
+- [x] GitHub Actions run `50736469305` sukses: TypeScript check dan production build lulus.
 - [ ] Deployment Vercel untuk commit Racing terbaru belum dilakukan; SSO tetap aktif.
 - [ ] Uji end-to-end menunggu akun pemain yang memang akan digunakan; tidak membuat akun uji.
+
+- [ ] Deployment Vercel untuk commit kode Racing terbaru masih belum dilakukan; perlu persetujuan rilis eksplisit dan pemeriksaan deployment.
