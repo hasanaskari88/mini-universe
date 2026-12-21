@@ -94,3 +94,8 @@ Lihat Arsip Induk, Keputusan, dan Deployment untuk konteks lengkap.
 - [x] Verifikasi RLS dan privilege tabel attempt: anon/authenticated tidak memiliki SELECT; service_role dapat mengakses.
 - [x] Validasi server menolak jawaban yang tidak termasuk opsi soal.
 - [ ] Leaked Password Protection Supabase Auth masih nonaktif (Advisor WARN); perlu ditinjau terpisah sebelum penggunaan luas.
+
+
+- [ ] CI run `50733746260` dibatalkan runner saat setup Node; perlu dijalankan ulang dari GitHub Actions hingga TypeScript/build selesai.
+- [ ] Belum ada deployment Vercel untuk commit UI terbaru; deployment Production tetap tidak diubah.
+- [ ] Uji end-to-end membutuhkan akun pemain nyata; tidak dibuat akun uji.
