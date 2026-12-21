@@ -216,3 +216,7 @@ Lihat Arsip Induk, Keputusan, dan Deployment untuk konteks lengkap.
 - [ ] Menunggu CI run 50772719346 (masih QUEUED saat dicatat).
 - [ ] Menunggu deployment Production otomatis untuk commit 45c9df20b5ca7330066617efa7c1287413cc53ed.
 - [ ] Uji visual nyata pada desktop, HP, dan IFP; belum boleh menganggap layout sudah lolos sebelum dilihat di browser.
+
+
+## Lounge online waiting room — status verifikasi
+Perubahan UI Lounge telah dikomit dan menggunakan Presence channel bersama. Risiko yang masih harus diuji: konfigurasi Realtime project, status koneksi ketika tab tidur/terputus, nama tampilan ganda, serta keluar/cleanup channel. Jika Presence belum aktif atau channel gagal, halaman saat ini menampilkan daftar kosong; jangan menganggap itu berarti tidak ada pemain. Build/deploy belum terverifikasi.
