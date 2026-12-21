@@ -114,3 +114,12 @@ Ini **bukan larangan khusus untuk Production** dan bukan masalah domain. Namun p
 - Setelah jendela batas 24 jam pulih, periksa deployment Git dari commit `main` terbaru. Jika webhook tidak membuat deployment, gunakan jalur Git deployment resmi dari dashboard untuk commit tersebut; tetap satu deployment Production, bukan Preview.
 - Jangan membuat tim/proyek Vercel tambahan, mengganti paket, mengubah SSO, atau mengubah pengaturan keamanan sebagai jalan pintas.
 - Deployment baru belum dibuat pada audit ini karena Vercel masih menyatakan batas harian aktif. Jangan menyebut versi Three.js sudah live sampai ada deployment berstatus READY dan URL Production diverifikasi.
+
+
+### Hasil rilis melalui Git — 21 Desember 2026
+- Setelah audit, jalur deployment Git yang terhubung ke repository menerima commit `f04458788e99b5abd45f5ae0235bf045e544d9ca` dan berhasil menyelesaikan Production deployment `dpl_8DURKDqoXkCk1CRcyjkV7niHPLxc` dengan status **READY**.
+- Build Vercel sukses: instalasi dependency, kompilasi Next.js, TypeScript, pembuatan halaman statis, dan output deployment selesai.
+- Deployment berasal dari branch `main`; alias Production terpasang pada `https://mini-universe.vercel.app`.
+- Karena commit tersebut dibuat di atas source Three.js yang sudah berada di `main`, hasil Production memuat scene Three.js Lounge dan Racing, serta leaderboard multi-mode.
+- Kesimpulan operasional: gunakan integrasi Git resmi sebagai jalur rilis utama. Penolakan sebelumnya terjadi pada pembuatan deployment melalui REST API langsung; Git deployment berikutnya berhasil. Jangan menganggap penolakan REST API sebagai larangan umum pada Production.
+- SSO Protection tetap aktif untuk seluruh deployment. Pemeriksaan visual end-to-end melalui browser/perangkat masih perlu dilakukan dengan akses Vercel normal; jangan membuat tautan share sementara yang melewati perlindungan SSO.
