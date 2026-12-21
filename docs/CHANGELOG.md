@@ -431,3 +431,5 @@ Ringkasan perubahan proyek yang terlihat oleh pengembang/pengguna. Detail teknis
 - Pemeriksaan CI untuk commit perbaikan masih menunggu hasil.
 
 - GitHub Actions run `50769624582` lulus untuk perbaikan retry; belum ada deployment Production baru untuk commit tersebut.
+
+- Menyamakan sumber Edge Function `racing-game` di GitHub dengan versi 6 yang sudah aktif di Supabase: lima soal per sesi, rentang perkalian sesuai kelas 3–6, dan status attempt `failed` saat pemain kehabisan nyawa. Tidak ada deploy ulang fungsi karena versi aktif sudah memuat perilaku tersebut.
