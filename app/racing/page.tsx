@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 
 type Question = { prompt: string; choices: number[]; round: number; total: number };
@@ -31,7 +31,7 @@ export default function RacingPage() {
   const [authRequired, setAuthRequired] = useState(false);
   const [error, setError] = useState("");
   const [lastGain, setLastGain] = useState(0);
-  const supabase = createClient();
+  const supabase = useMemo(() => createClient(), []);\n  const startedRef = useRef(false);
 
   const startRace = useCallback(async () => {
     setLoading(true); setError(""); setAuthRequired(false);
@@ -51,7 +51,7 @@ export default function RacingPage() {
     setLoading(false);
   }, [supabase]);
 
-  useEffect(() => { void startRace(); }, [startRace]);
+  useEffect(() => { if (startedRef.current) return; startedRef.current = true; void startRace(); }, [startRace]);
 
   async function answer(value: number) {
     if (!question || answered !== null || busy || finished) return;
@@ -117,7 +117,7 @@ export default function RacingPage() {
             <div className="race-question-top"><span>🧠 PIT STOP MATEMATIKA</span><small>Perkalian & Pembagian · 1–10</small></div>
             <h2>{question.prompt}</h2>
             <p className="race-instruction">Pilih jawaban yang paling tepat untuk mendapatkan boost.</p>
-            <div className="race-choices">{question.choices.map((choice, index) => <button key={`${question.round}-${choice}`} onClick={() => void answer(choice)} disabled={answered !== null || busy} className={answered !== null && feedback.startsWith("Benar") && choice === answered ? "is-right" : answered === choice ? "is-wrong" : ""}><span>{String.fromCharCode(65 + index)}</span>{choice}{answered === choice ? (feedback.startsWith("Benar") ? " ✓" : " ✕") : ""}</button>)}</div>
+            <div className="race-choices">{question.choices.map((choice, index) => <button key={`${question.round}-${choice}`} aria-label={`Jawaban ${choice}`} onClick={() => void answer(choice)} disabled={answered !== null || busy} className={answered !== null && feedback.startsWith("Benar") && choice === answered ? "is-right" : answered === choice ? "is-wrong" : ""}><span>{String.fromCharCode(65 + index)}</span>{choice}{answered === choice ? (feedback.startsWith("Benar") ? " ✓" : " ✕") : ""}</button>)}</div>
             {busy ? <p className="race-instruction">Memeriksa jawaban…</p> : null}
             {feedback ? <div className={feedback.startsWith("Benar") ? "race-feedback good" : "race-feedback"} role="status">{feedback}{lastGain > 0 ? <b> +{lastGain} BOOST</b> : null}<button className="race-primary" onClick={next} disabled={!pendingQuestion}>Lanjut balapan →</button></div> : null}
           </> : null}
