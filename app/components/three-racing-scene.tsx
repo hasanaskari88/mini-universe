@@ -102,7 +102,8 @@ export default function ThreeRacingScene({chase=0,boost=0,lane=1,jumping=false,s
           gate.group.position.z+=dt*(8.2+boostRef.current/28);
           if(gate.group.position.z>18)gate.group.visible=false;
         }
-      });\n      if(finishRef.current&&!gateMoving){finish.visible=true;gateMoving=true;finish.position.z=-18;finishTriggered=false;}
+      });
+      if(finishRef.current&&!gateMoving){finish.visible=true;gateMoving=true;finish.position.z=-18;finishTriggered=false;}
       if(gateMoving&&!stopRef.current&&!pauseRef.current){finish.position.z+=dt*(8.2+boostRef.current/28);if(finish.position.z>1){gateMoving=false;finish.visible=false;if(!finishTriggered){finishTriggered=true;finishCallbackRef.current?.();}}}
       renderer.render(scene,camera);
     };
