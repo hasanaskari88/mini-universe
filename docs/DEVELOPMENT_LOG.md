@@ -731,3 +731,11 @@ Catatan kronologis sesi kerja. Setiap entri mencatat tujuan, perubahan, hasil ve
 - Menambahkan batas pixel ratio 1.5, tanpa shadow map, reduced-motion, ResizeObserver, cleanup renderer/geometry/material, dan fallback tanpa WebGL.
 
 **Status verifikasi:** Perubahan kode telah tersimpan di branch `main`. CI untuk commit Three.js dan uji browser/perangkat masih perlu diverifikasi. Tidak ada deployment Production yang diklaim; SSO tetap dipertahankan.
+
+
+## Verifikasi migrasi Three.js — 21 Desember 2026
+- Deployment otomatis pertama untuk commit `3f711db403fdd8b07963faeaddf9079dc07160f3` gagal pada TypeScript: deklarasi tipe Three.js belum dipasang dan variabel `progress` dipakai sebelum deklarasi.
+- Perbaikan: menambahkan `@types/three` dan memindahkan inisialisasi progress sebelum kart diposisikan.
+- GitHub Actions run `50755270741` selesai SUCCESS: install dependencies, TypeScript check, dan production build seluruhnya lulus pada commit kode `eddf6247f78ebf43b2d0afba3b18a3526b98d46a`.
+- Percobaan rilis Production untuk commit arsip terbaru ditolak Vercel dengan HTTP 402 `api-deployments-free-per-day`; kuota harian perlu pulih (retryAfter 86400 detik). Tidak ada pengaturan paket, SSO, domain, atau keamanan yang diubah.
+- Scene Three.js sudah berada di `main`, tetapi belum terverifikasi tampil di Production. Uji browser dan perangkat tetap menunggu rilis berhasil.
