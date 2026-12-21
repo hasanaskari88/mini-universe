@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import ThreeWorldScene from "../components/three-world-scene";
 
@@ -10,6 +11,7 @@ const avatarIcon: Record<string,string> = { "explorer-01":"🧑‍🚀", "comet-
 
 export default function LoungeRoom() {
   const supabase = useMemo(() => createClient(), []);
+  const router = useRouter();
   const [player, setPlayer] = useState<RoomPlayer | null>(null);
   const [players, setPlayers] = useState<RoomPlayer[]>([]);
   const [loading, setLoading] = useState(true);
@@ -50,6 +52,8 @@ export default function LoungeRoom() {
     return () => { alive = false; if (channel) void supabase.removeChannel(channel); };
   }, [supabase]);
 
+  function nudge(key: string) { window.dispatchEvent(new KeyboardEvent("keydown", { key })); window.setTimeout(() => window.dispatchEvent(new KeyboardEvent("keyup", { key })), 160); }
+
   if (signedOut) return <main className="lounge-gate"><div><h1>Masuk ke Lounge</h1><p>Gunakan akun pemain untuk bergabung dengan teman-teman.</p><Link href="/login">Masuk</Link></div></main>;
 
   return <main className="online-lounge">
@@ -59,15 +63,16 @@ export default function LoungeRoom() {
       <Link className="lounge-profile" href="/profile">{player ? avatarIcon[player.avatar_key] || "🧑‍🚀" : "👤"}</Link>
     </header>
     <section className="lounge-room">
-      <ThreeWorldScene players={players} />
-      <aside className="lounge-player-panel">
-        <div className="lounge-player-heading"><strong>Pemain</strong><span>{players.length}</span></div>
-        {loading ? <p className="lounge-empty">Menghubungkan ke ruang…</p> :
-          players.length ? <ul>{players.map((p,i)=><li key={p.display_name+"-"+i}><span>{avatarIcon[p.avatar_key] || "🧑‍🚀"}</span><b>{p.display_name}</b>{player?.display_name===p.display_name?<small>Kamu</small>:null}</li>)}</ul> :
-          <p className="lounge-empty">Belum ada pemain lain.</p>}
-      </aside>
-      <div className="lounge-bottom">
-        <Link href="/racing">MULAI BERMAIN <b>→</b></Link>
+      <ThreeWorldScene players={players} onEnter={() => router.push("/racing")} />
+      <div className="lounge-bottom lounge-game-controls">
+        <div className="lounge-control-pad" aria-label="Kontrol gerak avatar">
+          <button onClick={() => nudge("ArrowLeft")} aria-label="Bergerak kiri">←</button>
+          <button onClick={() => nudge("ArrowUp")} aria-label="Bergerak maju">↑</button>
+          <button onClick={() => nudge("ArrowDown")} aria-label="Bergerak mundur">↓</button>
+          <button onClick={() => nudge("ArrowRight")} aria-label="Bergerak kanan">→</button>
+        </div>
+        <span className="lounge-hint">GERAKKAN AVATAR · DEKATI PORTAL BIRU · TEKAN E</span>
+        <button className="lounge-enter" onClick={() => router.push("/racing")}>MASUK BALAPAN →</button>
       </div>
     </section>
   </main>;
