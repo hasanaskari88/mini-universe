@@ -587,3 +587,62 @@ html:has(.buto-playing), body:has(.buto-playing) { height:100%; overflow:hidden;
   .buto-playing .buto-question-card .race-choices{gap:6px}
   .buto-playing .buto-question-card .race-choices button{min-height:42px;padding:7px;font-size:.9rem}
 }
+
+
+/* Racing quiz layout: keep the track readable on wide screens and make answers
+   comfortably tappable on phones. The panel is centered instead of pinned right. */
+@media (min-width:651px){
+  .buto-playing .buto-question-card{
+    top:86px;right:auto;left:50%;bottom:auto;
+    width:min(560px,calc(100vw - 40px));
+    max-height:calc(100dvh - 112px);
+    padding:20px 22px;
+    transform:translateX(-50%);
+  }
+  .buto-playing .buto-question-card h2{
+    margin:12px 0;
+    text-align:center;
+    font-size:clamp(1.3rem,2vw,1.65rem);
+  }
+  .buto-playing .buto-question-card .race-choices{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;
+  }
+  .buto-playing .buto-question-card .race-choices button{
+    min-height:54px;
+    font-size:1.05rem;
+  }
+}
+@media (max-width:650px){
+  .buto-playing .buto-hud{
+    top:8px;left:8px;right:8px;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:6px;padding:8px;
+  }
+  .buto-playing .buto-hud .race-stat{padding:7px 5px}
+  .buto-playing .buto-hud .race-stat small{font-size:.65rem}
+  .buto-playing .buto-hud .race-stat strong{font-size:1rem}
+  .buto-playing .buto-question-card{
+    top:106px;right:8px;left:8px;bottom:auto;
+    width:auto;
+    max-height:calc(100dvh - 124px);
+    padding:17px 14px;
+    transform:none;
+    border-radius:18px;
+  }
+  .buto-playing .buto-question-card h2{
+    margin:10px 0;
+    text-align:center;
+    font-size:clamp(1.22rem,5vw,1.48rem);
+  }
+  .buto-playing .buto-question-card .race-instruction{font-size:.86rem}
+  .buto-playing .buto-question-card .race-choices{gap:8px}
+  .buto-playing .buto-question-card .race-choices button{
+    min-height:54px;
+    padding:10px 8px;
+    font-size:1.05rem;
+  }
+  .buto-playing .buto-question-card .race-choices button span{
+    width:25px;height:25px;margin-right:5px;
+  }
+}
