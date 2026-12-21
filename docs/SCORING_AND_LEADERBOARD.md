@@ -44,3 +44,10 @@ Fondasi database dan ringkasan profil sudah tersedia. Belum ada sumber aktivitas
 - Fungsi telah dideploy versi 1 dengan JWT verification aktif. Uji browser menunggu akun pemain nyata.
 
 **Verifikasi CI:** GitHub Actions run `50736870155` sukses untuk TypeScript check dan production build. Edge Function `leaderboard` versi 2 ACTIVE, `verify_jwt=true`. Uji browser dengan akun pemain nyata masih diperlukan.
+
+
+## Admin sebagai peserta uji — 21 Desember 2026
+- Admin dapat bermain Racing dari sesi admin yang sama.
+- Poin hasil permainan masuk ke ledger profil admin sendiri dan ikut ranking global.
+- Role admin tidak diturunkan atau diubah menjadi player.
+- Ranking kelas/sekolah admin hanya tersedia jika admin memang memiliki penempatan kelas yang valid.
