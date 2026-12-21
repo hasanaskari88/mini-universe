@@ -3,7 +3,7 @@
 
 - Versi: 3.4
 - Diperbarui: 21 Desember 2026
-- Status: Grisan Racing telah dipindahkan ke validasi server dan reward ledger. Perbaikan sintaks Racing sudah masuk; TypeScript check lulus, tetapi build CI menemukan kebutuhan environment Supabase saat prerender. Workflow CI telah disesuaikan agar build memakai placeholder khusus CI; hasil run terbaru masih menunggu.
+- Status: Grisan Racing telah dipindahkan ke validasi server dan reward ledger. Perbaikan sintaks Racing sudah masuk; TypeScript check dan production build lulus pada GitHub Actions run `50736469305`. Workflow CI memakai placeholder khusus build; Vercel Production belum diperbarui dan SSO tetap aktif.
 - Repository: https://github.com/hasanaskari88/mini-universe
 
 > Dokumen ini adalah sumber rujukan utama proyek. Semua dokumen turunan wajib ditautkan di bagian indeks.
@@ -284,3 +284,6 @@ CI untuk perbaikan tab admin lulus (TypeScript dan production build), dan Vercel
 - TypeScript check untuk commit tersebut lulus. Production build berhenti saat prerender `/racing` karena environment Supabase tidak tersedia di runner CI, bukan karena error kompilasi.
 - Workflow CI diperbarui pada commit `08e70929e7440549abf58a5a5661d3a6a9675728`: build memakai URL/key placeholder khusus CI dan perubahan dokumentasi tidak memicu workflow.
 - Hasil workflow run `50736469305` masih perlu diperiksa sebelum menyatakan build lulus. Tidak ada deployment Vercel baru; SSO tetap aktif.
+
+
+**Verifikasi akhir CI — 21 Desember 2026:** GitHub Actions run `50736469305` selesai sukses. Setup Node, instalasi dependensi, TypeScript check, dan production build seluruhnya berhasil pada commit workflow `08e70929e7440549abf58a5a5661d3a6a9675728`. Tidak ada deployment Vercel baru.
