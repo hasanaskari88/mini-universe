@@ -843,3 +843,9 @@ Mengganti halaman Lounge yang sebelumnya berupa landing page dan kartu-kartu por
 
 
 Perbaikan CI Lounge: workflow run 50774488912 menemukan referensi animasi `explorers` yang tertinggal setelah avatar placeholder dihapus. Referensi animasi tersebut sudah dihapus pada commit 6f004833e194edc59b6be38a9a1e53cb53784cf9. Menunggu hasil CI ulang.
+
+
+## 21 Desember 2026 — Avatar pemain online di Lounge 3D
+Scene Three.js kini menerima daftar pemain aktual dari Supabase Realtime Presence dan menggambarkan peserta sebagai avatar 3D sederhana di area tengah pulau. Avatar bergerak idle ringan; daftar nama tetap ringkas. Judul dekoratif dan sapaan bawah dihapus agar dunia 3D dan satu CTA menjadi fokus. Tidak ada akun contoh, tabel baru, atau penulisan frame gerakan ke database.
+
+Commit: scene 617e6f32238a0e4f83581bd541f922fa4af95c2a; integrasi route 45a1b5bb0163a78d24216255d5fafc53cac685cb; lifecycle fix 2f5a7e4aa7efbe9c7501e70968f29f9bce3433e0. CI untuk pembersihan placeholder 6f004833e194edc59b6be38a9a1e53cb53784cf9 lulus pada run 50774626213. CI avatar terbaru dan deployment Production belum ditemukan. Uji dua sesi Presence serta visual setelah deployment tetap wajib.
