@@ -827,3 +827,6 @@ Audit membandingkan `supabase/functions/racing-game/index.ts` di GitHub dengan E
 Aturan aktif yang dikonfirmasi: kelas 3 menggunakan perkalian 1–5; kelas 4 1–10; kelas 5 1–12; kelas 6 2–15. Setiap sesi berisi 5 soal. Jika pemain kehabisan nyawa, attempt ditandai `failed` oleh server. Edge Function aktif tetap versi 6; tidak perlu deploy ulang karena kode server tidak diubah pada langkah sinkronisasi ini.
 
 **Verifikasi lanjutan:** tunggu CI pada commit sinkronisasi dan pastikan sumber GitHub tetap cocok dengan versi aktif. Uji browser nyata masih memerlukan akun pemain yang tersedia; tidak membuat akun uji.
+
+
+**Hasil rilis dan pemeriksaan:** Vercel Production deployment `dpl_9BDVjpA6KvAC1bGZjbcEdeiLMvK3` untuk commit `c33d3ffea6283869c53ec7fb54ba1a456b87bca1` berstatus READY. Pada GitHub Actions run `50771100110`, langkah TypeScript check dan production build selesai SUCCESS; status keseluruhan run masih `in_progress` pada langkah cleanup runner, sehingga tidak dicatat sebagai run selesai. Edge Function Supabase `racing-game` tetap ACTIVE versi 6 dan sumbernya sudah disalin ke repository. SSO aktif.
