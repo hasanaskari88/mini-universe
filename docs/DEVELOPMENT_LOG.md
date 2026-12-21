@@ -682,3 +682,6 @@ Catatan kronologis sesi kerja. Setiap entri mencatat tujuan, perubahan, hasil ve
 **Privasi:** respons hanya menampilkan nama tampilan, kelas/sekolah, poin, dan peringkat. UUID, kode pemain, PIN, email internal, dan kunci jawaban tidak dikirim ke browser.
 
 **Verifikasi:** CI untuk commit akhir fitur masih berjalan/menunggu. Pengujian browser menunggu akun pemain nyata; tidak membuat akun uji. Vercel Production tidak diubah dan SSO tetap aktif.
+
+
+**Verifikasi papan peringkat — 21 Desember 2026:** GitHub Actions run `50736870155` selesai **success** pada commit kode terakhir `dafe78a2dd7e8b955107a4acb0b92dd831383638`; TypeScript check dan production build lulus. Edge Function `leaderboard` diperbarui ke versi 2 ACTIVE dengan `verify_jwt=true`. Peringkat menghitung posisi akun dari seluruh pemain dalam scope, sementara UI menampilkan hingga 100 entri. Pengujian browser masih menunggu akun pemain nyata. Tidak ada deployment Vercel baru.
