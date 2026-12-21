@@ -234,3 +234,12 @@ Status panel admin: setelah pemeriksaan CI menemukan dua kesalahan JSX lanjutan,
 
 ## Penyempurnaan pengelolaan peserta — 21 Desember 2026
 CI untuk perbaikan tab admin lulus (TypeScript dan production build), dan Vercel Production berstatus READY. Edge Function admin versi 5 ACTIVE menambahkan aksi aman `update-player-name`; panel Peserta menyediakan tombol Edit nama. Perubahan hanya menyentuh nama tampilan, tidak mengubah identitas login atau riwayat poin. Commit UI terbaru perlu diverifikasi CI dan deployment.
+
+
+## 21 Desember 2026 — Lounge 3D-style dan game pertama Grisan Racing
+
+- Lounge diperbarui menjadi hub sosial bergaya dunia kartun 3D: pulau, avatar ilustratif, portal, dan pilihan tujuan. Visual ini dibuat dengan CSS 3D ringan; belum merupakan scene WebGL/Three.js dan belum menampilkan pemain online sungguhan.
+- Menambahkan `/racing` sebagai game pertama: balapan solo dengan 8 soal acak perkalian/pembagian dasar faktor 1–10, hasil maksimal 100. Jawaban benar menambah BOOST; bonus lebih besar untuk jawaban lebih cepat. Jawaban salah tidak memberi BOOST.
+- Bank soal matematika ini merupakan bank lokal yang dibangkitkan dari aturan aritmetika sederhana, bukan bank soal CBT. Game belum menyimpan skor/poin dan belum memengaruhi leaderboard.
+- Alur aman yang dipertahankan: CBT tetap tidak diubah; integrasi CBT kelak harus melalui endpoint baca khusus dan evaluator server-side agar kunci jawaban tidak dikirim ke browser.
+- Verifikasi awal UI: GitHub Actions run `50732254962` untuk perubahan admin sebelumnya sukses; rangkaian perubahan game ini perlu CI tersendiri. Tidak ditemukan deployment Vercel untuk commit UI admin sebelumnya; deployment game juga belum diklaim tayang.
