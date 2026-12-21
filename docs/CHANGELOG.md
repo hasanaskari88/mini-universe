@@ -510,3 +510,5 @@ CI GitHub Actions run `50775351350` untuk commit avatar 3D `2f5a7e4aa7efbe9c7501
 - Rintangan awal dan rintangan hasil respawn menjaga zona bebas di sekitar gerbang kuis.
 - Bersama perbaikan sebelumnya, gerbang yang sudah memicu soal tetap bergerak keluar layar, kamera mengikuti rasio layar, dan panel kuis menyesuaikan desktop/ponsel.
 - CI dan Production deployment untuk perubahan terakhir menunggu verifikasi.
+
+- Jalur koin juga diberi zona aman di sekitar portal kuis: kelompok awal tidak lagi bertumpuk pada gerbang pertama dan respawn melewati area gerbang yang belum dilewati.
