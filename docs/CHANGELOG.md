@@ -442,3 +442,10 @@ Ringkasan perubahan proyek yang terlihat oleh pengembang/pengguna. Detail teknis
 - Lounge baru berupa fullscreen online waiting room dengan scene 3D, daftar pemain realtime, dan tombol mulai.
 - Avatar dekoratif yang bukan pemain sungguhan dihapus.
 - Uji koneksi Realtime, build, dan deployment masih pending.
+
+
+## 21 Desember 2026 — Lounge 3D online
+- Menampilkan pemain yang benar-benar online sebagai avatar 3D sederhana di scene.
+- Menghubungkan Supabase Realtime Presence ke komponen Three.js.
+- Menghapus judul dekoratif dan sapaan yang tidak diperlukan; satu CTA tetap menjadi aksi utama.
+- CI untuk pembersihan placeholder sebelumnya sukses (run 50774626213); CI avatar terbaru dan deployment Production menunggu verifikasi.
