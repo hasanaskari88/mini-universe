@@ -79,3 +79,12 @@ Panel admin kini menerima daftar massal hingga 100 pemain (format kode | nama), 
 - [x] Edge Function leaderboard versi 2 aktif dengan JWT verification.
 - [ ] Uji fungsional melalui akun pemain nyata dan verifikasi peringkat kelas/sekolah.
 - [ ] Deployment Vercel Production menunggu persetujuan rilis eksplisit.
+
+
+## Akses bermain admin — 21 Desember 2026
+- [x] Izinkan role admin mencoba Racing tanpa berganti akun.
+- [x] Poin admin dicatat pada akun admin sendiri, tanpa impersonasi.
+- [x] Sertakan admin pada leaderboard global.
+- [x] Deploy Edge Functions racing-game v3 dan leaderboard v3 dengan JWT verification.
+- [ ] CI UI terbaru dan uji browser menggunakan akun admin aktif.
+- [ ] Rilis Vercel Production tetap menunggu persetujuan eksplisit.
