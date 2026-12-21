@@ -1,9 +1,9 @@
 # ARSIP INDUK PROYEK MINI UNIVERSE
 ## Educational Multiplayer World
 
-- Versi: 3.3
+- Versi: 3.4
 - Diperbarui: 21 Desember 2026
-- Status: panel `/admin` kini memiliki menu Ringkasan, Peserta, Kelas, dan Kartu PIN. Kode UI dan arsip sudah dikomit; CI untuk commit perbaikan JSX sedang menunggu, sehingga belum dinyatakan lolos build. Uji browser dan login pemain tetap diperlukan. Preview otomatis dinonaktifkan; Vercel SSO tetap aktif.
+- Status: Grisan Racing telah dipindahkan ke validasi server dan reward ledger. Perbaikan sintaks Racing sudah masuk; TypeScript check lulus, tetapi build CI menemukan kebutuhan environment Supabase saat prerender. Workflow CI telah disesuaikan agar build memakai placeholder khusus CI; hasil run terbaru masih menunggu.
 - Repository: https://github.com/hasanaskari88/mini-universe
 
 > Dokumen ini adalah sumber rujukan utama proyek. Semua dokumen turunan wajib ditautkan di bagian indeks.
@@ -60,7 +60,11 @@ mini-universe/
 │   ├── login/
 │   │   ├── actions.ts
 │   │   └── page.tsx
-│   ├── profile/\n│   │   ├── actions.ts\n│   │   └── page.tsx\n│   ├── lounge/page.tsx\n│   ├── register/page.tsx
+│   ├── profile/
+│   │   ├── actions.ts
+│   │   └── page.tsx
+│   ├── lounge/page.tsx
+│   ├── register/page.tsx
 │   ├── globals.css
 │   ├── layout.tsx
 │   └── page.tsx
@@ -95,7 +99,10 @@ Helper Supabase SSR, halaman login kode pemain, halaman profil, dan migration aw
 
 **Multiplayer:** pemain masuk room → layanan realtime mengelola room dan giliran → event permainan divalidasi → hasil dikirim ke backend → progres/reward disimpan secara konsisten.
 
-## 10. Panel pengelola — prinsip UX\nPanel admin memakai empat menu terpisah: Ringkasan (jumlah peserta/kelas dan akses cepat), Peserta (input massal, pencarian, penempatan kelas), Kelas (pembuatan dan daftar kelas), serta Kartu PIN (reset dan cetak ulang). Pengelola tidak perlu melihat semua formulir sekaligus. Fitur lanjutan seperti edit/arsip akun, laporan, pengaturan permainan, dan leaderboard belum dianggap tersedia sebelum implementasi dan pengujian.\n\n## 11. Roadmap
+## 10. Panel pengelola — prinsip UX
+Panel admin memakai empat menu terpisah: Ringkasan (jumlah peserta/kelas dan akses cepat), Peserta (input massal, pencarian, penempatan kelas), Kelas (pembuatan dan daftar kelas), serta Kartu PIN (reset dan cetak ulang). Pengelola tidak perlu melihat semua formulir sekaligus. Fitur lanjutan seperti edit/arsip akun, laporan, pengaturan permainan, dan leaderboard belum dianggap tersedia sebelum implementasi dan pengujian.
+
+## 11. Roadmap
 - Fase 0: perencanaan, audit CBT, arsitektur, keamanan, dokumentasi.
 - Fase 1: repository, Next.js, Supabase terpisah, login kode pemain, akun Auth admin pertama, panel admin dasar, dan profil dengan pengaturan nama/avatar tersedia; uji login browser dan provisioning akun pemain masih berjalan.
 - Fase 2: profil, avatar, XP, level, koin, inventory.
@@ -183,7 +190,17 @@ Panduan pembuatan pengelola pertama ada di [ADMIN_BOOTSTRAP.md](ADMIN_BOOTSTRAP.
 
 **Batas prototipe:** Lounge saat ini merupakan hub antarmuka 2D, belum dunia 3D, belum ada pemain online sungguhan, chat, room multiplayer, avatar tersimpan, XP/koin persisten, atau progres tersimpan. Angka status adalah placeholder. SSO Vercel tetap aktif; login pemain tidak diwajibkan untuk demo, tetapi panel admin tetap terlindungi.
 
-**Langkah berikutnya:** verifikasi CI dan deployment, lalu tinjau Lounge di desktop/ponsel. Berikutnya fokus pada identitas avatar dan progres demo sebelum integrasi soal CBT baca-saja.\n\n## 20 Desember 2026 — Penyederhanaan Lounge dan alur akun (versi 2.9)\n\nLounge disederhanakan menjadi ruang berkumpul yang lebih lapang: sapaan, ilustrasi lounge, satu tombol masuk, dan satu tujuan permainan aktif (Battle Arena demo). Kartu-kartu status/fitur yang sebelumnya membuat halaman terasa seperti dashboard dihapus. Tautan info pendaftaran tersedia, tetapi menjelaskan bahwa pendaftaran mandiri ditutup.\n\n**Koreksi status akun setelah pemeriksaan database:** Auth sudah memiliki satu pengguna internal pengelola yang terkonfirmasi, tetapi tabel `game_profiles` ternyata kosong. Profil admin kemudian dipasangkan pada pengguna Auth tersebut; tidak dibuat akun Auth admin kedua. Karena akun admin sudah ada, halaman `/register` hanya menyampaikan bahwa pendaftaran mandiri ditutup dan mengarahkan ke login. Akun pemain nantinya dibuat oleh admin melalui jalur provisioning terproteksi.\n\nHalaman `/profile` kini memungkinkan pengguna mengubah nama tampilan dan memilih avatar. Migration `20261220143759_allow_safe_profile_edits.sql` membatasi hak UPDATE ke kolom `display_name`, `avatar_key`, dan `updated_at` dengan policy kepemilikan. Username dan role tetap tidak dapat diubah pemain. Password admin tidak diubah.\n\nDokumen turunan yang diperbarui: README, DEVELOPMENT_LOG, CHANGELOG, ROADMAP, DATABASE, SECURITY, ADMIN_BOOTSTRAP, dan KNOWN_ISSUES. Database CBT tidak disentuh. Vercel SSO tetap aktif.
+**Langkah berikutnya:** verifikasi CI dan deployment, lalu tinjau Lounge di desktop/ponsel. Berikutnya fokus pada identitas avatar dan progres demo sebelum integrasi soal CBT baca-saja.
+
+## 20 Desember 2026 — Penyederhanaan Lounge dan alur akun (versi 2.9)
+
+Lounge disederhanakan menjadi ruang berkumpul yang lebih lapang: sapaan, ilustrasi lounge, satu tombol masuk, dan satu tujuan permainan aktif (Battle Arena demo). Kartu-kartu status/fitur yang sebelumnya membuat halaman terasa seperti dashboard dihapus. Tautan info pendaftaran tersedia, tetapi menjelaskan bahwa pendaftaran mandiri ditutup.
+
+**Koreksi status akun setelah pemeriksaan database:** Auth sudah memiliki satu pengguna internal pengelola yang terkonfirmasi, tetapi tabel `game_profiles` ternyata kosong. Profil admin kemudian dipasangkan pada pengguna Auth tersebut; tidak dibuat akun Auth admin kedua. Karena akun admin sudah ada, halaman `/register` hanya menyampaikan bahwa pendaftaran mandiri ditutup dan mengarahkan ke login. Akun pemain nantinya dibuat oleh admin melalui jalur provisioning terproteksi.
+
+Halaman `/profile` kini memungkinkan pengguna mengubah nama tampilan dan memilih avatar. Migration `20261220143759_allow_safe_profile_edits.sql` membatasi hak UPDATE ke kolom `display_name`, `avatar_key`, dan `updated_at` dengan policy kepemilikan. Username dan role tetap tidak dapat diubah pemain. Password admin tidak diubah.
+
+Dokumen turunan yang diperbarui: README, DEVELOPMENT_LOG, CHANGELOG, ROADMAP, DATABASE, SECURITY, ADMIN_BOOTSTRAP, dan KNOWN_ISSUES. Database CBT tidak disentuh. Vercel SSO tetap aktif.
 
 ## Pembaruan 21 Desember 2026 — Pengelolaan akun pemain
 
@@ -260,3 +277,10 @@ CI untuk perbaikan tab admin lulus (TypeScript dan production build), dan Vercel
 - Edge Function `racing-game` diperbarui ke versi 2; validasi sekarang memastikan pilihan jawaban yang dikirim termasuk opsi yang diterbitkan server.
 - Verifikasi SQL: RLS pada `racing_attempts` aktif; hak SELECT anon dan authenticated = false; hak SELECT service_role = true.
 - Supabase Security Advisor memberi INFO `rls_enabled_no_policy` untuk `racing_attempts`. Ini disengaja: tidak ada akses langsung klien; hanya service role di Edge Function. Advisor juga mengingatkan Leaked Password Protection masih nonaktif (pengaturan Auth yang sudah ada, belum diubah).
+
+
+## Catatan verifikasi terbaru — 21 Desember 2026
+- Kesalahan pemisah baris literal pada `app/racing/page.tsx` diperbaiki pada commit `c3290abebb955d839f19b4de23b043a2e72d321d`.
+- TypeScript check untuk commit tersebut lulus. Production build berhenti saat prerender `/racing` karena environment Supabase tidak tersedia di runner CI, bukan karena error kompilasi.
+- Workflow CI diperbarui pada commit `08e70929e7440549abf58a5a5661d3a6a9675728`: build memakai URL/key placeholder khusus CI dan perubahan dokumentasi tidak memicu workflow.
+- Hasil workflow run `50736469305` masih perlu diperiksa sebelum menyatakan build lulus. Tidak ada deployment Vercel baru; SSO tetap aktif.
