@@ -66,3 +66,14 @@ Lihat Arsip Induk, Keputusan, dan Deployment untuk konteks lengkap.
 - [x] Sinkronisasi tipe TypeScript untuk tabel kelas, profil berkelas, dan ledger poin; Vercel TypeScript/build lulus dan deployment `dpl_24HaJ2g6ck2D5tApoGeQLrhGvvxw` READY.
 - [x] Akses anonim pada tabel kelas dan ledger dicabut; hanya pengguna login mendapat SELECT, dengan RLS riwayat poin per pemilik.
 - [ ] Pengelola menguji pembuatan kelas, bulk akun dalam kelas, pemindahan kelas, dan cetak kartu PIN.
+
+
+## Lounge dan Grisan Racing — 21 Desember 2026
+- [x] Menambahkan tampilan Lounge 3D-style berbasis CSS dan portal ke game.
+- [x] Menambahkan prototipe Racing dengan bank aritmetika perkalian/pembagian 1–10.
+- [ ] Jalankan CI TypeScript dan production build untuk commit fitur Lounge/Racing.
+- [ ] Uji interaksi dan layout Racing pada ponsel serta desktop.
+- [ ] Pindahkan validasi jawaban dan reward dari browser ke server sebelum poin dianggap resmi.
+- [ ] Integrasikan event poin ke ledger dengan idempotency dan audit.
+- [ ] Tentukan API baca CBT aman; game saat ini belum menggunakan soal CBT.
+- [ ] Scene Lounge masih ilustrasi CSS 3D-style, bukan multiplayer 3D WebGL; avatar dan pemain online belum tersinkron.
