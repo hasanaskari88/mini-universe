@@ -468,3 +468,8 @@ CI GitHub Actions run `50775351350` untuk commit avatar 3D `2f5a7e4aa7efbe9c7501
 - Supabase Edge Function racing-game versi 7 ACTIVE; validasi jawaban, boost, lima ronde, dan pencatatan poin server tetap dipertahankan.
 - GitHub Actions run 50777211870 SUCCESS (TypeScript + production build).
 - Vercel Production dpl_3ihKgVM5U4rCWQqqgcusT8qZFTcR READY untuk commit dbe84a8; CSS dan server source terbaru masih menunggu deployment akibat build rate limit.
+
+## 21 Desember 2026 — Pintu masuk Game World
+- Route root / sekarang langsung mengarahkan pemain ke Lounge 3D.
+- Landing page pemasaran dengan katalog fitur/kartu dihapus dari jalur utama.
+- Metadata aplikasi diperbarui menjadi Grisan Universe — Game World.
