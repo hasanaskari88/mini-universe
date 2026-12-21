@@ -156,3 +156,12 @@ Sumber Edge Function di GitHub telah disamakan dengan Supabase `racing-game` v6.
 - [ ] Uji dua sesi akun nyata untuk memastikan daftar online bertambah/berkurang saat join/leave.
 - [ ] Uji layar desktop/ponsel dan performa scene.
 - [ ] Tahap lanjutan setelah waiting room stabil: host/ready state dan start balapan serentak; jangan membuat fitur room privat atau sinkronisasi gerakan sebelum diperlukan.
+
+
+## Fokus Lounge — 21 Desember 2026
+- [x] Ganti landing page berkartu menjadi waiting room fullscreen.
+- [x] Gunakan Supabase Realtime Presence untuk pemain online aktual.
+- [x] Tampilkan pemain online sebagai avatar 3D sederhana di scene.
+- [ ] Luluskan CI avatar terbaru dan pastikan deployment Production otomatis READY.
+- [ ] Uji dua sesi pemain nyata pada browser.
+- [ ] Setelah Lounge stabil, implementasikan ready/host dan sinyal mulai bersama secara minimal; room privat dan sinkronisasi gerakan penuh tetap ditunda.
