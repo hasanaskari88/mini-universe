@@ -615,3 +615,18 @@ Catatan kronologis sesi kerja. Setiap entri mencatat tujuan, perubahan, hasil ve
 - Edge Function `admin-player-management` diperbarui ke versi 5 ACTIVE dengan aksi `update-player-name`. Aksi memverifikasi JWT dan role admin, memvalidasi kode pemain serta nama 1–40 karakter, lalu hanya memperbarui `display_name` dan `updated_at`.
 - Panel Peserta kini menyediakan tombol **Edit nama**. Perubahan nama tidak mengubah kode login, PIN, kelas, maupun riwayat poin.
 - Perubahan UI terbaru menunggu CI dan deployment berikutnya. Tidak ada akun/kelas uji yang dibuat.
+
+
+## 21 Desember 2026 — Implementasi awal Lounge dan Grisan Racing
+
+**Pemeriksaan awal:** CI run `50732254962` selesai sukses (TypeScript check dan production build) untuk perubahan edit nama peserta. Deployment Vercel untuk SHA `36a166dc7c4d3c37b1e2b544b0621c5f` belum ditemukan.
+
+**Implementasi baru:**
+- Membuat `app/racing/page.tsx`, game balap solo delapan ronde dengan pertanyaan perkalian/pembagian dasar. Soal dibuat acak dengan operand 1–10; operasi pembagian dibentuk dari hasil perkalian sehingga jawabannya bilangan bulat; pilihan jawaban berada pada rentang 1–100.
+- BOOST hanya bertambah saat jawaban benar. Perhitungan bonus berdasarkan waktu respons, dengan batas minimum; jawaban salah tidak menambah boost.
+- Memperbarui `app/lounge/page.tsx` menjadi social hub bertema pulau, avatar ilustratif, portal, dan kartu destinasi menuju Racing, Mini Challenge, serta Profil.
+- Menambahkan CSS responsif untuk scene Lounge dan lintasan Racing di `app/globals.css`, tanpa dependensi eksternal.
+
+**Batas MVP:** visual 3D saat ini adalah CSS 3D-style, bukan Three.js/WebGL. Racing masih solo dan client-side; skor belum tervalidasi server, belum tersimpan ke `player_point_events`, dan belum masuk peringkat. Soal adalah bank aritmetika lokal, bukan data CBT. Tidak ada perubahan pada repo/database CBT atau Supabase schema.
+
+**Pemeriksaan berikutnya:** jalankan CI TypeScript/build pada commit game; perbaiki error sebelum mempertimbangkan deployment. Vercel SSO tetap aktif dan tidak ada perubahan konfigurasi deployment.
