@@ -472,6 +472,6 @@ Referensi sumber disimpan di root repository sebagai game dikejar macan.html. Im
 
 ## Status deployment Racing — 21 Desember 2026
 - Deployment Production manual untuk commit referensi HTML 318e9ea02b0fc1556080b39ed8feb6cc46b8277b berhasil: dpl_HauCd2k2SoBajk17bqKoE7ihYpHX READY. Ini memastikan deployment manual dapat berjalan pada saat percobaan tersebut.
-- Source kode terbaru eac678447e3b55bb3aab60521751f987b426b422 lulus GitHub Actions run #313 (50852713312): TypeScript check dan production build SUCCESS.
+- Source kode terbaru 9bb6e437f1dd19308e4d314916b7a252241ac0df lulus GitHub Actions run #318 (50853823614): TypeScript check dan production build SUCCESS. Model macan dipindahkan lebih dekat ke implementasi createTiger pada HTML referensi.
 - Percobaan Production untuk source terbaru ditolak Vercel dengan HTTP 402 api-deployments-free-per-day: batas jumlah deployment harian (>100) dan retry 24 jam. Ini berbeda dari kuota build/usage dan bukan SSO.
 - Production saat ini masih menggunakan commit 318e9ea; source terbaru tetap tersimpan di main dan belum tayang. Tidak ada klaim uji visual browser.

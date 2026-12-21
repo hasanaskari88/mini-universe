@@ -416,7 +416,8 @@ Catatan: entri lama yang menyebut CI run `50779342847` masih pending atau menyeb
 - [x] Mengosongkan jarak awal di sekitar gerbang pertama.
 - [x] Menempatkan finish 85 unit setelah pos kuis kelima, sesuai referensi HTML.
 - [x] GitHub Actions run #312 (50852541984) SUCCESS untuk commit c7e4756.
-- [x] CI run #313 (50852713312) SUCCESS untuk commit eac6784; TypeScript check dan production build lulus.
+- [x] CI run #318 (50853823614) SUCCESS untuk commit 9bb6e43; TypeScript check dan production build lulus.
+- [x] Kesalahan TypeScript nama variabel head ganda pada port model macan (run #317) sudah diperbaiki pada commit 9bb6e43.
 
 
 ### Pembersihan CSS Racing — 21 Desember 2026

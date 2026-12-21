@@ -1040,3 +1040,11 @@ Verifikasi:
 - Verifikasi susulan: GitHub Actions run #313 (50852713312) SUCCESS untuk commit eac678447e3b55bb3aab60521751f987b426b422; TypeScript check dan production build lulus setelah perubahan jarak finish.
 
 - Konsolidasi CSS akhir: aturan fullscreen/modal Racing yang berulang dibersihkan dan diganti satu blok responsif; layar awal dan tautan keluar juga diberi style eksplisit. README dan ikon start diperbarui agar konsisten memakai nama Dikejar Macan.
+
+
+## 21 Desember 2026 — Port model macan persis dari HTML dan verifikasi ulang
+- Model pengejar di Three.js diselaraskan langsung dengan fungsi createTiger pada game dikejar macan.html: badan belang, kepala, moncong, hidung, taring, mata/alis, telinga, ekor, dan empat kaki.
+- CI run #317 sempat menemukan nama variabel head ganda. Log dibaca, variabel model diberi awalan tiger, dan perbaikannya dikomit sebagai 9bb6e437f1dd19308e4d314916b7a252241ac0df.
+- GitHub Actions run #318 (50853823614) SUCCESS: TypeScript check dan production build lulus.
+- Vercel Production terbaru tetap deployment READY dpl_HauCd2k2SoBajk17bqKoE7ihYpHX untuk commit 318e9ea; source terbaru belum tayang karena batas deployment harian.
+- Rujukan resmi batas Vercel: https://vercel.com/docs/limits (Hobby 100 deployment per 24 jam; Pro 6000 per 24 jam). Batas ini terpisah dari pemakaian build/traffic biasa.

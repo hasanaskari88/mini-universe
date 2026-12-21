@@ -71,7 +71,7 @@ Pemeriksaan 21 Desember 2026: GitHub Actions run `50763015311` sukses (TypeScrip
 
 ## Status Racing — 21 Desember 2026
 - Referensi gameplay: game dikejar macan.html di root repository.
-- Kode Racing terbaru: commit eac6784 (kecepatan 18, BOOST +9, lima gerbang dengan jeda 12 detik, dunia pause saat kuis, pengejar macan, tiga jenis rintangan, finish setelah segmen lari lanjutan, dan layout responsif).
-- GitHub Actions run #313 SUCCESS untuk TypeScript dan production build.
-- Production READY saat ini masih commit 318e9ea (unggahan referensi HTML). Deployment source kode terbaru ditolak Vercel dengan HTTP 402 api-deployments-free-per-day (>100 deployment harian; retry 24 jam), bukan kegagalan build/SSO.
+- Kode Racing terbaru: commit 9bb6e43 (kecepatan 18, BOOST +9, lima gerbang dengan jeda 12 detik, dunia pause saat kuis, pengejar macan, tiga jenis rintangan, finish setelah segmen lari lanjutan, dan layout responsif).
+- GitHub Actions run #318 SUCCESS untuk TypeScript dan production build.
+- Production READY saat ini masih commit 318e9ea (unggahan referensi HTML). Deployment source kode terbaru ditolak Vercel dengan HTTP 402 api-deployments-free-per-day (>100 deployment harian; retry 24 jam), bukan kegagalan build/SSO. Dokumentasi Vercel menyebut batas Hobby 100 deployment/24 jam: https://vercel.com/docs/limits.
 - Uji visual browser dan perangkat nyata belum dilakukan.

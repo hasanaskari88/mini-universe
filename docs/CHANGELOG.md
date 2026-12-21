@@ -551,3 +551,10 @@ CI GitHub Actions run `50775351350` untuk commit avatar 3D `2f5a7e4aa7efbe9c7501
 ### Racing — CSS consolidation and branding
 - Menghapus CSS fullscreen/modal Racing yang bertumpuk dan menyatukan aturan desktop/ponsel menjadi satu blok.
 - Memperbarui README, judul, dan ikon layar awal agar konsisten memakai Dikejar Macan.
+
+
+### Racing — model macan dan verifikasi terakhir
+- Model macan mengikuti geometri createTiger dari HTML referensi (termasuk empat kaki, belang, wajah, dan ekor).
+- Kesalahan TypeScript karena nama variabel head ganda diperbaiki.
+- GitHub Actions run #318 SUCCESS pada commit 9bb6e43 (TypeScript + production build).
+- Vercel Hobby membatasi 100 deployment/24 jam menurut dokumentasi resmi; Production saat ini masih commit referensi HTML 318e9ea, belum memuat kode terbaru.
