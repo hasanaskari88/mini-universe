@@ -27,3 +27,13 @@ Panel admin kini menerima daftar massal hingga 100 pemain (format kode | nama), 
 - [ ] Uji admin membuat kelas, membuat pemain dalam kelas, memindahkan kelas, dan cetak kartu.
 - [ ] Implementasikan game pertama sebagai sumber event poin; setelah itu aktifkan peringkat kelas, global, dan sekolah.
 \n\n## Penyederhanaan panel admin — 21 Desember 2026\n- [x] Memecah satu halaman panjang menjadi empat menu: Ringkasan, Peserta, Kelas, dan Kartu PIN.\n- [x] Ringkasan menampilkan jumlah peserta, kelas, dan peserta yang belum ditempatkan.\n- [ ] CI/build dan uji browser pada layar ponsel serta desktop.\n- [ ] Tahap berikut: edit data peserta, status akun aktif/nonaktif, dan pengelolaan kelas yang lebih lengkap; lakukan tanpa mengubah PIN/role secara langsung dari browser.\n
+
+## Pembaruan 21 Desember 2026 — Game pertama
+- [x] Menyusun bank aritmetika awal: perkalian/pembagian dasar dengan operand 1–10 dan hasil maksimal 100.
+- [x] Membuat prototipe game Racing 8 ronde dengan BOOST dari jawaban benar dan bonus kecepatan.
+- [x] Menyegarkan Lounge sebagai hub sosial 3D-style dengan portal ke permainan.
+- [ ] Luluskan CI untuk implementasi Racing/Lounge dan verifikasi tampilan ponsel/desktop.
+- [ ] Pindahkan pembuatan soal, pemeriksaan jawaban, dan pemberian reward ke server; simpan event poin dengan idempotency key.
+- [ ] Setelah alur server aman, aktifkan riwayat poin/peringkat.
+- [ ] Integrasikan soal CBT setelah API baca khusus tersedia; jangan akses tabel CBT langsung dari browser.
+- [ ] Multiplayer realtime dan scene 3D WebGL/Three.js tetap tahap lanjutan setelah game solo stabil.
