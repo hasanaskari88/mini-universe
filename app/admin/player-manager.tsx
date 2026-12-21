@@ -26,7 +26,8 @@ export default function PlayerManager(){
    <label htmlFor="class-name">Nama kelas</label><div className="class-create-row"><input id="class-name" value={className} onChange={e=>setClassName(e.target.value)} maxLength={40} placeholder="Contoh: 6A" required/><button className="player-refresh" type="submit" disabled={busy||!className.trim()}>Tambah kelas</button></div>
    {classes.length>0?<small>Kelas tersedia: {classes.map(c=>c.name+" ("+c.school_name+")").join(" • ")}</small>:<small>Belum ada kelas. Buat kelas terlebih dahulu sebelum menambahkan pemain.</small>}
   </form>
-  </>:null}\n  {tab==="peserta"?<><form className="player-manager-form" onSubmit={createBulk}>
+  </>:null}
+  {tab==="peserta"?<><form className="player-manager-form" onSubmit={createBulk}>
    <h3>2. Tambah pemain sekaligus</h3><p className="player-help">Satu baris untuk satu pemain. Pisahkan kode dan nama dengan tanda |.</p>
    <div className="player-example"><strong>Contoh:</strong><br/>andi01 | Andi Saputra<br/>budi02 | Budi Santoso<br/>citra03 | Citra Lestari</div>
    <label htmlFor="bulk-class">Masukkan ke kelas</label><select id="bulk-class" value={classId} onChange={e=>setClassId(e.target.value)} required disabled={classes.length===0}><option value="">Pilih kelas</option>{classes.map(c=><option key={c.id} value={c.id}>{c.name} — {c.school_name}</option>)}</select>
