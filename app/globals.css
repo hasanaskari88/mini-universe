@@ -492,3 +492,42 @@ html:has(.buto-playing), body:has(.buto-playing) { height:100%; overflow:hidden;
  .buto-playing .race-choices button span{width:24px;height:24px;margin-right:6px}
  .buto-active .buto-exit{top:118px;left:10px}
 }
+
+
+/* Compact in-world quiz: keep the racing lane and obstacles visible. */
+.buto-playing.buto-quiz-visible .buto-question-card {
+  position:absolute; z-index:7; top:auto; left:auto; right:18px; bottom:72px;
+  width:min(330px,calc(100% - 36px)); max-height:42dvh; overflow:auto;
+  transform:none; margin:0; padding:14px 16px;
+  border:1px solid #b8efc9; border-radius:18px;
+  color:#f4fff5; background:#123b2cdd;
+  box-shadow:0 8px 28px #06170e55;
+  backdrop-filter:blur(10px);
+}
+.buto-playing.buto-quiz-visible .buto-question-card h2 {
+  margin:9px 0; color:#fff; font-size:clamp(1.05rem,2vw,1.35rem);
+  line-height:1.2; text-align:left;
+}
+.buto-playing.buto-quiz-visible .buto-question-card .race-instruction { margin:6px 0 9px; color:#d7f7df; font-size:.72rem; }
+.buto-playing.buto-quiz-visible .buto-question-card .race-question-top { font-size:.68rem; }
+.buto-playing.buto-quiz-visible .buto-question-card .race-question-top small { color:#c5e8cf; }
+.buto-playing.buto-quiz-visible .buto-question-card .race-choices { grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; }
+.buto-playing.buto-quiz-visible .buto-question-card .race-choices button {
+  min-height:42px; padding:7px 9px; border:1px solid #b7d8bd;
+  border-radius:11px; color:#193c2b; background:#f5fff3;
+  box-shadow:none; font-size:.9rem;
+}
+.buto-playing.buto-quiz-visible .buto-question-card .race-choices button span {
+  width:21px; height:21px; margin-right:6px; border-radius:7px; font-size:.7rem;
+}
+.buto-playing.buto-quiz-visible .buto-question-card .race-feedback { margin-top:8px; padding:8px; color:#173b2b; }
+.buto-playing.buto-quiz-visible .buto-question-card .race-primary { min-height:38px; padding:8px 12px; font-size:.75rem; }
+@media(max-width:650px) {
+  .buto-playing.buto-quiz-visible .buto-question-card {
+    right:10px; bottom:58px; width:min(290px,calc(100% - 20px));
+    max-height:34dvh; padding:11px 12px; border-radius:15px;
+  }
+  .buto-playing.buto-quiz-visible .buto-question-card h2 { margin:7px 0; font-size:1.08rem; }
+  .buto-playing.buto-quiz-visible .buto-question-card .race-choices { gap:6px; }
+  .buto-playing.buto-quiz-visible .buto-question-card .race-choices button { min-height:38px; padding:6px; font-size:.82rem; }
+}
