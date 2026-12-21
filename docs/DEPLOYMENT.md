@@ -64,3 +64,10 @@ Jika deployment Production gagal, baca build log dan perbaiki sumber pada branch
 - SSO Protection tetap aktif.
 
 **Verifikasi lanjutan:** GitHub Actions run `50736870155` sukses untuk TypeScript check dan production build. Edge Function leaderboard versi 2 aktif. Belum ada deployment Vercel baru; SSO Protection tetap aktif.
+
+
+## Admin play access — 21 Desember 2026
+- Edge Function `racing-game` versi 3 ACTIVE, `verify_jwt=true`.
+- Edge Function `leaderboard` versi 3 ACTIVE, `verify_jwt=true`.
+- Kedua fungsi memverifikasi role admin/player dari profil database.
+- CI UI dan deployment Vercel untuk commit terbaru masih perlu diverifikasi. SSO Protection tidak diubah.
