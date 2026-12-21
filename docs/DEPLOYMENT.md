@@ -123,4 +123,14 @@ Ini **bukan larangan khusus untuk Production** dan bukan masalah domain. Namun p
 - Karena commit tersebut dibuat di atas source Three.js yang sudah berada di `main`, hasil Production memuat scene Three.js Lounge dan Racing, serta leaderboard multi-mode.
 - Kesimpulan operasional: gunakan integrasi Git resmi sebagai jalur rilis utama. Penolakan sebelumnya terjadi pada pembuatan deployment melalui REST API langsung; Git deployment berikutnya berhasil. Jangan menganggap penolakan REST API sebagai larangan umum pada Production.
 - SSO Protection tetap aktif untuk seluruh deployment. Pemeriksaan visual end-to-end melalui browser/perangkat masih perlu dilakukan dengan akses Vercel normal; jangan membuat tautan share sementara yang melewati perlindungan SSO.
-\n\n### Status setelah perubahan Dikejar Buto Ijo — 21 Desember 2026\n- Source commit terbaru: `68a29d363298ed3434a1040ca346b1b18225e7dc`.\n- CI GitHub Actions run `50761632666` sukses (TypeScript dan production build).\n- Vercel belum menampilkan deployment untuk SHA tersebut pada pemeriksaan terakhir. Production terverifikasi masih deployment `dpl_9P7A6ctBwu7RFWq9LwFMjpdPcX2M` dari commit `1cdc89c37efb0a50e0ed1553bb3e3d9722ab33c0`.\n- Tunggu jalur Git deployment resmi; jangan mengulang REST API create deployment atau mengubah SSO/paket/pengaturan keamanan.\n
+
+
+### Status setelah perubahan Dikejar Buto Ijo — 21 Desember 2026
+- Source commit terbaru: `68a29d363298ed3434a1040ca346b1b18225e7dc`.
+- CI GitHub Actions run `50761632666` sukses (TypeScript dan production build).
+- Vercel belum menampilkan deployment untuk SHA tersebut pada pemeriksaan terakhir. Production terverifikasi masih deployment `dpl_9P7A6ctBwu7RFWq9LwFMjpdPcX2M` dari commit `1cdc89c37efb0a50e0ed1553bb3e3d9722ab33c0`.
+- Tunggu jalur Git deployment resmi; jangan mengulang REST API create deployment atau mengubah SSO/paket/pengaturan keamanan.
+
+
+### Catatan deployment runner — 21 Desember 2026
+Deployment untuk commit `b49eabdb4da3c900157aa4f56ef69dca8f380a93` gagal karena dua ekspresi JSX kontrol lajur. Perbaikan berada pada commit `f4c2c4a5759039f791fc58dbd3ea3dec9bacfd83`; CI untuk commit tersebut masih antre saat dokumentasi ini diperbarui. Jangan membuat deployment manual melalui REST API; ikuti integrasi Git otomatis pada `main`.

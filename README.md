@@ -44,3 +44,7 @@ Fitur pengelolaan pemain juga menyediakan kartu login siap cetak. Password semen
 
 ## Tampilan 3D
 Lounge dan Dikejar Buto Ijo kini menggunakan **Three.js/WebGL** untuk scene 3D real-time. Model awal dibangun dari geometri low-poly sederhana agar tidak membutuhkan aset 3D eksternal. Renderer membatasi pixel ratio, tidak memakai shadow map, dan menghormati preferensi reduced-motion. Perangkat tanpa dukungan WebGL mendapat pesan fallback; kontrol permainan dan soal tetap berupa UI HTML yang dapat digunakan.
+
+
+### Pembaruan Dikejar Buto Ijo — 21 Desember 2026
+Runner sekarang memiliki tiga nyawa, tabrakan rintangan, lompat/merunduk, swipe dan keyboard, koin, serta gerbang finish 3D dasar. Status attempt gagal dicatat di server tanpa reward. CI dan deployment untuk commit terakhir masih harus berstatus sukses/READY sebelum fitur dinyatakan live.

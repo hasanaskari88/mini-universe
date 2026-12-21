@@ -102,7 +102,8 @@ export default function RacingPage() {
       <div className="race-hud buto-hud">
         <div className="race-stat"><small>POS KUIS</small><strong>{question?question.round:0}/5</strong></div>
         <div className="race-stat"><small>NYAWA</small><strong className="buto-hearts">{"❤️".repeat(lives)}{"🤍".repeat(3-lives)}</strong></div>
-        <div className="race-stat"><small>KOIN</small><strong>🪙 {coins}</strong></div>\n        <div className="race-stat"><small>SKOR LARI</small><strong>{coins*10+correct*200}</strong></div>
+        <div className="race-stat"><small>KOIN</small><strong>🪙 {coins}</strong></div>
+        <div className="race-stat"><small>SKOR LARI</small><strong>{coins*10+correct*200}</strong></div>
         <div className="race-stat boost-stat"><small>BOOST</small><strong>{boost}%</strong><div className="boost-meter"><i style={{width:boost+"%"}}/></div></div>
       </div>
       <section className="race-question-card buto-question-card">

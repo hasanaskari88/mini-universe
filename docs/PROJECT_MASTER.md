@@ -13,7 +13,10 @@ Nama produk yang digunakan pada antarmuka adalah **Grisan Universe**. Nama repos
 
 Grisan Universe adalah website permainan edukatif berbasis dunia virtual 3D. Pembelajaran, latihan soal, eksplorasi, misi, dan interaksi pemain menjadi bagian dari pengalaman bermain. Mini Universe berdiri sendiri, bukan pengganti atau modifikasi website CBT sumber.
 
-### Game edukatif pertama — Dikejar Buto Ijo\nGame runner hutan 3D dengan tiga lajur, petualang, Buto Ijo sebagai pengejar, rintangan prosedural, koin, dan lima pos kuis perkalian. Pemain memilih kelas 3–6; server membuat serta memeriksa soal sesuai kelas, menyimpan attempt privat, dan mencatat poin ke ledger Grisan.\n\n## 2. Visi fitur
+### Game edukatif pertama — Dikejar Buto Ijo
+Game runner hutan 3D dengan tiga lajur, petualang, Buto Ijo sebagai pengejar, rintangan prosedural, koin, dan lima pos kuis perkalian. Pemain memilih kelas 3–6; server membuat serta memeriksa soal sesuai kelas, menyimpan attempt privat, dan mencatat poin ke ledger Grisan.
+
+## 2. Visi fitur
 Akun dan profil pemain; avatar; lobby dan dunia virtual 3D; Battle Arena 1 lawan 1 atau tim dengan tantangan soal; Adventure World; XP, level, koin, lencana, inventory, item, leaderboard; emote dan chat dengan moderasi; panel admin.
 
 Target awal pengujian adalah 20–100 pemain bersamaan. Ini target uji beban, bukan jaminan kapasitas sebelum pengujian.
@@ -321,8 +324,19 @@ CSS 3D-style pada Lounge dan Racing diganti dengan scene **Three.js/WebGL**. Lou
 - CI run `50755270741` lulus penuh setelah perbaikan tipe `@types/three` dan urutan inisialisasi kart.
 - Deployment otomatis pertama gagal TypeScript, kemudian diperbaiki. Percobaan rilis ulang Production ditolak Vercel karena kuota API harian (`api-deployments-free-per-day`, retry 86400 detik).
 - Kode Three.js sudah berada di `main`; belum ada deployment READY yang memuatnya dan belum ada uji browser/perangkat.
-\n\n## 16. Status Dikejar Buto Ijo — 21 Desember 2026\n- Source game runner, pemilihan kelas 3–6, lima soal perkalian server-side, UI leaderboard lima soal, dan dokumentasi sudah berada di `main`.\n- Edge Function `racing-game` v5 dan `leaderboard` v5 ACTIVE; keduanya tetap `verify_jwt=true`.\n- GitHub Actions run `50761542504` dan `50761632666` lulus untuk TypeScript check dan production build.\n- Vercel belum membuat deployment untuk commit `68a29d363298ed3434a1040ca346b1b18225e7dc`; Production yang terverifikasi masih commit `1cdc89c37efb0a50e0ed1553bb3e3d9722ab33c0`. Jangan menyebut fitur baru sudah live sebelum deployment READY.\n- Belum selesai: collision/damage dan 3 nyawa, swipe gesture, jump/slide yang terhubung dengan gameplay, Web Audio, gerbang finish 3D yang sesungguhnya, serta uji visual perangkat nyata.\n
+
+
+## 16. Status Dikejar Buto Ijo — 21 Desember 2026
+- Source game runner, pemilihan kelas 3–6, lima soal perkalian server-side, UI leaderboard lima soal, dan dokumentasi sudah berada di `main`.
+- Edge Function `racing-game` v6 dan `leaderboard` v5 ACTIVE; keduanya tetap `verify_jwt=true`.
+- GitHub Actions run `50761542504` dan `50761632666` lulus untuk TypeScript check dan production build.
+- Vercel belum membuat deployment untuk commit `68a29d363298ed3434a1040ca346b1b18225e7dc`; Production yang terverifikasi masih commit `1cdc89c37efb0a50e0ed1553bb3e3d9722ab33c0`. Jangan menyebut fitur baru sudah live sebelum deployment READY.
+- Sudah dibuat: collision dan 3 nyawa, swipe gesture, jump/slide, gerbang finish 3D dasar. Belum selesai: Web Audio, animasi kemenangan penuh, dan uji visual perangkat nyata.
+
  
  ## Status mekanik Dikejar Buto Ijo — 21 Desember 2026
  Game runner sekarang memiliki tiga nyawa, collision rintangan, lompat dan merunduk, koin, kontrol swipe/keyboard/tombol, jeda saat kuis, serta gerbang finish 3D. Lima soal perkalian dan validasi jawaban tetap di server. Koin adalah skor visual sesi dan belum ditambahkan ke ledger akun; poin akun tetap dihitung oleh Edge Function dari jawaban benar dan BOOST. Attempt yang game over diberi status failed dan tidak masuk leaderboard.
  
+
+## Status perbaikan mekanik — commit f4c2c4a
+Source runner dan dokumentasi perbaikan sudah berada di `main`. CI untuk commit ini masih antre saat pemeriksaan terakhir; deployment sebelumnya untuk commit b49eabd gagal karena ekspresi kontrol lajur yang sudah diperbaiki pada commit f4c2c4a. Jangan anggap Production sudah diperbarui sebelum deployment terbaru READY.
