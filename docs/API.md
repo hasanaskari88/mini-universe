@@ -94,3 +94,6 @@ Profil pemain membaca nama kelas dan event poin miliknya sendiri. Total poin dih
 - Server menghitung total dari `player_point_events` dan menggabungkan profil/kelas; data jawaban, PIN, email internal, dan UUID tidak dikirim ke browser.
 - Respons berisi hingga 100 entri dengan peringkat, nama tampilan, kelas/sekolah, dan poin; posisi akun sendiri dihitung dari seluruh daftar, bukan hanya 100 teratas.
 - Peringkat kelas dan sekolah dibatasi pada kelas/sekolah milik pemain yang sedang login.
+
+
+**Verifikasi leaderboard — 21 Desember 2026:** Edge Function `leaderboard` versi 2 ACTIVE dengan JWT verification. Perhitungan posisi pemain memakai seluruh daftar yang memenuhi scope; daftar yang dikirim ke UI dibatasi 100 entri.
