@@ -630,3 +630,20 @@ Catatan kronologis sesi kerja. Setiap entri mencatat tujuan, perubahan, hasil ve
 **Batas MVP:** visual 3D saat ini adalah CSS 3D-style, bukan Three.js/WebGL. Racing masih solo dan client-side; skor belum tervalidasi server, belum tersimpan ke `player_point_events`, dan belum masuk peringkat. Soal adalah bank aritmetika lokal, bukan data CBT. Tidak ada perubahan pada repo/database CBT atau Supabase schema.
 
 **Pemeriksaan berikutnya:** jalankan CI TypeScript/build pada commit game; perbaiki error sebelum mempertimbangkan deployment. Vercel SSO tetap aktif dan tidak ada perubahan konfigurasi deployment.
+
+
+## 21 Desember 2026 — Mengamankan alur Grisan Racing
+
+**Verifikasi sebelumnya:** GitHub Actions run `50733254370` sukses untuk Lounge/Racing versi awal: instalasi dependensi, TypeScript, dan production build seluruhnya lulus.
+
+**Perubahan server dan aplikasi:**
+- Menambahkan migration `20261221012000_create_private_racing_attempts.sql`; tabel `racing_attempts` hanya dapat diakses service role, dengan RLS aktif dan tanpa grant ke anon/authenticated.
+- Menambahkan Edge Function `racing-game` (aktif v1, JWT verification aktif). Fungsi memvalidasi user melalui Auth dan memastikan role `player`; membuat pertanyaan dan kunci di server; browser hanya menerima prompt dan opsi.
+- Jawaban dikirim per ronde; server menghitung waktu, ketepatan, boost, dan total. Conditional update berdasarkan ronde mencegah satu ronde yang sama diproses dua kali.
+- Pada ronde terakhir, server menulis reward ke ledger `player_point_events` memakai `reference_key` unik untuk idempotensi.
+- Mengubah `app/racing/page.tsx` agar meminta login, memakai Edge Function, menampilkan hasil server, dan memulai attempt baru.
+- Menyelaraskan tipe database di `src/types/database.ts`.
+
+**Aturan reward:** 10 poin untuk setiap jawaban benar ditambah `floor(boost/10)`; boost bertambah hanya untuk jawaban benar dan bonusnya lebih tinggi jika waktu respons lebih cepat. Tidak ada poin jika semua jawaban salah.
+
+**Batas yang masih ada:** game tetap solo, visual lintasan/lounge tetap CSS 3D-style, leaderboard belum dibuat, dan bank soal CBT belum terhubung. CI untuk commit server-side terbaru harus lulus sebelum dinyatakan siap; deployment Vercel tidak otomatis dijamin karena auto deployment main dinonaktifkan.
