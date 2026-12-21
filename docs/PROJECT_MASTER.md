@@ -432,3 +432,16 @@ Catatan ini menggantikan status Racing yang lebih lama di bagian sebelumnya bila
 - Belum ada verifikasi visual browser desktop/ponsel atau end-to-end dengan akun pemain nyata. Kesesuaian 100% terhadap contoh HTML pengguna belum dapat dinyatakan karena sumber HTML itu belum tersedia pada pemeriksaan repository ini.
 - Lounge sudah menjadi waiting room 3D sederhana dengan Presence, avatar lokal bergerak, dan portal Racing. Posisi avatar pemain lain belum disinkronkan.
 - Fokus tetap: selesaikan rilis Production dari main melalui integrasi otomatis saat tersedia, kemudian uji visual dan satu alur permainan nyata. Jangan membuat akun uji, jangan mengubah CBT sumber, jangan membuat multiplayer racing atau fitur baru sebelum game solo stabil.
+
+
+## Koreksi status akses dan rilis — 21 Desember 2026 (terbaru)
+
+Pemeriksaan langsung pengaturan project Vercel membuktikan SSO Protection sebelumnya aktif untuk semua target deployment, sehingga URL Production ikut meminta autentikasi Vercel. Ini adalah penghalang akses website, bukan penyebab build gagal. Build deployment Production terbaru berhasil; beberapa deployment sebelumnya berstatus CANCELED karena commit baru menggantikannya saat antrean build.
+
+Perbaikan: cakupan SSO diubah menjadi Preview saja. Artinya deployment Preview tetap dilindungi, sedangkan domain Production dapat diakses pemain tanpa keanggotaan tim Vercel. Login akun pemain di aplikasi tetap berlaku.
+
+- Deployment Production READY: dpl_4azj9dYWME398FcT5sbf3gjmA8bp
+- Source SHA deployment: 8c5dcaaef95ef48b9f70478fc432dd338b4277e9
+- Project setting setelah perbaikan: ssoProtection.deploymentType = preview.
+- Pengaturan diverifikasi ulang melalui Vercel setelah perubahan.
+- Belum ada uji visual browser atau pengujian login pemain setelah perubahan SSO. Status READY membuktikan build dan deployment berhasil, bukan membuktikan seluruh gameplay sudah benar.
