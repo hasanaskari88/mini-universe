@@ -481,6 +481,8 @@ CI GitHub Actions run `50775351350` untuk commit avatar 3D `2f5a7e4aa7efbe9c7501
 - Memperpanjang lintasan dan marka, serta memberi jarak gerbang kuis yang lebih wajar.
 - Memindahkan panel kuis ke kanan atas dan menghilangkan backdrop yang menutupi lintasan.
 - Memperjelas HUD dengan kontras lebih tinggi, teks lebih besar, dan tata letak responsif.
-### Verification pending
-- GitHub Actions dan deployment Production untuk commit terbaru.
-- Uji visual desktop/ponsel dan pengujian alur game lima gerbang sampai finish.
+### Verification
+- GitHub Actions run 50845115630 SUCCESS untuk commit kode 52698efb31e206ca85b43acb7f5538b2ba53696b (TypeScript check dan production build).
+- Vercel Production deployment dpl_G9VD4NN22ESvS8cSpnGJHxu2ipk2 READY untuk commit kode tersebut.
+- Deployment Production dokumentasi b6b2320dc4be03f7c9492e07342a962c9ee8ff51 juga READY dan membawa source kode yang sama.
+- Uji visual desktop/ponsel dan pengujian alur lima gerbang sampai finish masih diperlukan.
