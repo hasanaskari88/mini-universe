@@ -223,3 +223,7 @@ Penyebab daftar pemain gagal dimuat telah ditemukan pada ekstraksi header Bearer
 Verifikasi rilis kelas/poin: Supabase migrations `20261221003807` dan `20261221004045` diterapkan; Edge Function admin v4 ACTIVE; tipe database TypeScript disinkronkan; Vercel Production deployment `dpl_24HaJ2g6ck2D5tApoGeQLrhGvvxw` READY. Build melewati TypeScript dan kompilasi Next.js. GitHub Actions untuk commit terkait dibatalkan karena commit berikutnya masuk saat workflow berjalan.
 
 Arsip desain poin dan peringkat: [SCORING_AND_LEADERBOARD.md](SCORING_AND_LEADERBOARD.md).
+
+
+## Status verifikasi terbaru — 21 Desember 2026
+Commit penyederhanaan panel admin `d557190` gagal pada pemeriksaan TypeScript karena pemisah baris JSX tersimpan sebagai teks literal. Perbaikan dilakukan pada commit `845260d80fd989646006f946768f5120eca33004`. CI untuk commit perbaikan belum tersedia saat arsip ini diperbarui; jangan menganggap build atau deployment telah lulus. Tidak ada perubahan database atau deployment pada perbaikan tersebut.
