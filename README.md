@@ -5,7 +5,7 @@
 **Educational Multiplayer World** — dunia virtual edukatif yang menggabungkan pembelajaran, eksplorasi, tantangan, dan interaksi antarpemain.
 
 ## Status
-Fondasi Next.js, Lounge, login kode pemain, profil, dan panel pengelola sudah tersedia. Panel admin kini dapat membuat akun pemain, melihat daftar pemain, dan mengatur ulang password melalui Supabase Edge Function yang memverifikasi sesi serta role admin. Akun Auth pengelola pertama sudah ada dan profil admin telah dipasangkan pada `game_profiles`. Pendaftaran mandiri ditutup; akun pemain disiapkan oleh pengelola. Login/logout nyata tetap perlu diuji melalui browser. Setiap commit ke main dapat memicu deployment Production; Preview otomatis dinonaktifkan dan SSO tetap aktif.
+Fondasi Next.js, Lounge, login kode pemain, profil, dan panel pengelola sudah tersedia. Panel admin disusun dalam empat menu Ringkasan, Peserta, Kelas, dan Kartu PIN; fungsi provisioning massal, daftar/pencarian pemain, penempatan kelas, reset PIN, dan kartu login menggunakan Supabase Edge Function yang memverifikasi sesi serta role admin. UI bertab terbaru masih menunggu verifikasi build dan browser. Akun Auth pengelola pertama sudah ada dan profil admin telah dipasangkan pada `game_profiles`. Pendaftaran mandiri ditutup; akun pemain disiapkan oleh pengelola. Login/logout nyata tetap perlu diuji melalui browser. Setiap commit ke main dapat memicu deployment Production; Preview otomatis dinonaktifkan dan SSO tetap aktif.
 
 ## Prinsip utama
 - Aplikasi dan database Grisan Universe terpisah dari CBT sumber.
@@ -15,7 +15,7 @@ Fondasi Next.js, Lounge, login kode pemain, profil, dan panel pengelola sudah te
 - Setiap perubahan kode dan keputusan dicatat di docs/.
 
 ## Dokumentasi proyek
-- [Arsip Induk](docs/PROJECT_MASTER.md) — rujukan utama proyek.
+- [Arsip Induk](docs/PROJECT_MASTER.md).
 - [Bootstrap Pengelola Pertama](docs/ADMIN_BOOTSTRAP.md) — langkah membuat akun admin pertama. — rujukan utama proyek.
 - [Deployment](docs/DEPLOYMENT.md) — aturan Production-first, SSO, dan verifikasi.
 - [Panduan pengembangan tanpa Codespaces](docs/DEVELOPMENT_SETUP.md)
