@@ -78,3 +78,11 @@ Lakukan review RLS, secret scanning, dependency audit, uji otorisasi, dan pemeri
 - Setiap anak perlu akun sendiri. Berbagi akun akan menggabungkan poin/riwayat ke satu profil dan membuat evaluasi per anak tidak akurat.
 - Jangan memberi pemain hak tulis ke tabel kelas atau ledger poin. Perubahan kelas dan event reward harus melalui Edge Function/logika server dengan verifikasi role/identitas.
 - Riwayat poin append-only dan hanya dapat dibaca oleh pemilik akun; kelas hanya memuat metadata sekolah/kelas yang boleh dibaca pengguna terautentikasi.
+
+
+## Grisan Racing server boundary — 21 Desember 2026
+- Edge Function `racing-game` memakai `verify_jwt=true`, memanggil Auth `getUser(token)`, dan memeriksa `game_profiles.role = player`.
+- Tabel `racing_attempts` memiliki RLS aktif; akses anon/authenticated dicabut; hanya service role yang dapat mengelola state.
+- Field `question` menyimpan kunci jawaban dan tidak pernah dikembalikan oleh Edge Function. Klien hanya menerima prompt dan pilihan.
+- Reward dihitung server-side dan ditulis ke ledger dengan reference key unik.
+- Jangan pernah memindahkan service-role key ke environment `NEXT_PUBLIC_*` atau kode browser.
