@@ -82,6 +82,7 @@ Deno.serve(async (req: Request) => {
     if (attempt.current_round !== expectedRound) return reply({ error: "Jawaban ronde ini sudah dikirim. Lanjutkan ke soal berikutnya." }, 409);
 
     const q = attempt.question as StoredQuestion;
+    if (!Array.isArray(q.choices) || !q.choices.includes(choice)) return reply({ error: "Pilihan jawaban tidak tersedia pada soal ini." }, 400);
     const right = choice === q.answer;
     const elapsed = Math.max(0, (Date.now() - new Date(attempt.updated_at).getTime()) / 1000);
     const gain = right ? Math.max(8, Math.round(24 - Math.min(elapsed, 8) * 2)) : 0;
