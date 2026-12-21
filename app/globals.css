@@ -589,60 +589,62 @@ html:has(.buto-playing), body:has(.buto-playing) { height:100%; overflow:hidden;
 }
 
 
-/* Racing quiz layout: keep the track readable on wide screens and make answers
-   comfortably tappable on phones. The panel is centered instead of pinned right. */
-@media (min-width:651px){
-  .buto-playing .buto-question-card{
-    top:86px;right:auto;left:50%;bottom:auto;
-    width:min(560px,calc(100vw - 40px));
-    max-height:calc(100dvh - 112px);
-    padding:20px 22px;
-    transform:translateX(-50%);
-  }
-  .buto-playing .buto-question-card h2{
-    margin:12px 0;
-    text-align:center;
-    font-size:clamp(1.3rem,2vw,1.65rem);
-  }
-  .buto-playing .buto-question-card .race-choices{
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:10px;
-  }
-  .buto-playing .buto-question-card .race-choices button{
-    min-height:54px;
-    font-size:1.05rem;
-  }
+/* Racing layout aligned with the supplied full-screen Dikejar Macan reference. */
+.buto-playing .buto-question-card{
+  position:absolute;z-index:30;top:50%;left:50%;right:auto;bottom:auto;
+  width:min(560px,calc(100vw - 40px));
+  max-height:calc(100dvh - 48px);
+  overflow:auto;transform:translate(-50%,-50%);
+  padding:clamp(18px,3vw,28px);
+  border:3px solid #3b82f6;border-radius:24px;
+  background:#fff;
+  box-shadow:0 18px 70px rgba(0,0,0,.35),0 0 0 9999px rgba(0,0,0,.68);
 }
-@media (max-width:650px){
+.buto-playing .buto-question-card h2{
+  margin:16px 0;color:#26345a;
+  font-size:clamp(1.25rem,2.4vw,1.8rem);
+  line-height:1.35;text-align:left;
+}
+.buto-playing .buto-question-card .race-choices{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;
+}
+.buto-playing .buto-question-card .race-choices button{
+  min-height:56px;padding:12px 14px;border-radius:15px;font-size:1rem;
+}
+.buto-playing .buto-controls{
+  left:auto;right:16px;bottom:16px;transform:none;
+}
+.buto-playing .buto-controls button{min-width:50px;min-height:50px}
+.buto-playing.buto-quiz-visible .buto-controls{display:none}
+@media(min-width:651px){
+  .buto-playing .buto-hud{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .buto-playing .buto-question-card{width:min(560px,calc(100vw - 48px))}
+}
+@media(max-width:650px){
   .buto-playing .buto-hud{
     top:8px;left:8px;right:8px;
     grid-template-columns:repeat(3,minmax(0,1fr));
     gap:6px;padding:8px;
   }
   .buto-playing .buto-hud .race-stat{padding:7px 5px}
-  .buto-playing .buto-hud .race-stat small{font-size:.65rem}
-  .buto-playing .buto-hud .race-stat strong{font-size:1rem}
+  .buto-playing .buto-hud .race-stat small{font-size:.64rem}
+  .buto-playing .buto-hud .race-stat strong{font-size:.96rem}
   .buto-playing .buto-question-card{
-    top:106px;right:8px;left:8px;bottom:auto;
-    width:auto;
-    max-height:calc(100dvh - 124px);
-    padding:17px 14px;
-    transform:none;
-    border-radius:18px;
+    top:50%;left:50%;right:auto;bottom:auto;
+    width:calc(100vw - 24px);
+    max-height:calc(100dvh - 118px);
+    padding:16px 14px;border-radius:19px;
+    transform:translate(-50%,-50%);
   }
   .buto-playing .buto-question-card h2{
-    margin:10px 0;
-    text-align:center;
-    font-size:clamp(1.22rem,5vw,1.48rem);
+    margin:10px 0;font-size:clamp(1.12rem,4.8vw,1.35rem);
   }
-  .buto-playing .buto-question-card .race-instruction{font-size:.86rem}
-  .buto-playing .buto-question-card .race-choices{gap:8px}
+  .buto-playing .buto-question-card .race-choices{
+    grid-template-columns:1fr;gap:8px;
+  }
   .buto-playing .buto-question-card .race-choices button{
-    min-height:54px;
-    padding:10px 8px;
-    font-size:1.05rem;
+    min-height:50px;padding:10px 12px;font-size:1rem;
   }
-  .buto-playing .buto-question-card .race-choices button span{
-    width:25px;height:25px;margin-right:5px;
-  }
+  .buto-playing .buto-controls{right:10px;bottom:10px}
+  .buto-playing .buto-controls button{min-width:44px;min-height:44px}
 }
