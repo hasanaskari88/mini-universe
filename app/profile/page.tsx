@@ -11,7 +11,7 @@ export default async function PlayerProfilePage({searchParams}:ProfilePageProps)
  if(typeof userId!=="string")redirect("/login");
  const [{data:profile,error},{data:pointEvents}]=await Promise.all([
   supabase.from("game_profiles").select("username,display_name,avatar_key,role,class_id,class:game_classes(name,school_name)").eq("id",userId).maybeSingle(),
-  supabase.from("player_point_events").select("points_delta,activity_type,reason,created_at").eq("player_id",userId).order("created_at",{ascending:false}).limit(50)
+  supabase.from("player_point_events").select("points_delta,activity_type,reason,created_at").eq("player_id",userId).order("created_at",{ascending:false})
  ]);
  if(error||!profile)return <main className="auth-shell"><section className="auth-card"><span className="eyebrow">AKUN BELUM SIAP</span><h1>Profil pemain belum tersedia</h1><p className="auth-description">Hubungi pengelola untuk menyelesaikan penyiapan akun Grisan Universe.</p><form action={logoutPlayer}><button className="auth-submit" type="submit">Keluar dari akun</button></form></section></main>;
  const currentAvatar=avatars.find(a=>a.key===profile.avatar_key)??avatars[0],events=pointEvents??[],totalPoints=events.reduce((sum,event)=>sum+event.points_delta,0);
