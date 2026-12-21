@@ -43,7 +43,7 @@ Deno.serve(async (req: Request) => {
   const events: { player_id: string; points_delta: number }[] = [];
   for (let from = 0; ; from += 1000) {
     const { data, error } = await admin.from("player_point_events")
-      .select("player_id,points_delta").range(from, from + 999);
+      .select("id,player_id,points_delta").order("id", { ascending: true }).range(from, from + 999);
     if (error) return reply({ error: "Riwayat poin belum dapat dimuat." }, 500);
     events.push(...(data ?? []));
     if (!data || data.length < 1000) break;
@@ -75,7 +75,7 @@ Deno.serve(async (req: Request) => {
     }
   }
 
-  const ranked = filtered.map((player) => {
+  const allRanked = filtered.map((player) => {
     const cls = player.class_id ? classById.get(player.class_id) : undefined;
     return {
       id: player.id,
@@ -85,10 +85,10 @@ Deno.serve(async (req: Request) => {
       points: totals.get(player.id) ?? 0,
     };
   }).sort((a, b) => b.points - a.points || a.displayName.localeCompare(b.displayName, "id"))
-    .slice(0, 100);
-
+    ;
+  const myIndex = allRanked.findIndex((item) => item.id === me.id);
+  const ranked = allRanked.slice(0, 100);
   const entries = ranked.map(({ id, ...item }, index) => ({ rank: index + 1, ...item }));
-  const myIndex = ranked.findIndex((item) => item.id === me.id);
   return reply({
     scope,
     scopeLabel: scope === "global" ? "Global" : scope === "class" ? (myClass?.name ?? "Kelas") : (myClass?.school_name ?? "Sekolah"),
