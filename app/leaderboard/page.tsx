@@ -77,7 +77,7 @@ export default function LeaderboardPage() {
         </div>
         <nav className="leaderboard-tabs" aria-label="Kategori permainan">
           <button className={mode === "overall" ? "active" : ""} onClick={() => setMode("overall")}>Total Poin</button>
-          <button className={mode === "racing" ? "active" : ""} onClick={() => setMode("racing")}>🏎️ Grisan Racing</button>
+          <button className={mode === "racing" ? "active" : ""} onClick={() => setMode("racing")}>👹 Dikejar Buto Ijo</button>
         </nav>
         <div className="leaderboard-summary">
           <div><small>{mode === "racing" ? "POIN BALAP TERBAIK" : "TOTAL POIN AKUN"}</small><strong>{result?.myPoints ?? "—"}</strong></div>
@@ -109,7 +109,7 @@ export default function LeaderboardPage() {
             </div> : <div className="leaderboard-empty">{result?.message || (mode === "racing" ? "Belum ada balapan yang selesai." : "Belum ada poin yang tercatat. Selesaikan permainan untuk mulai mengisi papan peringkat.")}</div>}
         </section>
         <p className="leaderboard-note">{mode === "racing"
-          ? "Racing mengutamakan jumlah jawaban benar, lalu poin BOOST dari kecepatan, kemudian total waktu balapan. Yang dihitung adalah hasil terbaik tiap akun."
+          ? "Dikejar Buto Ijo mengutamakan jumlah jawaban benar, lalu poin BOOST dari kecepatan, kemudian total waktu balapan. Yang dihitung adalah hasil terbaik tiap akun."
           : "Total poin dijumlahkan dari riwayat hadiah resmi seluruh permainan. Papan peringkat khusus game tersedia terpisah."} PIN dan informasi login tidak pernah ditampilkan.</p>
       </section>
     </main>

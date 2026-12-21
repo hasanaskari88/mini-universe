@@ -26,8 +26,8 @@ Setiap akun pemain memiliki rekam jejak poin sendiri agar pengelola dapat mengev
 Fondasi database dan ringkasan profil sudah tersedia. Belum ada sumber aktivitas permainan yang menghasilkan event; karena itu angka awal 0 dan halaman leaderboard belum diterbitkan.
 
 
-## Sumber poin pertama — Grisan Racing (21 Desember 2026)
-- Game pertama yang menulis poin adalah Grisan Racing.
+## Sumber poin pertama — Dikejar Buto Ijo (21 Desember 2026)
+- Game pertama yang menulis poin adalah Dikejar Buto Ijo.
 - Hanya attempt yang selesai penuh yang menghasilkan event.
 - Rumus reward: `10 × jumlah benar + floor(total boost / 10)`.
 - BOOST diberikan hanya untuk jawaban benar; kecepatan respons memengaruhi boost.
@@ -56,10 +56,11 @@ Fondasi database dan ringkasan profil sudah tersedia. Belum ada sumber aktivitas
 
 
 ## Peringkat berdasarkan permainan — 21 Desember 2026
-- Papan peringkat kini memiliki kategori **Total Poin** dan **Grisan Racing**, masing-masing tetap dapat dilihat dalam lingkup Global, Kelas, dan Sekolah.
+- Papan peringkat kini memiliki kategori **Total Poin** dan **Dikejar Buto Ijo**, masing-masing tetap dapat dilihat dalam lingkup Global, Kelas, dan Sekolah.
 - Total Poin tetap menjumlahkan seluruh event hadiah pada `player_point_events`.
-- Grisan Racing memakai hasil terbaik per akun dari attempt yang selesai: jumlah benar tertinggi, lalu poin BOOST, lalu waktu total tercepat. Jika semuanya sama, hasil yang lebih awal menjadi pembeda.
+- Dikejar Buto Ijo memakai hasil terbaik per akun dari attempt yang selesai: jumlah benar tertinggi, lalu poin BOOST, lalu waktu total tercepat. Jika semuanya sama, hasil yang lebih awal menjadi pembeda.
 - Poin Racing dihitung dengan rumus yang sama seperti reward game: `10 × jumlah benar + floor(boost / 10)`. Durasi dihitung server dari `created_at` hingga `completed_at`.
 - Agregasi membaca `racing_attempts` hanya melalui Edge Function dengan service role; tabel attempt tetap tertutup bagi browser.
 - Kategori Time Attack dan Point Battle disiapkan sebagai arah pengembangan, tetapi belum ditampilkan sebagai mode aktif sebelum game dan sumber skornya tersedia.
-- Edge Function `leaderboard` versi 4 ACTIVE dengan `verify_jwt=true`. Uji tampilan dan hasil menggunakan akun nyata masih diperlukan.
+- Edge Function `leaderboard` versi 5 ACTIVE dengan `verify_jwt=true`. Total soal pada leaderboard diperbarui menjadi lima untuk Dikejar Buto Ijo.
+\n\n## Dikejar Buto Ijo — pembaruan 21 Desember 2026\n- Lima pos kuis perkalian per sesi.\n- Kelas 3: faktor 1–5; kelas 4: 1–10; kelas 5: 1–12; kelas 6: 2–15.\n- Nilai belajar dihitung dari jumlah benar × 20 (skala 100).\n- Reward server tetap memakai rumus `10 × jumlah benar + floor(total boost / 10)`.\n- Leaderboard game menampilkan hasil terbaik per akun dengan metrik lima soal, bukan delapan soal prototipe lama.\n
