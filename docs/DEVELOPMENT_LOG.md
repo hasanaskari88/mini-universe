@@ -653,3 +653,14 @@ Catatan kronologis sesi kerja. Setiap entri mencatat tujuan, perubahan, hasil ve
 
 
 **Status verifikasi terakhir:** Supabase migration berhasil diterapkan; query privilege memastikan RLS aktif dan tidak ada SELECT untuk anon/authenticated. Edge Function `racing-game` aktif v2 dengan JWT verification. GitHub Actions run `50733746260` dibatalkan oleh runner saat langkah setup Node (bukan kegagalan TypeScript/build); percobaan ulang belum mengembalikan job. Vercel tidak menemukan deployment untuk SHA UI terbaru `b7d97f98d517abf8979bf6400c6626f15a11eb6a`. Karena itu fitur belum dinyatakan lolos CI atau tayang di Production. Pengujian end-to-end menunggu akun pemain nyata; tidak dibuat akun uji.
+
+## 21 Desember 2026 — Perbaikan verifikasi build Racing
+
+**Temuan:** setelah pemisah baris literal di `app/racing/page.tsx` diperbaiki pada commit `c3290abebb955d839f19b4de23b043a2e72d321d`, GitHub Actions berhasil melewati setup Node, instalasi dependensi, dan TypeScript check. Production build kemudian gagal saat prerender `/racing` karena runner CI tidak memiliki `NEXT_PUBLIC_SUPABASE_URL` dan `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`; komponen client membuat Supabase client saat prerender.
+
+**Perbaikan jalur CI:**
+- Workflow diberi environment placeholder khusus build CI; nilai ini bukan kredensial proyek dan tidak digunakan pada deployment Vercel.
+- Perubahan dokumentasi saja dikecualikan dari trigger CI agar pembaruan arsip tidak membatalkan build yang sedang berjalan.
+- Commit workflow: `08e70929e7440549abf58a5a5661d3a6a9675728`.
+
+**Status:** workflow run `50736469305` untuk konfigurasi baru masih queued saat pencatatan. TypeScript check pada commit kode sudah lulus; production build belum dinyatakan lulus. Vercel Production tidak diubah dan SSO tetap aktif.
