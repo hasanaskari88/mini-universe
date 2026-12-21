@@ -964,3 +964,12 @@ Perubahan kode terakhir: \`519347777636f17505bc26fa2bbc7d5e5323c313\`. GitHub Ac
 - Memindahkan panel kuis ke kanan atas dengan lebar terbatas, menghapus backdrop fullscreen, serta memperbesar kontras dan tipografi HUD. Scene caption dekoratif disembunyikan saat bermain.
 - Commit kode: d20442b, 1a7db9b, 52698ef. CI dan deployment untuk perubahan ini menunggu hasil otomatis dari branch main.
 - Belum melakukan uji browser visual; belum menyatakan bahwa tampilan sudah sesuai sampai scene diuji di desktop dan ponsel.
+
+
+## 21 Desember 2026 — Pola rintangan dan koin Racing
+- Meninjau kembali kode Three.js terhadap contoh runner yang dilampirkan: masalah utama adalah enam rintangan lama disusun hanya berjarak 7 unit pada awal permainan, lalu respawn acak pada jarak 38–48 unit. Pola tersebut membuat ritme rintangan tidak konsisten.
+- Koin lama ditempatkan setiap 4,3 unit dengan pergantian lajur dan respawn acak per koin, sehingga jalur koin tidak membentuk pola yang mudah dibaca.
+- Mengganti pola awal menjadi satu rintangan per baris dengan jarak tetap 19 unit dan pola lajur bergantian; respawn mempertahankan jarak baris berdasarkan rintangan terdepan.
+- Koin disusun dalam kelompok tiga pada satu lajur aman, dengan jarak antar-koin 2,8 unit dan antar-kelompok 19 unit. Jendela pengambilan diperlebar agar tidak harus tepat menyentuh titik tengah.
+- Memperlebar toleransi deteksi tabrakan secara terukur, tetap mempertahankan kebutuhan lompat/merunduk.
+- Belum mengubah validasi jawaban, sistem BOOST, pencatatan poin server, atau alur lima gerbang.
