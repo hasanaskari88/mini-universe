@@ -261,3 +261,12 @@ CI GitHub Actions run `50775351350` untuk commit avatar 3D `2f5a7e4aa7efbe9c7501
 - [ ] Uji browser desktop/ponsel dan alur lima soal dengan akun pemain nyata.
 - [ ] Pastikan soal perkalian dan pembagian keduanya muncul dalam sesi nyata, serta reward tersimpan satu kali.
 - [ ] Uji avatar Lounge dan kontrol sentuh di perangkat nyata; sinkronisasi posisi antarperangkat belum tersedia.
+
+
+## Overlay soal Racing — perbaikan sedang diverifikasi
+- [x] Soal tidak lagi memakai modal besar di tengah dengan backdrop gelap fullscreen.
+- [x] Panel soal ringkas dipindahkan ke sisi kanan atas, di bawah HUD, agar area lintasan utama tetap terlihat.
+- [x] Runner tetap bergerak ketika panel soal menunggu jawaban; setelah jawaban dikirim, feedback ditampilkan saat jeda.
+- [ ] GitHub Actions untuk commit terbaru harus SUCCESS.
+- [ ] Verifikasi tampilan desktop dan mobile setelah Production deployment terbaru READY.
+- [ ] Cocokkan kembali hasil visual dengan referensi HTML pengguna; referensi aslinya belum tersedia pada konteks pemeriksaan ini.
