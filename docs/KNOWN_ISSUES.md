@@ -181,6 +181,8 @@ Lihat Arsip Induk, Keputusan, dan Deployment untuk konteks lengkap.
 - [x] Repository resmi menggunakan `heins14/grisan-universe`.
 - [x] Integrasi GitHub ChatGPT terpasang pada akun pemilik repository dan commit README berhasil.
 - [x] Vercel project tunggal terhubung ke repository baru pada branch `main`.
-- [ ] Deployment Production dari commit `6606d20` harus diverifikasi READY.
+- [x] Deployment README `6606d20` READY.
+- [x] Deployment arsip `229e152` READY pada Production.
 - [ ] Uji visual browser, ponsel, dan IFP untuk fitur runner terbaru masih diperlukan setelah deployment siap.
 - SSO Protection tetap aktif; tidak membuat Preview atau deployment manual.
+

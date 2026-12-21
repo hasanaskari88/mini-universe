@@ -49,13 +49,21 @@ Lounge dan Dikejar Buto Ijo kini menggunakan **Three.js/WebGL** untuk scene 3D r
 ### Pembaruan Dikejar Buto Ijo — 21 Desember 2026
 Runner sekarang memiliki tiga nyawa, tabrakan rintangan, lompat/merunduk, swipe dan keyboard, koin, serta gerbang finish 3D dasar. Status attempt gagal dicatat di server tanpa reward. CI dan deployment untuk commit terakhir masih harus berstatus sukses/READY sebelum fitur dinyatakan live.
 
-Pemeriksaan terbaru 21 Desember 2026: GitHub Actions run `50763015311` sukses (TypeScript check dan production build). Vercel belum membuat deployment untuk commit `700e8c495b25f98f5554e1a8719cbbdfde2a2a73`; Production masih pada deployment READY lama. Jangan menganggap runner baru sudah live sebelum deployment baru READY.
+Pemeriksaan 21 Desember 2026: GitHub Actions run `50763015311` sukses (TypeScript check dan production build). Perubahan runner sudah ikut dalam source branch `main`; deployment Production terakhir yang diverifikasi berasal dari source `229e152` dan berstatus READY. Uji visual perangkat nyata tetap diperlukan.
 
 
 ## Status koneksi dan rilis — 21 Desember 2026
 - Repository resmi: [heins14/grisan-universe](https://github.com/heins14/grisan-universe), branch Production: `main`.
-- Integrasi GitHub ChatGPT kini terpasang pada akun pemilik repository `heins14`; akses baca/tulis sedang diverifikasi melalui commit dokumentasi.
+- Integrasi GitHub ChatGPT kini terpasang pada akun pemilik repository `heins14`; akses baca/tulis telah berhasil diverifikasi melalui commit dokumentasi.
 - Proyek Vercel yang dipakai tetap satu project dengan ID `prj_hq9ApEPnMmDvI8kdHw3ruCLTXGSG`; tidak membuat project duplikat.
 - GitHub Actions run `50763015311` untuk commit `700e8c495b25f98f5554e1a8719cbbdfde2a2a73` lulus TypeScript check dan production build.
-- Deployment Vercel dari commit tersebut belum terverifikasi READY. Jangan menyatakan perubahan terbaru live sebelum commit dan status Production cocok.
+- Deployment Production dari commit arsip `229e1527dd2363905a3b8bfb1c60775c656848f8` telah berstatus READY; sumber Git dan SHA telah cocok.
 - Preview otomatis tetap dinonaktifkan dan SSO Protection tidak diubah.
+
+
+## Verifikasi Production terbaru — 21 Desember 2026
+- Deployment: `dpl_Cb8tPzn6UdgukC3X9ET3LaoNR8mB`, status **READY**.
+- Source: `heins14/grisan-universe`, branch `main`, commit `229e1527dd2363905a3b8bfb1c60775c656848f8`.
+- Build Vercel berhasil: kompilasi Next.js, TypeScript, prerender 9 halaman, dan output deployment selesai.
+- Alias yang dikonfirmasi Vercel: `mini-universe.vercel.app`, `grisan-universe-heins14-6684.vercel.app`, dan `grisan-universe-git-main-heins14-6684.vercel.app`.
+- SSO Protection tetap aktif; domain tidak dibuka untuk publik.

@@ -410,4 +410,10 @@ Ringkasan perubahan proyek yang terlihat oleh pengembang/pengguna. Detail teknis
 - Memperbarui identitas repository resmi menjadi `heins14/grisan-universe`.
 - Memperbarui tautan CI dan tautan repository pada README.
 - Integrasi Vercel dikonfirmasi menunjuk ke project `grisan-universe` dan repository baru.
-- Commit dokumentasi memicu deployment Production dari SHA `6606d20`; status awal BUILDING, menunggu verifikasi akhir.
+- Commit README `6606d20` dan pembaruan arsip `229e152` berhasil melalui deployment Production READY. Deployment terakhir `dpl_Cb8tPzn6UdgukC3X9ET3LaoNR8mB` memakai repository `heins14/grisan-universe` / `main`.
+
+
+## 21 Desember 2026 — verifikasi Production
+- Deployment Production `dpl_Cb8tPzn6UdgukC3X9ET3LaoNR8mB` READY dari commit `229e152`.
+- Build Next.js, TypeScript, dan prerender halaman berhasil.
+- SSO Protection aktif; alias domain lama masih dipertahankan.
