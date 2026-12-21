@@ -33,6 +33,7 @@ export default function LeaderboardPage() {
   const [loading, setLoading] = useState(true);
   const [authRequired, setAuthRequired] = useState(false);
   const [error, setError] = useState("");
+  const [reloadKey, setReloadKey] = useState(0);
 
   useEffect(() => {
     let active = true;
@@ -61,7 +62,7 @@ export default function LeaderboardPage() {
     }
     void load();
     return () => { active = false; };
-  }, [mode, scope, supabase]);
+  }, [mode, scope, supabase, reloadKey]);
 
   return (
     <main className="leaderboard-page">
@@ -95,7 +96,7 @@ export default function LeaderboardPage() {
           <div className="leaderboard-card-title"><div><span className="eyebrow">{mode === "racing" ? "RACING SCOREBOARD" : "POINT SCOREBOARD"}</span><h2>{result?.scopeLabel ?? "Peringkat"}</h2></div><span className="leaderboard-trophy">🏆</span></div>
           {loading ? <p className="leaderboard-empty">Memuat papan peringkat…</p>
             : authRequired ? <div className="leaderboard-empty"><p>Masuk menggunakan akun pemain atau admin untuk melihat peringkat.</p><Link className="leaderboard-primary" href="/login">Masuk sekarang →</Link></div>
-            : error ? <div className="leaderboard-empty" role="alert">{error}<button onClick={() => { setMode(mode); setScope(scope); }}>Coba lagi</button></div>
+            : error ? <div className="leaderboard-empty" role="alert">{error}<button onClick={() => setReloadKey((value) => value + 1)}>Coba lagi</button></div>
             : result?.entries.length ? <div className="leaderboard-list">
               {result.entries.map((entry) => (
                 <div className={entry.rank <= 3 ? "leaderboard-row top-three" : "leaderboard-row"} key={entry.rank + "-" + entry.displayName}>
