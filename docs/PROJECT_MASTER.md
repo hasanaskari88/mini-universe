@@ -297,3 +297,11 @@ CI untuk perbaikan tab admin lulus (TypeScript dan production build), dan Vercel
 - Fungsi aktif versi 2 dengan `verify_jwt=true`; uji fungsional masih menunggu akun pemain nyata.
 
 **Verifikasi papan peringkat:** GitHub Actions run `50736870155` sukses (TypeScript dan production build). Supabase Edge Function `leaderboard` versi 2 ACTIVE dengan JWT verification. Belum ada deployment Vercel baru; SSO tetap aktif.
+
+
+## Admin bermain langsung — 21 Desember 2026
+- Akun admin sekarang dapat mencoba Grisan Racing tanpa berganti role atau akun.
+- Hasil attempt dan poin dicatat pada profil admin sendiri.
+- Leaderboard global mencakup profil admin dan pemain. Scope kelas/sekolah tetap mengikuti kelas/sekolah yang terpasang pada akun.
+- Edge Function `racing-game` versi 3 ACTIVE dan `leaderboard` versi 3 ACTIVE, keduanya `verify_jwt=true`.
+- CI halaman admin-play masih perlu diverifikasi; Vercel Production belum diubah.
