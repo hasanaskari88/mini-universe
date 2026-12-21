@@ -92,7 +92,7 @@ export default function RacingPage() {
     else if(dy<0)setJumping(true);else setSliding(true);
   }
 
-  return <main className="racing-page buto-page">
+  return <main className={`racing-page buto-page ${started ? "buto-playing" : ""}`}>
     <header className="racing-header"><Link className="brand" href="/lounge"><span className="brand-mark">✦</span><span>grisan universe<span className="brand-period">.</span></span></Link><Link className="racing-back" href="/lounge">← Kembali ke Lounge</Link></header>
     <section className="racing-wrap buto-wrap">
       <div className="racing-title"><span className="eyebrow">👹 FOREST RUNNER · MATH QUEST</span><h1>DIKEJAR <span>BUTO IJO!</span></h1><p>Hindari rintangan, kumpulkan koin, dan jawab perkalian untuk menjauhkan Buto Ijo!</p></div>
