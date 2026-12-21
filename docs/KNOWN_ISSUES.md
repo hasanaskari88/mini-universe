@@ -365,3 +365,5 @@ Catatan: entri lama yang menyebut CI run `50779342847` masih pending atau menyeb
 - [x] Menyusun koin menjadi kelompok tiga pada satu lajur, memperlebar area pengambilan, dan menjaga jarak kelompok.
 - [ ] Uji visual dan permainan langsung untuk memastikan ritme rintangan terasa wajar dan tidak ada rintangan yang berimpit dengan gerbang kuis.
 - [ ] Evaluasi visual cabang/rintangan merunduk; pastikan tidak tampak seperti palang yang menghalangi jalur secara tidak sengaja.
+
+- [x] Mengganti cabang horizontal yang tampak seperti palang dengan rintangan hewan hutan yang lebih sesuai referensi.
