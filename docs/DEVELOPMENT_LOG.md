@@ -992,3 +992,5 @@ Perubahan kode terakhir: \`519347777636f17505bc26fa2bbc7d5e5323c313\`. GitHub Ac
 - Mempertahankan pola lajur rintangan berurutan dan jarak dasar antarrintangan; tidak menambah jenis rintangan atau mengubah mekanik jawaban.
 - Perbaikan ini melengkapi gerak gerbang, kamera responsif, dan panel soal desktop/ponsel yang dicatat di bagian sebelumnya.
 - Status CI/Production untuk rangkaian perubahan terbaru masih perlu dikonfirmasi; belum ada klaim uji visual browser.
+
+- Penyelarasan akhir jalur koin: kelompok kelima dipindahkan melewati gerbang pertama, dan respawn koin juga menghindari zona 10 unit di sekitar gerbang kuis yang belum dilewati agar koin tidak bertumpuk pada portal.
