@@ -51,3 +51,5 @@ Fondasi database dan ringkasan profil sudah tersedia. Belum ada sumber aktivitas
 - Poin hasil permainan masuk ke ledger profil admin sendiri dan ikut ranking global.
 - Role admin tidak diturunkan atau diubah menjadi player.
 - Ranking kelas/sekolah admin hanya tersedia jika admin memang memiliki penempatan kelas yang valid.
+
+**Verifikasi admin:** akun admin dapat memperoleh poin pada profil sendiri dan tampil di global leaderboard. Akun admin saat ini belum terpasang ke kelas, sehingga tab Kelas saya/Sekolah saya akan memberi pesan bahwa penempatan kelas belum diatur.
