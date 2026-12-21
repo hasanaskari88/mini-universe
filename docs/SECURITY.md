@@ -70,3 +70,11 @@ Lakukan review RLS, secret scanning, dependency audit, uji otorisasi, dan pemeri
 - Bulk provisioning dibatasi maksimal 100 baris per permintaan. Setiap akun dibuat melalui Auth Admin lalu profil role player disisipkan; jika insert profil gagal, akun Auth yang baru dibuat dibatalkan.
 - Kredensial hanya dikembalikan untuk baris yang berhasil; jangan menyimpan plaintext ke log, database, atau arsip.
 - Kartu cetak berisi data login dan harus dibagikan secara pribadi; hasil cetak/clipboard harus dijaga oleh pengelola.
+
+
+## PIN siswa dan pemisahan rekam jejak — 21 Desember 2026
+- Akun siswa menggunakan PIN numerik acak 8 digit untuk memudahkan anak membaca dan memasukkan kredensial dari kartu. Ini hanya untuk akun pemain; akun admin tetap menggunakan password admin yang sudah ada.
+- PIN tetap tidak disimpan plaintext di database atau arsip; hanya dikembalikan sekali saat pembuatan/reset dan ditampilkan pada kartu cetak.
+- Setiap anak perlu akun sendiri. Berbagi akun akan menggabungkan poin/riwayat ke satu profil dan membuat evaluasi per anak tidak akurat.
+- Jangan memberi pemain hak tulis ke tabel kelas atau ledger poin. Perubahan kelas dan event reward harus melalui Edge Function/logika server dengan verifikasi role/identitas.
+- Riwayat poin append-only dan hanya dapat dibaca oleh pemilik akun; kelas hanya memuat metadata sekolah/kelas yang boleh dibaca pengguna terautentikasi.
