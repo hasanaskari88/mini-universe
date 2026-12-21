@@ -58,9 +58,9 @@ Jika deployment Production gagal, baca build log dan perbaiki sumber pada branch
 
 
 ## Papan peringkat — 21 Desember 2026
-- Supabase Edge Function `leaderboard` dideploy versi 1, ACTIVE, `verify_jwt=true`.
+- Supabase Edge Function `leaderboard` dideploy versi 2, ACTIVE, `verify_jwt=true`.
 - Halaman dan portal Lounge telah ditambahkan pada branch main.
-- CI terbaru untuk commit akhir halaman masih menunggu; Vercel Production belum diubah.
+- GitHub Actions run `50736870155` sukses; Vercel Production belum diubah.
 - SSO Protection tetap aktif.
 
 **Verifikasi lanjutan:** GitHub Actions run `50736870155` sukses untuk TypeScript check dan production build. Edge Function leaderboard versi 2 aktif. Belum ada deployment Vercel baru; SSO Protection tetap aktif.
