@@ -125,3 +125,13 @@ Lihat Arsip Induk, Keputusan, dan Deployment untuk konteks lengkap.
 - [x] Supabase `racing-game` v3 dan `leaderboard` v3 ACTIVE dengan JWT verification.
 - [x] Profil admin tersedia dan role admin tetap utuh; belum ada kelas.
 - [ ] Vercel Production belum diperbarui untuk UI admin-play; uji browser menunggu rilis yang disetujui.
+
+
+## Leaderboard per permainan — 21 Desember 2026
+- [x] Pilihan Total Poin dan Grisan Racing pada halaman leaderboard.
+- [x] Ranking Racing berdasarkan akurasi, BOOST, dan waktu total; satu hasil terbaik per akun.
+- [x] Edge Function `leaderboard` v4 ACTIVE dengan JWT verification.
+- [ ] CI TypeScript/build setelah perubahan leaderboard mode.
+- [ ] Uji browser dengan akun admin/pemain yang telah ada.
+- [ ] Rilis UI ke Vercel Production setelah batas deployment harian kembali tersedia.
+- [ ] Time Attack dan Point Battle belum aktif karena game sumbernya belum dibuat.
