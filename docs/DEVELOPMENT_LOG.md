@@ -1001,3 +1001,9 @@ Perubahan kode terakhir: \`519347777636f17505bc26fa2bbc7d5e5323c313\`. GitHub Ac
 - Commit tersebut memuat perbaikan kamera responsif, gerbang yang terus bergerak setelah memicu kuis, panel soal desktop/ponsel, jalur koin per lajur yang menghindari zona gerbang, serta zona aman rintangan.
 - Vercel Production terbaru yang terverifikasi saat pencatatan masih deployment `dpl_EHdanYToHRt59VDVH3WATNiob26o` READY untuk commit `4aa05f4`; deployment untuk commit `bf7b646` belum ditemukan saat pemeriksaan. Karena itu perubahan paling akhir belum dinyatakan tayang.
 - Uji visual manual di laptop dan HP masih belum dilakukan; jangan menganggap CI sebagai bukti visual/gameplay.
+
+
+### Kendala rilis Production — 21 Desember 2026
+- Status check Vercel pada commit `bf7b646bfa3357e17c351d9f11d2d2b9e5eb2254` menyatakan `Deployment rate limited — retry in 24 hours`.
+- Ini batas deployment Vercel, bukan SSO dan bukan kegagalan TypeScript/build. GitHub Actions run `50848290356` tetap SUCCESS.
+- Tidak dilakukan deploy manual berulang agar tidak membuang percobaan. Source terbaru aman tersimpan di `main`; Production saat ini masih commit `4aa05f4` sampai batas Vercel pulih.
