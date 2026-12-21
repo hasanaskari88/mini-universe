@@ -211,3 +211,10 @@ Kartu login menampilkan kode pemain dan password sementara satu kali saat akun d
 
 ## Pembaruan panel pengelola — 21 Desember 2026
 Penyebab daftar pemain gagal dimuat telah ditemukan pada ekstraksi header Bearer di Edge Function dan diperbaiki. Panel kini menerima daftar pemain massal (maksimal 100 baris, format `kode | nama`), menampilkan baris gagal secara terpisah, menyediakan pencarian, reset password, dan cetak kartu login massal pada A4. Password tidak disimpan; hasil hanya tampil sekali. Edge Function versi 3 ACTIVE. CI, deployment, serta uji browser masih menunggu.
+
+
+## Pembaruan kelas dan rekam jejak — 21 Desember 2026
+- Database sekarang memiliki `game_classes` (nama sekolah + kelas), relasi `game_profiles.class_id`, dan `player_point_events` sebagai ledger poin append-only.
+- Panel admin versi terbaru membuat kelas, menempatkan akun lama, dan membuat batch pemain pada kelas pilihan. PIN akun siswa 8 digit numerik; kredensial admin tidak diubah.
+- Profil pemain menampilkan kelas, total poin dari seluruh event, dan riwayat poin pribadi.
+- Peringkat kelas/global/sekolah direncanakan dari ledger yang sama setelah game pertama mulai mencatat poin. Belum ada event poin, jadi leaderboard belum diaktifkan.
