@@ -40,3 +40,7 @@ https://github.com/hasanaskari88/mini-universe
 Periksa Arsip Induk sebelum mengubah arsitektur atau lingkup. Setiap perubahan pada main akan dideploy ke Production; tinjau diff sebelum commit dan pastikan CI berhasil. Jangan menaruh secret, token, password, atau kunci jawaban di repository maupun kode sisi klien.
 
 Fitur pengelolaan pemain juga menyediakan kartu login siap cetak. Password sementara dibuat otomatis, ditampilkan satu kali kepada admin, dan tidak disimpan sebagai teks biasa. Jika pemain lupa password, admin dapat melakukan reset untuk menerbitkan kartu baru.
+
+
+## Tampilan 3D
+Lounge dan Grisan Racing kini menggunakan **Three.js/WebGL** untuk scene 3D real-time. Model awal dibangun dari geometri low-poly sederhana agar tidak membutuhkan aset 3D eksternal. Renderer membatasi pixel ratio, tidak memakai shadow map, dan menghormati preferensi reduced-motion. Perangkat tanpa dukungan WebGL mendapat pesan fallback; kontrol permainan dan soal tetap berupa UI HTML yang dapat digunakan.
