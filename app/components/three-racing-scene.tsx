@@ -91,11 +91,11 @@ export default function ThreeRacingScene({ boost = 0 }: { boost?: number }) {
     scene.add(kart);
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let progress = Math.PI * 0.52;
     kart.position.set(Math.cos(progress) * 6.82, 0, Math.sin(progress) * 6.82);
     kart.rotation.y = Math.PI - progress;
     const clock = new THREE.Clock();
     let raf = 0;
-    let progress = Math.PI * 0.52;
     const resize = () => {
       if (!mount.clientWidth || !mount.clientHeight) return;
       camera.aspect = mount.clientWidth / mount.clientHeight;
