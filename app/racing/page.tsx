@@ -92,7 +92,7 @@ export default function RacingPage() {
     <section className="racing-wrap buto-wrap">
       <div className="racing-title"><span className="eyebrow">👹 FOREST RUNNER · MATH QUEST</span><h1>DIKEJAR <span>BUTO IJO!</span></h1><p>Hindari rintangan, kumpulkan koin, dan jawab perkalian untuk menjauhkan Buto Ijo!</p></div>
       <div className="buto-scene-touch" onTouchStart={e=>{const t=e.touches[0];touchStart.current={x:t.clientX,y:t.clientY};}} onTouchEnd={handleTouchEnd}>
-        <ThreeRacingScene boost={boost} lane={lane} jumping={jumping} sliding={sliding} paused={paused} stopped={gameOver||escaped} finishGate={finishRun} onHit={loseLife} onCoin={()=>setCoins(v=>v+1)} onQuizGate={openQuizGate} onFinish={finishRace}/>
+        <ThreeRacingScene key={attemptId} boost={boost} lane={lane} jumping={jumping} sliding={sliding} paused={paused} stopped={gameOver||escaped} finishGate={finishRun} onHit={loseLife} onCoin={()=>setCoins(v=>v+1)} onQuizGate={openQuizGate} onFinish={finishRace}/>
       </div>
       {started&&!quizOpen&&!gameOver&&!escaped?<div className="runner-controls buto-controls"><button onClick={()=>setLane(v=>Math.max(0,v-1))} aria-label="Lajur kiri">←</button><button onClick={()=>setJumping(true)} aria-label="Melompat">⬆</button><button onClick={()=>setSliding(true)} aria-label="Merunduk">⬇</button><button onClick={()=>setLane(v=>Math.min(2,v+1))} aria-label="Lajur kanan">→</button></div>:null}
       <div className="race-hud buto-hud">
