@@ -453,3 +453,14 @@ Panel kuis hanya ditampilkan saat layar awal, pemuatan, hasil, atau ketika gerba
 
 ## Racing — tekanan pengejar dan skor lintasan
 Skor lari bertambah 12 poin per detik saat scene bergerak, 10 poin per koin, dan 200 poin per jawaban benar. Jawaban benar mengurangi tingkat ancaman Buto Ijo dan jawaban salah meningkatkannya; tabrakan juga mendekatkan pengejar sekaligus mengurangi nyawa. Gerak Buto Ijo mengikuti tingkat ancaman secara halus. Semua perubahan ancaman dan skor lari hanya memengaruhi tampilan/gameplay lokal; validasi jawaban dan poin akun tetap ditangani Edge Function.
+
+
+## Racing — perbaikan kecepatan, lintasan, panel kuis, dan HUD (21 Desember 2026)
+- Kecepatan runner dasar dinaikkan dari 3,2 menjadi 8,2 unit/detik; BOOST menambah kecepatan secara proporsional.
+- Jarak gerbang diperlebar: gerbang pertama berada sekitar 88 unit di depan dan interval berikutnya 100 unit, agar lima ronde tidak muncul terlalu rapat.
+- Jalan, marka, dan latar rumput diperpanjang untuk menopang seluruh lima gerbang; pepohonan didistribusikan lebih jauh sepanjang lintasan.
+- Panel kuis dipindahkan dari tengah ke sisi kanan atas, tanpa backdrop fullscreen. Panel hanya tampil saat gerbang memicu kuis; lintasan tetap terlihat di belakangnya.
+- HUD dibuat lebih kontras, teks diperbesar, setiap statistik diberi bidang terpisah, dan caption dekoratif scene disembunyikan saat bermain.
+- Validasi jawaban, boost, reward, dan rekam poin server tidak diubah.
+- Vercel project grisan-universe: SSO Protection terverifikasi hanya untuk Preview. Production bukan penyebab dua build error yang diperiksa; log menunjukkan Expected unicode escape di app/racing/page.tsx pada commit terdahulu.
+- Pengujian browser visual dan perangkat nyata tetap wajib sebelum menyatakan pengalaman bermain selesai.
