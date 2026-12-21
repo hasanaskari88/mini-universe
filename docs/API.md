@@ -85,3 +85,12 @@ Profil pemain membaca nama kelas dan event poin miliknya sendiri. Total poin dih
 - Reward: 10 poin per jawaban benar + `floor(boost/10)`; boost per jawaban benar minimum 8 dan maksimum 24, total boost dibatasi 100.
 - Tabel attempt tidak memiliki grant ke anon/authenticated. Jangan menambahkan akses browser langsung ke tabel tersebut.
 - Bank soal adalah generator matematika internal, bukan CBT. Integrasi CBT perlu endpoint terpisah.
+
+
+## Edge Function: `leaderboard`
+- URL fungsi: `/functions/v1/leaderboard`; JWT verification aktif.
+- Hanya akun role `player` yang dapat membaca.
+- Aksi menerima `scope`: `global`, `class`, atau `school`.
+- Server menghitung total dari `player_point_events` dan menggabungkan profil/kelas; data jawaban, PIN, email internal, dan UUID tidak dikirim ke browser.
+- Respons berisi hingga 100 entri dengan peringkat, nama tampilan, kelas/sekolah, dan poin; posisi akun sendiri dihitung dari seluruh daftar, bukan hanya 100 teratas.
+- Peringkat kelas dan sekolah dibatasi pada kelas/sekolah milik pemain yang sedang login.
