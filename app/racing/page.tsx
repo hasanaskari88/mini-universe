@@ -92,7 +92,8 @@ export default function RacingPage() {
     else if(dy<0)setJumping(true);else setSliding(true);
   }
 
-  return <main className={`racing-page buto-page ${started ? "buto-playing" : ""}`}>
+  return <main className={`racing-page buto-page buto-playing ${started ? "buto-active" : "buto-idle"}`}>
+    <Link className="buto-exit" href="/lounge" aria-label="Kembali ke Lounge">← Lounge</Link>
     <header className="racing-header"><Link className="brand" href="/lounge"><span className="brand-mark">✦</span><span>grisan universe<span className="brand-period">.</span></span></Link><Link className="racing-back" href="/lounge">← Kembali ke Lounge</Link></header>
     <section className="racing-wrap buto-wrap">
       <div className="racing-title"><span className="eyebrow">👹 FOREST RUNNER · MATH QUEST</span><h1>DIKEJAR <span>BUTO IJO!</span></h1><p>Hindari rintangan, kumpulkan koin, dan jawab perkalian untuk menjauhkan Buto Ijo!</p></div>
@@ -107,21 +108,21 @@ export default function RacingPage() {
         <div className="race-stat boost-stat"><small>BOOST</small><strong>{boost}%</strong><div className="boost-meter"><i style={{width:boost+"%"}}/></div></div>
       </div>
       <section className="race-question-card buto-question-card">
-        {loading?<div className="race-finish-panel"><span className="finish-trophy">🌳</span><h2>Menyiapkan hutan…</h2><p>Menyiapkan petualangan dan soal perkalian.</p></div>
+        {loading?<div className="race-finish-panel"><span className="finish-trophy">🌳</span><h2>Menyiapkan hutan…</h2><p>Menyiapkan petualangan berhitung.</p></div>
         :authRequired?<div className="race-finish-panel"><span className="finish-trophy">🔐</span><h2>Masuk untuk bermain</h2><p>Hasil permainan akan disimpan pada akunmu.</p><Link className="race-primary" href="/login">Masuk ke akun pemain →</Link></div>
-        :!started?<div className="race-finish-panel buto-start-panel"><span className="finish-trophy">👹</span><h2>Siap dikejar Buto Ijo?</h2><p>Pilih kelas untuk menyesuaikan tingkat soal perkalianmu.</p><div className="grade-picker" role="group" aria-label="Pilih kelas">{[3,4,5,6].map(value=><button key={value} className={grade===value?"selected":""} onClick={()=>setGrade(value)}>Kelas {value}</button>)}</div><div className="grade-hint">{grade===3?"Perkalian 1–5":grade===4?"Perkalian 1–10":grade===5?"Perkalian 1–12":"Perkalian 2–15"}</div><button className="race-primary" onClick={()=>void startRace()}>MULAI LARI! →</button>{error?<p role="alert" className="race-instruction">{error}</p>:null}</div>
+        :!started?<div className="race-finish-panel buto-start-panel"><span className="finish-trophy">👹</span><h2>Siap dikejar Buto Ijo?</h2><p>Pilih kelas untuk memulai petualangan berhitung.</p><div className="grade-picker" role="group" aria-label="Pilih kelas">{[3,4,5,6].map(value=><button key={value} className={grade===value?"selected":""} onClick={()=>setGrade(value)}>Kelas {value}</button>)}</div><div className="grade-hint">{grade===3?"Perkalian & pembagian dasar":grade===4?"Operasi bilangan 1–10":grade===5?"Operasi bilangan sampai 12":"Operasi bilangan sampai 15"}</div><button className="race-primary" onClick={()=>void startRace()}>MULAI LARI! →</button>{error?<p role="alert" className="race-instruction">{error}</p>:null}</div>
         :gameOver?<div className="race-finish-panel"><span className="finish-trophy">🌿</span><h2>WAKTU ISTIRAHAT!</h2><p>Buto Ijo berhasil menyusul. Coba lagi dan perhatikan rintangannya.</p><p className="race-final-score">{correct}/5 benar · {coins} koin terkumpul</p><button className="race-primary" onClick={()=>{setStarted(false);setQuestion(null);setError("");}}>COBA LAGI ↻</button></div>
         :escaped?<div className="race-finish-panel"><span className="finish-trophy">🏆</span><h2>BERHASIL LOLOS DARI BUTO IJO!</h2><p className="race-final-score">{correct} dari 5 jawaban benar · Nilai {correct*20}/100</p><p className="race-final-score">+{points??0} POIN</p><p>{coins} koin terkumpul. Poin akun sudah dicatat.</p><button className="race-primary" onClick={()=>{setStarted(false);setQuestion(null);setError("");}}>Main lagi ↻</button></div>
         :segmentActive?<div className="race-finish-panel buto-running-panel"><span className="finish-trophy">{finishRun?"🏁":"🏃"}</span><h2>{finishRun?"MENUJU GARIS FINISH!":"TERUS BERLARI!"}</h2><p>Geser kiri/kanan untuk pindah lajur. Geser ke atas untuk melompat, ke bawah untuk merunduk.</p><div className="runner-controls"><button onClick={()=>setLane(v=>Math.max(0,v-1))} aria-label="Lajur kiri">←</button><button onClick={()=>setJumping(true)} aria-label="Melompat">⬆ LOMPAT</button><button onClick={()=>setSliding(true)} aria-label="Merunduk">⬇ MERUNDUK</button><button onClick={()=>setLane(v=>Math.min(2,v+1))} aria-label="Lajur kanan">→</button></div></div>
         :finished?<div className="race-finish-panel"><span className="finish-trophy">🏁</span><h2>GERBANG FINISH SUDAH DEKAT!</h2><p>{correct}/5 jawaban benar · Nilai {correct*20}/100</p><p>Hadapi lintasan terakhir untuk menyelesaikan petualangan.</p><button className="race-primary" onClick={nextSegment}>LARI KE GARIS FINISH →</button></div>
-        :question?<><div className="race-question-top"><span>⭐ POS KUIS {question.round}/5</span><small>Perkalian · Kelas {grade}</small></div><h2>{question.prompt}</h2><p className="race-instruction">Jawab dengan tepat agar Buto Ijo semakin jauh tertinggal!</p>
+        :question?<><div className="race-question-top"><span>⭐ POS KUIS {question.round}/5</span><small>Berhitung · Kelas {grade}</small></div><h2>{question.prompt}</h2><p className="race-instruction">Jawab tepat untuk menambah BOOST dan menjauh dari Buto Ijo!</p>
           <div className="race-choices">{question.choices.map((choice,index)=><button key={question.round+"-"+choice} onClick={()=>void answer(choice)} disabled={answered!==null||busy} className={answered!==null&&choice===answered?(feedback.startsWith("Benar")?"is-right":"is-wrong"):""}><span>{String.fromCharCode(65+index)}</span>{choice}{answered===choice?(feedback.startsWith("Benar")?" ✓":" ✕"):""}</button>)}</div>
           {busy?<p className="race-instruction">Memeriksa jawaban…</p>:null}
           {feedback?<div className={feedback.startsWith("Benar")?"race-feedback good":"race-feedback"} role="status"><p>{feedback}</p>{pendingQuestion?<button className="race-primary" onClick={nextSegment}>Lanjut berlari →</button>:finished?<button className="race-primary" onClick={nextSegment}>Menuju garis finish →</button>:null}</div>:null}
           {error?<p className="race-instruction" role="alert">{error}</p>:null}
         </>:null}
       </section>
-      <p className="race-demo-note">Kontrol: tombol panah / WASD, lompat, merunduk, atau swipe pada layar. Setiap sesi memiliki lima soal perkalian.</p>
+      <p className="race-demo-note">Kontrol: tombol panah / WASD, lompat, merunduk, atau swipe pada layar. Setiap sesi memiliki lima soal perkalian dan pembagian.</p>
     </section>
   </main>;
 }
