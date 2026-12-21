@@ -36,20 +36,26 @@ export default function ThreeRacingScene({chase=0,boost=0,lane=1,jumping=false,s
     const arms:THREE.Mesh[]=[];for(const x of [-.47,.47]){const arm=new THREE.Mesh(new THREE.CapsuleGeometry(.12,.48,3,6),skin);arm.position.set(x,1.2,0);runner.add(arm);arms.push(arm);}
     const legs:THREE.Mesh[]=[];for(const x of [-.19,.19]){const leg=new THREE.Mesh(new THREE.CapsuleGeometry(.13,.5,3,6),pants);leg.position.set(x,.43,0);runner.add(leg);legs.push(leg);}
     const board=new THREE.Group();const deck=new THREE.Mesh(new THREE.BoxGeometry(.9,.12,1.35),mat("#42d8ff",.28));deck.position.y=.12;board.add(deck);const glow=new THREE.PointLight("#54e5ff",1.4,4);glow.position.y=.4;board.add(glow);board.position.y=-.18;runner.add(board);
-    const ogre=new THREE.Group();ogre.position.set(0,0,5.3);scene.add(ogre);const belly=new THREE.Mesh(new THREE.SphereGeometry(.82,12,10),green);belly.scale.set(1.05,1.1,.78);belly.position.y=1.18;ogre.add(belly);
-    const ogreHead=new THREE.Mesh(new THREE.SphereGeometry(.68,12,10),greenLight);ogreHead.position.set(0,2.18,0);ogre.add(ogreHead);const hair=new THREE.Mesh(new THREE.ConeGeometry(.72,.72,8),darkGreen);hair.position.set(0,2.86,0);ogre.add(hair);
-    for(const x of [-.66,.66]){const ear=new THREE.Mesh(new THREE.SphereGeometry(.24,8,7),greenLight);ear.scale.set(1,.7,.45);ear.position.set(x,2.32,0);ogre.add(ear);}
-    for(const x of [-.24,.24]){const eye=new THREE.Mesh(new THREE.SphereGeometry(.105,8,7),white);eye.position.set(x,2.28,.58);ogre.add(eye);const pupil=new THREE.Mesh(new THREE.SphereGeometry(.05,8,6),black);pupil.position.set(x,2.26,.67);ogre.add(pupil);}
-    const mouth=new THREE.Mesh(new THREE.BoxGeometry(.42,.12,.12),pink);mouth.position.set(0,1.9,.62);ogre.add(mouth);
-    for(const x of [-.38,.38]){const tusk=new THREE.Mesh(new THREE.ConeGeometry(.12,.42,7),white);tusk.position.set(x,1.82,.63);tusk.rotation.z=x<0?-.35:.35;ogre.add(tusk);}
-    const ogreArms:THREE.Mesh[]=[];for(const x of [-.95,.95]){const arm=new THREE.Mesh(new THREE.CapsuleGeometry(.19,.58,3,7),green);arm.position.set(x,1.25,0);ogre.add(arm);ogreArms.push(arm);}
-    const ogreLegs:THREE.Mesh[]=[];for(const x of [-.38,.38]){const leg=new THREE.Mesh(new THREE.CapsuleGeometry(.2,.48,3,7),darkGreen);leg.position.set(x,.28,0);ogre.add(leg);ogreLegs.push(leg);}
+    const tiger=new THREE.Group();tiger.position.set(0,0,5.3);scene.add(tiger);
+    const tigerFur=mat("#f59e0b"),tigerStripe=mat("#20252d"),tigerBelly=mat("#fff0c5"),tigerPink=mat("#e88b83");
+    const tigerBody=new THREE.Mesh(new THREE.BoxGeometry(1.55,1.15,1.9),tigerFur);tigerBody.position.y=1.05;tiger.add(tigerBody);
+    for(const z of [-.55,0,.55]){const stripe=new THREE.Mesh(new THREE.BoxGeometry(1.6,.16,.22),tigerStripe);stripe.position.set(0,1.58,z);tiger.add(stripe);}
+    const tigerChest=new THREE.Mesh(new THREE.BoxGeometry(1.2,.25,1.5),tigerBelly);tigerChest.position.set(0,.52,0);tiger.add(tigerChest);
+    const tigerHead=new THREE.Mesh(new THREE.BoxGeometry(1.45,1.2,1.2),tigerFur);tigerHead.position.set(0,1.45,-1.25);tiger.add(tigerHead);
+    const tigerSnout=new THREE.Mesh(new THREE.BoxGeometry(.85,.5,.45),tigerBelly);tigerSnout.position.set(0,1.2,-1.85);tiger.add(tigerSnout);
+    const tigerNose=new THREE.Mesh(new THREE.BoxGeometry(.28,.18,.15),mat("#991b1b"));tigerNose.position.set(0,1.38,-2.08);tiger.add(tigerNose);
+    for(const x of [-.48,.48]){const ear=new THREE.Mesh(new THREE.SphereGeometry(.23,8,7),tigerFur);ear.position.set(x,2.08,-1.25);tiger.add(ear);const eye=new THREE.Mesh(new THREE.SphereGeometry(.12,8,7),white);eye.position.set(x*.62,1.58,-1.88);tiger.add(eye);const pupil=new THREE.Mesh(new THREE.SphereGeometry(.055,8,6),black);pupil.position.set(x*.62,1.58,-1.99);tiger.add(pupil);const cheek=new THREE.Mesh(new THREE.SphereGeometry(.25,8,7),tigerBelly);cheek.position.set(x*.68,1.08,-1.78);tiger.add(cheek);}
+    const tigerMouth=new THREE.Mesh(new THREE.BoxGeometry(.38,.09,.08),tigerPink);tigerMouth.position.set(0,.99,-2.03);tiger.add(tigerMouth);
+    const tigerArms:THREE.Mesh[]=[];for(const x of [-.55,.55]){const leg=new THREE.Mesh(new THREE.CapsuleGeometry(.18,.48,3,7),tigerFur);leg.position.set(x,.42,-.58);tiger.add(leg);tigerArms.push(leg);}
+    const tigerLegs:THREE.Mesh[]=[];for(const x of [-.55,.55]){const leg=new THREE.Mesh(new THREE.CapsuleGeometry(.2,.5,3,7),tigerFur);leg.position.set(x,.42,.58);tiger.add(leg);tigerLegs.push(leg);}
+    const tigerTail=new THREE.Mesh(new THREE.CapsuleGeometry(.075,.72,3,6),tigerFur);tigerTail.rotation.x=Math.PI/2;tigerTail.position.set(0,1.22,1.45);tiger.add(tigerTail);
+    const tigerTailTip=new THREE.Mesh(new THREE.SphereGeometry(.12,7,6),tigerStripe);tigerTailTip.position.set(0,1.22,1.9);tiger.add(tigerTailTip);
     type Obstacle={group:THREE.Group;lane:number;kind:"jump"|"slide";hit:boolean};const obstacles:Obstacle[]=[];
     function addObstacle(item:Obstacle){item.group.clear();if(item.kind==="jump"){const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(.62,0),stone);rock.position.y=.25;item.group.add(rock);const shrub=new THREE.Mesh(new THREE.DodecahedronGeometry(.4,0),leafA);shrub.position.set(.3,.3,0);item.group.add(shrub);}else{const shell=new THREE.Mesh(new THREE.SphereGeometry(.62,10,8,0,Math.PI*2,0,Math.PI/2),mat("#527b35"));shell.position.y=.28;item.group.add(shell);const head=new THREE.Mesh(new THREE.SphereGeometry(.23,8,7),mat("#9acb68"));head.position.set(0,.35,.55);item.group.add(head);for(let i=0;i<7;i++){const spike=new THREE.Mesh(new THREE.ConeGeometry(.09,.32,5),mat("#d9c99a"));spike.position.set(Math.cos(i/7*Math.PI*2)*.38,.52,Math.sin(i/7*Math.PI*2)*.3);spike.rotation.z=-Math.cos(i/7*Math.PI*2)*.45;item.group.add(spike);}}}
     // Rintangan ditempatkan dalam barisan yang terukur, satu lajur terhalang
     // setiap baris. Jarak cukup untuk membaca pola dan menghindar.
-    let obstacleSpawnIndex=6;const obstacleStartZ=[-24,-43,-62,-107,-126,-145];for(let i=0;i<obstacleStartZ.length;i++){const item:Obstacle={group:new THREE.Group(),lane:(i*2+1)%3,kind:i%2===0?"jump":"slide",hit:false};item.group.position.set((item.lane-1)*2.5,-.15,obstacleStartZ[i]);addObstacle(item);scene.add(item.group);obstacles.push(item);}
-    const coinRowStartZ=[-12,-31,-50,-69,-107];const coins:THREE.Group[]=[];for(let i=0;i<15;i++){const coin=new THREE.Group();const disk=new THREE.Mesh(new THREE.CylinderGeometry(.34,.34,.1,16),gold);disk.rotation.x=Math.PI/2;coin.add(disk);const star=new THREE.Mesh(new THREE.OctahedronGeometry(.16,0),mat("#fff4a7",.25));star.position.z=.08;coin.add(star);const row=Math.floor(i/3),step=i%3;const coinLane=(row+1)%3;coin.position.set((coinLane-1)*2.5,.82,coinRowStartZ[row]-step*2.8);scene.add(coin);coins.push(coin);}
+    let obstacleSpawnIndex=6;const obstacleStartZ=[-24,-48.3,-72.6,-121.2,-145.5,-169.8];for(let i=0;i<obstacleStartZ.length;i++){const item:Obstacle={group:new THREE.Group(),lane:(i*2+1)%3,kind:i%2===0?"jump":"slide",hit:false};item.group.position.set((item.lane-1)*2.5,-.15,obstacleStartZ[i]);addObstacle(item);scene.add(item.group);obstacles.push(item);}
+    const coinRowStartZ=[-12,-36.3,-60.6,-121.2,-145.5];const coins:THREE.Group[]=[];for(let i=0;i<15;i++){const coin=new THREE.Group();const disk=new THREE.Mesh(new THREE.CylinderGeometry(.34,.34,.1,16),gold);disk.rotation.x=Math.PI/2;coin.add(disk);const star=new THREE.Mesh(new THREE.OctahedronGeometry(.16,0),mat("#fff4a7",.25));star.position.z=.08;coin.add(star);const row=Math.floor(i/3),step=i%3;const coinLane=(row+1)%3;coin.position.set((coinLane-1)*2.5,.82,coinRowStartZ[row]-step*2.8);scene.add(coin);coins.push(coin);}
     function recycleCoin(coin:THREE.Group){const laneX=coin.position.x;const sameLane=coins.filter(other=>Math.abs(other.position.x-laneX)<.01);const farthest=Math.min(...sameLane.map(other=>other.position.z));let nextZ=farthest-2.8;while(quizGates.some(gate=>!gate.triggered&&Math.abs(nextZ-gate.group.position.z)<10))nextZ-=2.8;coin.position.z=nextZ;}
     const quizGates:{group:THREE.Group;round:number;triggered:boolean}[]=[];
     for(let round=1;round<=5;round++){
@@ -58,7 +64,7 @@ export default function ThreeRacingScene({chase=0,boost=0,lane=1,jumping=false,s
       for(const x of [-3.15,3.15]){const pillar=new THREE.Mesh(new THREE.BoxGeometry(.42,3.8,.42),pillarMat);pillar.position.set(x,1.8,0);gate.add(pillar);}
       const beam=new THREE.Mesh(new THREE.BoxGeometry(6.7,.55,.48),mat("#2878e8",.35));beam.position.y=3.55;gate.add(beam);
       const portal=new THREE.Mesh(new THREE.PlaneGeometry(6.1,3.2),new THREE.MeshBasicMaterial({color:"#60a5fa",transparent:true,opacity:.16,side:THREE.DoubleSide}));portal.position.y=1.75;gate.add(portal);
-      gate.position.set(0,-.1,-88-(round-1)*100);scene.add(gate);quizGates.push({group:gate,round,triggered:false});
+      gate.position.set(0,-.1,-82-(round-1)*216);scene.add(gate);quizGates.push({group:gate,round,triggered:false});
     }
     const dust:THREE.Mesh[]=[];for(let i=0;i<12;i++){const p=new THREE.Mesh(new THREE.SphereGeometry(.1,6,5),mat("#d9b58c"));p.position.set((Math.random()-.5)*1.3,.1,5.5+Math.random()*1.5);scene.add(p);dust.push(p);}
     const stars:THREE.Mesh[]=[];for(let i=0;i<16;i++){const p=new THREE.Mesh(new THREE.OctahedronGeometry(.08,0),gold);p.position.set((Math.random()-.5)*1.7,.3+Math.random()*1.8,.5+Math.random()*1.2);runner.add(p);stars.push(p);}
@@ -72,9 +78,9 @@ export default function ThreeRacingScene({chase=0,boost=0,lane=1,jumping=false,s
       raf=requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);elapsed+=dt;
       if(!pauseRef.current&&!stopRef.current){
         const targetX=(laneRef.current-1)*2.5;currentX=THREE.MathUtils.lerp(currentX,targetX,Math.min(1,dt*7));runner.position.x=currentX;
-        const speed=8.2+boostRef.current/28;runner.position.y=jumpRef.current?.9:slideRef.current?-.25:(reduced?0:.035+Math.abs(Math.sin(elapsed*11))*.08);runner.scale.y=slideRef.current?.62:1;
+        const speed=18+(boostRef.current>0?9:0);runner.position.y=jumpRef.current?.9:slideRef.current?-.25:(reduced?0:.035+Math.abs(Math.sin(elapsed*11))*.08);runner.scale.y=slideRef.current?.62:1;
         legs.forEach((leg,i)=>{leg.rotation.x=Math.sin(elapsed*17+i*Math.PI)*.65;});arms.forEach((arm,i)=>{arm.rotation.x=Math.sin(elapsed*17+i*Math.PI+Math.PI)*.55;});
-        ogre.position.y=Math.abs(Math.sin(elapsed*10))*.08;ogre.position.x=Math.sin(elapsed*2)*.12;ogre.position.z=THREE.MathUtils.lerp(ogre.position.z,Math.max(2.4,5.3-chaseRef.current*.72),Math.min(1,dt*2.8));ogreArms.forEach((arm,i)=>{arm.rotation.x=Math.sin(elapsed*11+i*Math.PI)*.55;});ogreLegs.forEach((leg,i)=>{leg.rotation.x=Math.sin(elapsed*8+i*Math.PI)*.5;});
+        tiger.position.y=Math.abs(Math.sin(elapsed*10))*.08;tiger.position.x=Math.sin(elapsed*2)*.12;tiger.position.z=THREE.MathUtils.lerp(tiger.position.z,Math.max(2.4,5.3-chaseRef.current*.72),Math.min(1,dt*2.8));tigerArms.forEach((leg,i)=>{leg.rotation.x=Math.sin(elapsed*11+i*Math.PI)*.5;});tigerLegs.forEach((leg,i)=>{leg.rotation.x=Math.sin(elapsed*8+i*Math.PI)*.5;});tigerTail.rotation.z=Math.sin(elapsed*7)*.22;
         board.visible=boostRef.current>0;board.rotation.z=Math.sin(elapsed*9)*.04;stars.forEach((star,i)=>{star.visible=boostRef.current>0;star.position.y=.3+Math.abs(Math.sin(elapsed*6+i))*.8;});
         roadMarks.forEach(mark=>{mark.position.z+=dt*speed;if(mark.position.z>4)mark.position.z=-88;});trees.forEach(tree=>{tree.position.z+=dt*speed*.75;if(tree.position.z>8)tree.position.z=-31;});
         obstacles.forEach(item=>{
@@ -85,8 +91,8 @@ export default function ThreeRacingScene({chase=0,boost=0,lane=1,jumping=false,s
           }
           if(item.group.position.z>5){
             const farthest=Math.min(...obstacles.map(other=>other.group.position.z));
-            let nextZ=farthest-19;
-            while(quizGates.some(gate=>!gate.triggered&&Math.abs(nextZ-gate.group.position.z)<13))nextZ-=19;
+            let nextZ=farthest-24.3;
+            while(quizGates.some(gate=>!gate.triggered&&Math.abs(nextZ-gate.group.position.z)<18))nextZ-=24.3;
             item.group.position.z=nextZ;
             item.lane=(obstacleSpawnIndex*2+1)%3;
             item.kind=obstacleSpawnIndex%2===0?"jump":"slide";
@@ -96,25 +102,17 @@ export default function ThreeRacingScene({chase=0,boost=0,lane=1,jumping=false,s
         });
         coins.forEach(coin=>{coin.position.z+=dt*speed;coin.rotation.y+=dt*2.8;if(Math.abs(coin.position.z-runner.position.z)<1.75&&Math.abs(currentX-coin.position.x)<1.35){recycleCoin(coin);coinRef.current?.();}else if(coin.position.z>5){recycleCoin(coin);}});
         dust.forEach((p,i)=>{p.position.z+=dt*speed*.8;p.position.y=.1+Math.abs(Math.sin(elapsed*5+i))*.4;if(p.position.z>7)p.position.z=4.8-Math.random()*2;});
+        quizGates.forEach(gate=>{gate.group.position.z+=dt*speed;if(!gate.triggered&&gate.group.position.z>=-.5){gate.triggered=true;quizGateRef.current?.(gate.round);}if(gate.triggered&&gate.group.position.z>18)gate.group.visible=false;});
+        if(finishRef.current&&!gateMoving){finish.visible=true;gateMoving=true;finish.position.z=-18;finishTriggered=false;}
+        if(gateMoving){finish.position.z+=dt*speed;if(finish.position.z>1){gateMoving=false;finish.visible=false;if(!finishTriggered){finishTriggered=true;finishCallbackRef.current?.();}}}
       }
-      quizGates.forEach(gate=>{
-        if(!gate.triggered){
-          if(!pauseRef.current&&!stopRef.current)gate.group.position.z+=dt*(8.2+boostRef.current/28);
-          if(gate.group.position.z>=-.15){gate.triggered=true;quizGateRef.current?.(gate.round);}
-        }else if(gate.group.visible){
-          gate.group.position.z+=dt*(8.2+boostRef.current/28);
-          if(gate.group.position.z>18)gate.group.visible=false;
-        }
-      });
-      if(finishRef.current&&!gateMoving){finish.visible=true;gateMoving=true;finish.position.z=-18;finishTriggered=false;}
-      if(gateMoving&&!stopRef.current&&!pauseRef.current){finish.position.z+=dt*(8.2+boostRef.current/28);if(finish.position.z>1){gateMoving=false;finish.visible=false;if(!finishTriggered){finishTriggered=true;finishCallbackRef.current?.();}}}
       renderer.render(scene,camera);
     };
     mount.appendChild(renderer.domElement);animate();
     return()=>{cancelAnimationFrame(raf);observer.disconnect();scene.traverse(obj=>{if(obj instanceof THREE.Mesh){obj.geometry.dispose();const materials=Array.isArray(obj.material)?obj.material:[obj.material];materials.forEach(m=>m.dispose());}});renderer.dispose();renderer.domElement.remove();};
   },[]);
-  return <div className="three-scene-host three-racing-scene buto-three-scene" ref={host} role="img" aria-label="Petualang berlari di hutan tiga lajur, menghindari rintangan dan Buto Ijo">
+  return <div className="three-scene-host three-racing-scene buto-three-scene" ref={host} role="img" aria-label="Petualang berlari di hutan tiga lajur, menghindari rintangan dan macan">
     {!supported&&<div className="three-fallback">Tampilan 3D tidak didukung perangkat ini. Coba gunakan browser atau perangkat lain.</div>}
-    <div className="three-scene-caption"><span>FOREST RUN · WORLD 01</span><b>DIKEJAR BUTO IJO</b><span className="three-boost-label">BOOST {boost}%</span></div>
+    <div className="three-scene-caption"><span>FOREST RUN · WORLD 01</span><b>DIKEJAR MACAN</b><span className="three-boost-label">BOOST {boost}%</span></div>
   </div>;
 }
