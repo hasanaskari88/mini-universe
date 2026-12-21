@@ -284,3 +284,15 @@ CI GitHub Actions run `50775351350` untuk commit avatar 3D `2f5a7e4aa7efbe9c7501
 - [ ] Integrasi bank soal CBT masih menunggu API baca khusus. Database CBT sumber tetap read-only dan tidak boleh diakses langsung dari browser.
 
 Catatan: entri lama yang menyebut CI run `50779342847` masih pending atau menyebut Racing/Three.js belum dibuat telah digantikan oleh status verifikasi di atas.
+
+
+## Racing gate flow — status 21 Desember 2026
+- [x] Lima gerbang kuis 3D ditambahkan ke lintasan; trigger kuis berasal dari gerbang yang dilewati, bukan timer segmen.
+- [x] Runner dan scene dijeda saat kuis terbuka, lalu dilanjutkan setelah pemain menekan tombol lanjut.
+- [x] Soal tidak ditampilkan selama berlari; panel tengah hanya muncul saat mode kuis aktif.
+- [x] Gerbang finish dan callback penyelesaian ditambahkan; scene di-reset untuk attempt baru.
+- [x] Kontrol sentuh ditampilkan selama lintasan aktif dan disembunyikan saat kuis.
+- [ ] CI untuk HEAD \`519347777636f17505bc26fa2bbc7d5e5323c313\` belum selesai saat pembaruan ini.
+- [ ] Deployment Production untuk HEAD tersebut belum READY saat pembaruan ini.
+- [ ] Uji visual browser desktop/ponsel dan alur lengkap lima gerbang sampai finish belum dilakukan.
+- [ ] Perilaku Buto Ijo, jenis rintangan, koin, nyawa, boost, dan reward server masih perlu uji end-to-end bersama alur gerbang.
