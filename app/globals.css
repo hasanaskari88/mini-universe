@@ -317,3 +317,25 @@ a, button { -webkit-tap-highlight-color: transparent; }
 
 /* Game-specific leaderboard details */
 .leaderboard-racing-meta{display:block;margin-top:4px;color:#9299ac;font-size:.58rem;letter-spacing:0;font-weight:800}
+
+
+/* Lightweight real-time Three.js scenes */
+.world-platform-three { position:relative; min-width:0; width:100%; height:430px; margin-top:10px; }
+.three-scene-host { position:relative; width:100%; overflow:hidden; isolation:isolate; border:5px solid #fff; border-radius:30px; box-shadow:0 18px 0 #e7edf9,0 25px 55px #8ca4c933; background:#9bdcff; }
+.three-scene-host canvas { display:block; width:100%; height:100%; }
+.three-world-scene { height:100%; min-height:360px; }
+.three-racing-scene { height:clamp(260px, 38vw, 410px); margin:24px 0 18px; }
+.three-scene-caption { position:absolute; z-index:2; left:16px; right:16px; bottom:14px; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 13px; border:1px solid #ffffffb8; border-radius:14px; color:#fff; background:#263d5bbd; backdrop-filter:blur(8px); font-size:.66rem; letter-spacing:.08em; font-weight:1000; pointer-events:none; }
+.three-scene-caption span { white-space:nowrap; }
+.three-scene-caption b { text-align:center; }
+.three-boost-label { color:#ffe18a; }
+.three-fallback { position:absolute; inset:0; display:grid; place-items:center; padding:24px; color:#34445f; background:linear-gradient(145deg,#dff5ff,#d9f6dc); text-align:center; font-weight:900; }
+@media (max-width:700px) {
+ .world-platform-three { height:330px; margin-top:0; }
+ .three-world-scene { min-height:300px; }
+ .three-racing-scene { height:280px; border-radius:22px; }
+ .three-scene-caption { left:9px; right:9px; bottom:9px; padding:8px 9px; font-size:.55rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+ .three-scene-host { scroll-behavior:auto; }
+}
