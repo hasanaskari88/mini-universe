@@ -840,3 +840,6 @@ Commit UI: 8c3c698450ef4a8f3f157b09ddc522ba51552cd7 (halaman) dan 45c9df20b5ca73
 
 ## 21 Desember 2026 — Lounge dibangun ulang
 Mengganti halaman Lounge yang sebelumnya berupa landing page dan kartu-kartu portal menjadi satu waiting room fullscreen. Lounge memakai Supabase Realtime Presence untuk menghitung dan menampilkan pemain yang sedang online; scene 3D tidak lagi menampilkan avatar contoh statis. Hanya ada satu CTA untuk masuk ke game Dikejar Buto Ijo. Build, deployment, dan uji dua sesi pemain masih menunggu.
+
+
+Perbaikan CI Lounge: workflow run 50774488912 menemukan referensi animasi `explorers` yang tertinggal setelah avatar placeholder dihapus. Referensi animasi tersebut sudah dihapus pada commit 6f004833e194edc59b6be38a9a1e53cb53784cf9. Menunggu hasil CI ulang.
