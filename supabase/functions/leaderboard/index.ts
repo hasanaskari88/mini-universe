@@ -9,6 +9,22 @@ const cors = {
 const reply = (body: Record<string, unknown>, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { ...cors, "Content-Type": "application/json" } });
 
+type RacingResult = {
+  player_id: string;
+  points: number;
+  correctCount: number;
+  totalQuestions: number;
+  elapsedSeconds: number;
+  completedAt: number;
+};
+
+function isBetter(candidate: RacingResult, current: RacingResult): boolean {
+  return candidate.correctCount > current.correctCount
+    || (candidate.correctCount === current.correctCount && candidate.points > current.points)
+    || (candidate.correctCount === current.correctCount && candidate.points === current.points && candidate.elapsedSeconds < current.elapsedSeconds)
+    || (candidate.correctCount === current.correctCount && candidate.points === current.points && candidate.elapsedSeconds === current.elapsedSeconds && candidate.completedAt < current.completedAt);
+}
+
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   if (req.method !== "POST") return reply({ error: "Metode tidak diizinkan." }, 405);
@@ -18,7 +34,7 @@ Deno.serve(async (req: Request) => {
   const service = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
   const authHeader = req.headers.get("Authorization");
   if (!url || !anon || !service || !authHeader) return reply({ error: "Konfigurasi layanan belum lengkap." }, 500);
-  const token = authHeader.replace(/^Bearer\s+/i, "").trim();
+  const token = authHeader.replace(/^Bearer\\s+/i, "").trim();
   if (!token) return reply({ error: "Silakan masuk terlebih dahulu." }, 401);
 
   const auth = createClient(url, anon, { auth: { persistSession: false, autoRefreshToken: false } });
@@ -33,6 +49,7 @@ Deno.serve(async (req: Request) => {
   let body: Record<string, unknown>;
   try { body = await req.json(); } catch { return reply({ error: "Permintaan tidak valid." }, 400); }
   const scope = body.scope === "class" || body.scope === "school" ? body.scope : "global";
+  const mode = body.mode === "racing" ? "racing" : "overall";
 
   const [{ data: profiles, error: profilesError }, { data: classes, error: classesError }] = await Promise.all([
     admin.from("game_profiles").select("id,display_name,class_id,role").in("role", ["player", "admin"]).limit(1000),
@@ -40,19 +57,7 @@ Deno.serve(async (req: Request) => {
   ]);
   if (profilesError || classesError) return reply({ error: "Data peringkat belum dapat dimuat." }, 500);
 
-  const events: { player_id: string; points_delta: number }[] = [];
-  for (let from = 0; ; from += 1000) {
-    const { data, error } = await admin.from("player_point_events")
-      .select("id,player_id,points_delta").order("id", { ascending: true }).range(from, from + 999);
-    if (error) return reply({ error: "Riwayat poin belum dapat dimuat." }, 500);
-    events.push(...(data ?? []));
-    if (!data || data.length < 1000) break;
-  }
-
   const classById = new Map((classes ?? []).map((item) => [item.id, item]));
-  const totals = new Map<string, number>();
-  for (const event of events) totals.set(event.player_id, (totals.get(event.player_id) ?? 0) + event.points_delta);
-
   const myClass = me.class_id ? classById.get(me.class_id) : undefined;
   let filtered = profiles ?? [];
   let message = "";
@@ -75,27 +80,106 @@ Deno.serve(async (req: Request) => {
     }
   }
 
-  const allRanked = filtered.map((player) => {
-    const cls = player.class_id ? classById.get(player.class_id) : undefined;
-    return {
-      id: player.id,
-      displayName: player.display_name,
-      className: cls?.name ?? "Belum ada kelas",
-      schoolName: cls?.school_name ?? "—",
-      points: totals.get(player.id) ?? 0,
-    };
-  }).sort((a, b) => b.points - a.points || a.displayName.localeCompare(b.displayName, "id"))
-    ;
+  let allRanked: {
+    id: string;
+    displayName: string;
+    className: string;
+    schoolName: string;
+    points: number;
+    correctCount?: number;
+    totalQuestions?: number;
+    elapsedSeconds?: number;
+  }[];
+
+  if (mode === "racing") {
+    const attempts: {
+      player_id: string;
+      correct_count: number;
+      boost: number;
+      created_at: string;
+      completed_at: string | null;
+    }[] = [];
+    for (let from = 0; ; from += 1000) {
+      const { data, error } = await admin.from("racing_attempts")
+        .select("player_id,correct_count,boost,created_at,completed_at")
+        .eq("status", "completed").not("completed_at", "is", null)
+        .order("completed_at", { ascending: true }).range(from, from + 999);
+      if (error) return reply({ error: "Hasil balapan belum dapat dimuat." }, 500);
+      attempts.push(...(data ?? []));
+      if (!data || data.length < 1000) break;
+    }
+
+    const bestByPlayer = new Map<string, RacingResult>();
+    for (const attempt of attempts) {
+      const completedAt = attempt.completed_at ? new Date(attempt.completed_at).getTime() : 0;
+      const startedAt = new Date(attempt.created_at).getTime();
+      if (!completedAt || !startedAt || completedAt < startedAt) continue;
+      const candidate: RacingResult = {
+        player_id: attempt.player_id,
+        correctCount: Number(attempt.correct_count) || 0,
+        points: (Number(attempt.correct_count) || 0) * 10 + Math.floor((Number(attempt.boost) || 0) / 10),
+        totalQuestions: 8,
+        elapsedSeconds: Math.max(0, (completedAt - startedAt) / 1000),
+        completedAt,
+      };
+      const current = bestByPlayer.get(candidate.player_id);
+      if (!current || isBetter(candidate, current)) bestByPlayer.set(candidate.player_id, candidate);
+    }
+
+    allRanked = filtered.flatMap((player) => {
+      const best = bestByPlayer.get(player.id);
+      if (!best) return [];
+      const cls = player.class_id ? classById.get(player.class_id) : undefined;
+      return [{
+        id: player.id,
+        displayName: player.display_name,
+        className: cls?.name ?? "Belum ada kelas",
+        schoolName: cls?.school_name ?? "—",
+        points: best.points,
+        correctCount: best.correctCount,
+        totalQuestions: best.totalQuestions,
+        elapsedSeconds: best.elapsedSeconds,
+      }];
+    }).sort((a, b) =>
+      (b.correctCount ?? 0) - (a.correctCount ?? 0)
+      || b.points - a.points
+      || (a.elapsedSeconds ?? Number.POSITIVE_INFINITY) - (b.elapsedSeconds ?? Number.POSITIVE_INFINITY)
+      || a.displayName.localeCompare(b.displayName, "id")
+    );
+    if (allRanked.length === 0 && !message) message = "Belum ada hasil balapan selesai pada lingkup ini.";
+  } else {
+    const totals = new Map<string, number>();
+    for (let from = 0; ; from += 1000) {
+      const { data, error } = await admin.from("player_point_events")
+        .select("id,player_id,points_delta").order("id", { ascending: true }).range(from, from + 999);
+      if (error) return reply({ error: "Riwayat poin belum dapat dimuat." }, 500);
+      for (const event of data ?? []) totals.set(event.player_id, (totals.get(event.player_id) ?? 0) + event.points_delta);
+      if (!data || data.length < 1000) break;
+    }
+    allRanked = filtered.map((player) => {
+      const cls = player.class_id ? classById.get(player.class_id) : undefined;
+      return {
+        id: player.id,
+        displayName: player.display_name,
+        className: cls?.name ?? "Belum ada kelas",
+        schoolName: cls?.school_name ?? "—",
+        points: totals.get(player.id) ?? 0,
+      };
+    }).sort((a, b) => b.points - a.points || a.displayName.localeCompare(b.displayName, "id"));
+  }
+
   const myIndex = allRanked.findIndex((item) => item.id === me.id);
   const ranked = allRanked.slice(0, 100);
   const entries = ranked.map(({ id, ...item }, index) => ({ rank: index + 1, ...item }));
+  const myEntry = myIndex >= 0 ? allRanked[myIndex] : undefined;
   return reply({
     scope,
+    mode,
     scopeLabel: scope === "global" ? "Global" : scope === "class" ? (myClass?.name ?? "Kelas") : (myClass?.school_name ?? "Sekolah"),
     entries,
     myRank: myIndex >= 0 ? myIndex + 1 : null,
-    myPoints: totals.get(me.id) ?? 0,
-    totalPlayers: filtered.length,
+    myPoints: mode === "racing" ? (myEntry?.points ?? 0) : (allRanked.find((item) => item.id === me.id)?.points ?? 0),
+    totalPlayers: allRanked.length,
     message,
   });
 });
