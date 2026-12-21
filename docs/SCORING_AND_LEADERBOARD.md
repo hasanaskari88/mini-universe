@@ -53,3 +53,13 @@ Fondasi database dan ringkasan profil sudah tersedia. Belum ada sumber aktivitas
 - Ranking kelas/sekolah admin hanya tersedia jika admin memang memiliki penempatan kelas yang valid.
 
 **Verifikasi admin:** akun admin dapat memperoleh poin pada profil sendiri dan tampil di global leaderboard. Akun admin saat ini belum terpasang ke kelas, sehingga tab Kelas saya/Sekolah saya akan memberi pesan bahwa penempatan kelas belum diatur.
+
+
+## Peringkat berdasarkan permainan — 21 Desember 2026
+- Papan peringkat kini memiliki kategori **Total Poin** dan **Grisan Racing**, masing-masing tetap dapat dilihat dalam lingkup Global, Kelas, dan Sekolah.
+- Total Poin tetap menjumlahkan seluruh event hadiah pada `player_point_events`.
+- Grisan Racing memakai hasil terbaik per akun dari attempt yang selesai: jumlah benar tertinggi, lalu poin BOOST, lalu waktu total tercepat. Jika semuanya sama, hasil yang lebih awal menjadi pembeda.
+- Poin Racing dihitung dengan rumus yang sama seperti reward game: `10 × jumlah benar + floor(boost / 10)`. Durasi dihitung server dari `created_at` hingga `completed_at`.
+- Agregasi membaca `racing_attempts` hanya melalui Edge Function dengan service role; tabel attempt tetap tertutup bagi browser.
+- Kategori Time Attack dan Point Battle disiapkan sebagai arah pengembangan, tetapi belum ditampilkan sebagai mode aktif sebelum game dan sumber skornya tersedia.
+- Edge Function `leaderboard` versi 4 ACTIVE dengan `verify_jwt=true`. Uji tampilan dan hasil menggunakan akun nyata masih diperlukan.
