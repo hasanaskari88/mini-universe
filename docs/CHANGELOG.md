@@ -404,7 +404,13 @@ Ringkasan perubahan proyek yang terlihat oleh pengembang/pengguna. Detail teknis
 - Fallback teks ditampilkan bila WebGL tidak tersedia; UI soal tetap HTML.
 ### Verification
 - CI, uji perangkat mobile, dan deployment Production menunggu verifikasi.
-\n\n## 21 Desember 2026\n- Game pertama diubah dari Grisan Racing menjadi **Dikejar Buto Ijo**.\n- Scene Three.js runner hutan tiga lajur, karakter petualang, Buto Ijo, rintangan, koin, dan BOOST hoverboard.\n- Lima soal perkalian dengan pemilihan tingkat kelas 3–6; pembuatan dan validasi soal tetap di Edge Function.\n
+
+
+## 21 Desember 2026
+- Game pertama diubah dari Grisan Racing menjadi **Dikejar Buto Ijo**.
+- Scene Three.js runner hutan tiga lajur, karakter petualang, Buto Ijo, rintangan, koin, dan BOOST hoverboard.
+- Lima soal perkalian dengan pemilihan tingkat kelas 3–6; pembuatan dan validasi soal tetap di Edge Function.
+
 
 ## 21 Desember 2026 — sinkronisasi repository
 - Memperbarui identitas repository resmi menjadi `heins14/grisan-universe`.
