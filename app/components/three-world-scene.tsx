@@ -98,19 +98,21 @@ export default function ThreeWorldScene() {
 
     function avatar(x: number, z: number, shirt: THREE.Material, offset: number) {
       const group = new THREE.Group();
-      group.position.set(x, 1.28, z);
+      group.position.set(x, 1.15, z);
       const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.42, 0.7, 4, 8), shirt);
-      body.position.y = 1.0;
+      body.position.y = 0.85;
       group.add(body);
       const head = new THREE.Mesh(new THREE.SphereGeometry(0.38, 12, 10), mat("#f4c7a1"));
-      head.position.y = 1.82;
+      head.position.y = 1.65;
       group.add(head);
       const hair = new THREE.Mesh(new THREE.SphereGeometry(0.39, 10, 8, 0, Math.PI * 2, 0, Math.PI * 0.48), dark);
-      hair.position.y = 2.0;
+      hair.position.y = 1.82;
       group.add(hair);
-      const legs = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.18, 0.42), white);
-      legs.position.y = 0.48;
-      group.add(legs);
+      for (const legX of [-0.17, 0.17]) {
+        const leg = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.48, 0.2), white);
+        leg.position.set(legX, 0.22, 0);
+        group.add(leg);
+      }
       scene.add(group);
       return { group, offset };
     }
@@ -165,7 +167,7 @@ export default function ThreeWorldScene() {
         portalA.rotation.y = t * 0.18;
         portalB.rotation.y = -t * 0.16;
         explorers.forEach(({ group, offset }) => {
-          group.position.y = 1.28 + Math.sin(t * 1.6 + offset) * 0.08;
+          group.position.y = 1.15 + Math.sin(t * 1.6 + offset) * 0.06;
           group.rotation.y = Math.sin(t * 0.55 + offset) * 0.13;
         });
         clouds.forEach((cloud, i) => { cloud.position.x = -12 + ((t * 0.32 + i * 6) % 30); });
