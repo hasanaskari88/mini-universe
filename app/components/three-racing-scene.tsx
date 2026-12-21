@@ -3,12 +3,12 @@
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 
-type Props={boost?:number;lane?:number;jumping?:boolean;sliding?:boolean;paused?:boolean;stopped?:boolean;finishGate?:boolean;onHit?:()=>void;onCoin?:()=>void};
+type Props={boost?:number;lane?:number;jumping?:boolean;sliding?:boolean;paused?:boolean;stopped?:boolean;finishGate?:boolean;onHit?:()=>void;onCoin?:()=>void;onQuizGate?: (round:number)=>void;onFinish?:()=>void};
 
-export default function ThreeRacingScene({boost=0,lane=1,jumping=false,sliding=false,paused=false,stopped=false,finishGate=false,onHit,onCoin}:Props){
+export default function ThreeRacingScene({boost=0,lane=1,jumping=false,sliding=false,paused=false,stopped=false,finishGate=false,onHit,onCoin,onQuizGate,onFinish}:Props){
   const host=useRef<HTMLDivElement>(null);const [supported,setSupported]=useState(true);
-  const boostRef=useRef(boost),laneRef=useRef(lane),jumpRef=useRef(jumping),slideRef=useRef(sliding),pauseRef=useRef(paused),stopRef=useRef(stopped),finishRef=useRef(finishGate),hitRef=useRef(onHit),coinRef=useRef(onCoin);
-  useEffect(()=>{boostRef.current=boost;},[boost]);useEffect(()=>{laneRef.current=lane;},[lane]);useEffect(()=>{jumpRef.current=jumping;},[jumping]);useEffect(()=>{slideRef.current=sliding;},[sliding]);useEffect(()=>{pauseRef.current=paused;},[paused]);useEffect(()=>{stopRef.current=stopped;},[stopped]);useEffect(()=>{finishRef.current=finishGate;},[finishGate]);useEffect(()=>{hitRef.current=onHit;},[onHit]);useEffect(()=>{coinRef.current=onCoin;},[onCoin]);
+  const boostRef=useRef(boost),laneRef=useRef(lane),jumpRef=useRef(jumping),slideRef=useRef(sliding),pauseRef=useRef(paused),stopRef=useRef(stopped),finishRef=useRef(finishGate),hitRef=useRef(onHit),coinRef=useRef(onCoin),quizGateRef=useRef(onQuizGate),finishCallbackRef=useRef(onFinish);
+  useEffect(()=>{boostRef.current=boost;},[boost]);useEffect(()=>{laneRef.current=lane;},[lane]);useEffect(()=>{jumpRef.current=jumping;},[jumping]);useEffect(()=>{slideRef.current=sliding;},[sliding]);useEffect(()=>{pauseRef.current=paused;},[paused]);useEffect(()=>{stopRef.current=stopped;},[stopped]);useEffect(()=>{finishRef.current=finishGate;},[finishGate]);useEffect(()=>{hitRef.current=onHit;},[onHit]);useEffect(()=>{coinRef.current=onCoin;},[onCoin]);useEffect(()=>{quizGateRef.current=onQuizGate;},[onQuizGate]);useEffect(()=>{finishCallbackRef.current=onFinish;},[onFinish]);
   useEffect(()=>{
     const mount=host.current;if(!mount)return;let renderer:THREE.WebGLRenderer;
     try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:"low-power"});}catch{setSupported(false);return;}
@@ -48,12 +48,21 @@ export default function ThreeRacingScene({boost=0,lane=1,jumping=false,sliding=f
     function addObstacle(item:Obstacle){item.group.clear();if(item.kind==="jump"){const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(.62,0),stone);rock.position.y=.25;item.group.add(rock);const shrub=new THREE.Mesh(new THREE.DodecahedronGeometry(.4,0),leafA);shrub.position.set(.3,.3,0);item.group.add(shrub);}else{const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.12,.16,2.3,7),wood);trunk.position.y=1.8;item.group.add(trunk);const branch=new THREE.Mesh(new THREE.BoxGeometry(1.8,.18,.2),leafB);branch.position.y=2.5;item.group.add(branch);}}
     for(let i=0;i<6;i++){const item:Obstacle={group:new THREE.Group(),lane:i%3,kind:i%2===0?"jump":"slide",hit:false};item.group.position.set((item.lane-1)*2.5,-.15,-10-i*7);addObstacle(item);scene.add(item.group);obstacles.push(item);}
     const coins:THREE.Group[]=[];for(let i=0;i<12;i++){const coin=new THREE.Group();const disk=new THREE.Mesh(new THREE.CylinderGeometry(.34,.34,.1,16),gold);disk.rotation.x=Math.PI/2;coin.add(disk);const star=new THREE.Mesh(new THREE.OctahedronGeometry(.16,0),mat("#fff4a7",.25));star.position.z=.08;coin.add(star);coin.position.set((i%3-1)*2.5,.75,-7-i*4.3);scene.add(coin);coins.push(coin);}
+    const quizGates:{group:THREE.Group;round:number;triggered:boolean}[]=[];
+    for(let round=1;round<=5;round++){
+      const gate=new THREE.Group();
+      const pillarMat=mat("#8b5a2b");
+      for(const x of [-3.15,3.15]){const pillar=new THREE.Mesh(new THREE.BoxGeometry(.42,3.8,.42),pillarMat);pillar.position.set(x,1.8,0);gate.add(pillar);}
+      const beam=new THREE.Mesh(new THREE.BoxGeometry(6.7,.55,.48),mat("#2878e8",.35));beam.position.y=3.55;gate.add(beam);
+      const portal=new THREE.Mesh(new THREE.PlaneGeometry(6.1,3.2),new THREE.MeshBasicMaterial({color:"#60a5fa",transparent:true,opacity:.16,side:THREE.DoubleSide}));portal.position.y=1.75;gate.add(portal);
+      gate.position.set(0,-.1,-27-(round-1)*36);scene.add(gate);quizGates.push({group:gate,round,triggered:false});
+    }
     const dust:THREE.Mesh[]=[];for(let i=0;i<12;i++){const p=new THREE.Mesh(new THREE.SphereGeometry(.1,6,5),mat("#d9b58c"));p.position.set((Math.random()-.5)*1.3,.1,5.5+Math.random()*1.5);scene.add(p);dust.push(p);}
     const stars:THREE.Mesh[]=[];for(let i=0;i<16;i++){const p=new THREE.Mesh(new THREE.OctahedronGeometry(.08,0),gold);p.position.set((Math.random()-.5)*1.7,.3+Math.random()*1.8,.5+Math.random()*1.2);runner.add(p);stars.push(p);}
     const finish=new THREE.Group(),postMat=mat("#e7c35d",.4),signMat=mat("#fff2bd",.4);
     for(const x of [-2.8,2.8]){const post=new THREE.Mesh(new THREE.BoxGeometry(.24,4.3,.28),postMat);post.position.set(x,1.8,0);finish.add(post);}
     const top=new THREE.Mesh(new THREE.BoxGeometry(5.8,.35,.32),postMat);top.position.y=3.95;finish.add(top);const sign=new THREE.Mesh(new THREE.BoxGeometry(2.5,.8,.18),signMat);sign.position.set(0,3.35,.2);finish.add(sign);finish.position.set(0,-.1,-18);finish.visible=false;scene.add(finish);
-    const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches,clock=new THREE.Clock();let raf=0,elapsed=0,currentX=0,invulnerableUntil=0,gateMoving=false;
+    const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches,clock=new THREE.Clock();let raf=0,elapsed=0,currentX=0,invulnerableUntil=0,gateMoving=false,finishTriggered=false;
     const resize=()=>{if(!mount.clientWidth||!mount.clientHeight)return;camera.aspect=mount.clientWidth/mount.clientHeight;camera.updateProjectionMatrix();renderer.setSize(mount.clientWidth,mount.clientHeight);};
     const observer=new ResizeObserver(resize);observer.observe(mount);
     const animate=()=>{
@@ -74,10 +83,15 @@ export default function ThreeRacingScene({boost=0,lane=1,jumping=false,sliding=f
           if(item.group.position.z>5){item.group.position.z=-38-Math.random()*10;item.lane=Math.floor(Math.random()*3);item.hit=false;item.group.position.x=(item.lane-1)*2.5;}
         });
         coins.forEach(coin=>{coin.position.z+=dt*speed;coin.rotation.y+=dt*2.8;if(coin.position.z>-.1&&coin.position.z<1.1&&Math.abs(currentX-coin.position.x)<.95){coin.position.z=-42-Math.random()*10;coinRef.current?.();}if(coin.position.z>5)coin.position.z=-42-Math.random()*10;});
+        quizGates.forEach(gate=>{
+          if(gate.triggered)return;
+          gate.group.position.z+=dt*speed;
+          if(gate.group.position.z>=-.15){gate.triggered=true;quizGateRef.current?.(gate.round);}
+        });
         dust.forEach((p,i)=>{p.position.z+=dt*speed*.8;p.position.y=.1+Math.abs(Math.sin(elapsed*5+i))*.4;if(p.position.z>7)p.position.z=4.8-Math.random()*2;});
       }
-      if(finishRef.current&&!gateMoving){finish.visible=true;gateMoving=true;finish.position.z=-18;}
-      if(gateMoving&&!stopRef.current){finish.position.z+=dt*(3.2+boostRef.current/22);if(finish.position.z>1){gateMoving=false;finish.visible=false;}}
+      if(finishRef.current&&!gateMoving){finish.visible=true;gateMoving=true;finish.position.z=-18;finishTriggered=false;}
+      if(gateMoving&&!stopRef.current&&!pauseRef.current){finish.position.z+=dt*(3.2+boostRef.current/22);if(finish.position.z>1){gateMoving=false;finish.visible=false;if(!finishTriggered){finishTriggered=true;finishCallbackRef.current?.();}}}
       renderer.render(scene,camera);
     };
     mount.appendChild(renderer.domElement);animate();
