@@ -2,14 +2,15 @@ import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
 const cors={"Access-Control-Allow-Origin":"*","Access-Control-Allow-Headers":"authorization, x-client-info, apikey, content-type","Access-Control-Allow-Methods":"POST, OPTIONS"};
 const reply=(body:Record<string,unknown>,status=200)=>new Response(JSON.stringify(body),{status,headers:{...cors,"Content-Type":"application/json"}});
-const makePassword=()=>{const a="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789";const b=new Uint8Array(14);crypto.getRandomValues(b);return Array.from(b,x=>a[x%a.length]).join("")};
+// PIN numerik 8 digit: sederhana untuk anak, tetap memenuhi minimum 8 karakter Supabase.
+const makePassword=()=>String(crypto.getRandomValues(new Uint32Array(1))[0]%100000000).padStart(8,"0");
 const validCode=(v:unknown)=>typeof v==="string"&&/^[a-z0-9_]{3,20}$/.test(v.trim().toLowerCase());
+const validId=(v:unknown)=>typeof v==="string"&&/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(v);
 Deno.serve(async(req:Request)=>{
  if(req.method==="OPTIONS")return new Response("ok",{headers:cors});
  if(req.method!=="POST")return reply({error:"Metode tidak diizinkan."},405);
  const url=Deno.env.get("SUPABASE_URL"),anon=Deno.env.get("SUPABASE_ANON_KEY"),service=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY"),header=req.headers.get("Authorization");
  if(!url||!anon||!service||!header)return reply({error:"Konfigurasi layanan belum lengkap."},500);
- // Ambil token secara langsung agar awalan Bearer tidak ikut terkirim ke Auth.
  const token=header.toLowerCase().startsWith("bearer ")?header.slice(7).trim():header.trim();
  if(!token)return reply({error:"Sesi login tidak ditemukan. Silakan masuk kembali."},401);
  const auth=createClient(url,anon,{auth:{persistSession:false,autoRefreshToken:false}});
@@ -20,15 +21,47 @@ Deno.serve(async(req:Request)=>{
  if(profileError||profile?.role!=="admin")return reply({error:"Akses khusus pengelola."},403);
  let body:Record<string,unknown>;try{body=await req.json()}catch{return reply({error:"Data permintaan tidak valid."},400)}
  if(body.action==="list"){
-  const {data,error}=await admin.from("game_profiles").select("username,display_name,avatar_key,created_at").eq("role","player").order("created_at",{ascending:false});
+  const [{data:players,error},{data:events}]=await Promise.all([
+   admin.from("game_profiles").select("username,display_name,avatar_key,created_at,class_id,class:game_classes(name,school_name)").eq("role","player").order("created_at",{ascending:false}),
+   admin.from("player_point_events").select("player_id,points_delta")
+  ]);
   if(error)return reply({error:"Daftar pemain gagal dimuat. Silakan muat ulang."},500);
-  return reply({players:data??[]});
+  const totals=new Map<string,number>();for(const event of events??[])totals.set(event.player_id,(totals.get(event.player_id)??0)+event.points_delta);
+  return reply({players:(players??[]).map(p=>({...p,points_total:totals.get(p.username?((p as unknown as {id?:string}).id??""):"")??0}))});
+ }
+ if(body.action==="list-classes"){
+  const {data,error}=await admin.from("game_classes").select("id,school_name,name,created_at").order("school_name").order("name");
+  if(error)return reply({error:"Daftar kelas belum dapat dimuat."},500);
+  return reply({classes:data??[]});
+ }
+ if(body.action==="create-class"){
+  const schoolName=typeof body.schoolName==="string"?body.schoolName.trim():"",className=typeof body.className==="string"?body.className.trim():"";
+  if(schoolName.length<2||schoolName.length>80)return reply({error:"Nama sekolah harus 2–80 karakter."},400);
+  if(className.length<1||className.length>40)return reply({error:"Nama kelas harus 1–40 karakter."},400);
+  const {data,error}=await admin.from("game_classes").insert({school_name:schoolName,name:className}).select("id,school_name,name,created_at").single();
+  if(error)return reply({error:error.code==="23505"?"Kelas tersebut sudah terdaftar.":"Kelas belum berhasil ditambahkan."},400);
+  return reply({ok:true,class:data,message:"Kelas berhasil ditambahkan."});
+ }
+ if(body.action==="assign-class"){
+  const username=typeof body.username==="string"?body.username.trim().toLowerCase():"",classId=body.classId===null?null:body.classId;
+  if(!validCode(username))return reply({error:"Kode pemain tidak sesuai."},400);
+  if(classId!==null&&!validId(classId))return reply({error:"Pilihan kelas tidak valid."},400);
+  if(classId){const {data:room}=await admin.from("game_classes").select("id").eq("id",classId).maybeSingle();if(!room)return reply({error:"Kelas tidak ditemukan."},404)}
+  const {data:player,error:findError}=await admin.from("game_profiles").select("id").eq("username",username).eq("role","player").maybeSingle();
+  if(findError||!player)return reply({error:"Pemain tidak ditemukan."},404);
+  const {error}=await admin.from("game_profiles").update({class_id:classId,updated_at:new Date().toISOString()}).eq("id",player.id);
+  if(error)return reply({error:"Penempatan kelas belum berhasil."},400);
+  return reply({ok:true,message:"Kelas pemain berhasil diperbarui."});
  }
  if(body.action==="bulk-create"||body.action==="create"){
   const rows=body.action==="create"?[{username:body.username,displayName:body.displayName}]:body.players;
+  const classId=body.classId;
   if(!Array.isArray(rows)||rows.length<1)return reply({error:"Isi minimal satu pemain."},400);
   if(rows.length>100)return reply({error:"Maksimal 100 pemain untuk sekali proses."},400);
-  const credentials:{username:string;displayName:string;password:string}[]=[],failed:{username:string;reason:string}[]=[],seen=new Set<string>();
+  if(!validId(classId))return reply({error:"Pilih kelas terlebih dahulu sebelum membuat akun."},400);
+  const {data:room}=await admin.from("game_classes").select("id,name,school_name").eq("id",classId).maybeSingle();
+  if(!room)return reply({error:"Kelas yang dipilih tidak ditemukan."},404);
+  const credentials:{username:string;displayName:string;password:string;className:string}[]=[],failed:{username:string;reason:string}[]=[],seen=new Set<string>();
   for(const row of rows){
    const username=typeof row?.username==="string"?row.username.trim().toLowerCase():"",displayName=typeof row?.displayName==="string"?row.displayName.trim():"";
    if(!validCode(username)){failed.push({username:username||"(kosong)",reason:"Kode harus 3–20 karakter (huruf kecil, angka, garis bawah)."});continue}
@@ -37,20 +70,20 @@ Deno.serve(async(req:Request)=>{
    const password=makePassword();
    const {data:created,error:createError}=await admin.auth.admin.createUser({email:username+"@players.grisan.invalid",password,email_confirm:true,user_metadata:{player_code:username}});
    if(createError||!created.user){failed.push({username,reason:createError?.message?.includes("already")?"Kode pemain sudah digunakan.":"Akun tidak berhasil dibuat."});continue}
-   const {error:insertError}=await admin.from("game_profiles").insert({id:created.user.id,username,display_name:displayName,role:"player"});
+   const {error:insertError}=await admin.from("game_profiles").insert({id:created.user.id,username,display_name:displayName,role:"player",class_id:classId});
    if(insertError){await admin.auth.admin.deleteUser(created.user.id);failed.push({username,reason:insertError.code==="23505"?"Kode pemain sudah digunakan.":"Profil gagal dibuat; akun dibatalkan."});continue}
-   credentials.push({username,displayName,password});
+   credentials.push({username,displayName,password,className:room.name});
   }
   return reply({ok:credentials.length>0,message:credentials.length+" akun berhasil dibuat"+(failed.length?"; "+failed.length+" baris perlu diperiksa.":"."),credentials,failed});
  }
  if(body.action==="reset-password"){
   const username=typeof body.username==="string"?body.username.trim().toLowerCase():"";
   if(!validCode(username))return reply({error:"Kode pemain tidak sesuai."},400);
-  const {data:player,error:findError}=await admin.from("game_profiles").select("id,username,display_name").eq("username",username).eq("role","player").maybeSingle();
+  const {data:player,error:findError}=await admin.from("game_profiles").select("id,username,display_name,class:game_classes(name)").eq("username",username).eq("role","player").maybeSingle();
   if(findError||!player)return reply({error:"Pemain tidak ditemukan."},404);
   const password=makePassword(),{error}=await admin.auth.admin.updateUserById(player.id,{password});
   if(error)return reply({error:"Password belum berhasil diperbarui."},400);
-  return reply({ok:true,message:"Password diatur ulang. Kartu lama tidak berlaku; cetak kartu baru.",credentials:[{username:player.username,displayName:player.display_name,password}]});
+  return reply({ok:true,message:"PIN login diatur ulang. Kartu lama tidak berlaku; cetak kartu baru.",credentials:[{username:player.username,displayName:player.display_name,password,className:player.class?.name??"Belum ditentukan"}]});
  }
  return reply({error:"Aksi tidak dikenal."},400);
 });
