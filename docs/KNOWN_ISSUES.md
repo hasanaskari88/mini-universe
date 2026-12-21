@@ -251,3 +251,13 @@ CI GitHub Actions run `50775351350` untuk commit avatar 3D `2f5a7e4aa7efbe9c7501
 - [ ] Vercel check gagal dengan alasan build rate limit; tidak ada klaim bahwa perubahan sudah terdeploy.
 - [ ] Racing masih menampilkan panel soal di bawah scene; target berikutnya adalah overlay soal terpusat tanpa scroll.
 
+## Racing game-first dan soal campuran — 21 Desember 2026
+- [x] Halaman Racing fullscreen sejak layar mulai, bukan hanya setelah sesi dimulai.
+- [x] Overlay soal, transisi lari, dan hasil berada di atas scene 3D.
+- [x] Edge Function racing-game versi 7 ACTIVE, verify_jwt=true; soal campuran perkalian dan pembagian.
+- [x] GitHub Actions run 50777211870 SUCCESS: TypeScript check dan production build lulus.
+- [x] Vercel Production deployment dpl_3ihKgVM5U4rCWQqqgcusT8qZFTcR READY untuk commit dbe84a81ca74c60df561e1fe477306686a8136d4.
+- [ ] CSS penyempurnaan terbaru (dd4f11b) dan source server (51fb60a) belum masuk deployment Production karena build-rate-limit.
+- [ ] Uji browser desktop/ponsel dan alur lima soal dengan akun pemain nyata.
+- [ ] Pastikan soal perkalian dan pembagian keduanya muncul dalam sesi nyata, serta reward tersimpan satu kali.
+- [ ] Uji avatar Lounge dan kontrol sentuh di perangkat nyata; sinkronisasi posisi antarperangkat belum tersedia.
