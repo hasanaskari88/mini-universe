@@ -168,3 +168,8 @@ Deployment untuk commit `b49eabdb4da3c900157aa4f56ef69dca8f380a93` gagal karena 
 - Supabase Edge Function racing-game ACTIVE versi 7; perubahan fungsi sudah live terpisah dari deployment web.
 - Jangan membuat deployment manual/preview untuk melewati limit. Tunggu integrasi Git resmi setelah limit pulih, lalu verifikasi satu deployment Production untuk commit terbaru.
 - SSO Protection tetap aktif. Belum ada uji browser visual yang dapat diklaim.
+
+## Perubahan pintu masuk Game World — 21 Desember 2026
+- Route root dialihkan ke /lounge pada commit 23b7b15f8d4171b3044f2a5f4b3de2447d73fde3; metadata Game World pada d8143190ef1f10bfee345440e02b8b6bc5cb1783.
+- Kedua commit belum masuk deployment Production yang terverifikasi. Vercel check masih menunjukkan build-rate-limit.
+- CI run 50777574983 sempat cancelled setelah push berikutnya; job rerun diminta. Catat hasilnya sebelum menyatakan lulus.
