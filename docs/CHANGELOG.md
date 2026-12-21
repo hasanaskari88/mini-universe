@@ -429,3 +429,5 @@ Ringkasan perubahan proyek yang terlihat oleh pengembang/pengguna. Detail teknis
 - Memperbaiki tombol “Coba lagi” pada `/leaderboard`: sekarang memicu pemuatan ulang data, sesi, dan permintaan Edge Function, bukan mengatur ulang state yang sama.
 - Tidak mengubah database, Edge Function, aturan skor, atau integrasi CBT.
 - Pemeriksaan CI untuk commit perbaikan masih menunggu hasil.
+
+- GitHub Actions run `50769624582` lulus untuk perbaikan retry; belum ada deployment Production baru untuk commit tersebut.
