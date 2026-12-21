@@ -117,8 +117,6 @@ export default function ThreeWorldScene({ players = [] }: { players?: LoungePlay
     // Online participants appear as simple 3D explorers in the shared lounge.
     const avatarLayer = new THREE.Group();
     scene.add(avatarLayer);
-    const skinMaterial = mat("#ffd2a6");
-    const legMaterial = mat("#334b70");
     const avatarColors = ["#ff8a65", "#4f9cff", "#a78bfa", "#34c78b", "#ffc94d"];
     function syncLoungeAvatars() {
       const current = playersRef.current;
@@ -145,7 +143,7 @@ export default function ThreeWorldScene({ players = [] }: { players?: LoungePlay
         body.scale.set(0.82, 1.12, 0.58);
         body.position.y = 0.92;
         avatar.add(body);
-        const head = new THREE.Mesh(new THREE.SphereGeometry(0.39, 14, 12), skinMaterial);
+        const head = new THREE.Mesh(new THREE.SphereGeometry(0.39, 14, 12), mat("#ffd2a6"));
         head.position.y = 1.72;
         avatar.add(head);
         const hair = new THREE.Mesh(new THREE.SphereGeometry(0.4, 12, 8), mat("#493b35"));
@@ -157,7 +155,7 @@ export default function ThreeWorldScene({ players = [] }: { players?: LoungePlay
           arm.position.set(side * 0.48, 0.95, 0);
           arm.rotation.z = side * -0.18;
           avatar.add(arm);
-          const leg = new THREE.Mesh(new THREE.CapsuleGeometry(0.13, 0.42, 3, 6), legMaterial);
+          const leg = new THREE.Mesh(new THREE.CapsuleGeometry(0.13, 0.42, 3, 6), mat("#334b70"));
           leg.position.set(side * 0.19, 0.27, 0);
           avatar.add(leg);
         }
