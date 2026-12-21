@@ -376,3 +376,10 @@ Catatan: entri lama yang menyebut CI run `50779342847` masih pending atau menyeb
 - [ ] CI TypeScript dan production build untuk commit terbaru.
 - [ ] Deployment Vercel Production untuk commit terbaru.
 - [ ] Uji visual di laptop dan HP serta uji lima gerbang sampai finish; belum ada klaim pengujian visual.
+
+
+### Ritme rintangan dan jalur koin — 21 Desember 2026
+- [x] Koin yang diambil/dilewati didaur ulang ke ujung jalur pada lajur yang sama, agar susunan kelompok tidak tercampur antar-lajur.
+- [x] Menyediakan jarak aman sebelum/sesudah gerbang kuis; algoritme respawn menghindari area gerbang yang belum dilewati.
+- [ ] CI terbaru dan deployment Production untuk perubahan ritme lintasan.
+- [ ] Uji visual dan kontrol langsung di layar laptop dan HP.
