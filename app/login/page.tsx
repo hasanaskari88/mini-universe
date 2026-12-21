@@ -18,7 +18,7 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
         <span className="eyebrow">SELAMAT DATANG, EXPLORER!</span>
         <h1>Masuk ke duniamu</h1>
         <p className="auth-description">
-          Gunakan kode pemain dan password yang diberikan oleh pengelola Grisan Universe.
+          Gunakan kode pemain dan PIN login dari kartu yang diberikan pengelola Grisan Universe.
         </p>
 
         {error ? (
@@ -42,14 +42,14 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
             placeholder="Contoh: pemain_01"
             required
           />
-          <label htmlFor="password">Password</label>
+          <label htmlFor="password">Password / PIN login</label>
           <input
             id="password"
             name="password"
             type="password"
             autoComplete="current-password"
             minLength={1}
-            placeholder="Masukkan password"
+            placeholder="Masukkan password atau PIN"
             required
           />
           <button className="auth-submit" type="submit">Masuk dan mulai bermain <span aria-hidden="true">➜</span></button>
