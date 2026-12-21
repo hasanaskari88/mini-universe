@@ -20,15 +20,15 @@ export default function ThreeRacingScene({chase=0,boost=0,lane=1,jumping=false,s
     const dirt=mat("#b77c4c"),grass=mat("#65c879"),wood=mat("#8c5938"),leafA=mat("#269b58"),leafB=mat("#48bd6c"),leafC=mat("#83d86d");
     const gold=mat("#ffd34e",.35),stone=mat("#777d80"),thorn=mat("#d94e57"),skin=mat("#f0bd91"),shirt=mat("#3f8ce8"),pants=mat("#33446d");
     const green=mat("#39ad58"),greenLight=mat("#65cf70"),darkGreen=mat("#176c43"),white=mat("#fff9e9"),black=mat("#263044"),pink=mat("#f28c91");
-    const ground=new THREE.Mesh(new THREE.PlaneGeometry(70,80),grass);ground.rotation.x=-Math.PI/2;ground.position.set(0,-.42,-12);scene.add(ground);
-    const road=new THREE.Mesh(new THREE.BoxGeometry(7.5,.16,120),dirt);road.position.set(0,-.28,-52);scene.add(road);
-    for(const x of [-1.25,1.25]){const line=new THREE.Mesh(new THREE.BoxGeometry(.055,.025,120),mat("#f7dfad"));line.position.set(x,-.18,-10);scene.add(line);}
-    const edge=new THREE.Mesh(new THREE.BoxGeometry(.22,.28,120),wood);edge.position.set(-3.85,-.1,-10);scene.add(edge);const edge2=edge.clone();edge2.position.x=3.85;scene.add(edge2);
+    const ground=new THREE.Mesh(new THREE.PlaneGeometry(70,680),grass);ground.rotation.x=-Math.PI/2;ground.position.set(0,-.42,-330);scene.add(ground);
+    const road=new THREE.Mesh(new THREE.BoxGeometry(7.5,.16,620),dirt);road.position.set(0,-.28,-300);scene.add(road);
+    for(const x of [-1.25,1.25]){const line=new THREE.Mesh(new THREE.BoxGeometry(.055,.025,620),mat("#f7dfad"));line.position.set(x,-.18,-300);scene.add(line);}
+    const edge=new THREE.Mesh(new THREE.BoxGeometry(.22,.28,620),wood);edge.position.set(-3.85,-.1,-300);scene.add(edge);const edge2=edge.clone();edge2.position.x=3.85;scene.add(edge2);
     const trees:THREE.Group[]=[];
     function makeTree(x:number,z:number,scale:number){const g=new THREE.Group();const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.18*scale,.27*scale,1.8*scale,7),wood);trunk.position.y=.5*scale;g.add(trunk);for(let i=0;i<3;i++){const crown=new THREE.Mesh(new THREE.DodecahedronGeometry((1.05-i*.12)*scale,0),[leafA,leafB,leafC][i]);crown.position.set((i-1)*.35*scale,1.65*scale+i*.38*scale,0);g.add(crown);}g.position.set(x,-.3,z);scene.add(g);trees.push(g);}
-    for(let i=0;i<9;i++){makeTree(-5.2-(i%2)*.7,-25+i*4.2,.85+(i%3)*.13);makeTree(5.2+(i%2)*.7,-23+i*4.2,.9+((i+1)%3)*.12);}
+    for(let i=0;i<9;i++){makeTree(-5.2-(i%2)*.7,-95+i*8.5,.85+(i%3)*.13);makeTree(5.2+(i%2)*.7,-92+i*8.5,.9+((i+1)%3)*.12);}
     for(let i=0;i<18;i++){const bush=new THREE.Mesh(new THREE.DodecahedronGeometry(.42,0),i%2?leafA:leafB);bush.position.set((i%2?1:-1)*(4.1+(i%3)*.3),-.05,-22+i*2.5);scene.add(bush);}
-    const roadMarks:THREE.Mesh[]=[];for(let i=0;i<28;i++){const mark=new THREE.Mesh(new THREE.BoxGeometry(.1,.035,.9),white);mark.position.set(0,-.17,2-i*3);scene.add(mark);roadMarks.push(mark);}
+    const roadMarks:THREE.Mesh[]=[];for(let i=0;i<36;i++){const mark=new THREE.Mesh(new THREE.BoxGeometry(.1,.035,.9),white);mark.position.set(0,-.17,2-i*3);scene.add(mark);roadMarks.push(mark);}
     const runner=new THREE.Group();runner.position.set(0,0,.5);scene.add(runner);
     const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.34,.7,4,8),shirt);torso.position.y=1.18;runner.add(torso);const head=new THREE.Mesh(new THREE.SphereGeometry(.34,12,10),skin);head.position.y=1.9;runner.add(head);
     const hat=new THREE.Group();const hatTop=new THREE.Mesh(new THREE.CylinderGeometry(.23,.27,.22,8),mat("#d99b42"));hatTop.position.y=2.23;hat.add(hatTop);const brim=new THREE.Mesh(new THREE.CylinderGeometry(.48,.48,.07,12),mat("#f0bd55"));brim.position.y=2.12;hat.add(brim);runner.add(hat);
