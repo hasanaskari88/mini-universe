@@ -7,10 +7,14 @@ const TOTAL=5;
 function shuffled<T>(items:T[]):T[]{const copy=[...items];for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]];}return copy;}
 function makeQuestion(grade:number):StoredQuestion{
  const max=grade===3?5:grade===4?10:grade===5?12:15, min=grade===6?2:1;
- const a=min+Math.floor(Math.random()*(max-min+1)),b=min+Math.floor(Math.random()*(max-min+1)),answer=a*b;
+ const first=min+Math.floor(Math.random()*(max-min+1)),second=min+Math.floor(Math.random()*(max-min+1));
+ const division=Math.random()<.5;
+ const answer=division?first:first*second;
+ const prompt=division?`${first*second} ÷ ${second} = ?`:`${first} × ${second} = ?`;
  const candidates=new Set<number>([answer]);
  while(candidates.size<4){const delta=1+Math.floor(Math.random()*Math.max(8,Math.round(max*2)));const option=Math.random()>.5?answer+delta:Math.max(1,answer-delta);if(option!==answer)candidates.add(option);}
- return {prompt:`${a} × ${b} = ?`,answer,choices:shuffled([...candidates]),hint:`${a} kelompok, masing-masing berisi ${b}. Jadi ${a} × ${b} = ${answer}.`,grade};
+ const hint=division?`${first*second} dibagi menjadi kelompok berisi ${second}. Setiap kelompok berisi ${answer}.`:`${first} kelompok, masing-masing berisi ${second}. Jadi ${first} × ${second} = ${answer}.`;
+ return {prompt,answer,choices:shuffled([...candidates]),hint,grade};
 }
 function publicQuestion(q:StoredQuestion,round:number){return {prompt:q.prompt,choices:q.choices,round,total:TOTAL};}
 Deno.serve(async(req:Request)=>{
