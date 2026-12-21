@@ -287,3 +287,11 @@ CI untuk perbaikan tab admin lulus (TypeScript dan production build), dan Vercel
 
 
 **Verifikasi akhir CI — 21 Desember 2026:** GitHub Actions run `50736469305` selesai sukses. Setup Node, instalasi dependensi, TypeScript check, dan production build seluruhnya berhasil pada commit workflow `08e70929e7440549abf58a5a5661d3a6a9675728`. Tidak ada deployment Vercel baru.
+
+
+## Papan peringkat — implementasi awal 21 Desember 2026
+- Route `/leaderboard` menampilkan peringkat Global, Kelas saya, dan Sekolah saya.
+- Lounge memiliki portal ke papan peringkat.
+- Edge Function `leaderboard` membaca ledger melalui service role setelah memverifikasi JWT dan role pemain.
+- Browser hanya menerima nama tampilan, kelas/sekolah, poin, dan nomor peringkat; tidak menerima UUID, PIN, email, atau data kunci jawaban.
+- Fungsi aktif versi 1 dengan `verify_jwt=true`; uji fungsional masih menunggu akun pemain nyata.
