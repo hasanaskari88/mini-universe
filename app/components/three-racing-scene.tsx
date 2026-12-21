@@ -50,11 +50,25 @@ export default function ThreeRacingScene({chase=0,boost=0,lane=1,jumping=false,s
     const tigerLegs:THREE.Mesh[]=[];for(const x of [-.55,.55]){const leg=new THREE.Mesh(new THREE.CapsuleGeometry(.2,.5,3,7),tigerFur);leg.position.set(x,.42,.58);tiger.add(leg);tigerLegs.push(leg);}
     const tigerTail=new THREE.Mesh(new THREE.CapsuleGeometry(.075,.72,3,6),tigerFur);tigerTail.rotation.x=Math.PI/2;tigerTail.position.set(0,1.22,1.45);tiger.add(tigerTail);
     const tigerTailTip=new THREE.Mesh(new THREE.SphereGeometry(.12,7,6),tigerStripe);tigerTailTip.position.set(0,1.22,1.9);tiger.add(tigerTailTip);
-    type Obstacle={group:THREE.Group;lane:number;kind:"jump"|"slide";hit:boolean};const obstacles:Obstacle[]=[];
-    function addObstacle(item:Obstacle){item.group.clear();if(item.kind==="jump"){const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(.62,0),stone);rock.position.y=.25;item.group.add(rock);const shrub=new THREE.Mesh(new THREE.DodecahedronGeometry(.4,0),leafA);shrub.position.set(.3,.3,0);item.group.add(shrub);}else{const shell=new THREE.Mesh(new THREE.SphereGeometry(.62,10,8,0,Math.PI*2,0,Math.PI/2),mat("#527b35"));shell.position.y=.28;item.group.add(shell);const head=new THREE.Mesh(new THREE.SphereGeometry(.23,8,7),mat("#9acb68"));head.position.set(0,.35,.55);item.group.add(head);for(let i=0;i<7;i++){const spike=new THREE.Mesh(new THREE.ConeGeometry(.09,.32,5),mat("#d9c99a"));spike.position.set(Math.cos(i/7*Math.PI*2)*.38,.52,Math.sin(i/7*Math.PI*2)*.3);spike.rotation.z=-Math.cos(i/7*Math.PI*2)*.45;item.group.add(spike);}}}
+    type Obstacle={group:THREE.Group;lane:number;kind:"jump"|"bush"|"slide";hit:boolean};const obstacles:Obstacle[]=[];
+    function addObstacle(item:Obstacle){
+      item.group.clear();
+      if(item.kind==="jump"){
+        const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(.62,0),stone);rock.position.y=.25;item.group.add(rock);
+        const moss=new THREE.Mesh(new THREE.SphereGeometry(.34,8,6),leafA);moss.position.set(.18,.55,.08);moss.scale.set(1,.45,1);item.group.add(moss);
+      }else if(item.kind==="bush"){
+        const shrub=new THREE.Mesh(new THREE.SphereGeometry(.62,10,8),leafB);shrub.position.y=.48;item.group.add(shrub);
+        for(let i=0;i<4;i++){const leaf=new THREE.Mesh(new THREE.SphereGeometry(.34,8,6),i%2?leafA:leafC);leaf.position.set(Math.cos(i*1.6)*.38,.58,Math.sin(i*1.6)*.38);item.group.add(leaf);}
+        for(let i=0;i<3;i++){const flower=new THREE.Mesh(new THREE.ConeGeometry(.12,.26,5),thorn);flower.position.set((i-1)*.34,.9,(i%2?-.2:.2));item.group.add(flower);}
+      }else{
+        const shell=new THREE.Mesh(new THREE.SphereGeometry(.62,10,8,0,Math.PI*2,0,Math.PI/2),mat("#527b35"));shell.position.y=.28;item.group.add(shell);
+        const head=new THREE.Mesh(new THREE.SphereGeometry(.23,8,7),mat("#9acb68"));head.position.set(0,.35,.55);item.group.add(head);
+        for(let i=0;i<7;i++){const spike=new THREE.Mesh(new THREE.ConeGeometry(.09,.32,5),mat("#d9c99a"));spike.position.set(Math.cos(i/7*Math.PI*2)*.38,.52,Math.sin(i/7*Math.PI*2)*.3);spike.rotation.z=-Math.cos(i/7*Math.PI*2)*.45;item.group.add(spike);}
+      }
+    }
     // Rintangan ditempatkan dalam barisan yang terukur, satu lajur terhalang
     // setiap baris. Jarak cukup untuk membaca pola dan menghindar.
-    let obstacleSpawnIndex=6;const obstacleStartZ=[-24,-48.3,-72.6,-121.2,-145.5,-169.8];for(let i=0;i<obstacleStartZ.length;i++){const item:Obstacle={group:new THREE.Group(),lane:(i*2+1)%3,kind:i%2===0?"jump":"slide",hit:false};item.group.position.set((item.lane-1)*2.5,-.15,obstacleStartZ[i]);addObstacle(item);scene.add(item.group);obstacles.push(item);}
+    let obstacleSpawnIndex=6;const obstacleStartZ=[-24,-48.3,-121.2,-145.5,-169.8,-194.1];for(let i=0;i<obstacleStartZ.length;i++){const item:Obstacle={group:new THREE.Group(),lane:(i*2+1)%3,kind:(["jump","bush","slide"] as const)[i%3],hit:false};item.group.position.set((item.lane-1)*2.5,-.15,obstacleStartZ[i]);addObstacle(item);scene.add(item.group);obstacles.push(item);}
     const coinRowStartZ=[-12,-36.3,-60.6,-121.2,-145.5];const coins:THREE.Group[]=[];for(let i=0;i<15;i++){const coin=new THREE.Group();const disk=new THREE.Mesh(new THREE.CylinderGeometry(.34,.34,.1,16),gold);disk.rotation.x=Math.PI/2;coin.add(disk);const star=new THREE.Mesh(new THREE.OctahedronGeometry(.16,0),mat("#fff4a7",.25));star.position.z=.08;coin.add(star);const row=Math.floor(i/3),step=i%3;const coinLane=(row+1)%3;coin.position.set((coinLane-1)*2.5,.82,coinRowStartZ[row]-step*2.8);scene.add(coin);coins.push(coin);}
     function recycleCoin(coin:THREE.Group){const laneX=coin.position.x;const sameLane=coins.filter(other=>Math.abs(other.position.x-laneX)<.01);const farthest=Math.min(...sameLane.map(other=>other.position.z));let nextZ=farthest-2.8;while(quizGates.some(gate=>!gate.triggered&&Math.abs(nextZ-gate.group.position.z)<10))nextZ-=2.8;coin.position.z=nextZ;}
     const quizGates:{group:THREE.Group;round:number;triggered:boolean}[]=[];
@@ -99,7 +113,7 @@ export default function ThreeRacingScene({chase=0,boost=0,lane=1,jumping=false,s
             while(quizGates.some(gate=>!gate.triggered&&Math.abs(nextZ-gate.group.position.z)<18))nextZ-=24.3;
             item.group.position.z=nextZ;
             item.lane=(obstacleSpawnIndex*2+1)%3;
-            item.kind=obstacleSpawnIndex%2===0?"jump":"slide";
+            item.kind=(["jump","bush","slide"] as const)[obstacleSpawnIndex%3];
             obstacleSpawnIndex+=1;
             item.hit=false;item.group.position.x=(item.lane-1)*2.5;addObstacle(item);
           }
