@@ -355,8 +355,8 @@ Ringkasan perubahan proyek yang terlihat oleh pengembang/pengguna. Detail teknis
 ### Security
 - Respons hanya memuat nama tampilan, kelas/sekolah, poin, dan peringkat; tidak mengekspos kode pemain, UUID, PIN, email internal, atau jawaban benar.
 ### Verification
-- Edge Function aktif versi 1 dengan JWT verification.
-- CI dan uji browser fitur halaman menunggu.
+- Edge Function aktif versi 2 dengan JWT verification.
+- CI run `50736870155` lulus untuk TypeScript check dan production build; uji browser menunggu akun pemain nyata.
 
 ### Verification update — 21 Desember 2026
 - GitHub Actions run `50736870155` sukses penuh: TypeScript check dan production build.
