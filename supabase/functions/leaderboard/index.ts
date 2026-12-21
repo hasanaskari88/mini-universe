@@ -28,14 +28,14 @@ Deno.serve(async (req: Request) => {
   const admin = createClient(url, service, { auth: { persistSession: false, autoRefreshToken: false } });
   const { data: me, error: meError } = await admin.from("game_profiles")
     .select("id,role,class_id").eq("id", userData.user.id).maybeSingle();
-  if (meError || !me || me.role !== "player") return reply({ error: "Peringkat hanya tersedia untuk akun pemain." }, 403);
+  if (meError || !me || !["player", "admin"].includes(me.role)) return reply({ error: "Peringkat hanya tersedia untuk akun pemain dan admin." }, 403);
 
   let body: Record<string, unknown>;
   try { body = await req.json(); } catch { return reply({ error: "Permintaan tidak valid." }, 400); }
   const scope = body.scope === "class" || body.scope === "school" ? body.scope : "global";
 
   const [{ data: profiles, error: profilesError }, { data: classes, error: classesError }] = await Promise.all([
-    admin.from("game_profiles").select("id,display_name,class_id").eq("role", "player").limit(1000),
+    admin.from("game_profiles").select("id,display_name,class_id,role").in("role", ["player", "admin"]).limit(1000),
     admin.from("game_classes").select("id,name,school_name").limit(1000),
   ]);
   if (profilesError || classesError) return reply({ error: "Data peringkat belum dapat dimuat." }, 500);
