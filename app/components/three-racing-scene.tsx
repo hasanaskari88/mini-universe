@@ -48,8 +48,9 @@ export default function ThreeRacingScene({chase=0,boost=0,lane=1,jumping=false,s
     function addObstacle(item:Obstacle){item.group.clear();if(item.kind==="jump"){const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(.62,0),stone);rock.position.y=.25;item.group.add(rock);const shrub=new THREE.Mesh(new THREE.DodecahedronGeometry(.4,0),leafA);shrub.position.set(.3,.3,0);item.group.add(shrub);}else{const shell=new THREE.Mesh(new THREE.SphereGeometry(.62,10,8,0,Math.PI*2,0,Math.PI/2),mat("#527b35"));shell.position.y=.28;item.group.add(shell);const head=new THREE.Mesh(new THREE.SphereGeometry(.23,8,7),mat("#9acb68"));head.position.set(0,.35,.55);item.group.add(head);for(let i=0;i<7;i++){const spike=new THREE.Mesh(new THREE.ConeGeometry(.09,.32,5),mat("#d9c99a"));spike.position.set(Math.cos(i/7*Math.PI*2)*.38,.52,Math.sin(i/7*Math.PI*2)*.3);spike.rotation.z=-Math.cos(i/7*Math.PI*2)*.45;item.group.add(spike);}}}
     // Rintangan ditempatkan dalam barisan yang terukur, satu lajur terhalang
     // setiap baris. Jarak cukup untuk membaca pola dan menghindar.
-    for(let i=0;i<6;i++){const item:Obstacle={group:new THREE.Group(),lane:(i*2+1)%3,kind:i%2===0?"jump":"slide",hit:false};item.group.position.set((item.lane-1)*2.5,-.15,-24-i*19);addObstacle(item);scene.add(item.group);obstacles.push(item);}
+    let obstacleSpawnIndex=6;const obstacleStartZ=[-24,-43,-62,-107,-126,-145];for(let i=0;i<obstacleStartZ.length;i++){const item:Obstacle={group:new THREE.Group(),lane:(i*2+1)%3,kind:i%2===0?"jump":"slide",hit:false};item.group.position.set((item.lane-1)*2.5,-.15,obstacleStartZ[i]);addObstacle(item);scene.add(item.group);obstacles.push(item);}
     const coins:THREE.Group[]=[];for(let i=0;i<15;i++){const coin=new THREE.Group();const disk=new THREE.Mesh(new THREE.CylinderGeometry(.34,.34,.1,16),gold);disk.rotation.x=Math.PI/2;coin.add(disk);const star=new THREE.Mesh(new THREE.OctahedronGeometry(.16,0),mat("#fff4a7",.25));star.position.z=.08;coin.add(star);const row=Math.floor(i/3),step=i%3;const coinLane=(row+1)%3;coin.position.set((coinLane-1)*2.5,.82,-12-row*19-step*2.8);scene.add(coin);coins.push(coin);}
+    function recycleCoin(coin:THREE.Group){const laneX=coin.position.x;const sameLane=coins.filter(other=>Math.abs(other.position.x-laneX)<.01);const farthest=Math.min(...sameLane.map(other=>other.position.z));coin.position.z=farthest-2.8;}
     const quizGates:{group:THREE.Group;round:number;triggered:boolean}[]=[];
     for(let round=1;round<=5;round++){
       const gate=new THREE.Group();
@@ -84,14 +85,16 @@ export default function ThreeRacingScene({chase=0,boost=0,lane=1,jumping=false,s
           }
           if(item.group.position.z>5){
             const farthest=Math.min(...obstacles.map(other=>other.group.position.z));
-            item.group.position.z=farthest-19;
-            const sequence=Math.round(Math.abs(item.group.position.z)/19);
-            item.lane=(sequence*2+1)%3;
-            item.kind=sequence%2===0?"jump":"slide";
+            let nextZ=farthest-19;
+            while(quizGates.some(gate=>!gate.triggered&&Math.abs(nextZ-gate.group.position.z)<13))nextZ-=19;
+            item.group.position.z=nextZ;
+            item.lane=(obstacleSpawnIndex*2+1)%3;
+            item.kind=obstacleSpawnIndex%2===0?"jump":"slide";
+            obstacleSpawnIndex+=1;
             item.hit=false;item.group.position.x=(item.lane-1)*2.5;addObstacle(item);
           }
         });
-        coins.forEach(coin=>{coin.position.z+=dt*speed;coin.rotation.y+=dt*2.8;if(Math.abs(coin.position.z-runner.position.z)<1.75&&Math.abs(currentX-coin.position.x)<1.35){const farthest=Math.min(...coins.map(other=>other.position.z));coin.position.z=farthest-2.8;coinRef.current?.();}if(coin.position.z>5){const farthest=Math.min(...coins.map(other=>other.position.z));coin.position.z=farthest-2.8;}});
+        coins.forEach(coin=>{coin.position.z+=dt*speed;coin.rotation.y+=dt*2.8;if(Math.abs(coin.position.z-runner.position.z)<1.75&&Math.abs(currentX-coin.position.x)<1.35){recycleCoin(coin);coinRef.current?.();}else if(coin.position.z>5){recycleCoin(coin);}});
         dust.forEach((p,i)=>{p.position.z+=dt*speed*.8;p.position.y=.1+Math.abs(Math.sin(elapsed*5+i))*.4;if(p.position.z>7)p.position.z=4.8-Math.random()*2;});
       }
       quizGates.forEach(gate=>{
