@@ -71,7 +71,7 @@ Panel admin kini menerima daftar massal hingga 100 pemain (format kode | nama), 
 - [x] Edge Function aman untuk agregasi poin global/kelas/sekolah.
 - [x] Halaman `/leaderboard` dan portal Lounge.
 - [x] Pembatasan data respons ke nama tampilan, kelas/sekolah, poin, dan peringkat.
-- [ ] Luluskan CI terbaru untuk halaman dan styling leaderboard.
+- [x] GitHub Actions run `50736870155` lulus untuk halaman dan styling leaderboard.
 - [ ] Uji tampilan dan data menggunakan akun pemain yang sudah ada.
 - [ ] Tambahkan riwayat hasil balapan dan statistik per game setelah leaderboard stabil.
 
