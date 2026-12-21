@@ -486,3 +486,9 @@ CI GitHub Actions run `50775351350` untuk commit avatar 3D `2f5a7e4aa7efbe9c7501
 - Vercel Production deployment dpl_G9VD4NN22ESvS8cSpnGJHxu2ipk2 READY untuk commit kode tersebut.
 - Deployment Production dokumentasi b6b2320dc4be03f7c9492e07342a962c9ee8ff51 juga READY dan membawa source kode yang sama.
 - Uji visual desktop/ponsel dan pengujian alur lima gerbang sampai finish masih diperlukan.
+
+
+### Racing — obstacle & coin pattern
+- Mengganti susunan rintangan acak dengan pola satu rintangan per baris pada jarak konsisten.
+- Mengatur koin menjadi jalur kelompok yang lebih mudah dibaca dan dikumpulkan.
+- Memperlebar jendela deteksi koin agar pengambilan tidak menuntut posisi yang terlalu presisi.
