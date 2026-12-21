@@ -119,3 +119,10 @@ Panel admin kini menerima daftar massal hingga 100 pemain (format kode | nama), 
 - [ ] Uji tampilan dan frame rate pada ponsel kelas rendah/menengah serta desktop.
 - [ ] Perbaiki proporsi, kamera, dan responsif berdasarkan hasil uji nyata.
 - [ ] Multiplayer, avatar kustom, dan aset 3D detail tetap backlog; jangan menambah kompleksitas sebelum scene dasar stabil.
+
+
+### Verifikasi migrasi Three.js — 21 Desember 2026
+- [x] GitHub Actions run `50755270741` sukses untuk TypeScript check dan production build.
+- [x] Perbaikan tipe Three.js dan urutan inisialisasi Racing.
+- [ ] Rilis Vercel Production setelah kuota API harian pulih.
+- [ ] Uji Lounge/Racing pada perangkat nyata setelah rilis.
