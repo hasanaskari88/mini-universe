@@ -31,7 +31,8 @@ export default function RacingPage() {
   const [authRequired, setAuthRequired] = useState(false);
   const [error, setError] = useState("");
   const [lastGain, setLastGain] = useState(0);
-  const supabase = useMemo(() => createClient(), []);\n  const startedRef = useRef(false);
+  const supabase = useMemo(() => createClient(), []);
+  const startedRef = useRef(false);
 
   const startRace = useCallback(async () => {
     setLoading(true); setError(""); setAuthRequired(false);
