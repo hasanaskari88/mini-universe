@@ -239,3 +239,15 @@ Perubahan UI Lounge telah dikomit dan menggunakan Presence channel bersama. Risi
 
 ## Koreksi verifikasi Lounge — 21 Desember 2026
 CI GitHub Actions run `50775351350` untuk commit avatar 3D `2f5a7e4aa7efbe9c7501e70968f29f9bce3433e0` selesai **SUCCESS**; langkah TypeScript check dan production build keduanya lulus. Deployment Production yang saat ini tercatat READY adalah `dpl_72fo1UBzeVbkJfrBAM7th4yQ7eTM`, tetapi source SHA-nya `c65c9af732ed791c3ff6cc7c186e032abf79891c` (versi waiting room Presence sebelum avatar 3D). Belum ada deployment untuk SHA avatar terbaru `2f5a7e4`; karena itu avatar 3D belum boleh dinyatakan tayang. Tidak membuat deployment manual. SSO tetap aktif.
+
+## Lounge game-first — 21 Desember 2026
+- [x] Avatar lokal di Lounge dapat digerakkan dengan WASD/tombol panah.
+- [x] Portal balapan menerima aktivasi saat pemain mendekat dan menekan E; portal juga dapat diketuk saat pemain berada dekat.
+- [x] Panel daftar pemain yang menutupi scene dihapus; indikator pemain online tetap dipertahankan.
+- [x] Kontrol arah sentuh ringkas ditambahkan.
+- [ ] Avatar pemain lain masih idle; sinkronisasi posisi gerak antarperangkat belum dibuat.
+- [ ] Uji browser desktop dan ponsel belum dilakukan.
+- [ ] CI TypeScript/production build belum terkonfirmasi untuk commit UI Lounge terbaru.
+- [ ] Vercel check gagal dengan alasan build rate limit; tidak ada klaim bahwa perubahan sudah terdeploy.
+- [ ] Racing masih menampilkan panel soal di bawah scene; target berikutnya adalah overlay soal terpusat tanpa scroll.
+
