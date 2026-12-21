@@ -108,3 +108,14 @@ Panel admin kini menerima daftar massal hingga 100 pemain (format kode | nama), 
 - [x] GitHub Actions run `50739174474` sukses: TypeScript check dan production build.
 - [x] Edge Function `leaderboard` v4 aktif dengan JWT verification.
 - [ ] Uji melalui browser setelah UI dapat dirilis ke Production; gunakan akun yang sudah ada.
+
+
+## Peralihan Three.js — 21 Desember 2026
+- [x] Tambahkan dependency Three.js.
+- [x] Ganti ilustrasi CSS Lounge dengan scene pulau 3D low-poly, portal, avatar, dan gerakan idle.
+- [x] Ganti lintasan Racing CSS dengan lintasan 3D dan kart yang bergerak; BOOST memengaruhi kecepatan animasi.
+- [x] Batasi pixel ratio dan shadow map; sediakan fallback tanpa WebGL dan reduced-motion.
+- [ ] Verifikasi GitHub Actions TypeScript check dan production build untuk perubahan Three.js.
+- [ ] Uji tampilan dan frame rate pada ponsel kelas rendah/menengah serta desktop.
+- [ ] Perbaiki proporsi, kamera, dan responsif berdasarkan hasil uji nyata.
+- [ ] Multiplayer, avatar kustom, dan aset 3D detail tetap backlog; jangan menambah kompleksitas sebelum scene dasar stabil.
