@@ -34,3 +34,11 @@ Fondasi database dan ringkasan profil sudah tersedia. Belum ada sumber aktivitas
 - Pembuatan soal, validasi jawaban, dan penulisan event dilakukan di Edge Function `racing-game`.
 - `reference_key = racing:<attempt-id>` mencegah event hadiah ganda.
 - Leaderboard belum diterbitkan; perlu halaman baca agregat yang aman setelah uji alur akun.
+
+
+## Papan peringkat — 21 Desember 2026
+- Halaman pemain: `/leaderboard`, ditautkan dari Lounge.
+- Tab: Global, Kelas saya, dan Sekolah saya.
+- Edge Function `leaderboard` menghitung poin dari seluruh ledger dan mengembalikan maksimal 100 baris untuk tampilan.
+- Hanya pemain terautentikasi yang dapat meminta data; informasi login dan UUID tidak diekspos.
+- Fungsi telah dideploy versi 1 dengan JWT verification aktif. Uji browser menunggu akun pemain nyata.
