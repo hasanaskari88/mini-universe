@@ -815,3 +815,6 @@ Catatan kronologis sesi kerja. Setiap entri mencatat tujuan, perubahan, hasil ve
 **Verifikasi:** commit kode `ed56de29d617a5511e1f7c1a7622d8e5a013f476` memicu GitHub Actions. Hasil CI harus diperiksa sebelum dinyatakan lulus. Tidak ada deployment Vercel manual; SSO dan Production-first tetap dipertahankan.
 
 **Langkah berikutnya:** pastikan CI sukses, lalu uji `/leaderboard` menggunakan akun admin/pemain yang memang tersedia. Jangan membuat akun uji tanpa persetujuan.
+
+
+**Hasil verifikasi lanjutan:** GitHub Actions run `50769624582` selesai SUCCESS untuk commit `ed56de29d617a5511e1f7c1a7622d8e5a013f476`; TypeScript check dan production build lulus. Pemeriksaan Vercel berdasarkan SHA tersebut belum menemukan deployment Production baru. Deployment READY terakhir tetap `dpl_Cb8tPzn6UdgukC3X9ET3LaoNR8mB` pada source SHA `229e1527dd2363905a3b8bfb1c60775c656848f8`. Tidak ada deployment manual dan tidak ada perubahan SSO.
