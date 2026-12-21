@@ -65,3 +65,12 @@ Panel admin kini menerima daftar massal hingga 100 pemain (format kode | nama), 
 - [ ] Setelah CI lulus, lanjutkan uji game menggunakan akun pemain yang sudah ada; jangan membuat akun uji otomatis.
 
 - [ ] Rilis Vercel Production tetap menunggu persetujuan eksplisit; SSO tidak boleh diubah.
+
+
+## Peringkat pemain — 21 Desember 2026
+- [x] Edge Function aman untuk agregasi poin global/kelas/sekolah.
+- [x] Halaman `/leaderboard` dan portal Lounge.
+- [x] Pembatasan data respons ke nama tampilan, kelas/sekolah, poin, dan peringkat.
+- [ ] Luluskan CI terbaru untuk halaman dan styling leaderboard.
+- [ ] Uji tampilan dan data menggunakan akun pemain yang sudah ada.
+- [ ] Tambahkan riwayat hasil balapan dan statistik per game setelah leaderboard stabil.
