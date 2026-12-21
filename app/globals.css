@@ -314,3 +314,6 @@ a, button { -webkit-tap-highlight-color: transparent; }
 @media(max-width:560px){.leaderboard-summary{gap:7px}.leaderboard-summary>div{padding:12px 9px}.leaderboard-summary strong{font-size:1.25rem}.leaderboard-summary small{font-size:.52rem}.leaderboard-tabs{gap:5px}.leaderboard-tabs button{padding:9px 12px;font-size:.75rem}.leaderboard-card{padding:16px}.leaderboard-header .brand{font-size:.95rem}.leaderboard-back{font-size:.72rem}}
 
 @media(max-width:760px){.world-portal-grid{grid-template-columns:1fr}}
+
+/* Game-specific leaderboard details */
+.leaderboard-racing-meta{display:block;margin-top:4px;color:#9299ac;font-size:.58rem;letter-spacing:0;font-weight:800}
