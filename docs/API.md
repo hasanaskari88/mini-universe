@@ -106,3 +106,11 @@ Profil pemain membaca nama kelas dan event poin miliknya sendiri. Total poin dih
 - Fungsi aktif versi 3, JWT verification aktif.
 
 **Verifikasi:** fungsi `racing-game` v3 dan `leaderboard` v3 ACTIVE; role admin/player didukung. JWT verification tetap aktif.
+
+
+## Leaderboard per game — 21 Desember 2026
+- Endpoint Edge Function `leaderboard` menerima `scope: global | class | school` dan `mode: overall | racing`.
+- `overall` mengembalikan total poin dari ledger `player_point_events`.
+- `racing` mengembalikan hasil terbaik per akun dari attempt Racing yang selesai, diurutkan berdasarkan jumlah benar, poin BOOST, kemudian durasi.
+- Respons hanya berisi nama tampilan, kelas/sekolah, poin, peringkat, dan statistik Racing yang diperlukan; tidak mengirim UUID, PIN, email internal, atau soal/kunci jawaban.
+- Fungsi tetap memerlukan JWT dan memvalidasi role `player` atau `admin`.
