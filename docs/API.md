@@ -49,3 +49,15 @@ Lihat [Arsip Induk](PROJECT_MASTER.md) dan [Keamanan](SECURITY.md).
 - Password acak tiap akun hanya dikembalikan sekali kepada admin. UI dapat mencetak seluruh kartu sekaligus atau menyalin daftar kredensial.
 - Daftar pemain tetap menggunakan `action: "list"`; reset tetap menggunakan `action: "reset-password"`.
 - Token Bearer dipotong secara eksplisit sebelum validasi Auth; JWT gateway tetap aktif dan role admin diverifikasi di fungsi.
+
+
+## Pengelolaan kelas dan poin — 21 Desember 2026
+Edge Function `admin-player-management` versi 4 (JWT verification aktif) menambahkan aksi:
+- `list-classes`: daftar kelas dan label sekolah.
+- `create-class`: membuat kelas dengan `schoolName` dan `className`.
+- `assign-class`: mengatur `username` ke `classId`; `classId: null` menghapus penempatan kelas.
+- `bulk-create`: sekarang menerima `classId` wajib, sehingga seluruh akun pada batch langsung masuk kelas yang dipilih.
+- `list`: menampilkan kelas dan total poin dari ledger.
+- `reset-password`: membuat PIN numerik acak 8 digit.
+
+Profil pemain membaca nama kelas dan event poin miliknya sendiri. Total poin dihitung dari seluruh riwayat, bukan hanya sebagian entri.
