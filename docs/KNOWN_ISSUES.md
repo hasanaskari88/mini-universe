@@ -367,3 +367,12 @@ Catatan: entri lama yang menyebut CI run `50779342847` masih pending atau menyeb
 - [ ] Evaluasi visual cabang/rintangan merunduk; pastikan tidak tampak seperti palang yang menghalangi jalur secara tidak sengaja.
 
 - [x] Mengganti cabang horizontal yang tampak seperti palang dengan rintangan hewan hutan yang lebih sesuai referensi.
+
+
+## 21 Desember 2026 — Perbaikan gerbang dan layar Racing
+- [x] Memisahkan gerbang kuis dari pause dunia: gerbang yang sudah memicu soal tetap bergerak keluar dari pandangan dan tidak membeku di depan pemain.
+- [x] Mengganti panel soal yang menempel di kanan menjadi panel tengah untuk desktop dan panel lebar dengan tombol lebih besar untuk ponsel.
+- [x] Menyesuaikan kamera 3D terhadap rasio layar dan perubahan ukuran area permainan.
+- [ ] CI TypeScript dan production build untuk commit terbaru.
+- [ ] Deployment Vercel Production untuk commit terbaru.
+- [ ] Uji visual di laptop dan HP serta uji lima gerbang sampai finish; belum ada klaim pengujian visual.
