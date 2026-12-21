@@ -88,3 +88,9 @@ Lihat Arsip Induk, Keputusan, dan Deployment untuk konteks lengkap.
 - [ ] Leaderboard kelas/global belum tersedia.
 - [ ] Multiplayer dan WebGL 3D belum tersedia.
 - [ ] Integrasi bank soal CBT masih menunggu API read-only aman.
+
+
+## Pemeriksaan keamanan lanjutan — 21 Desember 2026
+- [x] Verifikasi RLS dan privilege tabel attempt: anon/authenticated tidak memiliki SELECT; service_role dapat mengakses.
+- [x] Validasi server menolak jawaban yang tidak termasuk opsi soal.
+- [ ] Leaked Password Protection Supabase Auth masih nonaktif (Advisor WARN); perlu ditinjau terpisah sebelum penggunaan luas.
