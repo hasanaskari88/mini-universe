@@ -72,3 +72,22 @@ values ('00000000-0000-0000-0000-000000000000', 'pemain_01', 'Pemain 01');
 - Panel admin dan peran admin/pemain.
 
 Lihat [Panduan Pengelola Pertama](ADMIN_BOOTSTRAP.md), [Arsip Induk](PROJECT_MASTER.md), [Keamanan](SECURITY.md), dan [Keputusan](DECISIONS.md).
+
+
+## Kelas, sekolah, dan riwayat poin — 21 Desember 2026
+Migration `20261221003807_add_player_classes_and_points_history` telah diterapkan dan diverifikasi.
+
+### `public.game_classes`
+- Menyimpan `school_name` dan `name` kelas; pasangan keduanya unik.
+- `game_profiles.class_id` menghubungkan setiap pemain dengan satu kelas. Penghapusan kelas akan mengosongkan penempatan, bukan menghapus akun.
+- Semua pengguna terautentikasi boleh membaca nama sekolah/kelas; hanya Edge Function admin yang boleh menambah kelas atau mengubah penempatan.
+- Struktur mendukung peringkat kelas, global, dan pengelompokan sekolah di tahap berikutnya.
+
+### `public.player_point_events`
+- Menyimpan setiap perubahan poin secara append-only: `player_id`, `points_delta`, `activity_type`, `reason`, `reference_key`, dan `created_at`.
+- Pemain hanya dapat membaca riwayat miliknya sendiri. Browser tidak mendapat hak INSERT/UPDATE/DELETE.
+- Hanya logika server/game yang akan menambahkan event poin. `reference_key` unik opsional untuk mencegah reward tercatat ganda.
+- Total poin dihitung dari seluruh event; profil menampilkan total dan riwayat. Saat ini nilainya 0 sampai permainan pertama memberi reward.
+
+### Catatan PIN pemain
+Akun pemain baru dan reset memakai PIN numerik acak 8 digit yang mudah dibacakan dan dicetak. Ini kompromi kemudahan untuk media belajar; akun tetap individual agar rekam jejak tidak bercampur. Password admin tidak diubah.
