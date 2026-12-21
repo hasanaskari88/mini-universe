@@ -518,3 +518,9 @@ CI GitHub Actions run `50775351350` untuk commit avatar 3D `2f5a7e4aa7efbe9c7501
 - GitHub Actions run `50848290356` SUCCESS pada commit `bf7b646bfa3357e17c351d9f11d2d2b9e5eb2254` (TypeScript check + production build).
 - Deployment Production untuk commit terbaru belum ditemukan pada pemeriksaan; deployment READY terakhir masih menggunakan commit `4aa05f4`.
 - Uji visual desktop/ponsel dan permainan penuh masih diperlukan.
+
+
+### Release status — 21 Desember 2026
+- GitHub Actions run `50848290356` SUCCESS pada source terbaru `bf7b646`.
+- Vercel menolak deployment commit tersebut karena batas deployment harian (`retry in 24 hours`), bukan karena SSO atau build error.
+- Source tetap tersimpan di branch `main`; Production sementara masih menggunakan commit `4aa05f4`.
