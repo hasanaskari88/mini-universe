@@ -281,3 +281,14 @@ Ringkasan perubahan proyek yang terlihat oleh pengembang/pengguna. Detail teknis
 - Menuntaskan pemisah JSX antartab dan penutup kondisi tab Kartu PIN yang belum lengkap.
 ### Verification
 - Menunggu CI untuk commit perbaikan terakhir.
+
+
+## [0.9.7-player-name-edit] — 2026-12-21
+### Added
+- Tombol Edit nama pada daftar peserta admin.
+- Aksi Edge Function terotorisasi untuk mengubah nama tampilan pemain.
+### Security
+- Aksi memvalidasi JWT dan role admin, kode pemain, serta panjang nama; tidak memberi akses update langsung ke browser.
+- Kode login, PIN, kelas, dan riwayat poin tidak berubah.
+### Verification
+- Edge Function versi 5 ACTIVE. CI/deployment untuk perubahan UI masih menunggu.
