@@ -110,3 +110,5 @@ Lihat Arsip Induk, Keputusan, dan Deployment untuk konteks lengkap.
 - [ ] Uji end-to-end menunggu akun pemain yang memang akan digunakan; tidak membuat akun uji.
 
 - [ ] Deployment Vercel untuk commit kode Racing terbaru masih belum dilakukan; perlu persetujuan rilis eksplisit dan pemeriksaan deployment.
+
+- [ ] Papan peringkat sudah diimplementasikan dan Edge Function aktif v1; CI terbaru masih menunggu, uji browser memerlukan akun pemain nyata.
