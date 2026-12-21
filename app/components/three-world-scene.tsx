@@ -96,31 +96,6 @@ export default function ThreeWorldScene() {
     const portalA = portal(-3.8, -4.1, purple, "#bca4ff");
     const portalB = portal(3.8, -4.1, blue, "#8ddcff");
 
-    function avatar(x: number, z: number, shirt: THREE.Material, offset: number) {
-      const group = new THREE.Group();
-      group.position.set(x, 1.15, z);
-      const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.42, 0.7, 4, 8), shirt);
-      body.position.y = 0.85;
-      group.add(body);
-      const head = new THREE.Mesh(new THREE.SphereGeometry(0.38, 12, 10), mat("#f4c7a1"));
-      head.position.y = 1.65;
-      group.add(head);
-      const hair = new THREE.Mesh(new THREE.SphereGeometry(0.39, 10, 8, 0, Math.PI * 2, 0, Math.PI * 0.48), dark);
-      hair.position.y = 1.82;
-      group.add(hair);
-      for (const legX of [-0.17, 0.17]) {
-        const leg = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.48, 0.2), white);
-        leg.position.set(legX, 0.22, 0);
-        group.add(leg);
-      }
-      scene.add(group);
-      return { group, offset };
-    }
-    const explorers = [
-      avatar(-1.4, 1.7, orange, 0),
-      avatar(1.25, 2.5, purple, 1.8),
-      avatar(0.2, -0.2, blue, 3.2),
-    ];
 
     const bench = new THREE.Group();
     const seat = new THREE.Mesh(new THREE.BoxGeometry(2.3, 0.22, 0.72), orange);
@@ -194,7 +169,7 @@ export default function ThreeWorldScene() {
     };
   }, []);
 
-  return <div className="three-scene-host three-world-scene" ref={host} role="img" aria-label="Pulau 3D Grisan Universe dengan avatar, pepohonan, dan portal permainan">
+  return <div className="three-scene-host three-world-scene" ref={host} role="img" aria-label="Ruang tunggu 3D Grisan Universe dengan pulau, pepohonan, dan portal">
     {!supported && <div className="three-fallback">Perangkat ini belum mendukung tampilan 3D. Gunakan menu permainan di bawah.</div>}
     <div className="three-scene-caption"><span>GRISAN ISLAND</span><b>EXPLORE · LEARN · PLAY</b></div>
   </div>;
