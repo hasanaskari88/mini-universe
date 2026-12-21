@@ -400,3 +400,10 @@ Kode: scene 617e6f3, route 45a1b5b, lifecycle fix 2f5a7e4. CI pembersihan placeh
 
 ## Koreksi verifikasi Lounge — 21 Desember 2026
 CI GitHub Actions run `50775351350` untuk commit avatar 3D `2f5a7e4aa7efbe9c7501e70968f29f9bce3433e0` selesai **SUCCESS**; langkah TypeScript check dan production build keduanya lulus. Deployment Production yang saat ini tercatat READY adalah `dpl_72fo1UBzeVbkJfrBAM7th4yQ7eTM`, tetapi source SHA-nya `c65c9af732ed791c3ff6cc7c186e032abf79891c` (versi waiting room Presence sebelum avatar 3D). Belum ada deployment untuk SHA avatar terbaru `2f5a7e4`; karena itu avatar 3D belum boleh dinyatakan tayang. Tidak membuat deployment manual. SSO tetap aktif.
+
+## Pembaruan implementasi — Lounge game-first (21 Desember 2026)
+
+Arah UI diperjelas menjadi **game-first**. Lounge bukan dashboard dan tidak menampilkan panel daftar pemain yang menutupi dunia. Scene Three.js kini memiliki avatar lokal yang dapat digerakkan memakai WASD/tombol panah, kontrol arah sentuh ringkas, dan portal balapan yang dapat diaktifkan saat pemain mendekat lalu menekan E atau mengetuk portal. Indikator jumlah pemain online tetap tersedia melalui Supabase Presence; avatar pemain lain masih berupa avatar idle karena sinkronisasi posisi belum dibuat.
+
+Perubahan kode ada pada `app/components/three-world-scene.tsx`, `app/lounge/room.tsx`, dan `app/globals.css`. Commit kode: `a7685476011b60e313ad42639a8bbf8ae4655fcc`, `8ce18debc474002032a3528a74623bc3ec67f731`, `31ec4f36494ab427ddaf18232f4b218aa2ecc9ab`. Status validasi belum lulus/terkonfirmasi: workflow CI untuk commit terakhir belum ditemukan dan Vercel check melaporkan `build-rate-limit`. Belum ada deployment baru yang dinyatakan READY. Lihat DEVELOPMENT_LOG dan KNOWN_ISSUES untuk batasan serta langkah berikutnya.
+
