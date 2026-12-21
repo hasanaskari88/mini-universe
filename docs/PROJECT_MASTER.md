@@ -416,3 +416,6 @@ Grisan Universe diperlakukan sebagai **dunia permainan edukasi**, bukan website 
 **Verifikasi kode:** GitHub Actions run 50777211870 SUCCESS; TypeScript check dan production build lulus. Vercel Production deployment dpl_3ihKgVM5U4rCWQqqgcusT8qZFTcR READY untuk commit dbe84a81ca74c60df561e1fe477306686a8136d4 yang sudah memuat fullscreen dari layar awal. CSS lanjutan commit dd4f11be88154aba46b2fc0b1b0cb54b21223d0b dan server source commit 51fb60ab8dde272b657728ba674078bb54097980 belum live; Vercel mengembalikan build-rate-limit. Versi Edge Function 7 sudah aktif terpisah di Supabase.
 
 **Batasan terbuka:** belum ada uji browser desktop/ponsel atau end-to-end dengan akun nyata. Sinkronisasi gerak avatar Lounge antarpemain belum ada. SSO tetap aktif; tidak membuat akun uji atau mengubah database CBT sumber.
+
+## Pintu masuk dunia game — 21 Desember 2026
+Route root / kini langsung mengarahkan pemain ke /lounge. Landing page lama berisi hero, katalog fitur, dan kartu promosi dihapus dari jalur masuk utama. Metadata aplikasi juga diganti menjadi identitas Game World. Ini menjaga pengalaman awal tetap berada di dalam dunia permainan; halaman login tetap menjadi gerbang akun saat belum masuk.
