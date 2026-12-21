@@ -311,3 +311,7 @@ CI untuk perbaikan tab admin lulus (TypeScript dan production build), dan Vercel
 
 ## Pembaruan leaderboard multi-mode — 21 Desember 2026
 Papan peringkat tidak lagi menganggap semua permainan memiliki ukuran keberhasilan yang sama. Total poin menjadi ringkasan lintas permainan, sedangkan tiap game memiliki papan khusus sesuai metriknya. Grisan Racing saat ini menilai akurasi terlebih dahulu, kemudian BOOST dari kecepatan menjawab, lalu durasi total. Time Attack dan Point Battle baru diaktifkan setelah game masing-masing tersedia dan metriknya tervalidasi.
+
+
+## Peralihan visual ke Three.js — 21 Desember 2026
+CSS 3D-style pada Lounge dan Racing diganti dengan scene **Three.js/WebGL**. Lounge memakai pulau low-poly, pepohonan, portal, avatar sederhana, awan, dan gerakan idle. Racing memakai lintasan melingkar 3D, kart low-poly, roda berputar, dan kecepatan putaran yang mengikuti BOOST. Geometri dibuat langsung di kode untuk menjaga beban aset rendah. Login, soal, validasi server, ledger poin, dan leaderboard tidak diubah. Build CI dan uji perangkat masih harus diverifikasi; deployment Production tidak diklaim.
