@@ -62,7 +62,7 @@ export default function RacingPage() {
     setLives(value=>{
       const next=Math.max(0,value-1);
       if(next===0&&!failedRef.current){
-        failedRef.current=true;setGameOver(true);setPaused(true);setSegmentActive(false);
+        failedRef.current=true;setGameOver(true);setPaused(true);setQuizOpen(false);
         void supabase.functions.invoke("racing-game",{body:{action:"fail",attemptId}});
       }
       return next;
