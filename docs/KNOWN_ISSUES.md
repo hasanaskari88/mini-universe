@@ -135,3 +135,11 @@ Lihat Arsip Induk, Keputusan, dan Deployment untuk konteks lengkap.
 - [ ] Uji browser dengan akun admin/pemain yang telah ada.
 - [ ] Rilis UI ke Vercel Production setelah batas deployment harian kembali tersedia.
 - [ ] Time Attack dan Point Battle belum aktif karena game sumbernya belum dibuat.
+
+
+## Verifikasi leaderboard multi-mode — 21 Desember 2026
+- [x] GitHub Actions run `50739174474` sukses untuk TypeScript check dan production build.
+- [x] Edge Function `leaderboard` versi 4 ACTIVE, `verify_jwt=true`.
+- [x] Query agregat memastikan belum ada attempt Racing selesai; ini kondisi data kosong, bukan error.
+- [ ] Uji alur end-to-end memakai akun admin/pemain yang telah tersedia.
+- [ ] Deployment Production setelah batas deployment API Vercel pulih; SSO tetap aktif.
