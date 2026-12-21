@@ -45,7 +45,7 @@ export default function ThreeRacingScene({chase=0,boost=0,lane=1,jumping=false,s
     const ogreArms:THREE.Mesh[]=[];for(const x of [-.95,.95]){const arm=new THREE.Mesh(new THREE.CapsuleGeometry(.19,.58,3,7),green);arm.position.set(x,1.25,0);ogre.add(arm);ogreArms.push(arm);}
     const ogreLegs:THREE.Mesh[]=[];for(const x of [-.38,.38]){const leg=new THREE.Mesh(new THREE.CapsuleGeometry(.2,.48,3,7),darkGreen);leg.position.set(x,.28,0);ogre.add(leg);ogreLegs.push(leg);}
     type Obstacle={group:THREE.Group;lane:number;kind:"jump"|"slide";hit:boolean};const obstacles:Obstacle[]=[];
-    function addObstacle(item:Obstacle){item.group.clear();if(item.kind==="jump"){const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(.62,0),stone);rock.position.y=.25;item.group.add(rock);const shrub=new THREE.Mesh(new THREE.DodecahedronGeometry(.4,0),leafA);shrub.position.set(.3,.3,0);item.group.add(shrub);}else{const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.12,.16,2.3,7),wood);trunk.position.y=1.8;item.group.add(trunk);const branch=new THREE.Mesh(new THREE.BoxGeometry(1.8,.18,.2),leafB);branch.position.y=2.5;item.group.add(branch);}}
+    function addObstacle(item:Obstacle){item.group.clear();if(item.kind==="jump"){const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(.62,0),stone);rock.position.y=.25;item.group.add(rock);const shrub=new THREE.Mesh(new THREE.DodecahedronGeometry(.4,0),leafA);shrub.position.set(.3,.3,0);item.group.add(shrub);}else{const shell=new THREE.Mesh(new THREE.SphereGeometry(.62,10,8,0,Math.PI*2,0,Math.PI/2),mat("#527b35"));shell.position.y=.28;item.group.add(shell);const head=new THREE.Mesh(new THREE.SphereGeometry(.23,8,7),mat("#9acb68"));head.position.set(0,.35,.55);item.group.add(head);for(let i=0;i<7;i++){const spike=new THREE.Mesh(new THREE.ConeGeometry(.09,.32,5),mat("#d9c99a"));spike.position.set(Math.cos(i/7*Math.PI*2)*.38,.52,Math.sin(i/7*Math.PI*2)*.3);spike.rotation.z=-Math.cos(i/7*Math.PI*2)*.45;item.group.add(spike);}}}
     // Rintangan ditempatkan dalam barisan yang terukur, satu lajur terhalang
     // setiap baris. Jarak cukup untuk membaca pola dan menghindar.
     for(let i=0;i<6;i++){const item:Obstacle={group:new THREE.Group(),lane:(i*2+1)%3,kind:i%2===0?"jump":"slide",hit:false};item.group.position.set((item.lane-1)*2.5,-.15,-24-i*19);addObstacle(item);scene.add(item.group);obstacles.push(item);}
@@ -79,7 +79,7 @@ export default function ThreeRacingScene({chase=0,boost=0,lane=1,jumping=false,s
         obstacles.forEach(item=>{
           item.group.position.z+=dt*speed;
           if(!item.hit&&Math.abs(item.group.position.z-runner.position.z)<1.55&&Math.abs(currentX-(item.lane-1)*2.5)<1.12){
-            const avoided=item.kind==="jump"?jumpRef.current:item.kind==="slide"?slideRef.current:false;
+            const avoided=jumpRef.current||slideRef.current;
             if(!avoided&&performance.now()>invulnerableUntil){item.hit=true;invulnerableUntil=performance.now()+1250;hitRef.current?.();}
           }
           if(item.group.position.z>5){
