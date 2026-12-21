@@ -711,3 +711,10 @@ Catatan kronologis sesi kerja. Setiap entri mencatat tujuan, perubahan, hasil ve
 - Edge Function `leaderboard` berhasil dideploy versi 4 ACTIVE, `verify_jwt=true`.
 - CI TypeScript/build dan uji end-to-end masih menunggu.
 - Deployment Vercel Production tertahan karena batas deployment API harian akun telah tercapai (HTTP 402 `api-deployments-free-per-day`). Tidak ada pengaturan paket, SSO, atau keamanan yang diubah.
+
+
+## Verifikasi leaderboard multi-mode — 21 Desember 2026
+- GitHub Actions run `50739174474` selesai SUCCESS: TypeScript check dan production build lulus untuk perubahan UI leaderboard.
+- Edge Function `leaderboard` versi 4 terverifikasi ACTIVE dengan `verify_jwt=true`.
+- Pemeriksaan database menemukan belum ada attempt Racing; papan Racing akan terisi setelah permainan selesai dengan akun yang sudah tersedia.
+- UI belum dirilis ke Vercel Production karena kuota API deployment harian Vercel (HTTP 402). Deployment terakhir yang READY masih memakai commit `0a054e1373b25344c0bb98db2a23d16cc7dbe2cd`, bukan kode UI terbaru.
