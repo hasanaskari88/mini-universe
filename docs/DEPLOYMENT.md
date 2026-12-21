@@ -134,3 +134,11 @@ Ini **bukan larangan khusus untuk Production** dan bukan masalah domain. Namun p
 
 ### Catatan deployment runner — 21 Desember 2026
 Deployment untuk commit `b49eabdb4da3c900157aa4f56ef69dca8f380a93` gagal karena dua ekspresi JSX kontrol lajur. Perbaikan berada pada commit `f4c2c4a5759039f791fc58dbd3ea3dec9bacfd83`; CI untuk commit tersebut masih antre saat dokumentasi ini diperbarui. Jangan membuat deployment manual melalui REST API; ikuti integrasi Git otomatis pada `main`.
+
+
+## Pemeriksaan terakhir — 21 Desember 2026
+- CI run `50763015311` untuk commit `700e8c495b25f98f5554e1a8719cbbdfde2a2a73` SUCCESS.
+- Vercel belum menampilkan deployment untuk SHA terbaru pada pemeriksaan terakhir.
+- Deployment Production READY terakhir yang terverifikasi masih `dpl_9P7A6ctBwu7RFWq9LwFMjpdPcX2M`, commit `1cdc89c37efb0a50e0ed1553bb3e3d9722ab33c0`.
+- Deployment `dpl_ErCygaioNpR7Hho8PNHQGasCfikD` untuk commit `b49eabd` gagal karena parse error kontrol lajur. Perbaikan sudah diuji CI dan production build.
+- Tidak menggunakan endpoint create deployment manual karena pernah terkena batas harian; tunggu integrasi Git resmi pada branch `main`.

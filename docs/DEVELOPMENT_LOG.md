@@ -784,3 +784,9 @@ Catatan kronologis sesi kerja. Setiap entri mencatat tujuan, perubahan, hasil ve
 - Source dan arsip dinormalisasi agar tidak menyimpan escape newline literal yang mengganggu pembacaan dan berpotensi merusak JSX.
 - Status migrasi `allow_failed_racing_attempts` diverifikasi langsung di database: constraint menerima `active`, `completed`, dan `failed`.
 - Edge Function `racing-game` versi 6 ACTIVE; JWT verification tetap aktif.
+
+
+## Verifikasi runner — 21 Desember 2026
+- GitHub Actions run `50763015311` pada commit `700e8c495b25f98f5554e1a8719cbbdfde2a2a73` selesai SUCCESS: TypeScript check dan production build lulus.
+- Vercel masih belum membuat deployment untuk commit tersebut. Deployment `dpl_ErCygaioNpR7Hho8PNHQGasCfikD` pada commit sebelumnya `b49eabd` ERROR akibat JSX kontrol lajur; kode koreksi ada di commit `f4c2c4a` dan kode/arsip terbaru di `700e8c4`.
+- Production alias masih memakai deployment READY sebelumnya `dpl_9P7A6ctBwu7RFWq9LwFMjpdPcX2M`. Tidak ada klaim game terbaru live.

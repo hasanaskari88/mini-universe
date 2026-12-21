@@ -339,4 +339,4 @@ CSS 3D-style pada Lounge dan Racing diganti dengan scene **Three.js/WebGL**. Lou
  
 
 ## Status perbaikan mekanik — commit f4c2c4a
-Source runner dan dokumentasi perbaikan sudah berada di `main`. CI untuk commit ini masih antre saat pemeriksaan terakhir; deployment sebelumnya untuk commit b49eabd gagal karena ekspresi kontrol lajur yang sudah diperbaiki pada commit f4c2c4a. Jangan anggap Production sudah diperbarui sebelum deployment terbaru READY.
+Source runner dan dokumentasi perbaikan sudah berada di `main` pada commit `700e8c495b25f98f5554e1a8719cbbdfde2a2a73`. GitHub Actions run `50763015311` SUCCESS untuk TypeScript check dan production build. Deployment sebelumnya untuk commit b49eabd gagal karena ekspresi kontrol lajur yang sudah diperbaiki. Vercel belum membuat deployment untuk commit terbaru; Production masih pada deployment lama. Jangan anggap Production sudah diperbarui sebelum deployment terbaru READY.

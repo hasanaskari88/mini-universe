@@ -134,5 +134,6 @@ Panel admin kini menerima daftar massal hingga 100 pemain (format kode | nama), 
 - [x] Bangun scene Three.js forest runner tiga lajur dengan Buto Ijo pengejar, rintangan, koin, dan BOOST visual.
 - [x] Kontrol swipe, lompatan/merunduk, collision tiga nyawa, dan gerbang finish 3D dasar.
 - [x] Migrasi status `failed` pada attempt privat.
-- [ ] CI untuk commit mekanik terbaru dan deployment Production READY.
+- [x] CI TypeScript dan production build untuk commit `700e8c495b25f98f5554e1a8719cbbdfde2a2a73` (run `50763015311`).
+- [ ] Vercel Production deployment READY dan uji visual langsung.
 - [ ] Efek suara sintetis, animasi kemenangan penuh, dan uji visual desktop, ponsel, serta IFP.

@@ -48,3 +48,5 @@ Lounge dan Dikejar Buto Ijo kini menggunakan **Three.js/WebGL** untuk scene 3D r
 
 ### Pembaruan Dikejar Buto Ijo — 21 Desember 2026
 Runner sekarang memiliki tiga nyawa, tabrakan rintangan, lompat/merunduk, swipe dan keyboard, koin, serta gerbang finish 3D dasar. Status attempt gagal dicatat di server tanpa reward. CI dan deployment untuk commit terakhir masih harus berstatus sukses/READY sebelum fitur dinyatakan live.
+
+Pemeriksaan terbaru 21 Desember 2026: GitHub Actions run `50763015311` sukses (TypeScript check dan production build). Vercel belum membuat deployment untuk commit `700e8c495b25f98f5554e1a8719cbbdfde2a2a73`; Production masih pada deployment READY lama. Jangan menganggap runner baru sudah live sebelum deployment baru READY.
