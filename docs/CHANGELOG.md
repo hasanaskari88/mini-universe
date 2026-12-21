@@ -423,3 +423,9 @@ Ringkasan perubahan proyek yang terlihat oleh pengembang/pengguna. Detail teknis
 - Deployment Production `dpl_Cb8tPzn6UdgukC3X9ET3LaoNR8mB` READY dari commit `229e152`.
 - Build Next.js, TypeScript, dan prerender halaman berhasil.
 - SSO Protection aktif; alias domain lama masih dipertahankan.
+
+
+## 21 Desember 2026
+- Memperbaiki tombol “Coba lagi” pada `/leaderboard`: sekarang memicu pemuatan ulang data, sesi, dan permintaan Edge Function, bukan mengatur ulang state yang sama.
+- Tidak mengubah database, Edge Function, aturan skor, atau integrasi CBT.
+- Pemeriksaan CI untuk commit perbaikan masih menunggu hasil.
