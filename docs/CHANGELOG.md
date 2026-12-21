@@ -503,3 +503,10 @@ CI GitHub Actions run `50775351350` untuk commit avatar 3D `2f5a7e4aa7efbe9c7501
 - Panel kuis dipusatkan untuk desktop dan diperbesar untuk ponsel; pilihan jawaban lebih mudah disentuh.
 ### Verification
 - CI dan Production deployment menunggu verifikasi. Uji visual browser laptop/ponsel belum dilakukan.
+
+
+### Racing — lintasan yang lebih adil
+- Koin didaur ulang pada jalur lajur asalnya agar pola pengambilan tidak bergeser acak.
+- Rintangan awal dan rintangan hasil respawn menjaga zona bebas di sekitar gerbang kuis.
+- Bersama perbaikan sebelumnya, gerbang yang sudah memicu soal tetap bergerak keluar layar, kamera mengikuti rasio layar, dan panel kuis menyesuaikan desktop/ponsel.
+- CI dan Production deployment untuk perubahan terakhir menunggu verifikasi.
