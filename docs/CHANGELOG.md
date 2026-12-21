@@ -362,3 +362,17 @@ Ringkasan perubahan proyek yang terlihat oleh pengembang/pengguna. Detail teknis
 - GitHub Actions run `50736870155` sukses penuh: TypeScript check dan production build.
 - Edge Function `leaderboard` versi 2 ACTIVE dengan JWT verification.
 - Uji browser masih menunggu akun pemain nyata; Vercel Production belum diubah.
+
+
+## [0.12.1-admin-play-access] — 21 Desember 2026
+### Added
+- Admin dapat bermain Grisan Racing tanpa berganti akun.
+- Admin dapat melihat leaderboard dan ikut daftar global.
+### Security
+- Admin tetap role admin; tidak ada pergantian role atau impersonasi.
+- Attempt dan reward menggunakan identitas akun admin sendiri.
+- JWT verification tetap aktif untuk kedua Edge Functions.
+### Deployment
+- `racing-game` v3 ACTIVE.
+- `leaderboard` v3 ACTIVE.
+- CI UI dan deployment Vercel masih perlu diverifikasi.
