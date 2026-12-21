@@ -152,6 +152,13 @@ Lihat Arsip Induk, Keputusan, dan Deployment untuk konteks lengkap.
 - [x] Lounge menampilkan pulau, portal, avatar, pepohonan, dan animasi idle berbasis WebGL.
 - [x] Racing menampilkan lintasan dan kart 3D; BOOST memengaruhi kecepatan gerak.
 - [x] Fallback WebGL, reduced-motion, resize observer, serta cleanup resource disiapkan.
-- [ ] CI untuk commit Three.js belum diverifikasi.
+- [x] GitHub Actions run `50755270741` sukses: TypeScript check dan production build lulus setelah memasang `@types/three` dan memperbaiki urutan inisialisasi Racing.
 - [ ] Uji visual/performa nyata di HP dan desktop belum dilakukan.
 - [ ] Deployment Production belum dilakukan untuk commit Three.js; jangan menganggap scene terbaru sudah tampil di website live.
+
+
+## Status rilis Three.js — 21 Desember 2026
+- [x] TypeScript check dan production build lulus pada GitHub Actions run `50755270741`.
+- [x] Perbaikan deklarasi tipe Three.js dan urutan variabel Racing sudah masuk branch main.
+- [ ] Deployment Production belum berhasil; Vercel mengembalikan HTTP 402 `api-deployments-free-per-day` dengan retryAfter 86400 detik.
+- [ ] Uji visual dan performa scene di HP/desktop setelah deployment berhasil.
