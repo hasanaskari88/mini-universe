@@ -59,3 +59,9 @@ Lihat [Arsip Induk](PROJECT_MASTER.md), [Panduan Pengembangan](DEVELOPMENT_SETUP
 - Renderer membatasi pixel ratio maksimum 1.5, tidak mengaktifkan shadow map, membersihkan geometry/material saat unmount, dan menghormati `prefers-reduced-motion`.
 - Perangkat tanpa WebGL menampilkan fallback; interaksi soal tetap HTML biasa.
 - Tidak ada frame gerakan yang ditulis ke database. Multiplayer dan sinkronisasi avatar belum termasuk implementasi ini.
+
+
+## Lounge Presence dan avatar 3D
+Route /lounge bergabung ke channel Supabase Realtime Presence bersama. Payload hanya memuat display_name dan avatar_key; ThreeWorldScene menerima daftar tersebut sebagai props dan membuat representasi avatar 3D sederhana. Presence hanya untuk status online, bukan sumber otoritatif skor atau hasil pertandingan. Scene memperbarui avatar ketika pemain bergabung/keluar. Jangan menulis frame gerakan ke PostgreSQL.
+
+Batas saat ini: satu waiting room bersama, tanpa room privat, host/ready/countdown, start serentak, atau sinkronisasi gerakan saat balapan. Tombol mulai masih membuka Racing pada masing-masing klien.
