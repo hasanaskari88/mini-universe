@@ -357,3 +357,8 @@ Ringkasan perubahan proyek yang terlihat oleh pengembang/pengguna. Detail teknis
 ### Verification
 - Edge Function aktif versi 1 dengan JWT verification.
 - CI dan uji browser fitur halaman menunggu.
+
+### Verification update — 21 Desember 2026
+- GitHub Actions run `50736870155` sukses penuh: TypeScript check dan production build.
+- Edge Function `leaderboard` versi 2 ACTIVE dengan JWT verification.
+- Uji browser masih menunggu akun pemain nyata; Vercel Production belum diubah.
