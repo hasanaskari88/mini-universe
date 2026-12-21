@@ -650,3 +650,6 @@ Catatan kronologis sesi kerja. Setiap entri mencatat tujuan, perubahan, hasil ve
 
 
 **Pemeriksaan keamanan tambahan:** Edge Function diperbarui ke v2 untuk menolak pilihan di luar opsi yang diterbitkan. Query verifikasi database memastikan RLS aktif, anon/authenticated tidak memiliki SELECT, dan service_role memiliki SELECT. Security Advisor menampilkan INFO RLS tanpa policy (disengaja karena tabel hanya untuk service role) serta WARN Leaked Password Protection nonaktif; pengaturan Auth tersebut belum diubah.
+
+
+**Status verifikasi terakhir:** Supabase migration berhasil diterapkan; query privilege memastikan RLS aktif dan tidak ada SELECT untuk anon/authenticated. Edge Function `racing-game` aktif v2 dengan JWT verification. GitHub Actions run `50733746260` dibatalkan oleh runner saat langkah setup Node (bukan kegagalan TypeScript/build); percobaan ulang belum mengembalikan job. Vercel tidak menemukan deployment untuk SHA UI terbaru `b7d97f98d517abf8979bf6400c6626f15a11eb6a`. Karena itu fitur belum dinyatakan lolos CI atau tayang di Production. Pengujian end-to-end menunggu akun pemain nyata; tidak dibuat akun uji.
