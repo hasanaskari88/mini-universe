@@ -145,3 +145,14 @@ Perbaikan fungsi ulang muat leaderboard sudah dikomit dan CI run `50769624582` l
 
 ## Status 21 Desember 2026 — Racing
 Sumber Edge Function di GitHub telah disamakan dengan Supabase `racing-game` v6. Aturan server lima soal per sesi dan level perkalian sesuai kelas 3–6 sudah dikonfirmasi. Production deployment untuk commit sinkronisasi `c33d3ff` berstatus READY. TypeScript check dan production build pada CI run `50771100110` sukses, walau workflow masih tertahan di langkah cleanup. Fokus berikutnya bukan menambah mode, melainkan uji browser nyata dengan akun yang sudah tersedia untuk alur login, pilih kelas, lima soal, penyelesaian/kehabisan nyawa, serta pencatatan poin. Setelah itu uji visual/performa di perangkat siswa.
+
+
+## Rebuild Lounge sebagai online waiting room — 21 Desember 2026
+- [x] Batalkan landing page dengan banyak kartu/keterangan yang tidak diperlukan.
+- [x] Jadikan /lounge satu layar fullscreen dengan scene 3D, indikator pemain online, daftar pemain, dan satu tombol mulai.
+- [x] Gunakan Supabase Realtime Presence untuk daftar pemain yang benar-benar online; payload hanya nama tampilan dan avatar.
+- [x] Hapus tiga avatar placeholder dari scene agar tidak menampilkan pemain palsu.
+- [ ] Jalankan CI TypeScript dan production build.
+- [ ] Uji dua sesi akun nyata untuk memastikan daftar online bertambah/berkurang saat join/leave.
+- [ ] Uji layar desktop/ponsel dan performa scene.
+- [ ] Tahap lanjutan setelah waiting room stabil: host/ready state dan start balapan serentak; jangan membuat fitur room privat atau sinkronisasi gerakan sebelum diperlukan.
