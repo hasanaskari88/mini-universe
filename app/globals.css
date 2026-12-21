@@ -361,3 +361,12 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .runner-controls button { width:42px; height:42px; border:1px solid #dcebdc; border-radius:13px; color:#2e7445; background:#f4fbf1; font-size:1.2rem; font-weight:1000; cursor:pointer; }
 @media(max-width:650px) { .buto-three-scene { min-height:310px; border-width:3px; border-radius:20px; } .runner-controls { gap:7px; } .runner-controls span { display:none; } }
 @media(prefers-reduced-motion:reduce) { .buto-three-scene { scroll-behavior:auto; } }
+
+/* Gameplay controls and runner HUD */
+.buto-scene-touch{touch-action:pan-y}
+.buto-hud{grid-template-columns:repeat(4,minmax(0,1fr))}
+.buto-hearts{font-size:1.05rem;letter-spacing:.04em;white-space:nowrap}
+.buto-running-panel .runner-controls{flex-wrap:wrap}
+.buto-running-panel .runner-controls button{min-width:54px;padding:0 10px}
+.buto-running-panel .runner-controls button:nth-child(2),.buto-running-panel .runner-controls button:nth-child(3){width:auto;font-size:.75rem}
+@media(max-width:620px){.buto-hud{grid-template-columns:repeat(2,minmax(0,1fr))}.buto-hearts{font-size:.9rem}.buto-three-scene{min-height:300px}}

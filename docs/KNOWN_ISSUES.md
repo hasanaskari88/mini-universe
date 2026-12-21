@@ -103,7 +103,8 @@ Lihat Arsip Induk, Keputusan, dan Deployment untuk konteks lengkap.
 - [ ] Uji end-to-end membutuhkan akun pemain nyata; tidak dibuat akun uji.
 
 ## Pembaruan verifikasi Racing dan CI — 21 Desember 2026
-- [x] Memperbaiki karakter `\\n` literal yang tersimpan di `app/racing/page.tsx`.
+- [x] Memperbaiki karakter `
+` literal yang tersimpan di `app/racing/page.tsx`.
 - [x] TypeScript check pada commit `c3290abebb955d839f19b4de23b043a2e72d321d` lulus.
 - [x] Menemukan penyebab build: environment Supabase tidak tersedia pada runner CI ketika `/racing` diprerender.
 - [x] Menambahkan placeholder khusus CI untuk build dan mengecualikan perubahan docs dari trigger workflow.
@@ -162,3 +163,10 @@ Lihat Arsip Induk, Keputusan, dan Deployment untuk konteks lengkap.
 - [x] Perbaikan deklarasi tipe Three.js dan urutan variabel Racing sudah masuk branch main.
 - [ ] Deployment Production belum berhasil; Vercel mengembalikan HTTP 402 `api-deployments-free-per-day` dengan retryAfter 86400 detik.
 - [ ] Uji visual dan performa scene di HP/desktop setelah deployment berhasil.
+
+ 
+ ## Pembaruan 21 Desember 2026
+ - Koin yang dikumpulkan saat berlari masih menjadi skor lokal sesi (+10 per koin), bukan poin akun permanen. Poin akun tetap mengikuti reward server dari lima soal dan BOOST.
+ - Efek audio sintetis dan animasi kemenangan penuh belum tersedia.
+ - Uji visual browser/ponsel/IFP dan deployment Production untuk mekanik terbaru masih menunggu CI.
+ 
