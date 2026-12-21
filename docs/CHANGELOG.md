@@ -274,3 +274,10 @@ Ringkasan perubahan proyek yang terlihat oleh pengembang/pengguna. Detail teknis
 - Memperbaiki pemisah baris JSX pada pusat pengelolaan admin agar lolos parsing TypeScript.
 ### Verification
 - Workflow untuk commit sebelumnya gagal pada tahap TypeScript; commit perbaikan menunggu workflow baru. Production build belum dinyatakan lulus.
+
+
+## [0.9.6-admin-tabs-jsx] — 2026-12-21
+### Fixed
+- Menuntaskan pemisah JSX antartab dan penutup kondisi tab Kartu PIN yang belum lengkap.
+### Verification
+- Menunggu CI untuk commit perbaikan terakhir.
