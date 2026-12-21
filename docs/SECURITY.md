@@ -92,3 +92,11 @@ Lakukan review RLS, secret scanning, dependency audit, uji otorisasi, dan pemeri
 - Advisor INFO `rls_enabled_no_policy` pada `racing_attempts` adalah desain yang disengaja: tabel hanya diakses Edge Function menggunakan service role; grant anon/authenticated dicabut dan sudah diverifikasi.
 - Advisor WARN `auth_leaked_password_protection` masih muncul. Fitur perlindungan kata sandi bocor belum diaktifkan; belum diubah dalam pekerjaan ini.
 - Edge Function v2 memvalidasi bahwa pilihan yang dikirim pemain termasuk opsi yang disediakan untuk soal aktif.
+
+
+## Admin dapat mencoba game tanpa berganti akun — 21 Desember 2026
+- Role `admin` dan `player` boleh memulai Racing melalui Edge Function setelah JWT diverifikasi dan role dibaca dari `game_profiles`.
+- Role akun tidak diubah. Admin tetap admin dan tetap menggunakan area pengelolaan.
+- Attempt dan event poin milik admin tetap menggunakan `auth user id` admin sendiri; tidak menulis atas nama pemain lain.
+- Edge Function leaderboard menerima role admin/player; data admin masuk ranking global. Scope kelas/sekolah tetap membutuhkan kelas yang terpasang pada profil.
+- Edge Function tetap `verify_jwt=true`; tabel `racing_attempts` tetap tidak dapat diakses langsung oleh anon/authenticated.
