@@ -102,3 +102,9 @@ Panel admin kini menerima daftar massal hingga 100 pemain (format kode | nama), 
 - [ ] Uji leaderboard dengan akun admin/pemain yang sudah tersedia tanpa membuat akun uji.
 - [ ] Tambahkan Time Attack setelah mode permainan dan sumber waktu terbaik tersedia.
 - [ ] Tambahkan Point Battle setelah mode dan aturan poinnya tersedia.
+
+
+## Verifikasi leaderboard mode — 21 Desember 2026
+- [x] GitHub Actions run `50739174474` sukses: TypeScript check dan production build.
+- [x] Edge Function `leaderboard` v4 aktif dengan JWT verification.
+- [ ] Uji melalui browser setelah UI dapat dirilis ke Production; gunakan akun yang sudah ada.
