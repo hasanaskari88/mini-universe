@@ -356,3 +356,9 @@ Source runner dan dokumentasi perbaikan sudah berada di `main` pada commit `700e
 - Build Vercel berhasil melewati kompilasi Next.js, TypeScript, pembuatan halaman statis, dan deployment output.
 - Alias Production yang masih terpasang: `mini-universe.vercel.app` (alias lama), `grisan-universe-heins14-6684.vercel.app`, dan `grisan-universe-git-main-heins14-6684.vercel.app`.
 - SSO Protection aktif. Domain publik atau penghapusan alias lama tidak dilakukan.
+
+
+## 21. Status kerja terbaru — 21 Desember 2026
+Perbaikan terbaru pada `/leaderboard` membuat tombol “Coba lagi” benar-benar memicu ulang pemuatan sesi dan data. Perubahan hanya pada UI client; tidak mengubah database, Edge Function, ledger poin, maupun aturan ranking. Commit kode: `ed56de29d617a5511e1f7c1a7622d8e5a013f476`. Hasil GitHub Actions dan pengujian browser masih harus diverifikasi. Deployment Production terakhir yang telah diverifikasi tetap bersumber dari commit `229e1527dd2363905a3b8bfb1c60775c656848f8`; jangan menyatakan perbaikan terbaru sudah tayang sebelum deployment READY baru terkonfirmasi.
+
+**Fokus berikutnya:** selesaikan verifikasi CI, lalu uji alur login, game Dikejar Buto Ijo, pencatatan poin, dan leaderboard menggunakan akun nyata yang telah tersedia. Setelah itu prioritaskan integrasi soal CBT melalui API baca khusus. Tidak membuat akun uji, tidak menulis ke database CBT, dan tidak mengaktifkan multiplayer sebelum fondasi solo stabil.
