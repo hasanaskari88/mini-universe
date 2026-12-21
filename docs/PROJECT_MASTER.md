@@ -13,8 +13,8 @@ Nama produk yang digunakan pada antarmuka adalah **Grisan Universe**. Repository
 
 Grisan Universe adalah website permainan edukatif berbasis dunia virtual 3D. Pembelajaran, latihan soal, eksplorasi, misi, dan interaksi pemain menjadi bagian dari pengalaman bermain. Mini Universe berdiri sendiri, bukan pengganti atau modifikasi website CBT sumber.
 
-### Game edukatif pertama — Dikejar Buto Ijo
-Game runner hutan 3D dengan tiga lajur, petualang, Buto Ijo sebagai pengejar, rintangan prosedural, koin, dan lima pos kuis perkalian. Pemain memilih kelas 3–6; server membuat serta memeriksa soal sesuai kelas, menyimpan attempt privat, dan mencatat poin ke ledger Grisan.
+### Game edukatif pertama — Dikejar Macan
+Game runner hutan 3D dengan tiga lajur, petualang, Macan sebagai pengejar, rintangan prosedural, koin, dan lima pos kuis perkalian dan pembagian. Pemain memilih kelas 3–6; server membuat serta memeriksa soal sesuai kelas, menyimpan attempt privat, dan mencatat poin ke ledger Grisan.
 
 ## 2. Visi fitur
 Akun dan profil pemain; avatar; lobby dan dunia virtual 3D; Battle Arena 1 lawan 1 atau tim dengan tantangan soal; Adventure World; XP, level, koin, lencana, inventory, item, leaderboard; emote dan chat dengan moderasi; panel admin.
@@ -326,7 +326,7 @@ CSS 3D-style pada Lounge dan Racing diganti dengan scene **Three.js/WebGL**. Lou
 - Kode Three.js sudah berada di `main`; belum ada deployment READY yang memuatnya dan belum ada uji browser/perangkat.
 
 
-## 16. Status Dikejar Buto Ijo — 21 Desember 2026
+## 16. Status Dikejar Macan — 21 Desember 2026
 - Source game runner, pemilihan kelas 3–6, lima soal perkalian server-side, UI leaderboard lima soal, dan dokumentasi sudah berada di `main`.
 - Edge Function `racing-game` v6 dan `leaderboard` v5 ACTIVE; keduanya tetap `verify_jwt=true`.
 - GitHub Actions run `50761542504` dan `50761632666` lulus untuk TypeScript check dan production build.
@@ -334,7 +334,7 @@ CSS 3D-style pada Lounge dan Racing diganti dengan scene **Three.js/WebGL**. Lou
 - Sudah dibuat: collision dan 3 nyawa, swipe gesture, jump/slide, gerbang finish 3D dasar. Belum selesai: Web Audio, animasi kemenangan penuh, dan uji visual perangkat nyata.
 
  
- ## Status mekanik Dikejar Buto Ijo — 21 Desember 2026
+ ## Status mekanik Dikejar Macan — 21 Desember 2026
  Game runner sekarang memiliki tiga nyawa, collision rintangan, lompat dan merunduk, koin, kontrol swipe/keyboard/tombol, jeda saat kuis, serta gerbang finish 3D. Lima soal perkalian dan validasi jawaban tetap di server. Koin adalah skor visual sesi dan belum ditambahkan ke ledger akun; poin akun tetap dihitung oleh Edge Function dari jawaban benar dan BOOST. Attempt yang game over diberi status failed dan tidak masuk leaderboard.
  
 
@@ -361,7 +361,7 @@ Source runner dan dokumentasi perbaikan sudah berada di `main` pada commit `700e
 ## 21. Status kerja terbaru — 21 Desember 2026
 Perbaikan terbaru pada `/leaderboard` membuat tombol “Coba lagi” benar-benar memicu ulang pemuatan sesi dan data. Perubahan hanya pada UI client; tidak mengubah database, Edge Function, ledger poin, maupun aturan ranking. Commit kode: `ed56de29d617a5511e1f7c1a7622d8e5a013f476`. Hasil GitHub Actions dan pengujian browser masih harus diverifikasi. Deployment Production terakhir yang telah diverifikasi tetap bersumber dari commit `229e1527dd2363905a3b8bfb1c60775c656848f8`; jangan menyatakan perbaikan terbaru sudah tayang sebelum deployment READY baru terkonfirmasi.
 
-**Fokus berikutnya:** selesaikan verifikasi CI, lalu uji alur login, game Dikejar Buto Ijo, pencatatan poin, dan leaderboard menggunakan akun nyata yang telah tersedia. Setelah itu prioritaskan integrasi soal CBT melalui API baca khusus. Tidak membuat akun uji, tidak menulis ke database CBT, dan tidak mengaktifkan multiplayer sebelum fondasi solo stabil.
+**Fokus berikutnya:** selesaikan verifikasi CI, lalu uji alur login, game Dikejar Macan, pencatatan poin, dan leaderboard menggunakan akun nyata yang telah tersedia. Setelah itu prioritaskan integrasi soal CBT melalui API baca khusus. Tidak membuat akun uji, tidak menulis ke database CBT, dan tidak mengaktifkan multiplayer sebelum fondasi solo stabil.
 
 
 ### Verifikasi perbaikan leaderboard — 21 Desember 2026
@@ -426,7 +426,7 @@ Catatan ini menggantikan status Racing yang lebih lama di bagian sebelumnya bila
 
 - Repository resmi: `heins14/grisan-universe`, branch `main`, HEAD saat pembaruan: `703dd2b4041de05b11c7f9fc8ec02f6e5e79b2f3`.
 - Racing: scene Three.js dan mekanik runner sudah ada; lima soal campuran perkalian/pembagian dibuat dan divalidasi server melalui Edge Function `racing-game` v7 ACTIVE dengan JWT verification. Reward memakai ledger poin idempotent.
-- Koreksi overlay terbaru: panel soal diperkecil dan ditempatkan di kanan atas di bawah HUD tanpa backdrop gelap fullscreen; lintasan tetap bergerak ketika soal menunggu jawaban. Feedback jawaban tetap memberi jeda sebelum lanjut.
+- Koreksi overlay terbaru: panel kuis tampil sebagai modal di tengah dengan backdrop; seluruh dunia dan gerbang berhenti selama soal dijawab, lalu melanjutkan gerak setelah pemain menekan lanjut. Layout desktop memakai dua kolom jawaban, ponsel satu kolom dengan target sentuh besar.
 - GitHub Actions run `50779342847` pada commit kode `1a651bb71d0a33a9d55511559a97bf1a65b165bc` selesai SUCCESS (TypeScript check dan production build). Commit HEAD sekarang adalah pembaruan dokumentasi di atas kode tersebut.
 - Vercel Production terakhir yang tercatat READY masih deployment `dpl_3ihKgVM5U4rCWQqqgcusT8qZFTcR` dari source SHA `dbe84a81ca74c60df561e1fe477306686a8136d4`. Perbaikan overlay dan gerak runner belum terkonfirmasi live.
 - Belum ada verifikasi visual browser desktop/ponsel atau end-to-end dengan akun pemain nyata. Kesesuaian 100% terhadap contoh HTML pengguna belum dapat dinyatakan karena sumber HTML itu belum tersedia pada pemeriksaan repository ini.
@@ -451,8 +451,8 @@ Perbaikan: cakupan SSO diubah menjadi Preview saja. Artinya deployment Preview t
 Panel kuis hanya ditampilkan saat layar awal, pemuatan, hasil, atau ketika gerbang kuis benar-benar terpicu. Selama pemain berlari di antara gerbang, seluruh panel beserta backdrop-nya disembunyikan agar lintasan dan rintangan terlihat penuh. Kuis ronde kelima tetap menggunakan panel yang sama untuk feedback sebelum pemain melanjutkan ke garis finish. Deskripsi game menyebut perkalian dan pembagian sesuai sumber soal.
 
 
-## Racing — tekanan pengejar dan skor lintasan
-Skor lari bertambah 12 poin per detik saat scene bergerak, 10 poin per koin, dan 200 poin per jawaban benar. Jawaban benar mengurangi tingkat ancaman Buto Ijo dan jawaban salah meningkatkannya; tabrakan juga mendekatkan pengejar sekaligus mengurangi nyawa. Gerak macan pengejar mengikuti tingkat ancaman secara halus. Semua perubahan ancaman dan skor lari hanya memengaruhi tampilan/gameplay lokal; validasi jawaban dan poin akun tetap ditangani Edge Function.
+## Racing — tekanan pengejar Macan dan skor lintasan
+Skor lari bertambah 12 poin per detik saat scene bergerak, 10 poin per koin, dan 200 poin per jawaban benar. Jawaban benar mengurangi tingkat ancaman Macan dan jawaban salah meningkatkannya; tabrakan juga mendekatkan pengejar sekaligus mengurangi nyawa. Gerak macan pengejar mengikuti tingkat ancaman secara halus. Semua perubahan ancaman dan skor lari hanya memengaruhi tampilan/gameplay lokal; validasi jawaban dan poin akun tetap ditangani Edge Function.
 
 
 ## Racing — penyelarasan dengan referensi HTML Dikejar Macan (21 Desember 2026)

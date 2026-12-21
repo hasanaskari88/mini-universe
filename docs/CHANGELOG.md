@@ -498,7 +498,7 @@ CI GitHub Actions run `50775351350` untuk commit avatar 3D `2f5a7e4aa7efbe9c7501
 
 ## [Unreleased] — Racing gate & responsive layout
 ### Fixed
-- Gerbang kuis tidak lagi berhenti di depan karakter saat panel soal membuka; gerbang yang sudah terlewati terus bergerak keluar layar meskipun sesi soal sedang dijeda.
+- Gerbang kuis berhenti bersama dunia saat panel soal membuka, lalu bergerak kembali setelah pemain menekan lanjut.
 - Kamera 3D menyesuaikan layar portrait, normal, dan lebar.
 - Panel kuis dipusatkan untuk desktop dan diperbesar untuk ponsel; pilihan jawaban lebih mudah disentuh.
 ### Verification
@@ -540,3 +540,9 @@ CI GitHub Actions run `50775351350` untuk commit avatar 3D `2f5a7e4aa7efbe9c7501
 - Production deployment commit referensi HTML 318e9ea READY (dpl_HauCd2k2SoBajk17bqKoE7ihYpHX).
 - Deployment commit kode terbaru c1a33db mendapat HTTP 402 api-deployments-free-per-day (>100 deployment harian; retry 24 jam). Belum tayang.
 - Uji visual desktop/ponsel dan gameplay penuh belum dilakukan.
+
+
+### Racing — koreksi lintasan akhir
+- Rintangan awal tidak lagi berada terlalu dekat dengan portal pertama; pola batu, semak, dan hewan hutan mengikuti jenis rintangan di HTML.
+- Garis finish ditempatkan 85 unit setelah gerbang kuis kelima agar pemain masih memiliki segmen lari setelah menjawab soal terakhir.
+- CI run #312 SUCCESS untuk commit c7e4756; CI commit eac6784 menunggu.

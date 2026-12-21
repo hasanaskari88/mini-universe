@@ -373,7 +373,7 @@ Catatan: entri lama yang menyebut CI run `50779342847` masih pending atau menyeb
 - [x] Memisahkan gerbang kuis dari pause dunia: gerbang yang sudah memicu soal tetap bergerak keluar dari pandangan dan tidak membeku di depan pemain.
 - [x] Mengganti panel soal yang menempel di kanan menjadi panel tengah untuk desktop dan panel lebar dengan tombol lebih besar untuk ponsel.
 - [x] Menyesuaikan kamera 3D terhadap rasio layar dan perubahan ukuran area permainan.
-- [ ] CI TypeScript dan production build untuk commit terbaru.
+- [x] CI TypeScript dan production build run #312 lulus untuk commit c7e4756; perubahan jarak finish pada commit eac6784 menunggu CI run berikutnya.
 - [ ] Deployment Vercel Production untuk commit terbaru.
 - [ ] Uji visual di laptop dan HP serta uji lima gerbang sampai finish; belum ada klaim pengujian visual.
 
@@ -409,3 +409,11 @@ Catatan: entri lama yang menyebut CI run `50779342847` masih pending atau menyeb
 - [ ] Deployment source terbaru c1a33db — Vercel mengembalikan HTTP 402 api-deployments-free-per-day (>100 deployment harian; retry 24 jam). Source terbaru sudah ada di main, belum tayang.
 - [ ] Uji visual nyata di laptop/HP dan uji gameplay dari start, lima gerbang, game over, sampai finish.
 - Catatan: pembatasan ini khusus jumlah permintaan deployment harian, bukan bukti bahwa kuota build/usage umum habis dan bukan masalah SSO.
+
+
+### Penyempurnaan lintasan dan finish — 21 Desember 2026
+- [x] Tiga tipe rintangan mengikuti referensi (batu, semak, hewan hutan); tidak ada palang melintang sebagai rintangan rutin.
+- [x] Mengosongkan jarak awal di sekitar gerbang pertama.
+- [x] Menempatkan finish 85 unit setelah pos kuis kelima, sesuai referensi HTML.
+- [x] GitHub Actions run #312 (50852541984) SUCCESS untuk commit c7e4756.
+- [ ] CI untuk commit eac6784 yang memuat jarak finish terbaru.

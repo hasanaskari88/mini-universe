@@ -1028,3 +1028,11 @@ Verifikasi:
 - Deployment manual Production untuk commit referensi HTML 318e9ea READY: dpl_HauCd2k2SoBajk17bqKoE7ihYpHX.
 - Deployment source terbaru c1a33db ditolak dengan HTTP 402 api-deployments-free-per-day (lebih dari 100 deployment per hari; retry 24 jam). Ini batas deployment, bukan build failure/SSO.
 - Belum dilakukan uji visual manual di laptop/HP dan uji penuh lima gerbang sampai finish.
+
+
+## 21 Desember 2026 — Koreksi akhir ritme rintangan dan finish
+- Setelah membandingkan lagi dengan HTML, tiga tipe rintangan dipertahankan sesuai referensi: batu, semak, dan hewan hutan (kura-kura/landak). Tidak ada palang horizontal sebagai rintangan rutin.
+- Rintangan awal yang terlalu dekat dengan gerbang pertama dihapus dari urutan awal; pola awal sekarang memberi ruang aman sebelum portal. Respawn tetap menjaga jarak 18 unit dari gerbang yang belum dilewati.
+- Garis finish dipindahkan ke 85 unit setelah pos kuis kelima, sesuai HTML yang memberi lintasan lanjutan sebelum finish.
+- CI run #312 (50852541984) SUCCESS pada commit c7e475626a406868bca9988b286ca4be780f99db. Commit eac678447e3b55bb3aab60521751f987b426b422 memuat penyesuaian jarak finish dan menunggu CI berikutnya.
+- Deployment Production untuk kode terbaru masih tertahan oleh respons Vercel HTTP 402 api-deployments-free-per-day; Production READY saat ini masih commit 318e9ea.
