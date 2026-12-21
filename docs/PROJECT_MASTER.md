@@ -230,3 +230,7 @@ Commit penyederhanaan panel admin `d557190` gagal pada pemeriksaan TypeScript ka
 
 
 Status panel admin: setelah pemeriksaan CI menemukan dua kesalahan JSX lanjutan, pemisah kondisi tab dan penutup kondisi tab Kartu PIN diperbaiki pada commit `9e86ae9f3b3679c7900842d88dd3ffe70d6bf03e`. Verifikasi TypeScript dan production build untuk commit ini masih menunggu.
+
+
+## Penyempurnaan pengelolaan peserta — 21 Desember 2026
+CI untuk perbaikan tab admin lulus (TypeScript dan production build), dan Vercel Production berstatus READY. Edge Function admin versi 5 ACTIVE menambahkan aksi aman `update-player-name`; panel Peserta menyediakan tombol Edit nama. Perubahan hanya menyentuh nama tampilan, tidak mengubah identitas login atau riwayat poin. Commit UI terbaru perlu diverifikasi CI dan deployment.
