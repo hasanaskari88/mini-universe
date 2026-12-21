@@ -39,3 +39,10 @@ Jika deployment Production gagal, baca build log dan perbaiki sumber pada branch
 ## Riwayat
 - 20 Desember 2026: koreksi operasional. Ignored Build Step sudah dihapus; commit dokumentasi saja sebelumnya tetap memicu deployment Production. Pembaruan arsip dan kode harus digabung dalam satu commit rilis bila memungkinkan.
 - 20 Desember 2026: strategi awal Preview dipakai untuk pengujian, kemudian diganti atas persetujuan pengguna menjadi Production-first untuk menghindari deployment ganda. Commit `bbc8d9c` telah terdeploy READY di Production; CI run #54 sukses; SSO tetap aktif.
+
+## Status Grisan Racing — 21 Desember 2026
+- Supabase migration `20261221012000_create_private_racing_attempts` berhasil diterapkan dan privilege/RLS telah diverifikasi.
+- Edge Function `racing-game` aktif versi 2, `verify_jwt=true`.
+- CI run `50733746260` dibatalkan runner pada setup Node sebelum TypeScript/build berjalan; belum ada hasil CI final untuk UI terbaru.
+- Tidak ada deployment Vercel untuk commit `b7d97f98d517abf8979bf6400c6626f15a11eb6a`; Production tidak diubah dan SSO tetap aktif.
+- Uji permainan nyata menunggu akun pemain yang memang akan digunakan; tidak membuat akun uji.
