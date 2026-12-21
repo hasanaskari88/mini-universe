@@ -42,3 +42,5 @@ Fondasi database dan ringkasan profil sudah tersedia. Belum ada sumber aktivitas
 - Edge Function `leaderboard` menghitung poin dari seluruh ledger dan mengembalikan maksimal 100 baris untuk tampilan.
 - Hanya pemain terautentikasi yang dapat meminta data; informasi login dan UUID tidak diekspos.
 - Fungsi telah dideploy versi 1 dengan JWT verification aktif. Uji browser menunggu akun pemain nyata.
+
+**Verifikasi CI:** GitHub Actions run `50736870155` sukses untuk TypeScript check dan production build. Edge Function `leaderboard` versi 2 ACTIVE, `verify_jwt=true`. Uji browser dengan akun pemain nyata masih diperlukan.
