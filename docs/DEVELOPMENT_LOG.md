@@ -912,3 +912,12 @@ CI GitHub Actions run `50775351350` untuk commit avatar 3D `2f5a7e4aa7efbe9c7501
 - Koreksi yang sudah ada di source: soal ringkas di kanan atas tanpa backdrop fullscreen; runner terus bergerak saat soal tersedia; feedback jawaban memberi jeda.
 - Belum ada uji browser. Tidak mengklaim tampilan live atau kecocokan penuh dengan referensi HTML sampai keduanya benar-benar diverifikasi.
 - Langkah berikut: tunggu/cek deployment otomatis Production dari main; setelah READY, uji desktop dan ponsel, fokus pada keterlihatan lintasan/rintangan, keterbacaan soal, kontrol, dan alur lima ronde.
+
+
+## Racing — implementasi alur gerbang kuis dari referensi HTML (21 Desember 2026)
+
+Referensi HTML yang baru diberikan pengguna memperjelas alur yang dimaksud: runner bergerak di lintasan, gerbang kuis fisik berada di jalur, dan soal hanya dibuka ketika gerbang dilewati. Saat kuis terbuka, runner dan lintasan dijeda; setelah jawaban diperiksa dan pemain menekan lanjut, balapan berjalan kembali. Setelah lima gerbang, gerbang finish bergerak mendekati pemain dan memicu hasil akhir. Ini menggantikan pendekatan timer segmen dan panel soal yang sebelumnya muncul terus di tengah/kanan layar.
+
+Implementasi pada \`app/components/three-racing-scene.tsx\` menambahkan lima gerbang 3D dengan trigger berurutan, callback saat gerbang dilewati, trigger gerbang finish, dan callback finish. \`app/racing/page.tsx\` kini membuka kuis berdasarkan trigger gerbang, menjeda scene saat kuis aktif, mempertahankan feedback jawaban pada gerbang terakhir, melanjutkan runner setelah tombol lanjut, serta mereset scene Three.js untuk attempt baru. Kontrol sentuh arah/lompat/merunduk ditampilkan selama berlari dan disembunyikan saat kuis terbuka. CSS overlay kembali ke panel tengah hanya saat mode kuis aktif; tidak ada panel soal selama lintasan berjalan.
+
+Perubahan kode terakhir: \`519347777636f17505bc26fa2bbc7d5e5323c313\`. GitHub Actions untuk commit tersebut masih antre saat catatan dibuat; deployment Production untuk commit tersebut juga masih antre. Deployment READY untuk commit sebelumnya \`226ac623a45563fe9d226f559ef5cf297779a5b8\` bukan bukti bahwa kode terbaru sudah tayang. Belum dilakukan uji browser visual atau end-to-end. Jangan menyatakan implementasi cocok 100% atau sudah teruji sebelum CI, deployment terbaru, dan pengujian browser selesai.
