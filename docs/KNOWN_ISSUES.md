@@ -270,3 +270,17 @@ CI GitHub Actions run `50775351350` untuk commit avatar 3D `2f5a7e4aa7efbe9c7501
 - [ ] GitHub Actions untuk commit terbaru harus SUCCESS.
 - [ ] Verifikasi tampilan desktop dan mobile setelah Production deployment terbaru READY.
 - [ ] Cocokkan kembali hasil visual dengan referensi HTML pengguna; referensi aslinya belum tersedia pada konteks pemeriksaan ini.
+
+
+## Status terkini Racing dan rilis — 21 Desember 2026
+- [x] Koreksi overlay soal: panel kecil di kanan atas, tanpa backdrop gelap fullscreen.
+- [x] Runner tidak berhenti hanya karena soal sedang menunggu jawaban.
+- [x] GitHub Actions run `50779342847` SUCCESS pada commit kode `1a651bb71d0a33a9d55511559a97bf1a65b165bc` (TypeScript check dan production build).
+- [ ] Vercel Production belum memuat koreksi tersebut. Deployment READY terakhir `dpl_3ihKgVM5U4rCWQqqgcusT8qZFTcR`, source SHA `dbe84a81ca74c60df561e1fe477306686a8136d4`.
+- [ ] Uji visual browser desktop dan ponsel setelah deployment terbaru READY.
+- [ ] Cocokkan tampilan dengan HTML referensi pengguna; sumber HTML belum ditemukan dalam file repository yang diperiksa, sehingga kemiripan 100% belum dapat diklaim.
+- [ ] Uji end-to-end memakai akun yang sudah tersedia; jangan membuat akun uji.
+- [ ] Sinkronisasi gerak avatar Lounge antarperangkat belum dibuat; ini bukan penghalang untuk menyelesaikan game solo.
+- [ ] Integrasi bank soal CBT masih menunggu API baca khusus. Database CBT sumber tetap read-only dan tidak boleh diakses langsung dari browser.
+
+Catatan: entri lama yang menyebut CI run `50779342847` masih pending atau menyebut Racing/Three.js belum dibuat telah digantikan oleh status verifikasi di atas.

@@ -419,3 +419,16 @@ Grisan Universe diperlakukan sebagai **dunia permainan edukasi**, bukan website 
 
 ## Pintu masuk dunia game — 21 Desember 2026
 Route root / kini langsung mengarahkan pemain ke /lounge. Landing page lama berisi hero, katalog fitur, dan kartu promosi dihapus dari jalur masuk utama. Metadata aplikasi juga diganti menjadi identitas Game World. Ini menjaga pengalaman awal tetap berada di dalam dunia permainan; halaman login tetap menjadi gerbang akun saat belum masuk.
+
+
+## Koreksi status terbaru — 21 Desember 2026 (otoritatif)
+Catatan ini menggantikan status Racing yang lebih lama di bagian sebelumnya bila terdapat perbedaan.
+
+- Repository resmi: `heins14/grisan-universe`, branch `main`, HEAD saat pembaruan: `703dd2b4041de05b11c7f9fc8ec02f6e5e79b2f3`.
+- Racing: scene Three.js dan mekanik runner sudah ada; lima soal campuran perkalian/pembagian dibuat dan divalidasi server melalui Edge Function `racing-game` v7 ACTIVE dengan JWT verification. Reward memakai ledger poin idempotent.
+- Koreksi overlay terbaru: panel soal diperkecil dan ditempatkan di kanan atas di bawah HUD tanpa backdrop gelap fullscreen; lintasan tetap bergerak ketika soal menunggu jawaban. Feedback jawaban tetap memberi jeda sebelum lanjut.
+- GitHub Actions run `50779342847` pada commit kode `1a651bb71d0a33a9d55511559a97bf1a65b165bc` selesai SUCCESS (TypeScript check dan production build). Commit HEAD sekarang adalah pembaruan dokumentasi di atas kode tersebut.
+- Vercel Production terakhir yang tercatat READY masih deployment `dpl_3ihKgVM5U4rCWQqqgcusT8qZFTcR` dari source SHA `dbe84a81ca74c60df561e1fe477306686a8136d4`. Perbaikan overlay dan gerak runner belum terkonfirmasi live.
+- Belum ada verifikasi visual browser desktop/ponsel atau end-to-end dengan akun pemain nyata. Kesesuaian 100% terhadap contoh HTML pengguna belum dapat dinyatakan karena sumber HTML itu belum tersedia pada pemeriksaan repository ini.
+- Lounge sudah menjadi waiting room 3D sederhana dengan Presence, avatar lokal bergerak, dan portal Racing. Posisi avatar pemain lain belum disinkronkan.
+- Fokus tetap: selesaikan rilis Production dari main melalui integrasi otomatis saat tersedia, kemudian uji visual dan satu alur permainan nyata. Jangan membuat akun uji, jangan mengubah CBT sumber, jangan membuat multiplayer racing atau fitur baru sebelum game solo stabil.

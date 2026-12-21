@@ -189,3 +189,22 @@ CI GitHub Actions run `50775351350` untuk commit avatar 3D `2f5a7e4aa7efbe9c7501
 - [x] Membuka /lounge langsung saat pemain mengakses root.
 - [ ] Menunggu CI ulang untuk perubahan root dan deployment Production setelah batas Vercel pulih.
 - [ ] Uji alur akun belum login → login → Lounge dengan akun pemain yang sudah tersedia.
+
+
+## Koreksi roadmap dan fokus aktif — 21 Desember 2026
+Status ini menggantikan pernyataan fase lama yang masih menandai Racing/Three.js sebagai belum dimulai.
+
+**Sudah tersedia di source:**
+- [x] Lounge waiting room 3D dengan Presence, avatar lokal bergerak, dan portal menuju Racing.
+- [x] Racing solo Three.js dengan lintasan, rintangan, koin, nyawa, gerak tiga lajur, lompat/merunduk, Buto Ijo, dan BOOST.
+- [x] Lima ronde soal perkalian/pembagian yang dibuat serta divalidasi server; reward masuk ledger secara idempotent.
+- [x] Overlay soal ringkas di kanan atas tanpa menutup lintasan; runner tetap bergerak saat soal menunggu.
+- [x] GitHub Actions run `50779342847` SUCCESS untuk TypeScript check dan production build pada kode Racing terbaru.
+
+**Urutan kerja berikutnya (tanpa memperluas lingkup):**
+1. Pastikan Vercel Production otomatis memuat commit koreksi Racing. Deployment READY terakhir masih source SHA `dbe84a81ca74c60df561e1fe477306686a8136d4`, jadi koreksi overlay belum live.
+2. Setelah READY, uji browser desktop dan ponsel: lintasan/rintangan harus tetap terlihat, soal ringkas dan terbaca, kontrol bekerja, lima ronde selesai, dan hasil tercatat.
+3. Uji dengan akun yang sudah tersedia; tidak membuat akun uji dan tidak mengubah database CBT sumber.
+4. Setelah game solo stabil, lanjutkan API baca CBT khusus dan cache soal. Sinkronisasi gerak multiplayer tetap backlog.
+
+Lounge dan Racing sudah dikodekan; pengujian visual/perangkat nyata dan validasi end-to-end tetap terbuka. Jangan menyatakan rilis selesai hanya berdasarkan CI.

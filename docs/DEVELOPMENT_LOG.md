@@ -903,3 +903,12 @@ CI GitHub Actions run `50775351350` untuk commit avatar 3D `2f5a7e4aa7efbe9c7501
 - Setelah segmen lari selesai, lintasan tetap bergerak saat panel soal tersedia. Setelah pemain menjawab, permainan berhenti sejenak untuk menampilkan feedback, lalu dilanjutkan.
 - Commit UI: `48465d814d0f2edcf0843462e48794dac651d551`, `872608d4b244f46fc9f7f52cc06ef8a622be814c`, `f92201fd42108544e5a94404df059e8aef9a2950`, `1a651bb71d0a33a9d55511559a97bf1a65b165bc`.
 - GitHub Actions run `50779342847` masih pending pada saat pencatatan. Belum ada klaim build lulus atau Production terdeploy; perlu cek CI dan deployment otomatis sebelum uji browser.
+
+
+## 21 Desember 2026 — Verifikasi koreksi overlay Racing
+- Pemeriksaan ulang branch `main` mengonfirmasi HEAD dokumentasi `703dd2b4041de05b11c7f9fc8ec02f6e5e79b2f3`; kode Racing terbaru tetap pada commit `1a651bb71d0a33a9d55511559a97bf1a65b165bc`.
+- GitHub Actions run `50779342847` selesai **SUCCESS**; TypeScript check dan production build lulus untuk commit kode tersebut.
+- Deployment Production terakhir READY masih `dpl_3ihKgVM5U4rCWQqqgcusT8qZFTcR`, source SHA `dbe84a81ca74c60df561e1fe477306686a8136d4`. Belum memuat koreksi overlay terbaru.
+- Koreksi yang sudah ada di source: soal ringkas di kanan atas tanpa backdrop fullscreen; runner terus bergerak saat soal tersedia; feedback jawaban memberi jeda.
+- Belum ada uji browser. Tidak mengklaim tampilan live atau kecocokan penuh dengan referensi HTML sampai keduanya benar-benar diverifikasi.
+- Langkah berikut: tunggu/cek deployment otomatis Production dari main; setelah READY, uji desktop dan ponsel, fokus pada keterlihatan lintasan/rintangan, keterbacaan soal, kontrol, dan alur lima ronde.
