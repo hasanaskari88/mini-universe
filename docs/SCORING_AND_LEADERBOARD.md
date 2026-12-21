@@ -1,0 +1,26 @@
+# Sistem Poin dan Peringkat Grisan Universe
+
+## Tujuan
+Setiap akun pemain memiliki rekam jejak poin sendiri agar pengelola dapat mengevaluasi perkembangan. Identitas akun tetap individual; penggunaan akun bersama akan mencampurkan hasil beberapa anak.
+
+## Struktur data
+- `game_profiles.class_id` menghubungkan akun ke kelas.
+- `game_classes.school_name` dan `game_classes.name` menyediakan pengelompokan sekolah dan kelas.
+- `player_point_events` mencatat perubahan poin per aktivitas, bukan hanya menyimpan angka total yang bisa kehilangan riwayat.
+- Total poin adalah jumlah `points_delta` seluruh event untuk satu pemain.
+- `reference_key` opsional harus unik untuk mencegah hadiah yang sama tercatat dua kali.
+
+## Tingkat peringkat
+1. **Peringkat kelas:** jumlah poin pemain dalam kelas yang sama.
+2. **Peringkat global:** jumlah poin seluruh pemain di Grisan Universe.
+3. **Peringkat sekolah:** jumlah poin pemain dalam sekolah yang sama; dapat diperluas ke banyak sekolah.
+
+## Aturan integritas
+- Hanya server/game yang menulis event poin. Browser pemain hanya membaca riwayat miliknya sendiri.
+- Poin positif untuk reward; koreksi dapat dicatat sebagai event negatif dengan alasan yang jelas, bukan mengedit/menghapus riwayat lama.
+- Jangan pernah mengirim kunci jawaban CBT ke browser.
+- Leaderboard hanya menampilkan nama tampilan, kelas/sekolah, dan poin; jangan tampilkan PIN, email internal, atau data sensitif.
+- Peringkat diaktifkan setelah game pertama memberi event poin nyata.
+
+## Status
+Fondasi database dan ringkasan profil sudah tersedia. Belum ada sumber aktivitas permainan yang menghasilkan event; karena itu angka awal 0 dan halaman leaderboard belum diterbitkan.
