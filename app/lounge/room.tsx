@@ -59,8 +59,7 @@ export default function LoungeRoom() {
       <Link className="lounge-profile" href="/profile">{player ? avatarIcon[player.avatar_key] || "🧑‍🚀" : "👤"}</Link>
     </header>
     <section className="lounge-room">
-      <ThreeWorldScene />
-      <div className="lounge-room-title"><span>WAITING ROOM</span><strong>Ruang Berkumpul</strong></div>
+      <ThreeWorldScene players={players} />
       <aside className="lounge-player-panel">
         <div className="lounge-player-heading"><strong>Pemain</strong><span>{players.length}</span></div>
         {loading ? <p className="lounge-empty">Menghubungkan ke ruang…</p> :
@@ -68,7 +67,6 @@ export default function LoungeRoom() {
           <p className="lounge-empty">Belum ada pemain lain.</p>}
       </aside>
       <div className="lounge-bottom">
-        <span>{player ? "Halo, "+player.display_name : "Selamat datang"}</span>
         <Link href="/racing">MULAI BERMAIN <b>→</b></Link>
       </div>
     </section>
