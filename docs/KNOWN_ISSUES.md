@@ -62,3 +62,7 @@ Lihat Arsip Induk, Keputusan, dan Deployment untuk konteks lengkap.
 - [x] Profil menampilkan kelas dan total/riwayat poin pribadi.
 - [ ] Uji browser pembuatan kelas dan akun kelas baru, pemindahan kelas, serta cetak kartu PIN.
 - [ ] Game pertama belum menghasilkan poin; leaderboard belum tersedia sampai event poin nyata tercatat.
+
+- [x] Sinkronisasi tipe TypeScript untuk tabel kelas, profil berkelas, dan ledger poin; Vercel TypeScript/build lulus dan deployment `dpl_24HaJ2g6ck2D5tApoGeQLrhGvvxw` READY.
+- [x] Akses anonim pada tabel kelas dan ledger dicabut; hanya pengguna login mendapat SELECT, dengan RLS riwayat poin per pemilik.
+- [ ] Pengelola menguji pembuatan kelas, bulk akun dalam kelas, pemindahan kelas, dan cetak kartu PIN.
