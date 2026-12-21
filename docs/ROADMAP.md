@@ -169,3 +169,17 @@ Sumber Edge Function di GitHub telah disamakan dengan Supabase `racing-game` v6.
 
 ## Koreksi verifikasi Lounge — 21 Desember 2026
 CI GitHub Actions run `50775351350` untuk commit avatar 3D `2f5a7e4aa7efbe9c7501e70968f29f9bce3433e0` selesai **SUCCESS**; langkah TypeScript check dan production build keduanya lulus. Deployment Production yang saat ini tercatat READY adalah `dpl_72fo1UBzeVbkJfrBAM7th4yQ7eTM`, tetapi source SHA-nya `c65c9af732ed791c3ff6cc7c186e032abf79891c` (versi waiting room Presence sebelum avatar 3D). Belum ada deployment untuk SHA avatar terbaru `2f5a7e4`; karena itu avatar 3D belum boleh dinyatakan tayang. Tidak membuat deployment manual. SSO tetap aktif.
+
+## Fokus aktif — game-first (21 Desember 2026)
+
+**Tujuan tunggal:** Grisan Universe adalah dunia permainan edukasi. Pemain masuk ke Lounge 3D, menggerakkan avatar, lalu masuk ke Racing. Hindari memperluas website menjadi portal sekolah, dashboard siswa, atau katalog kartu.
+
+- [x] Lounge fullscreen dengan avatar lokal bergerak, Presence pemain online, dan portal menuju Racing.
+- [x] Racing fullscreen dari layar awal sampai hasil; soal berada di overlay tengah arena.
+- [x] Lima soal campuran perkalian/pembagian dibuat dan divalidasi server; Edge Function v7 ACTIVE.
+- [x] GitHub Actions run 50777211870 SUCCESS (TypeScript + production build).
+- [x] Deployment Production dpl_3ihKgVM5U4rCWQqqgcusT8qZFTcR READY untuk commit UI dbe84a8.
+- [ ] Rilis commit CSS/server terbaru setelah batas Vercel pulih; jangan buat deployment manual.
+- [ ] Uji browser desktop dan ponsel dengan akun yang sudah tersedia; tidak membuat akun uji.
+- [ ] Uji alur penuh lima soal, hasil, dan satu kali pencatatan poin.
+- [ ] Sinkronisasi gerak Lounge antarpemain tetap backlog; jangan menambah multiplayer balapan sebelum game solo stabil.
