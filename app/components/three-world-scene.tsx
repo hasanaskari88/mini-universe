@@ -5,7 +5,7 @@ import * as THREE from "three";
 
 type LoungePlayer = { display_name: string; avatar_key: string };
 
-export default function ThreeWorldScene({ players = [] }: { players?: LoungePlayer[] }) {
+export default function ThreeWorldScene({ players = [], onEnter }: { players?: LoungePlayer[]; onEnter?: () => void }) {
   const host = useRef<HTMLDivElement>(null);
   const [supported, setSupported] = useState(true);
   const playersRef = useRef(players);
@@ -164,6 +164,42 @@ export default function ThreeWorldScene({ players = [] }: { players?: LoungePlay
       });
     }
 
+    // Avatar pemain lokal: bergerak langsung di dunia Lounge dengan keyboard.
+    const localAvatar = new THREE.Group();
+    localAvatar.position.set(0, 1.22, 4.8);
+    const localShirt = mat("#ff9b54");
+    const localBody = new THREE.Mesh(new THREE.CapsuleGeometry(0.34, 0.58, 4, 8), localShirt);
+    localBody.position.y = 1.05;
+    localAvatar.add(localBody);
+    const localHead = new THREE.Mesh(new THREE.SphereGeometry(0.36, 14, 12), mat("#ffd2a6"));
+    localHead.position.y = 1.82;
+    localAvatar.add(localHead);
+    const localHair = new THREE.Mesh(new THREE.SphereGeometry(0.37, 12, 8), mat("#493b35"));
+    localHair.scale.set(1, 0.42, 0.95); localHair.position.set(0, 2.08, -0.02); localAvatar.add(localHair);
+    for (const side of [-1, 1]) {
+      const arm = new THREE.Mesh(new THREE.CapsuleGeometry(0.11, 0.45, 3, 6), localShirt);
+      arm.position.set(side * 0.43, 1.05, 0); arm.rotation.z = side * -0.18; localAvatar.add(arm);
+      const leg = new THREE.Mesh(new THREE.CapsuleGeometry(0.13, 0.42, 3, 6), mat("#334b70"));
+      leg.position.set(side * 0.18, 0.28, 0); localAvatar.add(leg);
+    }
+    scene.add(localAvatar);
+    const heldKeys = new Set<string>();
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", " "].includes(event.key)) event.preventDefault();
+      heldKeys.add(event.key.toLowerCase());
+      if (event.key.toLowerCase() === "e" && Math.hypot(localAvatar.position.x - 3.8, localAvatar.position.z + 4.1) < 2.6) onEnter?.();
+    };
+    const onKeyUp = (event: KeyboardEvent) => heldKeys.delete(event.key.toLowerCase());
+    const onPointerDown = (event: PointerEvent) => {
+      const rect = renderer.domElement.getBoundingClientRect();
+      const pointer = new THREE.Vector2(((event.clientX - rect.left) / rect.width) * 2 - 1, -((event.clientY - rect.top) / rect.height) * 2 + 1);
+      const raycaster = new THREE.Raycaster(); raycaster.setFromCamera(pointer, camera);
+      if (raycaster.intersectObjects([portalB], false).length && Math.hypot(localAvatar.position.x - 3.8, localAvatar.position.z + 4.1) < 4.2) onEnter?.();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("keyup", onKeyUp);
+    renderer.domElement.addEventListener("pointerdown", onPointerDown);
+
     const clouds: THREE.Mesh[] = [];
     for (let i = 0; i < 5; i++) {
       const cloud = new THREE.Group();
@@ -192,6 +228,14 @@ export default function ThreeWorldScene({ players = [] }: { players?: LoungePlay
       raf = requestAnimationFrame(animate);
       const t = clock.getElapsedTime();
       syncLoungeAvatars();
+      const speed = 0.11;
+      if (heldKeys.has("a") || heldKeys.has("arrowleft")) localAvatar.position.x -= speed;
+      if (heldKeys.has("d") || heldKeys.has("arrowright")) localAvatar.position.x += speed;
+      if (heldKeys.has("w") || heldKeys.has("arrowup")) localAvatar.position.z -= speed;
+      if (heldKeys.has("s") || heldKeys.has("arrowdown")) localAvatar.position.z += speed;
+      localAvatar.position.x = THREE.MathUtils.clamp(localAvatar.position.x, -7.2, 7.2);
+      localAvatar.position.z = THREE.MathUtils.clamp(localAvatar.position.z, -7.2, 7.2);
+      localAvatar.rotation.y = Math.atan2(localAvatar.position.x - 3.8, localAvatar.position.z + 4.1);
       if (!reducedMotion) {
         avatarLayer.children.forEach((avatar) => {
           avatar.position.y = 1.22 + Math.sin(t * 2 + Number(avatar.userData.bobOffset || 0)) * 0.055;
@@ -212,6 +256,9 @@ export default function ThreeWorldScene({ players = [] }: { players?: LoungePlay
     return () => {
       cancelAnimationFrame(raf);
       observer.disconnect();
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("keyup", onKeyUp);
+      renderer.domElement.removeEventListener("pointerdown", onPointerDown);
       scene.traverse((object) => {
         if (object instanceof THREE.Mesh) {
           object.geometry.dispose();
@@ -224,8 +271,8 @@ export default function ThreeWorldScene({ players = [] }: { players?: LoungePlay
     };
   }, []);
 
-  return <div className="three-scene-host three-world-scene" ref={host} role="img" aria-label="Ruang tunggu 3D Grisan Universe dengan pulau, pepohonan, dan portal">
+  return <div className="three-scene-host three-world-scene" ref={host} role="application" aria-label="Ruang tunggu 3D. Gunakan tombol WASD atau panah untuk menggerakkan avatar.">
     {!supported && <div className="three-fallback">Perangkat ini belum mendukung tampilan 3D. Gunakan menu permainan di bawah.</div>}
-    <div className="three-scene-caption"><span>GRISAN ISLAND</span><b>EXPLORE · LEARN · PLAY</b></div>
+    <div className="three-scene-caption"><span>GRISAN ISLAND</span><b>WASD / PANAH · DEKATI PORTAL BIRU + E</b></div>
   </div>;
 }
