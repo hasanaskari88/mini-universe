@@ -243,3 +243,14 @@ CI untuk perbaikan tab admin lulus (TypeScript dan production build), dan Vercel
 - Bank soal matematika ini merupakan bank lokal yang dibangkitkan dari aturan aritmetika sederhana, bukan bank soal CBT. Game belum menyimpan skor/poin dan belum memengaruhi leaderboard.
 - Alur aman yang dipertahankan: CBT tetap tidak diubah; integrasi CBT kelak harus melalui endpoint baca khusus dan evaluator server-side agar kunci jawaban tidak dikirim ke browser.
 - Verifikasi awal UI: GitHub Actions run `50732254962` untuk perubahan admin sebelumnya sukses; rangkaian perubahan game ini perlu CI tersendiri. Tidak ditemukan deployment Vercel untuk commit UI admin sebelumnya; deployment game juga belum diklaim tayang.
+
+
+## 21 Desember 2026 — Server-side Racing dan poin akun
+
+- CI untuk Lounge/Racing UI awal lulus pada run `50733254370` (TypeScript dan production build).
+- Dibuat tabel privat `public.racing_attempts` untuk menyimpan ronde, pertanyaan aktif, jumlah benar, boost, dan status. RLS aktif; akses `anon` dan `authenticated` dicabut; hanya `service_role` yang dapat mengakses.
+- Edge Function `racing-game` aktif versi 1 dengan `verify_jwt=true`. Fungsi memverifikasi sesi dan role pemain, membuat soal di server, memeriksa jawaban di server, mencegah pengiriman ulang ronde melalui conditional update, dan menulis reward ke `player_point_events` dengan `reference_key` unik.
+- Halaman `/racing` sekarang membutuhkan login; kunci jawaban tidak dikirim ke browser. Delapan soal perkalian/pembagian dasar operand 1–10, hasil maksimal 100. Poin akhir: 10 per jawaban benar ditambah bonus kecepatan dari boost (maksimal 10 tambahan).
+- Hasil hanya ditambahkan untuk attempt selesai. Reward memakai idempotency key `racing:<attempt-id>`. Tidak ada data pemain uji yang dibuat.
+- Integrasi bank soal CBT belum dilakukan; soal matematika dibuat oleh Edge Function Grisan sendiri. Repo/database CBT tetap tidak disentuh.
+- Perubahan UI dan server ini masih menunggu CI terbaru; tidak ada klaim deployment Vercel. SSO tetap aktif.
