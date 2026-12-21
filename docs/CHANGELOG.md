@@ -405,3 +405,9 @@ Ringkasan perubahan proyek yang terlihat oleh pengembang/pengguna. Detail teknis
 ### Verification
 - CI, uji perangkat mobile, dan deployment Production menunggu verifikasi.
 \n\n## 21 Desember 2026\n- Game pertama diubah dari Grisan Racing menjadi **Dikejar Buto Ijo**.\n- Scene Three.js runner hutan tiga lajur, karakter petualang, Buto Ijo, rintangan, koin, dan BOOST hoverboard.\n- Lima soal perkalian dengan pemilihan tingkat kelas 3–6; pembuatan dan validasi soal tetap di Edge Function.\n
+
+## 21 Desember 2026 — sinkronisasi repository
+- Memperbarui identitas repository resmi menjadi `heins14/grisan-universe`.
+- Memperbarui tautan CI dan tautan repository pada README.
+- Integrasi Vercel dikonfirmasi menunjuk ke project `grisan-universe` dan repository baru.
+- Commit dokumentasi memicu deployment Production dari SHA `6606d20`; status awal BUILDING, menunggu verifikasi akhir.

@@ -1,15 +1,15 @@
-# ARSIP INDUK PROYEK MINI UNIVERSE
+# ARSIP INDUK PROYEK GRISAN UNIVERSE
 ## Educational Multiplayer World
 
 - Versi: 3.5
 - Diperbarui: 21 Desember 2026
 - Status: Grisan Racing telah dipindahkan ke validasi server dan reward ledger. Perbaikan sintaks Racing sudah masuk; TypeScript check dan production build lulus pada GitHub Actions run `50736469305`. Workflow CI memakai placeholder khusus build; Vercel Production belum diperbarui dan SSO tetap aktif.
-- Repository: https://github.com/hasanaskari88/mini-universe
+- Repository: https://github.com/heins14/grisan-universe
 
 > Dokumen ini adalah sumber rujukan utama proyek. Semua dokumen turunan wajib ditautkan di bagian indeks.
 
 ## 1. Identitas dan tujuan
-Nama produk yang digunakan pada antarmuka adalah **Grisan Universe**. Nama repository teknis tetap `mini-universe` agar riwayat dan integrasi Git tidak berubah.
+Nama produk yang digunakan pada antarmuka adalah **Grisan Universe**. Repository resmi kini bernama `grisan-universe` pada akun `heins14`; riwayat Git dipertahankan melalui pemindahan repository.
 
 Grisan Universe adalah website permainan edukatif berbasis dunia virtual 3D. Pembelajaran, latihan soal, eksplorasi, misi, dan interaksi pemain menjadi bagian dari pengalaman bermain. Mini Universe berdiri sendiri, bukan pengganti atau modifikasi website CBT sumber.
 
@@ -340,3 +340,11 @@ CSS 3D-style pada Lounge dan Racing diganti dengan scene **Three.js/WebGL**. Lou
 
 ## Status perbaikan mekanik — commit f4c2c4a
 Source runner dan dokumentasi perbaikan sudah berada di `main` pada commit `700e8c495b25f98f5554e1a8719cbbdfde2a2a73`. GitHub Actions run `50763015311` SUCCESS untuk TypeScript check dan production build. Deployment sebelumnya untuk commit b49eabd gagal karena ekspresi kontrol lajur yang sudah diperbaiki. Vercel belum membuat deployment untuk commit terbaru; Production masih pada deployment lama. Jangan anggap Production sudah diperbarui sebelum deployment terbaru READY.
+
+## Sinkronisasi repository dan rilis — 21 Desember 2026
+- Repository resmi dan branch utama: `heins14/grisan-universe` / `main`.
+- Aplikasi GitHub ChatGPT telah terpasang pada akun pemilik repository `heins14`; commit dokumentasi pertama berhasil dibuat setelah pemasangan.
+- Vercel project tunggal `grisan-universe`, ID `prj_hq9ApEPnMmDvI8kdHw3ruCLTXGSG`, telah terhubung ke `heins14/grisan-universe` pada branch `main`.
+- Commit README `6606d20` memicu deployment Production `dpl_F4JTtLvJGPWcrjnR8AMZ8MjbGBrH`; status saat pemeriksaan: BUILDING. Tunggu READY dan verifikasi SHA sebelum menyatakan live.
+- CI run `50763015311` untuk kode game pada commit `700e8c4` lulus TypeScript dan production build.
+- SSO Protection tetap aktif; Preview otomatis tetap nonaktif. Tidak membuat project Vercel baru atau deployment manual.

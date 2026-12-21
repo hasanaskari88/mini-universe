@@ -12,9 +12,9 @@ Menggunakan satu jalur deployment langsung ke Vercel Production agar setiap rili
 6. Periksa status deployment, commit, dan log build sebelum menyatakan rilis selesai.
 
 ## Pengaturan
-- Repository: hasanaskari88/mini-universe.
+- Repository: heins14/grisan-universe.
 - Branch Production: main.
-- Vercel project: mini-universe.
+- Vercel project: grisan-universe.
 - Project ID: prj_hq9ApEPnMmDvI8kdHw3ruCLTXGSG.
 - Preview deployment otomatis: dinonaktifkan.
 - Vercel SSO Protection: aktif untuk semua target.
@@ -99,7 +99,7 @@ Jika deployment Production gagal, baca build log dan perbaiki sumber pada branch
 ## Audit deployment ulang — 21 Desember 2026
 Pemeriksaan langsung pada akun Vercel mengonfirmasi:
 - Tim pemilik project: `heins14-6684`, paket **Hobby**; tidak ada tim lain pada koneksi Vercel yang tersedia.
-- Project `mini-universe` benar terhubung ke repository `hasanaskari88/mini-universe`, branch produksi `main`.
+- Project `grisan-universe` benar terhubung ke repository `heins14/grisan-universe`, branch produksi `main`.
 - `vercel.json` mengatur `git.deploymentEnabled.main = true`; Git deployment untuk main aktif. Preview otomatis tetap dinonaktifkan pada konfigurasi project.
 - SSO Protection aktif untuk semua deployment. Tidak diubah.
 - Deployment Production READY terakhir yang terverifikasi masih memakai commit `0a054e1373b25344c0bb98db2a23d16cc7dbe2cd`. Commit Three.js belum READY di Production.
@@ -119,7 +119,7 @@ Ini **bukan larangan khusus untuk Production** dan bukan masalah domain. Namun p
 ### Hasil rilis melalui Git — 21 Desember 2026
 - Setelah audit, jalur deployment Git yang terhubung ke repository menerima commit `f04458788e99b5abd45f5ae0235bf045e544d9ca` dan berhasil menyelesaikan Production deployment `dpl_8DURKDqoXkCk1CRcyjkV7niHPLxc` dengan status **READY**.
 - Build Vercel sukses: instalasi dependency, kompilasi Next.js, TypeScript, pembuatan halaman statis, dan output deployment selesai.
-- Deployment berasal dari branch `main`; alias Production terpasang pada `https://mini-universe.vercel.app`.
+- Deployment berasal dari branch `main`; alias Production terpasang pada `https://grisan-universe.vercel.app`.
 - Karena commit tersebut dibuat di atas source Three.js yang sudah berada di `main`, hasil Production memuat scene Three.js Lounge dan Racing, serta leaderboard multi-mode.
 - Kesimpulan operasional: gunakan integrasi Git resmi sebagai jalur rilis utama. Penolakan sebelumnya terjadi pada pembuatan deployment melalui REST API langsung; Git deployment berikutnya berhasil. Jangan menganggap penolakan REST API sebagai larangan umum pada Production.
 - SSO Protection tetap aktif untuk seluruh deployment. Pemeriksaan visual end-to-end melalui browser/perangkat masih perlu dilakukan dengan akses Vercel normal; jangan membuat tautan share sementara yang melewati perlindungan SSO.
@@ -142,3 +142,11 @@ Deployment untuk commit `b49eabdb4da3c900157aa4f56ef69dca8f380a93` gagal karena 
 - Deployment Production READY terakhir yang terverifikasi masih `dpl_9P7A6ctBwu7RFWq9LwFMjpdPcX2M`, commit `1cdc89c37efb0a50e0ed1553bb3e3d9722ab33c0`.
 - Deployment `dpl_ErCygaioNpR7Hho8PNHQGasCfikD` untuk commit `b49eabd` gagal karena parse error kontrol lajur. Perbaikan sudah diuji CI dan production build.
 - Tidak menggunakan endpoint create deployment manual karena pernah terkena batas harian; tunggu integrasi Git resmi pada branch `main`.
+
+
+## Integrasi GitHub/Vercel setelah pemindahan repository — 21 Desember 2026
+- Repository Vercel yang terhubung telah dikonfirmasi: `heins14/grisan-universe`, branch `main`.
+- Project Vercel tetap satu: `grisan-universe` (`prj_hq9ApEPnMmDvI8kdHw3ruCLTXGSG`).
+- Pembaruan README pada commit `6606d20d62c6091ab7c1ee24149f494e5aa642cc` memicu deployment Production `dpl_F4JTtLvJGPWcrjnR8AMZ8MjbGBrH` dari repository dan branch yang benar.
+- Status awal deployment saat dicatat: BUILDING. Lanjutkan pemeriksaan sampai READY atau ERROR; jangan membuat deployment manual.
+- SSO Protection aktif dan Preview otomatis nonaktif. Pengaturan keamanan tidak diubah.

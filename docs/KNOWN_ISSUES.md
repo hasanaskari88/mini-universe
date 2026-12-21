@@ -175,3 +175,12 @@ Lihat Arsip Induk, Keputusan, dan Deployment untuk konteks lengkap.
 - Koin dan bonus skor lari adalah skor lokal sesi, bukan poin akun permanen.
 - Efek suara sintetis dan animasi kemenangan belum tersedia.
 - Uji visual browser, ponsel, dan IFP masih menunggu deployment Production dan pengujian manual.
+
+
+## Status sinkronisasi repository — 21 Desember 2026
+- [x] Repository resmi menggunakan `heins14/grisan-universe`.
+- [x] Integrasi GitHub ChatGPT terpasang pada akun pemilik repository dan commit README berhasil.
+- [x] Vercel project tunggal terhubung ke repository baru pada branch `main`.
+- [ ] Deployment Production dari commit `6606d20` harus diverifikasi READY.
+- [ ] Uji visual browser, ponsel, dan IFP untuk fitur runner terbaru masih diperlukan setelah deployment siap.
+- SSO Protection tetap aktif; tidak membuat Preview atau deployment manual.
