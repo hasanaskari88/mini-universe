@@ -1,4 +1,12 @@
-## [Unreleased] — 2026-12-21 — Admin Hub Simplification\n### Changed\n- Mengganti halaman admin panjang dengan empat tab: Ringkasan, Peserta, Kelas, dan Kartu PIN.\n- Menampilkan ringkasan jumlah peserta/kelas dan peserta yang belum ditempatkan.\n- Menambahkan gaya tab responsif untuk ponsel.\n### Pending\n- CI/build, uji browser, dan pemeriksaan cetak kartu setelah perubahan UI.\n\n## [0.9.2-admin-ci-production-verified] — 2026-12-21
+## [Unreleased] — 2026-12-21 — Admin Hub Simplification
+### Changed
+- Mengganti halaman admin panjang dengan empat tab: Ringkasan, Peserta, Kelas, dan Kartu PIN.
+- Menampilkan ringkasan jumlah peserta/kelas dan peserta yang belum ditempatkan.
+- Menambahkan gaya tab responsif untuk ponsel.
+### Pending
+- CI/build, uji browser, dan pemeriksaan cetak kartu setelah perubahan UI.
+
+## [0.9.2-admin-ci-production-verified] — 2026-12-21
 ### Verified
 - GitHub Actions run `50696165769` lulus pada TypeScript check dan production build.
 - Deployment Vercel Production untuk commit `b366e7e487e16640ac51d94023abbe0f74261d6e` berstatus READY.
@@ -322,3 +330,13 @@ Ringkasan perubahan proyek yang terlihat oleh pengembang/pengguna. Detail teknis
 ### Verification
 - CI terbaru untuk perubahan server-side menunggu.
 - Tidak ada deployment Production yang diklaim.
+
+
+## [0.11.1-ci-build-fix] — 21 Desember 2026
+### Fixed
+- Memperbaiki pemisah baris literal pada halaman Racing.
+- Menambahkan placeholder Supabase khusus runner CI agar prerender build dapat berjalan tanpa kredensial proyek.
+- Perubahan docs saja tidak lagi membatalkan workflow CI.
+### Verification
+- TypeScript check lulus pada commit perbaikan Racing.
+- Production build untuk commit tersebut mengungkap kebutuhan environment saat prerender; hasil run setelah penyesuaian workflow masih menunggu.
