@@ -296,3 +296,11 @@ Catatan: entri lama yang menyebut CI run `50779342847` masih pending atau menyeb
 - [ ] Deployment Production untuk HEAD tersebut belum READY saat pembaruan ini.
 - [ ] Uji visual browser desktop/ponsel dan alur lengkap lima gerbang sampai finish belum dilakukan.
 - [ ] Perilaku Buto Ijo, jenis rintangan, koin, nyawa, boost, dan reward server masih perlu uji end-to-end bersama alur gerbang.
+
+
+### Verifikasi implementasi gerbang kuis — 21 Desember 2026
+- [x] GitHub Actions run \`50842753177\` SUCCESS pada commit kode \`519347777636f17505bc26fa2bbc7d5e5323c313\`; TypeScript check dan production build lulus.
+- [x] Vercel Production deployment \`dpl_366mtwwq6QXHa4zU7UYqxEBXT6mw\` READY untuk commit kode tersebut.
+- [x] Dokumentasi alur gerbang kuis tersimpan pada DEVELOPMENT_LOG dan KNOWN_ISSUES.
+- [ ] Uji visual browser desktop/ponsel belum dilakukan; Vercel SSO Protection tetap aktif.
+- [ ] Uji end-to-end lima gerbang, jawaban benar/salah, nyawa, Buto Ijo, boost, koin, finish, dan pencatatan reward dengan akun pemain nyata belum dilakukan.
