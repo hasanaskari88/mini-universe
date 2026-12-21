@@ -599,3 +599,10 @@ Catatan kronologis sesi kerja. Setiap entri mencatat tujuan, perubahan, hasil ve
 - Karakter pemisah tersebut diperbaiki menjadi baris baru sebenarnya pada commit `845260d80fd989646006f946768f5120eca33004`.
 - Workflow untuk commit sebelumnya memang gagal pada tahap TypeScript; production build dilewati. Hasil commit perbaikan masih menunggu CI baru.
 - Tidak ada perubahan database, akun, kelas, atau konfigurasi deployment dalam perbaikan ini.
+
+
+## 21 Desember 2026 — Koreksi lanjutan JSX tab Kartu PIN
+
+- Pemeriksaan CI setelah koreksi pertama menemukan dua sisa masalah: pemisah baris literal sebelum kondisi tab, dan penutup kondisi tab Kartu PIN yang belum lengkap.
+- Keduanya diperbaiki pada commit `9e86ae9f3b3679c7900842d88dd3ffe70d6bf03e`.
+- CI terbaru harus menjadi acuan; tidak ada perubahan database maupun deployment.
