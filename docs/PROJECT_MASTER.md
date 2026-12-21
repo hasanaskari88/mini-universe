@@ -315,3 +315,9 @@ Papan peringkat tidak lagi menganggap semua permainan memiliki ukuran keberhasil
 
 ## Peralihan visual ke Three.js — 21 Desember 2026
 CSS 3D-style pada Lounge dan Racing diganti dengan scene **Three.js/WebGL**. Lounge memakai pulau low-poly, pepohonan, portal, avatar sederhana, awan, dan gerakan idle. Racing memakai lintasan melingkar 3D, kart low-poly, roda berputar, dan kecepatan putaran yang mengikuti BOOST. Geometri dibuat langsung di kode untuk menjaga beban aset rendah. Login, soal, validasi server, ledger poin, dan leaderboard tidak diubah. Build CI dan uji perangkat masih harus diverifikasi; deployment Production tidak diklaim.
+
+
+### Verifikasi migrasi Three.js — 21 Desember 2026
+- CI run `50755270741` lulus penuh setelah perbaikan tipe `@types/three` dan urutan inisialisasi kart.
+- Deployment otomatis pertama gagal TypeScript, kemudian diperbaiki. Percobaan rilis ulang Production ditolak Vercel karena kuota API harian (`api-deployments-free-per-day`, retry 86400 detik).
+- Kode Three.js sudah berada di `main`; belum ada deployment READY yang memuatnya dan belum ada uji browser/perangkat.
