@@ -984,3 +984,11 @@ Perubahan kode terakhir: \`519347777636f17505bc26fa2bbc7d5e5323c313\`. GitHub Ac
 - Tidak mengubah generator/validasi soal server, BOOST, skor, nyawa, koin, atau alur lima ronde.
 - Referensi teknis kamera/resizing: panduan resmi Three.js Responsive Design (https://threejs.org/manual/pages/responsive.html) dan PerspectiveCamera (https://threejs.org/docs/pages/PerspectiveCamera.html).
 - Status verifikasi: kode sudah dikomit; CI dan deployment Production menunggu. Uji visual nyata di laptop dan HP belum dilakukan, sehingga belum diklaim lulus.
+
+
+## 21 Desember 2026 — Penyempurnaan ritme lintasan Racing
+- Memperbaiki daur ulang koin agar setiap koin kembali ke jalur/lajur asalnya, bukan mengikuti koin terjauh dari semua lajur. Jalur kelompok koin tetap terbaca dan bisa dikumpulkan berurutan.
+- Mengatur posisi awal rintangan dengan zona kosong di sekitar gerbang kuis. Saat rintangan didaur ulang, posisi baru dilewati jika terlalu dekat dengan gerbang yang belum terpicu.
+- Mempertahankan pola lajur rintangan berurutan dan jarak dasar antarrintangan; tidak menambah jenis rintangan atau mengubah mekanik jawaban.
+- Perbaikan ini melengkapi gerak gerbang, kamera responsif, dan panel soal desktop/ponsel yang dicatat di bagian sebelumnya.
+- Status CI/Production untuk rangkaian perubahan terbaru masih perlu dikonfirmasi; belum ada klaim uji visual browser.
