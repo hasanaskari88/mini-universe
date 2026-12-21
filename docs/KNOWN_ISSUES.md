@@ -337,3 +337,15 @@ Catatan: entri lama yang menyebut CI run `50779342847` masih pending atau menyeb
 - [x] CI run 50843992051 menemukan karakter newline literal yang tersisip saat menambah state panel; error TypeScript TS1127 pada app/racing/page.tsx baris 89.
 - [x] Karakter newline literal dibersihkan menjadi baris baru sebenarnya.
 - [ ] CI ulang dan deployment Production untuk commit perbaikan sintaks.
+
+
+## Racing — perbaikan kenyamanan terbaru (21 Desember 2026)
+- [x] Mengidentifikasi kecepatan dasar lama 3.2 unit/detik sebagai penyebab gerak terlalu lambat.
+- [x] Menaikkan kecepatan dasar ke 8.2 unit/detik dan mengatur BOOST agar menambah kecepatan tanpa mengubah validasi server.
+- [x] Mengatur jarak gerbang menjadi 100 unit setelah gerbang pertama dan memperpanjang jalan/marka untuk seluruh lintasan.
+- [x] Memindahkan panel kuis ke kanan atas, membatasi ukurannya, dan menghapus backdrop fullscreen yang menggelapkan/menutupi jalan.
+- [x] Memperkuat latar HUD, memperbesar tulisan, dan menyembunyikan caption dekoratif yang tidak diperlukan saat bermain.
+- [x] Pemeriksaan Vercel membuktikan SSO hanya aktif untuk Preview. Build ERROR sebelumnya berasal dari kesalahan sintaks Expected unicode escape pada dua commit lama, bukan SSO.
+- [ ] GitHub Actions dan Vercel Production untuk commit perbaikan terbaru.
+- [ ] Uji visual desktop dan ponsel: lintasan terlihat penuh, panel kuis tidak menutupi pusat layar, HUD mudah dibaca, gerak terasa responsif, dan kontrol tetap nyaman.
+- [ ] Uji end-to-end lima gerbang, jawaban, boost, nyawa, koin, finish, dan pencatatan poin dengan akun pemain yang sudah tersedia.
