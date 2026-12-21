@@ -888,3 +888,10 @@ CI GitHub Actions run `50775351350` untuk commit avatar 3D `2f5a7e4aa7efbe9c7501
 **Batasan:** pengujian browser/ponsel dan uji end-to-end dengan akun pemain nyata belum dilakukan. SSO Protection tetap aktif. Jangan menyatakan CSS lanjutan atau soal pembagian sudah tersedia di website Production sebelum deployment terbaru READY.
 
 **Langkah berikutnya:** tunggu batas build Vercel pulih, pastikan satu deployment Production dari commit terbaru READY, lalu uji layar awal, lima ronde perkalian/pembagian, hasil, dan pencatatan poin memakai akun yang sudah tersedia.
+
+## 21 Desember 2026 — Root langsung ke Lounge
+- Menghapus landing page pemasaran/kartu fitur dari route root.
+- Root / sekarang redirect ke /lounge agar pemain langsung masuk ke dunia permainan.
+- Metadata aplikasi diselaraskan menjadi Grisan Universe — Game World.
+- Commit: 23b7b15f8d4171b3044f2a5f4b3de2447d73fde3 dan d8143190ef1f10bfee345440e02b8b6bc5cb1783.
+- CI run untuk commit 23b7b15 sempat dibatalkan oleh push berikutnya; job dijalankan ulang. Perlu cek hasil ulang sebelum menyatakan validasi root selesai. Deployment Production belum ada untuk dua commit tersebut; Vercel masih build-rate-limit.
