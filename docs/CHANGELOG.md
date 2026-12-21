@@ -292,3 +292,17 @@ Ringkasan perubahan proyek yang terlihat oleh pengembang/pengguna. Detail teknis
 - Kode login, PIN, kelas, dan riwayat poin tidak berubah.
 ### Verification
 - Edge Function versi 5 ACTIVE. CI/deployment untuk perubahan UI masih menunggu.
+
+
+## [0.10.0-math-racing-lounge] — 21 Desember 2026
+### Added
+- Game `/racing` solo: 8 ronde soal acak perkalian dan pembagian dasar 1–10, hasil maksimal 100.
+- Sistem BOOST sederhana: jawaban benar memberi boost yang dipengaruhi kecepatan respons; jawaban salah tidak memberi boost.
+- Lounge diperbarui dengan ilustrasi hub sosial 3D-style, avatar, portal, dan destinasi permainan.
+### Changed
+- Menggunakan CSS ringan dan responsif; tidak menambahkan library 3D eksternal.
+### Limitations
+- Belum multiplayer, belum WebGL/Three.js, belum menyimpan skor atau event poin.
+- Soal matematika lokal bukan bank soal CBT; integrasi CBT tetap menunggu endpoint baca khusus yang aman.
+### Verification
+- CI untuk commit fitur ini menunggu.
