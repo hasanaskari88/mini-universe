@@ -74,3 +74,14 @@ Profil pemain membaca nama kelas dan event poin miliknya sendiri. Total poin dih
 - Server memeriksa jawaban, waktu, status attempt, batas percobaan, dan idempotency sebelum menghitung BOOST/poin.
 - Server menulis event ke `player_point_events`; browser tidak pernah mengirim nilai poin final atau kunci jawaban.
 - Integrasi CBT tetap memerlukan endpoint baca terpisah, autentikasi antarsistem, cache, dan pemetaan jenis soal. Jangan mengambil data langsung dari database CBT.
+
+
+## Edge Function: `racing-game`
+- URL fungsi: `/functions/v1/racing-game`; JWT verification wajib aktif.
+- Aksi `start`: hanya user role `player`; server membuat attempt dan mengembalikan `attemptId` serta soal publik (prompt, pilihan, ronde, total). Jawaban benar disimpan hanya pada `racing_attempts.question`.
+- Aksi `answer`: menerima `attemptId`, `round`, dan `choice`; server memeriksa kepemilikan attempt, status aktif, nomor ronde, jawaban, dan waktu respons.
+- Ronde diproses melalui conditional update berdasarkan ronde aktif. Ronde yang telah maju tidak dapat dikirim ulang.
+- Saat selesai, server menulis event `grisan_racing` ke `player_point_events` dengan reference key `racing:<attempt-id>`.
+- Reward: 10 poin per jawaban benar + `floor(boost/10)`; boost per jawaban benar minimum 8 dan maksimum 24, total boost dibatasi 100.
+- Tabel attempt tidak memiliki grant ke anon/authenticated. Jangan menambahkan akses browser langsung ke tabel tersebut.
+- Bank soal adalah generator matematika internal, bukan CBT. Integrasi CBT perlu endpoint terpisah.
