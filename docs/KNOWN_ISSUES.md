@@ -349,3 +349,11 @@ Catatan: entri lama yang menyebut CI run `50779342847` masih pending atau menyeb
 - [ ] GitHub Actions dan Vercel Production untuk commit perbaikan terbaru.
 - [ ] Uji visual desktop dan ponsel: lintasan terlihat penuh, panel kuis tidak menutupi pusat layar, HUD mudah dibaca, gerak terasa responsif, dan kontrol tetap nyaman.
 - [ ] Uji end-to-end lima gerbang, jawaban, boost, nyawa, koin, finish, dan pencatatan poin dengan akun pemain yang sudah tersedia.
+
+
+### Verifikasi perbaikan Racing — 21 Desember 2026
+- [x] GitHub Actions run 50845115630 SUCCESS pada commit kode 52698efb31e206ca85b43acb7f5538b2ba53696b; TypeScript check dan production build lulus.
+- [x] Vercel Production deployment dpl_G9VD4NN22ESvS8cSpnGJHxu2ipk2 READY untuk commit kode 52698efb31e206ca85b43acb7f5538b2ba53696b.
+- [x] Deployment Production berikutnya untuk dokumentasi b6b2320dc4be03f7c9492e07342a962c9ee8ff51 juga READY dan membawa perubahan kode tersebut.
+- [x] SSO Protection terverifikasi hanya untuk Preview; dua deployment ERROR sebelumnya disebabkan Expected unicode escape di page.tsx, bukan SSO.
+- [ ] Uji visual manual di browser desktop/ponsel dan alur permainan penuh tetap diperlukan. Akses browser otomatis tidak berhasil mengambil halaman deployment, jadi belum ada klaim uji visual.
