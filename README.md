@@ -1,6 +1,6 @@
 # Grisan Universe
 
-![Grisan Universe CI](https://github.com/hasanaskari88/mini-universe/actions/workflows/ci.yml/badge.svg)
+![Grisan Universe CI](https://github.com/heins14/grisan-universe/actions/workflows/ci.yml/badge.svg)
 
 **Educational Multiplayer World** — dunia virtual edukatif yang menggabungkan pembelajaran, eksplorasi, tantangan, dan interaksi antarpemain.
 
@@ -34,7 +34,7 @@ Fondasi Next.js, Lounge, login kode pemain, profil, panel pengelola, dan game pe
 Next.js, React, TypeScript, Tailwind CSS, Three.js, dan Supabase PostgreSQL/Auth. Scene 3D memakai Three.js; game pertama adalah Dikejar Buto Ijo dengan lima pos kuis perkalian kelas 3–6.
 
 ## Repository
-https://github.com/hasanaskari88/mini-universe
+https://github.com/heins14/grisan-universe
 
 ## Aturan kontribusi
 Periksa Arsip Induk sebelum mengubah arsitektur atau lingkup. Setiap perubahan pada main akan dideploy ke Production; tinjau diff sebelum commit dan pastikan CI berhasil. Jangan menaruh secret, token, password, atau kunci jawaban di repository maupun kode sisi klien.
@@ -50,3 +50,12 @@ Lounge dan Dikejar Buto Ijo kini menggunakan **Three.js/WebGL** untuk scene 3D r
 Runner sekarang memiliki tiga nyawa, tabrakan rintangan, lompat/merunduk, swipe dan keyboard, koin, serta gerbang finish 3D dasar. Status attempt gagal dicatat di server tanpa reward. CI dan deployment untuk commit terakhir masih harus berstatus sukses/READY sebelum fitur dinyatakan live.
 
 Pemeriksaan terbaru 21 Desember 2026: GitHub Actions run `50763015311` sukses (TypeScript check dan production build). Vercel belum membuat deployment untuk commit `700e8c495b25f98f5554e1a8719cbbdfde2a2a73`; Production masih pada deployment READY lama. Jangan menganggap runner baru sudah live sebelum deployment baru READY.
+
+
+## Status koneksi dan rilis — 21 Desember 2026
+- Repository resmi: [heins14/grisan-universe](https://github.com/heins14/grisan-universe), branch Production: `main`.
+- Integrasi GitHub ChatGPT kini terpasang pada akun pemilik repository `heins14`; akses baca/tulis sedang diverifikasi melalui commit dokumentasi.
+- Proyek Vercel yang dipakai tetap satu project dengan ID `prj_hq9ApEPnMmDvI8kdHw3ruCLTXGSG`; tidak membuat project duplikat.
+- GitHub Actions run `50763015311` untuk commit `700e8c495b25f98f5554e1a8719cbbdfde2a2a73` lulus TypeScript check dan production build.
+- Deployment Vercel dari commit tersebut belum terverifikasi READY. Jangan menyatakan perubahan terbaru live sebelum commit dan status Production cocok.
+- Preview otomatis tetap dinonaktifkan dan SSO Protection tidak diubah.
