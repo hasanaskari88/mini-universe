@@ -254,3 +254,9 @@ CI untuk perbaikan tab admin lulus (TypeScript dan production build), dan Vercel
 - Hasil hanya ditambahkan untuk attempt selesai. Reward memakai idempotency key `racing:<attempt-id>`. Tidak ada data pemain uji yang dibuat.
 - Integrasi bank soal CBT belum dilakukan; soal matematika dibuat oleh Edge Function Grisan sendiri. Repo/database CBT tetap tidak disentuh.
 - Perubahan UI dan server ini masih menunggu CI terbaru; tidak ada klaim deployment Vercel. SSO tetap aktif.
+
+
+### Pemeriksaan keamanan Racing (21 Desember 2026)
+- Edge Function `racing-game` diperbarui ke versi 2; validasi sekarang memastikan pilihan jawaban yang dikirim termasuk opsi yang diterbitkan server.
+- Verifikasi SQL: RLS pada `racing_attempts` aktif; hak SELECT anon dan authenticated = false; hak SELECT service_role = true.
+- Supabase Security Advisor memberi INFO `rls_enabled_no_policy` untuk `racing_attempts`. Ini disengaja: tidak ada akses langsung klien; hanya service role di Edge Function. Advisor juga mengingatkan Leaked Password Protection masih nonaktif (pengaturan Auth yang sudah ada, belum diubah).
