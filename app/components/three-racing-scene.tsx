@@ -38,12 +38,12 @@ export default function ThreeRacingScene({chase=0,boost=0,lane=1,jumping=false,s
     const board=new THREE.Group();const deck=new THREE.Mesh(new THREE.BoxGeometry(.9,.12,1.35),mat("#42d8ff",.28));deck.position.y=.12;board.add(deck);const glow=new THREE.PointLight("#54e5ff",1.4,4);glow.position.y=.4;board.add(glow);board.position.y=-.18;runner.add(board);
     const tiger=new THREE.Group();tiger.position.set(0,0,5.3);scene.add(tiger);
     const furMat=mat("#f59e0b"),stripeMat=mat("#1f2937"),bellyMat=mat("#fef3c7");
-    const body=new THREE.Mesh(new THREE.BoxGeometry(1.55,1.15,1.9),furMat);body.position.y=1.05;body.castShadow=true;tiger.add(body);
+    const tigerBody=new THREE.Mesh(new THREE.BoxGeometry(1.55,1.15,1.9),furMat);tigerBody.position.y=1.05;tigerBody.castShadow=true;tiger.add(tigerBody);
     for(let z=-.55;z<=.55;z+=.55){const stripe=new THREE.Mesh(new THREE.BoxGeometry(1.6,.16,.22),stripeMat);stripe.position.set(0,1.58,z);tiger.add(stripe);}
-    const belly=new THREE.Mesh(new THREE.BoxGeometry(1.2,.25,1.5),bellyMat);belly.position.set(0,.52,0);tiger.add(belly);
-    const head=new THREE.Mesh(new THREE.BoxGeometry(1.45,1.2,1.2),furMat);head.position.set(0,1.45,-1.25);head.castShadow=true;tiger.add(head);
-    const snout=new THREE.Mesh(new THREE.BoxGeometry(.85,.5,.45),bellyMat);snout.position.set(0,1.2,-1.85);tiger.add(snout);
-    const nose=new THREE.Mesh(new THREE.BoxGeometry(.28,.18,.15),mat("#991b1b"));nose.position.set(0,1.38,-2.08);tiger.add(nose);
+    const tigerBelly=new THREE.Mesh(new THREE.BoxGeometry(1.2,.25,1.5),bellyMat);tigerBelly.position.set(0,.52,0);tiger.add(tigerBelly);
+    const tigerHead=new THREE.Mesh(new THREE.BoxGeometry(1.45,1.2,1.2),furMat);tigerHead.position.set(0,1.45,-1.25);tigerHead.castShadow=true;tiger.add(tigerHead);
+    const tigerSnout=new THREE.Mesh(new THREE.BoxGeometry(.85,.5,.45),bellyMat);tigerSnout.position.set(0,1.2,-1.85);tiger.add(tigerSnout);
+    const tigerNose=new THREE.Mesh(new THREE.BoxGeometry(.28,.18,.15),mat("#991b1b"));tigerNose.position.set(0,1.38,-2.08);tiger.add(tigerNose);
     for(const x of [-.26,.26]){const fang=new THREE.Mesh(new THREE.ConeGeometry(.09,.36,6),white);fang.rotation.x=Math.PI;fang.position.set(x,.92,-1.95);tiger.add(fang);}
     const tigerLegs:THREE.Mesh[]=[];
     for(const x of [-.38,.38]){const eye=new THREE.Mesh(new THREE.SphereGeometry(.16,8,8),white);eye.position.set(x,1.62,-1.82);tiger.add(eye);const pupil=new THREE.Mesh(new THREE.SphereGeometry(.08,6,6),black);pupil.position.set(x,1.62,-1.94);tiger.add(pupil);const brow=new THREE.Mesh(new THREE.BoxGeometry(.38,.1,.12),stripeMat);brow.position.set(x,1.84,-1.86);brow.rotation.z=x<0?-.35:.35;tiger.add(brow);}
