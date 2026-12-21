@@ -389,3 +389,18 @@ Ringkasan perubahan proyek yang terlihat oleh pengembang/pengguna. Detail teknis
 - Racing rankings use each account's best completed attempt: accuracy first, then BOOST points, then total elapsed time.
 - Deployed leaderboard Edge Function v4 with JWT verification enabled.
 - Vercel Production release is currently blocked by the daily deployment API quota (HTTP 402); SSO remains enabled.
+
+
+## [0.13.0-threejs-scenes] — 21 Desember 2026
+### Added
+- Dependency Three.js untuk rendering 3D WebGL.
+- Scene Lounge low-poly: pulau, pepohonan, portal, avatar, bangku, awan bergerak, dan idle animation.
+- Scene Racing 3D: lintasan melingkar, kart low-poly, pengemudi, roda berputar, dan animasi yang kecepatannya dipengaruhi BOOST.
+### Changed
+- Mengganti mockup CSS 3D pada Lounge dan Racing dengan scene Three.js.
+- Mempertahankan soal, login, validasi jawaban server, poin, dan leaderboard yang sudah ada.
+### Performance and fallback
+- Pixel ratio maksimum 1.5, shadow map nonaktif, reduced-motion dihormati, dan resource WebGL dibersihkan saat komponen dilepas.
+- Fallback teks ditampilkan bila WebGL tidak tersedia; UI soal tetap HTML.
+### Verification
+- CI, uji perangkat mobile, dan deployment Production menunggu verifikasi.
