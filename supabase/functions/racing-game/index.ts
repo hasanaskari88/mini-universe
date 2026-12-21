@@ -89,9 +89,10 @@ Deno.serve(async (req: Request) => {
     const boost = Math.min(100, attempt.boost + gain);
     const finished = attempt.current_round >= TOTAL;
 
+    const nextQuestion = finished ? null : makeQuestion();
     const update = finished
       ? { correct_count: correctCount, boost, status: "completed", completed_at: new Date().toISOString(), updated_at: new Date().toISOString() }
-      : { current_round: attempt.current_round + 1, correct_count: correctCount, boost, question: makeQuestion(), updated_at: new Date().toISOString() };
+      : { current_round: attempt.current_round + 1, correct_count: correctCount, boost, question: nextQuestion, updated_at: new Date().toISOString() };
 
     const { data: changed, error: updateError } = await admin.from("racing_attempts").update(update)
       .eq("id", attempt.id).eq("player_id", userData.user.id)
@@ -116,7 +117,7 @@ Deno.serve(async (req: Request) => {
     return reply({
       correct: right, gain, correctCount, boost, finished, points,
       hint: q.hint,
-      nextQuestion: finished ? null : publicQuestion(update.question as StoredQuestion, attempt.current_round + 1),
+      nextQuestion: finished || !nextQuestion ? null : publicQuestion(nextQuestion, attempt.current_round + 1),
     });
   }
 
