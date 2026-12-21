@@ -159,3 +159,12 @@ Deployment untuk commit `b49eabdb4da3c900157aa4f56ef69dca8f380a93` gagal karena 
 - Deployment `dpl_Cb8tPzn6UdgukC3X9ET3LaoNR8mB` untuk commit `229e152` berstatus READY.
 - Preview otomatis tetap nonaktif dan SSO Protection tetap aktif.
 - Alias lama `mini-universe.vercel.app` masih tercatat di project; domain baru Vercel yang terverifikasi adalah `grisan-universe-heins14-6684.vercel.app`.
+
+## Pemeriksaan terbaru — game-first Racing (21 Desember 2026)
+- Project Vercel: grisan-universe (prj_hq9ApEPnMmDvI8kdHw3ruCLTXGSG), repository heins14/grisan-universe, branch main.
+- Deployment Production READY terbaru yang terverifikasi: dpl_3ihKgVM5U4rCWQqqgcusT8qZFTcR, source SHA dbe84a81ca74c60df561e1fe477306686a8136d4, URL https://grisan-universe-fd4z3hkkv-heins14-6684.vercel.app.
+- Commit CSS lanjutan dd4f11be88154aba46b2fc0b1b0cb54b21223d0b dan commit source Edge Function 51fb60ab8dde272b657728ba674078bb54097980 belum terdeploy; Vercel status check melaporkan build-rate-limit.
+- GitHub Actions run 50777211870 SUCCESS: TypeScript check dan production build selesai.
+- Supabase Edge Function racing-game ACTIVE versi 7; perubahan fungsi sudah live terpisah dari deployment web.
+- Jangan membuat deployment manual/preview untuk melewati limit. Tunggu integrasi Git resmi setelah limit pulih, lalu verifikasi satu deployment Production untuk commit terbaru.
+- SSO Protection tetap aktif. Belum ada uji browser visual yang dapat diklaim.
