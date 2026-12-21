@@ -853,3 +853,19 @@ Commit: scene 617e6f32238a0e4f83581bd541f922fa4af95c2a; integrasi route 45a1b5bb
 
 ## Koreksi verifikasi Lounge — 21 Desember 2026
 CI GitHub Actions run `50775351350` untuk commit avatar 3D `2f5a7e4aa7efbe9c7501e70968f29f9bce3433e0` selesai **SUCCESS**; langkah TypeScript check dan production build keduanya lulus. Deployment Production yang saat ini tercatat READY adalah `dpl_72fo1UBzeVbkJfrBAM7th4yQ7eTM`, tetapi source SHA-nya `c65c9af732ed791c3ff6cc7c186e032abf79891c` (versi waiting room Presence sebelum avatar 3D). Belum ada deployment untuk SHA avatar terbaru `2f5a7e4`; karena itu avatar 3D belum boleh dinyatakan tayang. Tidak membuat deployment manual. SSO tetap aktif.
+
+## 21 Desember 2026 — Sesi: Lounge interaktif, pendekatan game-first
+
+**Tujuan:** mengurangi kesan dashboard dan membuat Lounge berfungsi sebagai ruang tunggu game.
+
+**Perubahan:**
+- `app/components/three-world-scene.tsx`: menambahkan avatar pemain lokal yang dapat bergerak memakai WASD/tombol panah; gerak dibatasi di area pulau; portal balapan dapat diaktifkan saat pemain mendekat dan menekan E atau mengetuk portal.
+- `app/lounge/room.tsx`: menghapus panel daftar pemain yang menutupi dunia; mempertahankan indikator jumlah pemain online; menambahkan kontrol sentuh ringkas dan akses langsung ke Racing.
+- `app/globals.css`: menambahkan gaya kontrol sentuh yang ringkas dan responsif.
+- Presence pemain lain tetap tersedia dan avatar online tetap dirender di scene.
+
+**Batasan yang diketahui:** gerakan avatar lokal belum disinkronkan antarperangkat; Presence saat ini menampilkan pemain lain sebagai avatar idle. Racing belum diubah pada sesi ini. Kontrol sentuh mengirim input gerak lokal; belum ada joystick analog.
+
+**Verifikasi:** perubahan tersimpan di branch `main` dalam commit kode `a7685476011b60e313ad42639a8bbf8ae4655fcc`, `8ce18debc474002032a3528a74623bc3ec67f731`, dan `31ec4f36494ab427ddaf18232f4b218aa2ecc9ab`. Pemeriksaan workflow untuk commit terakhir belum mengembalikan run; combined status hanya menampilkan pemeriksaan Vercel gagal karena batas build rate (`build-rate-limit`). TypeScript/build belum dinyatakan lulus. Belum ada verifikasi visual browser.
+
+**Langkah berikutnya:** jalankan TypeScript dan production build melalui CI, perbaiki error jika ada, lalu lanjutkan menyatukan UI pertanyaan Racing menjadi overlay terpusat di atas arena.
