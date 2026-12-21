@@ -10,6 +10,53 @@ export type Database = {
   __InternalSupabase: { PostgrestVersion: "17.2" }
   public: {
     Tables: {
+      racing_attempts: {
+        Row: {
+          id: string
+          player_id: string
+          current_round: number
+          correct_count: number
+          boost: number
+          question: Json
+          status: string
+          created_at: string
+          updated_at: string
+          completed_at: string | null
+        }
+        Insert: {
+          id?: string
+          player_id: string
+          current_round?: number
+          correct_count?: number
+          boost?: number
+          question: Json
+          status?: string
+          created_at?: string
+          updated_at?: string
+          completed_at?: string | null
+        }
+        Update: {
+          id?: string
+          player_id?: string
+          current_round?: number
+          correct_count?: number
+          boost?: number
+          question?: Json
+          status?: string
+          created_at?: string
+          updated_at?: string
+          completed_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "racing_attempts_player_id_fkey"
+            columns: ["player_id"]
+            isOneToOne: false
+            referencedRelation: "game_profiles"
+            referencedColumns: ["id"]
+          }
+        ]
+      }
       game_profiles: {
         Row: {
           id: string
