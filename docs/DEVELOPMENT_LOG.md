@@ -947,3 +947,9 @@ Perubahan kode terakhir: \`519347777636f17505bc26fa2bbc7d5e5323c313\`. GitHub Ac
 - Buto Ijo bergerak mendekati pemain saat jawaban salah atau tabrakan; jawaban benar mengurangi ancaman dan menjauhkannya.
 - Tabrakan tetap mengurangi nyawa. Pencatatan poin akun dan validasi jawaban tidak dipindah ke browser.
 - Menjaga lingkup tetap solo runner, lima gerbang kuis, dan finish; belum menambah sistem multiplayer.
+
+
+## 21 Desember 2026 — Koreksi hasil CI untuk panel kuis
+- CI run 50843992051 menangkap kesalahan sintaks TS1127 karena karakter newline literal tersisip pada page.tsx saat penambahan class panel. Ini bukan masalah logika game maupun SSO.
+- Mengganti karakter literal tersebut dengan newline sebenarnya sebelum menjalankan validasi ulang.
+- Perubahan gameplay skor lintasan dan tekanan Buto Ijo tetap berada di source; tunggu CI dan deployment terbaru untuk konfirmasi.

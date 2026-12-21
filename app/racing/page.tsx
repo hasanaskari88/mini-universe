@@ -44,7 +44,8 @@ export default function RacingPage() {
     window.addEventListener("keydown",down);window.addEventListener("keyup",up);
     return()=>{window.removeEventListener("keydown",down);window.removeEventListener("keyup",up);};
   },[started,gameOver,paused]);
-  useEffect(()=>{if(!started||paused||gameOver||escaped)return;const timer=window.setInterval(()=>setDistanceScore(v=>v+12),1000);return()=>window.clearInterval(timer);},[started,paused,gameOver,escaped]);\n  useEffect(()=>{if(!jumping)return;const t=window.setTimeout(()=>setJumping(false),650);return()=>window.clearTimeout(t);},[jumping]);
+  useEffect(()=>{if(!started||paused||gameOver||escaped)return;const timer=window.setInterval(()=>setDistanceScore(v=>v+12),1000);return()=>window.clearInterval(timer);},[started,paused,gameOver,escaped]);
+  useEffect(()=>{if(!jumping)return;const t=window.setTimeout(()=>setJumping(false),650);return()=>window.clearTimeout(t);},[jumping]);
   useEffect(()=>{if(!sliding)return;const t=window.setTimeout(()=>setSliding(false),650);return()=>window.clearTimeout(t);},[sliding]);
 
   async function answer(value:number){
@@ -86,7 +87,9 @@ export default function RacingPage() {
     else if(dy<0)setJumping(true);else setSliding(true);
   }
 
-  const panelVisible = !started || loading || authRequired || quizOpen || gameOver || escaped || (finished && !finishRun);\n\n  return <main className={`racing-page buto-page buto-playing ${started ? "buto-active" : "buto-idle"} ${panelVisible ? "buto-panel-visible" : ""} ${started && quizOpen && question && !gameOver && !escaped ? "buto-quiz-visible" : ""}`}>
+  const panelVisible = !started || loading || authRequired || quizOpen || gameOver || escaped || (finished && !finishRun);
+
+  return <main className={`racing-page buto-page buto-playing ${started ? "buto-active" : "buto-idle"} ${panelVisible ? "buto-panel-visible" : ""} ${started && quizOpen && question && !gameOver && !escaped ? "buto-quiz-visible" : ""}`}>
     <Link className="buto-exit" href="/lounge" aria-label="Kembali ke Lounge">← Lounge</Link>
     <header className="racing-header"><Link className="brand" href="/lounge"><span className="brand-mark">✦</span><span>grisan universe<span className="brand-period">.</span></span></Link><Link className="racing-back" href="/lounge">← Kembali ke Lounge</Link></header>
     <section className="racing-wrap buto-wrap">

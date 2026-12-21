@@ -331,3 +331,9 @@ Catatan: entri lama yang menyebut CI run `50779342847` masih pending atau menyeb
 - [x] Jawaban benar menjauhkan Buto Ijo; jawaban salah dan tabrakan mendekatkannya.
 - [x] Tabrakan mengurangi nyawa; semua poin akun tetap melalui validasi server.
 - [ ] CI, deployment, dan uji browser untuk perubahan ini.
+
+
+## Perbaikan sintaks panel kuis — 21 Desember 2026
+- [x] CI run 50843992051 menemukan karakter newline literal yang tersisip saat menambah state panel; error TypeScript TS1127 pada app/racing/page.tsx baris 89.
+- [x] Karakter newline literal dibersihkan menjadi baris baru sebenarnya.
+- [ ] CI ulang dan deployment Production untuk commit perbaikan sintaks.

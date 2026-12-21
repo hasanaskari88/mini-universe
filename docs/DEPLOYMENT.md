@@ -189,3 +189,9 @@ Deployment untuk commit `b49eabdb4da3c900157aa4f56ef69dca8f380a93` gagal karena 
 - Deployment Production READY setelah perubahan SSO: dpl_C7ucFraZ8e9Ay5YhdVTxcG95M9CH, source SHA 7da15acc52ae3f82fbacd08fa1b33bafcc63a261.
 - Build log menunjukkan proses Next.js dimulai dan deployment selesai. Build untuk commit kode Racing sebelumnya juga telah sukses (GitHub Actions run 50842753177).
 - Setelah perbaikan tampilan panel kuis pada commit berikutnya, verifikasi ulang CI dan deployment sebelum menyebut versi tersebut live.
+
+
+## Koreksi build panel Racing — 21 Desember 2026
+- Commit 93751b3 gagal typecheck karena karakter newline literal di app/racing/page.tsx (TS1127). Penyebab telah diisolasi dari log CI.
+- Perbaikan newline dimasukkan ke commit sesudahnya; jangan menganggap deployment 93751b3 sebagai rilis yang berhasil.
+- Deployment Production READY terakhir sebelum koreksi ini tetap dpl_C7ucFraZ8e9Ay5YhdVTxcG95M9CH. Rilis kode terbaru harus menunggu CI dan Vercel build berikutnya.
