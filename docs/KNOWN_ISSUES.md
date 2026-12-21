@@ -357,3 +357,11 @@ Catatan: entri lama yang menyebut CI run `50779342847` masih pending atau menyeb
 - [x] Deployment Production berikutnya untuk dokumentasi b6b2320dc4be03f7c9492e07342a962c9ee8ff51 juga READY dan membawa perubahan kode tersebut.
 - [x] SSO Protection terverifikasi hanya untuk Preview; dua deployment ERROR sebelumnya disebabkan Expected unicode escape di page.tsx, bukan SSO.
 - [ ] Uji visual manual di browser desktop/ponsel dan alur permainan penuh tetap diperlukan. Akses browser otomatis tidak berhasil mengambil halaman deployment, jadi belum ada klaim uji visual.
+
+
+### Pola rintangan dan koin — 21 Desember 2026
+- [x] Menghapus jarak rintangan awal yang terlalu rapat dan respawn acak yang menyebabkan pola tidak konsisten.
+- [x] Menyusun rintangan satu per baris dengan jarak 19 unit dan rotasi lajur terukur.
+- [x] Menyusun koin menjadi kelompok tiga pada satu lajur, memperlebar area pengambilan, dan menjaga jarak kelompok.
+- [ ] Uji visual dan permainan langsung untuk memastikan ritme rintangan terasa wajar dan tidak ada rintangan yang berimpit dengan gerbang kuis.
+- [ ] Evaluasi visual cabang/rintangan merunduk; pastikan tidak tampak seperti palang yang menghalangi jalur secara tidak sengaja.
