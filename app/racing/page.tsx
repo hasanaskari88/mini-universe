@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
+import ThreeRacingScene from "../components/three-racing-scene";
 
 type Question = { prompt: string; choices: number[]; round: number; total: number };
 type AnswerResult = {
@@ -98,12 +99,7 @@ export default function RacingPage() {
       </header>
       <section className="racing-wrap">
         <div className="racing-title"><span className="eyebrow">🏁 ARCADE WORLD · SOLO RACE</span><h1>Grisan <span>Racing</span></h1><p>Jawab cepat dan tepat untuk mengisi BOOST. Setiap jawaban benar membuat kendaraanmu melesat!</p></div>
-        <div className="race-scene" aria-label="Lintasan balap 3D bergaya kartun">
-          <div className="race-sky"><span className="race-cloud cloud-one"/><span className="race-cloud cloud-two"/><span className="race-sun">☀</span></div>
-          <div className="race-hill hill-one"/><div className="race-hill hill-two"/>
-          <div className="race-track"><div className="track-stripe"/><div className="track-stripe stripe-two"/><div className="race-car" style={{ transform: `translateX(${Math.min(40, boost * .4)}px) translateY(${boost > 0 ? -Math.min(12, boost * .12) : 0}px)` }}>🏎️{boost >= 35 ? <i>🔥</i> : null}</div><div className="track-finish">🏁</div></div>
-          <div className="race-scene-label"><span>WORLD 01</span><b>GREEN VALLEY CIRCUIT</b></div>
-        </div>
+        <ThreeRacingScene boost={boost} />
         <div className="race-hud">
           <div className="race-stat"><small>PUTARAN</small><strong>{question ? question.round : "–"}/{question?.total ?? 8}</strong></div>
           <div className="race-stat"><small>JAWABAN BENAR</small><strong>{correct}</strong></div>
