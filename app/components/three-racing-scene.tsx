@@ -14,7 +14,7 @@ export default function ThreeRacingScene({chase=0,boost=0,lane=1,jumping=false,s
     try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:"low-power"});}catch{setSupported(false);return;}
     renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.35));renderer.setSize(mount.clientWidth,mount.clientHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;
     const scene=new THREE.Scene();scene.background=new THREE.Color("#a8e6ff");scene.fog=new THREE.FogExp2("#b9e9d4",.018);
-    const camera=new THREE.PerspectiveCamera(52,mount.clientWidth/mount.clientHeight,.1,90);camera.position.set(0,6.2,11.5);camera.lookAt(0,1.15,-3);
+    const camera=new THREE.PerspectiveCamera(54,mount.clientWidth/mount.clientHeight,.1,90);const fitCamera=()=>{const width=mount.clientWidth,height=mount.clientHeight;if(!width||!height)return;const aspect=width/height;camera.aspect=aspect;camera.fov=aspect<.8?64:aspect>1.8?49:54;camera.position.set(0,aspect<.8?6.7:6.2,aspect<.8?13.2:11.5);camera.lookAt(0,1.15,-3);camera.updateProjectionMatrix();renderer.setSize(width,height,false);};fitCamera();
     scene.add(new THREE.HemisphereLight("#f5fbff","#496f42",2.1));const sun=new THREE.DirectionalLight("#fff1cb",2.3);sun.position.set(-7,13,8);scene.add(sun);
     const mat=(color:string,roughness=.82)=>new THREE.MeshStandardMaterial({color,roughness});
     const dirt=mat("#b77c4c"),grass=mat("#65c879"),wood=mat("#8c5938"),leafA=mat("#269b58"),leafB=mat("#48bd6c"),leafC=mat("#83d86d");
@@ -65,7 +65,7 @@ export default function ThreeRacingScene({chase=0,boost=0,lane=1,jumping=false,s
     for(const x of [-2.8,2.8]){const post=new THREE.Mesh(new THREE.BoxGeometry(.24,4.3,.28),postMat);post.position.set(x,1.8,0);finish.add(post);}
     const top=new THREE.Mesh(new THREE.BoxGeometry(5.8,.35,.32),postMat);top.position.y=3.95;finish.add(top);const sign=new THREE.Mesh(new THREE.BoxGeometry(2.5,.8,.18),signMat);sign.position.set(0,3.35,.2);finish.add(sign);finish.position.set(0,-.1,-18);finish.visible=false;scene.add(finish);
     const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches,clock=new THREE.Clock();let raf=0,elapsed=0,currentX=0,invulnerableUntil=0,gateMoving=false,finishTriggered=false;
-    const resize=()=>{if(!mount.clientWidth||!mount.clientHeight)return;camera.aspect=mount.clientWidth/mount.clientHeight;camera.updateProjectionMatrix();renderer.setSize(mount.clientWidth,mount.clientHeight);};
+    const resize=()=>fitCamera();
     const observer=new ResizeObserver(resize);observer.observe(mount);
     const animate=()=>{
       raf=requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);elapsed+=dt;
@@ -92,14 +92,9 @@ export default function ThreeRacingScene({chase=0,boost=0,lane=1,jumping=false,s
           }
         });
         coins.forEach(coin=>{coin.position.z+=dt*speed;coin.rotation.y+=dt*2.8;if(Math.abs(coin.position.z-runner.position.z)<1.75&&Math.abs(currentX-coin.position.x)<1.35){const farthest=Math.min(...coins.map(other=>other.position.z));coin.position.z=farthest-2.8;coinRef.current?.();}if(coin.position.z>5){const farthest=Math.min(...coins.map(other=>other.position.z));coin.position.z=farthest-2.8;}});
-        quizGates.forEach(gate=>{
-          if(gate.triggered)return;
-          gate.group.position.z+=dt*speed;
-          if(gate.group.position.z>=-.15){gate.triggered=true;quizGateRef.current?.(gate.round);}
-        });
         dust.forEach((p,i)=>{p.position.z+=dt*speed*.8;p.position.y=.1+Math.abs(Math.sin(elapsed*5+i))*.4;if(p.position.z>7)p.position.z=4.8-Math.random()*2;});
       }
-      if(finishRef.current&&!gateMoving){finish.visible=true;gateMoving=true;finish.position.z=-18;finishTriggered=false;}
+      quizGates.forEach(gate=>{\n        if(!gate.triggered){\n          if(!pauseRef.current&&!stopRef.current)gate.group.position.z+=dt*(8.2+boostRef.current/28);\n          if(gate.group.position.z>=-.15){gate.triggered=true;quizGateRef.current?.(gate.round);}\n        }else if(gate.group.visible){\n          gate.group.position.z+=dt*(8.2+boostRef.current/28);\n          if(gate.group.position.z>18)gate.group.visible=false;\n        }\n      });\n      if(finishRef.current&&!gateMoving){finish.visible=true;gateMoving=true;finish.position.z=-18;finishTriggered=false;}
       if(gateMoving&&!stopRef.current&&!pauseRef.current){finish.position.z+=dt*(8.2+boostRef.current/28);if(finish.position.z>1){gateMoving=false;finish.visible=false;if(!finishTriggered){finishTriggered=true;finishCallbackRef.current?.();}}}
       renderer.render(scene,camera);
     };
