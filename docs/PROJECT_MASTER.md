@@ -362,3 +362,7 @@ Source runner dan dokumentasi perbaikan sudah berada di `main` pada commit `700e
 Perbaikan terbaru pada `/leaderboard` membuat tombol “Coba lagi” benar-benar memicu ulang pemuatan sesi dan data. Perubahan hanya pada UI client; tidak mengubah database, Edge Function, ledger poin, maupun aturan ranking. Commit kode: `ed56de29d617a5511e1f7c1a7622d8e5a013f476`. Hasil GitHub Actions dan pengujian browser masih harus diverifikasi. Deployment Production terakhir yang telah diverifikasi tetap bersumber dari commit `229e1527dd2363905a3b8bfb1c60775c656848f8`; jangan menyatakan perbaikan terbaru sudah tayang sebelum deployment READY baru terkonfirmasi.
 
 **Fokus berikutnya:** selesaikan verifikasi CI, lalu uji alur login, game Dikejar Buto Ijo, pencatatan poin, dan leaderboard menggunakan akun nyata yang telah tersedia. Setelah itu prioritaskan integrasi soal CBT melalui API baca khusus. Tidak membuat akun uji, tidak menulis ke database CBT, dan tidak mengaktifkan multiplayer sebelum fondasi solo stabil.
+
+
+### Verifikasi perbaikan leaderboard — 21 Desember 2026
+GitHub Actions run `50769624582` SUCCESS pada commit `ed56de29d617a5511e1f7c1a7622d8e5a013f476` untuk TypeScript check dan production build. Vercel belum menemukan deployment Production untuk SHA tersebut. Deployment READY terakhir tetap `dpl_Cb8tPzn6UdgukC3X9ET3LaoNR8mB` dari source SHA `229e1527dd2363905a3b8bfb1c60775c656848f8`. SSO aktif; tidak ada deployment manual.
