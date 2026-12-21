@@ -97,3 +97,10 @@ Profil pemain membaca nama kelas dan event poin miliknya sendiri. Total poin dih
 
 
 **Verifikasi leaderboard — 21 Desember 2026:** Edge Function `leaderboard` versi 2 ACTIVE dengan JWT verification. Perhitungan posisi pemain memakai seluruh daftar yang memenuhi scope; daftar yang dikirim ke UI dibatasi 100 entri.
+
+
+## Pembaruan izin admin — 21 Desember 2026
+- `racing-game`: role `player` dan `admin` dapat menjalankan `start` dan `answer`; identitas reward tetap user ID pemanggil.
+- `leaderboard`: role `player` dan `admin` dapat membaca peringkat. Profil dengan kedua role masuk daftar global.
+- Admin tanpa class_id tetap dapat melihat global ranking dan poin pribadinya; scope kelas/sekolah menampilkan pesan bahwa kelas/sekolah belum ditetapkan.
+- Fungsi aktif versi 3, JWT verification aktif.
