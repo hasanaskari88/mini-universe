@@ -1,7 +1,7 @@
 # ARSIP INDUK PROYEK GRISAN UNIVERSE
 ## Educational Multiplayer World
 
-- Versi: 3.5
+- Versi: 3.6
 - Diperbarui: 21 Desember 2026
 - Status: Grisan Racing telah dipindahkan ke validasi server dan reward ledger. Perbaikan sintaks Racing sudah masuk; TypeScript check dan production build lulus pada GitHub Actions run `50736469305`. Workflow CI memakai placeholder khusus build; Vercel Production belum diperbarui dan SSO tetap aktif.
 - Repository: https://github.com/heins14/grisan-universe
@@ -388,3 +388,11 @@ Keputusan produk diperbarui berdasarkan masukan pengguna: Lounge sebelumnya terl
 Implementasi awal: route /lounge kini memakai Supabase Realtime Presence pada channel grisan-lounge-main untuk menampilkan pemain yang sedang online; hanya nama tampilan dan avatar yang dibagikan dalam payload presence. Scene 3D dekoratif avatar palsu dihapus. Tombol mulai mengarah ke /racing yang masih menjadi mode permainan pertama. Ini adalah waiting room online bersama, belum room privat dengan kode, belum start serentak/host countdown, dan belum sinkronisasi gerakan avatar 3D. Jangan mengklaim fitur tersebut tersedia sampai dibangun dan diuji. Perubahan ini tidak mengubah sistem login, attempt, soal, atau ledger poin.
 
 Commit implementasi: room c65c9af732ed791c3ff6cc7c186e032abf79891c; page f9ecc3f6c36ca83ee5a0cb6cc4669875f4aa0944; scene af78c35b3b99d6d56af3bfeab78adc35c4e3b428; CSS f91e7b8b6f425ee8ee037475878aec0105d8bd94. CI dan deployment belum terverifikasi saat catatan dibuat. Wajib cek build, koneksi Presence, cleanup channel saat keluar, dan tampilan fullscreen di browser sebelum menyatakan siap. Vercel SSO tetap aktif.
+
+
+## Koreksi status Lounge — 21 Desember 2026
+Arah final Lounge adalah waiting room online fullscreen yang sederhana. Scene 3D menerima Presence pemain aktual dan menampilkan avatar 3D sederhana; panel nama tetap ringkas dan satu CTA mengarah ke Racing. Judul dekoratif dan sapaan tambahan dihapus.
+
+Batas implementasi: ini ruang tunggu online bersama, belum room privat, host/ready/countdown, start serentak, atau sinkronisasi gerakan selama balapan. Tombol mulai masih membuka Racing pada tiap klien. Multiplayer balapan penuh belum tersedia. Tidak ada tabel baru, akun uji, atau perubahan ke CBT/ledger.
+
+Kode: scene 617e6f3, route 45a1b5b, lifecycle fix 2f5a7e4. CI pembersihan placeholder sukses pada run 50774626213; CI avatar terbaru dan deployment Production belum terverifikasi. SSO tetap aktif.
