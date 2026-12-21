@@ -196,3 +196,12 @@ Lihat Arsip Induk, Keputusan, dan Deployment untuk konteks lengkap.
 - [ ] Integrasi bank soal CBT tetap menunggu API baca khusus; aplikasi CBT sumber tidak disentuh.
 
 **Catatan status:** deployment Production READY yang terakhir diverifikasi memakai source commit `229e1527dd2363905a3b8bfb1c60775c656848f8`. Commit kode leaderboard retry yang baru belum dinyatakan live sampai ada deployment READY yang memuatnya. SSO tetap aktif.
+
+
+## Sinkronisasi Racing — 21 Desember 2026
+- [x] Membandingkan sumber GitHub dengan Edge Function `racing-game` yang aktif di Supabase.
+- [x] Menyamakan file GitHub dengan Edge Function aktif versi 6 (commit `c33d3ffea6283869c53ec7fb54ba1a456b87bca1`).
+- [x] Memastikan aturan server: 5 ronde; kelas 3 = perkalian 1–5, kelas 4 = 1–10, kelas 5 = 1–12, kelas 6 = 2–15; attempt gagal ditandai `failed`.
+- [ ] Verifikasi GitHub Actions untuk commit sinkronisasi.
+- [ ] Uji browser alur mulai, pilih kelas, jawab 5 soal, hasil, dan rekam poin dengan akun yang tersedia.
+- [ ] Uji frame rate dan kontrol di ponsel/desktop.
