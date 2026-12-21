@@ -104,3 +104,5 @@ Profil pemain membaca nama kelas dan event poin miliknya sendiri. Total poin dih
 - `leaderboard`: role `player` dan `admin` dapat membaca peringkat. Profil dengan kedua role masuk daftar global.
 - Admin tanpa class_id tetap dapat melihat global ranking dan poin pribadinya; scope kelas/sekolah menampilkan pesan bahwa kelas/sekolah belum ditetapkan.
 - Fungsi aktif versi 3, JWT verification aktif.
+
+**Verifikasi:** fungsi `racing-game` v3 dan `leaderboard` v3 ACTIVE; role admin/player didukung. JWT verification tetap aktif.
