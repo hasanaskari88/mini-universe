@@ -566,3 +566,11 @@ Catatan kronologis sesi kerja. Setiap entri mencatat tujuan, perubahan, hasil ve
 - Profil menampilkan kelas, total poin seluruh riwayat, dan daftar event terakhir.
 
 **Batasan saat ini:** belum ada permainan yang memberi event poin, sehingga total saat ini 0 dan leaderboard belum diaktifkan. Tahap berikutnya adalah game edukatif pertama sebagai sumber poin; peringkat kelas/global/sekolah akan dihitung dari event tersebut.
+
+
+**Verifikasi kelas dan poin — 21 Desember 2026:**
+- Supabase migration `20261221003807` dan `20261221004045` tercatat pada database.
+- RLS aktif di `game_classes` dan `player_point_events`; privilege SELECT hanya diberikan ke `authenticated`, tidak ke `anon`.
+- Vercel Production deployment `dpl_24HaJ2g6ck2D5tApoGeQLrhGvvxw` berstatus READY. Build berhasil melewati TypeScript, compile, dan generate static pages.
+- Edge Function admin versi 4 ACTIVE dengan JWT verification aktif.
+- Belum ada kelas/akun contoh yang dibuat otomatis; uji fungsional admin tetap menunggu pengguna.
