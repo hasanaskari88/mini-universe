@@ -26,14 +26,21 @@ Panel admin kini menerima daftar massal hingga 100 pemain (format kode | nama), 
 - [x] PIN numerik acak 8 digit untuk akun pemain baru/reset; password akun admin tidak diubah.
 - [ ] Uji admin membuat kelas, membuat pemain dalam kelas, memindahkan kelas, dan cetak kartu.
 - [ ] Implementasikan game pertama sebagai sumber event poin; setelah itu aktifkan peringkat kelas, global, dan sekolah.
-\n\n## Penyederhanaan panel admin — 21 Desember 2026\n- [x] Memecah satu halaman panjang menjadi empat menu: Ringkasan, Peserta, Kelas, dan Kartu PIN.\n- [x] Ringkasan menampilkan jumlah peserta, kelas, dan peserta yang belum ditempatkan.\n- [ ] CI/build dan uji browser pada layar ponsel serta desktop.\n- [ ] Tahap berikut: edit data peserta, status akun aktif/nonaktif, dan pengelolaan kelas yang lebih lengkap; lakukan tanpa mengubah PIN/role secara langsung dari browser.\n
+
+
+## Penyederhanaan panel admin — 21 Desember 2026
+- [x] Memecah satu halaman panjang menjadi empat menu: Ringkasan, Peserta, Kelas, dan Kartu PIN.
+- [x] Ringkasan menampilkan jumlah peserta, kelas, dan peserta yang belum ditempatkan.
+- [ ] CI/build dan uji browser pada layar ponsel serta desktop.
+- [ ] Tahap berikut: edit data peserta, status akun aktif/nonaktif, dan pengelolaan kelas yang lebih lengkap; lakukan tanpa mengubah PIN/role secara langsung dari browser.
+
 
 ## Pembaruan 21 Desember 2026 — Game pertama
 - [x] Menyusun bank aritmetika awal: perkalian/pembagian dasar dengan operand 1–10 dan hasil maksimal 100.
 - [x] Membuat prototipe game Racing 8 ronde dengan BOOST dari jawaban benar dan bonus kecepatan.
 - [x] Menyegarkan Lounge sebagai hub sosial 3D-style dengan portal ke permainan.
 - [ ] Luluskan CI untuk implementasi Racing/Lounge dan verifikasi tampilan ponsel/desktop.
-- [ ] Pindahkan pembuatan soal, pemeriksaan jawaban, dan pemberian reward ke server; simpan event poin dengan idempotency key.
+- [x] Pembuatan soal, pemeriksaan jawaban, dan reward dipindahkan ke server; event poin memakai idempotency key.
 - [ ] Setelah alur server aman, aktifkan riwayat poin/peringkat.
 - [ ] Integrasikan soal CBT setelah API baca khusus tersedia; jangan akses tabel CBT langsung dari browser.
 - [ ] Multiplayer realtime dan scene 3D WebGL/Three.js tetap tahap lanjutan setelah game solo stabil.
@@ -44,8 +51,15 @@ Panel admin kini menerima daftar massal hingga 100 pemain (format kode | nama), 
 - [x] Pindahkan pembuatan soal dan validasi jawaban ke Edge Function.
 - [x] Catat reward ke ledger poin dengan idempotency key.
 - [x] Hubungkan halaman Racing dengan login pemain.
-- [ ] Luluskan CI terbaru untuk perubahan server-side.
+- [ ] Selesaikan CI TypeScript dan production build untuk perubahan server-side.
 - [ ] Uji satu alur permainan menggunakan akun pemain yang sudah ada (tanpa membuat akun uji).
 - [ ] Bangun halaman leaderboard kelas/global berdasarkan ledger.
 - [ ] Multiplayer realtime dan scene 3D WebGL tetap tahap berikutnya.
 - [ ] Integrasi soal CBT setelah endpoint baca aman tersedia.
+
+
+## Status verifikasi Racing — 21 Desember 2026
+- [x] Perbaikan sintaks client Racing dan TypeScript check.
+- [x] Workflow CI memakai placeholder environment khusus build dan tidak terpicu oleh perubahan docs saja.
+- [ ] Verifikasi hasil workflow run `50736469305` sampai production build selesai.
+- [ ] Setelah CI lulus, lanjutkan uji game menggunakan akun pemain yang sudah ada; jangan membuat akun uji otomatis.
