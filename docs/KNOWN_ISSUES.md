@@ -224,3 +224,14 @@ Perubahan UI Lounge telah dikomit dan menggunakan Presence channel bersama. Risi
 
 - [x] Menghapus referensi animasi yang masih menunjuk ke avatar placeholder Lounge yang sudah dihapus (commit 6f004833e194edc59b6be38a9a1e53cb53784cf9).
 - [ ] Verifikasi CI ulang dan Presence melalui dua sesi browser.
+
+
+## Lounge online — verifikasi terbaru 21 Desember 2026
+- [x] CI penghapusan referensi animasi placeholder commit 6f004833e194edc59b6be38a9a1e53cb53784cf9 sukses pada run 50774626213.
+- [x] Scene menerima Presence dan membuat avatar 3D untuk pemain online (617e6f3, route 45a1b5b).
+- [x] Perbaikan lifecycle material saat Presence berubah (2f5a7e4).
+- [ ] CI TypeScript dan production build untuk commit avatar terbaru.
+- [ ] Deployment Production yang memuat avatar 3D; jangan deploy manual dan jangan klaim tayang sebelum READY.
+- [ ] Uji dua sesi browser: join/leave, perubahan daftar, dan avatar di scene.
+- [ ] Uji layout serta performa WebGL desktop/ponsel.
+- [ ] Host/ready/countdown, start serentak, dan sinkronisasi gerakan balapan belum dibuat.
