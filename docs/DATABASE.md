@@ -75,7 +75,7 @@ Lihat [Panduan Pengelola Pertama](ADMIN_BOOTSTRAP.md), [Arsip Induk](PROJECT_MAS
 
 
 ## Kelas, sekolah, dan riwayat poin — 21 Desember 2026
-Migration `20261221003807_add_player_classes_and_points_history` telah diterapkan dan diverifikasi.
+Migration `20261221003807_add_player_classes_and_points_history` dan `20261221004045_restrict_class_and_points_to_authenticated` telah diterapkan dan diverifikasi.
 
 ### `public.game_classes`
 - Menyimpan `school_name` dan `name` kelas; pasangan keduanya unik.
@@ -91,3 +91,6 @@ Migration `20261221003807_add_player_classes_and_points_history` telah diterapka
 
 ### Catatan PIN pemain
 Akun pemain baru dan reset memakai PIN numerik acak 8 digit yang mudah dibacakan dan dicetak. Ini kompromi kemudahan untuk media belajar; akun tetap individual agar rekam jejak tidak bercampur. Password admin tidak diubah.
+
+
+Migration tambahan: `supabase/migrations/20261221004045_restrict_class_and_points_to_authenticated.sql` mencabut semua privilege tabel kelas/ledger dari `anon` dan memberi `SELECT` hanya kepada `authenticated`. Pemeriksaan `information_schema.role_table_grants` mengonfirmasi tidak ada grant untuk `anon`; policy RLS membatasi riwayat poin pada pemiliknya.
