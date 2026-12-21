@@ -606,3 +606,12 @@ Catatan kronologis sesi kerja. Setiap entri mencatat tujuan, perubahan, hasil ve
 - Pemeriksaan CI setelah koreksi pertama menemukan dua sisa masalah: pemisah baris literal sebelum kondisi tab, dan penutup kondisi tab Kartu PIN yang belum lengkap.
 - Keduanya diperbaiki pada commit `9e86ae9f3b3679c7900842d88dd3ffe70d6bf03e`.
 - CI terbaru harus menjadi acuan; tidak ada perubahan database maupun deployment.
+
+
+## 21 Desember 2026 — Edit nama peserta dari panel admin
+
+- Pemeriksaan GitHub Actions run `50732028485` sukses: instalasi dependensi, TypeScript, dan production build lulus.
+- Deployment Vercel Production untuk commit arsip `2b0b3dc` berstatus READY; proteksi SSO tidak diubah.
+- Edge Function `admin-player-management` diperbarui ke versi 5 ACTIVE dengan aksi `update-player-name`. Aksi memverifikasi JWT dan role admin, memvalidasi kode pemain serta nama 1–40 karakter, lalu hanya memperbarui `display_name` dan `updated_at`.
+- Panel Peserta kini menyediakan tombol **Edit nama**. Perubahan nama tidak mengubah kode login, PIN, kelas, maupun riwayat poin.
+- Perubahan UI terbaru menunggu CI dan deployment berikutnya. Tidak ada akun/kelas uji yang dibuat.
