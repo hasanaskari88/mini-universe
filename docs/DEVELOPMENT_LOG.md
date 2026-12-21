@@ -701,3 +701,13 @@ Catatan kronologis sesi kerja. Setiap entri mencatat tujuan, perubahan, hasil ve
 
 
 **Verifikasi akhir admin-play — 21 Desember 2026:** GitHub Actions run `50738464484` selesai success; TypeScript check dan production build lulus. Supabase `racing-game` v3 ACTIVE dan `leaderboard` v3 ACTIVE, keduanya `verify_jwt=true`. Query database memastikan profil admin tersedia dengan role `admin`; belum ada kelas yang ditetapkan. Karena deployment Vercel belum dilakukan, perubahan UI belum tersedia di URL Production. Tidak ada akun baru atau perubahan role.
+
+
+## 21 Desember 2026 — Leaderboard berdasarkan mode permainan
+- Menambahkan pilihan Total Poin dan Grisan Racing pada halaman `/leaderboard`.
+- Mengubah Edge Function `leaderboard` agar menghitung hasil terbaik Racing per akun menggunakan jumlah jawaban benar, poin BOOST, dan durasi server.
+- Menambahkan statistik benar/8 dan waktu balapan pada daftar Racing.
+- Menambahkan styling ringkas untuk metadata Racing.
+- Edge Function `leaderboard` berhasil dideploy versi 4 ACTIVE, `verify_jwt=true`.
+- CI TypeScript/build dan uji end-to-end masih menunggu.
+- Deployment Vercel Production tertahan karena batas deployment API harian akun telah tercapai (HTTP 402 `api-deployments-free-per-day`). Tidak ada pengaturan paket, SSO, atau keamanan yang diubah.
