@@ -494,3 +494,12 @@ CI GitHub Actions run `50775351350` untuk commit avatar 3D `2f5a7e4aa7efbe9c7501
 - Memperlebar jendela deteksi koin agar pengambilan tidak menuntut posisi yang terlalu presisi.
 
 - Mengganti rintangan cabang melintang yang tampak seperti palang dengan hewan hutan bergaya kura-kura/landak.
+
+
+## [Unreleased] — Racing gate & responsive layout
+### Fixed
+- Gerbang kuis tidak lagi berhenti di depan karakter saat panel soal membuka; gerbang yang sudah terlewati terus bergerak keluar layar meskipun sesi soal sedang dijeda.
+- Kamera 3D menyesuaikan layar portrait, normal, dan lebar.
+- Panel kuis dipusatkan untuk desktop dan diperbesar untuk ponsel; pilihan jawaban lebih mudah disentuh.
+### Verification
+- CI dan Production deployment menunggu verifikasi. Uji visual browser laptop/ponsel belum dilakukan.
