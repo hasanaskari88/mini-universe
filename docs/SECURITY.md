@@ -86,3 +86,9 @@ Lakukan review RLS, secret scanning, dependency audit, uji otorisasi, dan pemeri
 - Field `question` menyimpan kunci jawaban dan tidak pernah dikembalikan oleh Edge Function. Klien hanya menerima prompt dan pilihan.
 - Reward dihitung server-side dan ditulis ke ledger dengan reference key unik.
 - Jangan pernah memindahkan service-role key ke environment `NEXT_PUBLIC_*` atau kode browser.
+
+
+### Pemeriksaan Advisor (21 Desember 2026)
+- Advisor INFO `rls_enabled_no_policy` pada `racing_attempts` adalah desain yang disengaja: tabel hanya diakses Edge Function menggunakan service role; grant anon/authenticated dicabut dan sudah diverifikasi.
+- Advisor WARN `auth_leaked_password_protection` masih muncul. Fitur perlindungan kata sandi bocor belum diaktifkan; belum diubah dalam pekerjaan ini.
+- Edge Function v2 memvalidasi bahwa pilihan yang dikirim pemain termasuk opsi yang disediakan untuk soal aktif.
