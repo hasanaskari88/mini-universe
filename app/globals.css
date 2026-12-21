@@ -455,3 +455,40 @@ html:has(.buto-playing), body:has(.buto-playing) { height:100%; overflow:hidden;
 .lounge-game-controls .lounge-hint{pointer-events:none;padding:10px 13px;border:1px solid #ffffff45;border-radius:999px;background:#102b32b8;color:#fff;font-size:.65rem;font-weight:1000;letter-spacing:.04em}
 .lounge-game-controls .lounge-enter{pointer-events:auto;border:0;cursor:pointer}
 @media(max-width:650px){.lounge-bottom.lounge-game-controls{left:10px;right:10px;bottom:10px;justify-content:space-between;gap:8px}.lounge-game-controls .lounge-control-pad{grid-template-columns:repeat(3,34px);grid-template-rows:repeat(2,31px);gap:4px}.lounge-control-pad button{font-size:.95rem}.lounge-game-controls .lounge-hint{display:none}.lounge-game-controls .lounge-enter{padding:12px 14px;font-size:.68rem}}
+
+
+/* Game world is the whole Racing experience, including the start and finish screens. */
+.buto-playing{position:fixed;inset:0;z-index:80;width:100%;height:100dvh;min-height:0;padding:0;overflow:hidden;background:#102b1d}
+.buto-playing .racing-header,.buto-playing .racing-title,.buto-playing .race-demo-note{display:none}
+.buto-playing .buto-wrap{position:absolute;inset:0;width:100%;height:100%;max-width:none;margin:0;padding:0}
+.buto-playing .buto-scene-touch{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.buto-playing .buto-three-scene{position:absolute;inset:0;width:100%;height:100%;min-height:0;border:0;border-radius:0;box-shadow:none}
+.buto-playing .buto-three-scene canvas{width:100%!important;height:100%!important}
+.buto-playing .buto-hud{position:absolute;z-index:4;top:12px;left:12px;right:12px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:0;padding:10px;border:1px solid #ffffff55;border-radius:18px;background:#102b1dc9;backdrop-filter:blur(12px);box-shadow:0 8px 28px #06170e55}
+.buto-playing .race-stat{min-width:0;color:#fff}
+.buto-playing .race-stat small{color:#d5f2d9;font-size:.62rem}
+.buto-playing .race-stat strong{color:#fff;font-size:1rem}
+.buto-playing .buto-question-card{position:absolute;z-index:6;top:50%;left:50%;width:min(560px,calc(100% - 32px));max-height:calc(100dvh - 130px);overflow:auto;transform:translate(-50%,-50%);margin:0;padding:clamp(18px,3vw,30px);border:2px solid #ffe08a;border-radius:24px;background:linear-gradient(145deg,#fffef5,#fff2b8);box-shadow:0 18px 70px #06170e99,0 0 0 9999px #06170e36}
+.buto-playing .buto-question-card h2{margin:18px 0;color:#26345a;font-size:clamp(1.25rem,3vw,1.8rem);line-height:1.35;text-align:center}
+.buto-playing .race-question-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.buto-playing .race-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.buto-playing .race-choices button{min-height:58px;padding:12px 14px;border:2px solid #f1df9a;border-radius:16px;background:#fff}
+.buto-idle .buto-hud{display:none}
+.buto-idle .buto-question-card{top:50%;width:min(480px,calc(100% - 30px));box-shadow:0 18px 70px #06170e88,0 0 0 9999px #06170e25}
+.buto-exit{position:absolute;z-index:12;top:15px;left:15px;padding:9px 13px;border:1px solid #ffffff70;border-radius:999px;background:#102b1dc9;color:#fff;text-decoration:none;font-size:.72rem;font-weight:900;backdrop-filter:blur(10px)}
+.buto-active .buto-exit{top:78px}
+.buto-playing .race-feedback{margin-top:14px;padding:12px;border-radius:14px;background:#fff8df}
+.buto-playing .race-feedback p{margin:0 0 10px;line-height:1.5}
+.buto-playing .race-primary{min-height:48px}
+.buto-playing .buto-running-panel{max-width:540px}
+@media(max-width:650px){
+ .buto-playing .buto-hud{top:8px;left:8px;right:8px;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:8px}
+ .buto-playing .race-stat small{font-size:.55rem}
+ .buto-playing .race-stat strong{font-size:.88rem}
+ .buto-playing .buto-question-card{top:52%;width:calc(100% - 22px);max-height:calc(100dvh - 112px);padding:17px 14px;border-radius:19px}
+ .buto-playing .buto-question-card h2{margin:13px 0;font-size:1.2rem}
+ .buto-playing .race-choices{gap:8px}
+ .buto-playing .race-choices button{min-height:52px;padding:9px;font-size:.95rem}
+ .buto-playing .race-choices button span{width:24px;height:24px;margin-right:6px}
+ .buto-active .buto-exit{top:118px;left:10px}
+}
