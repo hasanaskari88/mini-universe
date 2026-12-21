@@ -126,3 +126,4 @@ Panel admin kini menerima daftar massal hingga 100 pemain (format kode | nama), 
 - [x] Perbaikan tipe Three.js dan urutan inisialisasi Racing.
 - [ ] Rilis Vercel Production setelah kuota API harian pulih.
 - [ ] Uji Lounge/Racing pada perangkat nyata setelah rilis.
+\n\n## Pembaruan fokus game pertama — 21 Desember 2026\n- [x] Ubah identitas Grisan Racing menjadi Dikejar Buto Ijo.\n- [x] Terapkan lima soal perkalian dengan level kelas 3–6 di server.\n- [x] Bangun scene Three.js forest runner tiga lajur dengan Buto Ijo pengejar, rintangan, koin, dan BOOST visual.\n- [ ] Verifikasi CI TypeScript dan production build.\n- [ ] Uji alur end-to-end dengan akun admin yang sudah ada; jangan membuat akun uji.\n- [ ] Tambahkan kontrol swipe, lompatan/merunduk, collision dan damage, gerbang kuis/finish, efek suara sintetis, serta animasi kemenangan secara bertahap.\n- [ ] Uji visual pada desktop, ponsel, dan layar sentuh/IFP.\n

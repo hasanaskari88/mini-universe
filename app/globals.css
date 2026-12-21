@@ -339,3 +339,25 @@ a, button { -webkit-tap-highlight-color: transparent; }
 @media (prefers-reduced-motion: reduce) {
  .three-scene-host { scroll-behavior:auto; }
 }
+
+
+/* Dikejar Buto Ijo — forest runner interface */
+.buto-page { background:radial-gradient(ellipse at 12% 4%,#e3f8d9 0,transparent 27rem),radial-gradient(ellipse at 88% 12%,#dff4ff 0,transparent 30rem),#f8fff5; }
+.buto-wrap { width:min(1080px,calc(100% - 32px)); }
+.buto-page .racing-title h1 { color:#234a35; letter-spacing:-.065em; }
+.buto-page .racing-title h1 span { color:#269b58; }
+.buto-three-scene { min-height:420px; border:5px solid white; border-radius:28px; background:#a8e6ff; box-shadow:0 10px 0 #d8ead5,0 24px 45px #345f3820; }
+.buto-three-scene canvas { display:block; width:100%; height:100%; }
+.buto-three-scene .three-scene-caption { background:#155c3dcc; }
+.buto-question-card { border-color:#dcefd8; box-shadow:0 7px 0 #dcefd8,0 15px 32px #456c3b12; }
+.buto-question-card .race-question-top span { color:#25814a; }
+.buto-start-panel .finish-trophy { font-size:3rem; }
+.grade-picker { display:flex; flex-wrap:wrap; justify-content:center; gap:9px; margin:20px 0 10px; }
+.grade-picker button { min-height:43px; padding:0 14px; border:1px solid #dce9dc; border-radius:13px; color:#47634c; background:#f7fbf5; font:inherit; font-weight:900; cursor:pointer; }
+.grade-picker button.selected { border-color:#299d58; color:#fff; background:#299d58; box-shadow:0 4px 0 #187342; }
+.grade-hint { margin:0 0 18px; color:#66816b; font-size:.84rem; font-weight:800; }
+.runner-controls { display:flex; align-items:center; justify-content:center; gap:10px; margin-top:22px; }
+.runner-controls span { margin-right:8px; color:#789078; font-size:.65rem; font-weight:1000; letter-spacing:.08em; }
+.runner-controls button { width:42px; height:42px; border:1px solid #dcebdc; border-radius:13px; color:#2e7445; background:#f4fbf1; font-size:1.2rem; font-weight:1000; cursor:pointer; }
+@media(max-width:650px) { .buto-three-scene { min-height:310px; border-width:3px; border-radius:20px; } .runner-controls { gap:7px; } .runner-controls span { display:none; } }
+@media(prefers-reduced-motion:reduce) { .buto-three-scene { scroll-behavior:auto; } }

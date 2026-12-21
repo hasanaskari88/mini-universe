@@ -31,7 +31,7 @@ Fondasi Next.js, Lounge, login kode pemain, profil, dan panel pengelola sudah te
 - [Masalah Diketahui](docs/KNOWN_ISSUES.md)
 
 ## Teknologi fondasi
-Next.js, React, TypeScript, Tailwind CSS, Three.js, dan Supabase PostgreSQL/Auth. Scene 3D awal sudah memakai Three.js; integrasi CBT dan layanan realtime tetap mengikuti roadmap.
+Next.js, React, TypeScript, Tailwind CSS, Three.js, dan Supabase PostgreSQL/Auth. Scene 3D memakai Three.js; game pertama adalah Dikejar Buto Ijo dengan lima pos kuis perkalian kelas 3–6.
 
 ## Repository
 https://github.com/hasanaskari88/mini-universe
@@ -43,4 +43,4 @@ Fitur pengelolaan pemain juga menyediakan kartu login siap cetak. Password semen
 
 
 ## Tampilan 3D
-Lounge dan Grisan Racing kini menggunakan **Three.js/WebGL** untuk scene 3D real-time. Model awal dibangun dari geometri low-poly sederhana agar tidak membutuhkan aset 3D eksternal. Renderer membatasi pixel ratio, tidak memakai shadow map, dan menghormati preferensi reduced-motion. Perangkat tanpa dukungan WebGL mendapat pesan fallback; kontrol permainan dan soal tetap berupa UI HTML yang dapat digunakan.
+Lounge dan Dikejar Buto Ijo kini menggunakan **Three.js/WebGL** untuk scene 3D real-time. Model awal dibangun dari geometri low-poly sederhana agar tidak membutuhkan aset 3D eksternal. Renderer membatasi pixel ratio, tidak memakai shadow map, dan menghormati preferensi reduced-motion. Perangkat tanpa dukungan WebGL mendapat pesan fallback; kontrol permainan dan soal tetap berupa UI HTML yang dapat digunakan.

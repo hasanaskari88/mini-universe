@@ -13,7 +13,7 @@ Nama produk yang digunakan pada antarmuka adalah **Grisan Universe**. Nama repos
 
 Grisan Universe adalah website permainan edukatif berbasis dunia virtual 3D. Pembelajaran, latihan soal, eksplorasi, misi, dan interaksi pemain menjadi bagian dari pengalaman bermain. Mini Universe berdiri sendiri, bukan pengganti atau modifikasi website CBT sumber.
 
-## 2. Visi fitur
+### Game edukatif pertama — Dikejar Buto Ijo\nGame runner hutan 3D dengan tiga lajur, petualang, Buto Ijo sebagai pengejar, rintangan prosedural, koin, dan lima pos kuis perkalian. Pemain memilih kelas 3–6; server membuat serta memeriksa soal sesuai kelas, menyimpan attempt privat, dan mencatat poin ke ledger Grisan.\n\n## 2. Visi fitur
 Akun dan profil pemain; avatar; lobby dan dunia virtual 3D; Battle Arena 1 lawan 1 atau tim dengan tantangan soal; Adventure World; XP, level, koin, lencana, inventory, item, leaderboard; emote dan chat dengan moderasi; panel admin.
 
 Target awal pengujian adalah 20–100 pemain bersamaan. Ini target uji beban, bukan jaminan kapasitas sebelum pengujian.
