@@ -382,3 +382,10 @@ Ringkasan perubahan proyek yang terlihat oleh pengembang/pengguna. Detail teknis
 - Profil admin tersedia dan role tetap `admin`; belum memiliki class assignment.
 - Supabase Edge Functions `racing-game` v3 dan `leaderboard` v3 ACTIVE, JWT verification aktif.
 - UI belum tersedia di Production karena belum ada deployment Vercel.
+
+
+## 21 Desember 2026
+- Added separate Total Points and Grisan Racing leaderboards.
+- Racing rankings use each account's best completed attempt: accuracy first, then BOOST points, then total elapsed time.
+- Deployed leaderboard Edge Function v4 with JWT verification enabled.
+- Vercel Production release is currently blocked by the daily deployment API quota (HTTP 402); SSO remains enabled.
