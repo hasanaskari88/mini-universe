@@ -100,3 +100,5 @@ Lakukan review RLS, secret scanning, dependency audit, uji otorisasi, dan pemeri
 - Attempt dan event poin milik admin tetap menggunakan `auth user id` admin sendiri; tidak menulis atas nama pemain lain.
 - Edge Function leaderboard menerima role admin/player; data admin masuk ranking global. Scope kelas/sekolah tetap membutuhkan kelas yang terpasang pada profil.
 - Edge Function tetap `verify_jwt=true`; tabel `racing_attempts` tetap tidak dapat diakses langsung oleh anon/authenticated.
+
+- Pemeriksaan profil admin di database memastikan akun admin tersedia; role tetap `admin` dan tidak memiliki class saat ini. Global leaderboard dan Racing tetap dapat dipakai; tab kelas/sekolah menampilkan petunjuk penempatan kelas jika diperlukan.
