@@ -4,15 +4,15 @@
 
 ## Status terverifikasi — 22 Desember 2026
 - Repository: `heins14/grisan-universe`, branch `main`.
-- HEAD arsip saat ini: `ecde0f2347fe99da21ea7fcf2d68db0295f543d4`.
+- HEAD source/avatar saat ini: `3363f99ec5ce2c2b491dd963e265ea26485b63b6`.
 - Stack aktif: Next.js App Router, React, TypeScript, Three.js, Supabase Auth/PostgreSQL/Edge Functions/Realtime.
 - Login kode pemain, profil, panel admin/pengelolaan peserta, kelas, kartu login, leaderboard, dan Lounge tersedia di kode.
 - Lounge room-first: daftar room, kode undangan, roster, ready/unready, host transfer, leave, dan chat sementara yang divalidasi server.
 - Grisan Circuit tetap **solo dengan rival AI lokal**: tiga lajur, lima soal server, BOOST, pause, finish, dan reward ledger atomik.
-- Kustomisasi avatar tersimpan di `game_profiles.avatar_config`; editor Profil menyediakan pratinjau 3D, Acak, dan Atur ulang. Fallback WebGL tersedia.
-- GitHub Actions #348 untuk commit `c469e3d` SUCCESS (TypeScript check dan production build). Commit HEAD `ecde0f2` sesudahnya hanya dokumentasi.
-- Vercel Production terbaru `dpl_CwEzQg4MDnHjFABDmnTu5zQErNUn` berstatus READY untuk commit `c96e168f2a7c400e44deb1b3d85db894d2872189`; fallback WebGL sudah termasuk di deployment ini.
-- Percobaan deployment manual terakhir ditolak Vercel dengan HTTP 402 karena batas penggunaan deployment; bukan kegagalan build.
+- Avatar Studio memakai kartu visual dan swatch warna, gaya karakter maskulin/feminin, 7 model rambut, 4 model pakaian, dan 10 aksesori. Preview dan Lounge memakai builder 3D bersama. Migration avatar studio sudah diterapkan dan diverifikasi pada 3 profil.
+- GitHub Actions #352 untuk commit `3363f99` masih menunggu hasil TypeScript check dan production build.
+- Deployment Production untuk Avatar Studio belum dinyatakan siap; tunggu CI sukses dan cocokkan deployment SHA.
+
 - Uji browser nyata, simpan/muat ulang avatar, dua akun, isolasi Realtime, gameplay end-to-end, dan performa perangkat masih pending.
 
 ## Batas produk yang wajib dijaga
@@ -23,11 +23,9 @@
 - Jangan menyimpan posisi kart per frame ke PostgreSQL atau menambah layanan/dependensi tanpa kebutuhan terukur.
 
 ## Fokus berikutnya
-1. Selesaikan rekonsiliasi arsip dan catat temuan audit.
-2. Periksa satu kali lagi CI dan status deployment berdasarkan SHA.
-3. Setelah deployment kuota memungkinkan, lakukan satu deployment Production dari `main`.
-4. Uji browser: editor avatar, dua akun/room, satu sesi balapan penuh, desktop dan ponsel.
-5. Jangan mulai fitur multiplayer kart sebelum fondasi ini lolos uji dasar.
+1. Selesaikan Avatar Studio: CI, satu deployment Production, lalu uji simpan/muat ulang dan konsistensi Lounge.
+2. Perbaiki temuan visual avatar yang terbukti pada browser desktop/ponsel.
+3. Setelah avatar dinyatakan selesai, baru kembali ke gameplay.
 
 ## Dokumentasi
-[Arsip Induk](docs/PROJECT_MASTER.md) · [Audit Kode](docs/CODE_AUDIT_2026-12-22.md) · [Rekonsiliasi Status](docs/STATE_RECONCILIATION_2026-12-22.md) · [Arsitektur](docs/ARCHITECTURE.md) · [Database](docs/DATABASE.md) · [API](docs/API.md) · [Keamanan](docs/SECURITY.md) · [Grisan Circuit](docs/GRISAN_CIRCUIT.md) · [Roadmap](docs/ROADMAP.md) · [Pengujian](docs/TESTING.md) · [Deployment](docs/DEPLOYMENT.md) · [Log](docs/DEVELOPMENT_LOG.md) · [Keputusan](docs/DECISIONS.md)
+[Avatar Studio](docs/AVATAR_STUDIO_2026-12-22.md) · [Arsip Induk](docs/PROJECT_MASTER.md) · [Audit Kode](docs/CODE_AUDIT_2026-12-22.md) · [Rekonsiliasi Status](docs/STATE_RECONCILIATION_2026-12-22.md) · [Arsitektur](docs/ARCHITECTURE.md) · [Database](docs/DATABASE.md) · [API](docs/API.md) · [Keamanan](docs/SECURITY.md) · [Grisan Circuit](docs/GRISAN_CIRCUIT.md) · [Roadmap](docs/ROADMAP.md) · [Pengujian](docs/TESTING.md) · [Deployment](docs/DEPLOYMENT.md) · [Log](docs/DEVELOPMENT_LOG.md) · [Keputusan](docs/DECISIONS.md)
