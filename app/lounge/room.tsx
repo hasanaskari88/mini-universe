@@ -4,17 +4,12 @@ import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import ThreeWorldScene from "../components/three-world-scene";
+import AvatarThumbnail from "../components/avatar-thumbnail";
 
 type RoomPlayer = { display_name: string; avatar_key: string; avatar_config?: import("../components/three-world-scene").AvatarConfig };
 type LobbyPlayer = { playerId: string; displayName: string; avatarKey: string; avatarConfig?: import("../components/three-world-scene").AvatarConfig; isReady: boolean; isHost: boolean };
 type LobbyRoom = { id: string; roomCode: string; hostPlayerId: string; grade: number; maxPlayers: number; status: string; createdAt: string; expiresAt: string; players: LobbyPlayer[] };
 type ChatMessage = { id: string; playerId: string; displayName: string; text: string; announcement: boolean };
-const avatarStyles: Record<string, string> = { "explorer-01": "adventurer", "comet-02": "lorelei", "leaf-03": "bottts", "star-04": "pixel-art" };
-function avatarUrl(key: string, seed: string) {
-  let hash = 2166136261;
-  for (let i = 0; i < seed.length; i++) hash = Math.imul(hash ^ seed.charCodeAt(i), 16777619);
-  return `https://api.dicebear.com/11.x/${avatarStyles[key] || "adventurer"}/svg?seed=${(hash >>> 0).toString(36)}&backgroundColor=b6e3f4`;
-}
 
 function messageId() { return typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(36).slice(2); }
 
@@ -179,7 +174,7 @@ export default function LoungeRoom() {
     <header className="lounge-topbar">
       <Link href="/" className="lounge-brand">✦ GRISAN UNIVERSE</Link>
       <div className="lounge-online"><i/> {loading ? "MENGHUBUNGKAN" : "PILIH ROOM"}</div>
-      <Link className="lounge-profile" href="/profile" aria-label="Profil pemain">{player ? <img src={avatarUrl(player.avatar_key, currentUserId)} alt=""/> : "👤"}</Link>
+      <Link className="lounge-profile" href="/profile" aria-label="Profil pemain">{player ? <AvatarThumbnail config={player.avatar_config} avatarKey={player.avatar_key} name={player.display_name}/> : "👤"}</Link>
     </header>
     <section className="room-browser-content">
       <div className="room-browser-heading"><span>ARENA BERMAIN</span><h1>Pilih Room Balapan</h1><p>Masuk ke room teman atau buat room baru untuk berkumpul.</p></div>
@@ -196,7 +191,7 @@ export default function LoungeRoom() {
         {rooms.map((item) => <article className="room-list-card" key={item.id}>
           <div className="room-list-card-top"><span className="room-open-dot"/><small>MENUNGGU PEMAIN</small><b>{item.players.length}/{item.maxPlayers}</b></div>
           <h2>Room {item.roomCode}</h2>
-          <div className="room-card-avatars">{item.players.slice(0, 5).map((member) => <img key={member.playerId} src={avatarUrl(member.avatarKey, member.playerId)} alt="" title={member.displayName}/>)}{item.players.length > 5 ? <span>+{item.players.length - 5}</span> : null}</div>
+          <div className="room-card-avatars">{item.players.slice(0, 5).map((member) => <AvatarThumbnail key={member.playerId} config={member.avatarConfig} avatarKey={member.avatarKey} name={member.displayName}/>)}{item.players.length > 5 ? <span>+{item.players.length - 5}</span> : null}</div>
           <div className="room-card-footer"><span>Host: {item.players.find((member) => member.isHost)?.displayName || "Pemain"}</span><button disabled={roomBusy || item.players.length >= item.maxPlayers} onClick={() => void joinRoom(item.roomCode)}>GABUNG →</button></div>
         </article>)}
       </div> : <div className="room-empty-state"><strong>Belum ada room terbuka.</strong><span>Buat room pertama dan undang teman menggunakan kode room.</span></div>}
@@ -210,7 +205,7 @@ export default function LoungeRoom() {
     <header className="lounge-topbar">
       <Link href="/" className="lounge-brand">✦ GRISAN UNIVERSE</Link>
       <div className="lounge-online"><i/> {room.players.length} PEMAIN DI ROOM</div>
-      <div className="lounge-top-actions"><span className="lounge-room-toggle">ROOM {room.roomCode} · {room.players.length}/{room.maxPlayers}</span><Link className="lounge-profile" href="/profile" aria-label="Ubah avatar">{player ? <img src={avatarUrl(player.avatar_key, currentUserId)} alt=""/> : "👤"}</Link></div>
+      <div className="lounge-top-actions"><span className="lounge-room-toggle">ROOM {room.roomCode} · {room.players.length}/{room.maxPlayers}</span><Link className="lounge-profile" href="/profile" aria-label="Ubah avatar">{player ? <AvatarThumbnail config={player.avatar_config} avatarKey={player.avatar_key} name={player.display_name}/> : "👤"}</Link></div>
     </header>
     {announcement ? <div className="lounge-announcement" role="status"><span>📢</span><div><b>PENGUMUMAN ROOM</b><strong>{announcement}</strong></div></div> : null}
     <section className="lounge-room">
@@ -218,7 +213,7 @@ export default function LoungeRoom() {
       <div className="lounge-room-title"><span>WAITING LOUNGE</span><strong>Tempat berkumpul sebelum balapan</strong></div>
       <aside className="lounge-room-sidebar">
         <div className="lounge-sidebar-heading"><strong>PEMAIN ROOM</strong><span>{room.players.length}/{room.maxPlayers}</span></div>
-        <ul>{room.players.map((member) => <li key={member.playerId}><img src={avatarUrl(member.avatarKey, member.playerId)} alt=""/><span><b>{member.displayName}</b><small>{member.isHost ? "HOST" : member.isReady ? "SIAP" : "MENUNGGU"}</small></span>{member.isReady ? <i>✓</i> : null}</li>)}</ul>
+        <ul>{room.players.map((member) => <li key={member.playerId}><AvatarThumbnail config={member.avatarConfig} avatarKey={member.avatarKey} name={member.displayName}/><span><b>{member.displayName}</b><small>{member.isHost ? "HOST" : member.isReady ? "SIAP" : "MENUNGGU"}</small></span>{member.isReady ? <i>✓</i> : null}</li>)}</ul>
         <div className="lounge-sidebar-code"><small>KODE ROOM</small><b>{room.roomCode}</b><button onClick={() => { void navigator.clipboard?.writeText(room.roomCode).then(() => setRoomError("Kode room berhasil disalin.")).catch(() => setRoomError("Tidak dapat menyalin otomatis.")); }}>SALIN</button></div>
         <Link href="/profile" className="lounge-edit-avatar">✦ UBAH AVATAR</Link>
       </aside>
