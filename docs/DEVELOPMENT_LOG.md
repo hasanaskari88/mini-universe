@@ -16,3 +16,11 @@ Room belum menjadi multiplayer race. Tidak ada penyimpanan chat. Pengujian dua a
 - Menerapkan model yang sama pada avatar lokal dan pemain lain; pilihan avatar sekarang memengaruhi warna, aksesori, dan tampilan karakter di dunia 3D.
 - Menambahkan detail kart/pembalap untuk mengurangi siluet kotak yang kaku.
 - Dokumentasi checklist visual diperbarui. Pengujian browser, dua akun, dan performa perangkat belum diklaim selesai.
+
+
+## 22 Desember 2026 — koreksi orientasi dan gerak avatar
+- Memperbaiki orientasi karakter lokal: sebelumnya rotasi terus mengarah ke portal sehingga dapat tampak berjalan mundur ketika bergerak ke arah lain.
+- Arah hadap sekarang dihitung dari vektor gerak; perubahan arah dihaluskan dan gerak diagonal dinormalisasi.
+- Menambahkan ayunan kaki yang berlawanan dengan lengan saat berjalan.
+- Belum mengubah alur Lounge/Grisan Circuit dan tidak menambah dependency.
+- Pengujian browser dan perangkat nyata belum dilakukan; avatar remote masih idle.
