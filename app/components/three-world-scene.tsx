@@ -268,8 +268,17 @@ export default function ThreeWorldScene({ players = [], localAvatarKey = "explor
       localAvatar.rotation.y = Math.atan2(localAvatar.position.x - 3.8, localAvatar.position.z + 4.1);
       if (!reducedMotion) {
         avatarLayer.children.forEach((avatar) => {
-          avatar.position.y = 1.22 + Math.sin(t * 2 + Number(avatar.userData.bobOffset || 0)) * 0.055;
+          const phase = t * 2.8 + Number(avatar.userData.bobOffset || 0);
+          avatar.position.y = 1.22 + Math.sin(phase) * 0.055;
+          const arms = avatar.userData.arms as THREE.Group[] | undefined;
+          arms?.forEach((arm, index) => { arm.rotation.x = Math.sin(phase + index * Math.PI) * 0.16; });
         });
+        const moving = heldKeys.size > 0;
+        const localArms = localAvatar.userData.arms as THREE.Group[] | undefined;
+        localArms?.forEach((arm, index) => {
+          arm.rotation.x = moving ? Math.sin(t * 11 + index * Math.PI) * 0.55 : Math.sin(t * 1.8 + index) * 0.05;
+        });
+        localAvatar.position.y = 1.22 + (moving ? Math.abs(Math.sin(t * 11)) * 0.07 : Math.sin(t * 2) * 0.025);
         portalA.rotation.z = Math.sin(t * 0.9) * 0.08;
         portalB.rotation.z = -Math.sin(t * 0.8) * 0.08;
         portalA.rotation.y = t * 0.18;
