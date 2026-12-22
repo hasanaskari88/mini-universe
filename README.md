@@ -36,3 +36,6 @@ Audit statis repository dan live Supabase menemukan risiko provisioning akun bar
 
 ## Batch 1 Avatar Studio — status branch audit
 Builder 3D bersama kini menggunakan bentuk voxel/kotak; editor memiliki tab Karakter/Pakaian/Aksesori; outfit mencakup badan dan lengan; profil memiliki tombol kembali Lounge; thumbnail SVG lokal menggantikan avatar DiceBear di header/kartu/roster. Nilai rambut legacy spiky tetap kompatibel tetapi dirender sebagai rambut pendek. Perubahan belum diuji build/browser dan belum dirilis. Lihat [Avatar Studio](docs/AVATAR_STUDIO_2026-12-22.md) dan [Testing](docs/TESTING.md).
+
+## Verifikasi Batch 1
+GitHub Actions #355 berhasil menjalankan TypeScript check dan production build pada branch audit. Belum ada deployment Vercel dari branch ini dan belum ada uji browser/visual; rilis masih ditahan.
