@@ -10,7 +10,7 @@ Diperbarui: 22 Desember 2026.
 - [x] Attempt completed dan reward ledger atomik lewat RPC.
 - [x] Constraint attempt disamakan dengan lima ronde.
 - [x] Query inti room/member/profile mengembalikan error eksplisit jika gagal.
-- [x] Edge Function racing-game v9, leaderboard v6 dan racing-lobby v3 aktif.
+- [x] Edge Function racing-game v9, leaderboard v6 dan racing-lobby v4 aktif.
 
 ## Menunggu uji manual
 - [ ] Dua akun: create/join/roster/ready/leave/host transfer.
@@ -50,4 +50,12 @@ Diperbarui: 22 Desember 2026.
 - [x] Profil menyimpan warna, rambut, mata, pakaian, sepatu, dan aksesori.
 - [x] Konfigurasi avatar diteruskan oleh Edge Function roster dan dipakai oleh renderer Lounge.
 - [ ] Uji simpan/muat ulang, dua akun, dan visual desktop/ponsel masih pending.
-- [ ] Pratinjau profil masih berupa tampilan ringkas; model 3D penuh terlihat di Lounge.
+- [x] Pratinjau profil emoji diganti dengan pratinjau 3D langsung berbasis Three.js.
+- [ ] Kecocokan visual pratinjau Profil dan Lounge, simpan/muat ulang, dua akun, serta perangkat desktop/ponsel masih menunggu uji browser.
+
+
+## Pratinjau editor 3D Profil — 22 Desember 2026
+- [x] Halaman Profil memakai pratinjau Three.js dan pilihan kustom yang memperbarui preview secara langsung.
+- [x] Tombol Acak dan Atur ulang hanya mengubah state lokal; penyimpanan tetap melalui tombol Simpan profil.
+- [x] Fallback pesan tersedia bila WebGL tidak dapat dibuat.
+- [ ] Verifikasi browser, aksesibilitas, dan performa ponsel belum dilakukan.
