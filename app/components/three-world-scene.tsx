@@ -114,10 +114,77 @@ export default function ThreeWorldScene({ players = [], onEnter }: { players?: L
     bench.position.set(0, 0, 4.4);
     scene.add(bench);
 
-    // Online participants appear as simple 3D explorers in the shared lounge.
+    // Avatar 3D memakai avatar_key yang sama dengan profil; bentuk dan aksesori ikut berubah.
     const avatarLayer = new THREE.Group();
     scene.add(avatarLayer);
-    const avatarColors = ["#ff8a65", "#4f9cff", "#a78bfa", "#34c78b", "#ffc94d"];
+    const avatarColors: Record<string, { shirt: string; hair: string; accent: string; style: string }> = {
+      "explorer-01": { shirt: "#ff875f", hair: "#49352e", accent: "#ffd45c", style: "cap" },
+      "comet-02": { shirt: "#4f9cff", hair: "#49352e", accent: "#b7e7ff", style: "comet" },
+      "leaf-03": { shirt: "#39bd83", hair: "#315b48", accent: "#a8f06b", style: "leaf" },
+      "star-04": { shirt: "#a27aff", hair: "#40365f", accent: "#ffe16b", style: "star" },
+    };
+    const makeExplorer = (key: string, index: number) => {
+      const palette = avatarColors[key] || avatarColors["explorer-01"];
+      const avatar = new THREE.Group();
+      const skin = mat("#f5c49e"), shirt = mat(palette.shirt, 0.62);
+      const trim = mat(palette.accent, 0.48), hairMat = mat(palette.hair);
+      const pants = mat("#344b70"), shoe = mat("#f7f8ff", 0.5);
+      const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.39, 0.55, 5, 10), shirt);
+      torso.position.y = 1.04; torso.scale.set(1, 1.02, 0.72); avatar.add(torso);
+      const collar = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.055, 7, 16), trim);
+      collar.rotation.x = Math.PI / 2; collar.position.set(0, 1.43, 0.02); avatar.add(collar);
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.39, 20, 16), skin);
+      head.position.y = 1.78; avatar.add(head);
+      const hair = new THREE.Mesh(new THREE.SphereGeometry(0.405, 18, 12), hairMat);
+      hair.scale.set(1.02, 0.5, 1.02); hair.position.set(0, 2.04, -0.015); avatar.add(hair);
+      for (const x of [-0.145, 0.145]) {
+        const eye = new THREE.Mesh(new THREE.SphereGeometry(0.045, 10, 8), dark);
+        eye.position.set(x, 1.81, 0.355); avatar.add(eye);
+        const brow = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.025, 0.035), hairMat);
+        brow.position.set(x, 1.91, 0.35); avatar.add(brow);
+      }
+      const nose = new THREE.Mesh(new THREE.SphereGeometry(0.055, 10, 8), skin);
+      nose.position.set(0, 1.72, 0.38); avatar.add(nose);
+      const smile = new THREE.Mesh(new THREE.TorusGeometry(0.09, 0.018, 6, 14, Math.PI), dark);
+      smile.position.set(0, 1.67, 0.36); smile.rotation.z = Math.PI; avatar.add(smile);
+      if (palette.style === "cap") {
+        const cap = new THREE.Mesh(new THREE.SphereGeometry(0.43, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2), trim);
+        cap.position.set(0, 2.08, 0); avatar.add(cap);
+        const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.38, 0.07, 20), trim);
+        brim.scale.set(1, 1, 0.65); brim.position.set(0, 2.04, 0.12); avatar.add(brim);
+      } else if (palette.style === "comet") {
+        const orbit = new THREE.Mesh(new THREE.TorusGeometry(0.48, 0.045, 7, 24), trim);
+        orbit.position.y = 2.0; orbit.rotation.x = 0.45; avatar.add(orbit);
+        const star = new THREE.Mesh(new THREE.SphereGeometry(0.13, 12, 10), trim);
+        star.position.set(0.42, 2.22, 0); avatar.add(star);
+      } else if (palette.style === "leaf") {
+        const leaf = new THREE.Mesh(new THREE.SphereGeometry(0.2, 12, 10), trim);
+        leaf.scale.set(0.55, 1.5, 0.35); leaf.position.set(0.2, 2.25, 0); leaf.rotation.z = -0.55; avatar.add(leaf);
+      } else {
+        const star = new THREE.Mesh(new THREE.IcosahedronGeometry(0.22, 0), trim);
+        star.position.set(0, 2.35, 0); avatar.add(star);
+      }
+      const arms: THREE.Group[] = [];
+      for (const side of [-1, 1]) {
+        const arm = new THREE.Group();
+        arm.position.set(side * 0.38, 1.32, 0);
+        const sleeve = new THREE.Mesh(new THREE.CapsuleGeometry(0.14, 0.43, 4, 8), shirt);
+        sleeve.rotation.z = side * -0.2; sleeve.position.y = -0.22; arm.add(sleeve);
+        const hand = new THREE.Mesh(new THREE.SphereGeometry(0.14, 12, 10), skin);
+        hand.position.set(side * 0.035, -0.52, 0.02); arm.add(hand);
+        avatar.add(arm); arms.push(arm);
+        const leg = new THREE.Group();
+        leg.position.set(side * 0.19, 0.48, 0);
+        const trouser = new THREE.Mesh(new THREE.CapsuleGeometry(0.145, 0.42, 4, 8), pants);
+        trouser.position.y = -0.19; leg.add(trouser);
+        const foot = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.14, 0.42), shoe);
+        foot.position.set(0, -0.48, 0.09); leg.add(foot);
+        avatar.add(leg);
+      }
+      avatar.userData.bobOffset = index * 0.7;
+      avatar.userData.arms = arms;
+      return avatar;
+    };
     function syncLoungeAvatars() {
       const current = playersRef.current;
       const signature = current.map((p) => p.display_name + ":" + p.avatar_key).join("|");
@@ -135,54 +202,16 @@ export default function ThreeWorldScene({ players = [], onEnter }: { players?: L
         });
       }
       current.slice(0, 12).forEach((participant, index) => {
-        const avatar = new THREE.Group();
+        const avatar = makeExplorer(participant.avatar_key, index);
         const angle = (index / Math.max(1, Math.min(current.length, 12))) * Math.PI * 2;
         avatar.position.set(Math.cos(angle) * 2.65, 1.22, Math.sin(angle) * 2.05);
-        const colorByAvatar: Record<string, string> = { "explorer-01": "#ff8a65", "comet-02": "#4f9cff", "leaf-03": "#34c78b", "star-04": "#a78bfa" };
-        const shirt = mat(colorByAvatar[participant.avatar_key] || avatarColors[index % avatarColors.length]);
-        const body = new THREE.Mesh(new THREE.SphereGeometry(0.48, 12, 10), shirt);
-        body.scale.set(0.82, 1.12, 0.58);
-        body.position.y = 0.92;
-        avatar.add(body);
-        const head = new THREE.Mesh(new THREE.SphereGeometry(0.39, 14, 12), mat("#ffd2a6"));
-        head.position.y = 1.72;
-        avatar.add(head);
-        const hair = new THREE.Mesh(new THREE.SphereGeometry(0.4, 12, 8), mat("#493b35"));
-        hair.scale.set(1, 0.42, 0.95);
-        hair.position.set(0, 2.0, -0.03);
-        avatar.add(hair);
-        for (const side of [-1, 1]) {
-          const arm = new THREE.Mesh(new THREE.CapsuleGeometry(0.12, 0.48, 3, 6), shirt);
-          arm.position.set(side * 0.48, 0.95, 0);
-          arm.rotation.z = side * -0.18;
-          avatar.add(arm);
-          const leg = new THREE.Mesh(new THREE.CapsuleGeometry(0.13, 0.42, 3, 6), mat("#334b70"));
-          leg.position.set(side * 0.19, 0.27, 0);
-          avatar.add(leg);
-        }
-        avatar.userData.bobOffset = index * 0.7;
         avatarLayer.add(avatar);
       });
     }
 
-    // Avatar pemain lokal: bergerak langsung di dunia Lounge dengan keyboard.
-    const localAvatar = new THREE.Group();
+    // Karakter lokal memakai model 3D yang sama dengan pemain lain.
+    const localAvatar = makeExplorer("explorer-01", 0);
     localAvatar.position.set(0, 1.22, 4.8);
-    const localShirt = mat("#ff9b54");
-    const localBody = new THREE.Mesh(new THREE.CapsuleGeometry(0.34, 0.58, 4, 8), localShirt);
-    localBody.position.y = 1.05;
-    localAvatar.add(localBody);
-    const localHead = new THREE.Mesh(new THREE.SphereGeometry(0.36, 14, 12), mat("#ffd2a6"));
-    localHead.position.y = 1.82;
-    localAvatar.add(localHead);
-    const localHair = new THREE.Mesh(new THREE.SphereGeometry(0.37, 12, 8), mat("#493b35"));
-    localHair.scale.set(1, 0.42, 0.95); localHair.position.set(0, 2.08, -0.02); localAvatar.add(localHair);
-    for (const side of [-1, 1]) {
-      const arm = new THREE.Mesh(new THREE.CapsuleGeometry(0.11, 0.45, 3, 6), localShirt);
-      arm.position.set(side * 0.43, 1.05, 0); arm.rotation.z = side * -0.18; localAvatar.add(arm);
-      const leg = new THREE.Mesh(new THREE.CapsuleGeometry(0.13, 0.42, 3, 6), mat("#334b70"));
-      leg.position.set(side * 0.18, 0.28, 0); localAvatar.add(leg);
-    }
     scene.add(localAvatar);
     const heldKeys = new Set<string>();
     const onKeyDown = (event: KeyboardEvent) => {
