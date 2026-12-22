@@ -4,7 +4,7 @@
 
 ## Status terverifikasi — 22 Desember 2026
 - Repository: `heins14/grisan-universe`, branch `main`.
-- HEAD repository saat ini: `36592a335135d8dcae382746b742462a40433f17` (commit sesudah kode avatar hanya dokumentasi).
+- HEAD kode aplikasi pada main yang menjadi baseline audit: `a883cd6be100938ccd6450005dc7a308eb6add11`. Perubahan audit/Batch 0/Batch 1 disimpan terpisah pada branch `audit/comprehensive-2026-12-22`.
 - Stack aktif: Next.js App Router, React, TypeScript, Three.js, Supabase Auth/PostgreSQL/Edge Functions/Realtime.
 - Login kode pemain, profil, panel admin/pengelolaan peserta, kelas, kartu login, leaderboard, dan Lounge tersedia di kode.
 - Lounge room-first: daftar room, kode undangan, roster, ready/unready, host transfer, leave, dan chat sementara yang divalidasi server.
@@ -13,7 +13,7 @@
 - GitHub Actions #354 untuk commit `c27d037` SUCCESS (TypeScript check dan production build).
 - Vercel Production `dpl_6WMt6pan4yKJYd2spT6MjndacZLF` READY untuk source SHA `c27d0374775fc30b9ad905d602521ab1e5dea04d`.
 
-- Migration avatar studio sudah diterapkan dan diverifikasi pada 3 profil. Uji browser nyata, simpan/muat ulang, dan pemeriksaan visual perangkat masih pending.
+- Migration Avatar Studio dan perbaikan default/privilege Batch 0 sudah diterapkan di Supabase; 3 profil existing tetap lengkap. Uji provisioning akun baru dan browser masih pending.
 
 ## Batas produk yang wajib dijaga
 - Alur: Login → Lounge/room → Grisan Circuit solo dengan AI rival → lima soal → BOOST → finish/hasil → leaderboard.
