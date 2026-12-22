@@ -97,3 +97,8 @@ Semua perubahan dikerjakan pada satu branch terkoordinasi dan dirilis setelah ve
 Nickname cepat/random boleh menjadi tampilan atau alias, tetapi jangan membuat akun/identitas baru setiap kali pemain masuk. Gunakan satu identitas pemain stabil di belakang nickname agar track record tetap menyatu. Hindari login rumit; evaluasi kode pemain + PIN sederhana, kartu PIN, dan pemulihan/reset massal oleh admin. Jangan mengorbankan kesinambungan riwayat demi login tanpa identitas.
 
 - [ ] Untuk kapasitas 15, ubah batas `current.slice(0, 12)` di `three-world-scene.tsx` dan desain ulang formasi/kamera agar 15 peserta plus avatar lokal terlihat jelas tanpa beban render berlebihan.
+
+### Status verifikasi Batch 1
+- [x] GitHub Actions #355 — TypeScript check dan production build SUCCESS.
+- [x] Tidak ada Vercel preview/production deployment dari branch audit.
+- [ ] Uji browser visual, simpan/muat ulang, dua akun, multi-angle, desktop/ponsel sebelum rilis.
