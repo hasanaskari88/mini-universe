@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
-import { buildAvatarModel, DEFAULT_AVATAR_CONFIG, type AvatarConfig } from "./avatar-model";
+import { buildAvatarModel, DEFAULT_AVATAR_CONFIG } from "./avatar-model";
+export type { AvatarConfig } from "./avatar-model";
 
 type LoungePlayer = { display_name: string; avatar_key: string; avatar_config?: AvatarConfig };
 
