@@ -1,76 +1,21 @@
 "use client";
-
-import { useEffect, useRef, useState } from "react";
-import * as THREE from "three";
-import type { AvatarConfig } from "./three-world-scene";
-
-const choices: [keyof AvatarConfig,string,[string,string][]][] = [
-  ["skinColor","Warna kulit",[["#f5c49e","Sawo matang muda"],["#e8ae83","Hangat"],["#c9875d","Cokelat"],["#75452f","Gelap"]]],
-  ["hairStyle","Model rambut",[["short","Pendek"],["curly","Keriting"],["long","Panjang"],["spiky","Runcing"]]],
-  ["hairColor","Warna rambut",[["#49352e","Cokelat"],["#211b25","Hitam"],["#b87942","Cokelat terang"],["#d9d4ca","Perak"],["#315b48","Hijau gelap"],["#40365f","Ungu gelap"]]],
-  ["eyeColor","Warna mata",[["#3b5273","Biru gelap"],["#2f795e","Hijau"],["#553b86","Ungu"]]],
-  ["shirtColor","Warna baju",[["#ff875f","Jingga"],["#4f9cff","Biru"],["#39bd83","Hijau"],["#a27aff","Ungu"],["#f05f9b","Merah muda"],["#ffd45c","Kuning"]]],
-  ["pantsColor","Warna celana",[["#344b70","Biru tua"],["#4c5d7d","Biru abu"],["#684b83","Ungu tua"],["#34745f","Hijau tua"]]],
-  ["shoeColor","Warna sepatu",[["#f7f8ff","Putih"],["#ffd45c","Kuning"],["#ff875f","Jingga"],["#344b70","Biru tua"]]],
-  ["accessory","Aksesori",[["none","Tanpa aksesori"],["cap","Topi petualang"],["comet","Orbit komet"],["leaf","Daun"],["star","Bintang"]]],
-];
-
-function AvatarPreview({config}:{config:AvatarConfig}) {
-  const host=useRef<HTMLDivElement>(null);
-  const signature=JSON.stringify(config);
-  useEffect(()=>{
-    const mount=host.current;
-    if(!mount)return;
-    let renderer:THREE.WebGLRenderer;
-    try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:"low-power"});}
-    catch{mount.textContent="Pratinjau 3D tidak tersedia di perangkat ini. Pilihan avatar tetap dapat disimpan.";return;}
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
-    renderer.setSize(mount.clientWidth||240,mount.clientHeight||240);
-    renderer.outputColorSpace=THREE.SRGBColorSpace;
-    mount.replaceChildren(renderer.domElement);
-    const scene=new THREE.Scene();
-    const camera=new THREE.PerspectiveCamera(32,(mount.clientWidth||240)/(mount.clientHeight||240),.1,30);
-    camera.position.set(0,2.1,7.4);camera.lookAt(0,1.25,0);
-    scene.add(new THREE.HemisphereLight("#ffffff","#607c9b",2));
-    const light=new THREE.DirectionalLight("#fff0d5",2.2);light.position.set(-3,5,5);scene.add(light);
-    const material=(color:string)=>new THREE.MeshStandardMaterial({color,roughness:.72});
-    const skin=material(config.skinColor),hair=material(config.hairColor),shirt=material(config.shirtColor),pants=material(config.pantsColor),shoes=material(config.shoeColor),eyes=material(config.eyeColor),accent=material("#ffd45c");
-    const avatar=new THREE.Group();scene.add(avatar);
-    const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.38,.52,5,10),shirt);torso.position.y=1.02;torso.scale.z=.72;avatar.add(torso);
-    const head=new THREE.Mesh(new THREE.SphereGeometry(.39,20,16),skin);head.position.y=1.78;avatar.add(head);
-    const hairTop=new THREE.Mesh(config.hairStyle==="spiky"?new THREE.ConeGeometry(.43,.72,8):new THREE.SphereGeometry(.405,18,12),hair);
-    hairTop.scale.set(1.02,config.hairStyle==="spiky"?.85:config.hairStyle==="curly"?.68:.5,1.02);hairTop.position.y=config.hairStyle==="spiky"?2.18:2.04;avatar.add(hairTop);
-    if(config.hairStyle==="long"){const back=new THREE.Mesh(new THREE.CapsuleGeometry(.16,.42,4,8),hair);back.position.set(0,1.72,-.28);avatar.add(back);}
-    if(config.hairStyle==="curly")for(const x of [-.24,0,.24]){const curl=new THREE.Mesh(new THREE.SphereGeometry(.16,10,8),hair);curl.position.set(x,2.12,.02);avatar.add(curl);}
-    for(const x of [-.145,.145]){const eye=new THREE.Mesh(new THREE.SphereGeometry(.045,10,8),eyes);eye.position.set(x,1.81,.355);avatar.add(eye);}
-    const smile=new THREE.Mesh(new THREE.TorusGeometry(.09,.018,6,14,Math.PI),material("#3b5273"));smile.position.set(0,1.67,.36);smile.rotation.z=Math.PI;avatar.add(smile);
-    for(const side of [-1,1]){
-      const arm=new THREE.Mesh(new THREE.CapsuleGeometry(.13,.43,4,8),shirt);arm.position.set(side*.47,1.12,0);arm.rotation.z=side*-.2;avatar.add(arm);
-      const leg=new THREE.Mesh(new THREE.CapsuleGeometry(.145,.42,4,8),pants);leg.position.set(side*.19,.39,0);avatar.add(leg);
-      const foot=new THREE.Mesh(new THREE.BoxGeometry(.28,.14,.42),shoes);foot.position.set(side*.19,.12,.09);avatar.add(foot);
-    }
-    if(config.accessory==="cap"){const cap=new THREE.Mesh(new THREE.SphereGeometry(.43,16,10,0,Math.PI*2,0,Math.PI/2),accent);cap.position.y=2.08;avatar.add(cap);}
-    if(config.accessory==="comet"){const orbit=new THREE.Mesh(new THREE.TorusGeometry(.48,.045,7,24),accent);orbit.position.y=2;orbit.rotation.x=.45;avatar.add(orbit);}
-    if(config.accessory==="leaf"){const leaf=new THREE.Mesh(new THREE.SphereGeometry(.2,12,10),material("#69c879"));leaf.scale.set(.55,1.5,.35);leaf.position.set(.2,2.25,0);leaf.rotation.z=-.55;avatar.add(leaf);}
-    if(config.accessory==="star"){const star=new THREE.Mesh(new THREE.IcosahedronGeometry(.22,0),accent);star.position.y=2.35;avatar.add(star);}
-    const platform=new THREE.Mesh(new THREE.CylinderGeometry(1.25,1.35,.18,40),material("#8bd9c0"));platform.position.y=-.08;scene.add(platform);
-    let frame=0,alive=true;
-    const observer=new ResizeObserver(()=>{if(!mount.clientWidth||!mount.clientHeight)return;camera.aspect=mount.clientWidth/mount.clientHeight;camera.updateProjectionMatrix();renderer.setSize(mount.clientWidth,mount.clientHeight);});
-    observer.observe(mount);
-    const animate=()=>{if(!alive)return;frame=requestAnimationFrame(animate);avatar.rotation.y=Math.sin(performance.now()*.00045)*.16;renderer.render(scene,camera);};animate();
-    return()=>{alive=false;cancelAnimationFrame(frame);observer.disconnect();scene.traverse(o=>{if(o instanceof THREE.Mesh){o.geometry.dispose();const ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach(m=>m.dispose());}});renderer.dispose();renderer.domElement.remove();};
-  },[signature]);
-  return <div className="avatar-preview-3d" ref={host} role="img" aria-label="Pratinjau karakter 3D yang mengikuti pilihan avatar"/>;
-}
-
-export default function AvatarCustomizer({initialConfig}:{initialConfig:AvatarConfig}) {
-  const [config,setConfig]=useState<AvatarConfig>(initialConfig);
-  const defaults:AvatarConfig={skinColor:"#f5c49e",hairStyle:"short",hairColor:"#49352e",eyeColor:"#3b5273",shirtColor:"#ff875f",pantsColor:"#344b70",shoeColor:"#f7f8ff",accessory:"cap"};
-  const randomize=()=>setConfig(Object.fromEntries(choices.map(([key,,options])=>[key,options[Math.floor(Math.random()*options.length)][0]])) as AvatarConfig);
-  const reset=()=>setConfig(defaults);
-  return <>
-    <div className="avatar-preview-wrap"><AvatarPreview config={config}/><span>PRATINJAU 3D · BERUBAH LANGSUNG</span></div>
-    <div className="avatar-custom-actions"><button type="button" onClick={randomize}>🎲 Acak</button><button type="button" onClick={reset}>↺ Atur ulang</button></div>
-    <div className="avatar-custom-grid">{choices.map(([name,label,options])=><div className="avatar-custom-field" key={name}><label htmlFor={name}>{label}</label><select id={name} name={name} value={config[name]} onChange={e=>setConfig(current=>({...current,[name]:e.target.value}))}>{options.map(([value,text])=><option key={value} value={value}>{text}</option>)}</select></div>)}</div>
-  </>;
-}
+import {useEffect,useRef,useState} from "react";import * as THREE from "three";
+import {buildAvatarModel,DEFAULT_AVATAR_CONFIG,type AvatarConfig} from "./avatar-model";
+const groups={
+ genderStyle:{label:"Gaya karakter",items:[["masculine","🧑","Maskulin"],["feminine","👧","Feminin"]]},
+ hairStyle:{label:"Model rambut",items:[["short","✂️","Pendek"],["curly","🌀","Keriting"],["long","💇","Panjang"],["spiky","⚡","Runcing"],["bob","🌸","Bob"],["ponytail","🎀","Kuncir"],["bun","🍡","Sanggul"]]},
+ outfitStyle:{label:"Model pakaian",items:[["tee","👕","Kaos"],["hoodie","🧥","Hoodie"],["jacket","🥼","Jaket"],["overalls","👖","Overall"]]},
+ accessory:{label:"Topi & aksesori",items:[["none","🙂","Tanpa"],["cap","🧢","Topi"],["beanie","🎿","Kupluk"],["headphones","🎧","Headphone"],["glasses","👓","Kacamata"],["bow","🎀","Pita"],["crown","👑","Mahkota"],["comet","☄️","Komet"],["leaf","🍃","Daun"],["star","⭐","Bintang"]]}
+} as const;
+const colors={
+ skinColor:{label:"Warna kulit",items:[["#f5c49e","Madu"],["#e8ae83","Hangat"],["#c9875d","Sawo matang"],["#75452f","Cokelat"]]},
+ hairColor:{label:"Warna rambut",items:[["#49352e","Cokelat"],["#211b25","Hitam"],["#b87942","Karamel"],["#d9d4ca","Perak"],["#315b48","Hijau"],["#40365f","Ungu"]]},
+ eyeColor:{label:"Warna mata",items:[["#3b5273","Biru"],["#2f795e","Hijau"],["#553b86","Ungu"],["#6b4939","Cokelat"]]},
+ shirtColor:{label:"Warna atasan",items:[["#ff875f","Jingga"],["#4f9cff","Biru"],["#39bd83","Hijau"],["#a27aff","Ungu"],["#f05f9b","Merah muda"],["#ffd45c","Kuning"],["#ffffff","Putih"],["#344b70","Navy"]]},
+ pantsColor:{label:"Warna bawahan",items:[["#344b70","Navy"],["#4c5d7d","Biru abu"],["#684b83","Ungu"],["#34745f","Hijau"],["#e58b52","Tanah"],["#343b4a","Arang"]]},
+ shoeColor:{label:"Warna sepatu",items:[["#f7f8ff","Putih"],["#ffd45c","Kuning"],["#ff875f","Jingga"],["#344b70","Navy"],["#343b4a","Hitam"]]},
+ accessoryColor:{label:"Warna aksesori",items:[["#ffd45c","Emas"],["#ff7e9f","Merah muda"],["#4f9cff","Biru"],["#39bd83","Hijau"],["#ffffff","Putih"],["#a27aff","Ungu"]]}
+} as const;
+type GroupKey=keyof typeof groups;type ColorKey=keyof typeof colors;
+function Preview({config}:{config:AvatarConfig}){const host=useRef<HTMLDivElement>(null),sig=JSON.stringify(config);useEffect(()=>{const el=host.current;if(!el)return;let renderer:THREE.WebGLRenderer;try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:"low-power"});}catch{el.textContent="Pratinjau 3D tidak tersedia. Pilihan tetap dapat disimpan.";return;}renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.setSize(el.clientWidth||260,el.clientHeight||260);renderer.outputColorSpace=THREE.SRGBColorSpace;el.replaceChildren(renderer.domElement);const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(32,(el.clientWidth||260)/(el.clientHeight||260),.1,30);camera.position.set(0,2.1,7.4);camera.lookAt(0,1.25,0);scene.add(new THREE.HemisphereLight("#fff","#607c9b",2));const light=new THREE.DirectionalLight("#fff0d5",2.2);light.position.set(-3,5,5);scene.add(light);const avatar=buildAvatarModel(config);scene.add(avatar);const platform=new THREE.Mesh(new THREE.CylinderGeometry(1.25,1.35,.18,40),new THREE.MeshStandardMaterial({color:"#8bd9c0"}));platform.position.y=-.08;scene.add(platform);let raf=0,alive=true;const observer=new ResizeObserver(()=>{if(!el.clientWidth||!el.clientHeight)return;camera.aspect=el.clientWidth/el.clientHeight;camera.updateProjectionMatrix();renderer.setSize(el.clientWidth,el.clientHeight);});observer.observe(el);const animate=()=>{if(!alive)return;raf=requestAnimationFrame(animate);avatar.rotation.y=Math.sin(performance.now()*.00045)*.16;renderer.render(scene,camera);};animate();return()=>{alive=false;cancelAnimationFrame(raf);observer.disconnect();scene.traverse(o=>{if(o instanceof THREE.Mesh){o.geometry.dispose();const ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach(m=>m.dispose());}});renderer.dispose();renderer.domElement.remove();};},[sig]);return <div className="avatar-preview-3d" ref={host} role="img" aria-label="Pratinjau karakter 3D"/>;}
+export default function AvatarCustomizer({initialConfig}:{initialConfig:AvatarConfig}){const [config,setConfig]=useState<AvatarConfig>({...DEFAULT_AVATAR_CONFIG,...initialConfig});const update=(key:keyof AvatarConfig,value:string)=>setConfig(c=>({...c,[key]:value}));const randomize=()=>{const next={...config};(Object.keys(groups) as GroupKey[]).forEach(k=>{const items=groups[k].items;next[k]=items[Math.floor(Math.random()*items.length)][0] as never;});(Object.keys(colors) as ColorKey[]).forEach(k=>{const items=colors[k].items;next[k]=items[Math.floor(Math.random()*items.length)][0] as never;});setConfig(next);};return <div className="avatar-studio">{Object.entries(config).map(([k,v])=><input key={k} type="hidden" name={k} value={v}/>)}<div className="avatar-preview-wrap"><Preview config={config}/><span>PRATINJAU 3D · LANGSUNG</span></div><div className="avatar-studio-actions"><button type="button" onClick={randomize}>🎲 Acak gaya</button><button type="button" onClick={()=>setConfig({...DEFAULT_AVATAR_CONFIG})}>↺ Mulai ulang</button></div><p className="avatar-studio-hint">Pilih gambar atau warna. Semua gaya bebas dipadukan.</p>{(Object.keys(groups) as GroupKey[]).map(k=><section className="avatar-choice-section" key={k}><h3>{groups[k].label}</h3><div className="avatar-choice-cards">{groups[k].items.map(([v,ico,label])=><button type="button" key={v} className={config[k]===v?"avatar-choice-card selected":"avatar-choice-card"} aria-pressed={config[k]===v} onClick={()=>update(k,v)}><span className="avatar-choice-icon">{ico}</span><span>{label}</span></button>)}</div></section>)}{(Object.keys(colors) as ColorKey[]).map(k=><section className="avatar-choice-section" key={k}><h3>{colors[k].label}</h3><div className="avatar-color-options">{colors[k].items.map(([v,label])=><button type="button" key={v} className={config[k]===v?"avatar-color-choice selected":"avatar-color-choice"} aria-label={label} aria-pressed={config[k]===v} onClick={()=>update(k,v)}><span style={{backgroundColor:v}}/><small>{label}</small></button>)}</div></section>)}</div>}

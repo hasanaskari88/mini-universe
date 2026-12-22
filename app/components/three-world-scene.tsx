@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
+import { buildAvatarModel, DEFAULT_AVATAR_CONFIG, type AvatarConfig } from "./avatar-model";
 
-export type AvatarConfig = { skinColor:string; hairStyle:string; hairColor:string; eyeColor:string; shirtColor:string; pantsColor:string; shoeColor:string; accessory:string };
 type LoungePlayer = { display_name: string; avatar_key: string; avatar_config?: AvatarConfig };
 
 export default function ThreeWorldScene({ players = [], localAvatarKey = "explorer-01", localAvatarConfig, onEnter }: { players?: LoungePlayer[]; localAvatarKey?: string; localAvatarConfig?: AvatarConfig; onEnter?: () => void }) {
@@ -125,74 +125,13 @@ export default function ThreeWorldScene({ players = [], localAvatarKey = "explor
       "star-04": { shirt: "#a27aff", hair: "#40365f", accent: "#ffe16b", style: "star" },
     };
     const makeExplorer = (key: string, index: number, config?: AvatarConfig) => {
-      const palette = avatarColors[key] || avatarColors["explorer-01"];
-      const avatar = new THREE.Group();
-      const skin = mat(config?.skinColor ?? "#f5c49e"), shirt = mat(config?.shirtColor ?? palette.shirt, 0.62);
-      const trim = mat(palette.accent, 0.48), hairMat = mat(config?.hairColor ?? palette.hair);
-      const pants = mat(config?.pantsColor ?? "#344b70"), shoe = mat(config?.shoeColor ?? "#f7f8ff", 0.5);
-      const eyeMaterial = mat(config?.eyeColor ?? "#3b5273");
-      const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.39, 0.55, 5, 10), shirt);
-      torso.position.y = 1.04; torso.scale.set(1, 1.02, 0.72); avatar.add(torso);
-      const collar = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.055, 7, 16), trim);
-      collar.rotation.x = Math.PI / 2; collar.position.set(0, 1.43, 0.02); avatar.add(collar);
-      const head = new THREE.Mesh(new THREE.SphereGeometry(0.39, 20, 16), skin);
-      head.position.y = 1.78; avatar.add(head);
-      const hairGeometry = config?.hairStyle === "spiky" ? new THREE.ConeGeometry(0.43, 0.72, 8) : new THREE.SphereGeometry(0.405, 18, 12);
-      const hair = new THREE.Mesh(hairGeometry, hairMat);
-      hair.scale.set(1.02, config?.hairStyle === "spiky" ? 0.85 : config?.hairStyle === "curly" ? 0.68 : 0.5, 1.02);
-      hair.position.set(0, config?.hairStyle === "spiky" ? 2.18 : 2.04, -0.015); avatar.add(hair);
-      if (config?.hairStyle === "long") { const backHair = new THREE.Mesh(new THREE.CapsuleGeometry(0.16,0.42,4,8),hairMat); backHair.position.set(0,1.72,-0.28); avatar.add(backHair); }
-      if (config?.hairStyle === "curly") for (const x of [-0.24,0,0.24]) { const curl=new THREE.Mesh(new THREE.SphereGeometry(0.16,10,8),hairMat); curl.position.set(x,2.12,0.02); avatar.add(curl); }
-      for (const x of [-0.145, 0.145]) {
-        const eye = new THREE.Mesh(new THREE.SphereGeometry(0.045, 10, 8), eyeMaterial);
-        eye.position.set(x, 1.81, 0.355); avatar.add(eye);
-        const brow = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.025, 0.035), hairMat);
-        brow.position.set(x, 1.91, 0.35); avatar.add(brow);
-      }
-      const nose = new THREE.Mesh(new THREE.SphereGeometry(0.055, 10, 8), skin);
-      nose.position.set(0, 1.72, 0.38); avatar.add(nose);
-      const smile = new THREE.Mesh(new THREE.TorusGeometry(0.09, 0.018, 6, 14, Math.PI), dark);
-      smile.position.set(0, 1.67, 0.36); smile.rotation.z = Math.PI; avatar.add(smile);
-      const accessory = config?.accessory ?? palette.style;
-      if (accessory === "cap") {
-        const cap = new THREE.Mesh(new THREE.SphereGeometry(0.43, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2), trim);
-        cap.position.set(0, 2.08, 0); avatar.add(cap);
-        const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.38, 0.07, 20), trim);
-        brim.scale.set(1, 1, 0.65); brim.position.set(0, 2.04, 0.12); avatar.add(brim);
-      } else if (accessory === "comet") {
-        const orbit = new THREE.Mesh(new THREE.TorusGeometry(0.48, 0.045, 7, 24), trim);
-        orbit.position.y = 2.0; orbit.rotation.x = 0.45; avatar.add(orbit);
-        const star = new THREE.Mesh(new THREE.SphereGeometry(0.13, 12, 10), trim);
-        star.position.set(0.42, 2.22, 0); avatar.add(star);
-      } else if (accessory === "leaf") {
-        const leaf = new THREE.Mesh(new THREE.SphereGeometry(0.2, 12, 10), trim);
-        leaf.scale.set(0.55, 1.5, 0.35); leaf.position.set(0.2, 2.25, 0); leaf.rotation.z = -0.55; avatar.add(leaf);
-      } else if (accessory === "star") {
-        const star = new THREE.Mesh(new THREE.IcosahedronGeometry(0.22, 0), trim);
-        star.position.set(0, 2.35, 0); avatar.add(star);
-      }
-      const arms: THREE.Group[] = [];
-      const legs: THREE.Group[] = [];
-      for (const side of [-1, 1]) {
-        const arm = new THREE.Group();
-        arm.position.set(side * 0.38, 1.32, 0);
-        const sleeve = new THREE.Mesh(new THREE.CapsuleGeometry(0.14, 0.43, 4, 8), shirt);
-        sleeve.rotation.z = side * -0.2; sleeve.position.y = -0.22; arm.add(sleeve);
-        const hand = new THREE.Mesh(new THREE.SphereGeometry(0.14, 12, 10), skin);
-        hand.position.set(side * 0.035, -0.52, 0.02); arm.add(hand);
-        avatar.add(arm); arms.push(arm);
-        const leg = new THREE.Group();
-        leg.position.set(side * 0.19, 0.48, 0);
-        const trouser = new THREE.Mesh(new THREE.CapsuleGeometry(0.145, 0.42, 4, 8), pants);
-        trouser.position.y = -0.19; leg.add(trouser);
-        const foot = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.14, 0.42), shoe);
-        foot.position.set(0, -0.48, 0.09); leg.add(foot);
-        avatar.add(leg); legs.push(leg);
-      }
-      avatar.userData.bobOffset = index * 0.7;
-      avatar.userData.arms = arms;
-      avatar.userData.legs = legs;
-      return avatar;
+      const presets: Record<string, Partial<AvatarConfig>> = {
+        "explorer-01": { shirtColor:"#ff875f", hairColor:"#49352e", accessory:"cap", accessoryColor:"#ffd45c" },
+        "comet-02": { shirtColor:"#4f9cff", hairColor:"#49352e", accessory:"comet", accessoryColor:"#b7e7ff" },
+        "leaf-03": { shirtColor:"#39bd83", hairColor:"#315b48", accessory:"leaf", accessoryColor:"#a8f06b" },
+        "star-04": { shirtColor:"#a27aff", hairColor:"#40365f", accessory:"star", accessoryColor:"#ffe16b" },
+      };
+      return buildAvatarModel({ ...DEFAULT_AVATAR_CONFIG, ...presets[key], ...config }, index);
     };
     function syncLoungeAvatars() {
       const current = playersRef.current;
