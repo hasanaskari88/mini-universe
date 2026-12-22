@@ -128,3 +128,6 @@ Detail bukti dan urutan batch: [PRODUCT_AUDIT_2026-12-22](PRODUCT_AUDIT_2026-12-
 - [x] Thumbnail lokal berbasis SVG memakai warna/jenis avatar yang sama; scene 3D tetap menggunakan builder bersama.
 - [ ] Build/typecheck dan inspeksi browser belum dilakukan; belum Production.
 - [ ] Periksa clipping rambut/aksesori dari depan, samping, belakang serta kecocokan preview, Lounge, roster, desktop, dan ponsel.
+
+## Temuan tambahan untuk target room 15 — 22 Desember 2026
+- [ ] `app/components/three-world-scene.tsx` saat ini hanya merender `current.slice(0, 12)` avatar remote. Jika kapasitas room menjadi 15, sebagian roster tidak akan tampak di scene 3D (di luar avatar lokal). Batch 3A harus menyesuaikan batas render, formasi melingkar, jarak kamera, dan performa sekaligus; jangan hanya menaikkan kapasitas server.
