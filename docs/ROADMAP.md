@@ -2,22 +2,26 @@
 
 Diperbarui: 22 Desember 2026.
 
-## Fokus aktif
-- [x] Lounge fullscreen 3D dengan Presence pemain online.
-- [x] Grisan Circuit solo: kart, rival AI lokal, lima soal server, BOOST, pause, finish, ledger.
-- [x] Database room dan membership dengan RLS.
-- [x] Kode undangan, create/join/list/current, roster, ready/unready, leave, transfer host.
-- [x] Private Realtime channel untuk sinyal perubahan roster.
-- [ ] Uji dua akun nyata: join/ready/leave dan private channel.
-- [ ] Validasi CI/Production batch lobby.
-- [ ] Uji visual desktop/ponsel.
+## Fokus aktif — stabilisasi Grisan Circuit
+- [x] Lounge fullscreen 3D dengan Presence.
+- [x] Grisan Circuit solo: kart, lima soal server, BOOST, pause, finish, ledger.
+- [x] Audio sintetis dengan tombol efek dan musik terpisah.
+- [x] Tombol BOOST manual untuk membuka soal selama balapan.
+- [x] AI tanpa teleport, menghindari rintangan, dan menerima penalti tabrakan.
+- [x] Pemisahan lapisan HUD, audio, BOOST, dan kontrol arah.
+- [ ] Uji end-to-end desktop/ponsel termasuk AI, BOOST, audio, HUD, dan performa WebGL.
 
-## Tahap multiplayer berikutnya
-1. Tambahkan status start room dan countdown server.
-2. Hubungkan room_id ke attempt server masing-masing pemain.
-3. Sinkronkan event/posisi kart via Broadcast dengan frekuensi terbatas.
-4. Tangani reconnect, host keluar, pemain terlambat, dan room kedaluwarsa.
-5. Uji beban 20–100 pemain sebelum menyatakan kapasitas.
+## Multiplayer — tahap berikutnya setelah solo stabil
+1. Host memulai room setelah anggota siap; server menetapkan countdown/start timestamp.
+2. Satu race session dan attempt pribadi per pemain.
+3. Supabase Realtime Broadcast untuk snapshot posisi/lajur terbatas (target awal 10–15 update/detik); Presence hanya untuk roster.
+4. Ranking berdasarkan lap/checkpoint/progress, bukan posisi layar.
+5. Reconnect/grace period; pemain putus digantikan AI setelah batas waktu.
+6. Uji dua akun/perangkat dan beban bertahap sampai target 20–100 pemain total.
 
-## Batas
-Room/ready belum berarti multiplayer race; rival masih AI lokal. Tidak ada update posisi per frame ke PostgreSQL. CBT read-only belum terintegrasi. Selesaikan dan uji satu tahap sebelum memperluas fitur.
+## Batas arsitektur
+- Room, kode, roster, ready/unready, dan private room topic belum berarti multiplayer race.
+- Broadcast posisi adalah sinkronisasi visual awal, bukan fisika server-authoritative/anti-cheat penuh.
+- Tidak menulis posisi kart per frame ke PostgreSQL.
+- Evaluasi Node/Colyseus hanya bila pengukuran membuktikan Broadcast tidak cukup.
+- CBT sumber tetap read-only dan belum terintegrasi.

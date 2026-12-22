@@ -22,3 +22,8 @@ Diperbarui: 22 Desember 2026.
 Room expired setelah 60 menit; cleanup berjalan saat list/current/create dipanggil, belum memakai cron. Daftar room tidak polling otomatis. Broadcast hanya sinyal refresh; roster diambil ulang dari Edge Function. Private channel belum diuji lintas dua akun browser.
 
 - [ ] Uji tombol Efek ON/OFF dan Musik ON/OFF di browser desktop dan ponsel; pastikan preferensi tersimpan, musik berhenti saat pause/kuis/finish, dan tidak ada audio otomatis sebelum interaksi pemain.
+
+- [ ] Uji tombol BOOST manual: soal terbuka, simulasi pause, charge bertambah hanya sesuai hasil server, lalu balapan berlanjut.
+- [ ] Uji AI menghindar, penalti tabrakan, dan tidak teleport/menjauh secara tidak wajar.
+- [ ] Uji HUD/audio/BOOST/kontrol di desktop dan ponsel.
+- [ ] Room belum menjadi balapan online: countdown, kart Broadcast, reconnect, dan hasil race belum tersedia.

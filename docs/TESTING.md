@@ -2,29 +2,31 @@
 
 Diperbarui: 22 Desember 2026.
 
-## Status
-Baseline Grisan Circuit telah lulus TypeScript check dan production build pada run #322. Migration room telah diterapkan; tabel/RLS/grants/RPC diperiksa. Uji browser dua akun belum dilakukan.
+## Bukti build terakhir
+- Commit audio `eb17d98799a54fb5c7d218739c4a0180f9340d26`: Vercel Production READY.
+- GitHub Actions run #324 / `50949438126`: TypeScript check dan production build SUCCESS.
+- Build bukan pengganti uji browser visual, audio, dan gameplay. Batch gameplay revision ini belum diuji browser.
+
+## Gameplay solo
+- [ ] Desktop/ponsel: mulai, pindah lajur, pause/resume, finish, coba lagi.
+- [ ] BOOST manual membuka soal dan menghentikan simulasi.
+- [ ] Jawaban benar menambah charge; salah tidak menambah charge.
+- [ ] Lima gerbang kuis dan attempt lima ronde tetap benar.
+- [ ] AI menghindari rintangan, menerima penalti tabrakan, dan tidak teleport.
+- [ ] Efek dan musik dapat dimatikan terpisah; preferensi tersimpan.
+- [ ] Musik berhenti saat pause, kuis, game over, finish, dan keluar.
+- [ ] HUD/audio/BOOST/kontrol tidak bertumpuk di desktop dan ponsel.
+- [ ] WebGL dan frame rate diuji pada ponsel kelas menengah.
 
 ## Lobby dan keamanan
-- [x] Migration membuat `racing_rooms` dan `racing_room_players`.
-- [x] RLS aktif dan akses langsung room ditolak.
-- [x] Membership SELECT hanya milik akun sendiri.
-- [x] RPC join mengunci baris room; EXECUTE hanya service_role.
-- [x] Policy Realtime memeriksa membership.
-- [ ] Uji dua akun: create, join kode, roster, ready/unready, host keluar dan host berpindah.
-- [ ] Uji akun bukan anggota tidak dapat subscribe private room channel.
-- [ ] Verifikasi pengaturan Realtime Allow public access di Dashboard.
+- [x] Tabel room/membership, RLS, RPC join row-lock, dan Edge Function lobby tersedia.
+- [ ] Uji dua akun: create, join, roster, ready/unready, host transfer.
+- [ ] Verifikasi private channel anggota dan penolakan non-anggota.
+- [ ] Verifikasi Realtime Allow public access nonaktif.
 
-## Gameplay
-- [ ] Uji desktop/ponsel: start, pindah lajur, collision, koin, lima kuis, pause/resume, BOOST, finish, hasil, poin.
-- [ ] Pastikan room tidak mengubah alur Racing solo.
-- [ ] Uji WebGL dan frame rate pada ponsel.
-
-## Multiplayer lanjutan
-- [ ] Countdown start serentak dari server.
-- [ ] Satu attempt server per pemain dan satu room race session.
-- [ ] Broadcast posisi/event terbatas; bukan update database per frame.
-- [ ] Disconnect/reconnect, host disconnect, dan room expiry.
-- [ ] Load test 20–100 pemain lintas beberapa room.
-
-Catat commit SHA, browser/perangkat, langkah, hasil aktual, dan bukti error tanpa data sensitif.
+## Multiplayer race — belum tersedia
+- [ ] Countdown serentak dan race session.
+- [ ] Attempt pribadi per pemain.
+- [ ] Broadcast snapshot kart terbatas tanpa write per frame ke database.
+- [ ] Ranking progress, reconnect, dan host disconnect.
+- [ ] Load test sampai target 20–100 pemain total.

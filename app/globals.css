@@ -537,3 +537,25 @@ html:has(.buto-playing),body:has(.buto-playing){height:100%;overflow:hidden}
   .race-audio-controls { top: 9px; right: 9px; gap: 6px; }
   .race-audio-toggle { min-height: 35px; padding: 7px 9px; font-size: .68rem; }
 }
+
+
+/* Grisan Circuit gameplay pass: separate HUD/audio/boost layers and fair AI feedback. */
+.buto-playing .buto-hud { width:calc(100% - 190px); right:auto; grid-template-columns:repeat(5,minmax(0,1fr)); }
+.buto-playing .race-audio-controls { top:12px; right:12px; }
+.buto-playing .race-audio-toggle { min-height:42px; padding:9px 13px; font-size:.74rem; }
+.buto-boost-button {
+  position:absolute; z-index:16; left:16px; bottom:16px; display:inline-flex; align-items:center; gap:9px;
+  min-height:52px; padding:9px 16px; border:2px solid #fff7c2; border-radius:16px;
+  color:#49320b; background:linear-gradient(135deg,#ffe36a,#ffad35);
+  box-shadow:0 5px 0 #d98522,0 8px 22px #1c2e2240; font:inherit; font-weight:1000; cursor:pointer;
+}
+.buto-boost-button small { font-size:.62rem; letter-spacing:.06em; }
+.buto-boost-button:disabled { opacity:.55; cursor:not-allowed; }
+.buto-boost-button:focus-visible,.buto-playing .race-audio-toggle:focus-visible { outline:3px solid #fff; outline-offset:3px; }
+@media(max-width:650px) {
+  .buto-playing .buto-hud { width:calc(100% - 16px); right:8px; }
+  .buto-playing .race-audio-controls { top:112px; right:9px; }
+  .buto-playing .race-audio-toggle { min-height:36px; padding:7px 10px; font-size:.66rem; }
+  .buto-boost-button { left:10px; bottom:10px; min-height:46px; padding:8px 11px; border-radius:13px; font-size:.8rem; }
+  .buto-boost-button small { font-size:.56rem; }
+}

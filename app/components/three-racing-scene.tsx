@@ -104,8 +104,8 @@ export default function ThreeRacingScene({
     const player = makeKart(blue, yellow);
     player.position.set(0, 0, .8); scene.add(player);
     const rivals = [
-      { root: makeKart(red, material("#fff0e6")), z: -10, lane: 0, speed: 20.5, target: 0 },
-      { root: makeKart(green, material("#e9ffb8")), z: -23, lane: 2, speed: 16.5, target: 2 },
+      { root: makeKart(red, material("#fff0e6")), z: -10, lane: 0, targetLane: 0, lives: 3, stunUntil: 0, eliminated: false, pace: -0.35 },
+      { root: makeKart(green, material("#e9ffb8")), z: -23, lane: 2, targetLane: 2, lives: 3, stunUntil: 0, eliminated: false, pace: 0.3 },
     ];
     rivals.forEach(r => { r.root.scale.setScalar(.86); r.root.position.z = r.z; scene.add(r.root); });
 
@@ -121,7 +121,7 @@ export default function ThreeRacingScene({
       }
     }
 
-    const obstacles: { mesh: THREE.Group; lane: number; hit: boolean }[] = [];
+    const obstacles: { mesh: THREE.Group; lane: number; hit: boolean; rivalHits: Set<number> }[] = [];
     for (let i = 0; i < 9; i++) {
       const group = new THREE.Group();
       const block = new THREE.Mesh(new THREE.DodecahedronGeometry(.72, 0), material(i % 2 ? "#e77b52" : "#8994a1"));
@@ -130,7 +130,7 @@ export default function ThreeRacingScene({
       glow.rotation.x = Math.PI / 2; glow.position.y = .12; group.add(glow);
       const laneIndex = (i * 2 + 1) % 3;
       group.position.set((laneIndex - 1) * 4.5, -.12, -27 - i * 25);
-      scene.add(group); obstacles.push({ mesh: group, lane: laneIndex, hit: false });
+      scene.add(group); obstacles.push({ mesh: group, lane: laneIndex, hit: false, rivalHits: new Set<number>() });
     }
 
     const coins: THREE.Mesh[] = [];
@@ -197,7 +197,7 @@ export default function ThreeRacingScene({
           if (item.mesh.position.z > 5) {
             item.mesh.position.z -= 225;
             item.lane = (item.lane + 1 + Math.floor(elapsed) % 2) % 3;
-            item.mesh.position.x = laneX(item.lane); item.hit = false;
+            item.mesh.position.x = laneX(item.lane); item.hit = false; item.rivalHits.clear();
           }
         });
         coins.forEach(coin => {
@@ -214,12 +214,41 @@ export default function ThreeRacingScene({
           if (gate.fired && gate.group.position.z > 20) gate.group.visible = false;
         });
         rivals.forEach((rival, index) => {
-          rival.root.position.z += dt * (speed - rival.speed);
-          if (rival.root.position.z > 5) {
-            rival.root.position.z = -95 - index * 18;
-            rival.lane = (rival.lane + 1 + index) % 3;
+          if (rival.eliminated) return;
+          const danger = obstacles.find(item => {
+            const gap = item.mesh.position.z - rival.root.position.z;
+            return item.lane === rival.lane && gap > -13 && gap < -1;
+          });
+          if (danger) {
+            const safeLanes = [0, 1, 2].filter(candidate => !obstacles.some(item => {
+              const gap = item.mesh.position.z - rival.root.position.z;
+              return item.lane === candidate && gap > -12 && gap < 5;
+            }));
+            if (safeLanes.length) {
+              rival.targetLane = safeLanes.reduce((best, candidate) =>
+                Math.abs(candidate - rival.lane) < Math.abs(best - rival.lane) ? candidate : best, safeLanes[0]);
+            }
+          } else {
+            rival.targetLane = rival.lane;
           }
-          rival.root.position.x = THREE.MathUtils.lerp(rival.root.position.x, laneX(rival.lane), dt * 2.5);
+          const rivalX = laneX(rival.targetLane);
+          rival.root.position.x = THREE.MathUtils.lerp(rival.root.position.x, rivalX, Math.min(1, dt * 3.2));
+          if (Math.abs(rival.root.position.x - rivalX) < .12) rival.lane = rival.targetLane;
+          obstacles.forEach(item => {
+            const gap = item.mesh.position.z - rival.root.position.z;
+            if (!item.rivalHits.has(index) && Math.abs(gap) < 1.65 && Math.abs(rival.root.position.x - laneX(item.lane)) < 1.55) {
+              item.rivalHits.add(index);
+              rival.lives -= 1;
+              rival.stunUntil = elapsed + 1.35;
+              rival.targetLane = (rival.lane + 1 + index) % 3;
+              if (rival.lives <= 0) { rival.eliminated = true; rival.root.visible = false; }
+            }
+          });
+          // Kecepatan AI mengikuti model pemain; koreksi posisi dibatasi agar tidak teleport atau kabur jauh.
+          const rubberBand = THREE.MathUtils.clamp(rival.root.position.z * .018, -1.15, 1.15);
+          const variation = Math.sin(elapsed * .55 + index * 2.1) * .35 + rival.pace;
+          const rivalSpeed = elapsed < rival.stunUntil ? 13.5 : Math.max(14, speed + rubberBand + variation);
+          rival.root.position.z += dt * (speed - rivalSpeed);
           rival.root.rotation.y = Math.sin(elapsed * 1.4 + index) * .035;
         });
         if (values.current.finishGate && !finishStarted) {

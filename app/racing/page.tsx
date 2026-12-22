@@ -128,6 +128,13 @@ export default function RacingPage() {
     if (!finished && !gameOver && !quizOpen) { audio.play("gate"); setQuizOpen(true); setPaused(true); }
   }, [audio, finished, gameOver, quizOpen]);
 
+  const openBoostQuestion = useCallback(() => {
+    if (!started || paused || finished || gameOver || escaped || quizOpen || !question || answered !== null || busy) return;
+    audio.play("gate");
+    setQuizOpen(true);
+    setPaused(true);
+  }, [audio, answered, busy, escaped, finished, gameOver, paused, question, quizOpen, started]);
+
   const finishRace = useCallback(() => {
     audio.play("finish");
     setFinishRun(false); setEscaped(true); setPaused(true);
@@ -179,14 +186,19 @@ export default function RacingPage() {
           </div>
         </div>
         {started && !quizOpen && !gameOver && !escaped && !paused ? (
-          <div className="runner-controls buto-controls">
-            <button onClick={() => setLane(value => Math.max(0, value - 1))} aria-label="Lajur kiri">←</button>
-            <button onClick={() => setLane(value => Math.min(2, value + 1))} aria-label="Lajur kanan">→</button>
-            <button onClick={() => setPaused(true)} aria-label="Jeda balapan">Ⅱ</button>
-          </div>
+          <>
+            <button className="buto-boost-button" onClick={openBoostQuestion} disabled={answered !== null || busy || finished} aria-label="Buka soal untuk mengisi BOOST">
+              ⚡ BOOST <small>JAWAB SOAL</small>
+            </button>
+            <div className="runner-controls buto-controls">
+              <button onClick={() => setLane(value => Math.max(0, value - 1))} aria-label="Lajur kiri">←</button>
+              <button onClick={() => setLane(value => Math.min(2, value + 1))} aria-label="Lajur kanan">→</button>
+              <button onClick={() => setPaused(true)} aria-label="Jeda balapan">Ⅱ</button>
+            </div>
+          </>
         ) : null}
         <div className="race-hud buto-hud">
-          <div className="race-stat"><small>SOAL</small><strong>{question ? question.round : 0}/5</strong></div>
+          <div className="race-stat"><small>RONDE</small><strong>{question ? question.round : 0}/5</strong></div>
           <div className="race-stat"><small>NYAWA</small><strong className="buto-hearts">{"❤️".repeat(lives)}{"🤍".repeat(3 - lives)}</strong></div>
           <div className="race-stat"><small>KOIN</small><strong>🪙 {coins}</strong></div>
           <div className="race-stat"><small>SKOR</small><strong>{distanceScore + coins * 10 + correct * 200}</strong></div>

@@ -40,3 +40,12 @@ Migration room telah diterapkan dan tabel/RLS/grants/RPC diperiksa. CI/Productio
 - Musik hanya berjalan setelah interaksi pemain memulai balapan, berhenti saat jeda/kuis, dan berhenti saat permainan selesai atau komponen ditinggalkan.
 - Audio mengikuti kebijakan autoplay browser; jika browser menangguhkan audio, pemain dapat mengaktifkannya lewat tombol audio.
 - Audio adalah lapisan presentasi lokal; tidak mengubah validasi soal, skor, attempt, atau komunikasi multiplayer.
+
+
+## Gameplay revision — BOOST manual, AI adil, dan HUD (22 Desember 2026)
+- Tombol **BOOST** membuka soal aktif dan menjeda lintasan; jawaban benar tetap menambah charge melalui Edge Function yang sama. Gerbang kuis otomatis tetap dipertahankan.
+- Rival AI tidak lagi teleport ke belakang. Kecepatan memakai baseline pemain dengan variasi kecil dan rubber-banding terbatas.
+- AI mendeteksi rintangan di depan, mencoba pindah ke lajur aman, dan kehilangan satu dari tiga kesempatan serta melambat jika gagal menghindar.
+- HUD, audio, tombol BOOST, dan kontrol arah dipisahkan agar tidak saling menutupi; tata letak ponsel disesuaikan.
+- Batas: ini tetap mode solo dengan AI lokal. Room/ready sudah ada, tetapi countdown serentak, sinkronisasi kart lintas perangkat, dan balapan online belum dibuat. Broadcast direncanakan sebagai transport awal, bukan fisika server-authoritative.
+- Tidak ada perubahan Edge Function soal, attempt, poin, ledger, database, atau CBT sumber.

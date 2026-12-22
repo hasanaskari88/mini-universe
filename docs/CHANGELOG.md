@@ -19,3 +19,10 @@
 - Menambahkan musik latar chiptune ringan yang dibuat melalui Web Audio API.
 - Kontrol efek dan musik terpisah; preferensi tersimpan di browser pemain.
 - Musik berhenti saat jeda/kuis dan saat balapan berakhir; tidak ada aset audio eksternal atau dependensi baru.
+
+
+## 22 Desember 2026 — Gameplay Grisan Circuit
+- Menambahkan tombol BOOST manual untuk membuka soal selama balapan.
+- Memperbaiki rival AI: tanpa teleport, menghindari rintangan, dan menerima penalti ketika gagal.
+- Memisahkan lapisan HUD/audio/BOOST/kontrol agar tidak saling bertumpuk.
+- Tetap memakai lima soal dan validasi server yang ada; tanpa perubahan database atau Edge Function.
