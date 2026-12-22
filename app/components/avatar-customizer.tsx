@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import type { AvatarConfig } from "./three-world-scene";
 
@@ -23,7 +23,7 @@ function AvatarPreview({config}:{config:AvatarConfig}) {
     if(!mount)return;
     let renderer:THREE.WebGLRenderer;
     try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:"low-power"});}
-    catch{return;}
+    catch{mount.textContent="Pratinjau 3D tidak tersedia di perangkat ini. Pilihan avatar tetap dapat disimpan.";return;}
     renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
     renderer.setSize(mount.clientWidth||240,mount.clientHeight||240);
     renderer.outputColorSpace=THREE.SRGBColorSpace;
