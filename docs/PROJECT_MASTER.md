@@ -566,3 +566,8 @@ Isi SQL keenam migration yang timestamp-nya berbeda telah dibandingkan dengan st
 - Batch 1 Avatar Studio: kode voxel, tab kategori, outfit utuh, tombol kembali Lounge, dan thumbnail SVG lokal sudah disiapkan pada branch audit. Belum CI/build/browser test dan belum deploy.
 - Source aplikasi main belum berubah; semua perubahan disimpan di branch `audit/comprehensive-2026-12-22` untuk rilis terkoordinasi.
 - Batch 2 Grisan Circuit dan Batch 3 stabilisasi/multiplayer/PIN tetap menunggu audit serta implementasi terpadu.
+
+### Verifikasi Batch 1
+- GitHub Actions #355 SUCCESS untuk TypeScript check dan production build pada branch audit.
+- Tidak ada deployment Vercel untuk branch audit; hasil list deployment adalah 0.
+- Uji browser/visual, save/reload, dua akun, aksesori multi-sudut, desktop/ponsel tetap pending.
