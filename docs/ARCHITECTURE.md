@@ -55,3 +55,14 @@ Target 20–100 pemain adalah sasaran uji, bukan kapasitas terverifikasi. CI bel
 - `app/components/avatar-customizer.tsx` menampilkan pratinjau Three.js langsung dan kontrol pilihan yang sama dengan konfigurasi tersimpan.
 - Perubahan lokal belum tersimpan sampai form server action dikirim. Tombol Acak/Atur ulang tidak mengubah database.
 - Pratinjau menggunakan renderer terpisah yang ringan; konfigurasi yang sama dipakai oleh renderer Lounge dan roster.
+
+
+## Audit menyeluruh — pembaruan 22 Desember 2026
+Alur produk tetap Login → Lounge/room → Grisan Circuit solo → lima soal → BOOST → finish/hasil → leaderboard. Room/ready bukan multiplayer race. Temuan audit dan batch: [PRODUCT_AUDIT_2026-12-22](PRODUCT_AUDIT_2026-12-22.md).
+
+- Avatar builder dipakai bersama, tetapi thumbnail DiceBear pada roster/header hanya membaca avatar_key dan tidak merepresentasikan avatar_config. Editor belum bertab; model belum voxel; outfit belum utuh.
+- Scene racing memakai obstacle periodik 25 unit dan gate 216 unit; jarak obstacle berikutnya setelah gate bervariasi 4–22 unit. Rancang segmen eksplisit gate → zona aman → obstacle.
+- HUD CSS berada di bawah overlay kuis yang menggelapkan layar; skor lokal berbeda dari reward server. BOOST timing dihitung dari attempt.updated_at, bukan waktu soal dibuka.
+- Attempt start belum membatasi satu active attempt per pemain; database live menunjukkan 8 active attempt pada satu akun.
+- Room snapshot fetch error saat ini mengosongkan room state; pertahankan snapshot terakhir pada error sementara.
+- Audit statis belum menjadi browser E2E. Perangkat, dua akun, Realtime isolation, dan gameplay masih harus diuji.

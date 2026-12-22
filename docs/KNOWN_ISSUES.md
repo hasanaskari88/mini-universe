@@ -74,3 +74,26 @@ Diperbarui: 22 Desember 2026.
 - [ ] Audit semua route, server actions, Edge Functions, migration, RLS/grants, dan CI sebelum patch.
 
 Detail: [PRODUCT_AUDIT_2026-12-22](PRODUCT_AUDIT_2026-12-22.md).
+
+
+## Audit kode dan Supabase menyeluruh — 22 Desember 2026
+- [P0] Default `game_profiles.avatar_config` di live DB tidak memuat genderStyle/outfitStyle/accessoryColor yang diwajibkan constraint; provisioning akun baru tidak mengirim avatar_config dan berisiko gagal.
+- [P0] Migration timestamp repository berbeda dengan versi live untuk enam migration; urutan lokal add_custom_player_avatar_config berada setelah expand_avatar_studio_options. Jangan db push sebelum rekonsiliasi.
+- [P0] Role authenticated masih memiliki privilege tabel TRUNCATE, TRIGGER, REFERENCES pada game_profiles. Cabut privilege berlebih dan regrant minimum.
+- [P1] 8 attempt aktif ditemukan pada satu akun; start membuat attempt baru tanpa menutup attempt lama dan tidak ada expiry.
+- [P1] Avatar masih dominan bulat/kapsul; opsi spiky memakai ConeGeometry; outfit belum mengubah seluruh tubuh; editor belum bertab; tombol kembali Lounge tidak eksplisit.
+- [P1] Thumbnail DiceBear di room/header/roster tidak menggunakan avatar_config, sehingga berbeda dari model 3D kustom.
+- [P1] Jarak obstacle terdekat setelah gate 2 sekitar 4 unit dan gate 5 sekitar 6 unit; pada speed 18 itu 0,22 dan 0,33 detik. Perlu segmen lintasan aman.
+- [P1] Nyawa hanya mengurangi angka; tidak ada respawn/checkpoint/protection yang memadai. Obstacle dan rival sama-sama mengurangi nyawa.
+- [P1] HUD ditutupi/digelapkan overlay shadow kartu kuis; label SKOR lokal berbeda dari poin akun server. BOOST meter tetap penuh setelah burst selesai.
+- [P1] Gain BOOST dihitung dari attempt.updated_at yang juga mencakup waktu perjalanan ke gerbang, bukan hanya waktu menjawab.
+- [P2] Refresh snapshot room yang gagal dianggap room hilang; pertahankan snapshot dan beri retry.
+- [P2] Admin belum memiliki tindakan nonaktifkan akun; bulk-create 100 akun dilakukan berurutan dan perlu diuji batas waktunya.
+- [P2] Demo /play masih memakai tiga soal hard-coded tanpa autentikasi/persistensi; putuskan redirect atau tandai sebagai demo.
+- [P2] Chat ephemeral tanpa moderasi/pelaporan; rate limit best-effort per instance.
+- [P2] Profile/leaderboard/admin memiliki query data yang belum seluruhnya dipaginasi; cukup untuk skala kecil, perlu ditinjau saat bertambah.
+- [P3] Tidak ada package-lock, automated tests, Deno check, migration test, atau browser E2E di CI; workflow hanya typecheck/build.
+- [P3] Supabase Issues: Leaked Password Protection nonaktif (warning), FK racing_rooms.host_player_id belum terindeks. Dua index unused saat ini tidak perlu dihapus sebelum ada bukti.
+- [ ] Setting Realtime Allow public access belum diverifikasi melalui dashboard dan uji dua akun.
+
+Detail bukti dan urutan batch: [PRODUCT_AUDIT_2026-12-22](PRODUCT_AUDIT_2026-12-22.md) dan [MIGRATION_RECONCILIATION_2026-12-22](MIGRATION_RECONCILIATION_2026-12-22.md).

@@ -64,3 +64,12 @@ Diperbarui: 22 Desember 2026.
 - [ ] Uji chat dua arah, nama pengirim tidak dapat dipalsukan, penolakan link/pesan panjang, dan ticker.
 - [ ] Pertimbangkan rate limit global/moderasi sebelum chat dipakai luas di sekolah.
 - [ ] Baru setelah lobby lolos uji dan Grisan Circuit solo stabil, desain countdown/race session.
+
+
+## Fokus audit dan batch perbaikan — 22 Desember 2026
+Fitur baru ditahan sampai temuan audit selesai diperbaiki. Urutan:
+1. **Batch 0 — database/migration:** cocokkan enam timestamp migration dengan live history, perbaiki default avatar_config, revoke privilege berlebih, tinjau index FK, uji provisioning akun baru.
+2. **Batch 1 — Avatar Studio:** model voxel, hapus spiky, outfit lengkap, tab, anchor aksesori, tombol kembali Lounge, samakan representasi avatar pada preview/room/roster.
+3. **Batch 2 — Grisan Circuit:** segmen gate dan obstacle aman, respawn/protection, definisi nyawa, skor sesi vs poin akun, BOOST timing/siklus, HUD kontras dan tidak tertutup overlay, attempt idempotent/expiry.
+4. **Batch 3 — stabilitas:** room refresh retry, admin provisioning, Realtime/chat, CI reproducibility, Deno check, browser E2E desktop/ponsel.
+Semua perubahan dikerjakan pada satu branch terkoordinasi dan dirilis setelah verifikasi. Tidak mengubah alur utama dan tidak menambahkan multiplayer race.

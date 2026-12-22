@@ -47,3 +47,13 @@ Migration 20261222041658_harden_room_lifecycle_and_server_broadcasts:
 - Policy INSERT untuk klien pada realtime.messages dihapus. Client tidak dapat mengirim payload Broadcast palsu; chat dikirim oleh Edge Function.
 - Tidak ada tabel pesan/chat. Broadcast chat memakai jalur HTTP Realtime dan isi chat tidak disimpan.
 - Cleanup room waiting kedaluwarsa dilakukan secara opportunistic saat action lobby; belum memakai cron.
+
+
+## Audit schema live — 22 Desember 2026
+- Live DB ACTIVE_HEALTHY; 3 game_profiles, 2 game_classes, 2 player_point_events, 15 racing_attempts (8 active, 5 failed, 2 completed), 1 room waiting dan 2 membership.
+- Tiga profil yang ada memiliki genderStyle/outfitStyle/accessoryColor, tetapi default kolom avatar_config masih tidak memuat ketiga field tersebut.
+- Constraint avatar_config mewajibkan ketiga field; admin-player-management bulk-create tidak menyertakan avatar_config. Perbaiki default sebelum provisioning akun baru.
+- Role authenticated masih memiliki privilege table TRUNCATE, TRIGGER, REFERENCES pada game_profiles. Revoke seluruh privilege yang tidak diperlukan lalu grant SELECT dan UPDATE kolom aman saja.
+- Enam versi migration file repository berbeda dari versi live; pemetaan dan langkah rekonsiliasi ada di MIGRATION_RECONCILIATION_2026-12-22.md. Jangan jalankan db push sebelum cocok.
+- RLS aktif pada tabel; racing_attempts tanpa policy adalah server-only dan hak akses hanya service_role. RPC sensitif terverifikasi hanya dapat dieksekusi service_role.
+- Index FK racing_rooms.host_player_id belum ada menurut Supabase Issues; tinjau penambahan index. Jangan menghapus index unused sebelum pengukuran.

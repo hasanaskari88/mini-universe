@@ -34,3 +34,13 @@ Service-role key tidak boleh berada di browser/NEXT_PUBLIC atau repository. Jang
 - Server menentukan displayName berdasarkan profil, memeriksa membership room, menolak tautan, dan membatasi teks maksimal 120 karakter.
 - Chat tidak disimpan di PostgreSQL. Rate limit hanya best-effort per instance Edge Function dan bukan pengganti moderasi atau pelaporan.
 - Pastikan Realtime Allow public access nonaktif; private topic tidak boleh dapat diikuti secara publik.
+
+
+## Audit keamanan live — 22 Desember 2026
+- Empat Edge Functions aktif dan verify_jwt=true: admin-player-management v5, racing-game v9, racing-lobby v4, leaderboard v6.
+- RLS aktif pada tabel aplikasi yang diperiksa. racing_attempts tanpa policy adalah desain server-only; privilege anon/authenticated tidak ada. RPC sensitif hanya EXECUTE oleh service_role.
+- Effective privileges menunjukkan authenticated masih memiliki TRUNCATE, TRIGGER, REFERENCES pada game_profiles; cabut privilege berlebih dan regrant minimum pada migration forward-only.
+- Default avatar_config tidak memenuhi constraint terbaru dan dapat menghalangi provisioning akun baru melalui admin function.
+- Realtime SELECT policy membatasi anggota room; policy INSERT client tidak ada. Dashboard setting Allow public access belum diverifikasi.
+- Supabase Issues memberi warning Leaked Password Protection nonaktif. Tinjau aktivasi melalui Auth settings dengan mempertimbangkan format PIN numerik siswa.
+- Chat menolak link dan dibatasi 120 karakter, tetapi rate limit hanya best-effort per Edge Function instance; belum ada moderasi/pelaporan.

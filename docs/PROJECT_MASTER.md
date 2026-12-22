@@ -543,3 +543,7 @@ Arsitektur room diperketat sebelum melanjutkan ke fitur multiplayer:
 ## Pembaruan audit terpadu dan masukan pengguna — 22 Desember 2026
 
 Audit statis tahap awal menemukan ketidaksesuaian avatar, tab editor, jarak gerbang/rintangan, fungsi nyawa, dan label skor HUD dibanding reward ledger. Pengguna meminta tombol kembali ke Lounge, karakter kotak ala Roblox, outfit utuh, tab kategori, aksesori menyatu, ruang aman setelah kuis, nyawa yang memberi kesempatan pemulihan, serta HUD dengan kontras dan fungsi jelas. Temuan dan rancangan koreksi lengkap dicatat di [PRODUCT_AUDIT_2026-12-22](PRODUCT_AUDIT_2026-12-22.md). Audit seluruh server actions, migration/RLS, route, CI, dan pengujian browser masih terbuka; belum ada klaim E2E.
+
+
+## Audit menyeluruh kode dan database — 22 Desember 2026
+Audit statis repository dan live Supabase tahap menyeluruh selesai. Prioritas pertama adalah rekonsiliasi timestamp migration, perbaikan default avatar_config untuk provisioning akun baru, dan pencabutan privilege tabel game_profiles yang berlebih. Temuan berikutnya meliputi avatar voxel/outfit/tab/navigation, obstacle spacing per gerbang, respawn/nyawa, HUD dan skor/BOOST, attempt aktif yang menumpuk, serta room refresh. Tidak ada perubahan runtime pada tahap audit. Urutan batch resmi ada di [PRODUCT_AUDIT_2026-12-22](PRODUCT_AUDIT_2026-12-22.md); pemetaan migration ada di [MIGRATION_RECONCILIATION_2026-12-22](MIGRATION_RECONCILIATION_2026-12-22.md). Alur produk utama tetap Login → Lounge/room → Grisan Circuit solo → lima soal → BOOST → finish/hasil → leaderboard.

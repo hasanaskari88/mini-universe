@@ -47,3 +47,10 @@
 - Mencatat temuan avatar voxel/outfit/tab/navigation, spacing gerbang-rintangan, nyawa, skor sesi vs poin ledger, dan HUD.
 - Tidak ada perubahan runtime atau gameplay pada pembaruan arsip ini.
 - Lihat [PRODUCT_AUDIT_2026-12-22](PRODUCT_AUDIT_2026-12-22.md).
+
+
+## 22 Desember 2026 — audit kode menyeluruh (tanpa perubahan runtime)
+- Audit diperluas ke repository, Edge Functions, migrations, CI, dan live Supabase.
+- Dicatat risiko default avatar_config, privilege game_profiles, migration timestamp drift, active racing attempts, avatar visual, obstacle spacing, nyawa, HUD, BOOST, skor, room refresh, dan admin.
+- Rencana batch 0–3 disusun sebelum implementasi. Tidak ada perubahan aplikasi/database pada tahap ini.
+- Detail: [Audit Terpadu](PRODUCT_AUDIT_2026-12-22.md) dan [Rekonsiliasi Migration](MIGRATION_RECONCILIATION_2026-12-22.md).

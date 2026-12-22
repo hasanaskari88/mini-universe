@@ -62,3 +62,15 @@ Room belum menjadi multiplayer race. Tidak ada penyimpanan chat. Pengujian dua a
 - Nyawa hanya mengurangi kesempatan dan game over pada nol; fail action tidak menulis reward. HUD skor sesi lokal berbeda dari poin server yang masuk ledger.
 - Tidak ada patch runtime pada commit arsip ini. Audit semua route, server actions/migrations/RLS/CI dan browser E2E masih perlu dilanjutkan.
 - Rincian: [PRODUCT_AUDIT_2026-12-22](PRODUCT_AUDIT_2026-12-22.md).
+
+
+## 22 Desember 2026 — audit menyeluruh repository dan Supabase
+- Audit statis diperluas ke seluruh route, komponen utama, server actions, Edge Functions, CSS, migrations, dokumentasi, CI, serta schema/privilege/RLS live Supabase.
+- Live DB: 3 profil lengkap avatar_config; 2 kelas; 2 point events; 15 attempts (8 active, 5 failed, 2 completed); 1 room waiting dan 2 membership.
+- Menemukan default avatar_config lama tidak memenuhi constraint terbaru; admin bulk-create tidak mengirim avatar_config sehingga akun baru berisiko gagal dibuat.
+- Menemukan privilege authenticated TRUNCATE/TRIGGER/REFERENCES pada game_profiles; perlu revoke dan regrant minimum.
+- Enam timestamp migration repository berbeda dari migration history live; urutan migration avatar lokal terbalik. Jangan db push sebelum rekonsiliasi.
+- Supabase Issues: Leaked Password Protection nonaktif; FK racing_rooms.host_player_id belum terindeks; RLS racing_attempts tanpa policy memang server-only.
+- Menemukan 8 attempt aktif pada satu akun karena start tidak membatasi attempt aktif dan tidak ada expiry.
+- Mengonfirmasi avatar, obstacle spacing, respawn/nyawa, HUD overlay, skor lokal vs poin server, BOOST timer, dan question timing perlu satu batch.
+- Tidak ada perubahan runtime, schema, Edge Function, atau deployment pada tahap audit. Rincian: PRODUCT_AUDIT_2026-12-22.md dan MIGRATION_RECONCILIATION_2026-12-22.md.

@@ -86,3 +86,41 @@ Diperbarui: 22 Desember 2026.
 - [ ] HUD ronde, nyawa, koin, skor sesi, poin akun, BOOST; kontras, ukuran, stacking dan posisi diuji desktop/ponsel.
 - [ ] Cocokkan skor sesi, reward server, player_point_events, profil dan leaderboard.
 - [ ] Uji pause/resume saat kuis, jawaban lambat, request error, retry, finish dan restart.
+
+
+## Audit terpadu — checklist tambahan 22 Desember 2026
+### Database dan akun
+- [ ] Cocokkan enam versi migration repository dengan schema_migrations live dan statements SQL; pastikan instalasi baru berjalan dalam urutan benar.
+- [ ] Migration baru memperbarui default avatar_config dan privilege game_profiles.
+- [ ] Verifikasi has_table_privilege anon/authenticated: tidak ada TRUNCATE/TRIGGER/REFERENCES yang tidak diperlukan; update hanya kolom aman.
+- [ ] Buat akun uji baru melalui admin bulk-create; pastikan profile insert berhasil dengan default lengkap; hapus/bersihkan akun uji setelah tes.
+- [ ] Uji satu attempt aktif per pemain dan expiry/cleanup; histori lama tidak terhapus.
+- [ ] Verifikasi RPC execute hanya service_role dan RLS tetap sesuai.
+
+### Avatar
+- [ ] Avatar berbentuk voxel/kotak konsisten; tidak ada rambut runcing/kerucut.
+- [ ] Semua outfit mengubah torso, lengan, bawahan, dan sepatu sesuai desain.
+- [ ] Tab kategori berfungsi tanpa scroll panjang; preview tetap terlihat.
+- [ ] Aksesori tidak mengambang/menembus pada tampak depan, samping, belakang.
+- [ ] Tombol Kembali ke Lounge dan Simpan terlihat jelas.
+- [ ] Preview, Lounge, room roster dan thumbnail memakai representasi yang konsisten.
+- [ ] Simpan, reload, logout/login, dua akun, desktop/ponsel.
+
+### Racing dan HUD
+- [ ] Semua lima gate diuji; obstacle berikutnya memiliki jarak aman berbasis waktu tempuh.
+- [ ] Saat soal terbuka, timer balapan berhenti; setelah lanjut, ada zona aman yang cukup.
+- [ ] Tabrakan mengurangi satu nyawa, memulihkan posisi, dan memberi invulnerability window; tidak ada hit beruntun.
+- [ ] Tiga nyawa habis menghasilkan game over; progres soal server tetap utuh.
+- [ ] Skor sesi dan poin akun tampil terpisah; cocokkan hasil, ledger, profil, leaderboard.
+- [ ] BOOST meter/durasi dapat dijelaskan dan diuji; waktu respons dihitung sejak soal benar-benar dibuka.
+- [ ] Retry jawaban final setelah timeout tidak menggandakan reward dan tetap memulihkan hasil.
+- [ ] HUD tetap terbaca saat kuis, audio, BOOST, kontrol dan safe-area mobile aktif.
+
+### Lounge, admin, dan CI
+- [ ] Refresh room gagal tidak mengeluarkan pemain dari state room; retry berhasil.
+- [ ] Dua akun menguji create/join/ready/leave/host transfer/chat dan isolasi Realtime.
+- [ ] Verifikasi Realtime Allow public access nonaktif.
+- [ ] Uji bulk-create 1, 20, dan 100 akun; cek batas waktu dan kegagalan parsial.
+- [ ] Uji edit nama, kelas, reset PIN, dan alur akun nonaktif bila ditambahkan.
+- [ ] Typecheck/build; Deno check Edge Functions; migration/RLS verification.
+- [ ] Uji browser alur Login → Lounge → Racing → lima soal → finish → leaderboard pada desktop dan ponsel.

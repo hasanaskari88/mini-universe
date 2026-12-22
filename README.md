@@ -29,3 +29,7 @@
 
 ## Dokumentasi
 [Audit Terpadu](docs/PRODUCT_AUDIT_2026-12-22.md) · [Avatar Studio](docs/AVATAR_STUDIO_2026-12-22.md) · [Arsip Induk](docs/PROJECT_MASTER.md) · [Audit Kode](docs/CODE_AUDIT_2026-12-22.md) · [Rekonsiliasi Status](docs/STATE_RECONCILIATION_2026-12-22.md) · [Arsitektur](docs/ARCHITECTURE.md) · [Database](docs/DATABASE.md) · [API](docs/API.md) · [Keamanan](docs/SECURITY.md) · [Grisan Circuit](docs/GRISAN_CIRCUIT.md) · [Roadmap](docs/ROADMAP.md) · [Pengujian](docs/TESTING.md) · [Deployment](docs/DEPLOYMENT.md) · [Log](docs/DEVELOPMENT_LOG.md) · [Keputusan](docs/DECISIONS.md)
+
+
+## Audit menyeluruh 22 Desember 2026
+Audit statis repository dan live Supabase menemukan risiko provisioning akun baru akibat default avatar_config lama, privilege tabel game_profiles yang berlebih, migration timestamp drift, attempt racing aktif yang menumpuk, serta masalah avatar, spacing obstacle, nyawa, HUD, BOOST, dan konsistensi skor. Tidak ada runtime code yang diubah pada tahap audit. Rincian dan urutan batch: [Audit Terpadu](docs/PRODUCT_AUDIT_2026-12-22.md) · [Rekonsiliasi Migration](docs/MIGRATION_RECONCILIATION_2026-12-22.md).
