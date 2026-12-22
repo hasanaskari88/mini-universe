@@ -68,7 +68,7 @@ Diperbarui: 22 Desember 2026.
 
 ## Fokus audit dan batch perbaikan — 22 Desember 2026
 Fitur baru ditahan sampai temuan audit selesai diperbaiki. Urutan:
-1. **Batch 0 — database/migration:** [x] 17 nama/versi migration repository cocok dengan history live; [x] default avatar_config lengkap; [x] privilege game_profiles minimum. [ ] Uji provisioning peserta baru dan edit profil via browser; tinjau index FK bila query plan/volume mendukung.
+1. **Batch 0 — database/migration:** [x] 18 nama/versi migration repository cocok dengan history live; [x] default avatar_config lengkap; [x] privilege game_profiles minimum. [ ] Uji provisioning peserta baru dan edit profil via browser; tinjau index FK bila query plan/volume mendukung.
 2. **Batch 1 — Avatar Studio:** [x] builder voxel bersama; [x] rambut spiky dihapus dari pilihan baru dan fallback data lama; [x] outfit badan/lengan/bawahan; [x] tab kategori; [x] tombol Kembali ke Lounge; [x] thumbnail SVG lokal. [ ] Build, browser, simpan/muat ulang, multi-angle, dua akun, desktop/ponsel.
 3. **Batch 2 — Grisan Circuit:** segmen gate dan obstacle aman, respawn/protection, definisi nyawa, skor sesi vs poin akun, BOOST timing/siklus, HUD kontras dan tidak tertutup overlay, attempt idempotent/expiry.
 4. **Batch 3 — stabilitas:** room refresh retry, admin provisioning, Realtime/chat, CI reproducibility, Deno check, browser E2E desktop/ponsel.
