@@ -64,3 +64,12 @@ Diperbarui: 22 Desember 2026.
 - [ ] Periksa semua model rambut/aksesori di desktop dan ponsel; pastikan tidak clipping.
 - [ ] Pastikan akun lama tetap tampil dengan preset fallback dan alur Grisan Circuit tidak berubah.
 - Catatan: migration dan kode sudah diterapkan; checklist ini belum diuji lewat browser nyata.
+
+
+## Pratinjau 3D Profil — pembaruan 22 Desember 2026
+- [ ] Buka Profil; pastikan karakter 3D tampil dan dapat berputar ringan.
+- [ ] Ubah setiap pilihan; pastikan preview berubah tanpa submit.
+- [ ] Acak dan Atur ulang tidak menyimpan otomatis; tombol Simpan menyimpan pilihan terakhir.
+- [ ] WebGL tidak tersedia: kontrol tetap bisa dipakai dan pesan fallback tampil.
+- [ ] Setelah simpan dan muat ulang, preview Profil dan avatar Lounge memakai konfigurasi tersimpan.
+- Catatan: kode preview sudah ditambahkan; semua butir masih menunggu uji browser nyata.
