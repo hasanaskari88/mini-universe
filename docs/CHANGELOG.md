@@ -13,3 +13,9 @@
 - Trigger database mengirim event roster pada private topic; chat diverifikasi server-side, ephemeral dan tidak disimpan.
 - Global Presence dihapus dari roster 3D room.
 - Balapan tetap solo; multiplayer race belum tersedia.
+
+## 22 Desember 2026 — visual karakter dan kart
+- Avatar profil kini mengendalikan model karakter 3D di lounge, bukan hanya gambar profil.
+- Empat avatar memiliki identitas visual/aksesori berbeda, dengan animasi idle dan gerak sederhana.
+- Kart dan pembalap diberi detail geometri membulat, visor, lampu, dan aksen tambahan.
+- Tidak menambah dependency, layanan eksternal, atau mengubah alur permainan.
