@@ -54,3 +54,13 @@
 - Dicatat risiko default avatar_config, privilege game_profiles, migration timestamp drift, active racing attempts, avatar visual, obstacle spacing, nyawa, HUD, BOOST, skor, room refresh, dan admin.
 - Rencana batch 0–3 disusun sebelum implementasi. Tidak ada perubahan aplikasi/database pada tahap ini.
 - Detail: [Audit Terpadu](PRODUCT_AUDIT_2026-12-22.md) dan [Rekonsiliasi Migration](MIGRATION_RECONCILIATION_2026-12-22.md).
+
+## 22 Desember 2026 — Batch 1 Avatar Studio voxel (branch audit, belum rilis)
+- Builder 3D bersama diubah menjadi karakter voxel/kotak untuk editor dan Lounge.
+- Rambut runcing dihapus dari pilihan baru; data lama dirender sebagai rambut pendek.
+- Outfit kini membedakan detail badan dan lengan; bawahan serta sepatu dibangun utuh.
+- Editor dibagi menjadi tab Karakter, Pakaian, Aksesori; preview tetap terlihat.
+- Tombol Kembali ke Lounge ditambahkan pada Profil.
+- Thumbnail SVG lokal dipakai pada header, kartu room, dan roster; menghindari request DiceBear.
+- Tidak mengubah alur gameplay, room, database, atau dependency.
+- Belum build/typecheck/browser test dan belum Production deploy.
