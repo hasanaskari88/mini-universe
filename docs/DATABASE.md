@@ -57,3 +57,10 @@ Migration 20261222041658_harden_room_lifecycle_and_server_broadcasts:
 - Enam versi migration file repository berbeda dari versi live; pemetaan dan langkah rekonsiliasi ada di MIGRATION_RECONCILIATION_2026-12-22.md. Jangan jalankan db push sebelum cocok.
 - RLS aktif pada tabel; racing_attempts tanpa policy adalah server-only dan hak akses hanya service_role. RPC sensitif terverifikasi hanya dapat dieksekusi service_role.
 - Index FK racing_rooms.host_player_id belum ada menurut Supabase Issues; tinjau penambahan index. Jangan menghapus index unused sebelum pengukuran.
+
+## Batch 0 — hasil rekonsiliasi dan penguatan profil (22 Desember 2026)
+- Repository migration dipulihkan agar 17 nama file dan versinya mengikuti migration history Supabase live. Lihat `MIGRATION_RECONCILIATION_2026-12-22.md`.
+- Migration forward-only live `20261222124702_fix_avatar_defaults_and_game_profile_privileges` memperbarui default `avatar_config` dengan tiga field yang diwajibkan constraint.
+- Migration yang sama mencabut privilege tabel anon/authenticated dan memberikan kembali hanya SELECT serta UPDATE kolom aman bagi authenticated.
+- Verifikasi live: constraint avatar tervalidasi; 3/3 profil tetap lengkap; authenticated dapat SELECT tetapi tidak dapat INSERT, table UPDATE, DELETE, TRUNCATE, TRIGGER, atau REFERENCES. UPDATE kolom hanya display_name, avatar_key, avatar_config, updated_at.
+- Belum dilakukan provisioning akun baru melalui Edge Function atau browser; itu menjadi uji penerimaan berikutnya.
