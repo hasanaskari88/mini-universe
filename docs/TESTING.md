@@ -134,3 +134,16 @@ Diperbarui: 22 Desember 2026.
 - [ ] Buat peserta uji melalui admin bulk-create dan pastikan profile insert berhasil; bersihkan akun uji setelah verifikasi.
 - [ ] Uji penyimpanan profil dari browser.
 - [ ] Jalankan supabase migration list lokal dan simulasi instalasi database bersih bila CLI/environment tersedia.
+
+## Batch 1 — Avatar Studio voxel (implementasi branch audit)
+- [ ] TypeScript check dan production build pada branch perubahan.
+- [ ] Buka Profil; tombol Kembali ke Lounge bekerja.
+- [ ] Tab Karakter/Pakaian/Aksesori berpindah tanpa menghapus pilihan tab lain.
+- [ ] Semua rambut lama/baru tampil tanpa kerucut/runcing; nilai legacy spiky jatuh ke rambut pendek.
+- [ ] Setiap outfit memengaruhi badan dan lengan; bawahan dan sepatu terlihat utuh.
+- [ ] Cek seluruh aksesori dari depan, samping, belakang; tidak clipping/terbang.
+- [ ] Simpan profil, muat ulang, logout/login; pilihan tetap konsisten.
+- [ ] Avatar 3D di Lounge dan thumbnail SVG di header/kartu/roster memakai warna dan gaya yang sama.
+- [ ] Dua akun berbeda menampilkan konfigurasi masing-masing.
+- [ ] Desktop dan ponsel: preview, tab, tombol, dan scroll nyaman; fallback WebGL tetap aman.
+- Catatan: kode Batch 1 berada di branch audit dan belum diuji browser atau dirilis.
