@@ -78,3 +78,6 @@
 - question_started_at memperbaiki perhitungan BOOST; satu active attempt per pemain ditegakkan.
 - Delapan attempt lama ditutup sebagai failed tanpa menghapus histori.
 - Edge Function racing-game v10 aktif. Vercel belum dideploy; uji browser masih pending.
+
+## 22 Desember 2026 — status BOOST lebih jelas
+- Meter menunjukkan charge, durasi aktif, dan status terpakai. Nilai BOOST server tetap utuh untuk perhitungan reward.
