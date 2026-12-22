@@ -98,6 +98,36 @@ export default function ThreeRacingScene({
       }
       const spoiler = new THREE.Mesh(new THREE.BoxGeometry(1.45, .12, .25), accent);
       spoiler.position.set(0, .9, 1); root.add(spoiler);
+      // Rounded bodywork, headlights, visor and visible driver details soften the toy-kart silhouette.
+      const roundedBody = new THREE.Mesh(new THREE.SphereGeometry(1, 18, 14), bodyColor);
+      roundedBody.scale.set(.78, .22, 1.02); roundedBody.position.set(0, .68, -.08); root.add(roundedBody);
+      const bumper = new THREE.Mesh(new THREE.TorusGeometry(.58, .09, 8, 20, Math.PI), accent);
+      bumper.position.set(0, .49, -1.04); bumper.rotation.z = Math.PI; root.add(bumper);
+      const glass = new THREE.Mesh(new THREE.SphereGeometry(.34, 16, 10), material("#bceeff", .22));
+      glass.scale.set(1.35, .48, .28); glass.position.set(0, 1.02, -.12); root.add(glass);
+      for (const x of [-.48, .48]) {
+        const lamp = new THREE.Mesh(new THREE.SphereGeometry(.12, 12, 10), material("#fff2a8", .25));
+        lamp.position.set(x, .66, -1.04); root.add(lamp);
+        const eye = new THREE.Mesh(new THREE.SphereGeometry(.055, 10, 8), dark);
+        eye.position.set(x * .42, 1.38, .36); root.add(eye);
+      }
+      const torso = new THREE.Mesh(new THREE.CapsuleGeometry(.24, .34, 4, 8), accent);
+      torso.position.set(0, 1.02, .18); root.add(torso);
+      const visor = new THREE.Mesh(new THREE.SphereGeometry(.26, 16, 10), material("#26364b", .28));
+      visor.scale.set(1.1, .38, .3); visor.position.set(0, 1.49, .36); root.add(visor);
+      const helmetStripe = new THREE.Mesh(new THREE.BoxGeometry(.09, .28, .42), yellow);
+      helmetStripe.position.set(0, 1.56, .08); root.add(helmetStripe);
+      for (const x of [-.32, .32]) {
+        const arm = new THREE.Mesh(new THREE.CapsuleGeometry(.09, .36, 3, 7), accent);
+        arm.position.set(x, 1.0, -.1); arm.rotation.z = x * -.55; root.add(arm);
+        const glove = new THREE.Mesh(new THREE.SphereGeometry(.11, 10, 8), tire);
+        glove.position.set(x * .75, .85, -.48); root.add(glove);
+      }
+      const hubMaterial = material("#dce9f4", .35);
+      for (const x of [-.9, .9]) for (const z of [-.62, .68]) {
+        const hub = new THREE.Mesh(new THREE.CylinderGeometry(.105, .105, .22, 12), hubMaterial);
+        hub.rotation.z = Math.PI / 2; hub.position.set(x, .34, z); root.add(hub);
+      }
       return root;
     };
 
