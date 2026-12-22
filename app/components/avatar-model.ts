@@ -41,7 +41,7 @@ export function buildAvatarModel(c: AvatarConfig, index = 0) {
   const legs: THREE.Group[] = [];
   for (const side of [-1, 1]) {
     const leg = new THREE.Group();
-    leg.position.set(side * 0.19, 0.53, 0);
+    leg.position.set(side * (c.genderStyle === "feminine" ? 0.17 : 0.19), 0.53, 0);
     const trousers = new THREE.Mesh(new THREE.BoxGeometry(0.29, 0.58, 0.34), pants);
     trousers.position.y = -0.18;
     leg.add(trousers);
@@ -53,7 +53,7 @@ export function buildAvatarModel(c: AvatarConfig, index = 0) {
   }
 
   // Torso and complete outfit silhouette.
-  block(0.72, 0.78, 0.42, shirt, 0, 1.12, 0);
+  block(c.genderStyle === "feminine" ? 0.68 : 0.72, 0.78, 0.42, shirt, 0, 1.12, 0);
   if (c.outfitStyle === "hoodie") {
     block(0.43, 0.23, 0.16, shirt, 0, 1.61, -0.17); // hood behind neck
     block(0.46, 0.22, 0.035, accent, 0, 0.93, 0.23); // front pocket
@@ -105,7 +105,7 @@ export function buildAvatarModel(c: AvatarConfig, index = 0) {
   const arms: THREE.Group[] = [];
   for (const side of [-1, 1]) {
     const arm = new THREE.Group();
-    arm.position.set(side * 0.43, 1.37, 0);
+    arm.position.set(side * (c.genderStyle === "feminine" ? 0.41 : 0.43), 1.37, 0);
     const sleeveMaterial = c.outfitStyle === "jacket" ? accent : shirt;
     const sleeve = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.58, 0.34), sleeveMaterial);
     sleeve.position.y = -0.24;
