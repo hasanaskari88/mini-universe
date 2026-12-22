@@ -86,3 +86,6 @@ Nickname random adalah display name/alias, bukan primary identity. Satu akun sta
 - `avatar-thumbnail.tsx` membuat portrait SVG lokal dengan warna dan pilihan avatar yang sama untuk UI kecil (header, room card, roster), agar tidak membuat 15 renderer Three.js kecil.
 - Avatar remote di Lounge tetap dibangun sebagai model 3D; data konfigurasi berasal dari profil server, bukan payload yang dipercaya dari klien.
 - Nilai legacy hairStyle spiky tetap diterima pada data lama, tetapi tidak lagi ditawarkan dan dirender sebagai rambut pendek kotak.
+
+### Batas render Lounge yang perlu diselaraskan dengan kapasitas 15
+Saat ini `three-world-scene.tsx` hanya menampilkan `current.slice(0, 12)` avatar remote. Ketika target room menjadi 15, roster server dapat berisi lebih banyak peserta daripada karakter yang terlihat. Batch 3A harus meninjau batas render, layout melingkar, jarak kamera, ukuran avatar, dan budget frame bersama-sama. Jangan sekadar mengubah angka slice.
