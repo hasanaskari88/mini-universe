@@ -5,7 +5,7 @@ import * as THREE from "three";
 
 type LoungePlayer = { display_name: string; avatar_key: string };
 
-export default function ThreeWorldScene({ players = [], onEnter }: { players?: LoungePlayer[]; onEnter?: () => void }) {
+export default function ThreeWorldScene({ players = [], localAvatarKey = "explorer-01", onEnter }: { players?: LoungePlayer[]; localAvatarKey?: string; onEnter?: () => void }) {
   const host = useRef<HTMLDivElement>(null);
   const [supported, setSupported] = useState(true);
   const playersRef = useRef(players);
@@ -210,7 +210,7 @@ export default function ThreeWorldScene({ players = [], onEnter }: { players?: L
     }
 
     // Karakter lokal memakai model 3D yang sama dengan pemain lain.
-    const localAvatar = makeExplorer("explorer-01", 0);
+    const localAvatar = makeExplorer(localAvatarKey, 0);
     localAvatar.position.set(0, 1.22, 4.8);
     scene.add(localAvatar);
     const heldKeys = new Set<string>();
