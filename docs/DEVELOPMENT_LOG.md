@@ -74,3 +74,20 @@ Room belum menjadi multiplayer race. Tidak ada penyimpanan chat. Pengujian dua a
 - Menemukan 8 attempt aktif pada satu akun karena start tidak membatasi attempt aktif dan tidak ada expiry.
 - Mengonfirmasi avatar, obstacle spacing, respawn/nyawa, HUD overlay, skor lokal vs poin server, BOOST timer, dan question timing perlu satu batch.
 - Tidak ada perubahan runtime, schema, Edge Function, atau deployment pada tahap audit. Rincian: PRODUCT_AUDIT_2026-12-22.md dan MIGRATION_RECONCILIATION_2026-12-22.md.
+
+## 22 Desember 2026 — inventaris awal masukan Lounge dan Admin
+
+### Jalur kode yang sudah ditelusuri
+- UI lounge/room: `app/lounge/page.tsx` dan `app/lounge/room.tsx`.
+- Server room: `supabase/functions/racing-lobby/index.ts`; operasi saat ini meliputi list/current/create/join/get/ready/leave/chat.
+- Status siap disimpan sebagai `is_ready`; tidak ada action start, countdown, race session, atau perhitungan starting grid pada kontrak lobby yang diperiksa.
+- UI menampilkan jumlah anggota terhadap `room.maxPlayers`, roster status HOST/SIAP/MENUNGGU, dan tombol Siap. Tombol tersebut tidak memulai balapan.
+- Admin server: `supabase/functions/admin-player-management/index.ts`; bulk-create sudah ada, tetapi reset-password hanya menangani satu peserta per request dan mengembalikan satu credential. PIN saat create dibuat otomatis 8 digit; reset-password juga membuat PIN otomatis, belum ada PIN custom pada action yang diperiksa.
+- Racing tetap dikelola terpisah oleh `app/racing/page.tsx`, `app/components/three-racing-scene.tsx`, dan Edge Function `racing-game`.
+
+### Masukan yang diarsipkan
+- Target room 15 pemain, start bersama minimal dua pemain, kualifikasi gratis satu kali untuk starting grid, lintasan lebih panjang dan lebih menantang.
+- Reset PIN dan cetak kartu untuk banyak peserta sekaligus, PIN dapat ditentukan admin, serta identitas akun tetap stabil agar riwayat tidak terpecah.
+- Nickname random diperlakukan sebagai nama tampilan/alias; jangan membuat akun baru setiap login.
+
+Tidak ada perubahan runtime, schema, Edge Function, atau deployment pada tahap inventaris ini. Detail desain dan urutan ada di ROADMAP.md, KNOWN_ISSUES.md, dan ARCHITECTURE.md.
