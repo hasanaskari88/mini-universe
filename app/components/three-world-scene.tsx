@@ -165,6 +165,7 @@ export default function ThreeWorldScene({ players = [], localAvatarKey = "explor
         star.position.set(0, 2.35, 0); avatar.add(star);
       }
       const arms: THREE.Group[] = [];
+      const legs: THREE.Group[] = [];
       for (const side of [-1, 1]) {
         const arm = new THREE.Group();
         arm.position.set(side * 0.38, 1.32, 0);
@@ -179,10 +180,11 @@ export default function ThreeWorldScene({ players = [], localAvatarKey = "explor
         trouser.position.y = -0.19; leg.add(trouser);
         const foot = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.14, 0.42), shoe);
         foot.position.set(0, -0.48, 0.09); leg.add(foot);
-        avatar.add(leg);
+        avatar.add(leg); legs.push(leg);
       }
       avatar.userData.bobOffset = index * 0.7;
       avatar.userData.arms = arms;
+      avatar.userData.legs = legs;
       return avatar;
     };
     function syncLoungeAvatars() {
@@ -259,13 +261,29 @@ export default function ThreeWorldScene({ players = [], localAvatarKey = "explor
       const t = clock.getElapsedTime();
       syncLoungeAvatars();
       const speed = 0.11;
-      if (heldKeys.has("a") || heldKeys.has("arrowleft")) localAvatar.position.x -= speed;
-      if (heldKeys.has("d") || heldKeys.has("arrowright")) localAvatar.position.x += speed;
-      if (heldKeys.has("w") || heldKeys.has("arrowup")) localAvatar.position.z -= speed;
-      if (heldKeys.has("s") || heldKeys.has("arrowdown")) localAvatar.position.z += speed;
+      let moveX = 0;
+      let moveZ = 0;
+      if (heldKeys.has("a") || heldKeys.has("arrowleft")) moveX -= 1;
+      if (heldKeys.has("d") || heldKeys.has("arrowright")) moveX += 1;
+      if (heldKeys.has("w") || heldKeys.has("arrowup")) moveZ -= 1;
+      if (heldKeys.has("s") || heldKeys.has("arrowdown")) moveZ += 1;
+      const moving = moveX !== 0 || moveZ !== 0;
+      if (moving) {
+        const length = Math.hypot(moveX, moveZ);
+        moveX /= length;
+        moveZ /= length;
+        localAvatar.position.x += moveX * speed;
+        localAvatar.position.z += moveZ * speed;
+        // Model menghadap sumbu +Z; putar ke vektor gerak agar tidak tampak berjalan mundur.
+        const targetRotation = Math.atan2(moveX, moveZ);
+        const turnDelta = Math.atan2(
+          Math.sin(targetRotation - localAvatar.rotation.y),
+          Math.cos(targetRotation - localAvatar.rotation.y),
+        );
+        localAvatar.rotation.y += turnDelta * 0.24;
+      }
       localAvatar.position.x = THREE.MathUtils.clamp(localAvatar.position.x, -7.2, 7.2);
       localAvatar.position.z = THREE.MathUtils.clamp(localAvatar.position.z, -7.2, 7.2);
-      localAvatar.rotation.y = Math.atan2(localAvatar.position.x - 3.8, localAvatar.position.z + 4.1);
       if (!reducedMotion) {
         avatarLayer.children.forEach((avatar) => {
           const phase = t * 2.8 + Number(avatar.userData.bobOffset || 0);
@@ -273,10 +291,13 @@ export default function ThreeWorldScene({ players = [], localAvatarKey = "explor
           const arms = avatar.userData.arms as THREE.Group[] | undefined;
           arms?.forEach((arm, index) => { arm.rotation.x = Math.sin(phase + index * Math.PI) * 0.16; });
         });
-        const moving = heldKeys.size > 0;
         const localArms = localAvatar.userData.arms as THREE.Group[] | undefined;
+        const localLegs = localAvatar.userData.legs as THREE.Group[] | undefined;
         localArms?.forEach((arm, index) => {
           arm.rotation.x = moving ? Math.sin(t * 11 + index * Math.PI) * 0.55 : Math.sin(t * 1.8 + index) * 0.05;
+        });
+        localLegs?.forEach((leg, index) => {
+          leg.rotation.x = moving ? Math.sin(t * 11 + index * Math.PI + Math.PI) * 0.48 : 0;
         });
         localAvatar.position.y = 1.22 + (moving ? Math.abs(Math.sin(t * 11)) * 0.07 : Math.sin(t * 2) * 0.025);
         portalA.rotation.z = Math.sin(t * 0.9) * 0.08;
