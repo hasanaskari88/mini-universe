@@ -124,3 +124,13 @@ Diperbarui: 22 Desember 2026.
 - [ ] Uji edit nama, kelas, reset PIN, dan alur akun nonaktif bila ditambahkan.
 - [ ] Typecheck/build; Deno check Edge Functions; migration/RLS verification.
 - [ ] Uji browser alur Login → Lounge → Racing → lima soal → finish → leaderboard pada desktop dan ponsel.
+
+## Batch 0 — verifikasi database (22 Desember 2026)
+- [x] Remote migration history berisi 17 versi; file repository dipulihkan agar timestamp/nama cocok.
+- [x] Default avatar_config memiliki semua field wajib.
+- [x] Constraint avatar tervalidasi dan 3/3 profil existing tetap lengkap.
+- [x] Effective privilege authenticated: SELECT tersedia; INSERT, table UPDATE, DELETE, TRUNCATE, TRIGGER, REFERENCES tidak tersedia.
+- [x] UPDATE kolom terbatas pada display_name, avatar_key, avatar_config, updated_at.
+- [ ] Buat peserta uji melalui admin bulk-create dan pastikan profile insert berhasil; bersihkan akun uji setelah verifikasi.
+- [ ] Uji penyimpanan profil dari browser.
+- [ ] Jalankan supabase migration list lokal dan simulasi instalasi database bersih bila CLI/environment tersedia.
