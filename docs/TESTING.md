@@ -164,3 +164,8 @@ Diperbarui: 22 Desember 2026.
 - [ ] Tutup tab/keluar di tengah race, lalu mulai lagi; tidak ada unique-index error.
 - [ ] Jawaban final dengan jaringan lambat/retry; pastikan reward tidak ganda dan hasil bisa dipulihkan.
 - [ ] Cocokkan SKOR SESI dengan POIN AKUN/ledger/leaderboard; jangan menyamakan skor lokal dengan poin yang disimpan.
+
+## CI Batch 2 — 22 Desember 2026
+- [x] GitHub Actions #362 pada commit 143487d4964275ef7694fe5d2493fc22f1344ded: dependency install, TypeScript check, dan production build SUCCESS.
+- [ ] Browser E2E dan pemeriksaan visual tetap pending.
+- Catatan: CI tidak melakukan deployment Vercel; branch audit masih memiliki 0 deployment.
