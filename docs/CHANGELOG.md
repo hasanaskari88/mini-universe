@@ -41,3 +41,9 @@
 - Perubahan pilihan karakter langsung terlihat sebelum disimpan.
 - Menambahkan tombol Acak dan Atur ulang; hanya tombol Simpan profil yang mengirim perubahan ke server.
 - Tidak menambah layanan atau dependency baru; uji browser masih pending.
+
+
+## 22 Desember 2026 — audit produk terpadu (arsip temuan, belum patch)
+- Mencatat temuan avatar voxel/outfit/tab/navigation, spacing gerbang-rintangan, nyawa, skor sesi vs poin ledger, dan HUD.
+- Tidak ada perubahan runtime atau gameplay pada pembaruan arsip ini.
+- Lihat [PRODUCT_AUDIT_2026-12-22](PRODUCT_AUDIT_2026-12-22.md).

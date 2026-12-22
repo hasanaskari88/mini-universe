@@ -53,3 +53,12 @@ Room belum menjadi multiplayer race. Tidak ada penyimpanan chat. Pengujian dua a
 - Setelah commit arsip `c96e168f2a7c400e44deb1b3d85db894d2872189`, Vercel membuat deployment Production `dpl_CwEzQg4MDnHjFABDmnTu5zQErNUn` dan statusnya **READY**.
 - Source SHA deployment cocok dengan commit main yang diperiksa saat itu.
 - Fallback WebGL sekarang termasuk dalam source Production. Status READY bukan bukti browser E2E; checklist manual tetap terbuka.
+
+
+## 22 Desember 2026 — audit terpadu berdasarkan masukan pengguna
+- Mengarsipkan keluhan tombol kembali Lounge, bentuk avatar, rambut runcing, outfit, tab editor, aksesori, jarak gerbang-rintangan, fungsi nyawa, skor/poin, dan HUD.
+- Pemeriksaan statis mengonfirmasi opsi rambut spiky memakai ConeGeometry; avatar memakai banyak Sphere/Capsule; semua outfit berbagi torso dasar; editor belum memakai tab.
+- Rintangan diinisialisasi tiap 25 unit dan ada yang berjarak sekitar 5 unit dari gerbang pertama; scene tidak menyediakan zona aman setelah kuis.
+- Nyawa hanya mengurangi kesempatan dan game over pada nol; fail action tidak menulis reward. HUD skor sesi lokal berbeda dari poin server yang masuk ledger.
+- Tidak ada patch runtime pada commit arsip ini. Audit semua route, server actions/migrations/RLS/CI dan browser E2E masih perlu dilanjutkan.
+- Rincian: [PRODUCT_AUDIT_2026-12-22](PRODUCT_AUDIT_2026-12-22.md).

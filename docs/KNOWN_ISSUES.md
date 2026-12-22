@@ -59,3 +59,18 @@ Diperbarui: 22 Desember 2026.
 - [x] Tombol Acak dan Atur ulang hanya mengubah state lokal; penyimpanan tetap melalui tombol Simpan profil.
 - [x] Fallback pesan tersedia bila WebGL tidak dapat dibuat.
 - [ ] Verifikasi browser, aksesibilitas, dan performa ponsel belum dilakukan.
+
+
+## Audit terpadu 22 Desember 2026 — temuan baru
+- [ ] Profil: tombol Kembali ke Lounge yang eksplisit.
+- [ ] Avatar: hapus rambut kerucut/runcing; ubah bentuk dominan bulat/kapsul ke gaya voxel/kotak.
+- [ ] Avatar: outfit utuh termasuk lengan dan bawahan, bukan hanya variasi atasan.
+- [ ] Avatar Studio: tab kategori dan preview tetap; pilihan visual konsisten.
+- [ ] Aksesori mengikuti anchor kepala/wajah dan lolos inspeksi semua sudut.
+- [ ] Racing: zona aman antara gerbang kuis dan rintangan.
+- [ ] Racing: desain ulang respawn/checkpoint, cooldown perlindungan, dan fungsi tiga nyawa.
+- [ ] Racing: pisahkan Skor sesi lokal dari Poin akun server; putuskan status koin.
+- [ ] HUD: audit DOM/state/CSS stacking, kontras, layout desktop/mobile, semua kontrol.
+- [ ] Audit semua route, server actions, Edge Functions, migration, RLS/grants, dan CI sebelum patch.
+
+Detail: [PRODUCT_AUDIT_2026-12-22](PRODUCT_AUDIT_2026-12-22.md).

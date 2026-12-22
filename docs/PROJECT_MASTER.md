@@ -1,6 +1,6 @@
 # STATUS TERKINI — 22 Desember 2026
 
-Repository: `heins14/grisan-universe`, branch `main`, HEAD `c27d0374775fc30b9ad905d602521ab1e5dea04d`.
+Repository: `heins14/grisan-universe`, branch `main`, HEAD `36592a335135d8dcae382746b742462a40433f17`.
 
 ### Avatar Studio
 - Editor visual menggunakan kartu pilihan dan swatch warna; gaya karakter maskulin/feminin, 7 model rambut, 4 model pakaian, 10 aksesori.
@@ -13,8 +13,9 @@ Repository: `heins14/grisan-universe`, branch `main`, HEAD `c27d0374775fc30b9ad9
 ### Batas produk dan fokus
 - Alur utama tetap Login → Lounge/room → Grisan Circuit solo dengan AI rival → lima soal → BOOST → finish/hasil → leaderboard.
 - Tidak ada multiplayer kart; integrasi CBT belum aktif.
-- Fokus sekarang hanya menyelesaikan Avatar Studio. Gameplay tidak disentuh sampai verifikasi avatar selesai.
-- Rincian: [Avatar Studio](AVATAR_STUDIO_2026-12-22.md), [Audit Kode](CODE_AUDIT_2026-12-22.md), [Testing](TESTING.md).
+- Fokus aktif: audit terpadu seluruh kode dan pengalaman avatar/racing/HUD sebelum patch implementasi; jangan menambah fitur baru.
+- Temuan langsung: avatar masih dominan bentuk kapsul/bola dan rambut kerucut; editor belum bertab; outfit belum utuh; jarak gerbang-rintangan terlalu dekat; nyawa hanya menjadi batas game over; HUD SKOR berbeda dari poin akun server.
+- Rincian: [Audit Terpadu](PRODUCT_AUDIT_2026-12-22.md), [Avatar Studio](AVATAR_STUDIO_2026-12-22.md), [Audit Kode](CODE_AUDIT_2026-12-22.md), [Testing](TESTING.md).
 
 ---
 
@@ -537,3 +538,8 @@ Arsitektur room diperketat sebelum melanjutkan ke fitur multiplayer:
 - Kontrol Acak/Atur ulang hanya mengubah state lokal; simpan tetap melalui server action tervalidasi.
 - Fallback WebGL tersedia. Uji browser, simpan/muat ulang, dua akun, dan visual lintas perangkat tetap pending.
 - Alur produk tidak berubah: Login → Lounge/room → Grisan Circuit solo → lima soal → BOOST → finish → hasil/leaderboard.
+
+
+## Pembaruan audit terpadu dan masukan pengguna — 22 Desember 2026
+
+Audit statis tahap awal menemukan ketidaksesuaian avatar, tab editor, jarak gerbang/rintangan, fungsi nyawa, dan label skor HUD dibanding reward ledger. Pengguna meminta tombol kembali ke Lounge, karakter kotak ala Roblox, outfit utuh, tab kategori, aksesori menyatu, ruang aman setelah kuis, nyawa yang memberi kesempatan pemulihan, serta HUD dengan kontras dan fungsi jelas. Temuan dan rancangan koreksi lengkap dicatat di [PRODUCT_AUDIT_2026-12-22](PRODUCT_AUDIT_2026-12-22.md). Audit seluruh server actions, migration/RLS, route, CI, dan pengujian browser masih terbuka; belum ada klaim E2E.

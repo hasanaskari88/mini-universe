@@ -73,3 +73,16 @@ Diperbarui: 22 Desember 2026.
 - [ ] WebGL tidak tersedia: kontrol tetap bisa dipakai dan pesan fallback tampil.
 - [ ] Setelah simpan dan muat ulang, preview Profil dan avatar Lounge memakai konfigurasi tersimpan.
 - Catatan: kode preview sudah ditambahkan; semua butir masih menunggu uji browser nyata.
+
+
+## Audit terpadu — pengujian tambahan wajib (22 Desember 2026)
+- [ ] Profil menampilkan tombol kembali Lounge yang eksplisit dan bekerja.
+- [ ] Avatar voxel: kepala, badan, lengan, tangan, kaki, sepatu; rambut tidak runcing; semua opsi pakaian mengubah outfit utuh.
+- [ ] Tab editor berpindah tanpa scroll panjang; preview tetap terlihat dan pilihan tidak hilang.
+- [ ] Aksesori diperiksa dari depan/samping/belakang pada editor dan Lounge.
+- [ ] Setelah tiap gerbang kuis tersedia zona aman sebelum obstacle pada semua ronde/lajur.
+- [ ] Satu tabrakan mengurangi satu nyawa, memicu pemulihan/respawn dan perlindungan; tidak ada tabrakan beruntun saat resume.
+- [ ] Tiga nyawa habis menghasilkan game over; attempt gagal tidak dihitung sebagai hasil selesai.
+- [ ] HUD ronde, nyawa, koin, skor sesi, poin akun, BOOST; kontras, ukuran, stacking dan posisi diuji desktop/ponsel.
+- [ ] Cocokkan skor sesi, reward server, player_point_events, profil dan leaderboard.
+- [ ] Uji pause/resume saat kuis, jawaban lambat, request error, retry, finish dan restart.
