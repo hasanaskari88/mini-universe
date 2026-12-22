@@ -35,3 +35,11 @@ Diperbarui: 22 Desember 2026.
 - [x] Model karakter mendapat wajah, pakaian, tangan, kaki, serta gerak idle/ayunan sederhana.
 - [x] Kart balap mendapat detail bodywork membulat, visor, lampu, dan pembalap lebih ekspresif.
 - [ ] Validasi visual lintas perangkat dan frame rate masih menunggu uji browser manual.
+
+
+## Gerak avatar Lounge — 22 Desember 2026
+- [x] Arah hadap avatar lokal diturunkan dari vektor gerak, bukan diarahkan terus-menerus ke portal.
+- [x] Input diagonal dinormalisasi agar tidak lebih cepat.
+- [x] Siklus jalan mengayunkan lengan dan kaki; idle saat tidak bergerak.
+- [ ] Uji gerak dan animasi di browser desktop/ponsel belum dilakukan.
+- [ ] Posisi/arah gerak avatar pemain lain belum disinkronkan; roster remote tetap idle.
