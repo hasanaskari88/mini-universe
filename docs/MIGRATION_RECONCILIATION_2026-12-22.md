@@ -1,61 +1,61 @@
 # Rekonsiliasi Migration GitHub dan Supabase — 22 Desember 2026
 
-## Mengapa dokumen ini diperlukan
-Daftar migration live Supabase tidak sepenuhnya cocok dengan timestamp nama file di repository. Supabase memakai versi timestamp sebagai identitas migration; nama file yang bergeser dapat membuat repository dan database terlihat memiliki riwayat berbeda. **Jangan jalankan `supabase db push` sebelum rekonsiliasi ini selesai.**
+## Status
+<badge>Batch 0 — rekonsiliasi migration selesai</badge>
 
-## Pemetaan yang ditemukan
+Repository branch audit dan database live telah diselaraskan. Tidak ada migration historis yang diubah di database; file repository yang timestamp-nya keliru dipulihkan ke versi live yang benar. Migration perbaikan baru diterapkan secara forward-only.
 
-| Nama | Versi live Supabase | File saat ini di repository |
-|---|---:|---:|
-| lock_profile_writes_to_admin | 20261220140427 | 20261220140500_lock_profile_writes_to_admin.sql |
-| revoke_anonymous_profile_access | 20261220140436 | 20261220140600_revoke_anonymous_profile_access.sql |
-| create_private_racing_attempts | 20261221051251 | 20261221012000_create_private_racing_attempts.sql |
-| prevent_multiple_racing_room_memberships | 20261222035508 | 20261222105500_prevent_multiple_racing_room_memberships.sql |
-| atomic_racing_completion_and_five_question_limits | 20261222053651 | 20261222122000_atomic_racing_completion_and_five_question_limits.sql |
-| add_custom_player_avatar_config | 20261222074925 | 20261222130000_add_custom_player_avatar_config.sql |
+## Versi yang sekarang harus cocok
 
-Migration lain yang diperiksa memiliki versi sama antara live dan repository, termasuk `20261222114054_expand_avatar_studio_options`.
+| Migration | Versi live Supabase | File repository |
+|---|---:|---|
+| create_game_profiles | 20261220132757 | 20261220132757_create_game_profiles.sql |
+| lock_profile_writes_to_admin | 20261220140427 | 20261220140427_lock_profile_writes_to_admin.sql |
+| revoke_anonymous_profile_access | 20261220140436 | 20261220140436_revoke_anonymous_profile_access.sql |
+| add_player_roles | 20261220140753 | 20261220140753_add_player_roles.sql |
+| allow_safe_profile_edits | 20261220143759 | 20261220143759_allow_safe_profile_edits.sql |
+| add_player_classes_and_points_history | 20261221003807 | 20261221003807_add_player_classes_and_points_history.sql |
+| restrict_class_and_points_to_authenticated | 20261221004045 | 20261221004045_restrict_class_and_points_to_authenticated.sql |
+| create_private_racing_attempts | 20261221051251 | 20261221051251_create_private_racing_attempts.sql |
+| allow_failed_racing_attempts | 20261221084234 | 20261221084234_allow_failed_racing_attempts.sql |
+| create_racing_rooms_and_lobby_membership | 20261222005827 | 20261222005827_create_racing_rooms_and_lobby_membership.sql |
+| deny_direct_racing_room_access | 20261222005836 | 20261222005836_deny_direct_racing_room_access.sql |
+| prevent_multiple_racing_room_memberships | 20261222035508 | 20261222035508_prevent_multiple_racing_room_memberships.sql |
+| harden_room_lifecycle_and_server_broadcasts | 20261222041658 | 20261222041658_harden_room_lifecycle_and_server_broadcasts.sql |
+| atomic_racing_completion_and_five_question_limits | 20261222053651 | 20261222053651_atomic_racing_completion_and_five_question_limits.sql |
+| add_custom_player_avatar_config | 20261222074925 | 20261222074925_add_custom_player_avatar_config.sql |
+| expand_avatar_studio_options | 20261222114054 | 20261222114054_expand_avatar_studio_options.sql |
+| fix_avatar_defaults_and_game_profile_privileges | 20261222124702 | 20261222124702_fix_avatar_defaults_and_game_profile_privileges.sql |
 
-## Risiko urutan avatar
-Database live mencatat:
-1. `20261222074925_add_custom_player_avatar_config`
-2. `20261222114054_expand_avatar_studio_options`
+Remote Supabase migration list telah diperiksa setelah penerapan dan memuat 17 versi di atas.
 
-Repository saat ini menamai migration penambahan kolom sebagai `20261222130000_add_custom_player_avatar_config.sql`, sehingga urutan nama lokal meletakkan migration perluasan opsi (11:40) sebelum migration penambahan kolom (13:00). Ini tidak aman untuk instalasi database baru.
+## Rekonsiliasi historis
+- Lima migration dengan timestamp file lama dipulihkan ke timestamp live; isi SQL disalin dari statement migration live.
+- Migration avatar awal dipulihkan sebagai versi live 20261222074925. File lokal 20261222130000 yang berbeda secara material dihapus karena bukan migration live dan menempatkan penambahan kolom setelah migration expand.
+- Migration expand 20261222114054 dipertahankan karena cocok dengan SQL live.
+- Migration 20261222124702 dibuat sebagai migration forward-only untuk memperbaiki default dan privilege. Versi ini dibuat oleh Supabase saat migration diterapkan; nama file repository mengikuti versi live yang dihasilkan.
 
-## Prosedur rekonsiliasi
-1. Ambil `statements` dari `supabase_migrations.schema_migrations` live untuk setiap versi pada tabel di atas.
-2. Bandingkan isi statement satu per satu dengan SQL file repository; jangan hanya mengandalkan nama migration.
-3. Jika isi identik, pulihkan nama file repository ke timestamp live yang tepat dan pastikan tidak ada dua file dengan versi sama.
-4. Jika isi berbeda, jangan menimpa migration historis. Catat perbedaan dan buat migration forward-only baru untuk menyelaraskan schema.
-5. Jalankan pemeriksaan migration status lokal vs live; pastikan tidak ada migration lama yang akan dieksekusi ulang.
-6. Baru setelah cocok, tambahkan migration forward-only untuk:
-   - memperbarui default `game_profiles.avatar_config` agar memiliki semua field yang diwajibkan constraint saat ini;
-   - mencabut privilege tabel `TRUNCATE`, `TRIGGER`, `REFERENCES` yang tidak diperlukan dari `authenticated`/anon, lalu memberi ulang SELECT dan UPDATE kolom aman sesuai kebutuhan;
-   - menambah index FK `racing_rooms.host_player_id` bila tetap sesuai hasil pemeriksaan query plan.
+## Perbaikan forward-only yang sudah diterapkan
+File: `supabase/migrations/20261222124702_fix_avatar_defaults_and_game_profile_privileges.sql`
 
-## Temuan live tambahan
-- Default `avatar_config` saat ini masih JSON versi lama tanpa `genderStyle`, `outfitStyle`, dan `accessoryColor`.
-- Constraint aktif mewajibkan ketiga field tersebut.
-- Edge Function admin membuat profil baru tanpa mengirim `avatar_config`; insert akan memakai default kolom. Ini berisiko gagal sampai default diperbaiki.
-- Tiga profil aktif yang ada saat ini lengkap; itu tidak membuktikan provisioning akun baru berfungsi.
+1. Default `game_profiles.avatar_config` kini memuat `genderStyle`, `outfitStyle`, dan `accessoryColor` beserta seluruh properti avatar dasar dengan nilai yang lolos constraint aktif.
+2. Hak tabel `anon` dan `authenticated` dicabut, lalu `authenticated` diberi kembali SELECT.
+3. Hak UPDATE hanya diberikan pada `display_name`, `avatar_key`, `avatar_config`, dan `updated_at`.
+4. Hak REFERENCES tingkat kolom dicabut. RLS dan constraint avatar tetap aktif.
+
+## Verifikasi live setelah migration
+- Remote migration list memuat versi baru `20261222124702`.
+- Default kolom sudah berisi tiga field wajib Avatar Studio.
+- Constraint `game_profiles_avatar_config_valid` tervalidasi.
+- `authenticated`: SELECT=true; INSERT/UPDATE tabel/DELETE/TRUNCATE/TRIGGER/REFERENCES=false.
+- UPDATE per kolom: hanya display_name, avatar_key, updated_at, avatar_config yang true.
+- Tiga profil yang sudah ada tetap lengkap (3/3).
+
+## Yang masih harus diuji sebelum Batch 0 ditutup sepenuhnya
+- [ ] Jalankan provisioning peserta baru melalui admin bulk-create dan pastikan profil tersimpan memakai default baru.
+- [ ] Uji edit profil melalui browser untuk memastikan UPDATE kolom terbatas masih berfungsi.
+- [ ] Jalankan pemeriksaan lokal `supabase migration list` bila CLI/environment repo tersedia; cocokkan dengan 17 versi remote.
+- [ ] Uji instalasi database bersih dari seluruh migration dalam urutan nama file.
 
 ## Aturan
-Jangan mengubah atau menghapus migration historis yang sudah diterapkan. Gunakan migration additive/forward-only untuk perubahan schema baru. Simpan hasil pemeriksaan migration status dan SQL schema setelah perbaikan.
-
-
-## Hasil perbandingan isi SQL (bukan hanya nama)
-Pemeriksaan statement live vs file repository telah dilakukan untuk keenam migration yang timestamp-nya berbeda:
-- `lock_profile_writes_to_admin`: isi SQL cocok.
-- `revoke_anonymous_profile_access`: statement SQL cocok; file repository hanya menambah komentar.
-- `create_private_racing_attempts`: statement SQL cocok; file repository hanya menambah komentar.
-- `prevent_multiple_racing_room_memberships`: isi SQL cocok setelah mengabaikan komentar/format.
-- `atomic_racing_completion_and_five_question_limits`: isi logika SQL cocok; perbedaan hanya format/whitespace.
-- `add_custom_player_avatar_config`: **berbeda secara material**. SQL live versi 20261222074925 membuat default lama, drop constraint jika ada, menambah constraint lama, lalu memberi grant UPDATE kolom aman. File repository 20261222130000 tidak memiliki drop constraint, memperluas beberapa allowlist, dan menambahkan UPDATE data berdasarkan avatar_key. File repository juga bernomor setelah migration perluasan 11:40, sehingga bila dijalankan pada urutan lokal ia berisiko gagal karena constraint sudah ada; UPDATE yang ditambahkan juga tidak mengisi tiga field wajib baru.
-
-## Tindakan rekonsiliasi yang tepat
-1. Pulihkan file migration avatar awal ke SQL yang benar-benar tercatat live dan versi `20261222074925`; jangan mempertahankan file 13:00 sebagai migration baru.
-2. Pastikan migration `20261222114054_expand_avatar_studio_options` tetap berada sesudahnya dan cocok dengan statement live.
-3. Pertahankan migration forward-only baru setelah 11:40 untuk memperbarui **default kolom** avatar_config; jangan menulis ulang migration 11:40 yang sudah diterapkan.
-4. Untuk lima file lain yang isi SQL-nya cocok, pulihkan nama versi live yang tepat setelah memastikan tidak ada duplikasi file.
-5. Periksa `supabase migration list` lokal/remote setelah rekonsiliasi; jangan gunakan db push sebelum versi lokal dan remote cocok.
+Jangan mengubah SQL migration historis yang sudah diterapkan. Perubahan schema berikutnya harus berupa migration additive/forward-only dan dicatat di DEVELOPMENT_LOG, DATABASE, SECURITY, serta dokumen pengujian.
