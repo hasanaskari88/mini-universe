@@ -22,6 +22,7 @@ export type Database = {
           created_at: string
           updated_at: string
           completed_at: string | null
+          question_started_at: string
         }
         Insert: {
           id?: string
@@ -34,6 +35,7 @@ export type Database = {
           created_at?: string
           updated_at?: string
           completed_at?: string | null
+          question_started_at?: string
         }
         Update: {
           id?: string
