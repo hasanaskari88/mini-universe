@@ -130,3 +130,8 @@ Tidak ada perubahan runtime, schema, Edge Function, atau deployment pada tahap i
 - Migration 20261222125801 menambah question_started_at, menutup 8 attempt aktif lama menjadi failed tanpa menghapus baris, dan menegakkan satu attempt active per pemain.
 - Edge Function racing-game v10 aktif: start menutup attempt aktif lama; BOOST dihitung dari waktu sejak soal dibuka, bukan sejak update perjalanan sebelumnya.
 - Tidak mengubah alur lima soal, BOOST, finish, dan leaderboard. Vercel belum dideploy.
+
+## 22 Desember 2026 — CI Batch 2
+- GitHub Actions #362 lulus pada commit 143487d4964275ef7694fe5d2493fc22f1344ded: npm install, TypeScript check, dan production build SUCCESS.
+- Pemeriksaan Vercel branch audit setelah perubahan Batch 2 tetap 0 deployment.
+- Supabase Edge Function racing-game v10 aktif; browser test dan Deno check terpisah belum dilakukan.
