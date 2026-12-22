@@ -67,7 +67,7 @@ export default function LoungeRoom() {
         setPlayer({
           display_name: profile?.display_name || "Explorer",
           avatar_key: profile?.avatar_key || "explorer-01",
-          avatar_config: profile?.avatar_config,
+          avatar_config: profile?.avatar_config as RoomPlayer["avatar_config"],
         });
         const data = await lobbyAction("current");
         if (!alive) return;
