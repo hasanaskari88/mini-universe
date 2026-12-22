@@ -127,7 +127,7 @@ Diperbarui: 22 Desember 2026.
 
 ## Batch 0 — verifikasi database (22 Desember 2026)
 - [x] Remote migration history berisi 17 versi; file repository dipulihkan agar timestamp/nama cocok.
-- [x] Default avatar_config memiliki semua field wajib.
+- [x] Default avatar_config memiliki semua field wajib dan lolos uji constraint melalui transaksi UPDATE/ROLLBACK.
 - [x] Constraint avatar tervalidasi dan 3/3 profil existing tetap lengkap.
 - [x] Effective privilege authenticated: SELECT tersedia; INSERT, table UPDATE, DELETE, TRUNCATE, TRIGGER, REFERENCES tidak tersedia.
 - [x] UPDATE kolom terbatas pada display_name, avatar_key, avatar_config, updated_at.
