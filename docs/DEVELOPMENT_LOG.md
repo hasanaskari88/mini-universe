@@ -109,3 +109,8 @@ Tidak ada perubahan runtime, schema, Edge Function, atau deployment pada tahap i
 - Menambahkan `avatar-thumbnail.tsx` berbasis SVG lokal agar header, kartu room, dan roster memakai identitas visual/warna avatar tanpa request DiceBear eksternal; scene Lounge tetap memakai builder 3D yang sama.
 - Tidak mengubah schema, Edge Function, gameplay, room capacity, atau alur Login → Lounge → Circuit. Tidak menambah dependency.
 - Perubahan hanya ada di branch audit; belum CI/build, browser, visual multi-angle, desktop/ponsel, dan belum Production deploy. Semua checklist penerimaan tetap harus lulus sebelum rilis.
+
+## 22 Desember 2026 — inventaris lanjutan target room 15
+- Saat meninjau `three-world-scene.tsx`, ditemukan batas `current.slice(0, 12)` untuk avatar remote.
+- Ini belum membatasi room saat ini yang maksimal 8, tetapi perlu diselaraskan jika target room dinaikkan menjadi 15. Formasi, kamera, dan performa harus diubah sebagai satu desain.
+- Belum ada perubahan pada scene atau kapasitas room.
