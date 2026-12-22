@@ -39,3 +39,6 @@ Builder 3D bersama kini menggunakan bentuk voxel/kotak; editor memiliki tab Kara
 
 ## Verifikasi Batch 1
 GitHub Actions #355 berhasil menjalankan TypeScript check dan production build pada branch audit. Belum ada deployment Vercel dari branch ini dan belum ada uji browser/visual; rilis masih ditahan.
+
+## Batch 2 Grisan Circuit — status branch audit
+Lintasan dan jarak gate diperpanjang dengan zona aman setelah soal; cooldown tabrakan menjadi 1,2 detik; HUD membedakan SKOR SESI dan POIN AKUN; Edge Function racing-game v10 menggunakan question_started_at dan menegakkan satu attempt aktif per pemain. Delapan attempt aktif lama ditutup sebagai failed tanpa menghapus histori. Belum ada deployment Vercel dan uji browser masih pending.
