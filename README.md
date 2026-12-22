@@ -4,16 +4,16 @@
 
 ## Status terverifikasi — 22 Desember 2026
 - Repository: `heins14/grisan-universe`, branch `main`.
-- HEAD source/avatar saat ini: `3363f99ec5ce2c2b491dd963e265ea26485b63b6`.
+- HEAD source/avatar saat ini: `c27d0374775fc30b9ad905d602521ab1e5dea04d`.
 - Stack aktif: Next.js App Router, React, TypeScript, Three.js, Supabase Auth/PostgreSQL/Edge Functions/Realtime.
 - Login kode pemain, profil, panel admin/pengelolaan peserta, kelas, kartu login, leaderboard, dan Lounge tersedia di kode.
 - Lounge room-first: daftar room, kode undangan, roster, ready/unready, host transfer, leave, dan chat sementara yang divalidasi server.
 - Grisan Circuit tetap **solo dengan rival AI lokal**: tiga lajur, lima soal server, BOOST, pause, finish, dan reward ledger atomik.
 - Avatar Studio memakai kartu visual dan swatch warna, gaya karakter maskulin/feminin, 7 model rambut, 4 model pakaian, dan 10 aksesori. Preview dan Lounge memakai builder 3D bersama. Migration avatar studio sudah diterapkan dan diverifikasi pada 3 profil.
-- GitHub Actions #352 untuk commit `3363f99` masih menunggu hasil TypeScript check dan production build.
-- Deployment Production untuk Avatar Studio belum dinyatakan siap; tunggu CI sukses dan cocokkan deployment SHA.
+- GitHub Actions #354 untuk commit `c27d037` SUCCESS (TypeScript check dan production build).
+- Vercel Production `dpl_6WMt6pan4yKJYd2spT6MjndacZLF` READY untuk source SHA `c27d0374775fc30b9ad905d602521ab1e5dea04d`.
 
-- Uji browser nyata, simpan/muat ulang avatar, dua akun, isolasi Realtime, gameplay end-to-end, dan performa perangkat masih pending.
+- Migration avatar studio sudah diterapkan dan diverifikasi pada 3 profil. Uji browser nyata, simpan/muat ulang, dan pemeriksaan visual perangkat masih pending.
 
 ## Batas produk yang wajib dijaga
 - Alur: Login → Lounge/room → Grisan Circuit solo dengan AI rival → lima soal → BOOST → finish/hasil → leaderboard.

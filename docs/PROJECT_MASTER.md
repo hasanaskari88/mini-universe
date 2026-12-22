@@ -1,21 +1,20 @@
 # STATUS TERKINI — 22 Desember 2026
 
-Repository: `heins14/grisan-universe`, branch `main`, HEAD `ecde0f2347fe99da21ea7fcf2d68db0295f543d4`.
+Repository: `heins14/grisan-universe`, branch `main`, HEAD `c27d0374775fc30b9ad905d602521ab1e5dea04d`.
 
-### Status implementasi dan rilis
+### Avatar Studio
+- Editor visual menggunakan kartu pilihan dan swatch warna; gaya karakter maskulin/feminin, 7 model rambut, 4 model pakaian, 10 aksesori.
+- Preview dan Lounge menggunakan builder bersama `app/components/avatar-model.ts`.
+- Migration `20261222114054_expand_avatar_studio_options` sudah diterapkan pada Supabase. Verifikasi: 3 profil lengkap, 0 tidak lengkap.
+- GitHub Actions #354 SUCCESS pada commit `c27d037` (TypeScript + production build).
+- Vercel Production `dpl_6WMt6pan4yKJYd2spT6MjndacZLF` READY dengan source SHA yang sama.
+- Browser save/reload, dua akun, aksesori lintas sudut, desktop/ponsel belum diuji; jangan tandai avatar selesai sampai checklist lulus.
+
+### Batas produk dan fokus
 - Alur utama tetap Login → Lounge/room → Grisan Circuit solo dengan AI rival → lima soal → BOOST → finish/hasil → leaderboard.
-- Room/lobby dan chat sementara divalidasi server; belum ada multiplayer kart lintas perangkat.
-- Avatar kustom tersimpan pada `game_profiles.avatar_config`; editor Profil memiliki preview 3D, Acak, reset, dan fallback WebGL.
-- GitHub Actions #348 SUCCESS untuk `c469e3d` (TypeScript check + Next production build). HEAD `ecde0f2` adalah dokumentasi saja.
-- Vercel Production deployment terbaru: `dpl_CwEzQg4MDnHjFABDmnTu5zQErNUn` READY, source SHA `c96e168f2a7c400e44deb1b3d85db894d2872189` (termasuk fallback WebGL dan rekonsiliasi arsip).
-- Percobaan deployment lebih baru sebelumnya ditolak HTTP 402 oleh batas penggunaan Vercel.
-- Uji browser, simpan/muat ulang avatar, dua akun, private Realtime, gameplay penuh, mobile/desktop dan load test belum selesai.
-- Audit statis lengkap ringkas: [CODE_AUDIT](CODE_AUDIT_2026-12-22.md); status terperinci: [STATE_RECONCILIATION](STATE_RECONCILIATION_2026-12-22.md).
-
-### Fokus
-Rekonsiliasi arsip → satu deployment Production saat slot tersedia → verifikasi SHA → pengujian manual. Jangan menambah fitur baru sebelum fondasi diuji.
-
-
+- Tidak ada multiplayer kart; integrasi CBT belum aktif.
+- Fokus sekarang hanya menyelesaikan Avatar Studio. Gameplay tidak disentuh sampai verifikasi avatar selesai.
+- Rincian: [Avatar Studio](AVATAR_STUDIO_2026-12-22.md), [Audit Kode](CODE_AUDIT_2026-12-22.md), [Testing](TESTING.md).
 
 ---
 
