@@ -14,7 +14,7 @@ type RoomRow = {
   max_players: number; status: string; created_at: string; expires_at: string;
 };
 type MemberRow = { room_id: string; player_id: string; is_ready: boolean; joined_at: string };
-type ProfileRow = { id: string; display_name: string; avatar_key: string };
+type ProfileRow = { id: string; display_name: string; avatar_key: string; avatar_config: Record<string,string> };
 
 function roomView(room: RoomRow, members: MemberRow[], profiles: ProfileRow[]) {
   const byId = new Map(profiles.map((profile) => [profile.id, profile]));
@@ -33,6 +33,7 @@ function roomView(room: RoomRow, members: MemberRow[], profiles: ProfileRow[]) {
         playerId: member.player_id,
         displayName: profile?.display_name || "Pemain",
         avatarKey: profile?.avatar_key || "explorer-01",
+        avatarConfig: profile?.avatar_config || null,
         isReady: member.is_ready,
         isHost: member.player_id === room.host_player_id,
       };
@@ -51,7 +52,7 @@ async function getRoom(admin: ReturnType<typeof createClient>, roomId: string) {
   if (memberError) throw new Error("member_read_failed");
   const ids = (members || []).map((member) => member.player_id);
   const { data: profiles, error: profileError } = ids.length
-    ? await admin.from("game_profiles").select("id,display_name,avatar_key").in("id", ids)
+    ? await admin.from("game_profiles").select("id,display_name,avatar_key,avatar_config").in("id", ids)
     : { data: [] as ProfileRow[], error: null };
   if (profileError) throw new Error("profile_read_failed");
   return roomView(room as RoomRow, (members || []) as MemberRow[], (profiles || []) as ProfileRow[]);

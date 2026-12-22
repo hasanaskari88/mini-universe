@@ -34,3 +34,5 @@
 CI/build bukan pengganti uji browser dua akun/perangkat. Vercel Production harus diverifikasi berdasarkan SHA commit; perubahan dikumpulkan dalam satu batch karena kuota Hobby.
 
 - Avatar Lounge lokal menghadap sesuai arah gerak WASD/panah; animasi jalan mengayunkan lengan dan kaki. Sinkronisasi gerak pemain remote belum tersedia.
+
+- Profil kini menyediakan kustomisasi avatar native (warna kulit/rambut/mata, gaya rambut, pakaian, sepatu, aksesori) yang disimpan di `game_profiles.avatar_config` dan diterapkan ke avatar 3D Lounge. Validasi browser dan dua akun masih pending.

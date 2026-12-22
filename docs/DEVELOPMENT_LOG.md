@@ -24,3 +24,11 @@ Room belum menjadi multiplayer race. Tidak ada penyimpanan chat. Pengujian dua a
 - Menambahkan ayunan kaki yang berlawanan dengan lengan saat berjalan.
 - Belum mengubah alur Lounge/Grisan Circuit dan tidak menambah dependency.
 - Pengujian browser dan perangkat nyata belum dilakukan; avatar remote masih idle.
+
+
+## 22 Desember 2026 — kustomisasi avatar native
+- Menambahkan konfigurasi JSONB tervalidasi pada profil pemain dan memperbarui grant kolom edit terbatas.
+- Menambahkan kontrol profil untuk warna kulit, rambut, mata, baju, celana, sepatu, model rambut, dan aksesori.
+- Menghubungkan konfigurasi ke Edge Function roster dan model geometri Three.js lokal/remote.
+- Mempertahankan `avatar_key` untuk kompatibilitas akun lama dan preset awal.
+- Belum mengklaim uji browser, dua akun, atau performa perangkat.

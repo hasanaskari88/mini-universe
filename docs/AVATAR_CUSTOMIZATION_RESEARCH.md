@@ -95,7 +95,7 @@ Tahap pertama menggunakan komponen geometri/material Three.js yang sudah ada. Ja
 - Alur Lounge dan Grisan Circuit tidak berubah.
 
 ## Status
-Riset dan rancangan awal selesai. Editor kustom, migration, dan propagasi konfigurasi avatar masih **belum dikerjakan**.
+Riset dan rancangan awal selesai. Migration `avatar_config`, editor pilihan warna/model/aksesori, validasi server action, dan propagasi konfigurasi avatar ke roster room sudah diterapkan pada kode dan database. Uji browser dua akun dan pemeriksaan visual lintas perangkat masih pending.
 
 ## Tambahan kebutuhan gerak avatar — 22 Desember 2026
 - Karakter harus selalu menghadap arah geraknya, termasuk diagonal dan perubahan kiri/kanan; jangan hanya memutar ke portal atau tujuan tetap.

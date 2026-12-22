@@ -26,3 +26,11 @@
 - Gerak diagonal dinormalisasi agar kecepatannya konsisten.
 - Siklus jalan menambahkan ayunan kaki berlawanan dengan lengan; saat diam karakter kembali ke idle.
 - Sinkronisasi gerak avatar remote dan uji browser/perangkat masih belum tersedia.
+
+
+## 22 Desember 2026 — editor avatar kustom
+- Menambahkan `avatar_config` JSONB dengan allowlist nilai untuk warna kulit, rambut, mata, pakaian, sepatu, gaya rambut, dan aksesori.
+- Profil menyimpan pilihan melalui server action; renderer Three.js menerapkannya ke karakter Lounge lokal dan roster room.
+- Edge Function `racing-lobby` mengirim konfigurasi avatar dari profil, bukan payload Broadcast browser.
+- Akun lama tetap memiliki `avatar_key` sebagai fallback; tidak ada upload selfie/model atau layanan tambahan.
+- Pengujian browser dua akun dan lintas perangkat belum dilakukan.

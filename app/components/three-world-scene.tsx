@@ -3,9 +3,10 @@
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 
-type LoungePlayer = { display_name: string; avatar_key: string };
+export type AvatarConfig = { skinColor:string; hairStyle:string; hairColor:string; eyeColor:string; shirtColor:string; pantsColor:string; shoeColor:string; accessory:string };
+type LoungePlayer = { display_name: string; avatar_key: string; avatar_config?: AvatarConfig };
 
-export default function ThreeWorldScene({ players = [], localAvatarKey = "explorer-01", onEnter }: { players?: LoungePlayer[]; localAvatarKey?: string; onEnter?: () => void }) {
+export default function ThreeWorldScene({ players = [], localAvatarKey = "explorer-01", localAvatarConfig, onEnter }: { players?: LoungePlayer[]; localAvatarKey?: string; localAvatarConfig?: AvatarConfig; onEnter?: () => void }) {
   const host = useRef<HTMLDivElement>(null);
   const [supported, setSupported] = useState(true);
   const playersRef = useRef(players);
@@ -123,22 +124,27 @@ export default function ThreeWorldScene({ players = [], localAvatarKey = "explor
       "leaf-03": { shirt: "#39bd83", hair: "#315b48", accent: "#a8f06b", style: "leaf" },
       "star-04": { shirt: "#a27aff", hair: "#40365f", accent: "#ffe16b", style: "star" },
     };
-    const makeExplorer = (key: string, index: number) => {
+    const makeExplorer = (key: string, index: number, config?: AvatarConfig) => {
       const palette = avatarColors[key] || avatarColors["explorer-01"];
       const avatar = new THREE.Group();
-      const skin = mat("#f5c49e"), shirt = mat(palette.shirt, 0.62);
-      const trim = mat(palette.accent, 0.48), hairMat = mat(palette.hair);
-      const pants = mat("#344b70"), shoe = mat("#f7f8ff", 0.5);
+      const skin = mat(config?.skinColor ?? "#f5c49e"), shirt = mat(config?.shirtColor ?? palette.shirt, 0.62);
+      const trim = mat(palette.accent, 0.48), hairMat = mat(config?.hairColor ?? palette.hair);
+      const pants = mat(config?.pantsColor ?? "#344b70"), shoe = mat(config?.shoeColor ?? "#f7f8ff", 0.5);
+      const eyeMaterial = mat(config?.eyeColor ?? "#3b5273");
       const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.39, 0.55, 5, 10), shirt);
       torso.position.y = 1.04; torso.scale.set(1, 1.02, 0.72); avatar.add(torso);
       const collar = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.055, 7, 16), trim);
       collar.rotation.x = Math.PI / 2; collar.position.set(0, 1.43, 0.02); avatar.add(collar);
       const head = new THREE.Mesh(new THREE.SphereGeometry(0.39, 20, 16), skin);
       head.position.y = 1.78; avatar.add(head);
-      const hair = new THREE.Mesh(new THREE.SphereGeometry(0.405, 18, 12), hairMat);
-      hair.scale.set(1.02, 0.5, 1.02); hair.position.set(0, 2.04, -0.015); avatar.add(hair);
+      const hairGeometry = config?.hairStyle === "spiky" ? new THREE.ConeGeometry(0.43, 0.72, 8) : new THREE.SphereGeometry(0.405, 18, 12);
+      const hair = new THREE.Mesh(hairGeometry, hairMat);
+      hair.scale.set(1.02, config?.hairStyle === "spiky" ? 0.85 : config?.hairStyle === "curly" ? 0.68 : 0.5, 1.02);
+      hair.position.set(0, config?.hairStyle === "spiky" ? 2.18 : 2.04, -0.015); avatar.add(hair);
+      if (config?.hairStyle === "long") { const backHair = new THREE.Mesh(new THREE.CapsuleGeometry(0.16,0.42,4,8),hairMat); backHair.position.set(0,1.72,-0.28); avatar.add(backHair); }
+      if (config?.hairStyle === "curly") for (const x of [-0.24,0,0.24]) { const curl=new THREE.Mesh(new THREE.SphereGeometry(0.16,10,8),hairMat); curl.position.set(x,2.12,0.02); avatar.add(curl); }
       for (const x of [-0.145, 0.145]) {
-        const eye = new THREE.Mesh(new THREE.SphereGeometry(0.045, 10, 8), dark);
+        const eye = new THREE.Mesh(new THREE.SphereGeometry(0.045, 10, 8), eyeMaterial);
         eye.position.set(x, 1.81, 0.355); avatar.add(eye);
         const brow = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.025, 0.035), hairMat);
         brow.position.set(x, 1.91, 0.35); avatar.add(brow);
@@ -147,20 +153,21 @@ export default function ThreeWorldScene({ players = [], localAvatarKey = "explor
       nose.position.set(0, 1.72, 0.38); avatar.add(nose);
       const smile = new THREE.Mesh(new THREE.TorusGeometry(0.09, 0.018, 6, 14, Math.PI), dark);
       smile.position.set(0, 1.67, 0.36); smile.rotation.z = Math.PI; avatar.add(smile);
-      if (palette.style === "cap") {
+      const accessory = config?.accessory ?? palette.style;
+      if (accessory === "cap") {
         const cap = new THREE.Mesh(new THREE.SphereGeometry(0.43, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2), trim);
         cap.position.set(0, 2.08, 0); avatar.add(cap);
         const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.38, 0.07, 20), trim);
         brim.scale.set(1, 1, 0.65); brim.position.set(0, 2.04, 0.12); avatar.add(brim);
-      } else if (palette.style === "comet") {
+      } else if (accessory === "comet") {
         const orbit = new THREE.Mesh(new THREE.TorusGeometry(0.48, 0.045, 7, 24), trim);
         orbit.position.y = 2.0; orbit.rotation.x = 0.45; avatar.add(orbit);
         const star = new THREE.Mesh(new THREE.SphereGeometry(0.13, 12, 10), trim);
         star.position.set(0.42, 2.22, 0); avatar.add(star);
-      } else if (palette.style === "leaf") {
+      } else if (accessory === "leaf") {
         const leaf = new THREE.Mesh(new THREE.SphereGeometry(0.2, 12, 10), trim);
         leaf.scale.set(0.55, 1.5, 0.35); leaf.position.set(0.2, 2.25, 0); leaf.rotation.z = -0.55; avatar.add(leaf);
-      } else {
+      } else if (accessory === "star") {
         const star = new THREE.Mesh(new THREE.IcosahedronGeometry(0.22, 0), trim);
         star.position.set(0, 2.35, 0); avatar.add(star);
       }
@@ -189,7 +196,7 @@ export default function ThreeWorldScene({ players = [], localAvatarKey = "explor
     };
     function syncLoungeAvatars() {
       const current = playersRef.current;
-      const signature = current.map((p) => p.display_name + ":" + p.avatar_key).join("|");
+      const signature = current.map((p) => p.display_name + ":" + p.avatar_key + ":" + JSON.stringify(p.avatar_config ?? null)).join("|");
       if (signature === playerSignatureRef.current) return;
       playerSignatureRef.current = signature;
       while (avatarLayer.children.length) {
@@ -204,7 +211,7 @@ export default function ThreeWorldScene({ players = [], localAvatarKey = "explor
         });
       }
       current.slice(0, 12).forEach((participant, index) => {
-        const avatar = makeExplorer(participant.avatar_key, index);
+        const avatar = makeExplorer(participant.avatar_key, index, participant.avatar_config);
         const angle = (index / Math.max(1, Math.min(current.length, 12))) * Math.PI * 2;
         avatar.position.set(Math.cos(angle) * 2.65, 1.22, Math.sin(angle) * 2.05);
         avatarLayer.add(avatar);
@@ -212,7 +219,7 @@ export default function ThreeWorldScene({ players = [], localAvatarKey = "explor
     }
 
     // Karakter lokal memakai model 3D yang sama dengan pemain lain.
-    const localAvatar = makeExplorer(localAvatarKey, 0);
+    const localAvatar = makeExplorer(localAvatarKey, 0, localAvatarConfig);
     localAvatar.position.set(0, 1.22, 4.8);
     scene.add(localAvatar);
     const heldKeys = new Set<string>();

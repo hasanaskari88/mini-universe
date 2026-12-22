@@ -5,8 +5,8 @@ import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import ThreeWorldScene from "../components/three-world-scene";
 
-type RoomPlayer = { display_name: string; avatar_key: string };
-type LobbyPlayer = { playerId: string; displayName: string; avatarKey: string; isReady: boolean; isHost: boolean };
+type RoomPlayer = { display_name: string; avatar_key: string; avatar_config?: import("../components/three-world-scene").AvatarConfig };
+type LobbyPlayer = { playerId: string; displayName: string; avatarKey: string; avatarConfig?: import("../components/three-world-scene").AvatarConfig; isReady: boolean; isHost: boolean };
 type LobbyRoom = { id: string; roomCode: string; hostPlayerId: string; grade: number; maxPlayers: number; status: string; createdAt: string; expiresAt: string; players: LobbyPlayer[] };
 type ChatMessage = { id: string; playerId: string; displayName: string; text: string; announcement: boolean };
 const avatarStyles: Record<string, string> = { "explorer-01": "adventurer", "comet-02": "lorelei", "leaf-03": "bottts", "star-04": "pixel-art" };
@@ -62,11 +62,12 @@ export default function LoungeRoom() {
         if (!alive) return;
         setCurrentUserId(auth.user.id);
         const { data: profile } = await supabase.from("game_profiles")
-          .select("display_name,avatar_key").eq("id", auth.user.id).maybeSingle();
+          .select("display_name,avatar_key,avatar_config").eq("id", auth.user.id).maybeSingle();
         if (!alive) return;
         setPlayer({
           display_name: profile?.display_name || "Explorer",
           avatar_key: profile?.avatar_key || "explorer-01",
+          avatar_config: profile?.avatar_config,
         });
         const data = await lobbyAction("current");
         if (!alive) return;
@@ -213,7 +214,7 @@ export default function LoungeRoom() {
     </header>
     {announcement ? <div className="lounge-announcement" role="status"><span>📢</span><div><b>PENGUMUMAN ROOM</b><strong>{announcement}</strong></div></div> : null}
     <section className="lounge-room">
-      <ThreeWorldScene players={room.players.filter((member) => member.playerId !== currentUserId).map((member) => ({ display_name: member.displayName, avatar_key: member.avatarKey }))} localAvatarKey={player?.avatar_key || "explorer-01"} onEnter={() => router.push("/racing")}/>
+      <ThreeWorldScene players={room.players.filter((member) => member.playerId !== currentUserId).map((member) => ({ display_name: member.displayName, avatar_key: member.avatarKey, avatar_config: member.avatarConfig }))} localAvatarKey={player?.avatar_key || "explorer-01"} localAvatarConfig={player?.avatar_config} onEnter={() => router.push("/racing")}/>
       <div className="lounge-room-title"><span>WAITING LOUNGE</span><strong>Tempat berkumpul sebelum balapan</strong></div>
       <aside className="lounge-room-sidebar">
         <div className="lounge-sidebar-heading"><strong>PEMAIN ROOM</strong><span>{room.players.length}/{room.maxPlayers}</span></div>

@@ -43,3 +43,11 @@ Diperbarui: 22 Desember 2026.
 - [x] Siklus jalan mengayunkan lengan dan kaki; idle saat tidak bergerak.
 - [ ] Uji gerak dan animasi di browser desktop/ponsel belum dilakukan.
 - [ ] Posisi/arah gerak avatar pemain lain belum disinkronkan; roster remote tetap idle.
+
+
+## Kustomisasi avatar — 22 Desember 2026
+- [x] Kolom `avatar_config` dan validasi allowlist database/server sudah diterapkan.
+- [x] Profil menyimpan warna, rambut, mata, pakaian, sepatu, dan aksesori.
+- [x] Konfigurasi avatar diteruskan oleh Edge Function roster dan dipakai oleh renderer Lounge.
+- [ ] Uji simpan/muat ulang, dua akun, dan visual desktop/ponsel masih pending.
+- [ ] Pratinjau profil masih berupa tampilan ringkas; model 3D penuh terlihat di Lounge.

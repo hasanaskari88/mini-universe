@@ -55,3 +55,12 @@ Diperbarui: 22 Desember 2026.
 - [ ] Ayunan lengan dan kaki selaras dengan gerak; idle kembali saat input dilepas.
 - [ ] Uji keyboard, kontrol sentuh (jika tersedia), dan performa desktop/ponsel.
 - Catatan implementasi kode dasar sudah masuk; semua item pengujian di atas masih belum diverifikasi lewat browser nyata.
+
+
+## Kustomisasi avatar — 22 Desember 2026
+- [ ] Ubah warna kulit/rambut/mata, model rambut, pakaian, sepatu, dan aksesori; simpan lalu muat ulang profil.
+- [ ] Pastikan setiap pilihan tersimpan di `game_profiles.avatar_config` dan ditolak bila nilai di luar allowlist.
+- [ ] Masuk dua akun ke room yang sama; pastikan roster 3D menampilkan konfigurasi masing-masing.
+- [ ] Periksa semua model rambut/aksesori di desktop dan ponsel; pastikan tidak clipping.
+- [ ] Pastikan akun lama tetap tampil dengan preset fallback dan alur Grisan Circuit tidak berubah.
+- Catatan: migration dan kode sudah diterapkan; checklist ini belum diuji lewat browser nyata.

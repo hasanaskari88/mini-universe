@@ -42,3 +42,10 @@ Target 20–100 pemain adalah sasaran uji, bukan kapasitas terverifikasi. CI bel
 - Animasi jalan mengayunkan lengan dan kaki bergantian; saat diam kembali ke pose idle.
 - Avatar roster remote belum menerima transform/posisi gerak live; mereka tetap idle. Jangan menyimpan koordinat setiap frame ke PostgreSQL.
 - Pemeriksaan visual browser dan ponsel masih pending.
+
+
+## Kustomisasi avatar — 22 Desember 2026
+- `game_profiles.avatar_config` menyimpan warna kulit/rambut/mata, gaya rambut, warna baju/celana/sepatu, dan aksesori sebagai JSONB dengan allowlist constraint.
+- Profil menyimpan pilihan melalui server action; kolom yang boleh diperbarui pemain dibatasi pada `display_name`, `avatar_key`, `avatar_config`, `updated_at`.
+- `racing-lobby` mengirim konfigurasi profil pada roster. `ThreeWorldScene` membangun avatar lokal dan remote dengan pilihan yang sama.
+- Akun lama memakai konfigurasi default dan `avatar_key` sebagai fallback. Tidak ada foto/selfie atau aset eksternal.
