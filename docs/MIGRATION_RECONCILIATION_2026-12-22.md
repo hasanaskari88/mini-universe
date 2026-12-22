@@ -25,9 +25,9 @@ Repository branch audit dan database live telah diselaraskan. Tidak ada migratio
 | atomic_racing_completion_and_five_question_limits | 20261222053651 | 20261222053651_atomic_racing_completion_and_five_question_limits.sql |
 | add_custom_player_avatar_config | 20261222074925 | 20261222074925_add_custom_player_avatar_config.sql |
 | expand_avatar_studio_options | 20261222114054 | 20261222114054_expand_avatar_studio_options.sql |
-| fix_avatar_defaults_and_game_profile_privileges | 20261222124702 | 20261222124702_fix_avatar_defaults_and_game_profile_privileges.sql |
+| fix_avatar_defaults_and_game_profile_privileges | 20261222124702 | 20261222124702_fix_avatar_defaults_and_game_profile_privileges.sql |\n| stabilize_racing_attempts_and_question_timing | 20261222125801 | 20261222125801_stabilize_racing_attempts_and_question_timing.sql |
 
-Remote Supabase migration list telah diperiksa setelah penerapan dan memuat 17 versi di atas.
+Remote Supabase migration list setelah Batch 2 memuat 18 versi di atas; file lokal harus sama persis.
 
 ## Rekonsiliasi historis
 - Lima migration dengan timestamp file lama dipulihkan ke timestamp live; isi SQL disalin dari statement migration live.
@@ -54,7 +54,7 @@ File: `supabase/migrations/20261222124702_fix_avatar_defaults_and_game_profile_p
 ## Yang masih harus diuji sebelum Batch 0 ditutup sepenuhnya
 - [ ] Jalankan provisioning peserta baru melalui admin bulk-create dan pastikan profil tersimpan memakai default baru.
 - [ ] Uji edit profil melalui browser untuk memastikan UPDATE kolom terbatas masih berfungsi.
-- [x] Cocokkan daftar file migration repository dengan remote Supabase: 17 file lokal dan 17 versi remote, tidak ada yang hanya muncul di salah satu sisi. Pemeriksaan dilakukan melalui GitHub tree dan Supabase migration list; CLI lokal belum dijalankan.
+- [x] Cocokkan daftar file migration repository dengan remote Supabase: 18 file lokal dan 18 versi remote, tidak ada yang hanya muncul di salah satu sisi. Pemeriksaan dilakukan melalui GitHub tree dan Supabase migration list; CLI lokal belum dijalankan.
 - [ ] Uji instalasi database bersih dari seluruh migration dalam urutan nama file.
 
 ## Aturan
