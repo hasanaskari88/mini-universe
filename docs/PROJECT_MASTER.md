@@ -531,3 +531,10 @@ Arsitektur room diperketat sebelum melanjutkan ke fitur multiplayer:
 - Isi chat tidak diarsipkan dan tidak ada tabel pesan. Rate limit sementara bersifat best-effort per instance, belum global.
 - Cleanup room waiting kedaluwarsa terjadi saat action lobby.
 - Migration diterapkan dan katalog database diverifikasi. GitHub Actions #331 SUCCESS, Vercel Production READY, dan racing-lobby v2 ACTIVE. Uji dua akun/perangkat serta setting Realtime Allow public access masih pending.
+
+
+## Pembaruan arsip — editor avatar 3D Profil (22 Desember 2026)
+- Profil kini memakai `app/components/avatar-customizer.tsx` untuk pratinjau Three.js langsung dan pilihan karakter real-time.
+- Kontrol Acak/Atur ulang hanya mengubah state lokal; simpan tetap melalui server action tervalidasi.
+- Fallback WebGL tersedia. Uji browser, simpan/muat ulang, dua akun, dan visual lintas perangkat tetap pending.
+- Alur produk tidak berubah: Login → Lounge/room → Grisan Circuit solo → lima soal → BOOST → finish → hasil/leaderboard.
