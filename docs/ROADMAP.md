@@ -25,3 +25,9 @@ Diperbarui: 22 Desember 2026.
 - Tidak menulis posisi kart per frame ke PostgreSQL.
 - Evaluasi Node/Colyseus hanya bila pengukuran membuktikan Broadcast tidak cukup.
 - CBT sumber tetap read-only dan belum terintegrasi.
+
+
+## Penguatan fondasi room — selesai 22 Desember 2026
+- [x] Satu pemain hanya memiliki satu membership room pada satu waktu; dijaga oleh unique index dan advisory lock RPC.
+- [ ] Uji dua permintaan join bersamaan untuk akun yang sama.
+- [ ] Lanjutkan ke countdown/race session setelah kontrak room dan pengujian dua akun terverifikasi.

@@ -114,3 +114,10 @@ Lihat [Arsip Induk](PROJECT_MASTER.md) untuk ringkasan dan indeks dokumentasi.
 - Kapasitas awal 8 pemain per room dan expiry 60 menit adalah batas operasional fondasi, bukan batas akhir multiplayer.
 - Racing solo tetap tersedia. Jangan menyebut room/ready sebagai multiplayer race sebelum start serentak, race session, dan sinkronisasi kart selesai.
 - Jangan menyimpan posisi setiap frame ke PostgreSQL; gunakan Broadcast terbatas untuk event gerakan pada tahap lanjutan.
+
+
+## ADR-020 — Satu membership room aktif per pemain
+**Status:** Diimplementasikan, 22 Desember 2026.
+**Keputusan:** Satu akun pemain hanya dapat memiliki satu baris membership pada `racing_room_players` pada satu waktu. Database menegakkan aturan melalui unique index pada `player_id`; RPC join mengambil advisory transaction lock per pemain untuk membuat pemeriksaan dan insert aman terhadap permintaan serentak.
+**Alasan:** Pemeriksaan membership yang hanya mengunci baris room tidak cukup ketika satu pemain mengirim dua permintaan join ke dua room berbeda secara bersamaan.
+**Konsekuensi:** Pemain harus keluar dari room saat ini sebelum bergabung ke room lain. Tidak mengubah alur racing solo atau status multiplayer race.

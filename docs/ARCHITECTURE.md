@@ -27,3 +27,10 @@ Room/ready belum memiliki start bersama, countdown, race session, atau sinkronis
 Tabel room tidak dapat dimutasi langsung oleh browser. Presence hanya untuk online status. Daftar room diperbarui saat panel dibuka atau tombol refresh ditekan; tidak ada polling otomatis. CBT hanya boleh diakses melalui API baca khusus.
 
 Target 20–100 pemain adalah sasaran uji, bukan kapasitas yang telah dibuktikan. CI Next.js tidak membuktikan fungsi Deno atau browser E2E.
+
+
+## Penguatan konsistensi keanggotaan room — 22 Desember 2026
+- Satu akun pemain hanya boleh memiliki satu membership room pada satu waktu.
+- Unique index `racing_room_players_one_room_per_player_idx` pada `player_id` menjadi pengaman database; RPC `join_racing_room` mengambil advisory transaction lock per pemain sebelum memeriksa membership dan menambahkan anggota.
+- Ini menutup kondisi dua permintaan join serentak ke room berbeda yang sebelumnya dapat lolos dari pemeriksaan per-room.
+- Perubahan tidak mengubah alur solo, attempt, reward, atau channel Realtime. Multiplayer race masih belum tersedia.

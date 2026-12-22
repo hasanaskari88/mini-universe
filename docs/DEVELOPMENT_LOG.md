@@ -1082,3 +1082,18 @@ Verifikasi:
 - Musik hanya berjalan saat balapan aktif, berhenti ketika pause/kuis atau game berakhir. AudioContext dibuka dari interaksi pemain untuk mematuhi pembatasan autoplay browser.
 - Tidak mengubah Edge Function, skema database, generator soal, validasi jawaban, atau reward.
 - Status: source dan dokumentasi disiapkan dalam satu batch; CI, build, dan uji browser belum diverifikasi. Jangan menyatakan audio sudah tayang sebelum commit dan deployment Production diverifikasi.
+
+
+## 22 Desember 2026 — Penguatan membership room
+
+**Tujuan:** mencegah satu akun tercatat di dua room ketika dua permintaan join terjadi hampir bersamaan.
+
+**Perubahan database:**
+- Memeriksa data aktif: tidak ditemukan pemain dengan lebih dari satu membership.
+- Menambahkan unique index `racing_room_players_one_room_per_player_idx` pada `player_id`.
+- Memperbarui RPC `join_racing_room` agar mengambil advisory transaction lock per pemain sebelum validasi dan insert; akses EXECUTE tetap hanya untuk `service_role`.
+- Migration tercatat sebagai `prevent_multiple_racing_room_memberships`.
+
+**Verifikasi:** migration berhasil diterapkan; query katalog PostgreSQL mengonfirmasi unique index tersedia. Belum dilakukan uji dua browser bersamaan.
+
+**Batasan:** ini memperkuat waiting room, bukan mengaktifkan countdown atau balapan multiplayer. Temuan advisor terpisah: `racing_attempts` memiliki RLS tanpa policy (akses tertutup), dan leaked-password protection Supabase Auth belum aktif. Keduanya tidak diubah pada patch ini.

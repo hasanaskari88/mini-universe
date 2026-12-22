@@ -30,3 +30,11 @@ Diperbarui: 22 Desember 2026.
 - [ ] Broadcast snapshot kart terbatas tanpa write per frame ke database.
 - [ ] Ranking progress, reconnect, dan host disconnect.
 - [ ] Load test sampai target 20–100 pemain total.
+
+
+## Konsistensi membership room
+- [x] Sebelum perubahan, query duplikasi membership mengembalikan nol baris.
+- [x] Migration `prevent_multiple_racing_room_memberships` berhasil diterapkan.
+- [x] Query katalog PostgreSQL mengonfirmasi unique index pada `racing_room_players.player_id`.
+- [ ] Uji race condition join serentak dari dua sesi untuk akun yang sama.
+- [ ] Uji alur room create/join/ready/leave pada dua akun nyata.

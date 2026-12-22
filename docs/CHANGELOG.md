@@ -26,3 +26,8 @@
 - Memperbaiki rival AI: tanpa teleport, menghindari rintangan, dan menerima penalti ketika gagal.
 - Memisahkan lapisan HUD/audio/BOOST/kontrol agar tidak saling bertumpuk.
 - Tetap memakai lima soal dan validasi server yang ada; tanpa perubahan database atau Edge Function.
+
+
+## 22 Desember 2026 — Penguatan room
+- Mencegah satu pemain masuk ke dua room secara bersamaan melalui unique index dan advisory lock pada RPC join.
+- Tidak mengubah gameplay solo, sistem soal, reward, atau CBT sumber.

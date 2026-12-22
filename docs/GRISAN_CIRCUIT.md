@@ -49,3 +49,7 @@ Migration room telah diterapkan dan tabel/RLS/grants/RPC diperiksa. CI/Productio
 - HUD, audio, tombol BOOST, dan kontrol arah dipisahkan agar tidak saling menutupi; tata letak ponsel disesuaikan.
 - Batas: ini tetap mode solo dengan AI lokal. Room/ready sudah ada, tetapi countdown serentak, sinkronisasi kart lintas perangkat, dan balapan online belum dibuat. Broadcast direncanakan sebagai transport awal, bukan fisika server-authoritative.
 - Tidak ada perubahan Edge Function soal, attempt, poin, ledger, database, atau CBT sumber.
+
+
+## Konsistensi membership room — 22 Desember 2026
+Database memastikan satu akun hanya tercatat di satu room pada satu waktu. Unique index pada `racing_room_players.player_id` dan advisory transaction lock di RPC join melindungi permintaan join yang bersamaan. Ini hanya perbaikan waiting room; balapan lintas perangkat belum aktif.

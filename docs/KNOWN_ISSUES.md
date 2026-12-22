@@ -27,3 +27,10 @@ Room expired setelah 60 menit; cleanup berjalan saat list/current/create dipangg
 - [ ] Uji AI menghindar, penalti tabrakan, dan tidak teleport/menjauh secara tidak wajar.
 - [ ] Uji HUD/audio/BOOST/kontrol di desktop dan ponsel.
 - [ ] Room belum menjadi balapan online: countdown, kart Broadcast, reconnect, dan hasil race belum tersedia.
+
+
+## Room dan multiplayer
+- [x] Mencegah satu pemain memiliki membership di beberapa room secara bersamaan (unique index + advisory lock).
+- [ ] Uji join serentak dari dua sesi/perangkat untuk akun yang sama dan pastikan hanya satu yang berhasil.
+- [ ] Multiplayer race tetap belum tersedia: countdown bersama, race session, sinkronisasi kart, finish lintas perangkat, dan reconnect.
+- [ ] Advisor Supabase menandai RLS tanpa policy pada `racing_attempts` (akses tertutup) dan leaked-password protection Auth belum aktif; evaluasi terpisah sebelum mengubah kebijakan.

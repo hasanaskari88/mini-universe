@@ -513,3 +513,10 @@ Rujukan detail: [Grisan Circuit](GRISAN_CIRCUIT.md). CI/build harus lulus dan Pr
 
 ## Pembaruan 22 Desember 2026 — Audio Grisan Circuit
 Efek suara dan musik latar sintetis ditambahkan melalui Web Audio API. Kontrol efek dan musik terpisah serta preferensinya tersimpan di browser. Lihat [Grisan Circuit](GRISAN_CIRCUIT.md) dan [Development Log](DEVELOPMENT_LOG.md). CI dan uji browser tetap menjadi gerbang verifikasi.
+
+
+## Koreksi status room — 22 Desember 2026
+
+Membership room kini memiliki perlindungan satu pemain–satu room pada level database. Unique index `racing_room_players_one_room_per_player_idx` dan advisory transaction lock pada RPC `join_racing_room` mencegah join serentak membuat satu pemain tercatat di beberapa room. Tidak ada pemain duplikat yang ditemukan sebelum penerapan.
+
+Patch ini hanya memperkuat waiting room. Belum ada countdown bersama, race session, sinkronisasi kart, atau finish multiplayer. Status CI/Production dan uji browser dicatat terpisah; jangan menyamakan build sukses dengan uji permainan.
