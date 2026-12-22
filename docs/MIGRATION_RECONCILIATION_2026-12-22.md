@@ -45,7 +45,7 @@ File: `supabase/migrations/20261222124702_fix_avatar_defaults_and_game_profile_p
 
 ## Verifikasi live setelah migration
 - Remote migration list memuat versi baru `20261222124702`.
-- Default kolom sudah berisi tiga field wajib Avatar Studio.
+- Default kolom sudah berisi tiga field wajib Avatar Studio dan diuji dengan UPDATE `SET avatar_config = DEFAULT` pada satu profil dalam transaksi yang di-rollback; constraint menerima nilai default tersebut tanpa mengubah data permanen.
 - Constraint `game_profiles_avatar_config_valid` tervalidasi.
 - `authenticated`: SELECT=true; INSERT/UPDATE tabel/DELETE/TRUNCATE/TRIGGER/REFERENCES=false.
 - UPDATE per kolom: hanya display_name, avatar_key, updated_at, avatar_config yang true.
