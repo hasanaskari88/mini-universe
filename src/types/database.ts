@@ -78,6 +78,7 @@ export type Database = {
           username: string
           display_name: string
           avatar_key: string
+          avatar_config: Json
           role: string
           class_id: string | null
           created_at: string
@@ -88,6 +89,7 @@ export type Database = {
           username: string
           display_name: string
           avatar_key?: string
+          avatar_config?: Json
           role?: string
           class_id?: string | null
           created_at?: string
@@ -98,6 +100,7 @@ export type Database = {
           username?: string
           display_name?: string
           avatar_key?: string
+          avatar_config?: Json
           role?: string
           class_id?: string | null
           created_at?: string
