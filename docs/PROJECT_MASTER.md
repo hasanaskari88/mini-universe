@@ -551,3 +551,12 @@ Audit statis repository dan live Supabase tahap menyeluruh selesai. Prioritas pe
 
 ### Koreksi hasil perbandingan migration
 Isi SQL keenam migration yang timestamp-nya berbeda telah dibandingkan dengan statements di Supabase. Lima cocok secara substansi; file add_custom_player_avatar_config berbeda secara material dari migration live 20261222074925 dan posisinya berada setelah expand_avatar_studio_options. File tersebut tidak boleh sekadar di-rename. Rincian tindakan ada di [MIGRATION_RECONCILIATION_2026-12-22](MIGRATION_RECONCILIATION_2026-12-22.md).
+
+### Masukan produk baru — Lounge dan Admin (22 Desember 2026)
+- Room saat ini masih waiting lounge; tombol Siap hanya memperbarui `racing_room_players.is_ready`, belum memulai race. Balapan dari lounge masih menuju Grisan Circuit solo.
+- Kapasitas 8 perlu dievaluasi menjadi 15 melalui seluruh kontrak database/RPC/Edge Function/UI/Realtime, bukan angka tampilan saja.
+- Target berikutnya: host memulai sesi minimal dua pemain dengan aturan kesiapan yang jelas, countdown server, race session, dan starting grid dari satu free qualification run (hasil terbaik start pertama; urutan berikutnya menyusul).
+- Lintasan diperpanjang melalui desain segmen gate–zona aman–obstacle–checkpoint–finish, bukan sekadar memperpanjang geometri.
+- Admin memerlukan reset PIN dan cetak kartu massal (misalnya 30 peserta), PIN custom saat penerbitan/reset, serta ringkasan hasil batch.
+- Nickname boleh random/diubah, tetapi akun Auth dan identitas profil harus stabil supaya seluruh riwayat tetap menyatu.
+- Semua ini masuk roadmap Batch 3A/3B setelah Batch 0–2; belum diimplementasikan dan belum dideploy.
