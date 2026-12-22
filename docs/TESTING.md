@@ -152,3 +152,15 @@ Diperbarui: 22 Desember 2026.
 - [x] GitHub Actions #355 pada commit `58605748426d9fc00e69e52496a0705f9fc94841`: dependency install SUCCESS, TypeScript check SUCCESS, production build SUCCESS.
 - [ ] Browser visual, simpan/muat ulang, dua akun, multi-angle, desktop/ponsel masih pending.
 - Catatan: CI build tidak membuat deployment Vercel.
+
+## Batch 2 — Grisan Circuit stabilization
+- [ ] Jalankan lima ronde; setelah setiap gate, ukur jarak ke obstacle berikutnya dan pastikan tidak ada tabrakan instan setelah resume.
+- [ ] Uji speed normal dan BOOST; zona aman tetap cukup pada speed maksimum.
+- [ ] Tabrakan pertama/kedua hanya mengurangi satu nyawa; cooldown 1,2 detik mencegah hit beruntun; nyawa ketiga memicu game over.
+- [ ] HUD menampilkan KOIN SESI, SKOR SESI, POIN AKUN; poin akun tetap dash sampai hasil final tersimpan.
+- [ ] HUD tetap terbaca saat kartu soal muncul; overlay tidak menggelapkan teks/ikon secara berlebihan.
+- [ ] Waktu BOOST hanya mengukur waktu menjawab sejak question_started_at; waktu berkendara menuju gate berikutnya tidak mengurangi gain.
+- [ ] Mulai balapan baru saat attempt lama aktif; attempt lama berubah failed dan hanya satu attempt baru berstatus active.
+- [ ] Tutup tab/keluar di tengah race, lalu mulai lagi; tidak ada unique-index error.
+- [ ] Jawaban final dengan jaringan lambat/retry; pastikan reward tidak ganda dan hasil bisa dipulihkan.
+- [ ] Cocokkan SKOR SESI dengan POIN AKUN/ledger/leaderboard; jangan menyamakan skor lokal dengan poin yang disimpan.
