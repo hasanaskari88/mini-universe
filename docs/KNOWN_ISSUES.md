@@ -9,7 +9,8 @@ Diperbarui: 22 Desember 2026.
 - [x] Leaderboard total soal disamakan menjadi lima.
 - [x] Attempt completed dan reward ledger atomik lewat RPC.
 - [x] Constraint attempt disamakan dengan lima ronde.
-- [x] Edge Function racing-game v9 dan leaderboard v6 aktif.
+- [x] Query inti room/member/profile mengembalikan error eksplisit jika gagal.
+- [x] Edge Function racing-game v9, leaderboard v6 dan racing-lobby v3 aktif.
 
 ## Menunggu uji manual
 - [ ] Dua akun: create/join/roster/ready/leave/host transfer.
@@ -20,7 +21,6 @@ Diperbarui: 22 Desember 2026.
 - [ ] Posisi rival, AI menghindari rintangan, penalti tabrakan dan cooldown.
 
 ## Pekerjaan lanjutan
-- [ ] Query roster harus meneruskan error query inti, bukan fallback roster parsial.
 - [ ] Tambahkan unit/integration/browser test setelah pengujian manual awal.
 - [ ] Tinjau lockfile untuk reproducibility CI.
 - [ ] Leaked Password Protection Supabase Auth masih tercatat nonaktif pada advisor sebelumnya.

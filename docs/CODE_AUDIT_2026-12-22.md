@@ -10,15 +10,18 @@ Audit statis mencakup login, profil/admin, lounge/room, Edge Functions lobby/gam
 5. Leaderboard membaca hasil attempt dan ledger poin.
 
 ## Temuan dan status
-- [x] Leaderboard racing sebelumnya menyebut 8 soal, sekarang 5 sesuai gameplay.
-- [x] Finalisasi attempt dan pencatatan reward sebelumnya terpisah, sekarang dilakukan dalam satu transaksi RPC `complete_racing_attempt`.
-- [x] Constraint attempt diselaraskan menjadi 5 ronde dan maksimal 5 jawaban benar. Pemeriksaan sebelum migration: 12 attempt, tidak ada nilai di luar batas.
-- [ ] Query profil/anggota pada getRoom/listRooms masih perlu meneruskan error inti agar roster tidak tampak parsial.
+- [x] Leaderboard racing menyebut lima soal sesuai gameplay.
+- [x] Finalisasi attempt dan reward ledger berada dalam satu transaksi RPC complete_racing_attempt.
+- [x] Constraint attempt diselaraskan menjadi lima ronde dan maksimal lima jawaban benar.
+- [x] Query inti room/member/profile pada racing-lobby meneruskan error; kegagalan tidak disamarkan sebagai roster kosong/parsial.
 - [ ] CI masih sebatas TypeScript check dan production build; belum ada unit/integration/browser E2E test.
 - [ ] Workflow menggunakan npm install; lockfile tidak terlihat pada branch yang diaudit. Tinjau apakah perlu package-lock untuk reproducibility.
 
 ## Perbaikan hasil racing
-Migration `20261222122000_atomic_racing_completion_and_five_question_limits` berhasil diterapkan. RPC mengambil row attempt dengan FOR UPDATE, memvalidasi pemilik/status/ronde, memperbarui attempt dan menulis reward ledger dalam transaksi yang sama. Jika salah satu operasi gagal, seluruh transaksi rollback. RPC hanya dapat dieksekusi service_role. Edge Function racing-game v9 dan leaderboard v6 aktif dengan JWT verification.
+Migration 20261222122000_atomic_racing_completion_and_five_question_limits berhasil diterapkan. RPC mengambil row attempt dengan FOR UPDATE, memvalidasi pemilik/status/ronde, memperbarui attempt dan menulis reward ledger dalam transaksi yang sama. RPC hanya dapat dieksekusi service_role. Edge Function racing-game v9 dan leaderboard v6 aktif dengan JWT verification.
+
+## Perbaikan query room
+Edge Function racing-lobby v3 membedakan room yang memang tidak ditemukan dari kegagalan query. Kegagalan query room, membership, atau profil diteruskan sebagai error layanan, bukan ditampilkan sebagai roster parsial. JWT verification tetap aktif.
 
 ## Pengujian manual tetap diperlukan
 1. Dua akun: create/join, roster, ready/unready, host transfer.

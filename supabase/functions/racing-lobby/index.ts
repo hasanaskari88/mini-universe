@@ -44,14 +44,16 @@ async function getRoom(admin: ReturnType<typeof createClient>, roomId: string) {
   const { data: room, error } = await admin.from("racing_rooms")
     .select("id,room_code,host_player_id,grade,max_players,status,created_at,expires_at")
     .eq("id", roomId).maybeSingle();
-  if (error || !room) return null;
+  if (error) throw new Error("room_read_failed");
+  if (!room) return null;
   const { data: members, error: memberError } = await admin.from("racing_room_players")
     .select("room_id,player_id,is_ready,joined_at").eq("room_id", roomId).order("joined_at", { ascending: true });
-  if (memberError) return null;
+  if (memberError) throw new Error("member_read_failed");
   const ids = (members || []).map((member) => member.player_id);
-  const { data: profiles } = ids.length
+  const { data: profiles, error: profileError } = ids.length
     ? await admin.from("game_profiles").select("id,display_name,avatar_key").in("id", ids)
-    : { data: [] as ProfileRow[] };
+    : { data: [] as ProfileRow[], error: null };
+  if (profileError) throw new Error("profile_read_failed");
   return roomView(room as RoomRow, (members || []) as MemberRow[], (profiles || []) as ProfileRow[]);
 }
 
@@ -60,14 +62,17 @@ async function listRooms(admin: ReturnType<typeof createClient>) {
   const { data: rooms, error } = await admin.from("racing_rooms")
     .select("id,room_code,host_player_id,grade,max_players,status,created_at,expires_at")
     .eq("status", "waiting").gt("expires_at", now).order("created_at", { ascending: false }).limit(12);
-  if (error || !rooms?.length) return [];
+  if (error) throw new Error("room_list_failed");
+  if (!rooms?.length) return [];
   const ids = rooms.map((room) => room.id);
-  const { data: members } = await admin.from("racing_room_players")
+  const { data: members, error: memberError } = await admin.from("racing_room_players")
     .select("room_id,player_id,is_ready,joined_at").in("room_id", ids).order("joined_at", { ascending: true });
+  if (memberError) throw new Error("member_list_failed");
   const playerIds = [...new Set((members || []).map((member) => member.player_id))];
-  const { data: profiles } = playerIds.length
+  const { data: profiles, error: profileError } = playerIds.length
     ? await admin.from("game_profiles").select("id,display_name,avatar_key").in("id", playerIds)
-    : { data: [] as ProfileRow[] };
+    : { data: [] as ProfileRow[], error: null };
+  if (profileError) throw new Error("profile_list_failed");
   return rooms.map((room) => roomView(
     room as RoomRow,
     ((members || []) as MemberRow[]).filter((member) => member.room_id === room.id),
@@ -140,11 +145,13 @@ Deno.serve(async (req: Request) => {
     return reply({ error: "Daftar room belum dapat diperbarui." }, 500);
   }
 
+  try {
   if (action === "list") return reply({ rooms: await listRooms(admin) });
 
   if (action === "current") {
-    const { data: membership } = await admin.from("racing_room_players")
+    const { data: membership, error: membershipError } = await admin.from("racing_room_players")
       .select("room_id").eq("player_id", userId).limit(1).maybeSingle();
+    if (membershipError) return reply({ error: "Keanggotaan room belum dapat dimuat." }, 500);
     if (!membership) return reply({ room: null });
     const room = await getRoom(admin, membership.room_id);
     return reply({ room });
@@ -178,7 +185,8 @@ Deno.serve(async (req: Request) => {
     const { data: room, error } = await admin.from("racing_rooms")
       .select("id").eq("room_code", code).eq("status", "waiting")
       .gt("expires_at", new Date().toISOString()).maybeSingle();
-    if (error || !room) return reply({ error: "Room tidak ditemukan atau sudah ditutup." }, 404);
+    if (error) return reply({ error: "Room belum dapat diperiksa. Coba lagi." }, 500);
+    if (!room) return reply({ error: "Room tidak ditemukan atau sudah ditutup." }, 404);
     const { data: joined, error: joinError } = await admin.rpc("join_racing_room", {
       p_room_id: room.id, p_player_id: userId,
     });
@@ -255,4 +263,7 @@ Deno.serve(async (req: Request) => {
   }
 
   return reply({ error: "Aksi lobby tidak dikenal." }, 400);
+  } catch {
+    return reply({ error: "Data room belum dapat dimuat. Coba lagi." }, 500);
+  }
 });
