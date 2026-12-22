@@ -571,3 +571,10 @@ Isi SQL keenam migration yang timestamp-nya berbeda telah dibandingkan dengan st
 - GitHub Actions #355 SUCCESS untuk TypeScript check dan production build pada branch audit.
 - Tidak ada deployment Vercel untuk branch audit; hasil list deployment adalah 0.
 - Uji browser/visual, save/reload, dua akun, aksesori multi-sudut, desktop/ponsel tetap pending.
+
+## Status Batch 2 — Grisan Circuit
+- Migration 20261222125801 menambah question_started_at dan partial unique index satu attempt aktif per pemain.
+- Delapan attempt aktif lama ditandai failed tanpa menghapus baris; total 15 histori tetap ada (13 failed, 2 completed, 0 active).
+- Edge Function racing-game v10 aktif; timer BOOST hanya menghitung sejak soal dibuka dan start menutup attempt aktif sebelumnya.
+- Scene lintasan diperpanjang dan obstacle diselaraskan dengan interval gate 250; HUD memisahkan skor sesi dan poin akun.
+- GitHub Actions terbaru sedang berjalan untuk perubahan UI/scene; browser test belum dilakukan. Belum ada Vercel deployment.
