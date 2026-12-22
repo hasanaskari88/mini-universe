@@ -475,3 +475,14 @@ Referensi sumber disimpan di root repository sebagai game dikejar macan.html. Im
 - Source kode terbaru 9bb6e437f1dd19308e4d314916b7a252241ac0df lulus GitHub Actions run #318 (50853823614): TypeScript check dan production build SUCCESS. Model macan dipindahkan lebih dekat ke implementasi createTiger pada HTML referensi.
 - Percobaan Production untuk source terbaru ditolak Vercel dengan HTTP 402 api-deployments-free-per-day: batas jumlah deployment harian (>100) dan retry 24 jam. Ini berbeda dari kuota build/usage dan bukan SSO.
 - Production saat ini masih menggunakan commit 318e9ea; source terbaru tetap tersimpan di main dan belum tayang. Tidak ada klaim uji visual browser.
+
+
+## Addendum — Grisan Circuit batch (22 Desember 2026)
+
+Fokus game pertama ditetapkan menjadi **Grisan Circuit**, balapan kart edukatif. Runner dan macan bukan lagi tema aktif. Implementasi scene memakai satu kart pemain, dua rival AI lokal, tiga lajur, rintangan, koin, lima gerbang kuis, BOOST, pause/resume, dan finish.
+
+Kontrak server `racing-game` tetap dipakai tanpa perubahan: `start`, `answer`, dan `fail`. Kunci jawaban tetap di server; reward tetap dicatat oleh Edge Function ke ledger dengan idempotency. Charge BOOST server tetap berupa persentase; efek dorongan lima detik adalah state visual lokal. Tidak ada perubahan skema database, Edge Function, atau rumus reward dalam batch ini.
+
+Dua rival AI bukan multiplayer lintas perangkat. Lounge Presence hanya menunjukkan status online, bukan sinkronisasi gerakan atau balapan. Bank soal CBT sumber belum terintegrasi; soal masih dibuat oleh server Grisan Universe.
+
+Rujukan detail: [Grisan Circuit](GRISAN_CIRCUIT.md). CI/build harus lulus dan Production harus diverifikasi terhadap SHA commit sebelum fitur dinyatakan live. Uji visual dan gameplay browser tetap terpisah dari bukti CI/build.

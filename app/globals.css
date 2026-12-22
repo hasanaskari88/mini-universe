@@ -341,7 +341,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
 }
 
 
-/* Dikejar Macan — forest runner interface */
+/* Grisan Circuit — kart racing interface */
 .buto-page { background:radial-gradient(ellipse at 12% 4%,#e3f8d9 0,transparent 27rem),radial-gradient(ellipse at 88% 12%,#dff4ff 0,transparent 30rem),#f8fff5; }
 .buto-wrap { width:min(1080px,calc(100% - 32px)); }
 .buto-page .racing-title h1 { color:#234a35; letter-spacing:-.065em; }
@@ -417,7 +417,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
 @media(max-width:650px){.lounge-bottom.lounge-game-controls{left:10px;right:10px;bottom:10px;justify-content:space-between;gap:8px}.lounge-game-controls .lounge-control-pad{grid-template-columns:repeat(3,34px);grid-template-rows:repeat(2,31px);gap:4px}.lounge-control-pad button{font-size:.95rem}.lounge-game-controls .lounge-hint{display:none}.lounge-game-controls .lounge-enter{padding:12px 14px;font-size:.68rem}}
 
 
-/* Dikejar Macan — single responsive full-screen gameplay layout */
+/* Grisan Circuit — responsive full-screen gameplay layout */
 html:has(.buto-playing),body:has(.buto-playing){height:100%;overflow:hidden}
 .buto-playing{position:fixed;inset:0;z-index:80;width:100%;height:100dvh;min-height:0;padding:0;overflow:hidden;background:#102b1d}
 .buto-playing .racing-header,.buto-playing .racing-title,.buto-playing .race-demo-note{display:none}
@@ -447,7 +447,7 @@ html:has(.buto-playing),body:has(.buto-playing){height:100%;overflow:hidden}
 .buto-playing .race-primary{min-height:50px}
 .buto-playing .buto-running-panel{max-width:540px}
 .buto-playing .buto-controls{position:absolute;z-index:14;left:auto;right:16px;bottom:16px;display:flex;align-items:center;justify-content:center;gap:8px;margin:0;padding:8px;border:1px solid #ffffff70;border-radius:18px;background:#102b1dc9;backdrop-filter:blur(10px)}
-.buto-playing .buto-controls button{min-width:50px;min-height:50px;border:1px solid #ffffff55;border-radius:13px;color:#fff;background:#256b45;font-size:1.15rem;font-weight:1000;touch-action:manipulation}
+.buto-playing .buto-controls button{min-width:50px;min-height:50px;border:1px solid #ffffff55;border-radius:13px;color:#fff;background:#256b45;font-size:1.15rem;font-weight:1000;touch-action:manipulation}.buto-playing .buto-controls button:last-child{background:#f0b83d;color:#26364b}
 .buto-playing.buto-quiz-visible .buto-controls{display:none}
 .buto-playing.buto-active:not(.buto-panel-visible) .buto-question-card{display:none!important}
 .buto-playing.buto-active.buto-panel-visible .buto-question-card{display:block}
