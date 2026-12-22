@@ -83,3 +83,8 @@ Status READY hanya membuktikan build/deploy Vercel. CI membuktikan pemeriksaan y
 - Migration `20261222125801_stabilize_racing_attempts_and_question_timing` telah diterapkan.
 - Edge Function `racing-game` v10 telah di-deploy ke Supabase dengan JWT verification tetap aktif.
 - Perubahan UI/scene dan dokumentasi ada di branch audit; belum ada deployment Vercel untuk branch audit.
+
+## CI Batch 2
+- GitHub Actions #362 SUCCESS untuk TypeScript check dan production build.
+- Supabase Edge Function racing-game v10 sudah aktif dengan verify_jwt=true.
+- Vercel branch audit tetap 0 deployment; tidak ada preview maupun production deploy.
