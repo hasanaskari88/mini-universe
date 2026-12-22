@@ -16,6 +16,8 @@ function avatarUrl(key: string, seed: string) {
   return `https://api.dicebear.com/11.x/${avatarStyles[key] || "adventurer"}/svg?seed=${(hash >>> 0).toString(36)}&backgroundColor=b6e3f4`;
 }
 
+function messageId() { return typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(36).slice(2); }
+
 export default function LoungeRoom() {
   const supabase = useMemo(() => createClient(), []);
   const router = useRouter();
