@@ -28,3 +28,10 @@ Diperbarui: 22 Desember 2026.
 - [ ] Countdown, race session, kart sync dan multiplayer race belum tersedia.
 - [ ] Target 20–100 pemain belum diuji.
 - [ ] Integrasi bank soal CBT read-only belum aktif.
+
+## Visual 3D — pembaruan kode 22 Desember 2026
+- [x] `avatar_key` profil dihubungkan ke model karakter 3D lounge lokal.
+- [x] Empat pilihan avatar kini memiliki warna dan aksesori 3D berbeda.
+- [x] Model karakter mendapat wajah, pakaian, tangan, kaki, serta gerak idle/ayunan sederhana.
+- [x] Kart balap mendapat detail bodywork membulat, visor, lampu, dan pembalap lebih ekspresif.
+- [ ] Validasi visual lintas perangkat dan frame rate masih menunggu uji browser manual.
