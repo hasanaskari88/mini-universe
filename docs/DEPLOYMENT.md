@@ -42,3 +42,11 @@ Project berada pada Vercel Hobby. Hindari commit kecil, preview, atau deployment
 
 ## Batas verifikasi
 Status READY hanya membuktikan build/deploy Vercel. CI membuktikan pemeriksaan yang ada di workflow. Uji browser desktop/ponsel, dua sesi pemain, gameplay end-to-end, private Realtime isolation, dan frame rate harus dicatat terpisah.
+
+
+## Rekonsiliasi avatar editor — 22 Desember 2026
+- HEAD repository: `ecde0f2347fe99da21ea7fcf2d68db0295f543d4`; CI #348 SUCCESS untuk source commit `c469e3d22468895e89c10d3783a8cc4eb9282c82`.
+- Editor avatar 3D dan CSS telah termasuk dalam Production READY `dpl_FyKmppx4qTVHMmxDLhaszuEjjm5p` pada source `9d500ec`.
+- Fallback WebGL `c469e3d` dan docs reconciliation `ecde0f2` belum ada pada deployment READY tersebut.
+- Percobaan deployment source lebih baru ditolak dengan HTTP 402 (batas penggunaan deployment). Tunggu slot Vercel tersedia; jangan membuat deployment manual berulang.
+- Sebelum menandai rilis selesai, periksa deployment READY dan cocokkan source SHA dengan commit `main`. Setelah itu lakukan uji browser editor avatar dan alur utama.

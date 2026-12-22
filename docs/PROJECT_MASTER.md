@@ -1,23 +1,21 @@
 # STATUS TERKINI — 22 Desember 2026
 
-Repository aktif: `heins14/grisan-universe`, branch `main`. Tujuan tetap dunia permainan edukatif dengan Lounge/waiting room 3D dan Grisan Circuit balap kart.
+Repository: `heins14/grisan-universe`, branch `main`, HEAD `ecde0f2347fe99da21ea7fcf2d68db0295f543d4`.
 
-### Status implementasi terbaru
-- Grisan Circuit solo: satu kart pemain, dua rival AI lokal, lima soal server, BOOST, pause/resume, finish, dan reward ledger atomik.
-- Lounge room-first: room list, kode undangan, roster, ready/unready, host transfer, leave, dan chat sementara yang diverifikasi server.
-- Edge Function `racing-lobby` v4 aktif; private Realtime hanya mengirim sinyal refresh roster.
-- Avatar kustom tersimpan pada `game_profiles.avatar_config`; Profil menyediakan editor pilihan dan pratinjau 3D langsung. Konfigurasi yang sama digunakan untuk avatar lokal/roster Lounge.
-- GitHub Actions #346 SUCCESS untuk TypeScript check dan production build pada commit editor Profil `24910d1`.
-- Vercel Production `dpl_FyKmppx4qTVHMmxDLhaszuEjjm5p` READY pada commit `9d500ec`; commit fallback WebGL `c469e3d` sedang diverifikasi.
-- Multiplayer kart lintas perangkat belum aktif. Belum ada countdown/start serentak, race session, atau sinkronisasi posisi.
-- Target 20–100 pemain tetap sasaran uji, bukan kapasitas terbukti. Integrasi bank soal CBT read-only belum aktif.
-- Uji browser simpan/muat ulang, dua akun, dan perangkat desktop/ponsel belum dilakukan.
+### Status implementasi dan rilis
+- Alur utama tetap Login → Lounge/room → Grisan Circuit solo dengan AI rival → lima soal → BOOST → finish/hasil → leaderboard.
+- Room/lobby dan chat sementara divalidasi server; belum ada multiplayer kart lintas perangkat.
+- Avatar kustom tersimpan pada `game_profiles.avatar_config`; editor Profil memiliki preview 3D, Acak, reset, dan fallback WebGL.
+- GitHub Actions #348 SUCCESS untuk `c469e3d` (TypeScript check + Next production build). HEAD `ecde0f2` adalah dokumentasi saja.
+- Vercel Production READY terakhir: `dpl_FyKmppx4qTVHMmxDLhaszuEjjm5p`, source `9d500ec`. Fallback WebGL `c469e3d` belum terbukti live.
+- Percobaan deployment lebih baru sebelumnya ditolak HTTP 402 oleh batas penggunaan Vercel.
+- Uji browser, simpan/muat ulang avatar, dua akun, private Realtime, gameplay penuh, mobile/desktop dan load test belum selesai.
+- Audit statis lengkap ringkas: [CODE_AUDIT](CODE_AUDIT_2026-12-22.md); status terperinci: [STATE_RECONCILIATION](STATE_RECONCILIATION_2026-12-22.md).
 
-### Prinsip operasional
-Satu batch terkoordinasi, satu commit ke `main`, satu Production deployment. Hindari commit kecil/preview yang menghabiskan kuota. Semua status uji harus faktual.
+### Fokus
+Rekonsiliasi arsip → satu deployment Production saat slot tersedia → verifikasi SHA → pengujian manual. Jangan menambah fitur baru sebelum fondasi diuji.
 
-### Indeks sumber
-[Arsitektur](ARCHITECTURE.md) · [Database](DATABASE.md) · [API](API.md) · [Keamanan](SECURITY.md) · [Grisan Circuit](GRISAN_CIRCUIT.md) · [Roadmap](ROADMAP.md) · [Testing](TESTING.md) · [Deployment](DEPLOYMENT.md) · [Development Setup](DEVELOPMENT_SETUP.md) · [Changelog](CHANGELOG.md) · [Known Issues](KNOWN_ISSUES.md) · [Development Log](DEVELOPMENT_LOG.md) · [Decisions](DECISIONS.md) · [Issue #2](https://github.com/heins14/grisan-universe/issues/2)
+
 
 ---
 

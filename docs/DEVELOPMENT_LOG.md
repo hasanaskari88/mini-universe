@@ -39,3 +39,11 @@ Room belum menjadi multiplayer race. Tidak ada penyimpanan chat. Pengujian dua a
 - Menghubungkan halaman Profil ke komponen baru; konfigurasi tetap dikirim melalui server action yang sudah divalidasi.
 - Menambahkan fallback jika WebGL gagal dan membersihkan resource renderer saat konfigurasi berubah.
 - Menyinkronkan dokumentasi dan checklist; belum mengklaim uji browser.
+
+
+## 22 Desember 2026 — audit ulang dan rekonsiliasi rilis
+- Memeriksa ulang tree `main` pada HEAD `ecde0f2347fe99da21ea7fcf2d68db0295f543d4`, modul UI utama, Edge Functions, migration, workflow CI, dan dokumen operasional.
+- Memastikan GitHub Actions #348 SUCCESS pada `c469e3d`; HEAD setelahnya `ecde0f2` hanya dokumentasi.
+- Memperbarui README, Arsip Induk, Deployment, Rekonsiliasi Status, dan Audit Kode dalam satu batch dokumentasi.
+- Temuan terbuka: renderer preview avatar dan Lounge terpisah; preset avatar belum sepenuhnya satu state visual; tidak ada package-lock dan CI memakai npm install; uji browser/dua akun/Realtime/perangkat belum dilakukan.
+- Vercel Production READY yang tercatat masih pada `9d500ec`; fallback WebGL belum terbukti live. Percobaan deployment lebih baru sebelumnya ditolak HTTP 402.
