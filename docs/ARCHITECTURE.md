@@ -34,3 +34,11 @@ Target 20–100 pemain adalah sasaran uji, bukan kapasitas terverifikasi. CI bel
 - Empat gaya (Petualang, Komet, Penjaga Hutan, Bintang) memiliki palet, aksesori, wajah, dan model 3D berbeda; gambar DiceBear tetap hanya foto profil pada UI akun.
 - Karakter lounge memiliki pose idle dan ayunan tangan sederhana saat bergerak. Tidak ada aset model eksternal atau layanan tambahan.
 - Kart dan pembalap diberi detail rounded bodywork, visor, lampu, dan aksesori geometri Three.js agar tampilan lebih seperti mainan kart.
+
+
+## Gerak karakter Lounge — 22 Desember 2026
+- Avatar lokal memakai vektor input WASD/panah sebagai arah gerak dan arah hadap.
+- Vektor diagonal dinormalisasi agar kecepatannya konsisten; rotasi karakter menuju arah gerak secara halus.
+- Animasi jalan mengayunkan lengan dan kaki bergantian; saat diam kembali ke pose idle.
+- Avatar roster remote belum menerima transform/posisi gerak live; mereka tetap idle. Jangan menyimpan koordinat setiap frame ke PostgreSQL.
+- Pemeriksaan visual browser dan ponsel masih pending.
