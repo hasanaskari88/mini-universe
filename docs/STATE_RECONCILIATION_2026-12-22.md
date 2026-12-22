@@ -82,3 +82,10 @@ Room belum memulai balapan bersama dan bukan multiplayer kart.
 - DEPLOYMENT.md
 - DEVELOPMENT_LOG.md
 - DECISIONS.md
+
+
+## Status terbaru — 22 Desember 2026 (editor avatar 3D Profil)
+- Commit fitur editor: `24910d19b415fc7314e538bd9ad29e59910e1b3e`; GitHub Actions #346 SUCCESS (TypeScript check dan production build).
+- Vercel Production: `dpl_FyKmppx4qTVHMmxDLhaszuEjjm5p` READY untuk commit `9d500eca85778824dc6c3105124a4dd3eae3b6f1`.
+- Main setelah pembaruan fallback WebGL: `c469e3d22468895e89c10d3783a8cc4eb9282c82`; CI #348 sedang berjalan saat catatan ini dibuat.
+- Editor Profil sudah memiliki preview Three.js langsung, Acak, Atur ulang, dan penyimpanan server action. Uji browser dan dua akun masih pending.

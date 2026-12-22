@@ -3,23 +3,25 @@
 Repository aktif: `heins14/grisan-universe`, branch `main`. Tujuan tetap dunia permainan edukatif dengan Lounge/waiting room 3D dan Grisan Circuit balap kart.
 
 ### Status implementasi terbaru
-- Grisan Circuit solo aktif: satu kart pemain, dua rival AI lokal, lima soal server, BOOST, pause/resume, finish, dan ledger.
-- Lounge Presence menampilkan pemain online. Fondasi room persisten sudah diterapkan di Supabase: kode undangan, daftar room, join, roster, ready/unready, leave, dan transfer host.
-- Edge Function `racing-lobby` mengelola room; tabel room dilindungi RLS; private Realtime hanya mengirim sinyal refresh.
+- Grisan Circuit solo: satu kart pemain, dua rival AI lokal, lima soal server, BOOST, pause/resume, finish, dan reward ledger atomik.
+- Lounge room-first: room list, kode undangan, roster, ready/unready, host transfer, leave, dan chat sementara yang diverifikasi server.
+- Edge Function `racing-lobby` v4 aktif; private Realtime hanya mengirim sinyal refresh roster.
+- Avatar kustom tersimpan pada `game_profiles.avatar_config`; Profil menyediakan editor pilihan dan pratinjau 3D langsung. Konfigurasi yang sama digunakan untuk avatar lokal/roster Lounge.
+- GitHub Actions #346 SUCCESS untuk TypeScript check dan production build pada commit editor Profil `24910d1`.
+- Vercel Production `dpl_FyKmppx4qTVHMmxDLhaszuEjjm5p` READY pada commit `9d500ec`; commit fallback WebGL `c469e3d` sedang diverifikasi.
 - Multiplayer kart lintas perangkat belum aktif. Belum ada countdown/start serentak, race session, atau sinkronisasi posisi.
-- Target 20–100 pemain bersamaan tetap sasaran uji, bukan kapasitas terbukti.
-- CBT sumber tetap terpisah; integrasi bank soal read-only belum aktif.
-- CI/Production batch lobby dan uji browser dua akun harus diverifikasi setelah commit.
+- Target 20–100 pemain tetap sasaran uji, bukan kapasitas terbukti. Integrasi bank soal CBT read-only belum aktif.
+- Uji browser simpan/muat ulang, dua akun, dan perangkat desktop/ponsel belum dilakukan.
 
 ### Prinsip operasional
-Satu batch terkoordinasi, satu commit ke `main`, satu Production deployment. Jangan membuat commit kecil/preview yang menghabiskan kuota. Semua status uji harus faktual.
+Satu batch terkoordinasi, satu commit ke `main`, satu Production deployment. Hindari commit kecil/preview yang menghabiskan kuota. Semua status uji harus faktual.
 
 ### Indeks sumber
 [Arsitektur](ARCHITECTURE.md) · [Database](DATABASE.md) · [API](API.md) · [Keamanan](SECURITY.md) · [Grisan Circuit](GRISAN_CIRCUIT.md) · [Roadmap](ROADMAP.md) · [Testing](TESTING.md) · [Deployment](DEPLOYMENT.md) · [Development Setup](DEVELOPMENT_SETUP.md) · [Changelog](CHANGELOG.md) · [Known Issues](KNOWN_ISSUES.md) · [Development Log](DEVELOPMENT_LOG.md) · [Decisions](DECISIONS.md) · [Issue #2](https://github.com/heins14/grisan-universe/issues/2)
 
 ---
 
-> Bagian setelah ringkasan ini adalah arsip historis. Pernyataan lama tentang Dikejar Macan, belum adanya login/Three.js/server-side racing, atau rilis yang belum dilakukan harus dibaca sesuai tanggalnya dan tidak menggantikan status terkini di atas.
+> Bagian setelah ringkasan ini adalah arsip historis. Pernyataan lama harus dibaca sesuai tanggalnya dan tidak menggantikan status terkini di atas.
 
 # ARSIP INDUK PROYEK GRISAN UNIVERSE
 ## Educational Multiplayer World

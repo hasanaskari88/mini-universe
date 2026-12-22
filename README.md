@@ -16,11 +16,12 @@
 - Avatar profil kini mengendalikan karakter 3D di lounge; gambar profil akun tetap berupa gambar 2D.
 
 ## Status rilis terbaru
-- GitHub main: commit `3b1954ec08937d55c7eacfd0b0e0e7efc1535b65`.
-- GitHub Actions #339 SUCCESS untuk source commit `ef70cc35f7ec45c5f1e2c4261ad984650a94cf20`; commit dokumentasi setelahnya tidak memiliki run push terpisah.
-- Vercel Production deployment `dpl_FpY5Jef1BPWHup5bewTfYyh5uWym` READY, source commit `3b1954e...`.
+- Kustomisasi avatar native sudah tersedia di Profil: warna kulit/rambut/mata, gaya rambut, pakaian, sepatu, aksesori, pratinjau 3D langsung, Acak, dan Atur ulang.
+- Penyimpanan `game_profiles.avatar_config` dan propagasi konfigurasi ke roster room telah diterapkan; Edge Function `racing-lobby` v4 aktif.
+- GitHub Actions #346 SUCCESS pada commit `24910d19b415fc7314e538bd9ad29e59910e1b3e`, mencakup TypeScript check dan production build untuk editor 3D Profil.
+- Vercel Production deployment `dpl_FyKmppx4qTVHMmxDLhaszuEjjm5p` READY pada commit `9d500eca85778824dc6c3105124a4dd3eae3b6f1`; commit setelahnya untuk fallback WebGL masih menunggu CI/deployment.
 - Alias produksi: https://grisan-universe-heins14-6684.vercel.app
-- READY dan CI hanya membuktikan build/deploy dan pemeriksaan otomatis, bukan pengujian browser dua akun atau perangkat nyata.
+- CI dan deployment bukan bukti uji browser dua akun atau perangkat nyata.
 
 ## Prinsip
 - Database Grisan Universe terpisah dari CBT sumber.
