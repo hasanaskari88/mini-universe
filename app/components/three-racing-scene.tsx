@@ -159,7 +159,7 @@ export default function ThreeRacingScene({
       const glow = new THREE.Mesh(new THREE.TorusGeometry(.85, .07, 6, 16), yellow);
       glow.rotation.x = Math.PI / 2; glow.position.y = .12; group.add(glow);
       const laneIndex = (i * 2 + 1) % 3;
-      group.position.set((laneIndex - 1) * 4.5, -.12, -27 - i * 25);
+      group.position.set((laneIndex - 1) * 4.5, -.12, -35 - i * 25);
       scene.add(group); obstacles.push({ mesh: group, lane: laneIndex, hit: false, rivalHits: new Set<number>() });
     }
 
@@ -182,7 +182,7 @@ export default function ThreeRacingScene({
       beam.position.y = 4.7; gate.add(beam);
       const hoop = new THREE.Mesh(new THREE.TorusGeometry(4.9, .12, 8, 32), material("#65e4ff", .35));
       hoop.position.y = 2.35; gate.add(hoop);
-      gate.position.set(0, -.1, -82 - (round - 1) * 216);
+      gate.position.set(0, -.1, -82 - (round - 1) * 250);
       scene.add(gate); gates.push({ group: gate, round, fired: false });
     }
 
@@ -222,10 +222,10 @@ export default function ThreeRacingScene({
         obstacles.forEach(item => {
           item.mesh.position.z += dt * speed;
           if (!item.hit && elapsed >= playerHitUntil && Math.abs(item.mesh.position.z - player.position.z) < 1.65 && Math.abs(playerX - laneX(item.lane)) < 1.55) {
-            item.hit = true; playerHitUntil = elapsed + 0.9; values.current.onHit?.();
+            item.hit = true; playerHitUntil = elapsed + 1.2; values.current.onHit?.();
           }
           if (item.mesh.position.z > 5) {
-            item.mesh.position.z -= 225;
+            item.mesh.position.z -= 250;
             item.lane = (item.lane + 1 + Math.floor(elapsed) % 2) % 3;
             item.mesh.position.x = laneX(item.lane); item.hit = false; item.rivalHits.clear();
           }
@@ -282,7 +282,7 @@ export default function ThreeRacingScene({
           const kartGap = Math.abs(rival.root.position.z - player.position.z);
           const sideGap = Math.abs(rival.root.position.x - playerX);
           if (elapsed >= playerHitUntil && kartGap < 1.9 && sideGap < 1.8) {
-            playerHitUntil = elapsed + 1.15;
+            playerHitUntil = elapsed + 1.2;
             rival.stunUntil = elapsed + 1.15;
             rival.root.position.z += 2.1;
             rival.targetLane = (rival.lane + (index === 0 ? 1 : 2)) % 3;
