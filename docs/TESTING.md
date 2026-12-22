@@ -171,3 +171,8 @@ Diperbarui: 22 Desember 2026.
 - Catatan: CI tidak melakukan deployment Vercel; branch audit masih memiliki 0 deployment.
 
 - [ ] Meter BOOST naik saat jawaban benar, tampil AKTIF dengan sisa detik saat burst berjalan, lalu menjadi TERPAKAI/0% setelah durasi habis; reward BOOST server tetap tersimpan.
+
+## CI Batch 2 final — 22 Desember 2026
+- [x] GitHub Actions #363 pada commit 86c5b0947b80ab925fde64b6d53980c997a1f6b3: npm install, TypeScript check, production build SUCCESS.
+- [x] Vercel branch audit tetap 0 deployment setelah perubahan UI/scene.
+- [ ] Browser E2E dan inspeksi visual belum dilakukan.
