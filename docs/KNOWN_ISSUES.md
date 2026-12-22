@@ -136,3 +136,16 @@ Detail bukti dan urutan batch: [PRODUCT_AUDIT_2026-12-22](PRODUCT_AUDIT_2026-12-
 - [x] GitHub Actions #355: TypeScript check dan production build SUCCESS pada branch audit.
 - [x] Tidak ada deployment Vercel dari branch audit; pemeriksaan deployment branch menghasilkan 0 record.
 - [ ] Inspeksi visual dan alur browser masih harus dilakukan sebelum rilis.
+
+## Batch 2 — perbaikan Grisan Circuit (kode dan database sudah disiapkan)
+- [x] Jarak gate diselaraskan menjadi 250 unit; obstacle recycle 250 dan pola awal memberi zona aman sekitar 28 unit setelah gate.
+- [x] Cooldown tabrakan menjadi 1,2 detik.
+- [x] HUD memisahkan KOIN SESI, SKOR SESI, POIN AKUN; overlay kuis lebih transparan agar HUD tetap terbaca.
+- [x] Aturan tiga nyawa dijelaskan pada layar game over.
+- [x] Waktu BOOST menggunakan question_started_at dari server.
+- [x] Satu attempt aktif per pemain; start menutup attempt aktif sebelumnya.
+- [x] Delapan attempt aktif lama ditandai failed, tidak dihapus. Total attempt tetap 15 (13 failed, 2 completed, 0 active).
+- [x] Edge Function racing-game v10 aktif dengan verify_jwt=true.
+- [ ] Uji balapan browser dari gate 1–5, resume soal, tabrakan, BOOST, finish, dan leaderboard.
+- [ ] Periksa HUD desktop/ponsel dan kontras pada berbagai ukuran layar.
+- [ ] Idempotensi retry jawaban final dan status BOOST satu kali tetap perlu uji khusus.
