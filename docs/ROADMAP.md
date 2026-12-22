@@ -73,3 +73,25 @@ Fitur baru ditahan sampai temuan audit selesai diperbaiki. Urutan:
 3. **Batch 2 — Grisan Circuit:** segmen gate dan obstacle aman, respawn/protection, definisi nyawa, skor sesi vs poin akun, BOOST timing/siklus, HUD kontras dan tidak tertutup overlay, attempt idempotent/expiry.
 4. **Batch 3 — stabilitas:** room refresh retry, admin provisioning, Realtime/chat, CI reproducibility, Deno check, browser E2E desktop/ponsel.
 Semua perubahan dikerjakan pada satu branch terkoordinasi dan dirilis setelah verifikasi. Tidak mengubah alur utama dan tidak menambahkan multiplayer race.
+
+## Masukan pengguna — Lounge, starting grid, dan pengelolaan PIN (22 Desember 2026)
+
+### Batch 3A — Lounge/room dan kesiapan balapan
+- [ ] Naikkan kapasitas room dari 8 menjadi target 15 pemain. Audit constraint database, validasi Edge Function, UI, dan batas payload/Realtime secara bersamaan; jangan hanya mengganti angka di UI.
+- [ ] Jelaskan status room secara nyata: waiting/menunggu berarti room belum dimulai, bukan tombol Siap yang gagal. Tampilkan jumlah siap/total dan syarat mulai.
+- [ ] Host dapat memulai sesi ketika minimal 2 pemain berada di room dan semua pemain yang ikut sesi sudah siap; tetapkan aturan untuk pemain yang belum siap (misalnya tidak ikut sesi tersebut atau host menunggu), lalu implementasikan konsisten di server dan UI.
+- [ ] Tambahkan countdown/start timestamp server untuk sesi bersama. Jangan menganggap ready/unready saat ini sebagai race start; saat ini ready hanya status roster dan balapan tetap solo.
+- [ ] Rancang tahap multiplayer race sebagai satu alur utuh: room → ready → host start → countdown → sesi/attempt per pemain → hasil. Sinkronkan gerak seperlunya dengan Broadcast, bukan PostgreSQL per frame.
+- [ ] Sebelum mengunci multiplayer, sediakan satu free qualification run per pemain/sesi untuk mengukur performa dan mengurutkan starting grid. Hasil terbaik mendapat posisi start terdepan, berikutnya berurutan; evaluasi juga opsi acak terbatas jika data kualifikasi seri/tidak tersedia. Kriteria skor, tie-break, dan pencegahan farming ditetapkan di server.
+- [ ] Perpanjang lintasan dan atur ulang jarak gate/obstacle sebagai desain lintasan terpadu; pastikan zona aman setelah soal, jarak reaksi cukup, dan durasi race seimbang. Tidak cukup sekadar menambah panjang geometri.
+- [ ] Uji room 2, 8, dan 15 pemain, termasuk dua akun/perangkat, start hampir bersamaan, pemain belum siap, reconnect, dan batas kapasitas.
+
+### Batch 3B — Admin peserta dan PIN massal
+- [ ] Tambahkan pemilihan banyak peserta untuk reset PIN sekaligus dan cetak ulang kartu PIN dalam satu batch (contoh 30 peserta), bukan satu peserta per operasi.
+- [ ] Izinkan admin menetapkan PIN sendiri saat reset atau saat pembuatan massal, dengan opsi PIN otomatis yang mudah dicatat. Validasi format dan duplikasi secara server-side; jangan menampilkan PIN lama atau menyimpan PIN mentah di database.
+- [ ] Alur cetak kartu mendukung satu lembar/berkas berisi banyak kartu, nama, kelas, username/kode pemain, dan PIN baru; preview jumlah kartu dan hasil cetak sebelum eksekusi.
+- [ ] Periksa apakah reset massal perlu rotasi kredensial Auth, dampak sesi aktif, atomicity, rate limit, serta kegagalan parsial. Sediakan ringkasan sukses/gagal per peserta dan mekanisme retry aman.
+- [ ] Pertahankan identitas akun yang sama saat reset PIN agar seluruh riwayat, skor, dan leaderboard tidak terpecah.
+
+### Prinsip identitas pemain
+Nickname cepat/random boleh menjadi tampilan atau alias, tetapi jangan membuat akun/identitas baru setiap kali pemain masuk. Gunakan satu identitas pemain stabil di belakang nickname agar track record tetap menyatu. Hindari login rumit; evaluasi kode pemain + PIN sederhana, kartu PIN, dan pemulihan/reset massal oleh admin. Jangan mengorbankan kesinambungan riwayat demi login tanpa identitas.
