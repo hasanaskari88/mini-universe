@@ -95,4 +95,13 @@ Tahap pertama menggunakan komponen geometri/material Three.js yang sudah ada. Ja
 - Alur Lounge dan Grisan Circuit tidak berubah.
 
 ## Status
-Riset dan rancangan awal selesai. Implementasi kode, migration, editor, propagasi roster, dan pengujian masih **belum dikerjakan**. Jangan tandai sebagai selesai sebelum bukti CI dan pengujian nyata tersedia.
+Riset dan rancangan awal selesai. Editor kustom, migration, dan propagasi konfigurasi avatar masih **belum dikerjakan**.
+
+## Tambahan kebutuhan gerak avatar — 22 Desember 2026
+- Karakter harus selalu menghadap arah geraknya, termasuk diagonal dan perubahan kiri/kanan; jangan hanya memutar ke portal atau tujuan tetap.
+- Arah maju mengikuti orientasi model 3D, bukan asumsi sumbu layar. Ketika arah berubah, putaran dilakukan halus dan gerak diagonal dinormalisasi agar tidak lebih cepat.
+- Siklus jalan mengayunkan tangan dan kaki secara berlawanan; saat diam, animasi kembali ke idle.
+- Implementasi dasar untuk avatar Lounge lokal sudah diterapkan pada `three-world-scene.tsx`: vektor gerak menentukan rotasi, transisi arah dihaluskan, dan kaki ikut berayun. Belum ada uji browser/perangkat nyata.
+- Avatar remote di roster masih berupa karakter idle karena posisi/gerak pemain lain belum disinkronkan. Jangan menambahkan penyimpanan posisi per frame ke PostgreSQL; kebutuhan multiplayer gerak memerlukan desain Realtime terpisah jika kelak disetujui.
+
+Jangan tandai editor avatar atau sinkronisasi gerak remote sebagai selesai sebelum kode dan bukti pengujian tersedia.
