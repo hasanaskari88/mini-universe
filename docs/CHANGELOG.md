@@ -64,3 +64,8 @@
 - Thumbnail SVG lokal dipakai pada header, kartu room, dan roster; menghindari request DiceBear.
 - Tidak mengubah alur gameplay, room, database, atau dependency.
 - Belum build/typecheck/browser test dan belum Production deploy.
+
+## 22 Desember 2026 — verifikasi CI Batch 1
+- GitHub Actions #355 lulus untuk TypeScript check dan production build pada branch audit.
+- Branch audit tidak menghasilkan deployment Vercel (0 deployment terdaftar).
+- Belum ada rilis ke main/Production dan belum ada uji browser.
