@@ -46,3 +46,12 @@ Diperbarui: 22 Desember 2026.
 - [ ] Gerakkan avatar lokal; pastikan pose tangan/kaki tidak patah dan tetap responsif.
 - [ ] Periksa pembalap/kart dari kamera balapan di desktop dan ponsel; pastikan detail tidak menutupi HUD atau mengganggu frame rate.
 - Catatan: perubahan geometri 3D sudah diterapkan pada kode, tetapi belum diverifikasi lewat browser/perangkat nyata.
+
+
+## Gerak avatar Lounge — pembaruan 22 Desember 2026
+- [ ] WASD/panah: avatar menghadap arah maju/kiri/kanan/mundur sesuai vektor gerak, tidak berjalan mundur saat berpindah arah.
+- [ ] Gerak diagonal tetap memiliki kecepatan yang sama dengan gerak lurus.
+- [ ] Putaran arah terasa halus dan tidak membuat karakter berputar penuh saat melintasi sudut -180/180 derajat.
+- [ ] Ayunan lengan dan kaki selaras dengan gerak; idle kembali saat input dilepas.
+- [ ] Uji keyboard, kontrol sentuh (jika tersedia), dan performa desktop/ponsel.
+- Catatan implementasi kode dasar sudah masuk; semua item pengujian di atas masih belum diverifikasi lewat browser nyata.
