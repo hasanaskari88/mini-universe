@@ -28,3 +28,9 @@ Next.js App Router, React, TypeScript, Three.js, Supabase Auth/PostgreSQL/Edge F
 Tidak ada start bersama, countdown, race session atau sinkronisasi kart lintas perangkat. Tombol balapan tetap SOLO. Jangan tulis posisi per frame ke PostgreSQL. Service role hanya digunakan di server; RPC finalisasi hanya dapat dieksekusi service_role.
 
 Target 20–100 pemain adalah sasaran uji, bukan kapasitas terverifikasi. CI belum membuktikan browser E2E, private Realtime atau performa perangkat. Temuan audit dan checklist berada di CODE_AUDIT_2026-12-22.md dan TESTING.md.
+
+## Identitas visual avatar 3D
+- `avatar_key` dari `game_profiles` dipakai langsung oleh model karakter lounge lokal dan roster pemain room.
+- Empat gaya (Petualang, Komet, Penjaga Hutan, Bintang) memiliki palet, aksesori, wajah, dan model 3D berbeda; gambar DiceBear tetap hanya foto profil pada UI akun.
+- Karakter lounge memiliki pose idle dan ayunan tangan sederhana saat bergerak. Tidak ada aset model eksternal atau layanan tambahan.
+- Kart dan pembalap diberi detail rounded bodywork, visor, lampu, dan aksesori geometri Three.js agar tampilan lebih seperti mainan kart.
