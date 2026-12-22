@@ -31,7 +31,7 @@ Pemeriksaan privilege efektif PostgreSQL menunjukkan role `authenticated` masih 
 Rencana: migration additive yang mencabut seluruh privilege tabel yang tidak dibutuhkan dari `anon` dan `authenticated`, kemudian memberi ulang hanya SELECT dan UPDATE kolom yang memang dipakai. Pertahankan RLS policy profil sendiri. Verifikasi ulang privilege efektif setelah migration. Jangan mengubah hak service_role.
 
 ### A3. Riwayat migration repository berbeda dengan migration history live
-Daftar migration live dan nama file repository memiliki enam timestamp berbeda:
+Daftar migration live dan nama file repository memiliki enam timestamp berbeda. Perbandingan isi SQL sudah dilakukan: lima migration cocok secara isi (beberapa hanya berbeda komentar/format), tetapi migration add_custom_player_avatar_config berbeda secara material:
 
 | Migration | Versi live Supabase | Versi file repository |
 |---|---:|---:|
@@ -44,7 +44,7 @@ Daftar migration live dan nama file repository memiliki enam timestamp berbeda:
 
 Migration `expand_avatar_studio_options` memakai versi `20261222114054` di kedua tempat. Pada database live, `add_custom_player_avatar_config` terjadi pada 07:49 lalu perluasan avatar pada 11:40. Di repository, file penambahan kolom bernomor 13:00 sehingga urutan lokal terbalik. Bila migration lokal dijalankan dari nol berdasarkan urutan nama file, migration perluasan avatar dapat dijalankan sebelum kolom tersedia.
 
-Rencana: cocokkan isi SQL setiap file dengan `supabase_migrations.schema_migrations.statements` live; pulihkan nama/versi file yang tepat untuk migration yang sudah diterapkan; jangan mengubah SQL migration lama yang sudah live. Setelah itu tambahkan migration baru forward-only untuk default avatar dan privilege. Jangan menjalankan `db push` sampai rekonsiliasi selesai.
+Rencana: lima file yang isi SQL-nya cocok dapat dipulihkan ke timestamp live setelah verifikasi. File add_custom_player_avatar_config harus diganti dengan SQL yang benar-benar tercatat live dan dipindah ke versi 20261222074925; file 13:00 bukan migration live dan tidak aman dijalankan. Setelah itu tambahkan migration forward-only untuk default avatar dan privilege. Jangan menjalankan db push sampai rekonsiliasi selesai.
 
 ### A4. Attempt racing menumpuk dan tidak kedaluwarsa
 Bukti live: 15 attempt tersimpan: 8 `active`, 5 `failed`, 2 `completed`. Delapan attempt aktif tersebut berasal dari satu akun. Action `start` selalu membuat row baru; tidak memeriksa atau menutup attempt aktif sebelumnya. Keluar halaman/refresh juga tidak menutup attempt.

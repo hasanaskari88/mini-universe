@@ -42,3 +42,20 @@ Repository saat ini menamai migration penambahan kolom sebagai `20261222130000_a
 
 ## Aturan
 Jangan mengubah atau menghapus migration historis yang sudah diterapkan. Gunakan migration additive/forward-only untuk perubahan schema baru. Simpan hasil pemeriksaan migration status dan SQL schema setelah perbaikan.
+
+
+## Hasil perbandingan isi SQL (bukan hanya nama)
+Pemeriksaan statement live vs file repository telah dilakukan untuk keenam migration yang timestamp-nya berbeda:
+- `lock_profile_writes_to_admin`: isi SQL cocok.
+- `revoke_anonymous_profile_access`: statement SQL cocok; file repository hanya menambah komentar.
+- `create_private_racing_attempts`: statement SQL cocok; file repository hanya menambah komentar.
+- `prevent_multiple_racing_room_memberships`: isi SQL cocok setelah mengabaikan komentar/format.
+- `atomic_racing_completion_and_five_question_limits`: isi logika SQL cocok; perbedaan hanya format/whitespace.
+- `add_custom_player_avatar_config`: **berbeda secara material**. SQL live versi 20261222074925 membuat default lama, drop constraint jika ada, menambah constraint lama, lalu memberi grant UPDATE kolom aman. File repository 20261222130000 tidak memiliki drop constraint, memperluas beberapa allowlist, dan menambahkan UPDATE data berdasarkan avatar_key. File repository juga bernomor setelah migration perluasan 11:40, sehingga bila dijalankan pada urutan lokal ia berisiko gagal karena constraint sudah ada; UPDATE yang ditambahkan juga tidak mengisi tiga field wajib baru.
+
+## Tindakan rekonsiliasi yang tepat
+1. Pulihkan file migration avatar awal ke SQL yang benar-benar tercatat live dan versi `20261222074925`; jangan mempertahankan file 13:00 sebagai migration baru.
+2. Pastikan migration `20261222114054_expand_avatar_studio_options` tetap berada sesudahnya dan cocok dengan statement live.
+3. Pertahankan migration forward-only baru setelah 11:40 untuk memperbarui **default kolom** avatar_config; jangan menulis ulang migration 11:40 yang sudah diterapkan.
+4. Untuk lima file lain yang isi SQL-nya cocok, pulihkan nama versi live yang tepat setelah memastikan tidak ada duplikasi file.
+5. Periksa `supabase migration list` lokal/remote setelah rekonsiliasi; jangan gunakan db push sebelum versi lokal dan remote cocok.

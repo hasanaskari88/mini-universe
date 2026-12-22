@@ -97,3 +97,7 @@ Detail: [PRODUCT_AUDIT_2026-12-22](PRODUCT_AUDIT_2026-12-22.md).
 - [ ] Setting Realtime Allow public access belum diverifikasi melalui dashboard dan uji dua akun.
 
 Detail bukti dan urutan batch: [PRODUCT_AUDIT_2026-12-22](PRODUCT_AUDIT_2026-12-22.md) dan [MIGRATION_RECONCILIATION_2026-12-22](MIGRATION_RECONCILIATION_2026-12-22.md).
+
+
+### Koreksi migration setelah pemeriksaan statement live
+- [P0] File `20261222130000_add_custom_player_avatar_config.sql` bukan SQL migration live 20261222074925; isinya berbeda secara material, dan timestamp lokal berada setelah migration expand 11:40. Jangan jalankan file tersebut. Pulihkan SQL live dan urutan versi, lalu buat migration forward-only untuk default kolom.

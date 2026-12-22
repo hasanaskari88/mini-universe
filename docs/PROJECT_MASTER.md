@@ -547,3 +547,7 @@ Audit statis tahap awal menemukan ketidaksesuaian avatar, tab editor, jarak gerb
 
 ## Audit menyeluruh kode dan database — 22 Desember 2026
 Audit statis repository dan live Supabase tahap menyeluruh selesai. Prioritas pertama adalah rekonsiliasi timestamp migration, perbaikan default avatar_config untuk provisioning akun baru, dan pencabutan privilege tabel game_profiles yang berlebih. Temuan berikutnya meliputi avatar voxel/outfit/tab/navigation, obstacle spacing per gerbang, respawn/nyawa, HUD dan skor/BOOST, attempt aktif yang menumpuk, serta room refresh. Tidak ada perubahan runtime pada tahap audit. Urutan batch resmi ada di [PRODUCT_AUDIT_2026-12-22](PRODUCT_AUDIT_2026-12-22.md); pemetaan migration ada di [MIGRATION_RECONCILIATION_2026-12-22](MIGRATION_RECONCILIATION_2026-12-22.md). Alur produk utama tetap Login → Lounge/room → Grisan Circuit solo → lima soal → BOOST → finish/hasil → leaderboard.
+
+
+### Koreksi hasil perbandingan migration
+Isi SQL keenam migration yang timestamp-nya berbeda telah dibandingkan dengan statements di Supabase. Lima cocok secara substansi; file add_custom_player_avatar_config berbeda secara material dari migration live 20261222074925 dan posisinya berada setelah expand_avatar_studio_options. File tersebut tidak boleh sekadar di-rename. Rincian tindakan ada di [MIGRATION_RECONCILIATION_2026-12-22](MIGRATION_RECONCILIATION_2026-12-22.md).
