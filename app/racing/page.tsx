@@ -19,6 +19,7 @@ export default function RacingPage() {
   const [correct, setCorrect] = useState(0);
   const [boost, setBoost] = useState(0);
   const [boostMs, setBoostMs] = useState(0);
+  const [boostUsed, setBoostUsed] = useState(false);
   const [answered, setAnswered] = useState<number | null>(null);
   const [feedback, setFeedback] = useState("");
   const [pendingQuestion, setPendingQuestion] = useState<Question | null>(null);
@@ -55,7 +56,7 @@ export default function RacingPage() {
       setLoading(false); return;
     }
     setAttemptId(data.attemptId); setQuestion(data.question as Question);
-    setCorrect(0); setBoost(0); setBoostMs(0); setAnswered(null); setFeedback(""); setPendingQuestion(null);
+    setCorrect(0); setBoost(0); setBoostMs(0); setBoostUsed(false); setAnswered(null); setFeedback(""); setPendingQuestion(null);
     setFinished(false); setFinishRun(false); setEscaped(false); setPoints(null);
     setLane(1); livesRef.current = 3; setLives(3); setCoins(0); setDistanceScore(0); setGameOver(false);
     setQuizOpen(false); setPaused(false); setStarted(true); audio.play("start"); failedRef.current = false; setLoading(false);
@@ -106,7 +107,7 @@ export default function RacingPage() {
     const result = data as AnswerResult;
     audio.play(result.correct ? "correct" : "wrong");
     setAnswered(value); setCorrect(result.correctCount); setBoost(result.boost);
-    if (result.boost >= 100 && boost < 100) { setBoostMs(5000); audio.play("boost"); }
+    if (result.boost >= 100 && boost < 100) { setBoostMs(5000); setBoostUsed(true); audio.play("boost"); }
     setPendingQuestion(result.nextQuestion); setFinished(result.finished); setPoints(result.points);
     setFeedback((result.correct ? "Benar! BOOST bertambah " + result.gain + "%. " : "Belum tepat. ") + result.hint);
     setPaused(true); setBusy(false);
@@ -208,7 +209,7 @@ export default function RacingPage() {
           <div className="race-stat"><small>KOIN SESI</small><strong>🪙 {coins}</strong></div>
           <div className="race-stat"><small>SKOR SESI</small><strong>{distanceScore + coins * 10 + correct * 200}</strong></div>
           <div className="race-stat"><small>POIN AKUN</small><strong>{points === null ? "—" : points}</strong></div>
-          <div className="race-stat boost-stat"><small>BOOST</small><strong>{boost}%</strong><div className="boost-meter"><i style={{ width: boost + "%" }} /></div></div>
+          <div className="race-stat boost-stat"><small>BOOST {boostUsed ? (boostActive ? "AKTIF" : "TERPAKAI") : ""}</small><strong>{boostUsed ? (boostActive ? Math.ceil(boostMs / 1000) + "s" : "0%") : boost + "%"}</strong><div className="boost-meter"><i style={{ width: (boostUsed ? boostMs / 50 : boost) + "%" }} /></div></div>
         </div>
         <section className="race-question-card buto-question-card">
           {loading ? <div className="race-finish-panel"><span className="finish-trophy">🏁</span><h2>Menyiapkan balapan…</h2><p>Menyiapkan lintasan dan soal.</p></div>
