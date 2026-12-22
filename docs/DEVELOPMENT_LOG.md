@@ -99,3 +99,13 @@ Tidak ada perubahan runtime, schema, Edge Function, atau deployment pada tahap i
 - Memverifikasi 17 versi migration live, default baru, constraint tervalidasi, 3/3 profil tetap lengkap, dan privilege authenticated sesuai least privilege.
 - Tidak ada akun atau riwayat pemain yang dihapus; tidak ada Edge Function atau UI yang diubah; belum ada deployment Vercel.
 - Penerimaan akhir Batch 0 masih memerlukan uji bulk-create peserta baru dan edit profil melalui browser, serta pemeriksaan CLI lokal bila environment tersedia.
+
+## 22 Desember 2026 — Batch 1 Avatar Studio voxel (implementasi di branch audit)
+- Mengganti builder bersama `app/components/avatar-model.ts` dari dominan Sphere/Capsule menjadi proporsi voxel berbasis BoxGeometry untuk kepala, torso, lengan, tangan, kaki, sepatu, rambut, dan aksesori.
+- Rambut runcing/kerucut dihapus dari pilihan baru; data lama dengan nilai `spiky` tetap kompatibel dan dirender sebagai rambut pendek berbentuk kotak.
+- Setiap model pakaian kini memiliki detail berbeda; lengan dan bawahan ikut dibentuk sebagai satu outfit, bukan hanya torso.
+- Editor `avatar-customizer.tsx` dibagi menjadi tab Karakter, Pakaian, Aksesori. Preview 3D tetap di atas tab; Acak/Mulai ulang tidak menyimpan otomatis.
+- Menambahkan tombol Kembali ke Lounge pada Profil.
+- Menambahkan `avatar-thumbnail.tsx` berbasis SVG lokal agar header, kartu room, dan roster memakai identitas visual/warna avatar tanpa request DiceBear eksternal; scene Lounge tetap memakai builder 3D yang sama.
+- Tidak mengubah schema, Edge Function, gameplay, room capacity, atau alur Login → Lounge → Circuit. Tidak menambah dependency.
+- Perubahan hanya ada di branch audit; belum CI/build, browser, visual multi-angle, desktop/ponsel, dan belum Production deploy. Semua checklist penerimaan tetap harus lulus sebelum rilis.
