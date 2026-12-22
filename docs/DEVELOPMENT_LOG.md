@@ -10,3 +10,9 @@
 
 ## Batas yang dipertahankan
 Room belum menjadi multiplayer race. Tidak ada penyimpanan chat. Pengujian dua akun, private Realtime, desktop dan ponsel masih harus dilakukan.
+
+## 22 Desember 2026 — peningkatan visual 3D
+- Mengganti avatar lounge generik dengan karakter 3D yang diturunkan dari `avatar_key` profil.
+- Menerapkan model yang sama pada avatar lokal dan pemain lain; pilihan avatar sekarang memengaruhi warna, aksesori, dan tampilan karakter di dunia 3D.
+- Menambahkan detail kart/pembalap untuk mengurangi siluet kotak yang kaku.
+- Dokumentasi checklist visual diperbarui. Pengujian browser, dua akun, dan performa perangkat belum diklaim selesai.
