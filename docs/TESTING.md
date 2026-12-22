@@ -169,3 +169,5 @@ Diperbarui: 22 Desember 2026.
 - [x] GitHub Actions #362 pada commit 143487d4964275ef7694fe5d2493fc22f1344ded: dependency install, TypeScript check, dan production build SUCCESS.
 - [ ] Browser E2E dan pemeriksaan visual tetap pending.
 - Catatan: CI tidak melakukan deployment Vercel; branch audit masih memiliki 0 deployment.
+
+- [ ] Meter BOOST naik saat jawaban benar, tampil AKTIF dengan sisa detik saat burst berjalan, lalu menjadi TERPAKAI/0% setelah durasi habis; reward BOOST server tetap tersimpan.
