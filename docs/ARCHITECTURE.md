@@ -80,3 +80,9 @@ Lintasan diperpanjang sebagai desain segmentasi: jarak start, gate soal, zona pe
 Reset PIN dan cetak kartu harus mendukung batch banyak peserta. PIN custom adalah kredensial baru, bukan kolom teks yang dapat dibaca kembali; gunakan alur Auth yang aman, tampilkan hanya saat penerbitan/reset, dan sediakan reprint terbatas dari batch penerbitan yang masih aman atau lakukan reset baru. Reset tidak boleh membuat identitas Auth baru; `game_profiles.id` dan foreign key riwayat harus tetap sama.
 
 Nickname random adalah display name/alias, bukan primary identity. Satu akun stabil dapat mengganti nickname tanpa memecah poin, attempt, kelas, atau leaderboard. Hindari membuat akun sementara setiap sesi bila pengguna ingin track record berkelanjutan.
+
+## Avatar rendering setelah Batch 1
+- `avatar-model.ts` menjadi satu-satunya builder geometri 3D untuk preview editor dan scene Lounge.
+- `avatar-thumbnail.tsx` membuat portrait SVG lokal dengan warna dan pilihan avatar yang sama untuk UI kecil (header, room card, roster), agar tidak membuat 15 renderer Three.js kecil.
+- Avatar remote di Lounge tetap dibangun sebagai model 3D; data konfigurasi berasal dari profil server, bukan payload yang dipercaya dari klien.
+- Nilai legacy hairStyle spiky tetap diterima pada data lama, tetapi tidak lagi ditawarkan dan dirender sebagai rambut pendek kotak.
