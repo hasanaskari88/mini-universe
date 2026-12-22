@@ -38,3 +38,11 @@ Diperbarui: 22 Desember 2026.
 
 ## Multiplayer race — belum tersedia
 - [ ] Countdown bersama, race session, attempt per pemain, snapshot kart, reconnect, dan uji beban 20–100 pemain.
+
+## Pemeriksaan visual avatar dan balapan (pembaruan 22 Desember 2026)
+- [ ] Ganti setiap pilihan avatar di Profil, simpan, lalu pastikan model 3D lokal di lounge berubah sesuai pilihan.
+- [ ] Masuk dengan dua akun berbeda; pastikan karakter 3D pemain lain memakai avatar_key masing-masing.
+- [ ] Pastikan aksesori Petualang/Komet/Penjaga Hutan/Bintang terlihat dan tidak saling tertukar.
+- [ ] Gerakkan avatar lokal; pastikan pose tangan/kaki tidak patah dan tetap responsif.
+- [ ] Periksa pembalap/kart dari kamera balapan di desktop dan ponsel; pastikan detail tidak menutupi HUD atau mengganggu frame rate.
+- Catatan: perubahan geometri 3D sudah diterapkan pada kode, tetapi belum diverifikasi lewat browser/perangkat nyata.
