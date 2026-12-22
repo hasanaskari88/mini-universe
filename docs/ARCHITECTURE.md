@@ -89,3 +89,11 @@ Nickname random adalah display name/alias, bukan primary identity. Satu akun sta
 
 ### Batas render Lounge yang perlu diselaraskan dengan kapasitas 15
 Saat ini `three-world-scene.tsx` hanya menampilkan `current.slice(0, 12)` avatar remote. Ketika target room menjadi 15, roster server dapat berisi lebih banyak peserta daripada karakter yang terlihat. Batch 3A harus meninjau batas render, layout melingkar, jarak kamera, ukuran avatar, dan budget frame bersama-sama. Jangan sekadar mengubah angka slice.
+
+## Racing attempt lifecycle setelah Batch 2
+- `racing_attempts.question_started_at` mencatat waktu server saat soal saat ini dibuat/dibuka. BOOST gain dihitung dari timestamp ini; `updated_at` tetap untuk audit perubahan attempt, bukan timer jawaban.
+- Partial unique index `racing_attempts_one_active_per_player_idx` memastikan hanya satu attempt berstatus active per pemain.
+- Action start di Edge Function menandai attempt active sebelumnya sebagai failed sebelum insert attempt baru. Riwayat tidak dihapus.
+- Gate dan obstacle menggunakan period 250 unit yang sama. Obstacle pertama setelah gate diposisikan sekitar 28 unit di depan agar pemain punya waktu pulih setelah menjawab.
+- HUD membedakan nilai lokal sementara (KOIN SESI, SKOR SESI) dari poin akun yang dicatat setelah lima soal selesai.
+- Edge Function `racing-game` v10 live; `verify_jwt=true`.
