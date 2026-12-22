@@ -19,3 +19,10 @@
 - Empat avatar memiliki identitas visual/aksesori berbeda, dengan animasi idle dan gerak sederhana.
 - Kart dan pembalap diberi detail geometri membulat, visor, lampu, dan aksen tambahan.
 - Tidak menambah dependency, layanan eksternal, atau mengubah alur permainan.
+
+
+## 22 Desember 2026 — arah hadap dan siklus jalan avatar
+- Arah hadap karakter Lounge lokal kini mengikuti vektor gerak WASD/panah dengan transisi putaran halus.
+- Gerak diagonal dinormalisasi agar kecepatannya konsisten.
+- Siklus jalan menambahkan ayunan kaki berlawanan dengan lengan; saat diam karakter kembali ke idle.
+- Sinkronisasi gerak avatar remote dan uji browser/perangkat masih belum tersedia.
