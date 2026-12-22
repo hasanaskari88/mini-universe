@@ -71,7 +71,7 @@ async function listRooms(admin: ReturnType<typeof createClient>) {
   if (memberError) throw new Error("member_list_failed");
   const playerIds = [...new Set((members || []).map((member) => member.player_id))];
   const { data: profiles, error: profileError } = playerIds.length
-    ? await admin.from("game_profiles").select("id,display_name,avatar_key").in("id", playerIds)
+    ? await admin.from("game_profiles").select("id,display_name,avatar_key,avatar_config").in("id", playerIds)
     : { data: [] as ProfileRow[], error: null };
   if (profileError) throw new Error("profile_list_failed");
   return rooms.map((room) => roomView(
