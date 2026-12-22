@@ -27,7 +27,7 @@ export function buildAvatarModel(c: AvatarConfig, index = 0) {
   const mat = (color: string) => new THREE.MeshStandardMaterial({ color, roughness: 0.78 });
   const skin = mat(c.skinColor), hair = mat(c.hairColor), shirt = mat(c.shirtColor);
   const pants = mat(c.pantsColor), shoes = mat(c.shoeColor), eyes = mat(c.eyeColor);
-  const accent = mat(c.accessoryColor), dark = mat("#34415f"), jacket = mat("#273c59");
+  const accent = mat(c.accessoryColor), dark = mat("#34415f");
   const add = (geometry: THREE.BufferGeometry, material: THREE.Material, x = 0, y = 0, z = 0) => {
     const mesh = new THREE.Mesh(geometry, material);
     mesh.position.set(x, y, z);
