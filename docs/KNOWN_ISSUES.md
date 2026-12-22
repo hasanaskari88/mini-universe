@@ -149,3 +149,9 @@ Detail bukti dan urutan batch: [PRODUCT_AUDIT_2026-12-22](PRODUCT_AUDIT_2026-12-
 - [ ] Uji balapan browser dari gate 1–5, resume soal, tabrakan, BOOST, finish, dan leaderboard.
 - [ ] Periksa HUD desktop/ponsel dan kontras pada berbagai ukuran layar.
 - [ ] Idempotensi retry jawaban final dan status BOOST satu kali tetap perlu uji khusus.
+
+## Verifikasi Batch 2 — 22 Desember 2026
+- [x] GitHub Actions #362: TypeScript check dan production build SUCCESS.
+- [x] Vercel branch audit: 0 deployment (tidak membuat preview/production build).
+- [ ] Browser E2E, jarak obstacle real-time, resume, BOOST, HUD, dan leaderboard masih pending.
+- [ ] Edge Function racing-game v10 telah aktif, tetapi uji Deno lint/runtime dan retry final answer belum dilakukan.
