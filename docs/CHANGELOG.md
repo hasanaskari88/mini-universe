@@ -34,3 +34,10 @@
 - Edge Function `racing-lobby` mengirim konfigurasi avatar dari profil, bukan payload Broadcast browser.
 - Akun lama tetap memiliki `avatar_key` sebagai fallback; tidak ada upload selfie/model atau layanan tambahan.
 - Pengujian browser dua akun dan lintas perangkat belum dilakukan.
+
+
+## 22 Desember 2026 — pratinjau 3D langsung pada editor Profil
+- Mengganti pratinjau emoji dengan karakter Three.js ringan.
+- Perubahan pilihan karakter langsung terlihat sebelum disimpan.
+- Menambahkan tombol Acak dan Atur ulang; hanya tombol Simpan profil yang mengirim perubahan ke server.
+- Tidak menambah layanan atau dependency baru; uji browser masih pending.
