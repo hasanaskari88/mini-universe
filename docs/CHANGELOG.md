@@ -69,3 +69,12 @@
 - GitHub Actions #355 lulus untuk TypeScript check dan production build pada branch audit.
 - Branch audit tidak menghasilkan deployment Vercel (0 deployment terdaftar).
 - Belum ada rilis ke main/Production dan belum ada uji browser.
+
+## 22 Desember 2026 — Batch 2 Grisan Circuit stabilization
+- Lintasan dibuat lebih panjang dengan gate interval 250 dan obstacle recycle yang selaras.
+- Zona aman setelah gate ditingkatkan; cooldown hit menjadi 1,2 detik.
+- HUD memisahkan skor sesi dan poin akun; overlay soal dibuat lebih transparan.
+- Aturan tiga nyawa diperjelas.
+- question_started_at memperbaiki perhitungan BOOST; satu active attempt per pemain ditegakkan.
+- Delapan attempt lama ditutup sebagai failed tanpa menghapus histori.
+- Edge Function racing-game v10 aktif. Vercel belum dideploy; uji browser masih pending.
