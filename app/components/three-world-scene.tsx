@@ -138,7 +138,8 @@ export default function ThreeWorldScene({ players = [], onEnter }: { players?: L
         const avatar = new THREE.Group();
         const angle = (index / Math.max(1, Math.min(current.length, 12))) * Math.PI * 2;
         avatar.position.set(Math.cos(angle) * 2.65, 1.22, Math.sin(angle) * 2.05);
-        const colorByAvatar: Record<string, string> = { "explorer-01": "#ff8a65", "comet-02": "#4f9cff", "leaf-03": "#34c78b", "star-04": "#a78bfa" };\n        const shirt = mat(colorByAvatar[participant.avatar_key] || avatarColors[index % avatarColors.length]);
+        const colorByAvatar: Record<string, string> = { "explorer-01": "#ff8a65", "comet-02": "#4f9cff", "leaf-03": "#34c78b", "star-04": "#a78bfa" };
+        const shirt = mat(colorByAvatar[participant.avatar_key] || avatarColors[index % avatarColors.length]);
         const body = new THREE.Mesh(new THREE.SphereGeometry(0.48, 12, 10), shirt);
         body.scale.set(0.82, 1.12, 0.58);
         body.position.y = 0.92;
