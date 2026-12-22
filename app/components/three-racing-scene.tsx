@@ -104,8 +104,8 @@ export default function ThreeRacingScene({
     const player = makeKart(blue, yellow);
     player.position.set(0, 0, .8); scene.add(player);
     const rivals = [
-      { root: makeKart(red, material("#fff0e6")), z: -10, lane: 0, targetLane: 0, lives: 3, stunUntil: 0, eliminated: false, pace: -0.35 },
-      { root: makeKart(green, material("#e9ffb8")), z: -23, lane: 2, targetLane: 2, lives: 3, stunUntil: 0, eliminated: false, pace: 0.3 },
+      { root: makeKart(red, material("#fff0e6")), z: 4.5, lane: 0, targetLane: 0, lives: 3, stunUntil: 0, eliminated: false, pace: 0.42 },
+      { root: makeKart(green, material("#e9ffb8")), z: 7.5, lane: 2, targetLane: 2, lives: 3, stunUntil: 0, eliminated: false, pace: 0.62 },
     ];
     rivals.forEach(r => { r.root.scale.setScalar(.86); r.root.position.z = r.z; scene.add(r.root); });
 
@@ -174,7 +174,7 @@ export default function ThreeRacingScene({
     finish.position.set(0, -.1, -85); finish.visible = false; scene.add(finish);
 
     const clock = new THREE.Clock();
-    let raf = 0, elapsed = 0, playerX = 0, finishStarted = false, finishDone = false;
+    let raf = 0, elapsed = 0, playerX = 0, finishStarted = false, finishDone = false, playerHitUntil = 0;
     const laneX = (index: number) => (index - 1) * 4.5;
     const animate = () => {
       raf = requestAnimationFrame(animate);
@@ -191,8 +191,8 @@ export default function ThreeRacingScene({
         scenery.forEach(tree => { tree.position.z += dt * speed * .82; if (tree.position.z > 12) tree.position.z -= 264; });
         obstacles.forEach(item => {
           item.mesh.position.z += dt * speed;
-          if (!item.hit && Math.abs(item.mesh.position.z - player.position.z) < 1.65 && Math.abs(playerX - laneX(item.lane)) < 1.55) {
-            item.hit = true; values.current.onHit?.();
+          if (!item.hit && elapsed >= playerHitUntil && Math.abs(item.mesh.position.z - player.position.z) < 1.65 && Math.abs(playerX - laneX(item.lane)) < 1.55) {
+            item.hit = true; playerHitUntil = elapsed + 0.9; values.current.onHit?.();
           }
           if (item.mesh.position.z > 5) {
             item.mesh.position.z -= 225;
@@ -249,7 +249,18 @@ export default function ThreeRacingScene({
           const variation = Math.sin(elapsed * .55 + index * 2.1) * .35 + rival.pace;
           const rivalSpeed = elapsed < rival.stunUntil ? 13.5 : Math.max(14, speed + rubberBand + variation);
           rival.root.position.z += dt * (speed - rivalSpeed);
+          const kartGap = Math.abs(rival.root.position.z - player.position.z);
+          const sideGap = Math.abs(rival.root.position.x - playerX);
+          if (elapsed >= playerHitUntil && kartGap < 1.9 && sideGap < 1.8) {
+            playerHitUntil = elapsed + 1.15;
+            rival.stunUntil = elapsed + 1.15;
+            rival.root.position.z += 2.1;
+            rival.targetLane = (rival.lane + (index === 0 ? 1 : 2)) % 3;
+            rival.root.rotation.z = index === 0 ? .2 : -.2;
+            values.current.onHit?.();
+          }
           rival.root.rotation.y = Math.sin(elapsed * 1.4 + index) * .035;
+          rival.root.rotation.z = THREE.MathUtils.lerp(rival.root.rotation.z, 0, Math.min(1, dt * 2.5));
         });
         if (values.current.finishGate && !finishStarted) {
           finishStarted = true; finish.visible = true;

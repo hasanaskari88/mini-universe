@@ -1097,3 +1097,12 @@ Verifikasi:
 **Verifikasi:** migration berhasil diterapkan; query katalog PostgreSQL mengonfirmasi unique index tersedia. Belum dilakukan uji dua browser bersamaan.
 
 **Batasan:** ini memperkuat waiting room, bukan mengaktifkan countdown atau balapan multiplayer. Temuan advisor terpisah: `racing_attempts` memiliki RLS tanpa policy (akses tertutup), dan leaked-password protection Supabase Auth belum aktif. Keduanya tidak diubah pada patch ini.
+
+
+## 22 Desember 2026 — Koreksi kontrol HP dan AI
+
+Audit scene menemukan dua akar masalah: rival dimulai pada koordinat z negatif yang menempatkannya jauh di depan pemain; dan belum ada collision test antara kart pemain dengan rival. Kontrol swipe juga sudah ada, tetapi tombol arah berukuran kecil.
+
+Patch memperbesar tombol sentuh kiri/kanan, menurunkan ambang swipe dengan penyaring gerak vertikal, memindahkan titik spawn rival ke belakang pemain agar mereka mengejar, serta menambahkan deteksi benturan pemain–rival dengan cooldown dan knockback. Collision obstacle pemain juga diberi cooldown agar satu momen kontak tidak menghabiskan beberapa nyawa.
+
+Belum ada klaim uji browser/ponsel. Uji perangkat nyata tetap diperlukan untuk menyetel posisi awal, sensitivitas sentuh, dan tempo AI.

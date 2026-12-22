@@ -31,3 +31,9 @@
 ## 22 Desember 2026 — Penguatan room
 - Mencegah satu pemain masuk ke dua room secara bersamaan melalui unique index dan advisory lock pada RPC join.
 - Tidak mengubah gameplay solo, sistem soal, reward, atau CBT sumber.
+
+
+## 22 Desember 2026 — Kontrol HP dan AI rival
+- Memperbesar tombol steering untuk layar sentuh dan memperhalus swipe kiri/kanan.
+- Memulai rival di belakang pemain dan membuat mereka mengejar.
+- Menambahkan benturan pemain dengan rival, penalti nyawa dengan cooldown, serta efek knockback rival.

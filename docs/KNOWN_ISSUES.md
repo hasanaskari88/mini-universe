@@ -34,3 +34,11 @@ Room expired setelah 60 menit; cleanup berjalan saat list/current/create dipangg
 - [ ] Uji join serentak dari dua sesi/perangkat untuk akun yang sama dan pastikan hanya satu yang berhasil.
 - [ ] Multiplayer race tetap belum tersedia: countdown bersama, race session, sinkronisasi kart, finish lintas perangkat, dan reconnect.
 - [ ] Advisor Supabase menandai RLS tanpa policy pada `racing_attempts` (akses tertutup) dan leaked-password protection Auth belum aktif; evaluasi terpisah sebelum mengubah kebijakan.
+
+
+## Kontrol dan rival — perlu verifikasi perangkat
+- [x] Tombol steering sentuh diperbesar dan swipe dibuat lebih toleran.
+- [x] Posisi awal rival dipindah ke belakang pemain.
+- [x] Kontak pemain–rival kini terdeteksi dan memberi penalti dengan cooldown.
+- [ ] Verifikasi visual posisi rival pada berbagai rasio layar; pastikan rival terlihat dari awal tanpa menutupi kart pemain.
+- [ ] Uji benturan AI dengan rintangan dan pemain pada HP nyata; tuning jarak, kecepatan mengejar, dan cooldown bila perlu.

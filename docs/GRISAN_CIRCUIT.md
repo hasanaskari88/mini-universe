@@ -53,3 +53,12 @@ Migration room telah diterapkan dan tabel/RLS/grants/RPC diperiksa. CI/Productio
 
 ## Konsistensi membership room — 22 Desember 2026
 Database memastikan satu akun hanya tercatat di satu room pada satu waktu. Unique index pada `racing_room_players.player_id` dan advisory transaction lock di RPC join melindungi permintaan join yang bersamaan. Ini hanya perbaikan waiting room; balapan lintas perangkat belum aktif.
+
+
+## Perbaikan kontrol sentuh dan rival — 22 Desember 2026
+- Kontrol arah ponsel menggunakan tombol kiri/kanan yang lebih besar dan mudah dijangkau, tetap mendukung swipe horizontal dan keyboard desktop.
+- Ambang swipe diturunkan dan gerak vertikal diabaikan agar scroll halaman tidak mudah terbaca sebagai belok.
+- Rival sekarang mulai di belakang kart pemain, lalu mengejar secara bertahap; tidak lagi memulai jauh di depan.
+- Ditambahkan deteksi kontak kart pemain–AI. Benturan memberi penalti nyawa dengan jeda antarbenturan dan mendorong rival agar tidak menumpuk.
+- Tabrakan rintangan pemain juga memakai jeda singkat agar satu rangkaian kontak tidak mengurangi beberapa nyawa sekaligus.
+- Referensi pola kontrol: tombol sentuh/swipe sederhana dari Lane Rush dan Neon Racer; pola input multi-platform dari Multiverse Kart. Implementasi disederhanakan untuk tiga lajur dan scene Three.js yang sudah ada.

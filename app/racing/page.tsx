@@ -39,6 +39,7 @@ export default function RacingPage() {
   const [gameOver, setGameOver] = useState(false);
   const [paused, setPaused] = useState(true);
   const touchStart = useRef<number | null>(null);
+  const touchStartY = useRef<number | null>(null);
   const failedRef = useRef(false);
   const livesRef = useRef(3);
   const boostActive = boostMs > 0;
@@ -151,8 +152,11 @@ export default function RacingPage() {
   function handleTouchEnd(event: TouchEvent<HTMLDivElement>) {
     const start = touchStart.current; touchStart.current = null;
     if (start === null || paused || gameOver || quizOpen) return;
-    const dx = event.changedTouches[0].clientX - start;
-    if (Math.abs(dx) < 28) return;
+    const touch = event.changedTouches[0];
+    const dx = touch.clientX - start;
+    const dy = touch.clientY - (touchStartY.current ?? touch.clientY);
+    touchStartY.current = null;
+    if (Math.abs(dx) < 18 || Math.abs(dx) < Math.abs(dy) * 1.15) return;
     setLane(value => Math.max(0, Math.min(2, value + (dx > 0 ? 1 : -1))));
   }
 
@@ -172,8 +176,9 @@ export default function RacingPage() {
           <p>Balapan, hindari rintangan, kumpulkan koin, dan jawab soal untuk mengisi BOOST!</p>
         </div>
         <div className="buto-scene-touch"
-          onTouchStart={event => { touchStart.current = event.touches[0].clientX; }}
-          onTouchEnd={handleTouchEnd}>
+          onTouchStart={event => { touchStart.current = event.touches[0].clientX; touchStartY.current = event.touches[0].clientY; }}
+          onTouchEnd={handleTouchEnd}
+          onTouchCancel={() => { touchStart.current = null; touchStartY.current = null; }}>
           <ThreeRacingScene key={attemptId} lane={lane} boost={boostActive ? 100 : 0} paused={paused} stopped={gameOver || escaped} finishGate={finishRun}
             onHit={loseLife} onCoin={() => { setCoins(value => value + 1); audio.play("coin"); }} onQuizGate={openQuizGate} onFinish={finishRace} />
           <div className="race-audio-controls" aria-label="Pengaturan audio balapan">
@@ -191,8 +196,8 @@ export default function RacingPage() {
               ⚡ BOOST <small>JAWAB SOAL</small>
             </button>
             <div className="runner-controls buto-controls">
-              <button onClick={() => setLane(value => Math.max(0, value - 1))} aria-label="Lajur kiri">←</button>
-              <button onClick={() => setLane(value => Math.min(2, value + 1))} aria-label="Lajur kanan">→</button>
+              <button className="steer-left" onClick={() => setLane(value => Math.max(0, value - 1))} aria-label="Pindah ke lajur kiri">◀</button>
+              <button className="steer-right" onClick={() => setLane(value => Math.min(2, value + 1))} aria-label="Pindah ke lajur kanan">▶</button>
               <button onClick={() => setPaused(true)} aria-label="Jeda balapan">Ⅱ</button>
             </div>
           </>

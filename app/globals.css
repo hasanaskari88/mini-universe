@@ -559,3 +559,23 @@ html:has(.buto-playing),body:has(.buto-playing){height:100%;overflow:hidden}
   .buto-boost-button { left:10px; bottom:10px; min-height:46px; padding:8px 11px; border-radius:13px; font-size:.8rem; }
   .buto-boost-button small { font-size:.56rem; }
 }
+
+
+/* Touch-first steering: large, separated targets for one-thumb play. */
+.buto-playing .buto-controls { gap:10px; }
+.buto-playing .buto-controls button.steer-left,
+.buto-playing .buto-controls button.steer-right {
+  width:68px; min-width:68px; min-height:64px; border:2px solid #ffffffa8;
+  border-radius:18px; background:linear-gradient(145deg,#3d9b68,#206b48);
+  box-shadow:0 4px 0 #164b35; font-size:1.45rem; touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent; user-select:none;
+}
+.buto-playing .buto-controls button:last-child { width:48px; min-width:48px; min-height:48px; align-self:center; }
+.buto-scene-touch { touch-action:pan-y; -webkit-user-select:none; user-select:none; }
+.buto-playing .buto-controls button:active { transform:translateY(2px); filter:brightness(1.12); }
+@media(max-width:650px) {
+  .buto-playing .buto-controls { right:9px; bottom:9px; gap:8px; padding:7px; }
+  .buto-playing .buto-controls button.steer-left,
+  .buto-playing .buto-controls button.steer-right { width:62px; min-width:62px; min-height:62px; border-radius:16px; }
+  .buto-playing .buto-controls button:last-child { width:42px; min-width:42px; min-height:42px; }
+}

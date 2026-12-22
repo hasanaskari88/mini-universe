@@ -38,3 +38,12 @@ Diperbarui: 22 Desember 2026.
 - [x] Query katalog PostgreSQL mengonfirmasi unique index pada `racing_room_players.player_id`.
 - [ ] Uji race condition join serentak dari dua sesi untuk akun yang sama.
 - [ ] Uji alur room create/join/ready/leave pada dua akun nyata.
+
+
+## Kontrol sentuh dan interaksi rival
+- [ ] HP: tombol kiri/kanan mudah ditekan dengan satu tangan dan tidak memicu zoom/scroll.
+- [ ] HP: swipe kiri/kanan berpindah satu lajur; swipe vertikal tidak mengubah lajur.
+- [ ] Desktop: tombol panah dan A/D tetap berfungsi.
+- [ ] Rival terlihat mulai di belakang pemain lalu mengejar secara wajar.
+- [ ] Kontak kart pemain–rival mengurangi satu nyawa, memberi jarak/knockback, dan cooldown mencegah pengurangan berulang.
+- [ ] Rival menghindari rintangan; jika gagal, terlihat melambat/kehilangan nyawa.

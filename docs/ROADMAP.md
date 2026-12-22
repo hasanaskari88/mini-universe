@@ -31,3 +31,10 @@ Diperbarui: 22 Desember 2026.
 - [x] Satu pemain hanya memiliki satu membership room pada satu waktu; dijaga oleh unique index dan advisory lock RPC.
 - [ ] Uji dua permintaan join bersamaan untuk akun yang sama.
 - [ ] Lanjutkan ke countdown/race session setelah kontrak room dan pengujian dua akun terverifikasi.
+
+
+## Kontrol dan AI — patch implementasi
+- [x] Tombol sentuh kiri/kanan besar untuk ponsel; swipe dan keyboard tetap didukung.
+- [x] Rival mulai di belakang pemain dan mengejar secara bertahap.
+- [x] Deteksi benturan kart pemain–rival dengan cooldown dan knockback.
+- [ ] Uji langsung ponsel: tap, swipe, tabrakan kart, penalti nyawa, dan perilaku AI menghindari rintangan.
