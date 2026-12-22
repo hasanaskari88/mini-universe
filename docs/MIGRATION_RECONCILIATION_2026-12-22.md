@@ -25,7 +25,8 @@ Repository branch audit dan database live telah diselaraskan. Tidak ada migratio
 | atomic_racing_completion_and_five_question_limits | 20261222053651 | 20261222053651_atomic_racing_completion_and_five_question_limits.sql |
 | add_custom_player_avatar_config | 20261222074925 | 20261222074925_add_custom_player_avatar_config.sql |
 | expand_avatar_studio_options | 20261222114054 | 20261222114054_expand_avatar_studio_options.sql |
-| fix_avatar_defaults_and_game_profile_privileges | 20261222124702 | 20261222124702_fix_avatar_defaults_and_game_profile_privileges.sql |\n| stabilize_racing_attempts_and_question_timing | 20261222125801 | 20261222125801_stabilize_racing_attempts_and_question_timing.sql |
+| fix_avatar_defaults_and_game_profile_privileges | 20261222124702 | 20261222124702_fix_avatar_defaults_and_game_profile_privileges.sql |
+| stabilize_racing_attempts_and_question_timing | 20261222125801 | 20261222125801_stabilize_racing_attempts_and_question_timing.sql |
 
 Remote Supabase migration list setelah Batch 2 memuat 18 versi di atas; file lokal harus sama persis.
 
@@ -59,3 +60,12 @@ File: `supabase/migrations/20261222124702_fix_avatar_defaults_and_game_profile_p
 
 ## Aturan
 Jangan mengubah SQL migration historis yang sudah diterapkan. Perubahan schema berikutnya harus berupa migration additive/forward-only dan dicatat di DEVELOPMENT_LOG, DATABASE, SECURITY, serta dokumen pengujian.
+
+## Migration Batch 2 — racing attempts dan question timing
+File: `supabase/migrations/20261222125801_stabilize_racing_attempts_and_question_timing.sql`
+
+- Menambahkan `question_started_at` agar penghitungan BOOST hanya mengukur waktu menjawab soal, bukan waktu berkendara menuju gerbang berikutnya.
+- Menutup 8 attempt aktif lama sebagai `failed` (baris tetap disimpan, tidak dihapus).
+- Membuat partial unique index agar satu pemain hanya memiliki satu attempt berstatus active.
+- Setelah migration: 0 active, 13 failed, 2 completed. Semua 15 baris attempt tetap ada.
+- Edge Function `racing-game` diperbarui dan aktif pada versi 10; setiap start menutup attempt aktif sebelumnya sebelum membuat attempt baru.
