@@ -131,3 +131,8 @@ Detail bukti dan urutan batch: [PRODUCT_AUDIT_2026-12-22](PRODUCT_AUDIT_2026-12-
 
 ## Temuan tambahan untuk target room 15 — 22 Desember 2026
 - [ ] `app/components/three-world-scene.tsx` saat ini hanya merender `current.slice(0, 12)` avatar remote. Jika kapasitas room menjadi 15, sebagian roster tidak akan tampak di scene 3D (di luar avatar lokal). Batch 3A harus menyesuaikan batas render, formasi melingkar, jarak kamera, dan performa sekaligus; jangan hanya menaikkan kapasitas server.
+
+## Verifikasi Batch 1 — 22 Desember 2026
+- [x] GitHub Actions #355: TypeScript check dan production build SUCCESS pada branch audit.
+- [x] Tidak ada deployment Vercel dari branch audit; pemeriksaan deployment branch menghasilkan 0 record.
+- [ ] Inspeksi visual dan alur browser masih harus dilakukan sebelum rilis.
