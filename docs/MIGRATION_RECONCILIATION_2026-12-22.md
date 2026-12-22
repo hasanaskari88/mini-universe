@@ -1,7 +1,7 @@
 # Rekonsiliasi Migration GitHub dan Supabase — 22 Desember 2026
 
 ## Status
-<badge>Batch 0 — rekonsiliasi migration selesai</badge>
+**Status: Batch 0 — rekonsiliasi migration selesai.**
 
 Repository branch audit dan database live telah diselaraskan. Tidak ada migration historis yang diubah di database; file repository yang timestamp-nya keliru dipulihkan ke versi live yang benar. Migration perbaikan baru diterapkan secara forward-only.
 
@@ -54,7 +54,7 @@ File: `supabase/migrations/20261222124702_fix_avatar_defaults_and_game_profile_p
 ## Yang masih harus diuji sebelum Batch 0 ditutup sepenuhnya
 - [ ] Jalankan provisioning peserta baru melalui admin bulk-create dan pastikan profil tersimpan memakai default baru.
 - [ ] Uji edit profil melalui browser untuk memastikan UPDATE kolom terbatas masih berfungsi.
-- [ ] Jalankan pemeriksaan lokal `supabase migration list` bila CLI/environment repo tersedia; cocokkan dengan 17 versi remote.
+- [x] Cocokkan daftar file migration repository dengan remote Supabase: 17 file lokal dan 17 versi remote, tidak ada yang hanya muncul di salah satu sisi. Pemeriksaan dilakukan melalui GitHub tree dan Supabase migration list; CLI lokal belum dijalankan.
 - [ ] Uji instalasi database bersih dari seluruh migration dalam urutan nama file.
 
 ## Aturan
