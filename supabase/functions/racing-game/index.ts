@@ -6,10 +6,9 @@ type StoredQuestion={prompt:string;answer:number;choices:number[];hint:string;gr
 const TOTAL=5;
 function shuffled<T>(items:T[]):T[]{const copy=[...items];for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]];}return copy;}
 function makeQuestion(grade:number):StoredQuestion{
- const max=10, min=1;
+ const max=10,min=1;
  const first=min+Math.floor(Math.random()*(max-min+1)),second=min+Math.floor(Math.random()*(max-min+1));
- const division=Math.random()<.5;
- const answer=division?first:first*second;
+ const division=Math.random()<.5,answer=division?first:first*second;
  const prompt=division?`${first*second} ÷ ${second} = ?`:`${first} × ${second} = ?`;
  const candidates=new Set<number>([answer]);
  while(candidates.size<4){const delta=1+Math.floor(Math.random()*Math.max(8,Math.round(max*2)));const option=Math.random()>.5?answer+delta:Math.max(1,answer-delta);if(option!==answer)candidates.add(option);}
@@ -55,16 +54,21 @@ Deno.serve(async(req:Request)=>{
   if(!Array.isArray(q.choices)||!q.choices.includes(choice))return reply({error:"Pilihan jawaban tidak tersedia pada soal ini."},400);
   const right=choice===q.answer,elapsed=Math.max(0,(Date.now()-new Date(attempt.updated_at).getTime())/1000);
   const gain=right?Math.max(8,Math.round(24-Math.min(elapsed,8)*2)):0,correctCount=attempt.correct_count+(right?1:0),boost=Math.min(100,attempt.boost+gain),finished=attempt.current_round>=TOTAL;
-  const nextQuestion=finished?null:makeQuestion(q.grade);
-  const now=new Date().toISOString();
-  const update=finished?{correct_count:correctCount,boost,status:"completed",completed_at:now,updated_at:now}:{current_round:attempt.current_round+1,correct_count:correctCount,boost,question:nextQuestion,updated_at:now};
-  const {data:changed,error:updateError}=await admin.from("racing_attempts").update(update).eq("id",attempt.id).eq("player_id",userData.user.id).eq("current_round",expectedRound).eq("status","active").select("id").maybeSingle();
-  if(updateError||!changed)return reply({error:"Jawaban sudah diproses atau permainan berubah. Muat ulang permainan."},409);
+  const nextQuestion=finished?null:makeQuestion(q.grade),now=new Date().toISOString();
   let points:number|null=null;
-  if(finished){points=correctCount*10+Math.floor(boost/10);if(points>0){
-   const {error:rewardError}=await admin.from("player_point_events").upsert({player_id:userData.user.id,points_delta:points,activity_type:"grisan_racing",reason:`Grisan Circuit: ${correctCount}/${TOTAL} jawaban benar`,reference_key:`racing:${attempt.id}`},{onConflict:"reference_key",ignoreDuplicates:true});
-   if(rewardError)return reply({error:"Hasil tersimpan, tetapi pencatatan poin tertunda. Hubungi pengelola."},500);
-  }}
+  if(finished){
+   points=correctCount*10+Math.floor(boost/10);
+   const {data:completed,error:completeError}=await admin.rpc("complete_racing_attempt",{
+    p_attempt_id:attempt.id,p_player_id:userData.user.id,p_expected_round:expectedRound,
+    p_correct_count:correctCount,p_boost:boost,p_completed_at:now,
+   });
+   if(completeError)return reply({error:"Hasil balapan belum dapat disimpan. Coba lagi."},500);
+   if(!completed)return reply({error:"Jawaban sudah diproses atau permainan berubah. Muat ulang permainan."},409);
+  }else{
+   const update={current_round:attempt.current_round+1,correct_count:correctCount,boost,question:nextQuestion,updated_at:now};
+   const {data:changed,error:updateError}=await admin.from("racing_attempts").update(update).eq("id",attempt.id).eq("player_id",userData.user.id).eq("current_round",expectedRound).eq("status","active").select("id").maybeSingle();
+   if(updateError||!changed)return reply({error:"Jawaban sudah diproses atau permainan berubah. Muat ulang permainan."},409);
+  }
   return reply({correct:right,gain,correctCount,boost,finished,points,hint:q.hint,nextQuestion:finished||!nextQuestion?null:publicQuestion(nextQuestion,attempt.current_round+1)});
  }
  return reply({error:"Aksi tidak dikenal."},400);
