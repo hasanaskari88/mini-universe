@@ -66,3 +66,17 @@ Alur produk tetap Login → Lounge/room → Grisan Circuit solo → lima soal �
 - Attempt start belum membatasi satu active attempt per pemain; database live menunjukkan 8 active attempt pada satu akun.
 - Room snapshot fetch error saat ini mengosongkan room state; pertahankan snapshot terakhir pada error sementara.
 - Audit statis belum menjadi browser E2E. Perangkat, dua akun, Realtime isolation, dan gameplay masih harus diuji.
+
+## Target arsitektur pengembangan berikutnya — room, starting grid, dan akun
+
+### Room dan race session
+Implementasi sekarang hanya menyimpan `max_players`, membership, dan `is_ready`; `is_ready` belum memiliki transisi ke race. `racing-lobby` adalah pemilik operasi room, sedangkan `app/lounge/room.tsx` menampilkan browser/roster. Pengembangan 15 pemain harus menyelaraskan validasi UI, Edge Function, constraint/RPC database, dan payload Realtime. Jangan hanya menaikkan batas tampilan.
+
+Race bersama membutuhkan entitas sesi yang jelas (room → start intent → countdown timestamp → participant snapshot → per-player attempt/result). Host start harus divalidasi server-side dan idempotent. Minimal dua peserta siap/terkonfirmasi menjadi syarat awal. Status pemain yang belum siap harus didefinisikan sebelum sesi dimulai. Starting grid dihitung dari satu free qualification run yang dicatat terpisah dari reward race; performa terbaik mendapat grid pertama, lalu urutan berikutnya. Random hanya menjadi fallback yang transparan bila kualifikasi tidak tersedia/seri, bukan menggantikan hasil terbaik. Sinkronisasi posisi cukup memakai Realtime Broadcast pada frekuensi terukur; jangan menulis transform per frame ke PostgreSQL.
+
+Lintasan diperpanjang sebagai desain segmentasi: jarak start, gate soal, zona pemulihan/aman, obstacle, checkpoint, dan finish ditetapkan bersama. Pertahankan alur lima soal/BOOST bila tidak ada keputusan produk baru yang mengubahnya.
+
+### Admin, PIN, dan kesinambungan riwayat
+Reset PIN dan cetak kartu harus mendukung batch banyak peserta. PIN custom adalah kredensial baru, bukan kolom teks yang dapat dibaca kembali; gunakan alur Auth yang aman, tampilkan hanya saat penerbitan/reset, dan sediakan reprint terbatas dari batch penerbitan yang masih aman atau lakukan reset baru. Reset tidak boleh membuat identitas Auth baru; `game_profiles.id` dan foreign key riwayat harus tetap sama.
+
+Nickname random adalah display name/alias, bukan primary identity. Satu akun stabil dapat mengganti nickname tanpa memecah poin, attempt, kelas, atau leaderboard. Hindari membuat akun sementara setiap sesi bila pengguna ingin track record berkelanjutan.
