@@ -135,3 +135,7 @@ Tidak ada perubahan runtime, schema, Edge Function, atau deployment pada tahap i
 - GitHub Actions #362 lulus pada commit 143487d4964275ef7694fe5d2493fc22f1344ded: npm install, TypeScript check, dan production build SUCCESS.
 - Pemeriksaan Vercel branch audit setelah perubahan Batch 2 tetap 0 deployment.
 - Supabase Edge Function racing-game v10 aktif; browser test dan Deno check terpisah belum dilakukan.
+
+## 22 Desember 2026 — kejelasan siklus BOOST
+- HUD kini menampilkan BOOST sebagai charge sebelum dipakai, status AKTIF dan sisa detik selama burst, lalu TERPAKAI/0% setelah burst habis.
+- Nilai BOOST server tidak direset; tetap menjadi bagian perhitungan reward akun. Ini memisahkan visual durasi boost dari nilai reward.
