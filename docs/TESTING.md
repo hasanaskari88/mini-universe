@@ -147,3 +147,8 @@ Diperbarui: 22 Desember 2026.
 - [ ] Dua akun berbeda menampilkan konfigurasi masing-masing.
 - [ ] Desktop dan ponsel: preview, tab, tombol, dan scroll nyaman; fallback WebGL tetap aman.
 - Catatan: kode Batch 1 berada di branch audit dan belum diuji browser atau dirilis.
+
+## CI Batch 1 — 22 Desember 2026
+- [x] GitHub Actions #355 pada commit `58605748426d9fc00e69e52496a0705f9fc94841`: dependency install SUCCESS, TypeScript check SUCCESS, production build SUCCESS.
+- [ ] Browser visual, simpan/muat ulang, dua akun, multi-angle, desktop/ponsel masih pending.
+- Catatan: CI build tidak membuat deployment Vercel.
