@@ -5,7 +5,7 @@ import { logoutPlayer } from "../login/actions";
 import { updatePlayerProfile } from "./actions";
 export const dynamic = "force-dynamic";
 type ProfilePageProps = { searchParams: Promise<{ saved?: string; error?: string }> };
-const avatars=[{key:"explorer-01",label:"Petualang",style:"adventurer"},{key:"comet-02",label:"Karakter",style:"lorelei"},{key:"leaf-03",label:"Robot",style:"bottts"},{key:"star-04",label:"Pixel",style:"pixel-art"}];
+const avatars=[{key:"explorer-01",label:"Petualang",style:"adventurer"},{key:"comet-02",label:"Komet",style:"lorelei"},{key:"leaf-03",label:"Penjaga Hutan",style:"bottts"},{key:"star-04",label:"Bintang",style:"pixel-art"}];
 function avatarUrl(style:string,seed:string){
  let hash=2166136261;
  for(let i=0;i<seed.length;i++)hash=Math.imul(hash^seed.charCodeAt(i),16777619);
@@ -27,7 +27,7 @@ export default async function PlayerProfilePage({searchParams}:ProfilePageProps)
   <div className="player-record-summary"><div><span>Kelas</span><strong>{profile.class?.name??"Belum ditentukan"}</strong><small>{profile.class?.school_name??"Hubungi pengelola untuk penempatan kelas"}</small></div><div><span>Total poin</span><strong>{totalPoints.toLocaleString("id-ID")}</strong><small>poin terkumpul</small></div></div>
   <form className="auth-form profile-form" action={updatePlayerProfile}><label htmlFor="displayName">Nama tampilan</label><input id="displayName" name="displayName" type="text" minLength={1} maxLength={40} defaultValue={profile.display_name} required/>
    <label htmlFor="avatarKey">Gaya avatar</label><select id="avatarKey" name="avatarKey" defaultValue={currentAvatar.key}>{avatars.map(a=><option key={a.key} value={a.key}>{a.label}</option>)}</select>
-   <p className="profile-avatar-help">Avatar dibuat otomatis oleh DiceBear dan langsung tampil tanpa perlu mengunduh gambar.</p>
+   <p className="profile-avatar-help">Foto profil ini juga menentukan warna, aksesori, dan karakter 3D-mu di lounge serta lintasan balap.</p>
    <div className="profile-details"><div><dt>Kode pemain</dt><dd>{profile.username}</dd></div><div><dt>Peran</dt><dd>{profile.role==="admin"?"Pengelola":"Pemain"}</dd></div></div>
    <button className="auth-submit" type="submit">Simpan profil <span aria-hidden="true">➜</span></button>
   </form>
