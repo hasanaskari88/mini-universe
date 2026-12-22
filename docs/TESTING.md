@@ -3,20 +3,23 @@
 Diperbarui: 22 Desember 2026.
 
 ## Bukti build terakhir
-- Commit audio `eb17d98799a54fb5c7d218739c4a0180f9340d26`: Vercel Production READY.
-- GitHub Actions run #324 / `50949438126`: TypeScript check dan production build SUCCESS.
-- Build bukan pengganti uji browser visual, audio, dan gameplay. Batch gameplay revision ini belum diuji browser.
+- Branch `main` pada SHA `0616d5a6aa470db9f71b256ad57cfa54d62230d8`.
+- GitHub Actions run #331 / `50971408929` pada SHA `80c94074579c0dd6781ba501984cabf48c08e208`: TypeScript check dan production build SUCCESS.
+- Vercel Production deployment untuk SHA `0616d5a6aa470db9f71b256ad57cfa54d62230d8`: READY.
+- CI/build bukan pengganti uji browser, transaksi database, Realtime dua akun, audio, gameplay, atau performa perangkat.
+- Audit statis sebelum pengujian dicatat di [CODE_AUDIT_2026-12-22.md](./CODE_AUDIT_2026-12-22.md).
 
 ## Gameplay solo
 - [ ] Desktop/ponsel: mulai, pindah lajur, pause/resume, finish, coba lagi.
 - [ ] BOOST manual membuka soal dan menghentikan simulasi.
 - [ ] Jawaban benar menambah charge; salah tidak menambah charge.
-- [ ] Lima gerbang kuis dan attempt lima ronde tetap benar.
+- [ ] Tepat lima gerbang kuis dan lima ronde soal.
 - [ ] AI menghindari rintangan, menerima penalti tabrakan, dan tidak teleport.
 - [ ] Efek dan musik dapat dimatikan terpisah; preferensi tersimpan.
 - [ ] Musik berhenti saat pause, kuis, game over, finish, dan keluar.
 - [ ] HUD/audio/BOOST/kontrol tidak bertumpuk di desktop dan ponsel.
 - [ ] WebGL dan frame rate diuji pada ponsel kelas menengah.
+- [ ] Skor/hasil leaderboard menunjukkan jumlah soal yang benar (saat ini kode leaderboard masih mengirim total 8, sedangkan gameplay aktif 5; temuan audit).
 
 ## Lobby dan keamanan
 - [x] Tabel room/membership, RLS, RPC join row-lock, dan Edge Function lobby tersedia.
@@ -31,14 +34,12 @@ Diperbarui: 22 Desember 2026.
 - [ ] Ranking progress, reconnect, dan host disconnect.
 - [ ] Load test sampai target 20–100 pemain total.
 
-
 ## Konsistensi membership room
 - [x] Sebelum perubahan, query duplikasi membership mengembalikan nol baris.
 - [x] Migration `prevent_multiple_racing_room_memberships` berhasil diterapkan.
 - [x] Query katalog PostgreSQL mengonfirmasi unique index pada `racing_room_players.player_id`.
 - [ ] Uji race condition join serentak dari dua sesi untuk akun yang sama.
 - [ ] Uji alur room create/join/ready/leave pada dua akun nyata.
-
 
 ## Kontrol sentuh dan interaksi rival
 - [ ] HP: tombol kiri/kanan mudah ditekan dengan satu tangan dan tidak memicu zoom/scroll.
@@ -47,7 +48,6 @@ Diperbarui: 22 Desember 2026.
 - [ ] Rival terlihat mulai di belakang pemain lalu mengejar secara wajar.
 - [ ] Kontak kart pemain–rival mengurangi satu nyawa, memberi jarak/knockback, dan cooldown mencegah pengurangan berulang.
 - [ ] Rival menghindari rintangan; jika gagal, terlihat melambat/kehilangan nyawa.
-
 
 ## Room-first lounge dan chat
 - [ ] Akun tanpa room melihat daftar room dan dapat membuat room.
@@ -59,7 +59,6 @@ Diperbarui: 22 Desember 2026.
 - [ ] Tautan ditolak dan pesan dibatasi 120 karakter.
 - [ ] Avatar DiceBear tampil pada profil, daftar room, dan roster di desktop/ponsel.
 - [ ] Periksa fallback jika layanan avatar pihak ketiga gagal.
-
 
 ## Pengujian fondasi room — tambahan
 - [ ] Dua akun: host membuat room, pemain kedua join, kedua roster identik.
@@ -74,11 +73,10 @@ Diperbarui: 22 Desember 2026.
 - [ ] Pesan chat tidak tersimpan setelah reload/keluar; tidak ada tabel chat.
 - [ ] Event room_changed berasal dari trigger database, bukan dari aksi Broadcast client.
 
-
 ## Bukti build rilis — 22 Desember 2026
 - [x] GitHub Actions #331: TypeScript check SUCCESS.
 - [x] GitHub Actions #331: production build SUCCESS.
-- [x] Vercel Production deployment untuk SHA 80c94074579c0dd6781ba501984cabf48c08e208: READY.
+- [x] Vercel Production deployment untuk SHA `0616d5a6aa470db9f71b256ad57cfa54d62230d8`: READY.
 - [x] Supabase Edge Function racing-lobby v2 aktif dengan JWT verification.
 - [ ] Browser dua akun/perangkat: roster, host transfer, dan chat.
 - [ ] Mobile browser: layout room list, lounge, dan input chat.
