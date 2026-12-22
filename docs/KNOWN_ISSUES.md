@@ -155,3 +155,6 @@ Detail bukti dan urutan batch: [PRODUCT_AUDIT_2026-12-22](PRODUCT_AUDIT_2026-12-
 - [x] Vercel branch audit: 0 deployment (tidak membuat preview/production build).
 - [ ] Browser E2E, jarak obstacle real-time, resume, BOOST, HUD, dan leaderboard masih pending.
 - [ ] Edge Function racing-game v10 telah aktif, tetapi uji Deno lint/runtime dan retry final answer belum dilakukan.
+
+- [x] HUD BOOST kini membedakan charge, durasi AKTIF, dan status TERPAKAI tanpa mengubah nilai reward server.
+- [ ] Uji burst 5 detik sampai habis dan pastikan meter turun ke 0% sementara poin reward tetap sesuai ledger.
