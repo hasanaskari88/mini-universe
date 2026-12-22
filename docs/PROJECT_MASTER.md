@@ -578,3 +578,8 @@ Isi SQL keenam migration yang timestamp-nya berbeda telah dibandingkan dengan st
 - Edge Function racing-game v10 aktif; timer BOOST hanya menghitung sejak soal dibuka dan start menutup attempt aktif sebelumnya.
 - Scene lintasan diperpanjang dan obstacle diselaraskan dengan interval gate 250; HUD memisahkan skor sesi dan poin akun.
 - GitHub Actions terbaru sedang berjalan untuk perubahan UI/scene; browser test belum dilakukan. Belum ada Vercel deployment.
+
+### Verifikasi Batch 2
+- GitHub Actions #362 SUCCESS (TypeScript check + production build) pada commit 143487d4964275ef7694fe5d2493fc22f1344ded.
+- Edge Function racing-game v10 aktif dan migration 20261222125801 sudah diterapkan.
+- Vercel branch audit tetap 0 deployment. Browser E2E dan Deno check belum dilakukan.
