@@ -91,3 +91,11 @@ Room belum menjadi multiplayer race. Tidak ada penyimpanan chat. Pengujian dua a
 - Nickname random diperlakukan sebagai nama tampilan/alias; jangan membuat akun baru setiap login.
 
 Tidak ada perubahan runtime, schema, Edge Function, atau deployment pada tahap inventaris ini. Detail desain dan urutan ada di ROADMAP.md, KNOWN_ISSUES.md, dan ARCHITECTURE.md.
+
+## 22 Desember 2026 — Batch 0 rekonsiliasi database selesai
+- Memulihkan lima nama file migration ke timestamp live Supabase dan memulihkan migration avatar awal ke SQL/versi live 20261222074925.
+- Menghapus file migration avatar 20261222130000 yang bukan bagian dari riwayat live dan memiliki isi/urutan yang tidak cocok.
+- Menerapkan migration forward-only live 20261222124702 untuk default avatar_config lengkap dan penguatan privilege game_profiles.
+- Memverifikasi 17 versi migration live, default baru, constraint tervalidasi, 3/3 profil tetap lengkap, dan privilege authenticated sesuai least privilege.
+- Tidak ada akun atau riwayat pemain yang dihapus; tidak ada Edge Function atau UI yang diubah; belum ada deployment Vercel.
+- Penerimaan akhir Batch 0 masih memerlukan uji bulk-create peserta baru dan edit profil melalui browser, serta pemeriksaan CLI lokal bila environment tersedia.
