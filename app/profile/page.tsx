@@ -25,7 +25,7 @@ export default async function PlayerProfilePage({searchParams}:ProfilePageProps)
   {saved==="1"?<p className="profile-success" role="status">Profil berhasil diperbarui.</p>:null}{formError?<p className="auth-error" role="alert">Nama atau pilihan avatar belum sesuai. Coba periksa kembali.</p>:null}
   <div className="player-record-summary"><div><span>Kelas</span><strong>{profile.class?.name??"Belum ditentukan"}</strong><small>{profile.class?.school_name??"Hubungi pengelola untuk penempatan kelas"}</small></div><div><span>Total poin</span><strong>{totalPoints.toLocaleString("id-ID")}</strong><small>poin terkumpul</small></div></div>
   <form className="auth-form profile-form" action={updatePlayerProfile}><label htmlFor="displayName">Nama tampilan</label><input id="displayName" name="displayName" type="text" minLength={1} maxLength={40} defaultValue={profile.display_name} required/>
-   <label htmlFor="avatarKey">Gaya avatar</label><select id="avatarKey" name="avatarKey" defaultValue={currentAvatar.key}>{avatars.map(a=><option key={a.key} value={a.key}>{a.label}</option>)}</select>
+   <input type="hidden" name="avatarKey" value={currentAvatar.key}/>
    <p className="profile-avatar-help">Ubah penampilan dan lihat hasil karakter 3D secara langsung. Simpan jika sudah cocok.</p>
    <AvatarCustomizer initialConfig={avatarConfig}/>
    <div className="profile-details"><div><dt>Kode pemain</dt><dd>{profile.username}</dd></div><div><dt>Peran</dt><dd>{profile.role==="admin"?"Pengelola":"Pemain"}</dd></div></div>
