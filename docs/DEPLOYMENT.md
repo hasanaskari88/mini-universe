@@ -78,3 +78,8 @@ Status READY hanya membuktikan build/deploy Vercel. CI membuktikan pemeriksaan y
 - GitHub Actions #355 SUCCESS (TypeScript check + production build) pada branch audit.
 - Vercel list deployments untuk branch audit mengembalikan 0 record; tidak ada preview atau production deployment yang terbuat.
 - Rilis tetap ditahan sampai inspeksi browser dan integrasi batch berikutnya selesai.
+
+## Batch 2 — Supabase Edge Function
+- Migration `20261222125801_stabilize_racing_attempts_and_question_timing` telah diterapkan.
+- Edge Function `racing-game` v10 telah di-deploy ke Supabase dengan JWT verification tetap aktif.
+- Perubahan UI/scene dan dokumentasi ada di branch audit; belum ada deployment Vercel untuk branch audit.
