@@ -5,14 +5,14 @@ Meningkatkan avatar Grisan Universe dari empat preset visual menjadi karakter 3D
 
 Login → Lounge/room → Grisan Circuit solo → lima soal → BOOST → finish → hasil/leaderboard.
 
-## Kondisi kode saat ini
-- Profil menyimpan `game_profiles.avatar_key` dengan empat nilai preset: `explorer-01`, `comet-02`, `leaf-03`, dan `star-04`.
-- `app/profile/page.tsx` hanya menyediakan pilihan preset.
-- `app/profile/actions.ts` memvalidasi empat nilai tersebut.
-- `app/components/three-world-scene.tsx` membangun model karakter secara prosedural menggunakan Three.js; warna dan aksesori berasal dari `avatar_key`.
-- `app/lounge/room.tsx` memuat `avatar_key` untuk pemain lokal dan roster.
-- Belum ada editor bentuk/komponen, konfigurasi avatar terstruktur, penyimpanan model GLB, atau sinkronisasi konfigurasi kustom ke roster.
-- Perubahan ini belum diimplementasikan pada kode produksi. Dokumen ini mencatat hasil riset dan keputusan teknis awal.
+## Kondisi kode saat ini — diperbarui setelah implementasi
+- Profil menyimpan preset kompatibilitas `avatar_key` dan konfigurasi pilihan `game_profiles.avatar_config`.
+- `app/profile/actions.ts` memvalidasi seluruh nilai melalui allowlist sebelum menyimpan; pemain hanya dapat memperbarui kolom profil yang diizinkan.
+- Migration `20261222130000_add_custom_player_avatar_config.sql` menambahkan JSONB, default akun lama, constraint, dan grant kolom terbatas.
+- `app/components/avatar-customizer.tsx` menyediakan kontrol pilihan, tombol acak/atur ulang, serta pratinjau 3D langsung yang mengikuti perubahan pilihan.
+- `app/components/three-world-scene.tsx` menerapkan konfigurasi pada avatar 3D Lounge; Edge Function `racing-lobby` mengirim konfigurasi dari profil ke roster room.
+- Tidak ada selfie, upload model siswa, SaaS avatar, atau dependency baru selain Three.js yang sudah dipakai.
+- Pratinjau Profil dan renderer Lounge memakai konfigurasi serta geometri sejenis; keduanya merupakan renderer terpisah.
 
 ## Pilihan gratis yang diteliti
 
@@ -105,3 +105,11 @@ Riset dan rancangan awal selesai. Migration `avatar_config`, editor pilihan warn
 - Avatar remote di roster masih berupa karakter idle karena posisi/gerak pemain lain belum disinkronkan. Jangan menambahkan penyimpanan posisi per frame ke PostgreSQL; kebutuhan multiplayer gerak memerlukan desain Realtime terpisah jika kelak disetujui.
 
 Jangan tandai editor avatar atau sinkronisasi gerak remote sebagai selesai sebelum kode dan bukti pengujian tersedia.
+
+
+## Pembaruan editor 3D Profil — 22 Desember 2026
+- Pratinjau emoji diganti dengan renderer Three.js ringan di halaman Profil.
+- Perubahan warna kulit, rambut, mata, pakaian, sepatu, gaya rambut, dan aksesori langsung memperbarui pratinjau sebelum disimpan.
+- Tombol Acak dan Atur ulang hanya mengubah pilihan lokal sampai pemain menekan Simpan profil.
+- Renderer memakai pixel ratio terbatas, ResizeObserver, dan pembersihan geometri/material saat konfigurasi berubah; bila WebGL tidak tersedia, kontrol formulir tetap dapat digunakan.
+- Belum ada klaim uji browser atau performa perangkat nyata.
