@@ -11,8 +11,16 @@
 - Global Presence dihapus; avatar 3D hanya menampilkan anggota room aktif selain pemain lokal.
 - Chat divalidasi Edge Function dan dikirim sebagai Broadcast sementara; isi pesan tidak disimpan.
 - Grisan Circuit saat ini masih solo: kart pemain dan dua rival AI lokal, tiga lajur, lima soal server, BOOST, pause, finish.
-- **Balapan kart lintas perangkat belum aktif.** Room/ready adalah fondasi lobby, bukan multiplayer gameplay yang selesai.
+- **Balapan kart lintas perangkat belum aktif.** Room/ready adalah fondasi lobby, bukan multiplayer gameplay.
 - Kunci jawaban, validasi, dan reward tetap di server. Integrasi bank soal CBT sumber belum aktif.
+- Avatar profil kini mengendalikan karakter 3D di lounge; gambar profil akun tetap berupa gambar 2D.
+
+## Status rilis terbaru
+- GitHub main: commit `3b1954ec08937d55c7eacfd0b0e0e7efc1535b65`.
+- GitHub Actions #339 SUCCESS untuk source commit `ef70cc35f7ec45c5f1e2c4261ad984650a94cf20`; commit dokumentasi setelahnya tidak memiliki run push terpisah.
+- Vercel Production deployment `dpl_FpY5Jef1BPWHup5bewTfYyh5uWym` READY, source commit `3b1954e...`.
+- Alias produksi: https://grisan-universe-heins14-6684.vercel.app
+- READY dan CI hanya membuktikan build/deploy dan pemeriksaan otomatis, bukan pengujian browser dua akun atau perangkat nyata.
 
 ## Prinsip
 - Database Grisan Universe terpisah dari CBT sumber.
@@ -21,9 +29,6 @@
 - Kode, migration, dokumentasi, dan arsip harus sinkron.
 
 ## Dokumentasi
-[Arsip Induk](docs/PROJECT_MASTER.md) · [Arsitektur](docs/ARCHITECTURE.md) · [Database](docs/DATABASE.md) · [API](docs/API.md) · [Keamanan](docs/SECURITY.md) · [Grisan Circuit](docs/GRISAN_CIRCUIT.md) · [Roadmap](docs/ROADMAP.md) · [Pengujian](docs/TESTING.md) · [Deployment](docs/DEPLOYMENT.md) · [Log](docs/DEVELOPMENT_LOG.md) · [Keputusan](docs/DECISIONS.md)
+[Arsip Induk](docs/PROJECT_MASTER.md) · [Audit dan Rekonsiliasi Status](docs/STATE_RECONCILIATION_2026-12-22.md) · [Arsitektur](docs/ARCHITECTURE.md) · [Database](docs/DATABASE.md) · [API](docs/API.md) · [Keamanan](docs/SECURITY.md) · [Grisan Circuit](docs/GRISAN_CIRCUIT.md) · [Roadmap](docs/ROADMAP.md) · [Pengujian](docs/TESTING.md) · [Deployment](docs/DEPLOYMENT.md) · [Log](docs/DEVELOPMENT_LOG.md) · [Keputusan](docs/DECISIONS.md)
 
 CI/build bukan pengganti uji browser dua akun/perangkat. Vercel Production harus diverifikasi berdasarkan SHA commit; perubahan dikumpulkan dalam satu batch karena kuota Hobby.
-
-
-Status fondasi room terakhir (22 Desember 2026): Supabase migration 20261222041658 diterapkan, Edge Function racing-lobby v2 ACTIVE, GitHub Actions #331 SUCCESS, dan Vercel Production untuk commit 80c94074579c0dd6781ba501984cabf48c08e208 READY. Uji dua akun dan pemeriksaan Realtime Allow public access masih pending.

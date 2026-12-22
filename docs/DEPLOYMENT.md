@@ -7,12 +7,27 @@ Diperbarui: 22 Desember 2026.
 - Vercel project: `prj_hq9ApEPnMmDvI8kdHw3ruCLTXGSG`.
 - Supabase: `zkafqrtlobkelyaprncx`, region Singapore.
 
-## Baseline Production sebelum batch lobby
+## Baseline sebelum batch lobby
 - Commit: `01fc6139e7c8733b7ea871f24c70eaae1490e8b9`.
 - Deployment: `dpl_DomnmNfngxcoMhyyrcfkEdVGen4p`, status READY.
-- Alias utama: `grisan-universe-heins14-6684.vercel.app`.
 - GitHub Actions run #322: TypeScript check dan production build SUCCESS.
 - Supabase `racing-game` versi 8 ACTIVE.
+
+## Rilis fondasi room — 22 Desember 2026
+- Commit kode: `80c94074579c0dd6781ba501984cabf48c08e208`.
+- GitHub Actions run #331: SUCCESS.
+- Supabase migration `20261222041658_harden_room_lifecycle_and_server_broadcasts` diterapkan.
+- Supabase Edge Function `racing-lobby` v2 ACTIVE; kemudian v3 memperbaiki propagasi error query.
+- Uji dua akun, perangkat mobile, private Realtime setting, dan chat dua arah tetap pending.
+
+## Rilis integritas racing dan visual — 22 Desember 2026
+- Source commit `ef70cc35f7ec45c5f1e2c4261ad984650a94cf20`: GitHub Actions #339 SUCCESS.
+- Commit dokumentasi terakhir `3b1954ec08937d55c7eacfd0b0e0e7efc1535b65`.
+- Vercel Production deployment `dpl_FpY5Jef1BPWHup5bewTfYyh5uWym`: **READY**.
+- Alias: `grisan-universe-heins14-6684.vercel.app`, `grisan-universe-git-main-heins14-6684.vercel.app`, dan `mini-universe.vercel.app`.
+- Source SHA deployment cocok dengan commit dokumentasi terakhir.
+- Perubahan mencakup finalisasi attempt/reward atomik, penyamaan lima soal, perbaikan error room query, karakter 3D lounge berdasar avatar_key, dan detail kart/pembalap.
+- Run #339 menguji source commit sebelum commit docs terakhir; tidak ada workflow push terpisah untuk commit docs terakhir. Docs-only change tidak mengubah source TypeScript, tetapi jangan menyebut commit terakhir punya CI run sendiri.
 
 ## Prosedur rilis
 1. Siapkan kode, migration, Edge Function, types, dan dokumentasi dalam satu batch.
@@ -23,17 +38,7 @@ Diperbarui: 22 Desember 2026.
 6. Catat hasil serta tes yang belum dilakukan pada Issue #2.
 
 ## Kuota
-Project berada pada Vercel Hobby. Audit terakhir sebelum batch lobby menunjukkan 67 deployment dalam jendela 24 jam yang diminta. Jangan membuat commit kecil, preview, atau deployment manual. Rilis batch berikutnya harus satu deployment yang memang diperlukan.
+Project berada pada Vercel Hobby. Hindari commit kecil, preview, atau deployment manual. Rilis berikutnya harus satu deployment yang memang diperlukan.
 
 ## Batas verifikasi
-Status READY hanya membuktikan build/deploy Vercel. Uji browser desktop/ponsel, dua sesi pemain, dan gameplay end-to-end harus dicatat terpisah.
-
-
-## Rilis fondasi room — 22 Desember 2026
-- Commit kode terakhir: 80c94074579c0dd6781ba501984cabf48c08e208.
-- GitHub Actions run #331: SUCCESS (TypeScript check + production build).
-- Vercel Production: dpl_BoWe8n68LDsQrHxsXJpe5inwxRM6, READY; alias utama grisan-universe-heins14-6684.vercel.app.
-- Supabase migration: 20261222041658_harden_room_lifecycle_and_server_broadcasts, applied and verified.
-- Supabase Edge Function racing-lobby: version 2 ACTIVE, verify_jwt=true.
-- Deployment READY bukan bukti end-to-end. Uji dua akun, perangkat mobile, Realtime private setting, dan chat dua arah tetap pending.
-- Commit b62edca sempat gagal build karena referensi messageId; perbaikannya masuk pada 80c940 dan build final berhasil.
+Status READY hanya membuktikan build/deploy Vercel. CI membuktikan pemeriksaan yang ada di workflow. Uji browser desktop/ponsel, dua sesi pemain, gameplay end-to-end, private Realtime isolation, dan frame rate harus dicatat terpisah.
