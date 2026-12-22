@@ -38,6 +38,8 @@ export default function RacingPage() {
   const [paused, setPaused] = useState(true);
   const touchStart = useRef<number | null>(null);
   const failedRef = useRef(false);
+  const livesRef = useRef(3);
+  const boostActive = boostMs > 0;
 
   const startRace = useCallback(async () => {
     setLoading(true); setError(""); setAuthRequired(false);
@@ -51,7 +53,7 @@ export default function RacingPage() {
     setAttemptId(data.attemptId); setQuestion(data.question as Question);
     setCorrect(0); setBoost(0); setBoostMs(0); setAnswered(null); setFeedback(""); setPendingQuestion(null);
     setFinished(false); setFinishRun(false); setEscaped(false); setPoints(null);
-    setLane(1); setLives(3); setCoins(0); setDistanceScore(0); setGameOver(false);
+    setLane(1); livesRef.current = 3; setLives(3); setCoins(0); setDistanceScore(0); setGameOver(false);
     setQuizOpen(false); setPaused(false); setStarted(true); failedRef.current = false; setLoading(false);
   }, [grade, supabase]);
 
@@ -76,10 +78,10 @@ export default function RacingPage() {
   }, [started, paused, gameOver, escaped]);
 
   useEffect(() => {
-    if (boostMs <= 0 || paused || !started) return;
+    if (!boostActive || paused || !started) return;
     const timer = window.setInterval(() => setBoostMs(value => Math.max(0, value - 100)), 100);
     return () => window.clearInterval(timer);
-  }, [boostMs, paused, started]);
+  }, [boostActive, paused, started]);
 
   async function answer(value: number) {
     if (!question || !quizOpen || answered !== null || busy || finished || gameOver) return;
@@ -100,14 +102,15 @@ export default function RacingPage() {
   }
 
   const loseLife = useCallback(() => {
-    setLives(value => {
-      const next = Math.max(0, value - 1);
-      if (next === 0 && !failedRef.current) {
-        failedRef.current = true; setGameOver(true); setPaused(true); setQuizOpen(false);
-        void supabase.functions.invoke("racing-game", { body: { action: "fail", attemptId } });
-      }
-      return next;
-    });
+    if (livesRef.current <= 0) return;
+    const next = livesRef.current - 1;
+    livesRef.current = next;
+    setLives(next);
+    if (next === 0 && !failedRef.current) {
+      failedRef.current = true;
+      setGameOver(true); setPaused(true); setQuizOpen(false);
+      void supabase.functions.invoke("racing-game", { body: { action: "fail", attemptId } });
+    }
   }, [attemptId, supabase]);
 
   const openQuizGate = useCallback(() => {
@@ -135,7 +138,6 @@ export default function RacingPage() {
   }
 
   const panelVisible = !started || loading || authRequired || quizOpen || gameOver || escaped || (finished && !finishRun) || (paused && started);
-  const boostActive = boostMs > 0;
 
   return (
     <main className={`racing-page buto-page buto-playing ${started ? "buto-active" : "buto-idle"} ${panelVisible ? "buto-panel-visible" : ""} ${started && quizOpen && question && !gameOver && !escaped ? "buto-quiz-visible" : ""}`}>
@@ -175,7 +177,7 @@ export default function RacingPage() {
           : authRequired ? <div className="race-finish-panel"><span className="finish-trophy">🔐</span><h2>Masuk untuk bermain</h2><p>Hasil permainan akan disimpan pada akunmu.</p><Link className="race-primary" href="/login">Masuk ke akun pemain →</Link></div>
           : !started ? <div className="race-finish-panel buto-start-panel"><span className="finish-trophy">🏎️</span><h2>Siap balapan?</h2><p>Pilih kelas untuk memulai Grisan Circuit.</p>
               <div className="grade-picker" role="group" aria-label="Pilih kelas">{[3, 4, 5, 6].map(value => <button key={value} className={grade === value ? "selected" : ""} onClick={() => setGrade(value)}>Kelas {value}</button>)}</div>
-              <div className="grade-hint">{grade === 3 ? "Perkalian & pembagian dasar" : grade === 4 ? "Operasi bilangan 1–10" : grade === 5 ? "Operasi bilangan sampai 12" : "Operasi bilangan sampai 15"}</div>
+              <div className="grade-hint">{"Perkalian & pembagian dasar · angka 1–10 · hasil maksimal 100"}</div>
               <button className="race-primary" onClick={() => void startRace()}>MULAI BALAPAN →</button>{error ? <p role="alert" className="race-instruction">{error}</p> : null}</div>
           : gameOver ? <div className="race-finish-panel"><span className="finish-trophy">🏁</span><h2>Balapan selesai</h2><p>Rintangan menghentikan balapan kali ini. Coba lagi!</p><p className="race-final-score">{correct}/5 benar · {coins} koin</p><button className="race-primary" onClick={() => { setStarted(false); setQuestion(null); setError(""); }}>COBA LAGI ↻</button></div>
           : escaped ? <div className="race-finish-panel"><span className="finish-trophy">🏆</span><h2>FINISH!</h2><p className="race-final-score">{correct} dari 5 benar · Nilai {correct * 20}/100</p><p className="race-final-score">+{points ?? 0} POIN</p><p>{coins} koin terkumpul. Poin akun sudah dicatat.</p><button className="race-primary" onClick={() => { setStarted(false); setQuestion(null); setError(""); }}>BALAP LAGI ↻</button></div>

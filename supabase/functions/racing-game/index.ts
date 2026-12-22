@@ -6,7 +6,7 @@ type StoredQuestion={prompt:string;answer:number;choices:number[];hint:string;gr
 const TOTAL=5;
 function shuffled<T>(items:T[]):T[]{const copy=[...items];for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]];}return copy;}
 function makeQuestion(grade:number):StoredQuestion{
- const max=grade===3?5:grade===4?10:grade===5?12:15, min=grade===6?2:1;
+ const max=10, min=1;
  const first=min+Math.floor(Math.random()*(max-min+1)),second=min+Math.floor(Math.random()*(max-min+1));
  const division=Math.random()<.5;
  const answer=division?first:first*second;
@@ -62,7 +62,7 @@ Deno.serve(async(req:Request)=>{
   if(updateError||!changed)return reply({error:"Jawaban sudah diproses atau permainan berubah. Muat ulang permainan."},409);
   let points:number|null=null;
   if(finished){points=correctCount*10+Math.floor(boost/10);if(points>0){
-   const {error:rewardError}=await admin.from("player_point_events").upsert({player_id:userData.user.id,points_delta:points,activity_type:"grisan_racing",reason:`Dikejar Buto Ijo: ${correctCount}/${TOTAL} jawaban benar`,reference_key:`racing:${attempt.id}`},{onConflict:"reference_key",ignoreDuplicates:true});
+   const {error:rewardError}=await admin.from("player_point_events").upsert({player_id:userData.user.id,points_delta:points,activity_type:"grisan_racing",reason:`Grisan Circuit: ${correctCount}/${TOTAL} jawaban benar`,reference_key:`racing:${attempt.id}`},{onConflict:"reference_key",ignoreDuplicates:true});
    if(rewardError)return reply({error:"Hasil tersimpan, tetapi pencatatan poin tertunda. Hubungi pengelola."},500);
   }}
   return reply({correct:right,gain,correctCount,boost,finished,points,hint:q.hint,nextQuestion:finished||!nextQuestion?null:publicQuestion(nextQuestion,attempt.current_round+1)});

@@ -42,7 +42,7 @@ export default function ThreeRacingScene({
     const scene = new THREE.Scene();
     scene.background = new THREE.Color("#9bdcff");
     scene.fog = new THREE.Fog("#bcebdc", 38, 150);
-    const camera = new THREE.PerspectiveCamera(58, 1, .1, 180);
+    const camera = new THREE.PerspectiveCamera(58, 1, .1, 220);
     camera.position.set(0, 8.5, 13.5);
     camera.lookAt(0, 1, -9);
     const resize = () => {
@@ -65,13 +65,13 @@ export default function ThreeRacingScene({
     const grass = material("#64c879"), asphalt = material("#343e55"), line = material("#f7e8b1");
     const green = material("#45b86b"), yellow = material("#ffd34e"), red = material("#f16c65");
     const blue = material("#3c9ee8"), dark = material("#26364b"), tire = material("#202a35");
-    const ground = new THREE.Mesh(new THREE.PlaneGeometry(180, 500), grass);
-    ground.rotation.x = -Math.PI / 2; ground.position.set(0, -.42, -220); scene.add(ground);
-    const road = new THREE.Mesh(new THREE.BoxGeometry(15, .22, 420), asphalt);
-    road.position.set(0, -.27, -190); scene.add(road);
+    const ground = new THREE.Mesh(new THREE.PlaneGeometry(180, 1200), grass);
+    ground.rotation.x = -Math.PI / 2; ground.position.set(0, -.42, -570); scene.add(ground);
+    const road = new THREE.Mesh(new THREE.BoxGeometry(15, .22, 1200), asphalt);
+    road.position.set(0, -.27, -570); scene.add(road);
     for (const x of [-5, 5]) {
-      const stripe = new THREE.Mesh(new THREE.BoxGeometry(.12, .035, 420), line);
-      stripe.position.set(x, -.13, -190); scene.add(stripe);
+      const stripe = new THREE.Mesh(new THREE.BoxGeometry(.12, .035, 1200), line);
+      stripe.position.set(x, -.13, -570); scene.add(stripe);
     }
     const marks: THREE.Mesh[] = [];
     for (let i = 0; i < 42; i++) {
@@ -104,8 +104,8 @@ export default function ThreeRacingScene({
     const player = makeKart(blue, yellow);
     player.position.set(0, 0, .8); scene.add(player);
     const rivals = [
-      { root: makeKart(red, material("#fff0e6")), z: -10, lane: 0, speed: 14.5, target: 0 },
-      { root: makeKart(green, material("#e9ffb8")), z: -23, lane: 2, speed: 16, target: 2 },
+      { root: makeKart(red, material("#fff0e6")), z: -10, lane: 0, speed: 20.5, target: 0 },
+      { root: makeKart(green, material("#e9ffb8")), z: -23, lane: 2, speed: 16.5, target: 2 },
     ];
     rivals.forEach(r => { r.root.scale.setScalar(.86); r.root.position.z = r.z; scene.add(r.root); });
 
