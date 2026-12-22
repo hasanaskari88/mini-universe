@@ -32,3 +32,10 @@ Room belum menjadi multiplayer race. Tidak ada penyimpanan chat. Pengujian dua a
 - Menghubungkan konfigurasi ke Edge Function roster dan model geometri Three.js lokal/remote.
 - Mempertahankan `avatar_key` untuk kompatibilitas akun lama dan preset awal.
 - Belum mengklaim uji browser, dua akun, atau performa perangkat.
+
+
+## 22 Desember 2026 — menyamakan pengalaman editor avatar
+- Menambahkan komponen client `avatar-customizer.tsx` dengan preview 3D Three.js, kontrol real-time, Acak, dan Atur ulang.
+- Menghubungkan halaman Profil ke komponen baru; konfigurasi tetap dikirim melalui server action yang sudah divalidasi.
+- Menambahkan fallback jika WebGL gagal dan membersihkan resource renderer saat konfigurasi berubah.
+- Menyinkronkan dokumentasi dan checklist; belum mengklaim uji browser.
