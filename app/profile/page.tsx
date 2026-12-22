@@ -5,7 +5,12 @@ import { logoutPlayer } from "../login/actions";
 import { updatePlayerProfile } from "./actions";
 export const dynamic = "force-dynamic";
 type ProfilePageProps = { searchParams: Promise<{ saved?: string; error?: string }> };
-const avatars=[{key:"explorer-01",label:"Explorer",icon:"🧑‍🚀"},{key:"comet-02",label:"Comet",icon:"☄️"},{key:"leaf-03",label:"Leaf",icon:"🌿"},{key:"star-04",label:"Star",icon:"⭐"}];
+const avatars=[{key:"explorer-01",label:"Petualang",style:"adventurer"},{key:"comet-02",label:"Karakter",style:"lorelei"},{key:"leaf-03",label:"Robot",style:"bottts"},{key:"star-04",label:"Pixel",style:"pixel-art"}];
+function avatarUrl(style:string,seed:string){
+ let hash=2166136261;
+ for(let i=0;i<seed.length;i++)hash=Math.imul(hash^seed.charCodeAt(i),16777619);
+ return `https://api.dicebear.com/11.x/${style}/svg?seed=${(hash>>>0).toString(36)}&backgroundColor=b6e3f4`;
+}
 export default async function PlayerProfilePage({searchParams}:ProfilePageProps){
  const {saved,error:formError}=await searchParams,supabase=await createClient(),{data}=await supabase.auth.getClaims(),userId=data?.claims?.sub;
  if(typeof userId!=="string")redirect("/login");
@@ -17,11 +22,12 @@ export default async function PlayerProfilePage({searchParams}:ProfilePageProps)
  const currentAvatar=avatars.find(a=>a.key===profile.avatar_key)??avatars[0],events=pointEvents??[],totalPoints=events.reduce((sum,event)=>sum+event.points_delta,0);
  return <main className="auth-shell"><section className="auth-card profile-card profile-edit-card">
   <Link className="brand auth-brand" href="/lounge"><span className="brand-mark" aria-hidden="true">✦</span><span>grisan universe<span className="brand-period">.</span></span></Link>
-  <div className="profile-avatar" aria-hidden="true">{currentAvatar.icon}</div><span className="eyebrow">PLAYER PROFILE</span><h1>Kenali Explorer-mu</h1><p className="auth-description">Atur nama tampilan dan pilih avatar untuk identitasmu di Universe.</p>
+  <div className="profile-avatar"><img src={avatarUrl(currentAvatar.style,userId)} alt="Avatar pemain"/></div><span className="eyebrow">PLAYER PROFILE</span><h1>Kenali Explorer-mu</h1><p className="auth-description">Pilih gaya avatar yang akan tampil di room dan identitasmu di Universe.</p>
   {saved==="1"?<p className="profile-success" role="status">Profil berhasil diperbarui.</p>:null}{formError?<p className="auth-error" role="alert">Nama atau avatar belum sesuai. Coba periksa kembali.</p>:null}
   <div className="player-record-summary"><div><span>Kelas</span><strong>{profile.class?.name??"Belum ditentukan"}</strong><small>{profile.class?.school_name??"Hubungi pengelola untuk penempatan kelas"}</small></div><div><span>Total poin</span><strong>{totalPoints.toLocaleString("id-ID")}</strong><small>poin terkumpul</small></div></div>
   <form className="auth-form profile-form" action={updatePlayerProfile}><label htmlFor="displayName">Nama tampilan</label><input id="displayName" name="displayName" type="text" minLength={1} maxLength={40} defaultValue={profile.display_name} required/>
-   <label htmlFor="avatarKey">Pilih avatar</label><select id="avatarKey" name="avatarKey" defaultValue={currentAvatar.key}>{avatars.map(a=><option key={a.key} value={a.key}>{a.icon} {a.label}</option>)}</select>
+   <label htmlFor="avatarKey">Gaya avatar</label><select id="avatarKey" name="avatarKey" defaultValue={currentAvatar.key}>{avatars.map(a=><option key={a.key} value={a.key}>{a.label}</option>)}</select>
+   <p className="profile-avatar-help">Avatar dibuat otomatis oleh DiceBear dan langsung tampil tanpa perlu mengunduh gambar.</p>
    <div className="profile-details"><div><dt>Kode pemain</dt><dd>{profile.username}</dd></div><div><dt>Peran</dt><dd>{profile.role==="admin"?"Pengelola":"Pemain"}</dd></div></div>
    <button className="auth-submit" type="submit">Simpan profil <span aria-hidden="true">➜</span></button>
   </form>

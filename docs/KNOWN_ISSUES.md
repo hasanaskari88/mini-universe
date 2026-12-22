@@ -42,3 +42,15 @@ Room expired setelah 60 menit; cleanup berjalan saat list/current/create dipangg
 - [x] Kontak pemain–rival kini terdeteksi dan memberi penalti dengan cooldown.
 - [ ] Verifikasi visual posisi rival pada berbagai rasio layar; pastikan rival terlihat dari awal tanpa menutupi kart pemain.
 - [ ] Uji benturan AI dengan rintangan dan pemain pada HP nyata; tuning jarak, kecepatan mengejar, dan cooldown bila perlu.
+
+
+## Room-first lounge dan fitur sosial
+- [x] Daftar room menjadi tampilan pertama jika pemain belum memiliki room aktif.
+- [x] Lounge room menampilkan roster dan status siap.
+- [x] Avatar DiceBear ditampilkan di profil, daftar room, dan roster.
+- [x] Chat sementara melalui private Broadcast, tanpa tabel pesan.
+- [x] Pesan speaker ditampilkan sebagai pengumuman berjalan.
+- [ ] Uji dua akun browser: room list, chat dua arah, ticker, leave, dan join room lain.
+- [ ] Chat belum memiliki moderasi server-side, pelaporan, atau pembatasan laju yang kuat; filter tautan di browser bukan perlindungan lengkap.
+- [ ] DiceBear hosted API adalah layanan eksternal; evaluasi privasi/ketersediaan dan lisensi gaya sebelum penggunaan komersial atau skala lebih luas.
+- [ ] Avatar 3D di scene masih berupa model low-poly sederhana; gaya DiceBear tampil pada UI roster/profil, belum mengubah model 3D penuh.

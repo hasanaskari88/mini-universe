@@ -30,3 +30,10 @@ Diperbarui: 22 Desember 2026. Supabase project `zkafqrtlobkelyaprncx`, region `a
 - Cleanup dilakukan saat list/current/create; belum ada cron.
 - Tidak ada koordinat gerakan yang disimpan ke PostgreSQL.
 - Browser tidak memiliki hak INSERT/UPDATE/DELETE untuk tabel room; service role hanya di Edge Function.
+
+
+## Perubahan room-first — 22 Desember 2026
+- Tidak ada tabel atau migration baru.
+- game_profiles.avatar_key tetap memakai empat key kompatibel; UI memetakannya ke gaya DiceBear.
+- Chat/pengumuman bersifat sementara melalui private Realtime Broadcast, tidak disimpan dan tidak dapat dibaca setelah keluar/reload.
+- Daftar room tetap mengambil data melalui Edge Function racing-lobby; tidak ada akses tulis langsung dari browser.

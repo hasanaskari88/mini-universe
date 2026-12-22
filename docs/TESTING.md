@@ -47,3 +47,15 @@ Diperbarui: 22 Desember 2026.
 - [ ] Rival terlihat mulai di belakang pemain lalu mengejar secara wajar.
 - [ ] Kontak kart pemain–rival mengurangi satu nyawa, memberi jarak/knockback, dan cooldown mencegah pengurangan berulang.
 - [ ] Rival menghindari rintangan; jika gagal, terlihat melambat/kehilangan nyawa.
+
+
+## Room-first lounge dan chat
+- [ ] Akun tanpa room melihat daftar room dan dapat membuat room.
+- [ ] Akun dapat bergabung memakai kode dan masuk ke lounge room.
+- [ ] Dua akun melihat roster/ready state yang konsisten.
+- [ ] Pesan chat dari satu akun muncul pada akun lain di room yang sama.
+- [ ] Pesan speaker muncul sebagai ticker; pesan biasa tidak.
+- [ ] Pesan tidak berlanjut setelah reload/keluar room (ephemeral).
+- [ ] Tautan ditolak dan pesan dibatasi 120 karakter.
+- [ ] Avatar DiceBear tampil pada profil, daftar room, dan roster di desktop/ponsel.
+- [ ] Periksa fallback jika layanan avatar pihak ketiga gagal.

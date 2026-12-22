@@ -37,3 +37,11 @@
 - Memperbesar tombol steering untuk layar sentuh dan memperhalus swipe kiri/kanan.
 - Memulai rival di belakang pemain dan membuat mereka mengejar.
 - Menambahkan benturan pemain dengan rival, penalti nyawa dengan cooldown, serta efek knockback rival.
+
+
+## 22 Desember 2026 — Room-first lounge, avatar, dan chat
+- Mengubah halaman awal lounge: pemain tanpa room langsung melihat daftar room tersedia.
+- Setelah create/join, pemain masuk ke lounge room dengan roster, kode undangan, status siap, dan tombol keluar.
+- Mengintegrasikan empat gaya avatar SVG DiceBear melalui URL; tidak ada unduhan atau upload gambar.
+- Menambahkan chat sementara lewat private Realtime Broadcast dan ticker pengumuman melalui ikon speaker.
+- Tidak menambah tabel, migration, paket npm, atau mengubah alur balapan solo, soal, attempt, dan reward.

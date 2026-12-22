@@ -38,3 +38,14 @@ Diperbarui: 22 Desember 2026.
 - [x] Rival mulai di belakang pemain dan mengejar secara bertahap.
 - [x] Deteksi benturan kart pemain–rival dengan cooldown dan knockback.
 - [ ] Uji langsung ponsel: tap, swipe, tabrakan kart, penalti nyawa, dan perilaku AI menghindari rintangan.
+
+
+## Room-first lounge — implementasi awal
+- [x] Pemain tanpa room langsung melihat daftar room sebagai halaman awal lounge.
+- [x] Buat room dan gabung lewat kode dari halaman daftar.
+- [x] Setelah masuk room, tampilkan scene lounge, roster, kode, ready/unready, dan keluar.
+- [x] Profil menyediakan empat gaya avatar DiceBear tanpa unggah/unduh.
+- [x] Chat sementara per room dan ticker pengumuman dari pesan yang ditandai speaker.
+- [ ] Uji dua akun nyata untuk chat, ticker, roster, dan pergantian room.
+- [ ] Evaluasi moderasi chat sisi server sebelum penggunaan siswa secara luas.
+- [ ] Multiplayer race tetap menunggu solo stabil dan kontrak start bersama.

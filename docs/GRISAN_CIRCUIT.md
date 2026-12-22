@@ -62,3 +62,12 @@ Database memastikan satu akun hanya tercatat di satu room pada satu waktu. Uniqu
 - Ditambahkan deteksi kontak kart pemain–AI. Benturan memberi penalti nyawa dengan jeda antarbenturan dan mendorong rival agar tidak menumpuk.
 - Tabrakan rintangan pemain juga memakai jeda singkat agar satu rangkaian kontak tidak mengurangi beberapa nyawa sekaligus.
 - Referensi pola kontrol: tombol sentuh/swipe sederhana dari Lane Rush dan Neon Racer; pola input multi-platform dari Multiverse Kart. Implementasi disederhanakan untuk tiga lajur dan scene Three.js yang sudah ada.
+
+
+## Room-first lounge dan avatar/chat — 22 Desember 2026
+- Jika pemain belum memiliki room, /lounge menampilkan daftar room, buat room, dan gabung dengan kode.
+- Create/join membuka lounge 3D room dengan roster, kode, ready/unready, dan leave.
+- Avatar UI memakai DiceBear SVG via URL untuk empat gaya; key profil lama tetap digunakan.
+- Chat sementara memakai private Realtime Broadcast; pesan tidak ditulis ke database. Ikon speaker menampilkan pesan sebagai ticker di bagian atas.
+- Tombol masuk balapan tetap mode solo. Room belum memulai race lintas perangkat.
+- Batas: chat belum dimoderasi server-side; avatar eksternal bergantung pada DiceBear API. Avatar 3D dalam scene masih model low-poly generik dengan variasi warna.

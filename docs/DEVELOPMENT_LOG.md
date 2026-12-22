@@ -1106,3 +1106,25 @@ Audit scene menemukan dua akar masalah: rival dimulai pada koordinat z negatif y
 Patch memperbesar tombol sentuh kiri/kanan, menurunkan ambang swipe dengan penyaring gerak vertikal, memindahkan titik spawn rival ke belakang pemain agar mereka mengejar, serta menambahkan deteksi benturan pemain–rival dengan cooldown dan knockback. Collision obstacle pemain juga diberi cooldown agar satu momen kontak tidak menghabiskan beberapa nyawa.
 
 Belum ada klaim uji browser/ponsel. Uji perangkat nyata tetap diperlukan untuk menyetel posisi awal, sensitivitas sentuh, dan tempo AI.
+
+
+## 22 Desember 2026 — Sesi: Room-first lounge, avatar, dan chat
+**Audit sebelum perubahan**
+- Repository main berada pada commit 3d46ae73bf90de76d50073554a255607e68f0859.
+- Fondasi racing-lobby sudah menyediakan list/current/create/join/get/ready/leave; racing_rooms dan racing_room_players sudah aktif.
+- Profil sudah menyimpan avatar_key dengan empat key. Belum ada layanan avatar, chat, atau UI daftar room sebagai halaman awal.
+- Room belum menjadi multiplayer race; tombol racing masih solo.
+
+**Implementasi**
+- Mengubah /lounge menjadi alur room-first: pemain tanpa room melihat daftar room, create, dan join kode; pemain yang sudah bergabung masuk ke lounge 3D.
+- Lounge room menampilkan roster, status siap, kode undangan, edit avatar, chat, ticker speaker, dan keluar room.
+- Avatar UI memakai DiceBear SVG melalui HTTP API dengan seed hash stabil; tidak mengunduh/menyimpan gambar.
+- Chat memakai private Realtime Broadcast, batas 120 karakter, menolak tautan, tanpa DM dan tanpa tabel penyimpanan.
+- Mempertahankan key avatar, schema, Edge Function membership, soal, attempt, ledger, dan mode racing solo.
+- Menyesuaikan model low-poly lounge berdasarkan pilihan avatar melalui variasi warna.
+
+**Batas dan pengujian**
+- DiceBear hosted API gratis untuk nonkomersial; perlu tinjauan privasi/lisensi sebelum penggunaan lebih luas.
+- Chat belum memiliki moderasi server-side atau rate limit yang kuat; UI filter bukan pengaman lengkap.
+- Avatar 3D belum dibangun dari karakter DiceBear; gambar avatar tampil pada profil dan roster.
+- Uji dua akun browser, visual ponsel, serta fallback API avatar masih pending.

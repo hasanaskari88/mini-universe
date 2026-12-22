@@ -34,3 +34,12 @@ Target 20–100 pemain adalah sasaran uji, bukan kapasitas yang telah dibuktikan
 - Unique index `racing_room_players_one_room_per_player_idx` pada `player_id` menjadi pengaman database; RPC `join_racing_room` mengambil advisory transaction lock per pemain sebelum memeriksa membership dan menambahkan anggota.
 - Ini menutup kondisi dua permintaan join serentak ke room berbeda yang sebelumnya dapat lolos dari pemeriksaan per-room.
 - Perubahan tidak mengubah alur solo, attempt, reward, atau channel Realtime. Multiplayer race masih belum tersedia.
+
+
+## Alur room-first dan lounge sosial — 22 Desember 2026
+1. Setelah login, /lounge memeriksa membership aktif. Jika belum bergabung, pemain melihat daftar room, tombol buat room, dan input kode undangan.
+2. Setelah create/join, pemain masuk ke lounge 3D room. Roster, kode room, ready/unready, dan keluar room tampil langsung.
+3. Avatar profil memakai empat gaya DiceBear melalui URL SVG tanpa unduh/upload; key lama di game_profiles.avatar_key dipertahankan.
+4. Chat room dikirim sebagai Realtime Broadcast pada private topic room; pesan tidak disimpan ke PostgreSQL dan tidak ada pesan pribadi.
+5. Ikon speaker menandai pesan yang juga tampil sebagai pengumuman mengambang. Ini fitur presentasi awal, bukan pengumuman server-authoritative.
+6. Tombol balapan tetap diberi label SOLO sampai start bersama dan race session tersedia.

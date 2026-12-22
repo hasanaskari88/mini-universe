@@ -121,3 +121,15 @@ Lihat [Arsip Induk](PROJECT_MASTER.md) untuk ringkasan dan indeks dokumentasi.
 **Keputusan:** Satu akun pemain hanya dapat memiliki satu baris membership pada `racing_room_players` pada satu waktu. Database menegakkan aturan melalui unique index pada `player_id`; RPC join mengambil advisory transaction lock per pemain untuk membuat pemeriksaan dan insert aman terhadap permintaan serentak.
 **Alasan:** Pemeriksaan membership yang hanya mengunci baris room tidak cukup ketika satu pemain mengirim dua permintaan join ke dua room berbeda secara bersamaan.
 **Konsekuensi:** Pemain harus keluar dari room saat ini sebelum bergabung ke room lain. Tidak mengubah alur racing solo atau status multiplayer race.
+
+
+## ADR-021 — Room-first lounge, avatar URL, dan chat sementara
+**Status:** Implementasi awal pada 22 Desember 2026.
+**Keputusan:**
+- Halaman /lounge menampilkan daftar room jika pemain belum memiliki membership; setelah create/join, pemain masuk ke lounge room.
+- Gunakan DiceBear HTTP API untuk empat gaya avatar SVG tanpa unggah atau unduh file. Key avatar yang sudah tersimpan tetap kompatibel.
+- Chat hanya dalam room melalui private Realtime Broadcast, dibatasi 120 karakter, menolak tautan, tanpa DM dan tanpa penyimpanan pesan.
+- Pesan yang diberi ikon speaker juga ditampilkan sebagai ticker/pengumuman di bagian atas.
+- Tidak menambah tabel, migration, dependensi npm, atau perubahan sistem attempt/reward.
+**Alasan:** Menggunakan fondasi room, Realtime, dan profil yang sudah ada; menghindari penambahan backend serta beban penyimpanan.
+**Batasan:** DiceBear hosted API gratis untuk penggunaan nonkomersial dan bergantung pada layanan pihak ketiga. Filter tautan dan penandaan speaker pada tahap ini adalah pembatas UI, bukan moderasi server-authoritative. Untuk penggunaan sekolah yang lebih luas, evaluasi kebijakan privasi, lisensi, moderasi, dan opsi generate lokal/self-host sebelum peluncuran.
