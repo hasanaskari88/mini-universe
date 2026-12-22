@@ -11,7 +11,7 @@
 - Grisan Circuit tetap **solo dengan rival AI lokal**: tiga lajur, lima soal server, BOOST, pause, finish, dan reward ledger atomik.
 - Kustomisasi avatar tersimpan di `game_profiles.avatar_config`; editor Profil menyediakan pratinjau 3D, Acak, dan Atur ulang. Fallback WebGL tersedia.
 - GitHub Actions #348 untuk commit `c469e3d` SUCCESS (TypeScript check dan production build). Commit HEAD `ecde0f2` sesudahnya hanya dokumentasi.
-- Vercel Production terakhir yang terkonfirmasi READY adalah deployment `dpl_FyKmppx4qTVHMmxDLhaszuEjjm5p` untuk commit `9d500ec`. Fallback WebGL dan arsip setelahnya belum terbukti terpasang di Production.
+- Vercel Production terbaru `dpl_CwEzQg4MDnHjFABDmnTu5zQErNUn` berstatus READY untuk commit `c96e168f2a7c400e44deb1b3d85db894d2872189`; fallback WebGL sudah termasuk di deployment ini.
 - Percobaan deployment manual terakhir ditolak Vercel dengan HTTP 402 karena batas penggunaan deployment; bukan kegagalan build.
 - Uji browser nyata, simpan/muat ulang avatar, dua akun, isolasi Realtime, gameplay end-to-end, dan performa perangkat masih pending.
 

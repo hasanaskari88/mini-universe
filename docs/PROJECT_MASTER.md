@@ -7,7 +7,7 @@ Repository: `heins14/grisan-universe`, branch `main`, HEAD `ecde0f2347fe99da21ea
 - Room/lobby dan chat sementara divalidasi server; belum ada multiplayer kart lintas perangkat.
 - Avatar kustom tersimpan pada `game_profiles.avatar_config`; editor Profil memiliki preview 3D, Acak, reset, dan fallback WebGL.
 - GitHub Actions #348 SUCCESS untuk `c469e3d` (TypeScript check + Next production build). HEAD `ecde0f2` adalah dokumentasi saja.
-- Vercel Production READY terakhir: `dpl_FyKmppx4qTVHMmxDLhaszuEjjm5p`, source `9d500ec`. Fallback WebGL `c469e3d` belum terbukti live.
+- Vercel Production deployment terbaru: `dpl_CwEzQg4MDnHjFABDmnTu5zQErNUn` READY, source SHA `c96e168f2a7c400e44deb1b3d85db894d2872189` (termasuk fallback WebGL dan rekonsiliasi arsip).
 - Percobaan deployment lebih baru sebelumnya ditolak HTTP 402 oleh batas penggunaan Vercel.
 - Uji browser, simpan/muat ulang avatar, dua akun, private Realtime, gameplay penuh, mobile/desktop dan load test belum selesai.
 - Audit statis lengkap ringkas: [CODE_AUDIT](CODE_AUDIT_2026-12-22.md); status terperinci: [STATE_RECONCILIATION](STATE_RECONCILIATION_2026-12-22.md).

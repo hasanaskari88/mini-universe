@@ -47,3 +47,9 @@ Room belum menjadi multiplayer race. Tidak ada penyimpanan chat. Pengujian dua a
 - Memperbarui README, Arsip Induk, Deployment, Rekonsiliasi Status, dan Audit Kode dalam satu batch dokumentasi.
 - Temuan terbuka: renderer preview avatar dan Lounge terpisah; preset avatar belum sepenuhnya satu state visual; tidak ada package-lock dan CI memakai npm install; uji browser/dua akun/Realtime/perangkat belum dilakukan.
 - Vercel Production READY yang tercatat masih pada `9d500ec`; fallback WebGL belum terbukti live. Percobaan deployment lebih baru sebelumnya ditolak HTTP 402.
+
+
+## 22 Desember 2026 — verifikasi Production setelah audit
+- Setelah commit arsip `c96e168f2a7c400e44deb1b3d85db894d2872189`, Vercel membuat deployment Production `dpl_CwEzQg4MDnHjFABDmnTu5zQErNUn` dan statusnya **READY**.
+- Source SHA deployment cocok dengan commit main yang diperiksa saat itu.
+- Fallback WebGL sekarang termasuk dalam source Production. Status READY bukan bukti browser E2E; checklist manual tetap terbuka.
