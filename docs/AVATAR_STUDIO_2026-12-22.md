@@ -43,3 +43,7 @@ Editor avatar tetap berada dalam alur Login → Lounge/room → Grisan Circuit. 
 - [ ] Uji performa renderer preview saat pilihan diganti berulang kali.
 
 Branch audit belum digabung ke main dan belum di-deploy ke Vercel. Jangan menganggap kode siap produksi sebelum checklist penerimaan selesai.
+
+## CI terbaru
+- GitHub Actions #355 pada branch audit: TypeScript check dan production build SUCCESS.
+- Belum ada deployment Vercel untuk branch audit; belum ada verifikasi browser/visual.
