@@ -44,3 +44,10 @@ Service-role key tidak boleh berada di browser/NEXT_PUBLIC atau repository. Jang
 - Realtime SELECT policy membatasi anggota room; policy INSERT client tidak ada. Dashboard setting Allow public access belum diverifikasi.
 - Supabase Issues memberi warning Leaked Password Protection nonaktif. Tinjau aktivasi melalui Auth settings dengan mempertimbangkan format PIN numerik siswa.
 - Chat menolak link dan dibatasi 120 karakter, tetapi rate limit hanya best-effort per Edge Function instance; belum ada moderasi/pelaporan.
+
+## Hasil penguatan privilege game_profiles — 22 Desember 2026
+- [x] Migration forward-only `20261222124702_fix_avatar_defaults_and_game_profile_privileges` menghapus privilege tabel berlebih untuk anon/authenticated.
+- [x] Authenticated hanya memperoleh SELECT tabel dan UPDATE kolom display_name, avatar_key, avatar_config, updated_at.
+- [x] Verifikasi effective privilege: INSERT, table UPDATE, DELETE, TRUNCATE, TRIGGER, REFERENCES tidak tersedia untuk authenticated.
+- [x] Constraint avatar tervalidasi dan default baru mencakup genderStyle/outfitStyle/accessoryColor.
+- [ ] Uji provisioning akun baru dan edit profil dari browser masih pending.
