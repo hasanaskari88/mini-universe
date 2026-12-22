@@ -111,3 +111,10 @@ Detail bukti dan urutan batch: [PRODUCT_AUDIT_2026-12-22](PRODUCT_AUDIT_2026-12-
 - [ ] PIN custom tetap harus disimpan sebagai kredensial aman (hash melalui mekanisme Auth), bukan plaintext. Reset harus mempertahankan user ID/akun yang sama agar skor dan riwayat tidak terpecah.
 - [ ] Nickname random dapat dipakai sebagai nama tampilan/alias; identitas akun stabil harus tetap dipertahankan untuk satu track record.
 - [ ] Semua kebutuhan ini belum diimplementasikan atau diuji. Jangan menyatakan fitur siap; masuk roadmap Batch 3A/3B setelah fondasi audit dan stabilisasi Batch 0–2.
+
+## Batch 0 — perbaikan database selesai (22 Desember 2026)
+- [x] Default avatar_config diperbaiki dengan migration forward-only; field genderStyle/outfitStyle/accessoryColor kini ikut terisi pada profil baru.
+- [x] Privilege tabel game_profiles untuk anon/authenticated diperketat; SELECT tetap tersedia dan UPDATE hanya pada kolom profil yang disetujui.
+- [x] Nama dan urutan 17 migration repository diselaraskan dengan history live Supabase.
+- [ ] Uji nyata pembuatan peserta baru melalui admin bulk-create dan edit profil browser masih pending.
+- [ ] Verifikasi migration dari database kosong/CLI lokal masih pending.
