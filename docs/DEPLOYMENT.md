@@ -68,3 +68,8 @@ Status READY hanya membuktikan build/deploy Vercel. CI membuktikan pemeriksaan y
 - Branch audit `audit/comprehensive-2026-12-22` menyimpan dokumentasi audit; branch ini tidak dimaksudkan untuk Production deploy. Gabungkan perubahan kode dan dokumen dalam satu release setelah seluruh checklist lolos.
 - Production READY/CI success tidak membuktikan avatar, HUD, room, dan racing sudah diuji browser.
 \n\n## Batch 0 database-only — 22 Desember 2026\n- Migration forward-only `20261222124702_fix_avatar_defaults_and_game_profile_privileges` telah diterapkan ke Supabase live dan diverifikasi.\n- Rekonsiliasi 17 nama/versi migration disimpan pada branch `audit/comprehensive-2026-12-22`; tidak ada kode aplikasi yang diubah atau deployment Vercel baru pada batch ini.\n- Jangan menganggap perubahan database ini sebagai rilis UI; uji provisioning admin dan edit profil browser tetap diperlukan. Gabungkan branch audit bersama batch aplikasi berikutnya agar tidak memicu deployment kecil berulang.
+
+## Batch 1 Avatar Studio — belum dirilis
+- Perubahan kode Avatar Studio dan thumbnail ada di branch `audit/comprehensive-2026-12-22`.
+- Belum menjalankan CI/build/browser test; tidak ada deployment Vercel dari Batch 0 atau Batch 1.
+- Jangan merge/deploy hanya untuk fitur avatar ini sebelum pemeriksaan typecheck/build, visual, simpan/muat ulang, dua akun, dan desktop/ponsel dilakukan. Gabungkan dengan Batch 2/3 dalam satu rilis jika tidak ada kebutuhan hotfix.
