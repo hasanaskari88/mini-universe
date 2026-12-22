@@ -57,6 +57,21 @@ export type Database = {
           }
         ]
       }
+      racing_rooms: {
+        Row: { id: string; room_code: string; host_player_id: string; grade: number; max_players: number; status: string; created_at: string; updated_at: string; expires_at: string; started_at: string | null }
+        Insert: { id?: string; room_code: string; host_player_id: string; grade?: number; max_players?: number; status?: string; created_at?: string; updated_at?: string; expires_at?: string; started_at?: string | null }
+        Update: { id?: string; room_code?: string; host_player_id?: string; grade?: number; max_players?: number; status?: string; created_at?: string; updated_at?: string; expires_at?: string; started_at?: string | null }
+        Relationships: [{ foreignKeyName: "racing_rooms_host_player_id_fkey"; columns: ["host_player_id"]; isOneToOne: false; referencedRelation: "game_profiles"; referencedColumns: ["id"] }]
+      }
+      racing_room_players: {
+        Row: { room_id: string; player_id: string; is_ready: boolean; joined_at: string }
+        Insert: { room_id: string; player_id: string; is_ready?: boolean; joined_at?: string }
+        Update: { room_id?: string; player_id?: string; is_ready?: boolean; joined_at?: string }
+        Relationships: [
+          { foreignKeyName: "racing_room_players_room_id_fkey"; columns: ["room_id"]; isOneToOne: false; referencedRelation: "racing_rooms"; referencedColumns: ["id"] },
+          { foreignKeyName: "racing_room_players_player_id_fkey"; columns: ["player_id"]; isOneToOne: false; referencedRelation: "game_profiles"; referencedColumns: ["id"] }
+        ]
+      }
       game_profiles: {
         Row: {
           id: string

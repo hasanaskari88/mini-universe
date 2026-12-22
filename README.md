@@ -1,41 +1,24 @@
 # Grisan Universe
 
-![Grisan Universe CI](https://github.com/heins14/grisan-universe/actions/workflows/ci.yml/badge.svg)
+**Grisan Universe** adalah dunia permainan edukatif. Lounge menjadi ruang tunggu 3D; **Grisan Circuit** adalah game balap kart dengan tantangan matematika.
 
-**Grisan Universe** adalah dunia permainan edukatif. Lounge menjadi ruang tunggu 3D, sedangkan **Grisan Circuit** adalah game balap kart dengan tantangan matematika.
-
-## Status proyek
-- Repository aktif: `heins14/grisan-universe`, branch `main`.
-- Aplikasi: Next.js, TypeScript, Three.js, dan Supabase.
-- Login kode pemain, profil, panel admin, kelas, kartu login, leaderboard, dan lounge sudah tersedia pada kode.
-- Grisan Circuit menggunakan kart pemain, dua rival AI lokal, tiga lajur, rintangan, koin, lima soal matematika, BOOST, jeda, dan finish.
-- Soal dibuat dan diperiksa di Supabase Edge Function. Jawaban benar tidak dikirim ke browser; reward dicatat di ledger server dengan idempotency.
-- Rival AI bukan multiplayer online. Lounge Presence hanya menunjukkan pemain online; posisi balap lintas perangkat belum disinkronkan.
-- Integrasi bank soal CBT sumber belum aktif; soal Grisan Circuit saat ini dibuat oleh server Grisan Universe.
+## Status aktif — 22 Desember 2026
+- Repository: `heins14/grisan-universe`, branch `main`.
+- Stack: Next.js, TypeScript, Three.js, Supabase.
+- Login kode pemain, profil, panel admin, kelas, kartu login, leaderboard, dan Lounge tersedia.
+- Lounge memakai Presence untuk status online dan fondasi room persisten: buat room, kode undangan, daftar room, join, roster, ready/unready, leave.
+- Data room dikelola Edge Function `racing-lobby`; Realtime privat hanya mengirim sinyal perubahan.
+- Grisan Circuit saat ini masih solo: kart pemain dan dua rival AI lokal, tiga lajur, lima soal server, BOOST, pause, finish.
+- **Balapan kart lintas perangkat belum aktif.** Room/ready adalah fondasi lobby, bukan multiplayer gameplay yang selesai.
+- Kunci jawaban, validasi, dan reward tetap di server. Integrasi bank soal CBT sumber belum aktif.
 
 ## Prinsip
-- Aplikasi dan database Grisan Universe terpisah dari CBT sumber.
-- Kunci jawaban dan reward tetap di server.
-- Hindari polling berulang, retry tanpa batas, dan deployment kecil berulang.
-- Arsip perubahan dan keputusan dipelihara bersama kode.
+- Database Grisan Universe terpisah dari CBT sumber.
+- Realtime untuk event ringan; jangan simpan setiap frame gerakan ke PostgreSQL.
+- Hindari polling berulang, retry tanpa batas, layanan baru tanpa kebutuhan, dan deployment kecil berulang.
+- Kode, migration, dokumentasi, dan arsip harus sinkron.
 
 ## Dokumentasi
-- [Arsip Induk](docs/PROJECT_MASTER.md)
-- [Rancangan Grisan Circuit](docs/GRISAN_CIRCUIT.md)
-- [Deployment](docs/DEPLOYMENT.md)
-- [Panduan pengembangan](docs/DEVELOPMENT_SETUP.md)
-- [Arsitektur](docs/ARCHITECTURE.md)
-- [Database](docs/DATABASE.md)
-- [API](docs/API.md)
-- [Keamanan](docs/SECURITY.md)
-- [Pengujian](docs/TESTING.md)
-- [Roadmap](docs/ROADMAP.md)
-- [Log pengembangan](docs/DEVELOPMENT_LOG.md)
-- [Changelog](docs/CHANGELOG.md)
-- [Masalah diketahui](docs/KNOWN_ISSUES.md)
+[Arsip Induk](docs/PROJECT_MASTER.md) · [Arsitektur](docs/ARCHITECTURE.md) · [Database](docs/DATABASE.md) · [API](docs/API.md) · [Keamanan](docs/SECURITY.md) · [Grisan Circuit](docs/GRISAN_CIRCUIT.md) · [Roadmap](docs/ROADMAP.md) · [Pengujian](docs/TESTING.md) · [Deployment](docs/DEPLOYMENT.md) · [Log](docs/DEVELOPMENT_LOG.md) · [Keputusan](docs/DECISIONS.md)
 
-## Verifikasi dan rilis
-GitHub Actions menjalankan TypeScript check dan production build. Hasil CI hanya membuktikan pemeriksaan kode/build, bukan pengujian visual atau gameplay di browser. Deployment Production harus diverifikasi terhadap commit yang tepat sebelum disebut live. Paket Vercel Hobby memiliki batas deployment harian; karena itu perubahan harus dikumpulkan dalam satu batch.
-
-## Repository
-https://github.com/heins14/grisan-universe
+CI/build bukan pengganti uji browser dua akun/perangkat. Vercel Production harus diverifikasi berdasarkan SHA commit; perubahan dikumpulkan dalam satu batch karena kuota Hobby.

@@ -104,3 +104,13 @@ Lihat [Arsip Induk](PROJECT_MASTER.md) untuk ringkasan dan indeks dokumentasi.
 **Alasan:** Tujuan produk adalah pengalaman game edukasi yang dimainkan anak, bukan website sekolah yang diberi latar 3D.
 **Batasan:** Login, profil, admin, soal, validasi jawaban, rekam poin, dan leaderboard tetap tersedia sebagai layanan pendukung; sederhanakan UI pemain tanpa mengorbankan validasi server dan rekam hasil.
 **Implementasi awal:** Racing fullscreen dan soal campuran perkalian/pembagian; Lounge avatar lokal bergerak. Uji perangkat dan sinkronisasi posisi lintas pemain masih terbuka.
+
+
+## 22 Desember 2026 — Fondasi lobby sebelum multiplayer balapan
+- Lounge tetap menjadi waiting room utama, bukan dashboard/katalog.
+- Room persisten dan status siap disimpan di Supabase; Presence hanya untuk status online.
+- Mutasi room hanya melalui Edge Function; browser tidak memiliki akses tulis langsung ke tabel room.
+- Realtime private Broadcast hanya memberi sinyal perubahan roster; data roster selalu diambil ulang dari Edge Function.
+- Kapasitas awal 8 pemain per room dan expiry 60 menit adalah batas operasional fondasi, bukan batas akhir multiplayer.
+- Racing solo tetap tersedia. Jangan menyebut room/ready sebagai multiplayer race sebelum start serentak, race session, dan sinkronisasi kart selesai.
+- Jangan menyimpan posisi setiap frame ke PostgreSQL; gunakan Broadcast terbatas untuk event gerakan pada tahap lanjutan.

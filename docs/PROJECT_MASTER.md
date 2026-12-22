@@ -1,3 +1,26 @@
+# STATUS TERKINI — 22 Desember 2026
+
+Repository aktif: `heins14/grisan-universe`, branch `main`. Tujuan tetap dunia permainan edukatif dengan Lounge/waiting room 3D dan Grisan Circuit balap kart.
+
+### Status implementasi terbaru
+- Grisan Circuit solo aktif: satu kart pemain, dua rival AI lokal, lima soal server, BOOST, pause/resume, finish, dan ledger.
+- Lounge Presence menampilkan pemain online. Fondasi room persisten sudah diterapkan di Supabase: kode undangan, daftar room, join, roster, ready/unready, leave, dan transfer host.
+- Edge Function `racing-lobby` mengelola room; tabel room dilindungi RLS; private Realtime hanya mengirim sinyal refresh.
+- Multiplayer kart lintas perangkat belum aktif. Belum ada countdown/start serentak, race session, atau sinkronisasi posisi.
+- Target 20–100 pemain bersamaan tetap sasaran uji, bukan kapasitas terbukti.
+- CBT sumber tetap terpisah; integrasi bank soal read-only belum aktif.
+- CI/Production batch lobby dan uji browser dua akun harus diverifikasi setelah commit.
+
+### Prinsip operasional
+Satu batch terkoordinasi, satu commit ke `main`, satu Production deployment. Jangan membuat commit kecil/preview yang menghabiskan kuota. Semua status uji harus faktual.
+
+### Indeks sumber
+[Arsitektur](ARCHITECTURE.md) · [Database](DATABASE.md) · [API](API.md) · [Keamanan](SECURITY.md) · [Grisan Circuit](GRISAN_CIRCUIT.md) · [Roadmap](ROADMAP.md) · [Testing](TESTING.md) · [Deployment](DEPLOYMENT.md) · [Development Setup](DEVELOPMENT_SETUP.md) · [Changelog](CHANGELOG.md) · [Known Issues](KNOWN_ISSUES.md) · [Development Log](DEVELOPMENT_LOG.md) · [Decisions](DECISIONS.md) · [Issue #2](https://github.com/heins14/grisan-universe/issues/2)
+
+---
+
+> Bagian setelah ringkasan ini adalah arsip historis. Pernyataan lama tentang Dikejar Macan, belum adanya login/Three.js/server-side racing, atau rilis yang belum dilakukan harus dibaca sesuai tanggalnya dan tidak menggantikan status terkini di atas.
+
 # ARSIP INDUK PROYEK GRISAN UNIVERSE
 ## Educational Multiplayer World
 

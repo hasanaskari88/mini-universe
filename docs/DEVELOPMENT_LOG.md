@@ -1048,3 +1048,28 @@ Verifikasi:
 - GitHub Actions run #318 (50853823614) SUCCESS: TypeScript check dan production build lulus.
 - Vercel Production terbaru tetap deployment READY dpl_HauCd2k2SoBajk17bqKoE7ihYpHX untuk commit 318e9ea; source terbaru belum tayang karena batas deployment harian.
 - Rujukan resmi batas Vercel: https://vercel.com/docs/limits (Hobby 100 deployment per 24 jam; Pro 6000 per 24 jam). Batas ini terpisah dari pemakaian build/traffic biasa.
+
+
+## 22 Desember 2026 — Fondasi lobby multiplayer
+### Audit
+- Lounge sebelumnya hanya memiliki Presence global; tidak ada room persisten, roster per room, host, atau status siap.
+- Presence cocok untuk status online, bukan menyimpan keanggotaan room atau menjadi sumber kebenaran.
+- Tabel room belum tersedia; racing solo dan AI lokal tidak boleh disebut multiplayer.
+
+### Implementasi database
+- Migration `20261222005827_create_racing_rooms_and_lobby_membership` membuat `racing_rooms`, `racing_room_players`, index, RLS, membership policy, RPC `join_racing_room` dengan row lock, dan private Realtime policies.
+- Migration `20261222005836_deny_direct_racing_room_access` menambahkan deny policy eksplisit untuk akses langsung ke room.
+- Verifikasi: migration tercatat, tabel terlihat dengan RLS aktif, RPC tidak dapat dieksekusi authenticated dan dapat dieksekusi service_role.
+- Security advisor masih melaporkan isu historis `racing_attempts` RLS tanpa policy dan leaked-password protection nonaktif; jangan mengubah akses attempt yang memang sengaja tertutup tanpa audit.
+
+### Implementasi aplikasi
+- Edge Function `racing-lobby`: list/current/create/join/get/ready/leave.
+- Lounge menampilkan panel ringkas untuk membuat room, join kode, daftar room terbuka, roster, ready, dan leave.
+- Private room channel mengirim event `room_changed`; roster diambil ulang dari Edge Function.
+- Host berpindah ke anggota berikutnya saat keluar; room dihapus ketika kosong.
+- Daftar room tidak melakukan polling; refresh saat panel dibuka dan tombol manual.
+
+### Batas
+- Belum ada start/countdown serentak, race session, atau sinkronisasi kart lintas perangkat.
+- Uji dua akun/browser dan verifikasi setting private channel belum dilakukan.
+- CI/Production batch lobby menunggu hasil setelah commit.
