@@ -114,3 +114,9 @@ Tidak ada perubahan runtime, schema, Edge Function, atau deployment pada tahap i
 - Saat meninjau `three-world-scene.tsx`, ditemukan batas `current.slice(0, 12)` untuk avatar remote.
 - Ini belum membatasi room saat ini yang maksimal 8, tetapi perlu diselaraskan jika target room dinaikkan menjadi 15. Formasi, kamera, dan performa harus diubah sebagai satu desain.
 - Belum ada perubahan pada scene atau kapasitas room.
+
+## 22 Desember 2026 — CI Batch 1
+- Menambahkan branch audit ke trigger push workflow CI agar perubahan dapat diperiksa tanpa merge ke main.
+- GitHub Actions #355 pada commit `58605748426d9fc00e69e52496a0705f9fc94841` berhasil: npm install, TypeScript check, dan production build SUCCESS.
+- Pemeriksaan Vercel untuk branch audit mengembalikan 0 deployment; tidak ada preview/production deployment yang dibuat dari batch ini.
+- Browser E2E dan inspeksi visual tetap belum dilakukan.
