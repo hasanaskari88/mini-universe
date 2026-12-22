@@ -192,3 +192,11 @@ Kesimpulan: spacing periodic 25-unit tidak diselaraskan dengan posisi gate. Butu
 
 ## J. Batas audit
 Audit statis repository dan live database selesai pada tahap ini. Hal yang masih harus diuji langsung: pembuatan akun baru, simpan/muat ulang avatar, visual voxel/aksesori, dua akun room, Realtime private setting, semua lima ronde, collision/respawn, retry jawaban, HUD desktop/mobile, dan leaderboard. Jangan mengklaim semua fitur sudah beres sebelum tes tersebut lolos.
+
+## Tindak lanjut Batch 2 — hasil implementasi
+- Jarak gate dan period obstacle kini 250 unit; obstacle pertama setelah gate diposisikan agar memberi zona aman sekitar 28 unit.
+- Cooldown tabrakan 1,2 detik; aturan tiga nyawa dijelaskan di layar game over.
+- HUD membedakan koin/skor sesi dari poin akun dan overlay kartu soal lebih transparan.
+- BOOST dihitung dari question_started_at; Edge Function racing-game v10 aktif.
+- Satu attempt active per pemain dijamin partial unique index. Delapan attempt aktif lama ditutup sebagai failed, tanpa penghapusan baris.
+- Pengujian browser dan final answer retry masih pending.
