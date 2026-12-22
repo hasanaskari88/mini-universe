@@ -4,7 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import { logoutPlayer } from "../login/actions";
 import { updatePlayerProfile } from "./actions";
 import AvatarCustomizer from "../components/avatar-customizer";
-import type { AvatarConfig } from "../components/three-world-scene";
+import type { AvatarConfig } from "../components/avatar-model";
 export const dynamic = "force-dynamic";
 type ProfilePageProps = { searchParams: Promise<{ saved?: string; error?: string }> };
 const avatars=[{key:"explorer-01",label:"Petualang",style:"adventurer"},{key:"comet-02",label:"Komet",style:"lorelei"},{key:"leaf-03",label:"Penjaga Hutan",style:"bottts"},{key:"star-04",label:"Bintang",style:"pixel-art"}];
