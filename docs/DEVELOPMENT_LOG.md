@@ -120,3 +120,13 @@ Tidak ada perubahan runtime, schema, Edge Function, atau deployment pada tahap i
 - GitHub Actions #355 pada commit `58605748426d9fc00e69e52496a0705f9fc94841` berhasil: npm install, TypeScript check, dan production build SUCCESS.
 - Pemeriksaan Vercel untuk branch audit mengembalikan 0 deployment; tidak ada preview/production deployment yang dibuat dari batch ini.
 - Browser E2E dan inspeksi visual tetap belum dilakukan.
+
+## 22 Desember 2026 — Batch 2 Grisan Circuit stabilization
+- Lintasan diperpanjang: jarak antar gate dari 216 menjadi 250 unit; period recycle obstacle juga 250 agar pola berulang sinkron dengan gate.
+- Obstacle digeser ke posisi awal -35 dengan jarak 25; setelah gate, obstacle berikutnya memiliki zona aman sekitar 28 unit (sekitar 1,2 detik pada speed 23), menghindari tabrakan instan saat resume.
+- Cooldown setelah tabrakan dinaikkan menjadi 1,2 detik.
+- HUD membedakan KOIN SESI, SKOR SESI, dan POIN AKUN; overlay kartu kuis dikurangi gelapnya agar HUD lebih terbaca.
+- Penjelasan game over menyebut tiga nyawa sebagai toleransi tabrakan; game over hanya setelah tiga nyawa habis.
+- Migration 20261222125801 menambah question_started_at, menutup 8 attempt aktif lama menjadi failed tanpa menghapus baris, dan menegakkan satu attempt active per pemain.
+- Edge Function racing-game v10 aktif: start menutup attempt aktif lama; BOOST dihitung dari waktu sejak soal dibuka, bukan sejak update perjalanan sebelumnya.
+- Tidak mengubah alur lima soal, BOOST, finish, dan leaderboard. Vercel belum dideploy.
