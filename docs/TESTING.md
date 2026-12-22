@@ -73,3 +73,13 @@ Diperbarui: 22 Desember 2026.
 - [ ] Chat: tautan/pesan kosong/pesan lebih dari 120 karakter ditolak; laju tinggi menerima 429 bila instance yang sama menangani request.
 - [ ] Pesan chat tidak tersimpan setelah reload/keluar; tidak ada tabel chat.
 - [ ] Event room_changed berasal dari trigger database, bukan dari aksi Broadcast client.
+
+
+## Bukti build rilis — 22 Desember 2026
+- [x] GitHub Actions #331: TypeScript check SUCCESS.
+- [x] GitHub Actions #331: production build SUCCESS.
+- [x] Vercel Production deployment untuk SHA 80c94074579c0dd6781ba501984cabf48c08e208: READY.
+- [x] Supabase Edge Function racing-lobby v2 aktif dengan JWT verification.
+- [ ] Browser dua akun/perangkat: roster, host transfer, dan chat.
+- [ ] Mobile browser: layout room list, lounge, dan input chat.
+- [ ] Pastikan Realtime Allow public access nonaktif dan uji isolasi room.

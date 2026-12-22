@@ -530,4 +530,4 @@ Arsitektur room diperketat sebelum melanjutkan ke fitur multiplayer:
 - Policy INSERT Broadcast dari browser dihapus. Chat melewati Edge Function, identitas pengirim diambil dari profil server, teks dibatasi, dan Broadcast tidak disimpan.
 - Isi chat tidak diarsipkan dan tidak ada tabel pesan. Rate limit sementara bersifat best-effort per instance, belum global.
 - Cleanup room waiting kedaluwarsa terjadi saat action lobby.
-- Migration diterapkan dan katalog database diverifikasi. Uji dua akun, setting Realtime Allow public access, CI, serta Production untuk batch ini masih menunggu.
+- Migration diterapkan dan katalog database diverifikasi. GitHub Actions #331 SUCCESS, Vercel Production READY, dan racing-lobby v2 ACTIVE. Uji dua akun/perangkat serta setting Realtime Allow public access masih pending.

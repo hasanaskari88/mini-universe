@@ -27,3 +27,13 @@ Project berada pada Vercel Hobby. Audit terakhir sebelum batch lobby menunjukkan
 
 ## Batas verifikasi
 Status READY hanya membuktikan build/deploy Vercel. Uji browser desktop/ponsel, dua sesi pemain, dan gameplay end-to-end harus dicatat terpisah.
+
+
+## Rilis fondasi room — 22 Desember 2026
+- Commit kode terakhir: 80c94074579c0dd6781ba501984cabf48c08e208.
+- GitHub Actions run #331: SUCCESS (TypeScript check + production build).
+- Vercel Production: dpl_BoWe8n68LDsQrHxsXJpe5inwxRM6, READY; alias utama grisan-universe-heins14-6684.vercel.app.
+- Supabase migration: 20261222041658_harden_room_lifecycle_and_server_broadcasts, applied and verified.
+- Supabase Edge Function racing-lobby: version 2 ACTIVE, verify_jwt=true.
+- Deployment READY bukan bukti end-to-end. Uji dua akun, perangkat mobile, Realtime private setting, dan chat dua arah tetap pending.
+- Commit b62edca sempat gagal build karena referensi messageId; perbaikannya masuk pada 80c940 dan build final berhasil.

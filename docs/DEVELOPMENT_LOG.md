@@ -1152,7 +1152,12 @@ Verifikasi:
 - Database saat audit tidak memiliki room/member aktif, sehingga tidak ada data pemain yang disentuh.
 - Pemeriksaan Supabase security issues masih menunjukkan satu warning: Leaked Password Protection nonaktif.
 - Belum ada uji dua akun nyata, pengujian broadcast lintas akun, atau verifikasi pengaturan Realtime Allow public access.
-- Build GitHub/Vercel untuk batch ini belum dijalankan pada saat catatan ini ditulis.
+- Commit implementasi awal b62edca sempat gagal type check karena fallback messageId terhapus; diperbaiki pada commit 80c94074579c0dd6781ba501984cabf48c08e208.
+- GitHub Actions run #331: SUCCESS; TypeScript check dan production build selesai.
+- Vercel Production deployment dpl_BoWe8n68LDsQrHxsXJpe5inwxRM6: READY untuk SHA 80c94074579c0dd6781ba501984cabf48c08e208.
+- Supabase Edge Function racing-lobby v2: ACTIVE, verify_jwt=true.
+- Migration aktif di Supabase: 20261222041658_harden_room_lifecycle_and_server_broadcasts.
+- Belum ada uji browser dua akun/perangkat atau verifikasi dashboard Realtime Allow public access.
 
 Batas yang dipertahankan:
 - Chat tidak disimpan dan tidak dibuat tabel riwayat.
