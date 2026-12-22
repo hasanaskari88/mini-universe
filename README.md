@@ -33,3 +33,6 @@
 
 ## Audit menyeluruh 22 Desember 2026
 Audit statis repository dan live Supabase menemukan risiko provisioning akun baru akibat default avatar_config lama, privilege tabel game_profiles yang berlebih, migration timestamp drift, attempt racing aktif yang menumpuk, serta masalah avatar, spacing obstacle, nyawa, HUD, BOOST, dan konsistensi skor. Tidak ada runtime code yang diubah pada tahap audit. Rincian dan urutan batch: [Audit Terpadu](docs/PRODUCT_AUDIT_2026-12-22.md) · [Rekonsiliasi Migration](docs/MIGRATION_RECONCILIATION_2026-12-22.md).
+
+## Batch 1 Avatar Studio — status branch audit
+Builder 3D bersama kini menggunakan bentuk voxel/kotak; editor memiliki tab Karakter/Pakaian/Aksesori; outfit mencakup badan dan lengan; profil memiliki tombol kembali Lounge; thumbnail SVG lokal menggantikan avatar DiceBear di header/kartu/roster. Nilai rambut legacy spiky tetap kompatibel tetapi dirender sebagai rambut pendek. Perubahan belum diuji build/browser dan belum dirilis. Lihat [Avatar Studio](docs/AVATAR_STUDIO_2026-12-22.md) dan [Testing](docs/TESTING.md).
