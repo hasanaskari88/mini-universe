@@ -3,7 +3,7 @@
 Diperbarui: 22 Desember 2026.
 
 ## Status terkini
-- [x] Lounge Presence dan scene avatar 3D tersedia.
+- [x] Lounge room dan scene avatar 3D tersedia; global Presence sudah dihapus, scene memakai roster room aktif.
 - [x] Room persisten: create/join/list/current/get/ready/leave.
 - [x] Host dialihkan saat keluar; room kosong dihapus.
 - [x] Kapasitas join dilindungi row lock.
@@ -55,6 +55,14 @@ Room expired setelah 60 menit; cleanup berjalan saat list/current/create dipangg
 - [ ] DiceBear hosted API adalah layanan eksternal; evaluasi privasi/ketersediaan dan lisensi gaya sebelum penggunaan komersial atau skala lebih luas.
 - [ ] Avatar 3D di scene masih berupa model low-poly sederhana; gaya DiceBear tampil pada UI roster/profil, belum mengubah model 3D penuh.
 
+
+## Audit kode sebelum pengujian — 22 Desember 2026
+- [ ] Samakan total soal leaderboard racing (saat ini 8) dengan gameplay aktif (5).
+- [ ] Amankan finalisasi attempt dan pencatatan ledger poin agar satu kegagalan tidak meninggalkan attempt completed tanpa hadiah.
+- [ ] Rapikan constraint racing_attempts yang masih mengizinkan 8 jawaban/9 ronde.
+- [ ] Evaluasi error handling query roster agar kegagalan query tidak tampil sebagai roster parsial.
+- [ ] Tambahkan pengujian unit/integrasi/browser setelah pengujian manual awal; CI saat ini hanya typecheck dan production build.
+- Rincian dan urutan perbaikan: [CODE_AUDIT_2026-12-22.md](./CODE_AUDIT_2026-12-22.md).
 
 ## Audit fondasi room — 22 Desember 2026
 - [x] Scene 3D sebelumnya menggunakan global Presence sehingga avatar antar-room dapat tercampur; kini roster scene dibatasi ke anggota room aktif dan pemain lokal tidak digandakan.
