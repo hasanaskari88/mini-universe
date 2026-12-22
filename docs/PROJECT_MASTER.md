@@ -562,7 +562,7 @@ Isi SQL keenam migration yang timestamp-nya berbeda telah dibandingkan dengan st
 - Semua ini masuk roadmap Batch 3A/3B setelah Batch 0–2; belum diimplementasikan dan belum dideploy.
 
 ## Status pengembangan setelah Batch 0 dan Batch 1 — 22 Desember 2026
-- Batch 0 database: 17/17 migration repository cocok dengan remote Supabase; default avatar_config diperbaiki; privilege game_profiles minimum dan diverifikasi. Uji provisioning akun baru melalui admin dan browser masih pending.
+- Batch 0 database: 18/18 migration repository cocok dengan remote Supabase; default avatar_config diperbaiki; privilege game_profiles minimum dan diverifikasi. Uji provisioning akun baru melalui admin dan browser masih pending.
 - Batch 1 Avatar Studio: kode voxel, tab kategori, outfit utuh, tombol kembali Lounge, dan thumbnail SVG lokal sudah disiapkan pada branch audit. Belum CI/build/browser test dan belum deploy.
 - Source aplikasi main belum berubah; semua perubahan disimpan di branch `audit/comprehensive-2026-12-22` untuk rilis terkoordinasi.
 - Batch 2 Grisan Circuit dan Batch 3 stabilisasi/multiplayer/PIN tetap menunggu audit serta implementasi terpadu.
