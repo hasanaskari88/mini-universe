@@ -118,3 +118,13 @@ Detail bukti dan urutan batch: [PRODUCT_AUDIT_2026-12-22](PRODUCT_AUDIT_2026-12-
 - [x] Nama dan urutan 17 migration repository diselaraskan dengan history live Supabase.
 - [ ] Uji nyata pembuatan peserta baru melalui admin bulk-create dan edit profil browser masih pending.
 - [ ] Verifikasi migration dari database kosong/CLI lokal masih pending.
+
+## Batch 1 — Avatar Studio voxel (kode sudah disiapkan, belum dirilis)
+- [x] Builder bersama diganti menjadi model voxel/kotak; tidak ada ConeGeometry untuk rambut.
+- [x] Pilihan rambut runcing dihilangkan dari editor baru; nilai lama `spiky` dirender sebagai potongan pendek agar data lama tidak rusak.
+- [x] Variasi pakaian mencakup badan, lengan, dan bawahan; pilihan hoodie/jaket/overall memiliki detail berbeda.
+- [x] Editor dibagi ke tab Karakter, Pakaian, Aksesori; preview tetap di atas.
+- [x] Tombol eksplisit Kembali ke Lounge ditambahkan.
+- [x] Thumbnail lokal berbasis SVG memakai warna/jenis avatar yang sama; scene 3D tetap menggunakan builder bersama.
+- [ ] Build/typecheck dan inspeksi browser belum dilakukan; belum Production.
+- [ ] Periksa clipping rambut/aksesori dari depan, samping, belakang serta kecocokan preview, Lounge, roster, desktop, dan ponsel.
