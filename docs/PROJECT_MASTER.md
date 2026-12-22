@@ -509,3 +509,7 @@ Kontrak server `racing-game` tetap dipakai tanpa perubahan: `start`, `answer`, d
 Dua rival AI bukan multiplayer lintas perangkat. Lounge Presence hanya menunjukkan status online, bukan sinkronisasi gerakan atau balapan. Bank soal CBT sumber belum terintegrasi; soal masih dibuat oleh server Grisan Universe.
 
 Rujukan detail: [Grisan Circuit](GRISAN_CIRCUIT.md). CI/build harus lulus dan Production harus diverifikasi terhadap SHA commit sebelum fitur dinyatakan live. Uji visual dan gameplay browser tetap terpisah dari bukti CI/build.
+
+
+## Pembaruan 22 Desember 2026 — Audio Grisan Circuit
+Efek suara dan musik latar sintetis ditambahkan melalui Web Audio API. Kontrol efek dan musik terpisah serta preferensinya tersimpan di browser. Lihat [Grisan Circuit](GRISAN_CIRCUIT.md) dan [Development Log](DEVELOPMENT_LOG.md). CI dan uji browser tetap menjadi gerbang verifikasi.

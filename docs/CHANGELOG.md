@@ -12,3 +12,10 @@
 ## 22 Desember 2026 — Perbaikan Grisan Circuit
 - Lintasan diperpanjang, pengurangan nyawa diperbaiki, timer BOOST distabilkan, generator soal diseragamkan.
 - CI run #322 TypeScript dan production build SUCCESS; baseline Production READY.
+
+
+## 22 Desember 2026 — Audio Grisan Circuit
+- Menambahkan efek suara sintetis untuk koin, benturan, gerbang, BOOST, jawaban, mulai, dan finish.
+- Menambahkan musik latar chiptune ringan yang dibuat melalui Web Audio API.
+- Kontrol efek dan musik terpisah; preferensi tersimpan di browser pemain.
+- Musik berhenti saat jeda/kuis dan saat balapan berakhir; tidak ada aset audio eksternal atau dependensi baru.

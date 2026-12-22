@@ -5,12 +5,14 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { TouchEvent } from "react";
 import { createClient } from "@/lib/supabase/client";
 import ThreeRacingScene from "../components/three-racing-scene";
+import { useRaceAudio } from "./use-race-audio";
 
 type Question = { prompt: string; choices: number[]; round: number; total: number };
 type AnswerResult = { correct: boolean; gain: number; correctCount: number; boost: number; finished: boolean; points: number | null; hint: string; nextQuestion: Question | null };
 
 export default function RacingPage() {
   const supabase = useMemo(() => createClient(), []);
+  const audio = useRaceAudio();
   const [grade, setGrade] = useState(3);
   const [question, setQuestion] = useState<Question | null>(null);
   const [attemptId, setAttemptId] = useState("");
@@ -42,6 +44,7 @@ export default function RacingPage() {
   const boostActive = boostMs > 0;
 
   const startRace = useCallback(async () => {
+    if (audio.effectsEnabled || audio.musicEnabled) audio.unlock();
     setLoading(true); setError(""); setAuthRequired(false);
     const { data: userData, error: userError } = await supabase.auth.getUser();
     if (userError || !userData.user) { setAuthRequired(true); setLoading(false); return; }
@@ -54,8 +57,8 @@ export default function RacingPage() {
     setCorrect(0); setBoost(0); setBoostMs(0); setAnswered(null); setFeedback(""); setPendingQuestion(null);
     setFinished(false); setFinishRun(false); setEscaped(false); setPoints(null);
     setLane(1); livesRef.current = 3; setLives(3); setCoins(0); setDistanceScore(0); setGameOver(false);
-    setQuizOpen(false); setPaused(false); setStarted(true); failedRef.current = false; setLoading(false);
-  }, [grade, supabase]);
+    setQuizOpen(false); setPaused(false); setStarted(true); audio.play("start"); failedRef.current = false; setLoading(false);
+  }, [audio, grade, supabase]);
 
   useEffect(() => {
     const down = (event: KeyboardEvent) => {
@@ -78,6 +81,12 @@ export default function RacingPage() {
   }, [started, paused, gameOver, escaped]);
 
   useEffect(() => {
+    if (started && !paused && !gameOver && !escaped && audio.musicEnabled) audio.startMusic();
+    else audio.stopMusic();
+    return () => audio.stopMusic();
+  }, [started, paused, gameOver, escaped, audio.musicEnabled, audio.startMusic, audio.stopMusic]);
+
+  useEffect(() => {
     if (!boostActive || paused || !started) return;
     const timer = window.setInterval(() => setBoostMs(value => Math.max(0, value - 100)), 100);
     return () => window.clearInterval(timer);
@@ -94,8 +103,9 @@ export default function RacingPage() {
       setBusy(false); return;
     }
     const result = data as AnswerResult;
+    audio.play(result.correct ? "correct" : "wrong");
     setAnswered(value); setCorrect(result.correctCount); setBoost(result.boost);
-    if (result.boost >= 100 && boost < 100) setBoostMs(5000);
+    if (result.boost >= 100 && boost < 100) { setBoostMs(5000); audio.play("boost"); }
     setPendingQuestion(result.nextQuestion); setFinished(result.finished); setPoints(result.points);
     setFeedback((result.correct ? "Benar! BOOST bertambah " + result.gain + "%. " : "Belum tepat. ") + result.hint);
     setPaused(true); setBusy(false);
@@ -103,6 +113,7 @@ export default function RacingPage() {
 
   const loseLife = useCallback(() => {
     if (livesRef.current <= 0) return;
+    audio.play("hit");
     const next = livesRef.current - 1;
     livesRef.current = next;
     setLives(next);
@@ -111,15 +122,16 @@ export default function RacingPage() {
       setGameOver(true); setPaused(true); setQuizOpen(false);
       void supabase.functions.invoke("racing-game", { body: { action: "fail", attemptId } });
     }
-  }, [attemptId, supabase]);
+  }, [attemptId, audio, supabase]);
 
   const openQuizGate = useCallback(() => {
-    if (!finished && !gameOver && !quizOpen) { setQuizOpen(true); setPaused(true); }
-  }, [finished, gameOver, quizOpen]);
+    if (!finished && !gameOver && !quizOpen) { audio.play("gate"); setQuizOpen(true); setPaused(true); }
+  }, [audio, finished, gameOver, quizOpen]);
 
   const finishRace = useCallback(() => {
+    audio.play("finish");
     setFinishRun(false); setEscaped(true); setPaused(true);
-  }, []);
+  }, [audio]);
 
   function nextSegment() {
     if (gameOver) return;
@@ -156,7 +168,15 @@ export default function RacingPage() {
           onTouchStart={event => { touchStart.current = event.touches[0].clientX; }}
           onTouchEnd={handleTouchEnd}>
           <ThreeRacingScene key={attemptId} lane={lane} boost={boostActive ? 100 : 0} paused={paused} stopped={gameOver || escaped} finishGate={finishRun}
-            onHit={loseLife} onCoin={() => setCoins(value => value + 1)} onQuizGate={openQuizGate} onFinish={finishRace} />
+            onHit={loseLife} onCoin={() => { setCoins(value => value + 1); audio.play("coin"); }} onQuizGate={openQuizGate} onFinish={finishRace} />
+          <div className="race-audio-controls" aria-label="Pengaturan audio balapan">
+            <button type="button" className="race-audio-toggle" onClick={audio.toggleEffects} aria-pressed={audio.effectsEnabled} title="Nyalakan atau matikan efek suara">
+              {audio.effectsEnabled ? "🔊 Efek ON" : "🔇 Efek OFF"}
+            </button>
+            <button type="button" className="race-audio-toggle" onClick={audio.toggleMusic} aria-pressed={audio.musicEnabled} title="Nyalakan atau matikan musik latar">
+              {audio.musicEnabled ? "🎵 Musik ON" : "🎵 Musik OFF"}
+            </button>
+          </div>
         </div>
         {started && !quizOpen && !gameOver && !escaped && !paused ? (
           <div className="runner-controls buto-controls">

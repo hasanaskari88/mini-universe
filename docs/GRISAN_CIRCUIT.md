@@ -31,3 +31,12 @@ Ledger memakai idempotency; formula reward tidak diubah.
 
 ## Verifikasi
 Migration room telah diterapkan dan tabel/RLS/grants/RPC diperiksa. CI/Production batch lobby dan uji dua akun browser belum diverifikasi.
+
+
+## Audio balapan
+- Efek suara dan musik latar dibuat ringan memakai Web Audio API; tidak memuat paket audio atau file musik eksternal.
+- Efek: koin, benturan, gerbang, BOOST, jawaban benar/salah, mulai, dan finish.
+- Tombol **Efek ON/OFF** dan **Musik ON/OFF** terpisah di area permainan. Preferensi disimpan lokal pada perangkat/browser pemain.
+- Musik hanya berjalan setelah interaksi pemain memulai balapan, berhenti saat jeda/kuis, dan berhenti saat permainan selesai atau komponen ditinggalkan.
+- Audio mengikuti kebijakan autoplay browser; jika browser menangguhkan audio, pemain dapat mengaktifkannya lewat tombol audio.
+- Audio adalah lapisan presentasi lokal; tidak mengubah validasi soal, skor, attempt, atau komunikasi multiplayer.

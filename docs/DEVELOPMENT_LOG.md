@@ -1073,3 +1073,12 @@ Verifikasi:
 - Belum ada start/countdown serentak, race session, atau sinkronisasi kart lintas perangkat.
 - Uji dua akun/browser dan verifikasi setting private channel belum dilakukan.
 - CI/Production batch lobby menunggu hasil setelah commit.
+
+
+## 22 Desember 2026 — Audio Grisan Circuit
+- Mengacu pada bagian Web Audio API Synthesizer dari arsip `game dikejar macan.html`; pendekatan synthesizer ringan dipertahankan tanpa mengimpor kode game lama secara langsung.
+- Membuat `app/racing/use-race-audio.ts`: suara sintetis untuk koin, tabrakan, gerbang, BOOST, jawaban benar/salah, mulai, dan finish; musik latar chiptune berulang.
+- Menambahkan tombol Efek ON/OFF dan Musik ON/OFF secara terpisah pada area scene. Preferensi disimpan di localStorage.
+- Musik hanya berjalan saat balapan aktif, berhenti ketika pause/kuis atau game berakhir. AudioContext dibuka dari interaksi pemain untuk mematuhi pembatasan autoplay browser.
+- Tidak mengubah Edge Function, skema database, generator soal, validasi jawaban, atau reward.
+- Status: source dan dokumentasi disiapkan dalam satu batch; CI, build, dan uji browser belum diverifikasi. Jangan menyatakan audio sudah tayang sebelum commit dan deployment Production diverifikasi.
