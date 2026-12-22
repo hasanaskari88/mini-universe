@@ -11,11 +11,12 @@ Diperbarui: 22 Desember 2026. Fungsi memerlukan JWT Supabase valid; browser mema
 | `join` | action, roomCode | Room setelah validasi kapasitas/keanggotaan |
 | `get` | action, roomId | Roster; anggota saja |
 | `ready` | action, roomId, isReady | Roster terbaru |
-| `leave` | action, roomId | Keluar; host dialihkan jika perlu |
+| `leave` | action, roomId | Keluar melalui RPC atomik; host dialihkan atau room kosong dihapus |
+| `chat` | action, roomId, text, announcement | Validasi anggota dan Broadcast pesan sementara; tanpa penyimpanan |
 
 Room response hanya berisi id, kode, host, grade, kapasitas, status, masa berlaku, serta nama tampilan/avatar/status anggota. Tidak ada password, token, atau jawaban benar.
 
-Topic Realtime privat: `racing-room:<room-uuid>`. Event `room_changed` hanya meminta klien memuat ulang roster. Jangan kirim soal, reward, token, atau data pribadi melalui Broadcast.
+Topic Realtime privat: `racing-room:<room-uuid>`. Trigger database mengirim `room_changed`; klien memuat ulang roster dari Edge Function. Chat action memverifikasi membership dan mengirim nama tepercaya + teks maksimal 120 karakter melalui Broadcast. Pesan tidak diarsipkan. Client tidak punya policy INSERT Broadcast. Jangan kirim soal, reward, token, atau data pribadi melalui Broadcast.
 
 **Batas:** belum ada action start, countdown, atau race-state multiplayer. Ready hanya status lobby.
 

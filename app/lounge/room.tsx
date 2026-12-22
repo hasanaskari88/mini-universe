@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import ThreeWorldScene from "../components/three-world-scene";
@@ -15,13 +15,11 @@ function avatarUrl(key: string, seed: string) {
   for (let i = 0; i < seed.length; i++) hash = Math.imul(hash ^ seed.charCodeAt(i), 16777619);
   return `https://api.dicebear.com/11.x/${avatarStyles[key] || "adventurer"}/svg?seed=${(hash >>> 0).toString(36)}&backgroundColor=b6e3f4`;
 }
-function messageId() { return typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(36).slice(2); }
 
 export default function LoungeRoom() {
   const supabase = useMemo(() => createClient(), []);
   const router = useRouter();
   const [player, setPlayer] = useState<RoomPlayer | null>(null);
-  const [players, setPlayers] = useState<RoomPlayer[]>([]);
   const [loading, setLoading] = useState(true);
   const [signedOut, setSignedOut] = useState(false);
   const [currentUserId, setCurrentUserId] = useState("");
@@ -34,59 +32,59 @@ export default function LoungeRoom() {
   const [chatMessages, setChatMessages] = useState<ChatMessage[]>([]);
   const [announcement, setAnnouncement] = useState("");
   const [speakerMode, setSpeakerMode] = useState(false);
-  const roomChannelRef = useRef<ReturnType<typeof supabase.channel> | null>(null);
+  const [roomChannelReady, setRoomChannelReady] = useState(false);
 
   const lobbyAction = useCallback(async (action: string, payload: Record<string, unknown> = {}) => {
     const { data, error } = await supabase.functions.invoke("racing-lobby", { body: { action, ...payload } });
     if (error || data?.error) throw new Error(data?.error || error?.message || "Koneksi lobby belum tersedia.");
-    return data as { room?: LobbyRoom | null; rooms?: LobbyRoom[] };
+    return data as { room?: LobbyRoom | null; rooms?: LobbyRoom[]; message?: ChatMessage };
   }, [supabase]);
-  const refreshRoom = useCallback(async (roomId: string) => {
-    try { const data = await lobbyAction("get", { roomId }); setRoom(data.room || null); }
-    catch { setRoom(null); }
-  }, [lobbyAction]);
   const refreshRooms = useCallback(async () => {
     try { const data = await lobbyAction("list"); setRooms(data.rooms || []); setRoomError(""); }
     catch (error) { setRoomError(error instanceof Error ? error.message : "Daftar room belum dapat dimuat."); }
   }, [lobbyAction]);
+  const refreshRoom = useCallback(async (roomId: string) => {
+    try { const data = await lobbyAction("get", { roomId }); setRoom(data.room || null); }
+    catch { setRoom(null); await refreshRooms(); }
+  }, [lobbyAction, refreshRooms]);
 
   useEffect(() => {
-    let channel: ReturnType<typeof supabase.channel> | null = null;
     let alive = true;
-    const join = async () => {
-      const { data: auth } = await supabase.auth.getUser();
-      if (!auth.user) { if (alive) { setSignedOut(true); setLoading(false); } return; }
-      if (!alive) return;
-      setCurrentUserId(auth.user.id);
-      const { data: profile } = await supabase.from("game_profiles").select("display_name,avatar_key").eq("id", auth.user.id).maybeSingle();
-      if (!alive) return;
-      const current = { display_name: profile?.display_name || "Explorer", avatar_key: profile?.avatar_key || "explorer-01" };
-      setPlayer(current);
-      const presenceKey = typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : auth.user.id;
-      channel = supabase.channel("grisan-lounge-main", { config: { presence: { key: presenceKey } } });
-      channel.on("presence", { event: "sync" }, () => {
-        const state = channel?.presenceState<RoomPlayer>();
-        if (alive) setPlayers(Object.values(state || {}).flat().filter(Boolean));
-      });
-      channel.subscribe(async (status) => {
-        if (status === "SUBSCRIBED") { await channel?.track(current); if (alive) setLoading(false); }
-        if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") if (alive) setLoading(false);
-      });
+    const initialize = async () => {
       try {
+        const { data: auth } = await supabase.auth.getUser();
+        if (!auth.user) {
+          if (alive) setSignedOut(true);
+          return;
+        }
+        if (!alive) return;
+        setCurrentUserId(auth.user.id);
+        const { data: profile } = await supabase.from("game_profiles")
+          .select("display_name,avatar_key").eq("id", auth.user.id).maybeSingle();
+        if (!alive) return;
+        setPlayer({
+          display_name: profile?.display_name || "Explorer",
+          avatar_key: profile?.avatar_key || "explorer-01",
+        });
         const data = await lobbyAction("current");
-        if (alive && data.room) setRoom(data.room);
-        if (alive && !data.room) await refreshRooms();
-      } catch (error) { if (alive) setRoomError(error instanceof Error ? error.message : "Status room belum dapat dimuat."); }
+        if (!alive) return;
+        if (data.room) setRoom(data.room);
+        else await refreshRooms();
+      } catch (error) {
+        if (alive) setRoomError(error instanceof Error ? error.message : "Status room belum dapat dimuat.");
+      } finally {
+        if (alive) setLoading(false);
+      }
     };
-    void join();
-    return () => { alive = false; if (channel) void supabase.removeChannel(channel); };
+    void initialize();
+    return () => { alive = false; };
   }, [supabase, lobbyAction, refreshRooms]);
 
   useEffect(() => {
-    if (!room?.id) { roomChannelRef.current = null; return; }
+    if (!room?.id) { setRoomChannelReady(false); return; }
     let alive = true;
+    setRoomChannelReady(false);
     const channel = supabase.channel("racing-room:" + room.id, { config: { private: true, broadcast: { self: false } } });
-    roomChannelRef.current = channel;
     channel.on("broadcast", { event: "room_changed" }, () => { if (alive) void refreshRoom(room.id); });
     channel.on("broadcast", { event: "chat_message" }, ({ payload }) => {
       if (!alive || !payload || typeof payload.text !== "string" || typeof payload.playerId !== "string") return;
@@ -101,11 +99,15 @@ export default function LoungeRoom() {
       setChatMessages((current) => [...current.slice(-23), incoming]);
       if (incoming.announcement) setAnnouncement(incoming.displayName + ": " + incoming.text);
     });
-    channel.subscribe(async (status) => {
-      if (status === "SUBSCRIBED") await channel.send({ type: "broadcast", event: "room_changed", payload: { refresh: true } });
-      else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") if (alive) setRoomError("Koneksi room terputus. Coba muat ulang room.");
+    channel.subscribe((status) => {
+      if (!alive) return;
+      if (status === "SUBSCRIBED") setRoomChannelReady(true);
+      else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") {
+        setRoomChannelReady(false);
+        setRoomError("Koneksi room terputus. Coba muat ulang room.");
+      }
     });
-    return () => { alive = false; if (roomChannelRef.current === channel) roomChannelRef.current = null; void supabase.removeChannel(channel); };
+    return () => { alive = false; setRoomChannelReady(false); void supabase.removeChannel(channel); };
   }, [room?.id, supabase, refreshRoom]);
 
   async function createRoom() {
@@ -127,7 +129,6 @@ export default function LoungeRoom() {
     try {
       const data = await lobbyAction("ready", { roomId: room.id, isReady: !mine?.isReady });
       if (data.room) setRoom(data.room);
-      await roomChannelRef.current?.send({ type: "broadcast", event: "room_changed", payload: { refresh: true } });
     } catch (error) { setRoomError(error instanceof Error ? error.message : "Status siap belum tersimpan."); }
     finally { setRoomBusy(false); }
   }
@@ -144,21 +145,25 @@ export default function LoungeRoom() {
   async function sendChat(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const text = chatDraft.trim();
-    if (!text || !room || text.length > 120) return;
-    if (/https?:\/\/|www\./i.test(text)) { setRoomError("Tautan tidak diperbolehkan di chat room."); return; }
-    const mine = room.players.find((member) => member.playerId === currentUserId);
-    const message: ChatMessage = {
-      id: messageId(), playerId: currentUserId,
-      displayName: mine?.displayName || player?.display_name || "Pemain",
-      text, announcement: speakerMode,
-    };
-    const channel = roomChannelRef.current;
-    if (!channel) { setRoomError("Chat sedang menghubungkan. Coba lagi sebentar."); return; }
-    setChatMessages((current) => [...current.slice(-23), message]);
-    if (message.announcement) setAnnouncement(message.displayName + ": " + message.text);
-    setChatDraft(""); setSpeakerMode(false);
-    const result = await channel.send({ type: "broadcast", event: "chat_message", payload: message });
-    if (result !== "ok") setRoomError("Pesan belum terkirim. Coba lagi.");
+    if (!text || !room || text.length > 120 || !roomChannelReady) return;
+    setRoomError("");
+    try {
+      const result = await lobbyAction("chat", {
+        roomId: room.id,
+        text,
+        announcement: speakerMode,
+      });
+      if (result.message) {
+        setChatMessages((current) => [...current.slice(-23), result.message!]);
+        if (result.message.announcement) {
+          setAnnouncement(result.message.displayName + ": " + result.message.text);
+        }
+      }
+      setChatDraft("");
+      setSpeakerMode(false);
+    } catch (error) {
+      setRoomError(error instanceof Error ? error.message : "Pesan belum terkirim. Coba lagi.");
+    }
   }
   function nudge(key: string) {
     window.dispatchEvent(new KeyboardEvent("keydown", { key }));
@@ -170,7 +175,7 @@ export default function LoungeRoom() {
   if (!room) return <main className="online-lounge room-browser">
     <header className="lounge-topbar">
       <Link href="/" className="lounge-brand">✦ GRISAN UNIVERSE</Link>
-      <div className="lounge-online"><i/> {loading ? "MENGHUBUNGKAN" : players.length + " PEMAIN ONLINE"}</div>
+      <div className="lounge-online"><i/> {loading ? "MENGHUBUNGKAN" : "PILIH ROOM"}</div>
       <Link className="lounge-profile" href="/profile" aria-label="Profil pemain">{player ? <img src={avatarUrl(player.avatar_key, currentUserId)} alt=""/> : "👤"}</Link>
     </header>
     <section className="room-browser-content">
@@ -201,12 +206,12 @@ export default function LoungeRoom() {
   return <main className="online-lounge">
     <header className="lounge-topbar">
       <Link href="/" className="lounge-brand">✦ GRISAN UNIVERSE</Link>
-      <div className="lounge-online"><i/> {players.length} PEMAIN ONLINE</div>
+      <div className="lounge-online"><i/> {room.players.length} PEMAIN DI ROOM</div>
       <div className="lounge-top-actions"><span className="lounge-room-toggle">ROOM {room.roomCode} · {room.players.length}/{room.maxPlayers}</span><Link className="lounge-profile" href="/profile" aria-label="Ubah avatar">{player ? <img src={avatarUrl(player.avatar_key, currentUserId)} alt=""/> : "👤"}</Link></div>
     </header>
     {announcement ? <div className="lounge-announcement" role="status"><span>📢</span><div><b>PENGUMUMAN ROOM</b><strong>{announcement}</strong></div></div> : null}
     <section className="lounge-room">
-      <ThreeWorldScene players={players} onEnter={() => router.push("/racing")}/>
+      <ThreeWorldScene players={room.players.filter((member) => member.playerId !== currentUserId).map((member) => ({ display_name: member.displayName, avatar_key: member.avatarKey }))} onEnter={() => router.push("/racing")}/>
       <div className="lounge-room-title"><span>WAITING LOUNGE</span><strong>Tempat berkumpul sebelum balapan</strong></div>
       <aside className="lounge-room-sidebar">
         <div className="lounge-sidebar-heading"><strong>PEMAIN ROOM</strong><span>{room.players.length}/{room.maxPlayers}</span></div>
@@ -220,11 +225,11 @@ export default function LoungeRoom() {
           {chatMessages.length ? chatMessages.slice(-8).map((message) => <div className={message.announcement ? "lounge-chat-message is-announcement" : "lounge-chat-message"} key={message.id}><b>{message.displayName}</b><span>{message.text}</span>{message.announcement ? <small>📢</small> : null}</div>) : <p>Belum ada pesan. Sapa teman-temanmu!</p>}
         </div>
         <form className="lounge-chat-form" onSubmit={(event) => void sendChat(event)}>
-          <input value={chatDraft} onChange={(event) => setChatDraft(event.target.value.slice(0, 120))} maxLength={120} placeholder="Tulis pesan..." aria-label="Tulis pesan chat"/>
-          <button type="button" className={speakerMode ? "is-on" : ""} aria-label="Jadikan pengumuman berjalan" title="Tampilkan sebagai pengumuman" onClick={() => setSpeakerMode((value) => !value)}>📢</button>
-          <button type="submit" disabled={!chatDraft.trim()} aria-label="Kirim chat">➤</button>
+          <input value={chatDraft} onChange={(event) => setChatDraft(event.target.value.slice(0, 120))} maxLength={120} placeholder={roomChannelReady ? "Tulis pesan..." : "Menghubungkan..."} aria-label="Tulis pesan chat" disabled={!roomChannelReady}/>
+          <button type="button" className={speakerMode ? "is-on" : ""} aria-label="Jadikan pengumuman berjalan" title="Tampilkan sebagai pengumuman" disabled={!roomChannelReady} onClick={() => setSpeakerMode((value) => !value)}>📢</button>
+          <button type="submit" disabled={!chatDraft.trim() || !roomChannelReady} aria-label="Kirim chat">➤</button>
         </form>
-        <small className="lounge-chat-note">Pesan sementara · tanpa pesan pribadi atau tautan</small>
+        <small className="lounge-chat-note">{roomChannelReady ? "Pesan sementara · tanpa pesan pribadi atau tautan" : "Menghubungkan chat room..."}</small>
       </section>
       <div className="lounge-bottom lounge-game-controls">
         <div className="lounge-control-pad" aria-label="Kontrol gerak avatar"><button onClick={() => nudge("ArrowLeft")} aria-label="Bergerak kiri">←</button><button onClick={() => nudge("ArrowUp")} aria-label="Bergerak maju">↑</button><button onClick={() => nudge("ArrowDown")} aria-label="Bergerak mundur">↓</button><button onClick={() => nudge("ArrowRight")} aria-label="Bergerak kanan">→</button></div>

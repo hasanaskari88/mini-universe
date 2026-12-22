@@ -49,3 +49,18 @@ Diperbarui: 22 Desember 2026.
 - [ ] Uji dua akun nyata untuk chat, ticker, roster, dan pergantian room.
 - [ ] Evaluasi moderasi chat sisi server sebelum penggunaan siswa secara luas.
 - [ ] Multiplayer race tetap menunggu solo stabil dan kontrak start bersama.
+
+
+## Penguatan fondasi sebelum fitur room berikutnya
+- [x] Room create + membership host atomik.
+- [x] Leave + transfer host + delete room kosong atomik.
+- [x] Roster berubah melalui trigger database dan private Broadcast; snapshot server tetap sumber kebenaran.
+- [x] Hilangkan global Presence dari scene; peserta 3D dibatasi pada room aktif.
+- [x] Tutup jalur Broadcast INSERT dari browser.
+- [x] Validasi chat di Edge Function; chat ephemeral tanpa tabel pesan.
+- [x] Cleanup room waiting yang kedaluwarsa saat action lobby.
+- [ ] Uji dua akun: create/join/ready/leave/host transfer, termasuk aksi hampir bersamaan.
+- [ ] Pastikan Realtime Allow public access nonaktif dan uji isolasi antar-room.
+- [ ] Uji chat dua arah, nama pengirim tidak dapat dipalsukan, penolakan link/pesan panjang, dan ticker.
+- [ ] Pertimbangkan rate limit global/moderasi sebelum chat dipakai luas di sekolah.
+- [ ] Baru setelah lobby lolos uji dan Grisan Circuit solo stabil, desain countdown/race session.

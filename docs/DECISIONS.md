@@ -133,3 +133,15 @@ Lihat [Arsip Induk](PROJECT_MASTER.md) untuk ringkasan dan indeks dokumentasi.
 - Tidak menambah tabel, migration, dependensi npm, atau perubahan sistem attempt/reward.
 **Alasan:** Menggunakan fondasi room, Realtime, dan profil yang sudah ada; menghindari penambahan backend serta beban penyimpanan.
 **Batasan:** DiceBear hosted API gratis untuk penggunaan nonkomersial dan bergantung pada layanan pihak ketiga. Filter tautan dan penandaan speaker pada tahap ini adalah pembatas UI, bukan moderasi server-authoritative. Untuk penggunaan sekolah yang lebih luas, evaluasi kebijakan privasi, lisensi, moderasi, dan opsi generate lokal/self-host sebelum peluncuran.
+
+
+## ADR-022 — Room sebagai sumber kebenaran dan komunikasi server-authoritative
+Status: Diimplementasikan sebagian, 22 Desember 2026.
+Keputusan:
+- PostgreSQL membership/room menjadi sumber kebenaran roster, status siap, dan host. Global Presence dihapus agar peserta 3D tidak tercampur antar-room.
+- Create dan leave memakai RPC transaksi atomik dengan advisory lock pemain serta row lock room. Perpindahan host dan penghapusan room kosong tidak dilakukan sebagai beberapa request browser terpisah.
+- Trigger database mengirim sinyal room_changed ke private topic; browser hanya mengambil snapshot melalui Edge Function.
+- Browser tidak boleh mengirim Broadcast langsung. Chat melewati Edge Function, server memverifikasi membership dan nama tampilan, membatasi teks, lalu mengirim Broadcast sementara. Pesan chat tidak disimpan.
+- Rate limit saat ini hanya best-effort per instance Edge Function; bukan jaminan global atau moderasi konten.
+Alasan: Mencegah state palsu, kondisi race pada host/leave, roster yang tidak konsisten, dan pengiriman identitas chat yang dapat dipalsukan oleh browser.
+Batas: Pastikan Realtime Allow public access nonaktif dan lakukan uji dua akun. Belum ada countdown/race session, sinkronisasi kart, atau physics authoritative.

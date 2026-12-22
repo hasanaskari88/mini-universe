@@ -82,6 +82,28 @@ function makeRoomCode() {
   return Array.from(bytes, (byte) => CODE_CHARS[byte % CODE_CHARS.length]).join("");
 }
 
+async function cleanupExpiredRooms(admin: ReturnType<typeof createClient>) {
+  const { error } = await admin.from("racing_rooms").delete()
+    .eq("status", "waiting").lte("expires_at", new Date().toISOString());
+  if (error) throw new Error("cleanup_failed");
+}
+
+// Best-effort per Edge Function instance; neither chat nor rate-limit history is persisted.
+const chatWindows = new Map<string, number[]>();
+function takeChatSlot(playerId: string) {
+  const now = Date.now();
+  const recent = (chatWindows.get(playerId) || []).filter((time) => now - time < 10000);
+  if (recent.length >= 6 || (recent.length > 0 && now - recent[recent.length - 1] < 1000)) return false;
+  recent.push(now);
+  chatWindows.set(playerId, recent);
+  if (chatWindows.size > 500) {
+    for (const [id, times] of chatWindows) {
+      if (!times.length || now - times[times.length - 1] > 60000) chatWindows.delete(id);
+    }
+  }
+  return true;
+}
+
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   if (req.method !== "POST") return reply({ error: "Metode tidak diizinkan." }, 405);
@@ -110,6 +132,14 @@ Deno.serve(async (req: Request) => {
   try { body = await req.json(); } catch { return reply({ error: "Permintaan tidak valid." }, 400); }
   const action = body.action;
 
+  try {
+    if (["list", "current", "create", "join", "get", "ready", "leave"].includes(String(action))) {
+      await cleanupExpiredRooms(admin);
+    }
+  } catch {
+    return reply({ error: "Daftar room belum dapat diperbarui." }, 500);
+  }
+
   if (action === "list") return reply({ rooms: await listRooms(admin) });
 
   if (action === "current") {
@@ -121,30 +151,23 @@ Deno.serve(async (req: Request) => {
   }
 
   if (action === "create") {
-    await admin.from("racing_rooms").delete().eq("status", "waiting").lt("expires_at", new Date().toISOString());
-    const { data: existing } = await admin.from("racing_room_players")
-      .select("room_id").eq("player_id", userId).limit(1).maybeSingle();
-    if (existing) return reply({ error: "Keluar dari room sebelumnya sebelum membuat room baru." }, 409);
-
     const grade = Number(body.grade ?? 3);
     if (![3, 4, 5, 6].includes(grade)) return reply({ error: "Kelas room tidak valid." }, 400);
 
     for (let attempt = 0; attempt < 5; attempt++) {
-      const { data: room, error } = await admin.from("racing_rooms").insert({
-        room_code: makeRoomCode(), host_player_id: userId, grade, max_players: 8,
-      }).select("id").single();
+      const { data: roomId, error } = await admin.rpc("create_racing_room", {
+        p_room_code: makeRoomCode(), p_host_player_id: userId, p_grade: grade,
+      });
       if (error) {
-        if (error.code === "23505") continue;
+        if (error.message?.includes("already_in_room")) {
+          return reply({ error: "Keluar dari room sebelumnya sebelum membuat room baru." }, 409);
+        }
         return reply({ error: "Room belum dapat dibuat. Coba lagi." }, 500);
       }
-      const { data: joined, error: joinError } = await admin.rpc("join_racing_room", {
-        p_room_id: room.id, p_player_id: userId,
-      });
-      if (joinError || !["joined", "already_joined"].includes(String(joined))) {
-        await admin.from("racing_rooms").delete().eq("id", room.id);
-        return reply({ error: "Room berhasil disiapkan, tetapi pemain belum dapat dimasukkan." }, 500);
-      }
-      return reply({ room: await getRoom(admin, room.id) });
+      if (!roomId) continue;
+      const room = await getRoom(admin, roomId as string);
+      if (!room) return reply({ error: "Room dibuat, tetapi datanya belum dapat dimuat." }, 500);
+      return reply({ room });
     }
     return reply({ error: "Kode room sedang padat. Coba buat room sekali lagi." }, 503);
   }
@@ -167,6 +190,39 @@ Deno.serve(async (req: Request) => {
     return reply({ room: await getRoom(admin, room.id) });
   }
 
+  if (action === "chat") {
+    const roomId = typeof body.roomId === "string" ? body.roomId : "";
+    if (!/^[0-9a-f-]{36}$/i.test(roomId)) return reply({ error: "Room tidak valid." }, 400);
+    const rawText = typeof body.text === "string" ? body.text : "";
+    const text = rawText.replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim();
+    if (!text || text.length > 120) return reply({ error: "Pesan harus 1–120 karakter." }, 400);
+    if (/https?:\/\/|www\./i.test(text)) return reply({ error: "Tautan tidak diperbolehkan di chat room." }, 400);
+    const room = await getRoom(admin, roomId);
+    const member = room?.players.find((entry) => entry.playerId === userId);
+    if (!room || !member) return reply({ error: "Kamu bukan anggota room ini." }, 403);
+    if (room.status !== "waiting" || Date.parse(room.expiresAt) <= Date.now()) {
+      return reply({ error: "Room ini sudah tidak menerima chat." }, 409);
+    }
+    if (!takeChatSlot(userId)) return reply({ error: "Tunggu sebentar sebelum mengirim pesan lagi." }, 429);
+    const message = {
+      id: crypto.randomUUID(), playerId: userId, displayName: member.displayName,
+      text, announcement: body.announcement === true,
+    };
+    const channel = admin.channel("racing-room:" + roomId, {
+      config: { private: true, broadcast: { self: false } },
+    });
+    let sendResult: string;
+    try {
+      sendResult = await channel.send({ type: "broadcast", event: "chat_message", payload: message });
+    } catch {
+      await admin.removeChannel(channel);
+      return reply({ error: "Pesan belum terkirim. Coba lagi." }, 503);
+    }
+    await admin.removeChannel(channel);
+    if (sendResult !== "ok") return reply({ error: "Pesan belum terkirim. Coba lagi." }, 503);
+    return reply({ message });
+  }
+
   if (action === "get" || action === "ready" || action === "leave") {
     const roomId = typeof body.roomId === "string" ? body.roomId : "";
     if (!/^[0-9a-f-]{36}$/i.test(roomId)) return reply({ error: "Room tidak valid." }, 400);
@@ -178,24 +234,22 @@ Deno.serve(async (req: Request) => {
 
     if (action === "ready") {
       if (room.status !== "waiting") return reply({ error: "Room sudah tidak dalam status menunggu." }, 409);
-      const isReady = Boolean(body.isReady);
-      const { error } = await admin.from("racing_room_players")
-        .update({ is_ready: isReady }).eq("room_id", roomId).eq("player_id", userId);
+      if (typeof body.isReady !== "boolean") return reply({ error: "Status siap tidak valid." }, 400);
+      const { data, error } = await admin.from("racing_room_players")
+        .update({ is_ready: body.isReady })
+        .eq("room_id", roomId).eq("player_id", userId)
+        .select("player_id").maybeSingle();
       if (error) return reply({ error: "Status siap belum dapat disimpan." }, 500);
+      if (!data) return reply({ error: "Keanggotaan room sudah berubah. Muat ulang room." }, 409);
       return reply({ room: await getRoom(admin, roomId) });
     }
 
-    const { error: leaveError } = await admin.from("racing_room_players")
-      .delete().eq("room_id", roomId).eq("player_id", userId);
+    const { data: leaveResult, error: leaveError } = await admin.rpc("leave_racing_room", {
+      p_room_id: roomId, p_player_id: userId,
+    });
     if (leaveError) return reply({ error: "Belum dapat keluar dari room." }, 500);
-    if (room.hostPlayerId === userId) {
-      const { data: nextMembers } = await admin.from("racing_room_players")
-        .select("player_id").eq("room_id", roomId).order("joined_at", { ascending: true }).limit(1);
-      if (nextMembers?.length) {
-        await admin.from("racing_rooms").update({ host_player_id: nextMembers[0].player_id, updated_at: new Date().toISOString() }).eq("id", roomId);
-      } else {
-        await admin.from("racing_rooms").delete().eq("id", roomId);
-      }
+    if (!["left", "room_deleted"].includes(String(leaveResult))) {
+      return reply({ error: "Keanggotaan room sudah berubah. Muat ulang daftar room." }, 409);
     }
     return reply({ left: true });
   }

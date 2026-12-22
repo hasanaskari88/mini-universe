@@ -45,3 +45,13 @@
 - Mengintegrasikan empat gaya avatar SVG DiceBear melalui URL; tidak ada unduhan atau upload gambar.
 - Menambahkan chat sementara lewat private Realtime Broadcast dan ticker pengumuman melalui ikon speaker.
 - Tidak menambah tabel, migration, paket npm, atau mengubah alur balapan solo, soal, attempt, dan reward.
+
+
+## 22 Desember 2026 — Penguatan fondasi room
+- Create room dan membership host dijadikan satu transaksi RPC.
+- Leave, transfer host, dan penghapusan room kosong dijadikan satu transaksi RPC dengan penguncian konsisten.
+- Trigger database mengirim pembaruan roster melalui private Broadcast; tidak lagi bergantung pada event yang dikirim klien.
+- Global Presence dihapus; avatar 3D di Lounge hanya mewakili anggota room yang sama.
+- Chat dipindahkan ke Edge Function: server memverifikasi membership dan nama pengirim, membatasi teks, serta mengirim Broadcast sementara tanpa menyimpan pesan.
+- Policy INSERT Broadcast client dihapus.
+- Tidak ada tabel baru atau dependensi npm; migration baru menambah dua RPC dan trigger.

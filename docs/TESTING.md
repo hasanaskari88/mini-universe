@@ -59,3 +59,17 @@ Diperbarui: 22 Desember 2026.
 - [ ] Tautan ditolak dan pesan dibatasi 120 karakter.
 - [ ] Avatar DiceBear tampil pada profil, daftar room, dan roster di desktop/ponsel.
 - [ ] Periksa fallback jika layanan avatar pihak ketiga gagal.
+
+
+## Pengujian fondasi room — tambahan
+- [ ] Dua akun: host membuat room, pemain kedua join, kedua roster identik.
+- [ ] Ready/unready dari satu akun memperbarui akun lain melalui trigger Broadcast.
+- [ ] Host keluar saat ada anggota lain: host tertua berikutnya menjadi host dan semua klien memperbarui roster.
+- [ ] Dua operasi join/leave berdekatan tidak membuat membership ganda atau room tanpa host.
+- [ ] Room expired tidak muncul di list/current; membership kedaluwarsa dibersihkan.
+- [ ] Akun dari room lain/non-member tidak dapat subscribe ke topic atau mengambil roster.
+- [ ] Verifikasi Realtime Allow public access nonaktif.
+- [ ] Chat: nama pengirim selalu berasal dari profil server; payload client tidak dapat menyamar sebagai pemain lain.
+- [ ] Chat: tautan/pesan kosong/pesan lebih dari 120 karakter ditolak; laju tinggi menerima 429 bila instance yang sama menangani request.
+- [ ] Pesan chat tidak tersimpan setelah reload/keluar; tidak ada tabel chat.
+- [ ] Event room_changed berasal dari trigger database, bukan dari aksi Broadcast client.

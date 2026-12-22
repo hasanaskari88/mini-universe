@@ -18,7 +18,7 @@ Next.js App Router, React, TypeScript, Three.js, Supabase Auth/PostgreSQL/Edge F
 - `racing_rooms`: metadata room, host, kode, kapasitas, status, expiry.
 - `racing_room_players`: anggota dan status siap.
 - `join_racing_room`: join dengan row lock; hanya service_role dapat mengeksekusi.
-- Topic privat `racing-room:<uuid>`; event `room_changed` hanya sinyal refresh. Roster dimuat ulang dari Edge Function.
+- Topic privat `racing-room:<uuid>`; trigger database mengirim event `room_changed`, lalu klien memuat ulang roster melalui Edge Function. Browser tidak mengirim event roster.
 
 ## Batas multiplayer
 Room/ready belum memiliki start bersama, countdown, race session, atau sinkronisasi posisi kart lintas perangkat. Tahap berikutnya: hubungkan room ke attempt server per pemain, sinkronkan start/event melalui Broadcast dengan rate rendah, dan tangani reconnect. Jangan menulis koordinat per frame ke PostgreSQL.
@@ -43,3 +43,14 @@ Target 20–100 pemain adalah sasaran uji, bukan kapasitas yang telah dibuktikan
 4. Chat room dikirim sebagai Realtime Broadcast pada private topic room; pesan tidak disimpan ke PostgreSQL dan tidak ada pesan pribadi.
 5. Ikon speaker menandai pesan yang juga tampil sebagai pengumuman mengambang. Ini fitur presentasi awal, bukan pengumuman server-authoritative.
 6. Tombol balapan tetap diberi label SOLO sampai start bersama dan race session tersedia.
+
+
+## Penguatan fondasi room — 22 Desember 2026
+- Create room dan membership host dibuat dalam satu transaksi lewat RPC create_racing_room.
+- Leave, pemilihan host pengganti, dan penghapusan room kosong menjadi satu transaksi lewat RPC leave_racing_room; advisory lock per pemain dan row lock room menjaga urutan operasi terhadap join.
+- Trigger pada perubahan membership dan host mengirim room_changed melalui realtime.send pada private topic. Roster tetap diambil ulang dari Edge Function sebagai sumber kebenaran.
+- Cleanup room waiting yang kedaluwarsa dilakukan saat list/current/create/join/get/ready/leave dipanggil; belum memakai cron.
+- Global Presence dihapus. Scene 3D hanya menerima anggota room yang sama selain pemain lokal; avatar lokal tetap dikendalikan perangkat sendiri.
+- Chat dikirim melalui action chat di Edge Function. Server memverifikasi membership, mengambil nama dari profil, membersihkan teks, membatasi panjang dan tautan, lalu mengirim Broadcast privat. Pesan dan riwayat chat tidak disimpan.
+- Policy INSERT Broadcast untuk browser dihapus; browser hanya dapat menerima pesan pada room yang diikuti. Rate limit chat saat ini best-effort per instance Edge Function, bukan batas global.
+- Fondasi ini belum membuat gerak avatar tersinkron atau balapan kart multiplayer.

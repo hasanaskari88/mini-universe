@@ -37,3 +37,13 @@ Diperbarui: 22 Desember 2026. Supabase project `zkafqrtlobkelyaprncx`, region `a
 - game_profiles.avatar_key tetap memakai empat key kompatibel; UI memetakannya ke gaya DiceBear.
 - Chat/pengumuman bersifat sementara melalui private Realtime Broadcast, tidak disimpan dan tidak dapat dibaca setelah keluar/reload.
 - Daftar room tetap mengambil data melalui Edge Function racing-lobby; tidak ada akses tulis langsung dari browser.
+
+
+## Penguatan lifecycle dan Broadcast room — 22 Desember 2026
+Migration 20261222041658_harden_room_lifecycle_and_server_broadcasts:
+- create_racing_room membuat row room dan membership host secara atomik; kode room collision dapat dicoba ulang tanpa meninggalkan room yatim.
+- leave_racing_room mengunci pemain dan room, menghapus membership, mengalihkan host ke anggota tertua, atau menghapus room kosong dalam satu transaksi.
+- Trigger pada racing_room_players (insert/update/delete) dan perubahan host mengirim room_changed melalui realtime.send private topic. Klien hanya meminta snapshot baru melalui Edge Function.
+- Policy INSERT untuk klien pada realtime.messages dihapus. Client tidak dapat mengirim payload Broadcast palsu; chat dikirim oleh Edge Function.
+- Tidak ada tabel pesan/chat. Broadcast chat memakai jalur HTTP Realtime dan isi chat tidak disimpan.
+- Cleanup room waiting kedaluwarsa dilakukan secara opportunistic saat action lobby; belum memakai cron.

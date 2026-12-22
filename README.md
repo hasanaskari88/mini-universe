@@ -14,7 +14,7 @@
 
 ## Prinsip
 - Database Grisan Universe terpisah dari CBT sumber.
-- Realtime untuk event ringan; jangan simpan setiap frame gerakan ke PostgreSQL.
+- Realtime untuk event ringan; database adalah sumber kebenaran room, bukan payload browser. Jangan simpan setiap frame gerakan ke PostgreSQL.
 - Hindari polling berulang, retry tanpa batas, layanan baru tanpa kebutuhan, dan deployment kecil berulang.
 - Kode, migration, dokumentasi, dan arsip harus sinkron.
 

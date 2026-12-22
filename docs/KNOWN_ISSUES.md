@@ -54,3 +54,15 @@ Room expired setelah 60 menit; cleanup berjalan saat list/current/create dipangg
 - [ ] Chat belum memiliki moderasi server-side, pelaporan, atau pembatasan laju yang kuat; filter tautan di browser bukan perlindungan lengkap.
 - [ ] DiceBear hosted API adalah layanan eksternal; evaluasi privasi/ketersediaan dan lisensi gaya sebelum penggunaan komersial atau skala lebih luas.
 - [ ] Avatar 3D di scene masih berupa model low-poly sederhana; gaya DiceBear tampil pada UI roster/profil, belum mengubah model 3D penuh.
+
+
+## Audit fondasi room — 22 Desember 2026
+- [x] Scene 3D sebelumnya menggunakan global Presence sehingga avatar antar-room dapat tercampur; kini roster scene dibatasi ke anggota room aktif dan pemain lokal tidak digandakan.
+- [x] Roster tidak lagi mengandalkan Broadcast yang dikirim browser; trigger database menjadi sumber event perubahan.
+- [x] Create/leave/host transfer sekarang transaksi atomik melalui RPC.
+- [x] Browser tidak lagi memiliki policy INSERT Broadcast.
+- [x] Chat dikirim melalui Edge Function dengan identitas pengirim dari database; isi chat tetap ephemeral dan tidak disimpan.
+- [x] Cleanup room waiting expired dipanggil pada action lobby.
+- [ ] Pengaturan Realtime Allow public access belum dapat diverifikasi melalui tool; harus nonaktif agar private channel enforced.
+- [ ] Rate limit chat masih per instance Edge Function (best-effort), bukan global; belum ada moderasi isi atau pelaporan.
+- [ ] Uji dua akun nyata dan isolasi room masih pending; CI/build bukan bukti end-to-end.

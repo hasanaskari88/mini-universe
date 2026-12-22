@@ -520,3 +520,14 @@ Efek suara dan musik latar sintetis ditambahkan melalui Web Audio API. Kontrol e
 Membership room kini memiliki perlindungan satu pemain–satu room pada level database. Unique index `racing_room_players_one_room_per_player_idx` dan advisory transaction lock pada RPC `join_racing_room` mencegah join serentak membuat satu pemain tercatat di beberapa room. Tidak ada pemain duplikat yang ditemukan sebelum penerapan.
 
 Patch ini hanya memperkuat waiting room. Belum ada countdown bersama, race session, sinkronisasi kart, atau finish multiplayer. Status CI/Production dan uji browser dicatat terpisah; jangan menyamakan build sukses dengan uji permainan.
+
+
+## Penguatan fondasi room dan realtime — 22 Desember 2026
+Arsitektur room diperketat sebelum melanjutkan ke fitur multiplayer:
+- Create room + membership host dan leave + host transfer kini atomik melalui RPC dengan lock pemain/room.
+- Trigger database mengirim event room_changed ke private topic. Snapshot roster tetap dimuat ulang dari Edge Function.
+- Global Presence dihapus dari Lounge; avatar 3D hanya menampilkan anggota room aktif selain pemain lokal.
+- Policy INSERT Broadcast dari browser dihapus. Chat melewati Edge Function, identitas pengirim diambil dari profil server, teks dibatasi, dan Broadcast tidak disimpan.
+- Isi chat tidak diarsipkan dan tidak ada tabel pesan. Rate limit sementara bersifat best-effort per instance, belum global.
+- Cleanup room waiting kedaluwarsa terjadi saat action lobby.
+- Migration diterapkan dan katalog database diverifikasi. Uji dua akun, setting Realtime Allow public access, CI, serta Production untuk batch ini masih menunggu.

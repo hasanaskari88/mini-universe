@@ -1128,3 +1128,33 @@ Belum ada klaim uji browser/ponsel. Uji perangkat nyata tetap diperlukan untuk m
 - Chat belum memiliki moderasi server-side atau rate limit yang kuat; UI filter bukan pengaman lengkap.
 - Avatar 3D belum dibangun dari karakter DiceBear; gambar avatar tampil pada profil dan roster.
 - Uji dua akun browser, visual ponsel, serta fallback API avatar masih pending.
+
+
+## Audit fondasi room dan koreksi arsitektur — 22 Desember 2026
+
+Temuan audit menyeluruh:
+1. Scene sebelumnya memakai global Presence untuk avatar 3D, sehingga peserta dari room lain dapat tampil seolah-olah berada di room yang sama; pemain lokal juga berpotensi digambar dua kali.
+2. Browser dapat mengirim payload Broadcast sendiri. Nama pengirim dan playerId pada chat dapat dipalsukan, dan filter UI mudah dilewati.
+3. Perubahan roster pada ready/leave bergantung pada event dari klien. Host leave terdiri dari beberapa operasi terpisah sehingga ada celah kondisi race ketika join/transfer host berlangsung bersamaan.
+4. Room waiting kedaluwarsa dapat meninggalkan membership hingga ada proses cleanup.
+
+Perbaikan fondasi:
+- Global Presence dihapus. Scene menerima roster dari room aktif dan mengecualikan pemain lokal.
+- Policy INSERT pada realtime.messages untuk browser dihapus. Broadcast client tidak lagi menjadi jalur tulis.
+- RPC create_racing_room mengunci pemain dan membuat room + membership host dalam satu transaksi.
+- RPC leave_racing_room mengunci pemain dan room, menghapus membership, memindahkan host, atau menghapus room kosong secara atomik.
+- Trigger membership/host mengirim event room_changed melalui private topic; snapshot tetap dimuat ulang dari Edge Function.
+- Action chat pada racing-lobby memverifikasi membership, mengambil display name dari profil server, membersihkan teks, membatasi 120 karakter dan tautan, memakai rate limit best-effort per instance, lalu mengirim Broadcast sementara. Tidak ada tabel atau arsip isi chat.
+- Cleanup room waiting kedaluwarsa dijalankan pada operasi lobby; belum menggunakan cron.
+
+Verifikasi:
+- Migration diterapkan ke Supabase zkafqrtlobkelyaprncx; pemeriksaan katalog mengonfirmasi dua RPC, fungsi trigger, dua trigger aktif, dan policy INSERT client telah dihapus.
+- Database saat audit tidak memiliki room/member aktif, sehingga tidak ada data pemain yang disentuh.
+- Pemeriksaan Supabase security issues masih menunjukkan satu warning: Leaked Password Protection nonaktif.
+- Belum ada uji dua akun nyata, pengujian broadcast lintas akun, atau verifikasi pengaturan Realtime Allow public access.
+- Build GitHub/Vercel untuk batch ini belum dijalankan pada saat catatan ini ditulis.
+
+Batas yang dipertahankan:
+- Chat tidak disimpan dan tidak dibuat tabel riwayat.
+- Belum ada start countdown, race session, sinkronisasi kart, atau multiplayer race.
+- Rate limit chat bukan global; moderasi konten dan pelaporan masih backlog.
