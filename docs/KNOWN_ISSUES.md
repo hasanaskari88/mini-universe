@@ -101,3 +101,13 @@ Detail bukti dan urutan batch: [PRODUCT_AUDIT_2026-12-22](PRODUCT_AUDIT_2026-12-
 
 ### Koreksi migration setelah pemeriksaan statement live
 - [P0] File `20261222130000_add_custom_player_avatar_config.sql` bukan SQL migration live 20261222074925; isinya berbeda secara material, dan timestamp lokal berada setelah migration expand 11:40. Jangan jalankan file tersebut. Pulihkan SQL live dan urutan versi, lalu buat migration forward-only untuk default kolom.
+
+## Masukan tambahan pengguna — Lounge/room dan admin PIN (22 Desember 2026)
+- [ ] Kapasitas room saat ini ditampilkan/diatur maksimal 8; target kebutuhan menjadi 15. Audit seluruh jalur: schema/constraint, RPC, Edge Function `racing-lobby`, tipe data, UI, dan Realtime sebelum perubahan.
+- [ ] Tombol Siap belum memulai balapan; ini sesuai kode saat ini karena `is_ready` hanya status anggota. Room masih berstatus waiting dan Grisan Circuit dimulai sebagai balapan solo. Perlu desain start bersama dengan minimal 2 pemain, host start, countdown, aturan peserta belum siap, dan race session.
+- [ ] Starting grid: rancang satu free qualification run sebagai penentu urutan start; performa terbaik di posisi pertama dan berikutnya berurutan. Tetapkan skor kualifikasi, tie-break, dan alternatif random hanya bila hasil tidak tersedia/seri.
+- [ ] Lintasan perlu diperpanjang sekaligus diseimbangkan ulang dengan gate, obstacle, zona aman, dan durasi; jangan hanya memperpanjang mesh/angka jarak.
+- [ ] Admin: reset PIN satu per satu dan cetak kartu satu per satu terlalu berat untuk kelas besar. Butuh seleksi massal, reset banyak PIN sekaligus, cetak banyak kartu dalam satu batch/lembar, dan PIN custom yang ditetapkan admin.
+- [ ] PIN custom tetap harus disimpan sebagai kredensial aman (hash melalui mekanisme Auth), bukan plaintext. Reset harus mempertahankan user ID/akun yang sama agar skor dan riwayat tidak terpecah.
+- [ ] Nickname random dapat dipakai sebagai nama tampilan/alias; identitas akun stabil harus tetap dipertahankan untuk satu track record.
+- [ ] Semua kebutuhan ini belum diimplementasikan atau diuji. Jangan menyatakan fitur siap; masuk roadmap Batch 3A/3B setelah fondasi audit dan stabilisasi Batch 0–2.
