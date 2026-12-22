@@ -49,3 +49,9 @@ Target 20–100 pemain adalah sasaran uji, bukan kapasitas terverifikasi. CI bel
 - Profil menyimpan pilihan melalui server action; kolom yang boleh diperbarui pemain dibatasi pada `display_name`, `avatar_key`, `avatar_config`, `updated_at`.
 - `racing-lobby` mengirim konfigurasi profil pada roster. `ThreeWorldScene` membangun avatar lokal dan remote dengan pilihan yang sama.
 - Akun lama memakai konfigurasi default dan `avatar_key` sebagai fallback. Tidak ada foto/selfie atau aset eksternal.
+
+
+## Pratinjau editor avatar Profil — 22 Desember 2026
+- `app/components/avatar-customizer.tsx` menampilkan pratinjau Three.js langsung dan kontrol pilihan yang sama dengan konfigurasi tersimpan.
+- Perubahan lokal belum tersimpan sampai form server action dikirim. Tombol Acak/Atur ulang tidak mengubah database.
+- Pratinjau menggunakan renderer terpisah yang ringan; konfigurasi yang sama dipakai oleh renderer Lounge dan roster.
