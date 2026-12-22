@@ -702,3 +702,14 @@ html:has(.buto-playing),body:has(.buto-playing){height:100%;overflow:hidden}
 .profile-avatar-custom{display:grid;place-items:center;font-size:3.6rem;box-shadow:inset 0 -12px 0 #0000000d,0 5px 0 #e5eafa}
 .profile-avatar-custom span{filter:drop-shadow(0 3px 1px #0003)}
 @media(max-width:520px){.avatar-custom-grid{grid-template-columns:1fr}}
+
+
+/* Live 3D player avatar editor */
+.avatar-preview-wrap{display:grid;justify-items:center;gap:8px;margin:14px auto 12px;padding:12px;border:1px solid #e4ecfb;border-radius:22px;background:linear-gradient(160deg,#eef8ff,#f6f0ff 58%,#fff5e7)}
+.avatar-preview-3d{width:100%;height:270px;overflow:hidden;border-radius:16px}
+.avatar-preview-3d canvas{display:block;width:100%;height:100%}
+.avatar-preview-wrap>span{color:#8391ad;font-size:.62rem;font-weight:1000;letter-spacing:.12em}
+.avatar-custom-actions{display:flex;justify-content:center;gap:9px;margin:0 0 8px}
+.avatar-custom-actions button{padding:9px 14px;border:1px solid #e2e9f7;border-radius:999px;color:#53688f;background:#fff;font:inherit;font-size:.76rem;font-weight:900;cursor:pointer}
+.avatar-custom-actions button:hover{border-color:#9db8f3;background:#f6f9ff}
+@media(max-width:520px){.avatar-preview-3d{height:230px}.avatar-custom-actions button{flex:1}}
