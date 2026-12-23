@@ -91,7 +91,12 @@ async function getRoom(admin: any, roomId: string) {
     : { data: [] as QualificationRow[], error: null };
   if (soloBestError) throw new Error("solo_best_read_failed");
   const bestByPlayer = new Map<string, QualificationRow>();
-  for (const attempt of (soloBests || []) as QualificationRow[]) {
+  const soloBestRows = ((soloBests || []) as QualificationRow[]).sort((a, b) => {
+    const duration = (item: QualificationRow) => item.elapsed_ms ?? (item.completed_at ? Math.max(0, Date.parse(item.completed_at) - Date.parse(item.created_at)) : Number.MAX_SAFE_INTEGER);
+    return b.correct_count - a.correct_count || duration(a) - duration(b) || b.boost - a.boost
+      || Date.parse(a.completed_at || a.created_at) - Date.parse(b.completed_at || b.created_at) || a.player_id.localeCompare(b.player_id);
+  });
+  for (const attempt of soloBestRows) {
     if (!bestByPlayer.has(attempt.player_id)) bestByPlayer.set(attempt.player_id, attempt);
   }
   return roomView(room as RoomRow, (members || []) as MemberRow[], (profiles || []) as ProfileRow[], (qualifications || []) as QualificationRow[], [...bestByPlayer.values()]);
