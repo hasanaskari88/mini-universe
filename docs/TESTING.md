@@ -91,3 +91,14 @@ Tidak ada perubahan runtime, schema, database, Edge Function, atau deployment pa
 - [ ] Setelah sumber tersedia, validasi payload, filter tipe soal yang didukung, dan aktifkan assignment di runtime.
 
 Koneksi repo rekanan saat ini read-only. Tidak ada perubahan pada repo rekanan, database, atau deployment.
+
+
+
+## Pengujian batch berikutnya — recovery room dan admin
+
+- [ ] Leave idempotent ketika membership masih ada, sudah hilang, room dihapus, dan request timeout.
+- [ ] Realtime disconnect / reconnect: snapshot valid dipertahankan; pemain dapat keluar tanpa reload.
+- [ ] Ganti akun dari room: channel dibersihkan, logout terjadi, akun baru tidak mewarisi membership akun lama.
+- [ ] Admin force close pada waiting/starting/racing/finished; join/start ditolak sesudah close; attempt dan ledger historis tetap utuh.
+- [ ] Admin room list/detail sort/filter dan riwayat sort/filter/select/pagination/bulk action diuji lintas halaman.
+- [ ] Dua akun/perangkat dan HP/desktop; jangan klaim lulus sebelum tes nyata.
