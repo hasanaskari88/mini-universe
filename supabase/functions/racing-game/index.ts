@@ -73,6 +73,11 @@ Deno.serve(async(req:Request)=>{
   if(roomError||!room)return reply({error:"Room tidak ditemukan."},404);
   if(room.status==="waiting"&&room.host_player_id!==userData.user.id)return reply({error:"Hanya host yang dapat memulai balapan."},403);
   if(room.status!=="waiting"&&room.status!=="starting"&&room.status!=="racing")return reply({error:"Room belum siap dimulai."},409);
+  if(room.status==="starting"||room.status==="racing"){
+   const {data:existingAttempt,error:existingAttemptError}=await admin.from("racing_attempts").select("status").eq("room_id",roomId).eq("player_id",userData.user.id).eq("attempt_type","race").maybeSingle();
+   if(existingAttemptError)return reply({error:"Status balapan belum dapat diperiksa."},500);
+   if(existingAttempt&&existingAttempt.status!=="active")return reply({attemptFinished:true});
+  }
   const {data:ownMembership,error:ownMemberError}=await admin.from("racing_room_players").select("player_id").eq("room_id",roomId).eq("player_id",userData.user.id).maybeSingle();
   if(ownMemberError||!ownMembership)return reply({error:"Kamu bukan anggota room ini."},403);
   const {data:members,error:membersError}=await admin.from("racing_room_players")
