@@ -22,3 +22,11 @@ Menampilkan dua game HTML yang sudah ada di repo sebagai pilihan tambahan di Gri
 - [ ] Deploy Production.
 - [ ] Uji akses /games dan kedua game di desktop/HP.
 - [ ] Pastikan tombol kembali berfungsi dan Grisan Circuit tetap normal.
+
+
+## Status rilis — 23 Desember 2026
+- Main CI #481 SUCCESS pada source commit `6d9bcd4af38f2d3a4e86b49f07252574aee41282` (TypeScript check dan Production build).
+- Code Archive #60 SUCCESS pada commit dokumentasi terakhir `bb1cd3cc2e441cbb24c96f2c29739d4fd32fb179`.
+- Vercel Production deployment `dpl_3B4fQH5Edr2VJN7BYBPvJdf5YeWx` READY; alias utama tetap `https://grisan-universe-heins14-6684.vercel.app`.
+- HTTP 200 terverifikasi untuk `/games`, `/games/dikejar-macan.html`, `/games/sirkus-3d.html`, dan `/lounge`. HTML Lounge memuat tautan Hub Game.
+- Uji visual/play-through desktop dan HP belum dilakukan; HTTP 200 bukan bukti game telah diuji dimainkan.
