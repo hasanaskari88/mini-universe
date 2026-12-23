@@ -505,3 +505,11 @@ Catatan ini **menggantikan status migration yang masih tertulis pending/gagal pa
 - Attempt practice aktif tetap tidak disentuh; histori tidak dihapus.
 - Production saat diperiksa tidak memiliki attempt active; patch ini perlindungan kompatibilitas untuk data lama.
 - Commit: edba3762498b950d7726d8191eab876034512d49. Menunggu Database Migration CI; tidak ada penerapan Production.
+
+
+## 24 Desember 2026 — bootstrap JWT pada private channel kart
+
+- Audit menemukan halaman Racing membuat private channel kart langsung tanpa menunggu sesi pemain, berbeda dari Lounge yang sudah menjalankan getSession + realtime.setAuth sebelum subscribe.
+- Halaman Racing kini mengambil sesi, mengatur JWT Realtime, baru subscribe ke kart_position; broadcast 4 Hz hanya berjalan setelah SUBSCRIBED.
+- Cleanup channel/timer dan guard effect tetap dipertahankan. Tidak ada write posisi ke PostgreSQL atau perubahan policy.
+- Commit: 22fb2fa0266c7024b067c150afe6bb336afcdd11. Menunggu Main CI dan arsip; E2E dua akun belum tersedia.
