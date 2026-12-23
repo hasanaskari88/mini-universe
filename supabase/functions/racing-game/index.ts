@@ -87,7 +87,6 @@ Deno.serve(async(req:Request)=>{
   const ownAttempt=(session.attempts||[]).find((entry:{playerId:string})=>entry.playerId===userData.user.id);
   if(!ownAttempt)return reply({error:"Attempt balapan belum tersedia. Muat ulang room."},500);
   await syncRoomRaceStatus(admin,roomId);
-  await notifyRoomChanged(admin,roomId);
   return reply({roomId,attemptId:ownAttempt.attemptId,gridPosition:ownAttempt.gridPosition,startedAt:session.startedAt,status:session.status,grade:room.grade,attemptType:"race",question:publicQuestion(ownAttempt.question as StoredQuestion,Number(ownAttempt.currentRound||1)),correctCount:Number(ownAttempt.correctCount||0),boost:Number(ownAttempt.boost||0)});
  }
  if(body.action==="start"){
