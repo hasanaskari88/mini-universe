@@ -329,3 +329,10 @@ Peringkat kualifikasi juga diturunkan dari hasil tersimpan dengan urutan benar t
 - Main CI #507 (TypeScript + production build) berjalan pada commit awal coalescing; Code Archive #127 SUCCESS. Pemeriksaan CI untuk commit guard terakhir masih perlu dikonfirmasi.
 - Dua log Unauthorized belum memiliki akar penyebab terbukti; tidak mengubah private policy atau menganggap isu auth selesai.
 - Browser test dua akun, reconnect, dan pengukuran setelah patch belum dilakukan. Tidak ada deploy Production.
+
+
+## Validasi akhir patch coalescing Lounge — 23 Desember 2026
+- Main CI #509 SUCCESS pada commit `106436a569f479c77df7d6736a1d3cdc3035bb6e`: TypeScript check dan production build selesai.
+- Code Archive #129 SUCCESS pada commit yang sama; arsip HTML kode terbaru berhasil dibuat.
+- CI #507 pada commit awal dibatalkan oleh workflow commit berikutnya; #509 adalah hasil validasi final yang relevan.
+- Tidak ada deploy Vercel Production. Uji browser dua akun, reconnect, dan diagnosis Unauthorized tetap menjadi gerbang berikutnya.
