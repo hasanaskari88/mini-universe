@@ -23,7 +23,8 @@ function roomView(room: RoomRow, members: MemberRow[], profiles: ProfileRow[], r
  const byId = new Map(profiles.map(p => [p.id,p]));
  const elapsed = (a: RaceAttemptRow) => a.elapsed_ms ?? (a.completed_at ? Math.max(0,Date.parse(a.completed_at)-Date.parse(a.created_at)) : Number.MAX_SAFE_INTEGER);
  const score = (a: RaceAttemptRow) => a.correct_count * 10 + Math.floor(a.boost / 10);
- const ranked = raceAttempts.filter(a=>a.status==="completed").sort((a,b)=>b.correct_count-a.correct_count||score(b)-score(a)||elapsed(a)-elapsed(b)||(a.grid_position||99)-(b.grid_position||99));
+ const displayName = (a: RaceAttemptRow) => byId.get(a.player_id)?.display_name || "Pemain";
+ const ranked = raceAttempts.filter(a=>a.status==="completed").sort((a,b)=>b.correct_count-a.correct_count||score(b)-score(a)||elapsed(a)-elapsed(b)||displayName(a).localeCompare(displayName(b),"id"));
  const rank = new Map(ranked.map((a,i)=>[a.player_id,i+1]));
  return {id:room.id,roomCode:room.room_code,hostPlayerId:room.host_player_id,grade:room.grade,maxPlayers:room.max_players,status:room.status,startedAt:room.started_at,createdAt:room.created_at,expiresAt:room.expires_at,
  raceResults:raceAttempts.map(a=>({playerId:a.player_id,displayName:byId.get(a.player_id)?.display_name||"Pemain",gridPosition:a.grid_position,status:a.status,rank:rank.get(a.player_id)??null,correctCount:a.correct_count,boost:a.boost,elapsedMs:a.elapsed_ms??(a.completed_at?Math.max(0,Date.parse(a.completed_at)-Date.parse(a.created_at)):null)})).sort((a,b)=>(a.rank??99)-(b.rank??99)||(a.gridPosition??99)-(b.gridPosition??99)),
