@@ -69,7 +69,7 @@ Deno.serve(async(req:Request)=>{
   if(!validId(classId))return reply({error:"Pilih kelas terlebih dahulu sebelum membuat akun."},400);
   const {data:room}=await admin.from("game_classes").select("id,name,school_name").eq("id",classId).maybeSingle();
   if(!room)return reply({error:"Kelas yang dipilih tidak ditemukan."},404);
-  const credentials:{username:string;displayName:string;password:string;className:string}[]=[],failed:{username:string;reason:string}[]=[],seen=new Set<string>();
+  const credentials:{username:string;displayName:string;password:string;className:string}[]=[],failed:{username:string;reason:string}[]=[],seen=new Set<string>(),usedPins=new Set<string>();
   for(const row of rows){
    const username=typeof row?.username==="string"?row.username.trim().toLowerCase():"",displayName=typeof row?.displayName==="string"?row.displayName.trim():"";
    if(!validCode(username)){failed.push({username:username||"(kosong)",reason:"Kode harus 3–20 karakter (huruf kecil, angka, garis bawah)."});continue}
@@ -77,7 +77,8 @@ Deno.serve(async(req:Request)=>{
    if(seen.has(username)){failed.push({username,reason:"Kode muncul lebih dari sekali pada daftar ini."});continue}seen.add(username);
    const customPin=typeof row?.pin==="string"?row.pin.trim():"";
    if(customPin&&!/^\d{6,8}$/.test(customPin)){failed.push({username,reason:"PIN khusus harus 6–8 angka."});continue}
-   if(customPin&&credentials.some((item)=>item.password===customPin)){failed.push({username,reason:"PIN khusus sudah dipakai pada daftar ini."});continue}
+   if(customPin&&usedPins.has(customPin)){failed.push({username,reason:"PIN khusus sudah dipakai pada daftar ini."});continue}
+   if(customPin)usedPins.add(customPin);
    const password=customPin||makePassword();
    const {data:created,error:createError}=await admin.auth.admin.createUser({email:username+"@players.grisan.invalid",password,email_confirm:true,user_metadata:{player_code:username}});
    if(createError||!created.user){failed.push({username,reason:createError?.message?.includes("already")?"Kode pemain sudah digunakan.":"Akun tidak berhasil dibuat."});continue}
@@ -93,6 +94,7 @@ Deno.serve(async(req:Request)=>{
   const {data:allPlayers,error:listError}=await admin.from("game_profiles").select("id,username,display_name,class:game_classes(name)").eq("role","player").order("username");
   if(listError)return reply({error:"Daftar pemain belum dapat dimuat."},500);
   const selected=requested?new Set(requested.map((row)=>typeof row?.username==="string"?row.username.trim().toLowerCase():"")):null;
+  if(requested&&selected!.size!==requested.length)return reply({error:"Kode pemain tidak boleh berulang."},400);
   const players=(allPlayers??[]).filter((player)=>!selected||selected.has(player.username));
   if(requested&&players.length!==selected!.size)return reply({error:"Ada kode pemain yang tidak ditemukan atau berulang."},400);
   if(!players.length)return reply({error:"Belum ada pemain untuk direset."},404);
