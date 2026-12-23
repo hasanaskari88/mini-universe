@@ -729,3 +729,12 @@ Yang masih menjadi gate rilis: migration 20261223010000–20261223040000 belum d
 - Sync CBT belum aktif: endpoint TKA masih branch feat/grisan-readonly-question-sync dan secret belum dikonfigurasi.
 - Game runtime belum memakai assignment paket; adapter server dan validator jawaban adalah tahap lanjutan.
 - Detail: ADMIN_FOUNDATION_AND_UNIVERSE_ROADMAP_2026-12-23.md.
+
+
+# STATUS TERKINI — 23 Desember 2026 (arah penyederhanaan)
+- Pengguna menegaskan game HTML untuk hobi/pembelajaran; tidak perlu anti-cheat kompleks. Game berjalan lokal dan mengirim ringkasan hasil akhir, bukan aktivitas per frame.
+- Multiplayer game HTML diutamakan bila dapat memakai room/lounge dan realtime yang sudah tersedia tanpa menambah tabel, layanan, atau Edge Function. Versi solo tetap tersedia bila multiplayer memerlukan kompleksitas berlebihan.
+- `main` adalah satu-satunya jalur kerja. Branch fitur/audit baru tidak dibuat untuk pekerjaan rutin. Assistant mengakui branch `feat/grisan-readonly-question-sync` pada repository rekanan dibuat oleh automation pada pekerjaan sebelumnya, bukan oleh pengguna; branch itu bukan jalur kerja aktif.
+- Login satu kali CBT → Grisan menjadi arah. Jangan menyalin password. Periksa opsi tiket/sesi sementara yang diterbitkan CBT; sampai integrasi didukung dan diuji, login Grisan tetap fallback sementara. SSO belum aktif.
+- Fokus terdekat: alur game HTML, satu game multiplayer ringan, rekap hasil akhir, lalu SSO sederhana. Bank soal sinkron dan panel lanjutan tidak boleh menggeser fokus utama.
+- Lihat ADR-028–030 pada [Keputusan](DECISIONS.md), [Roadmap](ROADMAP.md), dan [Changelog](CHANGELOG.md).
