@@ -1,3 +1,11 @@
+## 24 Desember 2026 — audit ketergantungan bank soal CBT
+- Menelusuri migration cache privat, assignment per game, aksi admin question-sync, dan pemanggilan runtime Grisan Circuit.
+- Memeriksa recursive tree branch main hasanaskari88/tka-platform; endpoint GET /api/integrations/grisan/questions yang dirujuk Grisan belum ditemukan.
+- Karena koneksi repo rekanan read-only, tidak mengubah repo tersebut. Tidak menebak format payload atau menggunakan service-role key lintas proyek.
+- Keputusan: generator soal Grisan tetap fallback; assignment belum aktif sampai endpoint read-only resmi/kontrak snapshot tersedia.
+- Tidak ada perubahan migration, Production DB, Edge Function deploy, Vercel Production, atau Preview.
+- Detail: [Audit Terpadu Alur Pendukung](UNIVERSE_SUPPORT_FLOW_AUDIT_2026-12-24.md).
+
 ## 24 Desember 2026 — perbaikan paginasi profil dan kelas
 - Audit terpadu menemukan query profil/kelas belum dipaginasi pada admin activity, daftar pemain, reset PIN massal, dan leaderboard.
 - Menyamakan semua jalur tersebut memakai halaman 1.000 baris dengan urutan stabil dan ID sebagai tie-break; tanpa migration atau tabel baru.
