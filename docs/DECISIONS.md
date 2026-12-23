@@ -172,3 +172,17 @@ Status: Arah arsitektur disetujui untuk implementasi bertahap, 23 Desember 2026.
 - Posisi kart hanya melalui transport realtime terbatas, tidak ditulis per frame ke Postgres. Layanan eksternal hanya dipertimbangkan setelah uji beban/latency.
 - Tetap satu scene Three.js, satu `racing-game`, satu `racing_attempts`, satu `racing_rooms`, dan satu `racing_room_players`.
 Detail dan status Production: [ROOM_ARCHITECTURE_RECONCILIATION_2026-12-23.md](ROOM_ARCHITECTURE_RECONCILIATION_2026-12-23.md). Dokumen ini menggantikan asumsi implementasi parsial yang hanya mewajibkan qualification.
+
+
+## ADR-025 — Satu starting-grid contract dan satu race session atomik
+**Status:** Disetujui dan diimplementasikan pada source branch audit, 23 Desember 2026; belum dirilis.
+
+**Keputusan:** Host memilih salah satu mode grid: `qualification`, `solo_best`, atau `random`. Mode disimpan pada `racing_rooms.grid_mode`. Qualification memakai satu attempt room; solo-best memakai attempt practice selesai terbaik sesuai kelas dan slot undian untuk pemain tanpa hasil; random diacak server sekali. Perubahan mode sebelum start me-reset semua ready.
+
+Start dilakukan melalui satu RPC transaksi: validasi host/minimum 2/semua ready/attempt aktif, hitung grid server-side, buat semua attempt `race` pada `racing_attempts`, simpan grid position, dan jadwalkan countdown melalui `racing_rooms.started_at`. Tidak ada tabel hasil/kualifikasi paralel. Qualification tidak memberi poin tambahan; practice dan race tetap melalui reward ledger yang sama.
+
+**Realtime:** Roster/status/chat tetap private Broadcast event → snapshot server. Posisi kart dikirim lewat private Broadcast terbatas sekitar 4 Hz dan hanya untuk rendering; tidak ditulis ke PostgreSQL. Jika pengukuran membuktikan batas Supabase Realtime tidak memadai, evaluasi transport khusus setelah uji 2 dan 15 peserta.
+
+**Alasan:** Menjaga alur Login → Lounge → grid → countdown → Grisan Circuit → hasil, menghindari sistem attempt/score/timer paralel, serta mengurangi beban database.
+
+**Konsekuensi:** Migration, Edge Functions, UI, dan scene harus dirilis bersama. Source branch audit belum diuji browser/multi-akun dan Production tidak berubah. Detail implementasi: [ROOM_MULTIPLAYER_IMPLEMENTATION_2026-12-23](ROOM_MULTIPLAYER_IMPLEMENTATION_2026-12-23.md).
