@@ -1,5 +1,13 @@
 # Catatan Perubahan
 
+## 23 Desember 2026 — Lounge lebih ringkas dan ramah touchscreen
+- Daftar pemain room dan chat dipindahkan ke dropdown agar area dunia 3D lebih lapang; chat tertutup secara default dan jumlah pesan terlihat pada pemicunya.
+- Tombol gerak avatar kini mendukung sentuh tahan untuk berjalan terus, dengan pelepasan aman saat pointer diangkat/dibatalkan; keyboard desktop tetap memakai kontrol yang sama.
+- Tombol sentuh diperbesar, memakai `touch-action: none`, dan memperhitungkan safe-area layar ponsel.
+- Tidak mengubah alur room, chat server, Realtime, database, Edge Functions, atau gameplay balapan.
+- CI dan inspeksi browser ponsel masih menunggu; belum ada klaim uji runtime lulus.
+
+
 ## 23 Desember 2026 — collision fair, BOOST terlihat, dan room exit diperbaiki
 - Rival AI kini hanya memberi efek senggolan visual; tidak mengurangi pelindung pemain. Rintangan lintasan masih mengurangi pelindung, tetapi pelindung habis tidak lagi mengakhiri attempt.
 - BOOST lima detik kini menambah speed dari baseline 18 menjadi 28 unit/detik dan menampilkan api knalpot, underglow, speed streaks, serta zoom FOV kamera.
