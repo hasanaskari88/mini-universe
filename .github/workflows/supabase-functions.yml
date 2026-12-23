@@ -1,0 +1,34 @@
+name: Supabase Functions CI
+
+on:
+  push:
+    branches:
+      - main
+      - audit/comprehensive-2026-12-22
+    paths:
+      - "supabase/functions/**"
+      - ".github/workflows/supabase-functions.yml"
+  pull_request:
+    paths:
+      - "supabase/functions/**"
+      - ".github/workflows/supabase-functions.yml"
+
+jobs:
+  deno-check:
+    name: Check Supabase Edge Functions
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Deno
+        uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - name: Type-check admin player management
+        run: deno check supabase/functions/admin-player-management/index.ts
+      - name: Type-check racing lobby
+        run: deno check supabase/functions/racing-lobby/index.ts
+      - name: Type-check racing game
+        run: deno check supabase/functions/racing-game/index.ts
+      - name: Type-check leaderboard
+        run: deno check supabase/functions/leaderboard/index.ts
