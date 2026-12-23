@@ -15,6 +15,7 @@ export default function RacingPage() {
   const audio = useRaceAudio();
   const [grade, setGrade] = useState(3);
   const [roomId, setRoomId] = useState("");
+  const [raceMode, setRaceMode] = useState(false);
   const [question, setQuestion] = useState<Question | null>(null);
   const [attemptId, setAttemptId] = useState("");
   const [correct, setCorrect] = useState(0);
@@ -49,6 +50,7 @@ export default function RacingPage() {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     setRoomId(params.get("roomId") || "");
+    setRaceMode(params.get("mode") === "race");
     const roomGrade = Number(params.get("grade"));
     if ([3, 4, 5, 6].includes(roomGrade)) setGrade(roomGrade);
   }, []);
@@ -62,10 +64,15 @@ export default function RacingPage() {
     const activeRoomId = params.get("roomId") || "";
     const roomGrade = Number(params.get("grade"));
     const activeGrade = activeRoomId && [3, 4, 5, 6].includes(roomGrade) ? roomGrade : grade;
-    const { data, error: invokeError } = await supabase.functions.invoke("racing-game", { body: { action: "start", grade: activeGrade, ...(activeRoomId ? { roomId: activeRoomId } : {}) } });
+    const officialRoomRace = params.get("mode") === "race" && Boolean(activeRoomId);
+    const { data, error: invokeError } = await supabase.functions.invoke("racing-game", { body: officialRoomRace ? { action: "start_room", roomId: activeRoomId } : { action: "start", grade: activeGrade, ...(activeRoomId ? { roomId: activeRoomId } : {}) } });
     if (invokeError || !data?.attemptId || !data?.question) {
       setError(data?.error || invokeError?.message || "Belum dapat memulai balapan.");
       setLoading(false); return;
+    }
+    if (officialRoomRace && data.startedAt) {
+      const waitMs = Math.max(0, Math.min(10000, Date.parse(data.startedAt) - Date.now()));
+      if (waitMs > 0) await new Promise(resolve => window.setTimeout(resolve, waitMs));
     }
     setAttemptId(data.attemptId); setQuestion(data.question as Question);
     setCorrect(0); setBoost(0); setBoostMs(0); setBoostUsed(false); setAnswered(null); setFeedback(""); setPendingQuestion(null);
@@ -73,6 +80,10 @@ export default function RacingPage() {
     setLane(1); livesRef.current = 3; setLives(3); setCoins(0); setDistanceScore(0); setGameOver(false);
     setQuizOpen(false); setPaused(false); setStarted(true); audio.play("start"); failedRef.current = false; setLoading(false);
   }, [audio, grade, supabase]);
+
+  useEffect(() => {
+    if (raceMode && roomId) void startRace();
+  }, [raceMode, roomId, startRace]);
 
   useEffect(() => {
     const down = (event: KeyboardEvent) => {
@@ -184,9 +195,9 @@ export default function RacingPage() {
       </header>
       <section className="racing-wrap buto-wrap">
         <div className="racing-title">
-          <span className="eyebrow">🏁 GRISAN CIRCUIT · {roomId ? "KUALIFIKASI ROOM" : "MATH RACE"}</span>
+          <span className="eyebrow">🏁 GRISAN CIRCUIT · {raceMode ? "BALAPAN ROOM" : roomId ? "KUALIFIKASI ROOM" : "MATH RACE"}</span>
           <h1>GRISAN <span>CIRCUIT</span></h1>
-          <p>{roomId ? "Selesaikan satu kali kualifikasi untuk menentukan posisi awal balapan room." : "Balapan, hindari rintangan, kumpulkan koin, dan jawab soal untuk mengisi BOOST!"}</p>
+          <p>{raceMode ? "Balapan bersama teman! Semua pemain memulai dari countdown yang sama." : roomId ? "Selesaikan satu kali kualifikasi untuk menentukan posisi awal balapan room." : "Balapan, hindari rintangan, kumpulkan koin, dan jawab soal untuk mengisi BOOST!"}</p>
         </div>
         <div className="buto-scene-touch"
           onTouchStart={event => { touchStart.current = event.touches[0].clientX; touchStartY.current = event.touches[0].clientY; }}
@@ -226,7 +237,7 @@ export default function RacingPage() {
         <section className="race-question-card buto-question-card">
           {loading ? <div className="race-finish-panel"><span className="finish-trophy">🏁</span><h2>Menyiapkan balapan…</h2><p>Menyiapkan lintasan dan soal.</p></div>
           : authRequired ? <div className="race-finish-panel"><span className="finish-trophy">🔐</span><h2>Masuk untuk bermain</h2><p>Hasil permainan akan disimpan pada akunmu.</p><Link className="race-primary" href="/login">Masuk ke akun pemain →</Link></div>
-          : !started ? <div className="race-finish-panel buto-start-panel"><span className="finish-trophy">🏎️</span><h2>{roomId ? "Siap kualifikasi?" : "Siap balapan?"}</h2><p>{roomId ? "Satu kesempatan untuk mencatat hasil kualifikasi room." : "Pilih kelas untuk memulai Grisan Circuit."}</p>
+          : !started ? <div className="race-finish-panel buto-start-panel"><span className="finish-trophy">🏎️</span><h2>{raceMode ? "Menyiapkan balapan bersama..." : roomId ? "Siap kualifikasi?" : "Siap balapan?"}</h2><p>{raceMode ? "Menghubungkan pemain dan menyelaraskan countdown." : roomId ? "Satu kesempatan untuk mencatat hasil kualifikasi room." : "Pilih kelas untuk memulai Grisan Circuit."}</p>
               {!roomId ? <div className="grade-picker" role="group" aria-label="Pilih kelas">{[3, 4, 5, 6].map(value => <button key={value} className={grade === value ? "selected" : ""} onClick={() => setGrade(value)}>Kelas {value}</button>)}</div> : <div className="grade-hint">Kelas room: {grade}</div>}
               <div className="grade-hint">{"Perkalian & pembagian dasar · angka 1–10 · hasil maksimal 100"}</div>
               <button className="race-primary" onClick={() => void startRace()}>{roomId ? "MULAI KUALIFIKASI →" : "MULAI BALAPAN →"}</button>{error ? <p role="alert" className="race-instruction">{error}</p> : null}</div>
