@@ -12,6 +12,11 @@ Alur aktif Grisan Universe: **Login → Lounge/Room → semua pemain SIAP → ho
 
 **Pekerjaan aktif berikutnya:** audit penyelesaian attempt → poin/ledger → leaderboard → riwayat/admin; lanjut audit leave/host transfer/reconnect dari source dan migration. Jangan menambah fitur atau memperluas scope sebelum jalur inti rapi.
 
+### Penyelarasan klasemen source — 24 Desember 2026
+- Leaderboard racing mengecualikan attempt qualification lama dan hanya memakai practice/race.
+- Hasil room dan leaderboard global memakai urutan tie-break sama: benar → skor/BOOST → waktu server. Countdown tidak dihitung ke waktu race room karena memakai `elapsed_ms`.
+- SQL reward legacy qualification tetap tidak memberi poin retroaktif; histori tetap tersedia.
+
 ### Baseline Production — pemeriksaan baca-saja 24 Desember 2026
 - Supabase Production `zkafqrtlobkelyaprncx`: 26 migration tercatat.
 - Edge Functions ACTIVE, `verify_jwt=true`: `racing-lobby v6`, `racing-game v12`, `leaderboard v8`, `admin-player-management v9`.
