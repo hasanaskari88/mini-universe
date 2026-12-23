@@ -141,3 +141,19 @@ Tidak ada checklist browser/multi-akun/kapasitas yang boleh dinyatakan lulus han
 - [ ] Uji refresh, empty state, mobile overflow tabel, dan room aktif.
 - [ ] Verifikasi Production setelah commit terbaru berhasil deploy.
 - Catatan: tidak ada E2E browser atau pengujian dua akun yang dinyatakan lulus pada batch ini hanya berdasarkan CI.
+
+
+## Validasi batch bank soal dan pengaturan game — 23 Desember 2026
+- [x] Database Migration CI #11 SUCCESS (cache soal).
+- [x] Database Migration CI #13 SUCCESS (assignment game-paket).
+- [x] Production schema: RLS aktif pada empat tabel bank soal/assignment; privilege aplikasi hanya service_role.
+- [x] Supabase Functions CI #35, #36, #37 SUCCESS.
+- [x] admin-player-management v9 ACTIVE dan leaderboard v8 ACTIVE, verify_jwt=true.
+- [x] Main CI #506 SUCCESS setelah null guard diperbaiki.
+- [x] Code Archive #98 SUCCESS.
+- [x] Vercel Production dpl_DL9tKZNg8pxhS5hBRmye57YHPVuH READY; build mencantumkan route /admin/activity dan /admin/questions.
+- [ ] Uji login admin dan gunakan tombol refresh/sinkron/pilih paket setelah endpoint + secret tersedia.
+- [ ] Uji akses non-admin pada route admin.
+- [ ] Uji leaderboard Universe/sekolah/kelas dengan akun nyata.
+- [ ] Uji soal dan validasi server pada setiap game; mapping paket belum berarti runtime game sudah memakai bank cache.
+- [ ] Uji visual desktop/HP dan E2E dua akun.
