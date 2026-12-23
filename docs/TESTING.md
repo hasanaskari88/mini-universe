@@ -8,8 +8,9 @@
 - [ ] CI baru untuk commit scoring/leaderboard/tie-break dan arsip sesudah patch harus diperiksa; jangan mengasumsikan sukses sebelum run muncul.
 - [x] Review source memastikan hasil room dan leaderboard global memakai urutan tie-break sama, dengan elapsed_ms server.
 - [x] Review trigger Production memastikan start room sudah mengirim room_changed; broadcast manual duplikat dihapus dari source.
-- [ ] Database Migration CI baru untuk perubahan cleanup qualification yatim harus lulus.
-- [ ] Main CI untuk bootstrap JWT channel kart; E2E dua akun harus memeriksa kart remote muncul dan bergerak.
+- [x] Database Migration CI #16 SUCCESS untuk patch cleanup qualification yatim.
+- [x] Main CI #523 SUCCESS untuk bootstrap JWT channel kart.
+- [ ] E2E dua akun harus memeriksa kart remote muncul dan bergerak.
 - [x] Pemeriksaan read-only Production: 26 migration; Edge Functions `racing-lobby v6`, `racing-game v12`, `leaderboard v8`, `admin-player-management v9` ACTIVE/JWT true.
 - [x] Pemeriksaan definisi RPC Production menunjukkan start room masih memakai qualification/solo-best; source migration penyatuan room belum diterapkan ke live.
 - [ ] Sebelum rilis, validasi parity satu paket: clean migration reset, Deno check, TypeScript/build, review RPC + Edge Functions + UI source. Jangan deploy hanya sebagian.
