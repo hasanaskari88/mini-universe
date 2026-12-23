@@ -145,3 +145,16 @@ Keputusan:
 - Rate limit saat ini hanya best-effort per instance Edge Function; bukan jaminan global atau moderasi konten.
 Alasan: Mencegah state palsu, kondisi race pada host/leave, roster yang tidak konsisten, dan pengiriman identitas chat yang dapat dipalsukan oleh browser.
 Batas: Pastikan Realtime Allow public access nonaktif dan lakukan uji dua akun. Belum ada countdown/race session, sinkronisasi kart, atau physics authoritative.
+
+
+## ADR-023 — Mode starting grid opsional dan pembaruan room event-driven
+Status: Disetujui sebagai arah implementasi, 23 Desember 2026.
+Keputusan:
+- Room mendukung tiga mode: kualifikasi room, hasil solo/practice terbaik yang sudah selesai, atau starting grid acak.
+- Mode hasil solo menggunakan attempt practice selesai milik pemain sendiri; pemain tanpa hasil valid masuk undian server sebagai fallback.
+- Mode acak dan semua tie-break disusun server-side; posisi grid race disimpan pada `racing_attempts.grid_position`.
+- Roster memakai private Supabase Realtime Broadcast sebagai sinyal perubahan dan snapshot Edge Function sebagai sumber kebenaran; tersedia refresh manual saat perlu.
+- Tidak menambahkan polling berkala/agresif, posisi kart per frame ke PostgreSQL, tabel hasil paralel, atau layanan realtime eksternal pada tahap ini.
+- Countdown memakai `racing_rooms.started_at`; attempt dan hasil tetap di `racing_attempts`.
+Alasan: Memberi fleksibilitas kepada pemain, menghindari kualifikasi berulang, dan menekan beban database tanpa menambah kompleksitas operasional.
+Batas: Keputusan ini belum diimplementasikan. Layanan realtime terpisah hanya dievaluasi bila pengukuran membuktikan Supabase Realtime tidak cukup. Lihat [Keputusan Starting Grid dan Realtime Room](ROOM_STARTING_GRID_AND_REALTIME_DECISIONS_2026-12-23.md).
