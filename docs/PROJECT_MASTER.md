@@ -1,21 +1,33 @@
-# STATUS TERKINI — 22 Desember 2026
+# STATUS TERKINI — 23 Desember 2026
 
-Repository: `heins14/grisan-universe`, branch `main`, HEAD `36592a335135d8dcae382746b742462a40433f17`.
+Repository: `heins14/grisan-universe`. Main baseline yang dijaga tetap `a883cd6be100938ccd6450005dc7a308eb6add11`. Implementasi multiplayer terbaru berada di branch `audit/comprehensive-2026-12-22`; jangan samakan source audit dengan Production.
 
-### Avatar Studio
-- Editor visual menggunakan kartu pilihan dan swatch warna; gaya karakter maskulin/feminin, 7 model rambut, 4 model pakaian, 10 aksesori.
-- Preview dan Lounge menggunakan builder bersama `app/components/avatar-model.ts`.
-- Migration `20261222114054_expand_avatar_studio_options` sudah diterapkan pada Supabase. Verifikasi: 3 profil lengkap, 0 tidak lengkap.
-- GitHub Actions #354 SUCCESS pada commit `c27d037` (TypeScript + production build).
-- Vercel Production `dpl_6WMt6pan4yKJYd2spT6MjndacZLF` READY dengan source SHA yang sama.
-- Browser save/reload, dua akun, aksesori lintas sudut, desktop/ponsel belum diuji; jangan tandai avatar selesai sampai checklist lulus.
+### Grisan Circuit room race
+- Source branch audit memiliki mode grid qualification, solo-best, dan random.
+- Host dapat mengubah mode sebelum start; status ready semua pemain direset secara atomik.
+- Start room memvalidasi minimal 2 pemain, semua siap, host, mode, dan attempt aktif; server menghitung grid dan membuat attempt race semua peserta dalam satu transaksi.
+- Countdown memakai `racing_rooms.started_at`; satu `racing_attempts` menyimpan practice/qualification/race.
+- Qualification tidak memberi poin tambahan. Practice dan race tetap menggunakan ledger poin yang sama.
+- Kart remote dirender pada satu Three.js scene dan disinkronkan lewat private Realtime Broadcast sekitar 4 Hz; posisi tidak ditulis ke PostgreSQL.
+- Cleanup expired room tidak lagi berjalan pada operasi baca/ready.
 
-### Batas produk dan fokus
-- Alur utama tetap Login → Lounge/room → Grisan Circuit solo dengan AI rival → lima soal → BOOST → finish/hasil → leaderboard.
-- Tidak ada multiplayer kart; integrasi CBT belum aktif.
-- Fokus aktif: audit terpadu seluruh kode dan pengalaman avatar/racing/HUD sebelum patch implementasi; jangan menambah fitur baru.
-- Temuan langsung: avatar masih dominan bentuk kapsul/bola dan rambut kerucut; editor belum bertab; outfit belum utuh; jarak gerbang-rintangan terlalu dekat; nyawa hanya menjadi batas game over; HUD SKOR berbeda dari poin akun server.
-- Rincian: [Audit Terpadu](PRODUCT_AUDIT_2026-12-22.md), [Avatar Studio](AVATAR_STUDIO_2026-12-22.md), [Audit Kode](CODE_AUDIT_2026-12-22.md), [Testing](TESTING.md).
+### Verifikasi dan rilis
+- Supabase Functions CI #20 SUCCESS (Deno type-check).
+- Mini Universe CI #424 masih berjalan saat ringkasan ini disusun.
+- Migration source belum diuji pada database non-production atau diterapkan ke Production.
+- Belum ada uji browser, dua akun/perangkat, 15 peserta, atau pengukuran Realtime.
+- Tidak ada deploy Edge Functions/Supabase/Vercel Production. `main` tetap tidak berubah.
+- Hasil akhir room/leaderboard bersama dan pemulihan penuh posisi lintasan saat reconnect masih perlu diselesaikan.
+
+### Fokus berikutnya
+1. Tunggu Mini Universe CI #424 dan perbaiki jika gagal.
+2. Review SQL migration dan uji pada database non-production.
+3. Uji solo regression dan dua akun untuk ketiga mode, countdown, reconnect, answer/fail, dan active practice conflict.
+4. Selesaikan UI hasil akhir room; kemudian uji 15 peserta dan ukur Realtime.
+5. Rilis hanya setelah source, migration, Edge Functions, dan Vercel dikoordinasikan.
+
+Detail: [Implementasi Multiplayer](ROOM_MULTIPLAYER_IMPLEMENTATION_2026-12-23.md) · [Rekonsiliasi Arsitektur](ROOM_ARCHITECTURE_RECONCILIATION_2026-12-23.md) · [Roadmap](ROADMAP.md) · [Known Issues](KNOWN_ISSUES.md).
+
 
 ---
 
