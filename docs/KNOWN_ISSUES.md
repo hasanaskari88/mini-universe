@@ -9,6 +9,7 @@ Diperbarui: 23 Desember 2026.
 - Main CI #462 SUCCESS; Database Migration CI #5 SUCCESS; Code Archive #12 SUCCESS. Vercel tidak di-deploy ulang karena perubahan terakhir hanya dokumentasi.
 - Implementasi multiplayer race sudah ada di source dan Production, tetapi **belum lulus uji browser dua pemain**. Jangan menyebut multiplayer tervalidasi sebelum uji create/join/ready, tiga mode grid, countdown, jawaban/BOOST, finish, leave dan reconnect.
 - Fokus masalah saat ini adalah validasi fungsional dan regresi solo; bukan lagi migration pending atau deployment Edge Functions.
+- Gangguan sementara saat mengambil snapshot room kini mempertahankan data room terakhir dan menampilkan pesan; tidak lagi mengosongkan room lokal. Patch source ini tetap perlu lolos CI dan uji browser.
 - [x] Source room/grid telah dirilis ke Supabase Production.
 - [ ] Browser E2E dua pemain dan regresi solo desktop/ponsel.
 - [ ] Uji kapasitas bertahap 5/10/15 pemain setelah dua pemain stabil.

@@ -22,6 +22,7 @@ Grisan Universe adalah dunia permainan edukatif 3D yang game-first, bukan dashbo
 - Kart remote memakai private Realtime Broadcast sekitar 4 Hz; posisi tidak ditulis ke PostgreSQL per frame.
 - Qualification tidak memberi reward poin; practice dan race tetap memakai ledger poin yang sama.
 - Solo Grisan Circuit: lima soal server, BOOST, pause/finish, AI, audio sintetis, dan reward ledger sudah ada pada source.
+- Gangguan sementara saat mengambil snapshot room kini mempertahankan data room terakhir dan menampilkan pesan; tidak lagi mengosongkan room lokal.
 
 ### Gerbang validasi yang masih terbuka
 - **Belum ada klaim lulus untuk uji end-to-end dua pemain** menggunakan dua sesi login/perangkat: room create/join/ready, ketiga mode grid, countdown, kart remote, lima soal/BOOST, finish/standings, leave dan reconnect.

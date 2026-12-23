@@ -1,5 +1,10 @@
 # Catatan Perubahan
 
+## 23 Desember 2026 — menjaga snapshot room saat koneksi terputus
+- Memperbaiki `refreshRoom`: kegagalan request sementara tidak lagi menghapus room dari state; snapshot terakhir dipertahankan dan pesan gangguan ditampilkan.
+- Tidak mengubah kontrak Edge Function, database, alur join/ready/start, atau biaya layanan.
+- Menunggu Main CI dan uji browser untuk verifikasi perilaku runtime.
+
 ## 23 Desember 2026 — sinkronisasi Production dan pembaruan status arsip
 - Empat migration room/grid diterapkan atomik ke Supabase Production; migration history menjadi 22/22 dengan timestamp asli.
 - Edge Functions Production aktif: admin-player-management v6, leaderboard v7, racing-game v11, racing-lobby v5; JWT verification tetap aktif.

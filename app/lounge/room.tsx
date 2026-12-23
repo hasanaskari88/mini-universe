@@ -43,9 +43,15 @@ export default function LoungeRoom() {
     catch (error) { setRoomError(error instanceof Error ? error.message : "Daftar room belum dapat dimuat."); }
   }, [lobbyAction]);
   const refreshRoom = useCallback(async (roomId: string) => {
-    try { const data = await lobbyAction("get", { roomId }); setRoom(data.room || null); }
-    catch { setRoom(null); await refreshRooms(); }
-  }, [lobbyAction, refreshRooms]);
+    try {
+      const data = await lobbyAction("get", { roomId });
+      setRoom(data.room || null);
+      setRoomError("");
+    } catch {
+      // Keep the last confirmed room snapshot during transient network/function errors.
+      setRoomError("Koneksi room sementara terganggu. Data terakhir tetap ditampilkan; coba segarkan kembali.");
+    }
+  }, [lobbyAction]);
 
   useEffect(() => {
     let alive = true;
