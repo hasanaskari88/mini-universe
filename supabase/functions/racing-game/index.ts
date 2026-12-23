@@ -17,7 +17,7 @@ function makeQuestion(grade:number):StoredQuestion{
  return {prompt,answer,choices:shuffled([...candidates]),hint,grade};
 }
 function publicQuestion(q:StoredQuestion,round:number){return {prompt:q.prompt,choices:q.choices,round,total:TOTAL};}
-async function notifyRoomChanged(admin: ReturnType<typeof createClient>, roomId: string | null | undefined) {
+async function notifyRoomChanged(admin: any, roomId: string | null | undefined) {
  if(!roomId)return;
  const channel=admin.channel("racing-room:"+roomId,{config:{private:true,broadcast:{self:false}}});
  try { await channel.send({type:"broadcast",event:"room_changed",payload:{roomId}}); }
