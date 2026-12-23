@@ -64,7 +64,7 @@ export default function ThreeRacingScene({
     const material = (color: string, roughness = .78) => new THREE.MeshStandardMaterial({ color, roughness });
     const grass = material("#64c879"), asphalt = material("#343e55"), line = material("#f7e8b1");
     const green = material("#45b86b"), yellow = material("#ffd34e"), red = material("#f16c65");
-    // Three wide racing lanes; 15-player grid is arranged as five rows of three.
+    // Wider three-lane solo circuit. The 15-player room grid is planned, not rendered in this scene yet.
     const laneX = (index: number) => (index - 1) * 5.5;
     const blue = material("#3c9ee8"), dark = material("#26364b"), tire = material("#202a35");
     const ground = new THREE.Mesh(new THREE.PlaneGeometry(180, 1200), grass);
@@ -149,7 +149,7 @@ export default function ThreeRacingScene({
         trunk.position.y = .35; tree.add(trunk);
         const crown = new THREE.Mesh(new THREE.DodecahedronGeometry(1.05, 0), material(i % 2 ? "#269b58" : "#43b96a"));
         crown.position.y = 1.65; tree.add(crown);
-        tree.position.set(side * (9 + (i % 3)), -.3, -i * 12 - 8); scene.add(tree); scenery.push(tree);
+        tree.position.set(side * (12 + (i % 3)), -.3, -i * 12 - 8); scene.add(tree); scenery.push(tree);
       }
     }
 
