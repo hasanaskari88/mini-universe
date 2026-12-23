@@ -3,7 +3,8 @@
 ## 23 Desember 2026 — menjaga snapshot room saat koneksi terputus
 - Memperbaiki `refreshRoom`: kegagalan request sementara tidak lagi menghapus room dari state; snapshot terakhir dipertahankan dan pesan gangguan ditampilkan.
 - Tidak mengubah kontrak Edge Function, database, alur join/ready/start, atau biaya layanan.
-- Menunggu Main CI dan uji browser untuk verifikasi perilaku runtime.
+- Main CI #463 SUCCESS (TypeScript check + production build): https://github.com/heins14/grisan-universe/actions/runs/51273841533.
+- Uji browser runtime dan dua akun masih pending; tidak mengklaim perilaku realtime lulus hanya dari CI.
 
 ## 23 Desember 2026 — sinkronisasi Production dan pembaruan status arsip
 - Empat migration room/grid diterapkan atomik ke Supabase Production; migration history menjadi 22/22 dengan timestamp asli.

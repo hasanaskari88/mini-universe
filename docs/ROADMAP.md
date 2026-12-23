@@ -10,7 +10,7 @@ Bagian ini adalah acuan status saat ini. Checklist di bawah yang berasal dari ta
 - [x] Kapasitas room Production 2–15; data room/attempt lama dipertahankan.
 - [x] Main CI #462, Database Migration CI #5 dan Code Archive #12 SUCCESS.
 - [ ] Uji regresi solo di browser desktop/ponsel.
-- [x] Perbaikan defensif refresh room: snapshot terakhir tidak dibuang saat request sementara gagal (menunggu CI/browser regression).
+- [x] Perbaikan defensif refresh room: snapshot terakhir tidak dibuang saat request sementara gagal; Main CI #463 SUCCESS. [ ] Browser regression dua akun masih pending.
 - [ ] Uji end-to-end dua pemain pada tiga mode, countdown, lima soal/BOOST, finish, leave dan reconnect.
 - [ ] Setelah dua pemain stabil: uji bertahap 5 → 10 → 15 pemain dan ukur Realtime/latency.
 - [ ] Integrasi CBT read-only tetap backlog terpisah; jangan mengubah CBT atau membebani database sumber.

@@ -11,7 +11,7 @@ Grisan Universe adalah dunia permainan edukatif 3D yang game-first, bukan dashbo
 - Empat migration room/grid yang sebelumnya pending sudah diterapkan atomik dengan timestamp asli: kapasitas room 2–15, konteks attempt, elapsed time, grid mode dan atomic start.
 - Edge Functions Production aktif dengan JWT verification: `admin-player-management` v6, `leaderboard` v7, `racing-game` v11, `racing-lobby` v5.
 - Schema/RPC diverifikasi; `racing_rooms.max_players` memiliki constraint 2–15. Room lama `DAP5R5` dan seluruh 15 attempt lama tetap dipertahankan.
-- Main CI #462 SUCCESS: [run](https://github.com/heins14/grisan-universe/actions/runs/51271786923). Database Migration CI #5 SUCCESS pada commit integrasi: [run](https://github.com/heins14/grisan-universe/actions/runs/51271486122).
+- Main CI #463 SUCCESS setelah patch refresh room: [run](https://github.com/heins14/grisan-universe/actions/runs/51273841533). Main CI #462 sebelumnya juga SUCCESS. Database Migration CI #5 SUCCESS pada commit integrasi: [run](https://github.com/heins14/grisan-universe/actions/runs/51271486122).
 - Code Archive #12 SUCCESS dari commit `6161845c89e3cd157d6b214f0666187786d7278a`; artefak tersedia sampai 23 Maret 2027: [run dan artefak](https://github.com/heins14/grisan-universe/actions/runs/51271792284).
 - Vercel Production tetap pada deployment READY sebelumnya; tidak ada deploy baru untuk perubahan dokumentasi. `vercel.json` mempertahankan Git deployment `main: false`; jangan membuat preview deployment.
 - Detail sinkronisasi dan data lama: [PRODUCTION_SYNC](PRODUCTION_SYNC_2026-12-23.md).

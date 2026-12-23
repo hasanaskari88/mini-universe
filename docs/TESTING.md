@@ -26,6 +26,8 @@ Diperbarui: 23 Desember 2026.
 - [x] Kesalahan delimiter PL/pgSQL `leave_racing_room` diperbaiki sebelum migration CI sukses.
 - [x] Supabase Functions CI #29: Deno type-check seluruh Edge Functions berhasil setelah perubahan server room. Catatan: ini pemeriksaan tipe, bukan uji runtime Edge Function.
 - [ ] Browser E2E dan dua akun nyata belum dijalankan.
+- [x] Patch refresh room `5503dc5` lolos TypeScript check dan production build pada Main CI #463: [run](https://github.com/heins14/grisan-universe/actions/runs/51273841533).
+- [x] Pemeriksaan SQL read-only Production: RLS aktif pada `racing_rooms`, `racing_room_players`, `racing_attempts`, dan `game_profiles`; kebijakan SELECT `realtime.messages` hanya untuk role authenticated yang menjadi anggota room dengan topic `racing-room:<room_id>`; publication Realtime tidak membuka semua tabel (`puballtables=false`). Ini pemeriksaan konfigurasi, bukan pengganti uji dua akun.
 - [ ] Uji 15 pemain dan pengukuran Realtime belum dijalankan.
 - Catatan: migration CI memvalidasi instalasi bersih, bukan upgrade otomatis dari schema Production. Tidak ada perubahan Production.
 

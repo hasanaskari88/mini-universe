@@ -13,6 +13,14 @@
 - Verifikasi schema lulus: `racing_rooms.max_players` memiliki constraint 2–15; `grid_mode` tersedia; `racing_attempts` memiliki `room_id`, `attempt_type`, `grid_position`, dan `elapsed_ms`.
 - RPC `create_racing_room`, `set_racing_room_grid_mode`, `start_racing_room`, `complete_racing_attempt`, `fail_racing_attempt`, dan `leave_racing_room` terdeteksi dengan signature yang diharapkan.
 
+## Pemeriksaan keamanan room dan Realtime — 23 Desember 2026
+
+Pemeriksaan SQL read-only pada Production mengonfirmasi:
+- RLS aktif pada `racing_rooms`, `racing_room_players`, `racing_attempts`, dan `game_profiles`.
+- Kebijakan SELECT pada `realtime.messages` memakai role `authenticated` dan memeriksa membership ke room yang sesuai dengan topic `racing-room:<room_id>`.
+- Publication `supabase_realtime` tidak mempublikasikan seluruh tabel (`puballtables=false`).
+- Pemeriksaan ini tidak membuktikan dua browser benar-benar dapat join, menerima event, dan terisolasi; E2E dua akun tetap wajib.
+
 ## Pelestarian data
 
 - Room lama `DAP5R5` tetap ada, status `waiting`, kapasitas tersimpan 8, satu anggota.
@@ -36,4 +44,4 @@
 
 - Branch kerja tunggal adalah `main`; branch audit tidak dilanjutkan.
 - Git-triggered Vercel deployment tetap dinonaktifkan melalui `vercel.json` agar commit dokumentasi/arsip tidak menghabiskan kuota.
-- Code Archive harus dibuat ulang setelah perubahan dokumentasi ini agar arsip HTML mencerminkan status Production terbaru.
+- Code Archive #14 SUCCESS dari source commit `5503dc541e165ca788276289353c155717bc84e6`: [artefak arsip](https://github.com/heins14/grisan-universe/actions/runs/51273841426). Perubahan dokumentasi berikutnya akan menghasilkan arsip berikutnya.
