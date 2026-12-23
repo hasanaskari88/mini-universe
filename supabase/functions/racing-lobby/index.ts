@@ -83,8 +83,13 @@ async function getRoom(admin: any, roomId: string) {
     .select("room_id,player_id,is_ready,joined_at").eq("room_id", roomId).order("joined_at", { ascending: true });
   if (memberError) throw new Error("member_read_failed");
   const ids = (members || []).map((member: MemberRow) => member.player_id);
-  const { data: profiles, error: profileError } = ids.length
-    ? await admin.from("game_profiles").select("id,display_name,avatar_key,avatar_config").in("id", ids)
+  const { data: raceAttempts, error: raceAttemptsError } = await admin.from("racing_attempts")
+    .select("player_id,status,correct_count,boost,elapsed_ms,created_at,completed_at,grid_position")
+    .eq("room_id", roomId).eq("attempt_type", "race");
+  if (raceAttemptsError) throw new Error("race_results_read_failed");
+  const profileIds = [...new Set([...ids, ...((raceAttempts || []) as RaceAttemptRow[]).map((attempt) => attempt.player_id)])];
+  const { data: profiles, error: profileError } = profileIds.length
+    ? await admin.from("game_profiles").select("id,display_name,avatar_key,avatar_config").in("id", profileIds)
     : { data: [] as ProfileRow[], error: null };
   if (profileError) throw new Error("profile_read_failed");
   const { data: qualifications, error: qualificationError } = room.grid_mode === "qualification"
@@ -98,10 +103,6 @@ async function getRoom(admin: any, roomId: string) {
       .eq("question->>grade", String(room.grade)).order("correct_count", { ascending: false }).order("elapsed_ms", { ascending: true })
     : { data: [] as QualificationRow[], error: null };
   if (soloBestError) throw new Error("solo_best_read_failed");
-  const { data: raceAttempts, error: raceAttemptsError } = await admin.from("racing_attempts")
-    .select("player_id,status,correct_count,boost,elapsed_ms,created_at,completed_at,grid_position")
-    .eq("room_id", roomId).eq("attempt_type", "race");
-  if (raceAttemptsError) throw new Error("race_results_read_failed");
   const bestByPlayer = new Map<string, QualificationRow>();
   const soloBestRows = ((soloBests || []) as QualificationRow[]).sort((a, b) => {
     const duration = (item: QualificationRow) => item.elapsed_ms ?? (item.completed_at ? Math.max(0, Date.parse(item.completed_at) - Date.parse(item.created_at)) : Number.MAX_SAFE_INTEGER);
