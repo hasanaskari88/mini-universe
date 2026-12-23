@@ -1,4 +1,4 @@
-# STATUS TERKINI — 23 Desember 2026 (perbaikan gameplay dan room exit dirilis)
+# STATUS TERKINI — 23 Desember 2026 (Lounge dropdown dan kontrol touchscreen)
 
 Repository: `heins14/grisan-universe`. **Branch aktif satu-satunya: `main`**. PR #3 sudah menggabungkan pekerjaan branch audit; branch audit dibekukan.
 
