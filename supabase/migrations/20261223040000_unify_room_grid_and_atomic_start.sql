@@ -115,6 +115,40 @@ revoke all on function public.complete_racing_attempt(uuid, uuid, smallint, smal
 grant execute on function public.complete_racing_attempt(uuid, uuid, smallint, smallint, smallint, timestamptz)
   to service_role;
 
+-- Failure is also atomic with elapsed time in the same attempt ledger.
+create or replace function public.fail_racing_attempt(
+  p_attempt_id uuid,
+  p_player_id uuid,
+  p_failed_at timestamptz default now()
+)
+returns boolean
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $
+declare target public.racing_attempts%rowtype;
+begin
+  select * into target
+  from public.racing_attempts
+  where id = p_attempt_id and player_id = p_player_id
+  for update;
+
+  if not found or target.status <> 'active' then return false; end if;
+
+  update public.racing_attempts
+  set status = 'failed',
+      completed_at = p_failed_at,
+      updated_at = p_failed_at,
+      elapsed_ms = greatest(0, floor(extract(epoch from (p_failed_at - target.created_at)) * 1000)::bigint)
+  where id = p_attempt_id;
+
+  return true;
+end;
+$;
+
+revoke all on function public.fail_racing_attempt(uuid, uuid, timestamptz) from public, anon, authenticated;
+grant execute on function public.fail_racing_attempt(uuid, uuid, timestamptz) to service_role;
+
 -- The Edge Function generates each player's first question. This transaction
 -- validates the complete room, computes/persists the grid, creates all race
 -- attempts, and schedules the shared countdown atomically.
