@@ -54,3 +54,12 @@ Migration belum diterapkan ke database mana pun. SQL perlu direview dan diuji pa
 
 ## Aturan rilis
 Branch audit tetap menjadi tempat integrasi. `main`, Supabase Production, dan Vercel Production tidak diubah. Rilis hanya setelah migration dan source lengkap ditinjau bersama, CI lulus, lalu pengujian dua akun dan 15 peserta dilakukan bertahap.
+
+
+### Revisi lanjutan — 23 Desember 2026
+- RPC start mengunci seluruh baris roster sebelum memeriksa kesiapan. Ini mencegah perubahan ready/keluar room bersamaan dengan transaksi start.
+- RPC leave kini menutup attempt race pemain yang keluar saat status starting/racing sebagai failed, mencatat durasi dari timestamp start bersama, mempertahankan attempt untuk standings, dan menyelesaikan room jika seluruh attempt sudah terminal.
+- Roster hasil mengambil profil berdasarkan seluruh attempt race, sehingga nama pemain yang keluar tetap terlihat di hasil.
+- RPC baru/diubah memakai `search_path = ''` dan seluruh tabel dirujuk dengan schema `public`; akses execute dibatasi ke `service_role`.
+- Supabase Functions CI #29 SUCCESS setelah perubahan Edge Function. Migration SQL masih belum dapat diuji: akun hanya memiliki project Production aktif dan belum ada development branch.
+- Quotation Supabase untuk development branch: **US$0.01344 per jam**. Branch belum dibuat dan tidak ada biaya yang dimulai; perlu persetujuan eksplisit sebelum membuatnya.
