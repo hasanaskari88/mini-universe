@@ -184,3 +184,14 @@ Query agregat read-only ke `realtime.messages` Production untuk 24 jam terakhir 
 - Tidak ditemukan event lain untuk pola `racing-room:%` pada hasil agregat tersebut.
 
 Angka ini adalah jumlah pesan event yang tersimpan, bukan jumlah penerima dan bukan total billing message (Broadcast menghitung pesan keluar serta penerima). Meski demikian, volume event yang teramati sangat kecil dibanding kuota Free 2 juta pesan/bulan. Ini memperkuat keputusan untuk tidak memindahkan sinkronisasi waiting room ke provider eksternal saat ini. Pengukuran ini hanya snapshot 24 jam, bukan jaminan trafik bulan depan.
+
+
+## Update implementasi frontend — 23 Desember 2026
+Audit ini diperbarui setelah patch coalescing diterapkan pada `app/lounge/room.tsx`:
+- Debounce invalidasi room selama 120 ms sebelum request snapshot.
+- Satu request snapshot aktif; event selama fetch ditandai untuk satu refresh susulan.
+- Snapshot terakhir dipertahankan saat request gagal.
+- Response/error dari room lama diabaikan setelah room aktif berganti; timer dibersihkan ketika room berubah/unmount.
+- Commit kode: `36c44589750afc7d0e1b34f5a453bb7a0999275f`, `e3233fe6416d6206698e9d4ceae1d386a91a77d7`, `106436a569f479c77df7d6736a1d3cdc3035bb6e`.
+- Main CI #509 SUCCESS (TypeScript + production build); Code Archive #129 SUCCESS.
+- Belum ada browser E2E dua akun atau pengukuran runtime setelah patch. Dua log Unauthorized masih belum memiliki akar penyebab terbukti. Tidak ada perubahan Supabase atau deploy Production.
