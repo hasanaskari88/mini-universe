@@ -228,3 +228,15 @@ Detail bukti dan urutan batch: [PRODUCT_AUDIT_2026-12-22](PRODUCT_AUDIT_2026-12-
 - Jangan menambah polling timer ke roster. Gunakan event Realtime + snapshot Edge Function; refresh manual hanya fallback.
 - Layanan realtime terpisah belum diperlukan; ukur Supabase Realtime lebih dahulu.
 - Rincian keputusan: `ROOM_STARTING_GRID_AND_REALTIME_DECISIONS_2026-12-23.md`.
+
+
+## Audit arsitektur terpadu — status 23 Desember 2026
+- Production schema belum cocok dengan source branch audit: 18 migration, kapasitas room 8, dan belum ada `room_id`, `attempt_type`, `grid_position`, `elapsed_ms` pada `racing_attempts`.
+- Fungsi `create_racing_room` live masih menetapkan kapasitas 8; RPC `complete_racing_attempt` live belum menyimpan durasi.
+- Mode grid belum tersimpan di `racing_rooms`; UI/server masih mewajibkan qualification.
+- Host start, countdown, official race attempt, remote kart, dan reconnect race belum dibuat.
+- Room roster sudah event-driven melalui Broadcast, tetapi belum ada tombol refresh manual di room aktif.
+- `cleanupExpiredRooms` dipanggil hampir di semua aksi lobby; pindahkan dari read/refresh/ready ke create atau maintenance terjadwal.
+- RPC completion saat ini memberi poin pada setiap attempt yang selesai; setelah attempt_type tersedia, reward qualification harus dibedakan agar tidak memberi poin ganda.
+- Jangan deploy branch audit sebelum migration dan Edge Function terkoordinasi. Tidak ada production change pada audit ini.
+- Acuan menyeluruh: `ROOM_ARCHITECTURE_RECONCILIATION_2026-12-23.md`.
