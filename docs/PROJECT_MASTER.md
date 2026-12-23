@@ -29,12 +29,12 @@ Grisan Universe tetap berfokus pada dunia bermain dan belajar: **Login → Loung
 
 ### Perlindungan histori attempt lama — 24 Desember 2026
 - Migration source menutup qualification attempt aktif milik anggota room baru walaupun room_id historisnya sudah NULL setelah cleanup expired room.
-- Practice aktif tidak diubah; histori attempt tetap disimpan. Commit edba3762498b950d7726d8191eab876034512d49; menunggu clean migration CI.
+- Practice aktif tidak diubah; histori attempt tetap disimpan. Commit edba3762498b950d7726d8191eab876034512d49; Migration CI #16 SUCCESS.
 
 ### Sinkronisasi kart private Realtime — 24 Desember 2026
 - Halaman Racing kini menunggu sesi pemain dan setAuth sebelum subscribe ke private kart channel, menyamakan urutan bootstrap dengan Lounge.
 - Broadcast posisi tetap 4 Hz dan hanya dikirim setelah channel SUBSCRIBED; tidak ada write posisi ke PostgreSQL.
-- Commit 22fb2fa0266c7024b067c150afe6bb336afcdd11; CI menunggu.
+- Commit 22fb2fa0266c7024b067c150afe6bb336afcdd11; Mini Universe CI 51455286889 dan Supabase Functions CI 51455286799 SUCCESS.
 
 ### Pengurangan broadcast ganda — 24 Desember 2026
 - Start room kini mengandalkan trigger database yang sudah ada untuk room_changed; broadcast manual duplikat di Edge Function dihapus.
@@ -43,7 +43,7 @@ Grisan Universe tetap berfokus pada dunia bermain dan belajar: **Login → Loung
 ### Penanganan pemain yang finish lebih awal — 24 Desember 2026
 - Lounge tidak lagi memaksa pemain yang attempt-nya sudah selesai masuk kembali ke balapan saat anggota lain masih racing.
 - Pemain yang selesai dapat melihat hasil sementara, menunggu hasil room lengkap, atau keluar room. Tombol SIAP/MULAI hanya aktif pada status waiting.
-- Commit `6c3c208efea98cd512b502639724a9572f112f93`; menunggu CI.
+- Commit `6c3c208efea98cd512b502639724a9572f112f93`; CI 51455286889 dan 51455286799 SUCCESS.
 
 ### Penyelarasan klasemen source — 24 Desember 2026
 - Leaderboard racing mengecualikan attempt qualification lama dan hanya memakai practice/race.
