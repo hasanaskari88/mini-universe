@@ -340,7 +340,8 @@ Fokus berikutnya disusun ulang agar tidak menambah kompleksitas backend:
 - [ ] Uji dua akun/perangkat untuk join, ready/unready, leave, reconnect, dan pergantian sesi.
 - [ ] Ukur event, request snapshot, latency, serta error setelah perbaikan.
 - [ ] Telusuri penyebab `Unauthorized` dan validasi lifecycle session/token; belum ada bukti akar masalah.
-- [ ] Jalankan CI pada commit kode terbaru dan uji dua akun/perangkat, reconnect, serta ukur request snapshot/latency.
+- [x] Main CI #509 SUCCESS (TypeScript + production build) dan Code Archive #129 SUCCESS pada commit kode terakhir.
+- [ ] Uji dua akun/perangkat, reconnect, serta ukur request snapshot/latency.
 - [ ] Jangan deploy Production sampai auth dan coalescing lulus uji browser; dokumentasi-only commit tidak memicu Vercel deploy.
 
 Detail: [LOUNGE_WAITING_ROOM_SYNC_AUDIT_2026-12-23.md](LOUNGE_WAITING_ROOM_SYNC_AUDIT_2026-12-23.md). Rekap utama dan peta sistem: [PROJECT_MASTER.md](PROJECT_MASTER.md); keputusan, testing, dan riwayat: [DECISIONS.md](DECISIONS.md), [TESTING.md](TESTING.md), [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md).
