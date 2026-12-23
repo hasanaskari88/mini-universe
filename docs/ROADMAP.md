@@ -196,3 +196,18 @@ Detail: [Batch Lounge dan PIN 23 Desember 2026](LOBBY_AND_PIN_BATCH_2026-12-23.m
 - [ ] Countdown memakai `racing_rooms.started_at`; lanjutkan ke kart remote dan Broadcast terbatas.
 - [ ] Ukur beban/latency sebelum mempertimbangkan layanan realtime terpisah.
 - Detail: [ROOM_STARTING_GRID_AND_REALTIME_DECISIONS_2026-12-23.md](ROOM_STARTING_GRID_AND_REALTIME_DECISIONS_2026-12-23.md).
+
+
+## Re-baseline arsitektur room — 23 Desember 2026
+Audit terpadu menggantikan urutan tambal-sulam fitur. Implementasi berikutnya harus satu batch kontrak schema + server + UI + race route + scene:
+- [x] Audit source dan Production DB secara read-only; identifikasi gap migration/deploy.
+- [x] Tetapkan mode qualification, solo-best, random; fallback undian untuk hasil solo yang tidak tersedia.
+- [x] Tetapkan Realtime event-driven + snapshot dan refresh manual, tanpa polling berkala.
+- [x] Identifikasi cleanup expired rooms yang saat ini berjalan pada hampir setiap aksi lobby sebagai operasi tulis yang perlu dipindah.
+- [ ] Schema terpadu: `grid_mode`, attempt context/type, `grid_position`, elapsed-time backfill, indexes dan RPC atomik/idempotent.
+- [ ] Server terpadu: mode eligibility, ready, host start, countdown, create/load race attempts, finish/reward semantics.
+- [ ] Lounge UI: mode selection, mode edit host, ready state, refresh manual dan reconnect.
+- [ ] Satu race route dan satu scene untuk practice/qualification/official race; remote kart + bounded Broadcast.
+- [ ] CI dan regression, dua akun, lalu 15 akun; ukur Realtime sebelum menimbang layanan eksternal.
+- [ ] Migration dan Edge Function deploy terkoordinasi; Vercel deploy setelah seluruh alur selesai.
+Detail utama: [ROOM_ARCHITECTURE_RECONCILIATION_2026-12-23.md](ROOM_ARCHITECTURE_RECONCILIATION_2026-12-23.md).
