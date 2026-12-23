@@ -2,7 +2,7 @@
 
 Tanggal: 24 Desember 2026  
 Branch: `main`  
-Status: audit source selesai; paginasi profil/kelas sudah diperbaiki dan lolos CI. Integrasi paket CBT terhambat karena endpoint sinkronisasi yang dirujuk Grisan belum ada pada branch main repositori rekanan.
+Status: audit source selesai; paginasi profil/kelas sudah diperbaiki dan lolos CI. Audit dua game HTML menegaskan keduanya standalone tanpa submit hasil server. Integrasi paket CBT masih menunggu endpoint resmi rekanan.
 
 ## Tujuan dan batas
 
@@ -23,7 +23,7 @@ Hub Game HTML tetap menjadi ruang permainan tambahan. Audit tidak mengubah game,
 | Leaderboard | Profil, kelas, ledger poin, dan riwayat attempt dibaca bertahap | Batas satu halaman 1.000 profil/kelas sudah dihilangkan |
 | Bank soal | Sinkronisasi CBT read-only menyimpan cache privat; admin dapat memasangkan paket ke ID game | Assignment saat ini hanya disimpan/ditampilkan oleh panel. Racing runtime masih membuat soal melalui generator lokal server; game HTML memakai QUIZ_DATA statis. Belum ada runtime yang membaca assignment |
 | Hub Game | Katalog terpusat mengarahkan ke dua HTML statis di `public/games/` | Game berjalan mandiri dan membutuhkan CDN eksternal untuk sebagian aset/library |
-| Hasil game HTML | Layar hasil dan skor dihitung di browser | Tidak ada submit hasil ke server, profil, ledger, riwayat, atau leaderboard. Nilai browser tidak boleh langsung diberi poin tanpa validasi |
+| Hasil game HTML | Dikejar Macan dan Charlie Sirkus 3D menghitung skor, jawaban benar, koin, dan status akhir di JavaScript browser | Tidak ditemukan pemanggilan fetch/Supabase atau kontrak sesi server pada kedua file. Hasil hanya ditampilkan lokal; belum ada profil, ledger, riwayat, atau leaderboard. Nilai browser tidak boleh dipercaya sebagai poin resmi |
 | Lounge | Klasemen Universe/sekolah/kelas memakai Edge Function leaderboard; room memakai snapshot server dan Realtime | Klasemen Lounge saat ini menampilkan akumulasi poin, bukan hasil game HTML |
 | Rilis dan verifikasi | Source dan CI dapat diperiksa | E2E browser dua akun/perangkat, visual HP/desktop, reconnect, dan beban 20–100 pemain tetap belum diklaim lulus |
 
@@ -54,9 +54,11 @@ Panel Bank Soal menyediakan cache privat dan penyimpanan assignment per ID game.
 
 ### C. Hasil HTML belum memiliki kontrak penyimpanan yang aman
 
-Dua HTML menghitung skor, jawaban, koin, dan status selesai secara lokal. Tidak ada sesi permainan server yang mengikat awal permainan, soal yang diberikan, jawaban, dan hasil akhir.
+Pemeriksaan source pada `public/games/dikejar-macan.html` dan `public/games/sirkus-3d.html` menemukan bahwa soal (`QUIZ_DATA`), evaluasi jawaban, skor, koin, nyawa, serta layar menang/kalah seluruhnya dikelola di browser. Kedua file tidak memanggil endpoint submit, Supabase client, atau penyimpanan server. Hub `/games` juga secara eksplisit menyatakan hasil game tambahan belum masuk riwayat balapan/leaderboard. Beberapa library/aset dimuat dari CDN, tetapi itu bukan jalur penyimpanan hasil.
 
-**Keputusan:** jangan menerima angka skor mentah dari browser sebagai poin resmi. Tahap paling sederhana yang aman adalah menetapkan kontrak sesi dan validasi server terlebih dahulu. Bila hanya ingin mencatat partisipasi, catat sebagai aktivitas non-poin dan jangan campurkan dengan reward Grisan Circuit. Hindari tabel/layanan baru sebelum dipastikan struktur yang sudah ada tidak dapat dipakai.
+Tidak ada sesi server yang mengikat identitas pemain, awal permainan, soal yang disajikan, jawaban, dan hasil akhir. Karena itu, menerima angka skor/benar/koin dari browser akan memungkinkan hasil dimanipulasi. Menambahkan insert langsung dari HTML ke ledger juga tidak aman dan tidak menyelesaikan masalah identitas maupun validasi.
+
+**Keputusan paling sederhana:** pertahankan game sebagai permainan mandiri yang bisa dimainkan; jangan kirim atau beri poin resmi dari payload browser. Jangan menambah tabel, polling, atau service baru. Jika integrasi hasil benar-benar dibutuhkan, gunakan sesi bertanda tangan/tercatat server dan validasi hasil pada server; kirim hanya satu ringkasan saat selesai. Jika kebutuhan hanya statistik partisipasi, mulai dari event non-poin setelah identitas sesi tersedia, dan jangan campurkan dengan reward Grisan Circuit.
 
 ### D. Pengelolaan akun harus menjaga histori
 
@@ -68,7 +70,7 @@ Panel saat ini menyediakan tambah, edit nama, pindah kelas, dan reset PIN. Tidak
 
 1. **Batch teknis kecil — selesai:** paginasi profil/kelas pada admin activity, daftar peserta, daftar kelas, reset PIN massal, dan leaderboard sudah diseragamkan; tidak mengubah tampilan atau skema.
 2. **Batch integrasi belajar — menunggu sumber:** implementasikan endpoint read-only GET /api/integrations/grisan/questions di CBT rekanan (atau sepakati format snapshot yang tersedia), lalu validasi payload dan hubungkan assignment ke runtime server. Sampai itu tersedia, generator Grisan tetap aktif sebagai fallback.
-3. **Batch game HTML:** setelah kontrak sesi/validator tersedia, kirim satu ringkasan hasil saat permainan selesai. Jangan mengirim frame, posisi, gerakan, atau timer terus-menerus.
+3. **Batch game HTML — ditahan sampai ada kebutuhan dan kontrak aman:** tidak ada patch client-only untuk menulis skor. Pertahankan status standalone; bila dilanjutkan, audit ulang reuse endpoint/RPC yang ada untuk membuat sesi dan memvalidasi satu ringkasan hasil. Jangan mengirim frame, posisi, gerakan, atau timer.
 4. **Verifikasi lapangan:** uji dua akun/perangkat, hasil dan leaderboard, kemudian HP/desktop dan beban sesuai kapasitas yang ditargetkan.
 
 Urutan ini menjaga alur awal dan mencegah pekerjaan visual atau integrasi skor yang belum aman mengganggu gameplay inti.
@@ -82,6 +84,8 @@ Urutan ini menjaga alur awal dan mencegah pekerjaan visual atau integrasi skor y
 - Recursive tree branch main CBT rekanan diperiksa; endpoint sinkronisasi Grisan yang dirujuk belum ditemukan. Pemeriksaan source tidak membuktikan keadaan branch lain atau deployment aktif.
 - Koneksi GitHub rekanan yang tersedia bersifat read-only; tidak ada perubahan pada repo rekanan.
 - Tidak ada perubahan migration/schema, Production DB, Edge Function deploy, Vercel Production deploy, atau Preview deploy pada batch ini.
+- Audit statis kedua HTML: tidak ditemukan submit hasil ke server, Supabase client, atau penyimpanan hasil server; skor dan hasil ditampilkan lokal di browser.
+- Tidak ada kontrak sesi server yang dapat dipakai untuk mengikat pemain, soal, dan hasil. Karena itu tidak dibuat patch client-only atau penulisan poin dari browser.
 - E2E dua akun/perangkat, reconnect, visual HP/desktop, dan beban 20–100 pemain tetap pending.
 
 ## Dokumen terkait
