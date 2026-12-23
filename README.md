@@ -48,3 +48,8 @@ GitHub Actions #362 SUCCESS untuk TypeScript check dan production build. Supabas
 
 ## Verifikasi akhir Batch 2
 GitHub Actions #363 SUCCESS untuk TypeScript check dan production build. Tidak ada deployment Vercel dari branch audit; browser test masih pending.
+
+
+## Pembaruan terbaru — 23 Desember 2026
+
+Batch Lounge 15 pemain dan pengelolaan PIN massal/custom sedang disiapkan pada branch audit. Rincian perubahan, batasan multiplayer, dan status verifikasi ada di [docs/LOBBY_AND_PIN_BATCH_2026-12-23.md](docs/LOBBY_AND_PIN_BATCH_2026-12-23.md). Belum ada perubahan Production; migration kapasitas dan Edge Function admin menunggu rilis terkoordinasi.
