@@ -54,6 +54,14 @@ Memastikan kode aktif konsisten dengan alur tunggal Grisan Universe: room waitin
 - Commit: `6c3c208efea98cd512b502639724a9572f112f93`.
 - Ini hasil review source; browser E2E belum dilakukan.
 
+## Perlindungan terhadap attempt qualification yatim
+
+- Pemeriksaan Production read-only menunjukkan FK racing_attempts.room_id memakai ON DELETE SET NULL, sedangkan racing_room_players.room_id memakai ON DELETE CASCADE. Riwayat attempt bertahan saat room dihapus, tetapi membership ikut bersih.
+- Snapshot attempt Production saat diperiksa tidak menunjukkan attempt berstatus active.
+- Ada risiko kompatibilitas historis: bila room waiting kedaluwarsa dihapus saat attempt qualification lama masih active, room_id menjadi NULL dan attempt dapat tertinggal. RPC start sebelumnya hanya menutup qualification aktif yang room_id-nya sama dengan room baru.
+- Migration source kini menutup attempt qualification active milik seluruh anggota room baru, termasuk attempt yang room_id-nya sudah NULL. Attempt practice aktif tidak disentuh dan tetap dapat memblokir start sampai diselesaikan.
+- Commit migration: edba3762498b950d7726d8191eab876034512d49. Clean migration CI perlu dijalankan ulang.
+
 ## Pengurangan broadcast ganda saat start
 
 - Pemeriksaan trigger Production read-only memastikan trigger racing_rooms_broadcast_changes mengirim room_changed setelah UPDATE host_player_id/status, termasuk saat RPC start mengubah status ke starting.
