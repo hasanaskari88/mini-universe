@@ -32,7 +32,7 @@ Deno.serve(async(req:Request)=>{
  if(mode==="racing"){
   const attempts:{player_id:string;correct_count:number;boost:number;created_at:string;completed_at:string|null}[]=[];
   for(let from=0;;from+=1000){
-   const {data,error}=await admin.from("racing_attempts").select("player_id,correct_count,boost,created_at,completed_at").eq("status","completed").not("completed_at","is",null).order("completed_at",{ascending:true}).range(from,from+999);
+   const {data,error}=await admin.from("racing_attempts").select("player_id,correct_count,boost,created_at,completed_at").eq("status","completed").in("attempt_type",["practice","race"]).not("completed_at","is",null).order("completed_at",{ascending:true}).range(from,from+999);
    if(error)return reply({error:"Hasil balapan belum dapat dimuat."},500);
    attempts.push(...(data??[]));if(!data||data.length<1000)break;
   }
