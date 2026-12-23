@@ -151,9 +151,9 @@ export default function ThreeWorldScene({ players = [], localAvatarKey = "explor
           }
         });
       }
-      current.slice(0, 12).forEach((participant, index) => {
+      current.slice(0, 14).forEach((participant, index) => {
         const avatar = makeExplorer(participant.avatar_key, index, participant.avatar_config);
-        const angle = (index / Math.max(1, Math.min(current.length, 12))) * Math.PI * 2;
+        const angle = (index / Math.max(1, Math.min(current.length, 14))) * Math.PI * 2;
         avatar.position.set(Math.cos(angle) * 2.65, 1.22, Math.sin(angle) * 2.05);
         avatarLayer.add(avatar);
       });
