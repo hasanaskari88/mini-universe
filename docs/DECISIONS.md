@@ -186,3 +186,25 @@ Start dilakukan melalui satu RPC transaksi: validasi host/minimum 2/semua ready/
 **Alasan:** Menjaga alur Login → Lounge → grid → countdown → Grisan Circuit → hasil, menghindari sistem attempt/score/timer paralel, serta mengurangi beban database.
 
 **Konsekuensi:** Migration, Edge Functions, UI, dan scene harus dirilis bersama. Source branch audit belum diuji browser/multi-akun dan Production tidak berubah. Detail implementasi: [ROOM_MULTIPLAYER_IMPLEMENTATION_2026-12-23](ROOM_MULTIPLAYER_IMPLEMENTATION_2026-12-23.md).
+
+
+## ADR-026 — Fair collision, BOOST feedback, dan room exit yang eksplisit
+**Status:** Disetujui dan diimplementasikan pada source `main`, dirilis ke Production 23 Desember 2026.
+
+**Keputusan gameplay**
+- Senggolan antar-kart/rival tidak mengurangi nyawa pemain yang tersenggol. Kontak kart adalah respons visual/posisi, bukan penalti damage.
+- Rintangan lintasan dapat mengurangi pelindung dengan cooldown, tetapi pelindung nol tidak mengakhiri attempt. Lima soal dan finish tetap menjadi jalur penyelesaian.
+- BOOST server tetap 100% dan berdurasi lima detik; efek visual lokal (api knalpot, underglow, speed streaks, FOV) dan speed lebih tinggi membuat reward mudah dirasakan tanpa menambah request database.
+
+**Keputusan room lifecycle**
+- Pemain dapat meninggalkan room dari Lounge maupun layar race aktif. Leave menutup attempt qualification/race aktif sebagai failed (riwayat tetap ada), menghapus membership, memindahkan host ke anggota tertua, dan menghapus room bila kosong.
+- Setelah leave, pemain kembali ke daftar room dan dapat bergabung ke room teman. Host tidak memiliki hak istimewa untuk mengunci dirinya sendiri di room.
+
+**Alasan:** Multiplayer harus terasa adil dan memberi kendali keluar yang jelas; tabrakan tidak boleh mengakhiri pembelajaran/balapan sebelum lima soal selesai. BOOST harus terlihat sebagai reward, bukan hanya angka HUD.
+
+**Referensi pola yang ditinjau (ide diadaptasi, bukan kode disalin):**
+- Three.js Kart Racing Demo — speed lines/particle effects: https://github.com/cconsta1/threejs_car_demo
+- GDevelop Multiplayer — leave game dan host migration: https://wiki.gdevelop.io/gdevelop5/all-features/multiplayer/
+- Collision detection vs response dan forgiving hitboxes: https://oxford.edu.eu/training/prototyping-2d-games/3/?lang=en
+
+**Konsekuensi dan batas:** tidak ada dependency/layanan baru; tetap satu scene, satu room lifecycle RPC, satu `racing_attempts`. Browser E2E dua akun dan visual/performance test masih wajib.

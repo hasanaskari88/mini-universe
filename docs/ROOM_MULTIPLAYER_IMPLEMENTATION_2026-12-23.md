@@ -1,5 +1,11 @@
 # Implementasi Multiplayer Grisan Circuit — 23 Desember 2026
 
+## Status terbaru — 23 Desember 2026
+- Source di `main` dan Production kini 23/23 migration; migration leave room terbaru `20261223050000` menutup active qualification/race attempt saat pemain keluar.
+- Edge Functions Production aktif admin v6, leaderboard v7, racing-game v11, racing-lobby v5; JWT verification tetap aktif.
+- UI menyediakan tombol keluar dari race aktif; host transfer dan cleanup room kosong tetap lewat RPC.
+- Uji browser dua akun, reconnect, dan host disconnect tanpa aksi leave belum dilakukan. Bagian historis di bawah merekam tahap implementasi sebelumnya dan tidak menggambarkan status Production saat ini.
+
 ## Ringkasan
 Implementasi awal terpadu untuk pilihan starting grid, start room atomik, countdown bersama, attempt race, dan kart remote sudah ditulis pada branch `audit/comprehensive-2026-12-22`. Perubahan ini belum menjadi rilis Production.
 

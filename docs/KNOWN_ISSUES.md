@@ -1,19 +1,21 @@
 # Masalah dan Pekerjaan Terbuka
 Diperbarui: 23 Desember 2026.
 
-## Status terbaru — 23 Desember 2026 (setelah sinkronisasi Production)
-- Seluruh source dari PR #3 berada di `main`; branch audit dibekukan.
-- Supabase Production telah sinkron **22/22 migration**, terakhir `20261223040000`; room baru mendukung 2–15 pemain.
-- Edge Functions aktif: admin-player-management v6, leaderboard v7, racing-game v11, racing-lobby v5; semuanya memakai JWT verification.
-- RPC dan kolom grid/room/elapsed-time sudah diverifikasi. Room lama `DAP5R5` dan 15 attempt lama tetap ada.
-- Main CI #462 SUCCESS; Database Migration CI #5 SUCCESS; Code Archive #12 SUCCESS. Vercel tidak di-deploy ulang karena perubahan terakhir hanya dokumentasi.
-- Implementasi multiplayer race sudah ada di source dan Production, tetapi **belum lulus uji browser dua pemain**. Jangan menyebut multiplayer tervalidasi sebelum uji create/join/ready, tiga mode grid, countdown, jawaban/BOOST, finish, leave dan reconnect.
-- Fokus masalah saat ini adalah validasi fungsional dan regresi solo; bukan lagi migration pending atau deployment Edge Functions.
-- Gangguan sementara saat mengambil snapshot room kini mempertahankan data room terakhir dan menampilkan pesan; tidak lagi mengosongkan room lokal. Patch source ini tetap perlu lolos CI dan uji browser.
-- [x] Source room/grid telah dirilis ke Supabase Production.
-- [ ] Browser E2E dua pemain dan regresi solo desktop/ponsel.
-- [ ] Uji kapasitas bertahap 5/10/15 pemain setelah dua pemain stabil.
-- [ ] Integrasi CBT read-only masih belum aktif dan tetap backlog.
+## Status terbaru — 23 Desember 2026 (gameplay fairness + room exit dirilis)
+- Main `02eb52a`; Supabase Production 23/23 migration, terakhir `20261223050000`.
+- Edge Functions aktif: admin-player-management v6, leaderboard v7, racing-game v11, racing-lobby v5; JWT verification aktif.
+- Main CI #464, Database Migration CI #6, Code Archive #17 SUCCESS.
+- Vercel Production deployment `dpl_4bJA5kZqGuiRAUpC3EcGcRTAPU1S` READY pada commit `02eb52a`.
+- [x] Senggolan rival AI tidak lagi mengurangi pelindung pemain.
+- [x] Rintangan mengurangi pelindung dengan cooldown, tetapi pelindung nol tidak mengakhiri race atau menandai attempt failed.
+- [x] BOOST lima detik kini mengubah speed lebih nyata dan menampilkan api knalpot, underglow, speed streaks, serta FOV kamera.
+- [x] Tombol keluar room tersedia pada layar race aktif; leave RPC menutup attempt qualification/race yang masih aktif, menghapus membership, memindahkan host, dan menghapus room kosong.
+- [x] Lounge menampilkan aksi **KELUAR & GANTI ROOM** agar pemain dapat keluar lalu join room teman.
+- [ ] Browser E2E dua akun/perangkat untuk memastikan perilaku collision, BOOST, leave, host transfer, join room teman, dan standings.
+- [ ] Regresi visual/performa desktop dan ponsel; uji kapasitas 5/10/15 setelah dua pemain stabil.
+- [ ] CBT read-only belum aktif dan tetap backlog.
+
+Catatan: status di atas membedakan implementasi/CI/deployment dari uji browser. Jangan mengklaim gameplay lulus sebelum E2E nyata.
 
 ## Selesai di sisi kode/server
 
@@ -34,7 +36,7 @@ Catatan: daftar ini berisi implementasi yang telah dibuat. Untuk status deployme
 - [ ] Chat dua arah, ticker, ephemeral dan batas input.
 - [ ] Gameplay lima soal, BOOST, finish, poin, leaderboard.
 - [ ] Visual/performa desktop dan ponsel.
-- [ ] Posisi rival, AI menghindari rintangan, penalti tabrakan dan cooldown.
+- [ ] Browser test: rival bump tidak mengurangi pelindung; obstacle cooldown dan pelindung nol tidak menghentikan race; BOOST visual; leave/host transfer.
 
 ## Pekerjaan lanjutan
 - [ ] Tambahkan unit/integration/browser test setelah pengujian manual awal.

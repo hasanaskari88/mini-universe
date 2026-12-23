@@ -1,21 +1,22 @@
 # Roadmap Grisan Universe
 
 ## Status pelaksanaan terbaru — 23 Desember 2026
-Bagian ini adalah acuan status saat ini. Checklist di bawah yang berasal dari tanggal lebih lama adalah arsip rencana/snapshot; jika bertentangan, ikuti status terbaru di sini dan catat perubahan di changelog.
+Bagian ini menjadi acuan aktif. Checklist dan snapshot lebih lama tetap disimpan sebagai riwayat; bila berbeda, ikuti bagian ini.
 
-- [x] Lounge room-first, avatar 3D, room membership dan lobby server-authoritative.
-- [x] Grisan Circuit solo dengan lima soal server, BOOST, finish dan ledger.
-- [x] Implementasi source multiplayer race: tiga mode grid, atomic start, shared countdown, per-player race attempts, kart remote Broadcast, standings.
-- [x] Supabase Production sinkron 22/22 migration; Edge Functions aktif admin v6, leaderboard v7, racing-game v11, racing-lobby v5.
-- [x] Kapasitas room Production 2–15; data room/attempt lama dipertahankan.
-- [x] Main CI #462, Database Migration CI #5 dan Code Archive #12 SUCCESS.
-- [ ] Uji regresi solo di browser desktop/ponsel.
-- [x] Perbaikan defensif refresh room: snapshot terakhir tidak dibuang saat request sementara gagal; Main CI #463 SUCCESS. [ ] Browser regression dua akun masih pending.
-- [ ] Uji end-to-end dua pemain pada tiga mode, countdown, lima soal/BOOST, finish, leave dan reconnect.
-- [ ] Setelah dua pemain stabil: uji bertahap 5 → 10 → 15 pemain dan ukur Realtime/latency.
-- [ ] Integrasi CBT read-only tetap backlog terpisah; jangan mengubah CBT atau membebani database sumber.
+- [x] Lounge room-first, avatar 3D, room membership, room code, ready/unready dan host transfer.
+- [x] Grisan Circuit: lima soal server, BOOST, finish, AI, audio, dan reward ledger.
+- [x] Multiplayer source: tiga mode grid, atomic start, shared countdown, per-player race attempts, kart remote Broadcast dan standings.
+- [x] Supabase Production 23/23 migration; Edge Functions aktif admin v6, leaderboard v7, racing-game v11, racing-lobby v5.
+- [x] Perbaikan fairness collision: rival contact tidak mengurangi nyawa; pelindung habis tidak mengakhiri attempt.
+- [x] BOOST visual: api knalpot, underglow, speed streaks, FOV kamera dan kenaikan speed selama lima detik.
+- [x] Keluar room dari Lounge dan layar race; attempt aktif ditutup, host ditransfer, pemain dapat pindah room.
+- [x] Main CI #464, Database Migration CI #6, Code Archive #17 SUCCESS.
+- [x] Vercel Production READY pada commit `02eb52a`.
+- [ ] Browser E2E dua akun/perangkat untuk collision, BOOST, leave/host transfer/join room teman dan hasil.
+- [ ] Regresi visual desktop/ponsel; setelah dua pemain stabil, uji 5 → 10 → 15 pemain dan ukur Realtime/latency.
+- [ ] Integrasi CBT read-only tetap backlog terpisah.
 
-**Langkah aktif berikutnya:** siapkan dan jalankan validasi browser dua pemain pada lingkungan lokal/ephemeral yang tidak menyentuh data Production. Perbaiki hanya temuan yang benar-benar terbukti, lalu perbarui dokumentasi dan arsip.
+**Langkah aktif berikutnya:** uji browser dengan dua akun pada alur nyata. Perbaiki hanya temuan yang terbukti, lalu perbarui dokumentasi dan arsip. Jangan memperluas scope sebelum gerbang ini lulus.
 
 Diperbarui: 23 Desember 2026.
 

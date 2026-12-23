@@ -1,6 +1,19 @@
 # Grisan Circuit — rancangan dan kontrak implementasi
 
-Diperbarui: 22 Desember 2026.
+Diperbarui: 23 Desember 2026.
+
+## Perbaikan gameplay — 23 Desember 2026
+- Kontak kart dengan rival AI adalah efek visual/gerak rival saja; tidak boleh mengurangi nyawa/pelindung pemain yang tersenggol. Kart remote di multiplayer juga tidak saling memberi damage.
+- Hit rintangan lintasan dapat mengurangi satu pelindung dengan cooldown 1,2 detik. Kehabisan pelindung bukan kondisi gagal dan tidak memanggil action `fail`; attempt hanya selesai lewat lima soal/finish atau ditutup secara eksplisit saat pemain meninggalkan room.
+- BOOST dari jawaban benar tetap ditentukan server. Saat charge mencapai 100%, efek lima detik menambah kecepatan lintasan, menampilkan api knalpot, underglow, speed streaks, dan pelebaran FOV kamera. Tidak ada penulisan database per frame.
+- Tombol keluar room tersedia langsung pada layar balapan. Leave menutup attempt aktif sebagai belum selesai, mempertahankan baris riwayat, menghapus membership, memindahkan host ke anggota tertua, dan menghapus room bila kosong.
+
+## Referensi desain yang ditinjau
+- [Three.js Kart Racing Demo](https://github.com/cconsta1/threejs_car_demo): inspirasi visual boost pads, particle effects, dan speed lines; mekanik dan aset tidak disalin.
+- [GDevelop Multiplayer — leaving a game and host migration](https://wiki.gdevelop.io/gdevelop5/all-features/multiplayer/): pola leave yang eksplisit dan host migration agar anggota dapat keluar tanpa membuat lobby menggantung.
+- [Oxford College — Collision detection and response](https://oxford.edu.eu/training/prototyping-2d-games/3/?lang=en): membedakan deteksi tabrakan dari respons gameplay dan memakai hitbox yang lebih toleran agar permainan terasa adil.
+
+Adaptasi untuk Grisan Universe sengaja ringan: satu scene Three.js, tanpa physics package baru, tanpa layanan realtime baru, dan tanpa mengubah lima soal/ledger.
 
 ## Tujuan
 Balapan kart edukatif: hindari rintangan, kumpulkan koin, jawab lima soal, isi BOOST, finish, dan peroleh poin akun.

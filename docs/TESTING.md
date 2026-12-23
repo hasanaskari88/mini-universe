@@ -1,14 +1,13 @@
 # Strategi Pengujian
 Diperbarui: 23 Desember 2026.
 
-## Status terbaru setelah sinkronisasi Production — 23 Desember 2026
-- Supabase Production telah diverifikasi 22/22 migration (terakhir `20261223040000`); Edge Functions aktif admin v6, leaderboard v7, racing-game v11, racing-lobby v5 dengan JWT verification.
-- Database Migration CI #5 SUCCESS: [run](https://github.com/heins14/grisan-universe/actions/runs/51271486122).
-- Main CI #462 SUCCESS: [run](https://github.com/heins14/grisan-universe/actions/runs/51271786923).
-- Code Archive #12 SUCCESS: [run](https://github.com/heins14/grisan-universe/actions/runs/51271792284).
-- Perubahan dokumentasi tidak memerlukan Vercel deployment; Git deployment untuk main tetap nonaktif.
-- Uji browser dua pemain, regresi solo desktop/ponsel, reconnect, dan beban 15 pemain **belum dilakukan**. Bukti CI, migration, dan deployment fungsi tidak boleh ditafsirkan sebagai bukti gameplay end-to-end.
-
+## Status terbaru setelah gameplay fix — 23 Desember 2026
+- Supabase Production 23/23 migration; migration terbaru `20261223050000` memperbaiki penutupan attempt saat leave room.
+- Main CI #464 SUCCESS: [run](https://github.com/heins14/grisan-universe/actions/runs/51274984401).
+- Database Migration CI #6 SUCCESS: seluruh migration berhasil diterapkan pada Supabase lokal disposable dari database kosong: [run](https://github.com/heins14/grisan-universe/actions/runs/51274984463).
+- Code Archive #17 SUCCESS: [run dan artefak](https://github.com/heins14/grisan-universe/actions/runs/51274984494).
+- Vercel Production READY pada commit `02eb52a`: [deployment](https://grisan-universe-heins14-6684.vercel.app).
+- Browser E2E dua akun, uji visual BOOST, collision, leave/host transfer, dan regresi perangkat **belum dilakukan**. CI dan deployment tidak membuktikan gameplay runtime.
 
 ## Prinsip
 - Pengujian harus gratis, terisolasi, dan menjalankan migration/kode asli; tidak membuat project cloud berbayar.
@@ -29,7 +28,7 @@ Diperbarui: 23 Desember 2026.
 - [x] Patch refresh room `5503dc5` lolos TypeScript check dan production build pada Main CI #463: [run](https://github.com/heins14/grisan-universe/actions/runs/51273841533).
 - [x] Pemeriksaan SQL read-only Production: RLS aktif pada `racing_rooms`, `racing_room_players`, `racing_attempts`, dan `game_profiles`; kebijakan SELECT `realtime.messages` hanya untuk role authenticated yang menjadi anggota room dengan topic `racing-room:<room_id>`; publication Realtime tidak membuka semua tabel (`puballtables=false`). Ini pemeriksaan konfigurasi, bukan pengganti uji dua akun.
 - [ ] Uji 15 pemain dan pengukuran Realtime belum dijalankan.
-- Catatan: migration CI memvalidasi instalasi bersih, bukan upgrade otomatis dari schema Production. Tidak ada perubahan Production.
+- Catatan: migration CI memvalidasi instalasi bersih pada runner sementara. Penerapan Production dicatat terpisah pada PRODUCTION_SYNC; CI tidak menyentuh database live.
 
 ## Room race — urutan uji wajib
 ### Dua akun/perangkat
@@ -45,7 +44,8 @@ Diperbarui: 23 Desember 2026.
 - [ ] Jawaban, BOOST, fail, reward, dan hasil tervalidasi server; qualification tidak memberi reward.
 - [ ] Reconnect saat waiting/countdown/race memulihkan sesi; catat keterbatasan posisi lintasan jika belum dipulihkan.
 - [ ] Semua attempt terminal membuat room finished dan standings tampil.
-- [ ] Host leave/disconnect dan player leave tidak membuat room/session menggantung.
+- [ ] Player leave dari waiting, qualification, countdown, dan race menutup attempt aktif; host ditransfer; room kosong dihapus; pemain dapat join room lain.
+- [ ] Host disconnect tanpa menekan tombol keluar tetap dicatat sebagai keterbatasan sampai ada uji khusus.
 
 ### Uji kapasitas
 - [ ] Bertahap 2 → 5 → 10 → 15 akun/perangkat.

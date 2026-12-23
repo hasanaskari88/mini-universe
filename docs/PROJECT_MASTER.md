@@ -1,44 +1,44 @@
-# STATUS TERKINI — 23 Desember 2026 (sinkronisasi Production selesai)
+# STATUS TERKINI — 23 Desember 2026 (perbaikan gameplay dan room exit dirilis)
 
-Repository: `heins14/grisan-universe`. **Branch aktif satu-satunya: `main`**. PR #3 telah menggabungkan seluruh pekerjaan dari branch audit; branch audit dibekukan dan tidak digunakan untuk pengembangan.
+Repository: `heins14/grisan-universe`. **Branch aktif satu-satunya: `main`**. PR #3 sudah menggabungkan pekerjaan branch audit; branch audit dibekukan.
 
-### Tujuan produk yang tetap menjadi acuan
-Grisan Universe adalah dunia permainan edukatif 3D yang game-first, bukan dashboard sekolah. Alur utama: **Login → Lounge/Room → Grisan Circuit → lima soal dari server → BOOST/kecepatan berdasarkan jawaban → finish/hasil → leaderboard dan riwayat**. CBT sumber tetap terpisah dan read-only. Jangan mengubah alur ini atau memperluas lingkup tanpa keputusan baru dari pengguna.
+### Tujuan produk
+Grisan Universe adalah dunia permainan edukatif 3D yang game-first, bukan dashboard sekolah. Alur tetap: **Login → Lounge/Room → Grisan Circuit → lima soal dari server → BOOST/kecepatan berdasarkan jawaban → finish/hasil → leaderboard dan riwayat**. CBT sumber tetap terpisah dan read-only.
 
-### Status kode, backend, dan rilis
-- Main HEAD saat pembaruan ini: `6161845c89e3cd157d6b214f0666187786d7278a`.
-- Supabase Production project `zkafqrtlobkelyaprncx`: **22/22 migration** sudah tercatat, terakhir `20261223040000`.
-- Empat migration room/grid yang sebelumnya pending sudah diterapkan atomik dengan timestamp asli: kapasitas room 2–15, konteks attempt, elapsed time, grid mode dan atomic start.
-- Edge Functions Production aktif dengan JWT verification: `admin-player-management` v6, `leaderboard` v7, `racing-game` v11, `racing-lobby` v5.
-- Schema/RPC diverifikasi; `racing_rooms.max_players` memiliki constraint 2–15. Room lama `DAP5R5` dan seluruh 15 attempt lama tetap dipertahankan.
-- Main CI #463 SUCCESS setelah patch refresh room: [run](https://github.com/heins14/grisan-universe/actions/runs/51273841533). Main CI #462 sebelumnya juga SUCCESS. Database Migration CI #5 SUCCESS pada commit integrasi: [run](https://github.com/heins14/grisan-universe/actions/runs/51271486122).
-- Code Archive #12 SUCCESS dari commit `6161845c89e3cd157d6b214f0666187786d7278a`; artefak tersedia sampai 23 Maret 2027: [run dan artefak](https://github.com/heins14/grisan-universe/actions/runs/51271792284).
-- Vercel Production tetap pada deployment READY sebelumnya; tidak ada deploy baru untuk perubahan dokumentasi. `vercel.json` mempertahankan Git deployment `main: false`; jangan membuat preview deployment.
-- Detail sinkronisasi dan data lama: [PRODUCTION_SYNC](PRODUCTION_SYNC_2026-12-23.md).
+### Status source, backend, dan rilis
+- Main HEAD: `02eb52aab1bc0d4cbe258ef6e3407b82764b879f`.
+- Supabase Production project `zkafqrtlobkelyaprncx`: **23/23 migration**, terakhir `20261223050000`.
+- Edge Functions aktif dengan JWT verification: admin-player-management v6, leaderboard v7, racing-game v11, racing-lobby v5.
+- Migration terbaru memperbaiki `leave_racing_room`: attempt qualification/race aktif ditutup sebagai failed saat pemain keluar; membership dihapus; host dipindahkan ke anggota tertua; room dihapus saat kosong.
+- Main CI #464 SUCCESS (TypeScript + production build): [run](https://github.com/heins14/grisan-universe/actions/runs/51274984401).
+- Database Migration CI #6 SUCCESS (seluruh migration dari database kosong): [run](https://github.com/heins14/grisan-universe/actions/runs/51274984463).
+- Code Archive #17 SUCCESS, artefak HTML dari source commit ini: [run dan artefak](https://github.com/heins14/grisan-universe/actions/runs/51274984494).
+- Vercel Production READY: deployment `dpl_4bJA5kZqGuiRAUpC3EcGcRTAPU1S`, commit `02eb52a`; alias [grisan-universe](https://grisan-universe-heins14-6684.vercel.app). Tidak ada preview deployment.
+- Git-triggered Vercel deploy tetap dinonaktifkan di `vercel.json`; perubahan docs/archive tidak membuat deployment.
 
-### Yang sudah diimplementasikan pada source dan Production
-- Room 2–15 pemain, mode grid `qualification` / `solo_best` / `random`, perubahan mode oleh host, reset ready atomik, validasi minimal dua pemain dan seluruh anggota siap.
-- Atomic room start membuat attempt race semua peserta pada satu ledger `racing_attempts`; countdown menggunakan timestamp server bersama.
-- Kart remote memakai private Realtime Broadcast sekitar 4 Hz; posisi tidak ditulis ke PostgreSQL per frame.
-- Qualification tidak memberi reward poin; practice dan race tetap memakai ledger poin yang sama.
-- Solo Grisan Circuit: lima soal server, BOOST, pause/finish, AI, audio sintetis, dan reward ledger sudah ada pada source.
-- Gangguan sementara saat mengambil snapshot room kini mempertahankan data room terakhir dan menampilkan pesan; tidak lagi mengosongkan room lokal.
+### Perubahan gameplay yang dirilis
+- Senggolan kart dengan rival AI bersifat visual saja; tidak mengurangi nyawa/pelindung pemain.
+- Rintangan lintasan mengurangi pelindung dengan cooldown. Pelindung habis **tidak** mengakhiri balapan atau menandai attempt gagal; lima soal tetap menjadi jalur penyelesaian.
+- BOOST penuh aktif lima detik dengan kenaikan kecepatan yang lebih terasa, api knalpot, underglow, garis kecepatan, dan perubahan FOV kamera.
+- Tombol **KELUAR ROOM** tersedia di layar balapan room aktif, bukan hanya Lounge. Keluar saat balapan menutup attempt sebagai belum selesai; riwayat tetap ada dan pemain dapat langsung mencari room teman.
+- Tombol di Lounge diperjelas menjadi **KELUAR & GANTI ROOM**. Host yang keluar memindahkan kepemilikan ke anggota tertua; room kosong dihapus.
+- Detail keputusan dan inspirasi desain: [GRISAN_CIRCUIT](GRISAN_CIRCUIT.md), [ADR](DECISIONS.md).
 
-### Gerbang validasi yang masih terbuka
-- **Belum ada klaim lulus untuk uji end-to-end dua pemain** menggunakan dua sesi login/perangkat: room create/join/ready, ketiga mode grid, countdown, kart remote, lima soal/BOOST, finish/standings, leave dan reconnect.
-- Uji visual/performa solo di desktop dan ponsel masih perlu dilakukan; uji 15 pemain dan target 20–100 concurrent adalah tahap sesudah dua pemain stabil, bukan klaim kapasitas saat ini.
-- CBT read-only belum terintegrasi. Fitur visi lain tetap backlog dan tidak boleh mengalihkan fokus dari penyelesaian alur utama.
-- Gunakan lingkungan lokal/ephemeral gratis untuk pengujian fungsional; jangan mengubah data pemain Production atau membuat layanan cloud berbiaya tanpa persetujuan.
+### Validasi yang masih terbuka
+- CI, build, migration lokal, sinkronisasi Production, dan deployment sudah berhasil.
+- **Belum ada klaim lulus untuk uji browser dua pemain/perangkat.** Perlu verifikasi langsung: senggolan rival tidak mengurangi pelindung, pelindung nol tidak menghentikan race, BOOST terlihat/terasa, leave dari waiting/qualification/race, host transfer, join room teman, dan riwayat attempt.
+- Uji desktop/ponsel dan kapasitas 5/10/15 pemain dilakukan setelah uji dua pemain stabil.
+- CBT read-only tetap backlog; jangan mengalihkan fokus atau mengubah database CBT.
 
 ### Aturan kerja
 1. Semua kode, migration, fungsi, dokumentasi dan arsip dikelola dari `main`.
-2. Cocokkan implementasi dengan tujuan produk, roadmap dan keputusan ADR sebelum menambah fitur.
-3. Uji berurutan: regresi solo → dua pemain → 5/10/15 pemain → target beban yang terukur.
-4. Catat hasil nyata; CI/build bukan pengganti browser E2E.
-5. Perbarui arsip induk, known issues, testing, changelog dan Code Archive setelah perubahan bermakna.
-6. Production deploy hanya sekali saat ada perubahan aplikasi yang memang perlu dirilis dan backend sudah selaras; docs-only tidak memicu Vercel.
+2. Pertahankan alur produk dan satu ledger `racing_attempts`; jangan menambah sistem poin/attempt paralel.
+3. Uji berurutan: solo → dua pemain → 5/10/15 pemain.
+4. CI/build bukan pengganti browser E2E.
+5. Production deploy hanya untuk perubahan aplikasi yang sudah selaras dengan backend; docs-only tidak memicu Vercel.
+6. Perbarui arsip induk, roadmap, known issues, testing, changelog, dan Code Archive setelah perubahan bermakna.
 
-Detail: [Roadmap](ROADMAP.md) · [Known Issues](KNOWN_ISSUES.md) · [Strategi Testing](TESTING.md) · [Implementasi Multiplayer](ROOM_MULTIPLAYER_IMPLEMENTATION_2026-12-23.md) · [Keputusan](DECISIONS.md).
+Detail: [Roadmap](ROADMAP.md) · [Known Issues](KNOWN_ISSUES.md) · [Strategi Testing](TESTING.md) · [Implementasi Multiplayer](ROOM_MULTIPLAYER_IMPLEMENTATION_2026-12-23.md) · [Keputusan](DECISIONS.md) · [Sinkronisasi Production](PRODUCTION_SYNC_2026-12-23.md).
 
 ---
 

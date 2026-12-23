@@ -4,7 +4,7 @@
 
 - Repository sumber: `heins14/grisan-universe`, branch `main`.
 - Empat migration tertunda telah diterapkan ke Supabase Production secara atomik dari isi file migration di `main`.
-- Riwayat Supabase sekarang **22/22 migration**, versi terakhir `20261223040000`; empat timestamp asli repository tercatat persis.
+- Riwayat Supabase sekarang **23/23 migration**, versi terakhir `20261223050000`; seluruh timestamp asli repository tercatat persis.
 - Edge Functions dari `main` telah dipasang dan aktif dengan JWT verification tetap aktif:
   - `admin-player-management` v6
   - `leaderboard` v7
@@ -12,6 +12,14 @@
   - `racing-lobby` v5
 - Verifikasi schema lulus: `racing_rooms.max_players` memiliki constraint 2–15; `grid_mode` tersedia; `racing_attempts` memiliki `room_id`, `attempt_type`, `grid_position`, dan `elapsed_ms`.
 - RPC `create_racing_room`, `set_racing_room_grid_mode`, `start_racing_room`, `complete_racing_attempt`, `fail_racing_attempt`, dan `leave_racing_room` terdeteksi dengan signature yang diharapkan.
+- Migration terbaru `20261223050000_allow_safe_room_exit_during_any_phase` memperbarui `leave_racing_room`: seluruh attempt aktif bertipe qualification/race ditutup sebagai failed saat anggota keluar, termasuk saat qualification belum selesai; membership dihapus; host ditransfer ke anggota tertua; room kosong dihapus. Riwayat attempt tetap disimpan.
+
+## Rilis aplikasi gameplay — 23 Desember 2026
+
+- Main CI #464 SUCCESS dan Database Migration CI #6 SUCCESS.
+- Vercel Production deployment `dpl_4bJA5kZqGuiRAUpC3EcGcRTAPU1S` READY pada commit `02eb52aab1bc0d4cbe258ef6e3407b82764b879f`.
+- Perubahan source: rival bump kosmetik, collision tidak dapat mengakhiri race, BOOST dengan efek visual, dan leave room langsung dari layar balapan.
+- Code Archive #17 SUCCESS: [artefak](https://github.com/heins14/grisan-universe/actions/runs/51274984494).
 
 ## Pemeriksaan keamanan room dan Realtime — 23 Desember 2026
 
@@ -36,7 +44,7 @@ Pemeriksaan SQL read-only pada Production mengonfirmasi:
 
 ## Yang masih harus diuji
 
-- CI lokal telah memvalidasi seluruh 22 migration pada database disposable.
+- CI lokal telah memvalidasi seluruh 23 migration pada database disposable.
 - Schema, migration history, RPC, Edge Function deployment, dan pelestarian data Production telah diverifikasi.
 - Pengujian end-to-end dua pemain (dua sesi login/perangkat), countdown bersama, jawaban/BOOST, reconnect, dan hasil akhir belum dapat diklaim lulus dari pemeriksaan server saja. Itu adalah gerbang uji fungsional terakhir sebelum menyatakan multiplayer siap digunakan.
 
@@ -44,4 +52,4 @@ Pemeriksaan SQL read-only pada Production mengonfirmasi:
 
 - Branch kerja tunggal adalah `main`; branch audit tidak dilanjutkan.
 - Git-triggered Vercel deployment tetap dinonaktifkan melalui `vercel.json` agar commit dokumentasi/arsip tidak menghabiskan kuota.
-- Code Archive #14 SUCCESS dari source commit `5503dc541e165ca788276289353c155717bc84e6`: [artefak arsip](https://github.com/heins14/grisan-universe/actions/runs/51273841426). Perubahan dokumentasi berikutnya akan menghasilkan arsip berikutnya.
+- Code Archive #17 SUCCESS dari source commit `02eb52aab1bc0d4cbe258ef6e3407b82764b879f`: [artefak arsip](https://github.com/heins14/grisan-universe/actions/runs/51274984494). Perubahan dokumentasi berikutnya akan menghasilkan arsip berikutnya.

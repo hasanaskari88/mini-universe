@@ -1,5 +1,14 @@
 # Catatan Perubahan
 
+## 23 Desember 2026 — collision fair, BOOST terlihat, dan room exit diperbaiki
+- Rival AI kini hanya memberi efek senggolan visual; tidak mengurangi pelindung pemain. Rintangan lintasan masih mengurangi pelindung, tetapi pelindung habis tidak lagi mengakhiri attempt.
+- BOOST lima detik kini menambah speed dari baseline 18 menjadi 28 unit/detik dan menampilkan api knalpot, underglow, speed streaks, serta zoom FOV kamera.
+- Tombol **KELUAR ROOM** tersedia pada layar balapan room aktif. Tombol Lounge diperjelas menjadi **KELUAR & GANTI ROOM**.
+- Migration `20261223050000_allow_safe_room_exit_during_any_phase` diterapkan ke Production: attempt qualification/race aktif ditutup sebagai failed saat pemain keluar; membership dihapus; host berpindah ke anggota tertua; room dihapus saat kosong.
+- Main CI #464, Database Migration CI #6, Code Archive #17 SUCCESS.
+- Vercel Production READY pada deployment `dpl_4bJA5kZqGuiRAUpC3EcGcRTAPU1S` dari commit `02eb52a`.
+- Uji browser dua akun dan regresi visual masih pending; tidak mengklaim gameplay runtime lulus sebelum diuji.
+
 ## 23 Desember 2026 — menjaga snapshot room saat koneksi terputus
 - Memperbaiki `refreshRoom`: kegagalan request sementara tidak lagi menghapus room dari state; snapshot terakhir dipertahankan dan pesan gangguan ditampilkan.
 - Tidak mengubah kontrak Edge Function, database, alur join/ready/start, atau biaya layanan.
