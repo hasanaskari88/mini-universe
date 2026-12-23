@@ -1,3 +1,20 @@
+# Status arsitektur terkini — 23 Desember 2026
+
+Grisan Universe saat ini menggunakan alur room bersama yang dirilis: Login → Lounge/room → semua pemain siap → host mulai → posisi start acak otomatis → Grisan Circuit lima soal dari server → BOOST → finish/hasil → leaderboard/riwayat. Status rilis dan gerbang uji terperinci berada di [Arsip Induk](PROJECT_MASTER.md) dan [Roadmap](ROADMAP.md).
+
+### Sinkronisasi Lounge / Waiting Room
+- Database Production sudah memiliki trigger untuk mengirim private Broadcast `room_changed` pada perubahan membership/ready dan perubahan host/status room.
+- Browser memperlakukan event hanya sebagai sinyal invalidasi; snapshot resmi dibaca ulang melalui `racing-lobby?action=get`.
+- Policy private channel tetap membatasi subscriber ke anggota room; jangan mengubahnya menjadi public.
+- Dua log `Unauthorized` ditemukan dalam jendela pemeriksaan 24 jam. Penyebab belum diketahui; session/token timing, urutan subscribe, membership dan cleanup channel masih perlu diperiksa.
+- Event beruntun dapat memicu beberapa request snapshot. Rencana perbaikan frontend: maksimal satu request aktif dan satu susulan; pertahankan snapshot terakhir saat error.
+- Tidak ada polling berkala, broadcast duplikat, provider eksternal, tabel, migration, atau Edge Function baru yang dibutuhkan saat ini.
+- Daftar room tetap memakai refresh manual. Uji dua akun/perangkat dan pengukuran sebelum rilis wajib dilakukan.
+
+Rujukan: [Audit sinkronisasi Lounge](LOUNGE_WAITING_ROOM_SYNC_AUDIT_2026-12-23.md), [ADR-031](DECISIONS.md), [Known Issues](KNOWN_ISSUES.md), [Testing](TESTING.md).
+
+---
+
 # Arsitektur Grisan Universe
 Diperbarui: 22 Desember 2026.
 
