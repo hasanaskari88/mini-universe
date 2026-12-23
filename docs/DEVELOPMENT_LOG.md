@@ -235,3 +235,11 @@ Peringkat kualifikasi juga diturunkan dari hasil tersimpan dengan urutan benar t
 - Kart remote memakai geometri ringan agar satu scene dapat menampilkan hingga 14 kart lain; standings akhir room dibaca dari ledger attempt.
 - Supabase Functions CI #28 SUCCESS (Deno type-check). Mini Universe CI #443 SUCCESS (TypeScript check dan production build).
 - Tidak ada migration/deploy Production, deploy Vercel, perubahan main, atau klaim uji browser/multi-akun. Detail: [ROOM_MULTIPLAYER_IMPLEMENTATION_2026-12-23](ROOM_MULTIPLAYER_IMPLEMENTATION_2026-12-23.md).
+
+
+### 23 Desember 2026 — hardening transaksi room
+- Mengunci seluruh roster row pada atomic start untuk mencegah race condition antara perubahan ready/leave dan start.
+- Mengubah RPC leave agar attempt pemain yang keluar saat race menjadi failed dengan durasi resmi, menjaga riwayat dan standings; profil pemain yang keluar tetap diambil untuk hasil room.
+- Mengubah RPC pada migration terpadu ke `search_path = ''` dan schema-qualified relation.
+- Supabase Functions CI #29 SUCCESS. Mini Universe CI #447 menunggu hasil saat catatan ini ditulis.
+- Tidak ada perubahan Production. Migration belum diuji karena belum tersedia development database; quotation Supabase branch US$0.01344/jam, belum dibuat menunggu persetujuan biaya.
