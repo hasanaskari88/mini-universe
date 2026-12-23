@@ -66,3 +66,14 @@ Detail: [Audit Terpadu Admin, Lounge, Hub Game, dan Hasil](UNIVERSE_SUPPORT_FLOW
 - [ ] Browser E2E dua akun/perangkat, reconnect, HP/desktop, dan beban 20–100 pemain.
 
 Detail: [UNIVERSE_SUPPORT_FLOW_AUDIT_2026-12-24](UNIVERSE_SUPPORT_FLOW_AUDIT_2026-12-24.md). Tidak ada migration atau deployment Production/Preview.
+
+
+## Ketergantungan integrasi bank soal — 24 Desember 2026
+
+- [x] Memeriksa cache privat, tabel assignment, aksi admin, dan kontrak URL yang dipanggil Grisan.
+- [x] Memeriksa recursive tree branch main repositori CBT rekanan; endpoint app/api/integrations/grisan/questions/route.ts dan alternatif yang cocok belum ditemukan.
+- [x] Menetapkan fallback: Grisan Circuit tetap memakai generator soal server; tidak menebak format payload atau memberi akses DB lintas proyek yang terlalu luas.
+- [ ] Menyediakan endpoint read-only resmi di CBT rekanan atau menyepakati format snapshot aman.
+- [ ] Setelah sumber tersedia, validasi payload, filter tipe soal yang didukung, dan aktifkan assignment di runtime.
+
+Koneksi repo rekanan saat ini read-only. Tidak ada perubahan pada repo rekanan, database, atau deployment.
