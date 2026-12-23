@@ -251,3 +251,10 @@
 - Attempt practice aktif tetap tidak disentuh; seluruh histori tetap dipertahankan.
 - Commit migration: edba3762498b950d7726d8191eab876034512d49.
 - Menunggu clean migration CI; tidak ada perubahan Production.
+
+
+## 24 Desember 2026 — sinkronisasi kart private Realtime
+- Menyamakan urutan bootstrap JWT channel kart pada halaman Racing dengan Lounge.
+- Kart remote subscribe setelah getSession dan realtime.setAuth; pengiriman 4 Hz menunggu SUBSCRIBED.
+- Commit: 22fb2fa0266c7024b067c150afe6bb336afcdd11.
+- Menunggu CI dan E2E dua akun; belum ada deploy Production.
