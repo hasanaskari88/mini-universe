@@ -183,6 +183,6 @@ Rancangan di atas kini sudah mulai diimplementasikan pada branch audit:
 - Qualification tetap tidak memberi reward poin; solo practice aktif tidak ditutup otomatis.
 - Cleanup room kedaluwarsa tidak lagi dipanggil pada list/current/get/join/ready/leave.
 
-Verifikasi saat update: Supabase Functions CI #27 SUCCESS; Mini Universe CI #439 SUCCESS (TypeScript check dan production build). Migration belum diuji pada database non-production. Belum ada browser test, dua akun, 15 peserta, atau pengukuran Realtime. Production schema/Edge Functions belum diperbarui; main dan Vercel Production tidak berubah.
+Verifikasi saat update: Supabase Functions CI #28 SUCCESS; Mini Universe CI #443 SUCCESS (TypeScript check dan production build). Migration belum diuji pada database non-production. Belum ada browser test, dua akun, 15 peserta, atau pengukuran Realtime. Production schema/Edge Functions belum diperbarui; main dan Vercel Production tidak berubah.
 
 Status gap: pemulihan penuh posisi lintasan saat reconnect, pengujian 2/15 peserta, dan review SQL migration masih terbuka. UI standings room dasar sudah tersedia dari ledger. Rincian: [ROOM_MULTIPLAYER_IMPLEMENTATION_2026-12-23](ROOM_MULTIPLAYER_IMPLEMENTATION_2026-12-23.md).
