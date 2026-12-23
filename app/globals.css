@@ -865,3 +865,29 @@ html:has(.buto-playing),body:has(.buto-playing){height:100%;overflow:hidden}
 .games-hub-card p{min-height:48px;color:#d4e0e7;font-size:14px;line-height:1.55}.games-hub-play{display:flex;align-items:center;justify-content:space-between;margin-top:18px;padding:13px 16px;border-radius:13px;background:linear-gradient(135deg,#ffe47a,#f4b43c);color:#3e2c0d;font-size:12px;font-weight:1000;text-decoration:none;box-shadow:0 4px 0 #9e681f}
 .games-hub-note{margin:24px auto 0;max-width:760px;color:#b7c7d1;text-align:center;font-size:12px;line-height:1.6}
 @media(max-width:680px){.games-hub-grid{grid-template-columns:1fr}.games-hub-art{min-height:150px}.games-hub-card-body{padding:18px}.games-hub-card p{min-height:0}.games-hub-header{padding:14px 16px}.lounge-game-hub{padding:8px 9px;font-size:10px}}
+
+/* Admin activity foundation */
+.admin-entry-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0}
+.admin-entry-link{display:flex;flex-direction:column;gap:5px;padding:14px;border:1px solid #d8e4ec;border-radius:14px;background:#f7fbff;color:#17334b;font-weight:900;text-decoration:none}
+.admin-entry-link span{color:#617487;font-size:12px;font-weight:600}
+.admin-activity{display:grid;gap:18px;margin:24px 0}
+.admin-activity-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#617487;font-size:12px}
+.admin-activity-tabs{display:flex;gap:7px;overflow-x:auto;padding:3px 0 8px}
+.admin-activity-tabs button{flex:0 0 auto;border:1px solid #d6e1e9;border-radius:999px;background:#f5f8fb;padding:9px 13px;color:#37516a;font-size:12px;font-weight:800}
+.admin-activity-tabs button.active{background:#173e4a;color:#fff;border-color:#173e4a}
+.admin-activity-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.admin-activity-stats article{display:flex;flex-direction:column;gap:5px;padding:16px 12px;border-radius:15px;background:linear-gradient(145deg,#e8f7f3,#f6fbff);border:1px solid #d4e8e3}
+.admin-activity-stats strong{font-size:26px;color:#164d47}.admin-activity-stats span{font-size:11px;color:#4d6678;font-weight:700}
+.admin-activity h2{margin:4px 0 0;font-size:18px;color:#18354b}
+.admin-activity-list{display:grid;gap:8px}
+.admin-activity-list article{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:12px;padding:12px;border:1px solid #e0e8ee;border-radius:12px;background:#fbfdff}
+.admin-activity-list article div,.admin-activity-table td{display:flex;flex-direction:column;gap:4px}
+.admin-activity-list span,.admin-activity-list small,.admin-activity-table small{font-size:11px;color:#718195}
+.admin-activity-list b{font-size:11px}.admin-activity-list .is-complete{color:#16805b}.admin-activity-list .is-other{color:#a16b18}
+.admin-activity-table-wrap{overflow:auto;border:1px solid #dfe8ee;border-radius:13px}
+.admin-activity-table{width:100%;border-collapse:collapse;min-width:680px;text-align:left;font-size:12px}
+.admin-activity-table th,.admin-activity-table td{padding:11px 12px;border-bottom:1px solid #e8eef2;vertical-align:middle}
+.admin-activity-table th{background:#f0f6f8;color:#385369;font-size:11px;white-space:nowrap}
+.admin-activity-table td{color:#263f53}.admin-activity-table tr:last-child td{border-bottom:0}
+.admin-activity-note{padding:12px 14px;border-radius:12px;background:#fff8e6;color:#765c25;font-size:12px;line-height:1.55}
+@media(max-width:700px){.admin-entry-links{grid-template-columns:1fr}.admin-activity-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-activity-list article{grid-template-columns:1fr auto}.admin-activity-list small{grid-column:1/-1}}
