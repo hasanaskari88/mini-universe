@@ -172,7 +172,7 @@ returns text
 language plpgsql
 security definer
 set search_path = ''
-as $
+as $$
 declare
   target_room public.racing_rooms%rowtype;
   next_host uuid;
@@ -244,7 +244,7 @@ begin
 
   return 'left';
 end;
-$;
+$$;
 
 revoke all on function public.leave_racing_room(uuid, uuid) from public, anon, authenticated;
 grant execute on function public.leave_racing_room(uuid, uuid) to service_role;
