@@ -10,6 +10,7 @@
 - [x] Urutan hasil room dan leaderboard global disamakan: benar → skor/BOOST → waktu server; race room memakai elapsed_ms agar countdown tidak masuk waktu tempuh.
 - [ ] Source `main` belum sama dengan Production: database live 26 migration dan RPC start masih memiliki qualification/solo-best; Edge Functions live racing-lobby v6, racing-game v12, leaderboard v8, admin-player-management v9. Perlu satu rilis terkoordinasi setelah validasi, bukan deploy parsial.
 - [x] Pemain yang sudah finish tidak lagi diarahkan balik ke race saat anggota lain masih bermain; Lounge menampilkan hasil sementara dan menunggu room selesai.
+- [x] Broadcast manual ganda setelah start room dihapus; trigger racing_rooms tetap mengirim invalidasi status.
 - [ ] Audit leave/host transfer/reconnect masih dikerjakan secara statis.
 - [ ] Browser E2E dua akun, reconnect, visual HP/desktop, dan kapasitas tetap menunggu perangkat. Ini bukan alasan menghentikan pekerjaan statis.
 - Tidak ada perubahan Production DB, Edge Function Production, atau deployment pada batch audit ini.
