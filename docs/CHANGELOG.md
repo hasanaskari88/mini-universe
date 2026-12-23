@@ -1,5 +1,12 @@
 # Catatan Perubahan
 
+## 23 Desember 2026 — CI dan arsip dipusatkan pada main
+- Memperbaiki trigger workflow TypeScript/build, Supabase Functions, dan Database Migration agar push hanya berjalan pada `main`; menghapus branch audit dari jalur CI push.
+- Database Migration CI tetap berjalan pada pull request ke main dan dapat dijalankan manual; push migration di main kini menjalankan Supabase lokal disposable dari database kosong.
+- Hasil integrasi: Main CI #453 dan Supabase Functions CI #31 SUCCESS. Migration CI main menunggu hasil setelah perubahan trigger.
+- Arsip kode HTML searchable dari main berhasil dibuat pada workflow #5, retensi 90 hari.
+- Production tetap belum disentuh; migrasi dan Edge Functions harus diselaraskan lebih dulu.
+
 ## 23 Desember 2026 — integrasi penuh ke main
 - Pull Request [#3](https://github.com/heins14/grisan-universe/pull/3) berhasil digabungkan ke `main`.
 - Merge commit: `426e57d380097ebec8f82a88cb04b343ab9f74c1`; source yang digabung: `90f73a4a374da62db888a2ecd0eb334f5e377d3c`.

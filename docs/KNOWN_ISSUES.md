@@ -2,7 +2,13 @@
 Diperbarui: 23 Desember 2026.
 
 ## Status terbaru — 23 Desember 2026
-Branch audit memuat pilihan mode grid, start room atomik, countdown, official race attempts, private Broadcast untuk kart remote, dan standings room dasar. Supabase Functions CI #28 serta Mini Universe CI #443 SUCCESS. Migration belum diuji di non-production/Production; browser, dua akun, 15 peserta, pengukuran Realtime, dan reconnect penuh masih terbuka. `main` dan Production tidak berubah.
+- Semua implementasi yang tertahan sudah digabung ke `main` melalui PR #3; merge commit `426e57d380097ebec8f82a88cb04b343ab9f74c1`.
+- Mini Universe CI #453 lulus (TypeScript check + production build); Supabase Functions CI #31 lulus (Deno type-check).
+- Code Archive HTML berhasil dibuat dari `main` melalui workflow run #5: [artefak arsip](https://github.com/heins14/grisan-universe/actions/runs/51259259718).
+- Database Migration CI sebelumnya lulus pada branch audit, tetapi workflow push belum diarahkan ke `main`; perbaikan workflow sekarang membuat push migration ke `main` menjalankan reset lokal bersih. Tunggu hasil run main sebelum menyatakan migrasi tervalidasi di main.
+- Production belum diselaraskan dengan migration/Edge Functions terbaru. Jangan deploy schema atau fungsi sebelum verifikasi migrasi dan kondisi live.
+- Uji browser, dua akun/perangkat, 15 peserta, pengukuran Realtime, dan reconnect penuh masih terbuka.
+- `main` adalah satu-satunya jalur pengembangan aktif; branch audit dibekukan sebagai referensi historis.
 
 
 ## Selesai di sisi kode/server

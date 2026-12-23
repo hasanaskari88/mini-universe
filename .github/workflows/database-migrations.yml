@@ -3,7 +3,7 @@ name: Database Migration CI
 on:
   push:
     branches:
-      - audit/comprehensive-2026-12-22
+      - main
     paths:
       - "supabase/migrations/**"
       - "supabase/config.toml"

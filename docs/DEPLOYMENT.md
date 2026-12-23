@@ -1,6 +1,15 @@
 # Deployment Grisan Universe
 
-Diperbarui: 22 Desember 2026.
+Diperbarui: 23 Desember 2026.
+
+## Status integrasi terbaru — main
+- PR #3 sudah digabung; merge commit `426e57d380097ebec8f82a88cb04b343ab9f74c1`.
+- Main CI #453 SUCCESS untuk typecheck dan production build; Supabase Functions CI #31 SUCCESS untuk Deno type-check.
+- Code Archive HTML berhasil dibuat dari main pada workflow run #5.
+- Migration CI sekarang diarahkan ke push `main` (sebelumnya hanya push branch audit). Hasil run main masih harus diperiksa.
+- **Belum ada deployment Production untuk paket multiplayer terbaru.** Database Production belum menerima migration room/grid terbaru dan Edge Functions Production belum dipastikan selaras.
+- Jangan menjalankan migration Production atau deploy Edge Functions sampai migration CI main lulus dan schema live/migration history diverifikasi.
+
 
 ## Target
 - GitHub: `heins14/grisan-universe`, branch `main`.

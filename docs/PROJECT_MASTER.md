@@ -28,19 +28,20 @@ Repository: `heins14/grisan-universe`. **Branch pengembangan utama: `main`**. Se
 - Cleanup expired room tidak lagi berjalan pada operasi baca/ready.
 
 ### Verifikasi dan rilis
-- Supabase Functions CI #28 SUCCESS (Deno type-check).
-- Mini Universe CI #443 SUCCESS (TypeScript check dan production build).
-- Migration source belum diuji pada database non-production atau diterapkan ke Production.
+- Main CI #453 SUCCESS (TypeScript check dan production build) pada hasil integrasi.
+- Supabase Functions CI #31 SUCCESS (Deno type-check empat Edge Functions).
+- Code Archive HTML berhasil dibuat dari main; workflow run #5, artefak retensi 90 hari.
+- Database Migration CI pernah lulus pada source branch audit; trigger push kini dipusatkan ke main dan hasil run main setelah perbaikan masih ditunggu.
 - Belum ada uji browser, dua akun/perangkat, 15 peserta, atau pengukuran Realtime.
-- Tidak ada deploy Edge Functions/Supabase/Vercel Production. `main` tetap tidak berubah.
+- Production belum menerima migration room/grid terbaru atau deployment Edge Functions terbaru; belum ada klaim Production siap.
 - UI standings room dasar sudah membaca ledger; pemulihan penuh posisi lintasan saat reconnect dan pengujian browser masih perlu diselesaikan.
 
 ### Fokus berikutnya
-1. Mini Universe CI #443 SUCCESS; lanjut review SQL migration pada database non-production.
-2. Review SQL migration dan uji pada database non-production.
-3. Uji solo regression dan dua akun untuk ketiga mode, countdown, reconnect, answer/fail, dan active practice conflict.
-4. Uji standings room dasar; kemudian uji 15 peserta dan ukur Realtime.
-5. Rilis hanya setelah source, migration, Edge Functions, dan Vercel dikoordinasikan.
+1. Pastikan Database Migration CI dari main lulus setelah trigger push dipusatkan ke main.
+2. Review urutan migration terhadap migration history dan schema Production tanpa mengubah database.
+3. Siapkan satu rilis terkoordinasi: migration, Edge Functions, dan Vercel Production setelah prasyarat aman.
+4. Uji browser alur solo dan dua akun room; setelah stabil, uji kapasitas bertahap hingga 15 pemain.
+5. Perbarui arsip kode HTML dan dokumen pada setiap batch main.
 
 Detail: [Implementasi Multiplayer](ROOM_MULTIPLAYER_IMPLEMENTATION_2026-12-23.md) · [Rekonsiliasi Arsitektur](ROOM_ARCHITECTURE_RECONCILIATION_2026-12-23.md) · [Roadmap](ROADMAP.md) · [Known Issues](KNOWN_ISSUES.md).
 

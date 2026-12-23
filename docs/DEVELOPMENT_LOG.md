@@ -1,4 +1,11 @@
-# Log Pengembangan — 22 Desember 2026
+# Log Pengembangan — 23 Desember 2026
+
+## 23 Desember 2026 — menutup jalur CI branch audit
+- Menetapkan `main` sebagai satu-satunya branch aktif pada workflow typecheck/build, Supabase Functions, dan Database Migration.
+- Menghapus trigger push branch `audit/comprehensive-2026-12-22`; branch tersebut hanya disimpan sebagai referensi riwayat dan tidak menerima pengembangan.
+- CI main setelah merge: run #453 TypeScript/build SUCCESS; run #31 Deno check SUCCESS.
+- Workflow Database Migration diperbaiki agar push migration ke main memicu clean reset pada Supabase lokal. Hasil run main ditunggu sebelum klaim migrasi lulus pada jalur utama.
+- Production tidak diubah. Perlu rekonsiliasi schema/migration history live sebelum migrasi Production dan deploy Edge Functions.
 
 ## 23 Desember 2026 — integrasi penuh ke main
 - Pull Request [#3](https://github.com/heins14/grisan-universe/pull/3) berhasil digabungkan ke `main`.
