@@ -252,7 +252,7 @@ Detail bukti dan urutan batch: [PRODUCT_AUDIT_2026-12-22](PRODUCT_AUDIT_2026-12-
 - [x] Countdown bersama dan status room starting/racing/finished di server.
 - [x] Kart remote lewat private Realtime Broadcast; gerak tidak menulis ke PostgreSQL.
 - [x] Refresh manual room; cleanup expired tidak lagi berjalan pada setiap pembacaan/ready.
-- [ ] Migration source belum diuji atau diterapkan di non-production/Production.
+- [x] Migration source diuji dari database kosong pada Supabase lokal ephemeral di GitHub Actions. [ ] Belum diterapkan ke Supabase Production atau diuji sebagai upgrade terhadap snapshot Production.
 - [x] Mini Universe CI #447 SUCCESS (TypeScript check dan production build).
 - [x] Supabase Functions CI #29 SUCCESS (Deno type-check).
 - [ ] Reconnect memulihkan attempt dan soal, tetapi posisi lintasan/state visual perlu uji dan penyempurnaan.
@@ -265,7 +265,7 @@ Detail bukti dan urutan batch: [PRODUCT_AUDIT_2026-12-22](PRODUCT_AUDIT_2026-12-
 Beberapa checklist lama di atas adalah snapshot sebelum batch multiplayer dan tidak lagi menggambarkan source terbaru. Source audit sekarang sudah memuat tiga grid mode, atomic start/countdown, remote kart, standings, refresh manual, roster lock, dan penanganan leave saat race. CI #447 dan Supabase Functions CI #29 SUCCESS.
 
 Isu yang benar-benar masih terbuka:
-- [ ] Migration room capacity/context/grid/atomic start belum diuji di non-production atau diterapkan ke Production.
+- [x] Migration room capacity/context/grid/atomic start lulus instalasi bersih pada Supabase lokal ephemeral. [ ] Belum diterapkan ke Production dan jalur upgrade Production masih perlu review.
 - [ ] Browser test dua akun/perangkat untuk tiga mode, start bersamaan, answer/fail, leave, dan reconnect belum dilakukan.
 - [ ] Uji kapasitas 15 peserta dan pengukuran Realtime belum dilakukan.
 - [ ] Reconnect mengembalikan attempt/soal, tetapi posisi lintasan visual tidak disimpan sebagai state authoritative dan perlu evaluasi saat uji.
@@ -278,4 +278,4 @@ Isu yang benar-benar masih terbuka:
 - [x] TypeScript check dan production build lulus pada branch audit.
 - [ ] Belum ada browser E2E atau uji dua akun/perangkat; multiplayer belum boleh dinyatakan tervalidasi end-to-end.
 - [ ] Belum mengukur kapasitas Realtime 15 pemain.
-- [ ] Migration belum diterapkan ke Supabase Production dan belum dilakukan uji upgrade terhadap snapshot Production.
+- [ ] Migration belum diterapkan ke Supabase Production; uji upgrade terhadap snapshot/schema Production masih terbuka.
