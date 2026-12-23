@@ -219,3 +219,12 @@ Detail bukti dan urutan batch: [PRODUCT_AUDIT_2026-12-22](PRODUCT_AUDIT_2026-12-
 - Belum ada starting grid, host start, countdown, atau kart peserta remote.
 - Migration konteks attempt/durasi/kapasitas dan Edge Function versi terbaru belum diterapkan ke Supabase Production. Jangan menganggap kapasitas 15 aktif di DB.
 - Browser dan uji multi-akun belum dilakukan.
+
+
+## Keputusan desain baru — belum diimplementasikan
+- Room belum mendukung pilihan mode starting grid: kualifikasi khusus, hasil solo terbaik, atau acak.
+- Hasil solo terbaik harus dipilih dari attempt practice selesai yang sah; peserta tanpa hasil akan mendapat fallback undian server pada mode solo-best.
+- UI room belum menyediakan refresh manual khusus saat kanal realtime terputus (daftar room sudah punya tombol segarkan).
+- Jangan menambah polling timer ke roster. Gunakan event Realtime + snapshot Edge Function; refresh manual hanya fallback.
+- Layanan realtime terpisah belum diperlukan; ukur Supabase Realtime lebih dahulu.
+- Rincian keputusan: `ROOM_STARTING_GRID_AND_REALTIME_DECISIONS_2026-12-23.md`.
