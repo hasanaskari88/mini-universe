@@ -1,3 +1,9 @@
+## 24 Desember 2026 — validasi akhir audit ledger poin
+- Mini Universe CI run 51461359260 SUCCESS (TypeScript check + production build).
+- Supabase Functions CI run 51461353094 SUCCESS (Deno check racing-lobby, racing-game, leaderboard, admin-player-management).
+- Code Archive run 51461499895 SUCCESS setelah dokumen audit dan arsip diperbarui.
+- Tidak ada migration/schema atau deploy Production/Preview.
+
 ## 24 Desember 2026 — audit konsistensi ledger poin dan rekap aktivitas
 - Audit lintas pengelola peserta, profil, rekap aktivitas, dan leaderboard menemukan pembacaan ledger satu halaman pada daftar peserta/profil serta batas 20.000 ledger dan 5.000 attempt pada rekap.
 - Memperbaiki paginasi ledger daftar peserta dan profil; profil tidak lagi menampilkan total parsial ketika pembacaan gagal.

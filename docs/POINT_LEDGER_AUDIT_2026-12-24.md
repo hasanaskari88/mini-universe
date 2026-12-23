@@ -35,7 +35,9 @@ Pendekatan lanjutan yang paling ringan adalah mengirim satu ringkasan hasil keti
 ## Validasi dan batas rilis
 
 - Audit source dilakukan pada jalur pengelola → ledger → profil → leaderboard.
-- CI untuk commit terbaru pada saat catatan dibuat masih berjalan/menunggu; hasil final harus diperbarui setelah workflow selesai.
+- Mini Universe CI run `51461359260` SUCCESS (TypeScript + production build).
+- Supabase Functions CI run `51461353094` SUCCESS (Deno check seluruh Edge Functions).
+- Code Archive run `51461499895` SUCCESS setelah dokumen batch diperbarui.
 - Browser E2E, tampilan HP/desktop, dan pengujian beban belum dilakukan.
 - Tidak ada perubahan schema/migration, Production DB, Edge Function Production, Vercel Production, atau Preview deployment pada batch ini.
 

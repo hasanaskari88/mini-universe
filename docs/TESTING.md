@@ -35,6 +35,8 @@ Tidak ada deploy Production atau Preview untuk batch ini.
 - [x] Daftar peserta: ledger dibaca per 1.000 baris sampai habis.
 - [x] Profil: seluruh ledger dibaca bertahap; riwayat tampilan dibatasi pada 12 item terbaru.
 - [x] Rekap aktivitas: ledger dan riwayat balapan dibaca bertahap tanpa batas buatan 20.000/5.000 baris.
-- [ ] Mini Universe CI dan Supabase Functions CI untuk commit terbaru masih harus dikonfirmasi; lihat [audit ledger](POINT_LEDGER_AUDIT_2026-12-24.md).
+- [x] Mini Universe CI `51461359260` sukses (TypeScript + production build).
+- [x] Supabase Functions CI `51461353094` sukses (Deno check seluruh Edge Functions).
+- [x] Code Archive `51461499895` sukses setelah arsip diperbarui.
 - [ ] Browser E2E, HP/desktop, dan beban belum diuji.
 - [ ] Dua game HTML belum mengirim hasil ke ledger/riwayat/leaderboard.

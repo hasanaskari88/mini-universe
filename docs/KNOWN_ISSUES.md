@@ -7,7 +7,7 @@ Tanggal pembaruan: 24 Desember 2026.
 ## Belum selesai
 
 - [ ] Hasil dua game HTML mandiri belum masuk ke profil, ledger poin, riwayat, atau leaderboard; kontrak penerimaan hasil yang aman belum dibuat.
-- [ ] CI untuk batch konsistensi ledger poin (commit `e6e0bb3`) perlu dikonfirmasi setelah workflow selesai; E2E browser tetap menunggu perangkat.
+- [x] Mini Universe CI `51461359260`, Supabase Functions CI `51461353094`, dan Code Archive `51461499895` sukses untuk batch ledger poin; E2E browser tetap menunggu perangkat.
 
 - [x] Mini Universe CI dan Supabase Functions CI batch terbaru sukses untuk attempt selesai saat reload, redirect ke Lounge, dan comparator ranking room/global.
 - [x] Code Archive final dokumentasi sukses (run 51455538275).
