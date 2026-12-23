@@ -77,3 +77,5 @@ Branch audit tetap menjadi tempat integrasi. `main`, Supabase Production, dan Ve
 - Repository bersifat public; job berjalan pada runner GitHub Actions, bukan membuat instance cloud Supabase. Tidak ada secret Production, tidak ada koneksi ke DB Production, dan tidak ada deploy.
 - Run pertama: [Database Migration CI #1](https://github.com/heins14/grisan-universe/actions/runs/51255402529) — status saat pencatatan: queued. Belum boleh disebut lulus sampai job selesai.
 - Tujuan test adalah menjalankan migration asli dan seluruh schema project, bukan mock schema atau backend tiruan.
+
+- Hasil run pertama #1: gagal pada validasi konfigurasi CLI karena opsi `inbucket` lama tidak didukung versi Supabase CLI terbaru; kegagalan terjadi sebelum stack/database dimulai dan belum menguji migration. Konfigurasi diperbaiki dengan memakai default SMTP lokal. Run kedua #2 sedang queued saat pembaruan ini; tunggu hasilnya sebelum menyatakan migration lulus.
