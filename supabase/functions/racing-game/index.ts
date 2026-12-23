@@ -139,9 +139,12 @@ Deno.serve(async(req:Request)=>{
   const attemptId=typeof body.attemptId==="string"?body.attemptId:"";
   if(!/^[0-9a-f-]{36}$/i.test(attemptId))return reply({error:"Petualangan tidak valid."},400);
   const now=new Date().toISOString();
-  const {data:failed,error:failError}=await admin.from("racing_attempts").update({status:"failed",completed_at:now,updated_at:now}).eq("id",attemptId).eq("player_id",userData.user.id).eq("status","active").select("id,room_id").maybeSingle();
+  const {data:failed,error:failError}=await admin.from("racing_attempts").update({status:"failed",completed_at:now,updated_at:now}).eq("id",attemptId).eq("player_id",userData.user.id).eq("status","active").select("id,room_id,attempt_type").maybeSingle();
   if(failError)return reply({error:"Status petualangan belum dapat disimpan."},500);
-  if(failed?.room_id)await syncRoomRaceStatus(admin,failed.room_id);
+  if(failed?.room_id){
+   if(failed.attempt_type==="race")await syncRoomRaceStatus(admin,failed.room_id);
+   else await notifyRoomChanged(admin,failed.room_id);
+  }
   return reply({failed:Boolean(failed)});
  }
  if(body.action==="answer"){
@@ -164,7 +167,10 @@ Deno.serve(async(req:Request)=>{
    });
    if(completeError)return reply({error:"Hasil balapan belum dapat disimpan. Coba lagi."},500);
    if(!completed)return reply({error:"Jawaban sudah diproses atau permainan berubah. Muat ulang permainan."},409);
-   if(attempt.room_id)await syncRoomRaceStatus(admin,attempt.room_id);
+   if(attempt.room_id){
+    if(attempt.attempt_type==="race")await syncRoomRaceStatus(admin,attempt.room_id);
+    else await notifyRoomChanged(admin,attempt.room_id);
+   }
   }else{
    const update={current_round:attempt.current_round+1,correct_count:correctCount,boost,question:nextQuestion,updated_at:now,question_started_at:now};
    const {data:changed,error:updateError}=await admin.from("racing_attempts").update(update).eq("id",attempt.id).eq("player_id",userData.user.id).eq("current_round",expectedRound).eq("status","active").select("id").maybeSingle();
