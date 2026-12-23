@@ -19,8 +19,9 @@ type ProfileRow = { id: string; display_name: string; avatar_key: string; avatar
 
 type QualificationRow = { player_id: string; status: string; correct_count: number; boost: number; elapsed_ms: number | null; created_at: string; completed_at: string | null };
 
-function roomView(room: RoomRow, members: MemberRow[], profiles: ProfileRow[], qualifications: QualificationRow[] = []) {
+function roomView(room: RoomRow, members: MemberRow[], profiles: ProfileRow[], qualifications: QualificationRow[] = [], soloBests: QualificationRow[] = []) {
   const qualificationByPlayer = new Map(qualifications.map((attempt) => [attempt.player_id, attempt]));
+  const soloBestByPlayer = new Map(soloBests.map((attempt) => [attempt.player_id, attempt]));
   const byId = new Map(profiles.map((profile) => [profile.id, profile]));
   const elapsed = (attempt: QualificationRow) => attempt.elapsed_ms ?? (attempt.completed_at ? Math.max(0, Date.parse(attempt.completed_at) - Date.parse(attempt.created_at)) : Number.MAX_SAFE_INTEGER);
   const ranked = qualifications.filter((attempt) => attempt.status === "completed")
@@ -57,6 +58,9 @@ function roomView(room: RoomRow, members: MemberRow[], profiles: ProfileRow[], q
           if (!attempt || attempt.status !== "completed") return null;
           return attempt.elapsed_ms ?? (attempt.completed_at ? Math.max(0, Date.parse(attempt.completed_at) - Date.parse(attempt.created_at)) : null);
         })(),
+        soloBestStatus: soloBestByPlayer.has(member.player_id) ? "available" : "random_fallback",
+        soloBestCorrect: soloBestByPlayer.get(member.player_id)?.correct_count ?? null,
+        soloBestBoost: soloBestByPlayer.get(member.player_id)?.boost ?? null,
       };
     }),
   };
@@ -80,7 +84,17 @@ async function getRoom(admin: any, roomId: string) {
     .select("player_id,status,correct_count,boost,elapsed_ms,created_at,completed_at")
     .eq("room_id", roomId).eq("attempt_type", "qualification");
   if (qualificationError) throw new Error("qualification_read_failed");
-  return roomView(room as RoomRow, (members || []) as MemberRow[], (profiles || []) as ProfileRow[], (qualifications || []) as QualificationRow[]);
+  const { data: soloBests, error: soloBestError } = ids.length
+    ? await admin.from("racing_attempts").select("player_id,status,correct_count,boost,elapsed_ms,created_at,completed_at")
+      .in("player_id", ids).is("room_id", null).eq("attempt_type", "practice").eq("status", "completed")
+      .eq("question->>grade", String(room.grade)).order("correct_count", { ascending: false }).order("elapsed_ms", { ascending: true })
+    : { data: [] as QualificationRow[], error: null };
+  if (soloBestError) throw new Error("solo_best_read_failed");
+  const bestByPlayer = new Map<string, QualificationRow>();
+  for (const attempt of (soloBests || []) as QualificationRow[]) {
+    if (!bestByPlayer.has(attempt.player_id)) bestByPlayer.set(attempt.player_id, attempt);
+  }
+  return roomView(room as RoomRow, (members || []) as MemberRow[], (profiles || []) as ProfileRow[], (qualifications || []) as QualificationRow[], [...bestByPlayer.values()]);
 }
 
 async function listRooms(admin: any) {
