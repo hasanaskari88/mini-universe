@@ -199,3 +199,7 @@ Audit skema menunjukkan `racing_rooms.started_at` sudah tersedia, tetapi attempt
 - [ ] Implementasikan host start, countdown bersama, grid 5×3, 14 kart remote, serta hasil race pada attempt yang sama.
 - [ ] Terapkan migration, deploy Edge Function/Vercel secara terkoordinasi, lalu uji dua akun dan 15 akun.
 - Detail: [ROOM_QUALIFICATION_IMPLEMENTATION_2026-12-23.md](ROOM_QUALIFICATION_IMPLEMENTATION_2026-12-23.md). Belum ada perubahan Production.
+
+
+## 23 Desember 2026 — kualifikasi room terhubung ke roster
+Lounge menampilkan status, skor, dan durasi kualifikasi dari ledger `racing_attempts`. Tombol siap dikunci sampai pemain menyelesaikan kualifikasi; validasi dilakukan kembali oleh `racing-lobby`. `racing-game` mengirim broadcast perubahan room setelah attempt selesai/gagal. RPC penyelesaian attempt mencatat durasi ke `elapsed_ms` dalam transaksi yang sama dengan hasil/poin. Belum ada starting grid atau race bersama. Belum deploy. Detail di `ROOM_QUALIFICATION_IMPLEMENTATION_2026-12-23.md`.
