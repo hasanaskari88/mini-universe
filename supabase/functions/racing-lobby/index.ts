@@ -41,7 +41,7 @@ function roomView(room: RoomRow, members: MemberRow[], profiles: ProfileRow[]) {
   };
 }
 
-async function getRoom(admin: ReturnType<typeof createClient>, roomId: string) {
+async function getRoom(admin: any, roomId: string) {
   const { data: room, error } = await admin.from("racing_rooms")
     .select("id,room_code,host_player_id,grade,max_players,status,created_at,expires_at")
     .eq("id", roomId).maybeSingle();
@@ -58,7 +58,7 @@ async function getRoom(admin: ReturnType<typeof createClient>, roomId: string) {
   return roomView(room as RoomRow, (members || []) as MemberRow[], (profiles || []) as ProfileRow[]);
 }
 
-async function listRooms(admin: ReturnType<typeof createClient>) {
+async function listRooms(admin: any) {
   const now = new Date().toISOString();
   const { data: rooms, error } = await admin.from("racing_rooms")
     .select("id,room_code,host_player_id,grade,max_players,status,created_at,expires_at")
@@ -88,7 +88,7 @@ function makeRoomCode() {
   return Array.from(bytes, (byte) => CODE_CHARS[byte % CODE_CHARS.length]).join("");
 }
 
-async function cleanupExpiredRooms(admin: ReturnType<typeof createClient>) {
+async function cleanupExpiredRooms(admin: any) {
   const { error } = await admin.from("racing_rooms").delete()
     .eq("status", "waiting").lte("expires_at", new Date().toISOString());
   if (error) throw new Error("cleanup_failed");
