@@ -50,7 +50,7 @@ async function getRoom(admin: any, roomId: string) {
   const { data: members, error: memberError } = await admin.from("racing_room_players")
     .select("room_id,player_id,is_ready,joined_at").eq("room_id", roomId).order("joined_at", { ascending: true });
   if (memberError) throw new Error("member_read_failed");
-  const ids = (members || []).map((member) => member.player_id);
+  const ids = (members || []).map((member: MemberRow) => member.player_id);
   const { data: profiles, error: profileError } = ids.length
     ? await admin.from("game_profiles").select("id,display_name,avatar_key,avatar_config").in("id", ids)
     : { data: [] as ProfileRow[], error: null };
@@ -65,16 +65,16 @@ async function listRooms(admin: any) {
     .eq("status", "waiting").gt("expires_at", now).order("created_at", { ascending: false }).limit(12);
   if (error) throw new Error("room_list_failed");
   if (!rooms?.length) return [];
-  const ids = rooms.map((room) => room.id);
+  const ids = rooms.map((room: RoomRow) => room.id);
   const { data: members, error: memberError } = await admin.from("racing_room_players")
     .select("room_id,player_id,is_ready,joined_at").in("room_id", ids).order("joined_at", { ascending: true });
   if (memberError) throw new Error("member_list_failed");
-  const playerIds = [...new Set((members || []).map((member) => member.player_id))];
+  const playerIds = [...new Set((members || []).map((member: MemberRow) => member.player_id))];
   const { data: profiles, error: profileError } = playerIds.length
     ? await admin.from("game_profiles").select("id,display_name,avatar_key,avatar_config").in("id", playerIds)
     : { data: [] as ProfileRow[], error: null };
   if (profileError) throw new Error("profile_list_failed");
-  return rooms.map((room) => roomView(
+  return rooms.map((room: RoomRow) => roomView(
     room as RoomRow,
     ((members || []) as MemberRow[]).filter((member) => member.room_id === room.id),
     (profiles || []) as ProfileRow[],
