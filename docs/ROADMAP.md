@@ -1,5 +1,12 @@
 # Roadmap Grisan Universe
 
+## Hub Game — 23 Desember 2026
+- [x] Tambahkan dua game HTML mandiri ke Hub Game.
+- [x] Tambahkan navigasi Hub Game di Lounge.
+- [ ] Verifikasi akses game desktop dan HP setelah Production deploy.
+- [ ] Integrasi skor hanya jika diminta; bukan bagian rilis ini.
+
+
 ## Fokus aktif — 23 Desember 2026 (HUD dan kontrol lintasan)
 - [x] Perbaiki keterbacaan HUD dan meter BOOST.
 - [x] Tambahkan tap kiri/kanan lintasan, tetap mendukung swipe.
