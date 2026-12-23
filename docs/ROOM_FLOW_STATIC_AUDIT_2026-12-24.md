@@ -69,6 +69,13 @@ Memastikan kode aktif konsisten dengan alur tunggal Grisan Universe: room waitin
 - Broadcast manual setelah start dihapus pada commit 9900238b15a18dcd683e4b2a7117c43e0a15fcea; trigger database tetap menjadi sumber event untuk perubahan status. Jalur notifikasi lain tidak dihapus.
 - Tujuan: mengurangi event dan refresh snapshot berlebih tanpa mengubah private channel, policy, atau kontrak room.
 
+## Bootstrap JWT pada channel kart balapan
+
+- Audit membandingkan private channel Lounge dan kart. Lounge sudah menunggu getSession + realtime.setAuth sebelum subscribe; halaman Racing sebelumnya langsung subscribe.
+- Perbedaan ini berisiko membuat join payload private kart channel memakai token yang belum siap, sehingga kart remote tidak terlihat atau channel ditolak.
+- app/racing/page.tsx kini menunggu sesi, memanggil realtime.setAuth(session.access_token), lalu membuat dan subscribe channel kart. Broadcast 4 Hz baru dikirim setelah status SUBSCRIBED; timer dan channel dibersihkan saat effect berhenti.
+- Commit: 22fb2fa0266c7024b067c150afe6bb336afcdd11. Perlu CI dan E2E dua akun untuk memastikan perilaku runtime.
+
 ## Batas hasil audit
 
 - Pemeriksaan ini adalah review source dan migration, bukan pengujian interaktif.
