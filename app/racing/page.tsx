@@ -36,6 +36,7 @@ export default function RacingPage() {
   const [escaped, setEscaped] = useState(false);
   const [points, setPoints] = useState<number | null>(null);
   const [loading, setLoading] = useState(false);
+  const [countdown, setCountdown] = useState<number | null>(null);
   const [busy, setBusy] = useState(false);
   const [authRequired, setAuthRequired] = useState(false);
   const [error, setError] = useState("");
@@ -79,8 +80,19 @@ export default function RacingPage() {
       setLoading(false); return;
     }
     if (officialRoomRace && data.startedAt) {
-      const waitMs = Math.max(0, Math.min(10000, Date.parse(data.startedAt) - Date.now()));
-      if (waitMs > 0) await new Promise(resolve => window.setTimeout(resolve, waitMs));
+      const scheduledStart = Date.parse(data.startedAt);
+      const waitMs = Math.max(0, Math.min(10000, scheduledStart - Date.now()));
+      if (waitMs > 0) {
+        setCountdown(Math.ceil(waitMs / 1000));
+        await new Promise<void>(resolve => {
+          const timer = window.setInterval(() => {
+            const remaining = Math.max(0, scheduledStart - Date.now());
+            setCountdown(Math.ceil(remaining / 1000));
+            if (remaining <= 0) { window.clearInterval(timer); resolve(); }
+          }, 100);
+        });
+      }
+      setCountdown(null);
       const { data: activation, error: activationError } = await supabase.functions.invoke("racing-game", { body: { action: "activate_room", roomId: activeRoomId } });
       if (activationError || activation?.error) {
         setError(activation?.error || activationError?.message || "Balapan belum dapat diaktifkan.");
@@ -307,7 +319,7 @@ export default function RacingPage() {
         <section className="race-question-card buto-question-card">
           {loading ? <div className="race-finish-panel"><span className="finish-trophy">🏁</span><h2>Menyiapkan balapan…</h2><p>Menyiapkan lintasan dan soal.</p></div>
           : authRequired ? <div className="race-finish-panel"><span className="finish-trophy">🔐</span><h2>Masuk untuk bermain</h2><p>Hasil permainan akan disimpan pada akunmu.</p><Link className="race-primary" href="/login">Masuk ke akun pemain →</Link></div>
-          : !started ? <div className="race-finish-panel buto-start-panel"><span className="finish-trophy">🏎️</span><h2>{raceMode ? "Menyiapkan balapan bersama..." : roomId ? "Siap kualifikasi?" : "Siap balapan?"}</h2><p>{raceMode ? "Menghubungkan pemain dan menyelaraskan countdown." : roomId ? "Satu kesempatan untuk mencatat hasil kualifikasi room." : "Pilih kelas untuk memulai Grisan Circuit."}</p>
+          : !started ? <div className="race-finish-panel buto-start-panel"><span className="finish-trophy">🏎️</span><h2>{raceMode ? "Menyiapkan balapan bersama..." : roomId ? "Siap kualifikasi?" : "Siap balapan?"}</h2><p>{raceMode ? countdown !== null ? `Balapan dimulai dalam ${countdown}...` : "Menghubungkan pemain dan menyelaraskan countdown." : roomId ? "Satu kesempatan untuk mencatat hasil kualifikasi room." : "Pilih kelas untuk memulai Grisan Circuit."}</p>
               {!roomId ? <div className="grade-picker" role="group" aria-label="Pilih kelas">{[3, 4, 5, 6].map(value => <button key={value} className={grade === value ? "selected" : ""} onClick={() => setGrade(value)}>Kelas {value}</button>)}</div> : <div className="grade-hint">Kelas room: {grade}</div>}
               <div className="grade-hint">{"Perkalian & pembagian dasar · angka 1–10 · hasil maksimal 100"}</div>
               <button className="race-primary" onClick={() => void startRace()}>{roomId ? "MULAI KUALIFIKASI →" : "MULAI BALAPAN →"}</button>{error ? <p role="alert" className="race-instruction">{error}</p> : null}</div>
