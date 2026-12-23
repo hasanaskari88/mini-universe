@@ -31,17 +31,41 @@ Deno.serve(async(req:Request)=>{
  let body:Record<string,unknown>;try{body=await req.json();}catch{return reply({error:"Permintaan tidak valid."},400);}
  if(body.action==="start"){
   const grade=Number(body.grade);if(![3,4,5,6].includes(grade))return reply({error:"Pilih kelas 3, 4, 5, atau 6."},400);
+  const roomId=typeof body.roomId==="string"?body.roomId:"";
+  let attemptType="practice";
+  if(roomId){
+   if(!/^[0-9a-f-]{36}$/i.test(roomId))return reply({error:"Room tidak valid."},400);
+   const {data:room,error:roomError}=await admin.from("racing_rooms")
+    .select("id,grade,status,expires_at").eq("id",roomId).maybeSingle();
+   if(roomError||!room)return reply({error:"Room tidak ditemukan."},404);
+   if(room.status!=="waiting"||Date.parse(room.expires_at)<=Date.now())return reply({error:"Room belum menerima kualifikasi."},409);
+   if(room.grade!==grade)return reply({error:"Pilih kelas yang sama dengan room."},409);
+   const {data:membership,error:memberError}=await admin.from("racing_room_players")
+    .select("player_id").eq("room_id",roomId).eq("player_id",userData.user.id).maybeSingle();
+   if(memberError||!membership)return reply({error:"Kamu bukan anggota room ini."},403);
+   const {data:prior,error:priorError}=await admin.from("racing_attempts")
+    .select("id").eq("room_id",roomId).eq("player_id",userData.user.id)
+    .eq("attempt_type","qualification").limit(1).maybeSingle();
+   if(priorError)return reply({error:"Riwayat kualifikasi belum dapat diperiksa."},500);
+   if(prior)return reply({error:"Kualifikasi room hanya dapat dilakukan satu kali."},409);
+   attemptType="qualification";
+  }
   const now=new Date().toISOString();
   const {error:closeError}=await admin.from("racing_attempts")
    .update({status:"failed",completed_at:now,updated_at:now})
    .eq("player_id",userData.user.id).eq("status","active");
   if(closeError)return reply({error:"Balapan sebelumnya belum dapat ditutup. Coba lagi."},500);
   const question=makeQuestion(grade);
+  const attemptRow:Record<string,unknown>={player_id:userData.user.id,question,current_round:1,correct_count:0,boost:0,question_started_at:now,attempt_type:attemptType};
+  if(roomId)attemptRow.room_id=roomId;
   const {data:attempt,error}=await admin.from("racing_attempts")
-   .insert({player_id:userData.user.id,question,current_round:1,correct_count:0,boost:0,question_started_at:now})
+   .insert(attemptRow)
    .select("id").single();
-  if(error||!attempt)return reply({error:"Belum dapat memulai petualangan. Coba lagi."},500);
-  return reply({attemptId:attempt.id,grade,question:publicQuestion(question,1)});
+  if(error||!attempt){
+   if(error?.code==="23505")return reply({error:"Kualifikasi room sudah pernah digunakan."},409);
+   return reply({error:"Belum dapat memulai petualangan. Coba lagi."},500);
+  }
+  return reply({attemptId:attempt.id,grade,attemptType,roomId:roomId||null,question:publicQuestion(question,1)});
  }
  if(body.action==="fail"){
   const attemptId=typeof body.attemptId==="string"?body.attemptId:"";
