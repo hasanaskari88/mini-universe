@@ -66,3 +66,4 @@ Pembaruan verifikasi 23 Desember 2026: CI #374 berhasil (TypeScript + production
 
 
 Rancangan batch balapan bersama, kualifikasi gratis, dan starting grid tersedia di [docs/RACE_SESSION_AND_QUALIFICATION_DESIGN_2026-12-23.md](docs/RACE_SESSION_AND_QUALIFICATION_DESIGN_2026-12-23.md). Desain memakai Broadcast per checkpoint agar tetap hemat dan tidak menulis posisi kart per frame.
+\n\n## Arsip desain lintasan\n- [Riset lebar lintasan dan starting grid 15 peserta](docs/TRACK_WIDTH_AND_GRID_RESEARCH_2026-12-23.md)\n- [Desain sesi balapan room dan kualifikasi](docs/RACE_SESSION_AND_QUALIFICATION_DESIGN_2026-12-23.md)\n
