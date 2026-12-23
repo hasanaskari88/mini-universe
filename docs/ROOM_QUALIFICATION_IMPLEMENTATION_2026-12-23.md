@@ -32,7 +32,7 @@ Menghubungkan portal Lounge ke halaman Grisan Circuit yang sama untuk menjalanka
 
 ## CI source check
 - Supabase Functions CI run #7: **SUCCESS** — seluruh empat Edge Function lolos Deno check, termasuk `racing-game`.
-- Mini Universe CI run #389: TypeScript check **SUCCESS**; production build masih berjalan saat arsip diperbarui. Hasil akhir build belum boleh diklaim.
+- Mini Universe CI run #389: **SUCCESS** — TypeScript check dan Next.js production build lulus.
 
 ## Prinsip yang dipertahankan
 Satu `racing_attempts`, satu `racing-game`, satu scene balap, room lama tetap sumber membership, dan `racing_rooms.started_at` tetap disiapkan sebagai satu-satunya timestamp countdown. Tidak ada koordinat kart per frame yang ditulis ke database.
