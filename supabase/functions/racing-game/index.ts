@@ -41,7 +41,6 @@ async function syncRoomRaceStatus(admin: any, roomId: string) {
    .eq("id",roomId).in("status",["starting","racing"]).select("id").maybeSingle();
   changed=changed||Boolean(data);
  }
- if(changed)await notifyRoomChanged(admin,roomId);
 }
 Deno.serve(async(req:Request)=>{
  if(req.method==="OPTIONS")return new Response("ok",{headers:cors});
@@ -67,7 +66,6 @@ Deno.serve(async(req:Request)=>{
   if(room.status!=="starting"||!room.started_at||Date.parse(room.started_at)>Date.now())return reply({error:"Countdown belum selesai."},409);
   const {data:updated,error:updateError}=await admin.from("racing_rooms").update({status:"racing",updated_at:new Date().toISOString()}).eq("id",roomId).eq("status","starting").select("id").maybeSingle();
   if(updateError)return reply({error:"Status balapan belum dapat diperbarui."},500);
-  if(updated)await notifyRoomChanged(admin,roomId);
   return reply({activated:true});
  }
  if(body.action==="start_room"){
@@ -92,7 +90,6 @@ Deno.serve(async(req:Request)=>{
   const ownAttempt=(session.attempts||[]).find((entry:{playerId:string})=>entry.playerId===userData.user.id);
   if(!ownAttempt)return reply({error:"Attempt balapan belum tersedia. Muat ulang room."},500);
   await syncRoomRaceStatus(admin,roomId);
-  await notifyRoomChanged(admin,roomId);
   return reply({roomId,attemptId:ownAttempt.attemptId,gridPosition:ownAttempt.gridPosition,startedAt:session.startedAt,status:session.status,grade:room.grade,attemptType:"race",question:publicQuestion(ownAttempt.question as StoredQuestion,Number(ownAttempt.currentRound||1)),correctCount:Number(ownAttempt.correctCount||0),boost:Number(ownAttempt.boost||0)});
  }
  if(body.action==="start"){
