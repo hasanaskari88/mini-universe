@@ -24,9 +24,11 @@ Dua HTML adalah game mandiri. Yang diadopsi adalah pola interaksi yang sederhana
 ## Status verifikasi
 - [x] Audit dua HTML dan source aktif.
 - [x] Perubahan source tersimpan pada commit `b75ebe87fd1f9d71a17c16ad1b580182891eae12`.
-- [ ] CI build/typecheck untuk commit perubahan HUD dan touch.
-- [ ] Deploy Production setelah CI sukses.
-- [ ] Uji visual di browser desktop dan HP.
+- [x] Main CI #476 SUCCESS: TypeScript check dan Production build.
+- [x] Code Archive #46 SUCCESS untuk commit `5a5041c`.
+- [x] Vercel Production `dpl_CPJZb8jbUWtRABa4GxeuK7zVheSh` READY pada commit `5a5041c`.
+- [x] Route `/racing` merespons HTTP 200 dan petunjuk sentuh baru ter-render.
+- [ ] Uji visual langsung di browser desktop dan HP; pemeriksaan HTTP/HTML bukan pengganti uji visual.
 - [ ] Uji dua akun sampai finish; hasil, leaderboard, dan riwayat.
 - Catatan: perubahan ini belum dinyatakan lulus uji visual atau multiplayer end-to-end.
 
