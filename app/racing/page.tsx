@@ -162,30 +162,61 @@ export default function RacingPage() {
 
   useEffect(() => {
     if (!started || !raceMode || !roomId || !currentUserId) return;
+    let alive = true;
     let subscribed = false;
-    const channel = supabase.channel("racing-room:" + roomId, { config: { private: true, broadcast: { self: false } } });
-    channel.on("broadcast", { event: "kart_position" }, ({ payload }) => {
-      if (!payload || typeof payload.playerId !== "string" || payload.playerId === currentUserId) return;
-      const remote: RemoteKart = {
-        playerId: payload.playerId,
-        lane: Math.max(0, Math.min(2, Number(payload.lane) || 0)),
-        progress: Math.max(0, Number(payload.progress) || 0),
-        gridPosition: Math.max(1, Math.min(15, Number(payload.gridPosition) || 1)),
-        boost: Math.max(0, Math.min(100, Number(payload.boost) || 0)),
-        updatedAt: Date.now(),
-      };
-      setRemotePlayers(current => [...current.filter(item => item.playerId !== remote.playerId), remote]);
+    let channel: ReturnType<typeof supabase.channel> | null = null;
+
+    const connectRaceChannel = async () => {
+      const { data: { session }, error } = await supabase.auth.getSession();
+      if (!alive) return;
+      if (error || !session?.access_token) {
+        setError("Sesi pemain belum siap untuk sinkronisasi balapan. Muat ulang jika posisi teman belum terlihat.");
+        return;
+      }
+
+      // Bootstrap the player JWT before subscribing to the private kart channel.
+      await supabase.realtime.setAuth(session.access_token);
+      if (!alive) return;
+
+      channel = supabase.channel("racing-room:" + roomId, { config: { private: true, broadcast: { self: false } } });
+      channel.on("broadcast", { event: "kart_position" }, ({ payload }) => {
+        if (!alive || !payload || typeof payload.playerId !== "string" || payload.playerId === currentUserId) return;
+        const remote: RemoteKart = {
+          playerId: payload.playerId,
+          lane: Math.max(0, Math.min(2, Number(payload.lane) || 0)),
+          progress: Math.max(0, Number(payload.progress) || 0),
+          gridPosition: Math.max(1, Math.min(15, Number(payload.gridPosition) || 1)),
+          boost: Math.max(0, Math.min(100, Number(payload.boost) || 0)),
+          updatedAt: Date.now(),
+        };
+        setRemotePlayers(current => [...current.filter(item => item.playerId !== remote.playerId), remote]);
+      });
+      channel.subscribe(status => {
+        if (!alive) return;
+        subscribed = status === "SUBSCRIBED";
+      });
+    };
+
+    void connectRaceChannel().catch(error => {
+      if (alive) setError(error instanceof Error ? error.message : "Koneksi posisi pemain belum tersedia.");
     });
-    channel.subscribe(status => { subscribed = status === "SUBSCRIBED"; });
+
     const timer = window.setInterval(() => {
       const current = movementRef.current;
-      if (!subscribed || current.paused) return;
+      if (!subscribed || !channel || current.paused) return;
       void channel.send({ type: "broadcast", event: "kart_position", payload: {
         playerId: currentUserId, lane: current.lane, progress: current.progress,
         gridPosition: current.gridPosition, boost: current.boost,
       } });
     }, 250);
-    return () => { window.clearInterval(timer); void supabase.removeChannel(channel); setRemotePlayers([]); };
+
+    return () => {
+      alive = false;
+      subscribed = false;
+      window.clearInterval(timer);
+      if (channel) void supabase.removeChannel(channel);
+      setRemotePlayers([]);
+    };
   }, [started, raceMode, roomId, currentUserId, supabase]);
 
   useEffect(() => {
