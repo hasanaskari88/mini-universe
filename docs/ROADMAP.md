@@ -224,6 +224,6 @@ Detail utama: [ROOM_ARCHITECTURE_RECONCILIATION_2026-12-23.md](ROOM_ARCHITECTURE
 - [x] GitHub Actions Mini Universe CI #424 SUCCESS (TypeScript check + production build).
 - [ ] Uji dua akun/perangkat untuk ketiga mode, countdown, answer/fail, host disconnect, active practice conflict, dan reconnect.
 - [ ] Uji 15 peserta dan ukur Realtime messages/latency/reconnect.
-- [ ] Lengkapi tampilan hasil akhir room/leaderboard bersama.
+- [x] Tampilan standings room dasar dari `racing_attempts` (peringkat, benar, durasi, BOOST).
 
 Status ini hanya berlaku pada branch `audit/comprehensive-2026-12-22`. Production dan `main` belum berubah. Detail: [ROOM_MULTIPLAYER_IMPLEMENTATION_2026-12-23](ROOM_MULTIPLAYER_IMPLEMENTATION_2026-12-23.md).
