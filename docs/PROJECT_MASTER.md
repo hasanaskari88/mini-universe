@@ -749,3 +749,11 @@ Yang masih menjadi gate rilis: migration 20261223010000–20261223040000 belum d
 - Login satu kali CBT → Grisan menjadi arah. Jangan menyalin password. Periksa opsi tiket/sesi sementara yang diterbitkan CBT; sampai integrasi didukung dan diuji, login Grisan tetap fallback sementara. SSO belum aktif.
 - Fokus terdekat: alur game HTML, satu game multiplayer ringan, rekap hasil akhir, lalu SSO sederhana. Bank soal sinkron dan panel lanjutan tidak boleh menggeser fokus utama.
 - Lihat ADR-028–030 pada [Keputusan](DECISIONS.md), [Roadmap](ROADMAP.md), dan [Changelog](CHANGELOG.md).
+
+
+## Pembaruan implementasi sinkronisasi Lounge — 23 Desember 2026
+- Frontend `app/lounge/room.tsx` sudah menerapkan debounce 120 ms, satu request snapshot aktif, dan satu refresh susulan untuk event yang tiba selama fetch. Snapshot terakhir tetap tampil saat error.
+- Respons/error dari room yang sudah tidak aktif diabaikan; timer dibersihkan saat room berubah/unmount.
+- Commit kode: `36c44589750afc7d0e1b34f5a453bb7a0999275f`, `e3233fe6416d6206698e9d4ceae1d386a91a77d7`, `106436a569f479c77df7d6736a1d3cdc3035bb6e` pada `main`.
+- Code Archive #127 SUCCESS; Main CI #507 berjalan pada commit coalescing awal. CI untuk commit terakhir perlu dipastikan.
+- Dua log Unauthorized masih belum diketahui penyebabnya. Uji browser dua akun, reconnect, dan pengukuran belum dilakukan. Tidak ada deploy Production atau perubahan Supabase.
