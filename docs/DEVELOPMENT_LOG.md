@@ -1,3 +1,12 @@
+## 24 Desember 2026 — perbaikan paginasi profil dan kelas
+- Audit terpadu menemukan query profil/kelas belum dipaginasi pada admin activity, daftar pemain, reset PIN massal, dan leaderboard.
+- Menyamakan semua jalur tersebut memakai halaman 1.000 baris dengan urutan stabil dan ID sebagai tie-break; tanpa migration atau tabel baru.
+- Commit final: admin-player-management `39a86c9a3116b560a1caf4af3e6f67f10ef2ac7c`; leaderboard `e2c3ed72749c28e3c83f507110afa8414de9fc79`.
+- Mini Universe CI 51462469809 SUCCESS; Supabase Functions CI 51462469871 SUCCESS; Code Archive 51462469892 SUCCESS (artifact 17716734281).
+- Assignment paket soal belum dibaca runtime; hasil game HTML belum memiliki kontrak sesi/validator server. Keduanya tetap terbuka dan tidak diberi poin dari payload browser.
+- Tidak ada perubahan Production DB, Edge Function deploy, Vercel Production, atau Preview.
+- Detail: [Audit Terpadu Alur Pendukung](UNIVERSE_SUPPORT_FLOW_AUDIT_2026-12-24.md).
+
 ## 24 Desember 2026 — audit terpadu alur pendukung
 - Audit source mencakup admin/player management, rekap aktivitas, leaderboard Lounge, bank soal, katalog Hub Game, dan dua game HTML.
 - Gerbang admin berlapis sudah ada; panel mendukung bulk-create, edit nama, penempatan kelas, reset PIN, dan cetak kartu login.
