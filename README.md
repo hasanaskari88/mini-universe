@@ -63,3 +63,6 @@ Pembaruan verifikasi 23 Desember 2026: CI #374 berhasil (TypeScript + production
 - Supabase Functions CI #5 **SUCCESS**: Deno type-check untuk `admin-player-management`, `racing-lobby`, `racing-game`, dan `leaderboard`.
 - CI Deno sempat menemukan ketidakcocokan tipe join kelas pada Edge Function admin serta tipe client/query pada lobby. Keduanya diperbaiki; empat Edge Function kini lolos Deno check.
 - Ini hanya validasi source. Belum ada uji autentikasi langsung, reset PIN akun nyata, atau room 15 pemain. Migration dan Edge Function admin tetap belum diterapkan/deploy.
+
+
+Rancangan batch balapan bersama, kualifikasi gratis, dan starting grid tersedia di [docs/RACE_SESSION_AND_QUALIFICATION_DESIGN_2026-12-23.md](docs/RACE_SESSION_AND_QUALIFICATION_DESIGN_2026-12-23.md). Desain memakai Broadcast per checkpoint agar tetap hemat dan tidak menulis posisi kart per frame.
