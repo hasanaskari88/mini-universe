@@ -1,3 +1,11 @@
+## 24 Desember 2026 — keputusan integrasi paket soal
+
+- Endpoint read-only GET /api/integrations/grisan/questions harus tersedia dari CBT rekanan sebelum assignment paket soal di Grisan dapat diaktifkan.
+- Jangan membaca DB rekanan dengan kredensial service-role lintas proyek, menebak payload, atau mengirim kunci jawaban ke browser.
+- Generator soal server Grisan tetap menjadi fallback agar alur lima soal, BOOST, finish, dan leaderboard tidak terganggu.
+- Setelah endpoint tersedia: validasi kontrak dan tipe soal yang didukung, baru gunakan assignment per game.
+- Referensi: [UNIVERSE_SUPPORT_FLOW_AUDIT_2026-12-24](UNIVERSE_SUPPORT_FLOW_AUDIT_2026-12-24.md).
+
 # Keputusan Arsitektur (ADR)
 
 Dokumen ini mencatat keputusan penting, konteks, alasan, dan statusnya. Keputusan yang berubah tidak dihapus; tandai sebagai direvisi atau digantikan.
