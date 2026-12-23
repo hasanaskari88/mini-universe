@@ -16,7 +16,10 @@ type RoomRow = {
 type MemberRow = { room_id: string; player_id: string; is_ready: boolean; joined_at: string };
 type ProfileRow = { id: string; display_name: string; avatar_key: string; avatar_config: Record<string,string> };
 
-function roomView(room: RoomRow, members: MemberRow[], profiles: ProfileRow[]) {
+type QualificationRow = { player_id: string; status: string; correct_count: number; boost: number; elapsed_ms: number | null; created_at: string; completed_at: string | null };
+
+function roomView(room: RoomRow, members: MemberRow[], profiles: ProfileRow[], qualifications: QualificationRow[] = []) {
+  const qualificationByPlayer = new Map(qualifications.map((attempt) => [attempt.player_id, attempt]));
   const byId = new Map(profiles.map((profile) => [profile.id, profile]));
   return {
     id: room.id,
@@ -36,6 +39,16 @@ function roomView(room: RoomRow, members: MemberRow[], profiles: ProfileRow[]) {
         avatarConfig: profile?.avatar_config || null,
         isReady: member.is_ready,
         isHost: member.player_id === room.host_player_id,
+        qualificationStatus: qualificationByPlayer.get(member.player_id)?.status === "completed" ? "qualified"
+          : qualificationByPlayer.get(member.player_id)?.status === "failed" ? "failed"
+          : qualificationByPlayer.get(member.player_id)?.status === "active" ? "in_progress" : "not_started",
+        qualificationCorrect: qualificationByPlayer.get(member.player_id)?.correct_count ?? null,
+        qualificationBoost: qualificationByPlayer.get(member.player_id)?.boost ?? null,
+        qualificationElapsedMs: (() => {
+          const attempt = qualificationByPlayer.get(member.player_id);
+          if (!attempt || attempt.status !== "completed") return null;
+          return attempt.elapsed_ms ?? (attempt.completed_at ? Math.max(0, Date.parse(attempt.completed_at) - Date.parse(attempt.created_at)) : null);
+        })(),
       };
     }),
   };
@@ -55,7 +68,11 @@ async function getRoom(admin: any, roomId: string) {
     ? await admin.from("game_profiles").select("id,display_name,avatar_key,avatar_config").in("id", ids)
     : { data: [] as ProfileRow[], error: null };
   if (profileError) throw new Error("profile_read_failed");
-  return roomView(room as RoomRow, (members || []) as MemberRow[], (profiles || []) as ProfileRow[]);
+  const { data: qualifications, error: qualificationError } = await admin.from("racing_attempts")
+    .select("player_id,status,correct_count,boost,elapsed_ms,created_at,completed_at")
+    .eq("room_id", roomId).eq("attempt_type", "qualification");
+  if (qualificationError) throw new Error("qualification_read_failed");
+  return roomView(room as RoomRow, (members || []) as MemberRow[], (profiles || []) as ProfileRow[], (qualifications || []) as QualificationRow[]);
 }
 
 async function listRooms(admin: any) {
@@ -244,6 +261,10 @@ Deno.serve(async (req: Request) => {
     if (action === "ready") {
       if (room.status !== "waiting") return reply({ error: "Room sudah tidak dalam status menunggu." }, 409);
       if (typeof body.isReady !== "boolean") return reply({ error: "Status siap tidak valid." }, 400);
+      const myMember = room.players.find((member: { playerId: string }) => member.playerId === userId);
+      if (body.isReady && myMember?.qualificationStatus !== "qualified") {
+        return reply({ error: "Selesaikan kualifikasi room sampai finish sebelum menyatakan siap." }, 409);
+      }
       const { data, error } = await admin.from("racing_room_players")
         .update({ is_ready: body.isReady })
         .eq("room_id", roomId).eq("player_id", userId)
