@@ -21,6 +21,10 @@ type QualificationRow = { player_id: string; status: string; correct_count: numb
 function roomView(room: RoomRow, members: MemberRow[], profiles: ProfileRow[], qualifications: QualificationRow[] = []) {
   const qualificationByPlayer = new Map(qualifications.map((attempt) => [attempt.player_id, attempt]));
   const byId = new Map(profiles.map((profile) => [profile.id, profile]));
+  const elapsed = (attempt: QualificationRow) => attempt.elapsed_ms ?? (attempt.completed_at ? Math.max(0, Date.parse(attempt.completed_at) - Date.parse(attempt.created_at)) : Number.MAX_SAFE_INTEGER);
+  const ranked = qualifications.filter((attempt) => attempt.status === "completed")
+    .sort((a, b) => b.correct_count - a.correct_count || elapsed(a) - elapsed(b) || a.player_id.localeCompare(b.player_id));
+  const rankByPlayer = new Map(ranked.map((attempt, index) => [attempt.player_id, index + 1]));
   return {
     id: room.id,
     roomCode: room.room_code,
@@ -42,6 +46,7 @@ function roomView(room: RoomRow, members: MemberRow[], profiles: ProfileRow[], q
         qualificationStatus: qualificationByPlayer.get(member.player_id)?.status === "completed" ? "qualified"
           : qualificationByPlayer.get(member.player_id)?.status === "failed" ? "failed"
           : qualificationByPlayer.get(member.player_id)?.status === "active" ? "in_progress" : "not_started",
+        qualificationRank: rankByPlayer.get(member.player_id) ?? null,
         qualificationCorrect: qualificationByPlayer.get(member.player_id)?.correct_count ?? null,
         qualificationBoost: qualificationByPlayer.get(member.player_id)?.boost ?? null,
         qualificationElapsedMs: (() => {
