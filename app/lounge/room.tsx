@@ -47,6 +47,7 @@ export default function LoungeRoom() {
     pending: boolean;
     timer: ReturnType<typeof setTimeout> | null;
   }>({ inFlight: false, pending: false, timer: null });
+  const activeRoomIdRef = useRef<string | null>(null);
 
   const refreshRoom = useCallback((roomId: string) => {
     const state = roomRefreshRef.current;
@@ -64,8 +65,10 @@ export default function LoungeRoom() {
       void (async () => {
         try {
           const data = await lobbyAction("get", { roomId });
-          setRoom(data.room || null);
-          setRoomError("");
+          if (activeRoomIdRef.current === roomId) {
+            setRoom(data.room || null);
+            setRoomError("");
+          }
         } catch {
           // Keep the last confirmed room snapshot during transient network/function errors.
           setRoomError("Koneksi room sementara terganggu. Data terakhir tetap ditampilkan; coba segarkan kembali.");
@@ -117,12 +120,19 @@ export default function LoungeRoom() {
     return () => { alive = false; };
   }, [supabase, lobbyAction, refreshRooms]);
 
-  useEffect(() => () => {
+  useEffect(() => {
+    activeRoomIdRef.current = room?.id ?? null;
     const state = roomRefreshRef.current;
     if (state.timer) clearTimeout(state.timer);
     state.timer = null;
     state.pending = false;
-  }, []);
+    return () => {
+      const current = roomRefreshRef.current;
+      if (current.timer) clearTimeout(current.timer);
+      current.timer = null;
+      current.pending = false;
+    };
+  }, [room?.id]);
 
   useEffect(() => {
     if (room?.id && (room.status === "starting" || room.status === "racing")) {
