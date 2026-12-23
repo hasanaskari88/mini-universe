@@ -200,3 +200,11 @@
 - Login satu kali CBT → Grisan menjadi sasaran. Password CBT tidak disalin; opsi paling sederhana adalah tiket/sesi login sementara dari CBT bila didukung. SSO belum aktif dan login Grisan tetap fallback sementara.
 - Branch `feat/grisan-readonly-question-sync` di repository rekanan dibuat oleh assistant/automation pada pekerjaan sebelumnya, bukan oleh pengguna. Branch tersebut tidak menjadi jalur kerja aktif dan tidak akan digunakan untuk melanjutkan pengembangan rutin.
 - Keputusan rinci: ADR-028, ADR-029, ADR-030.
+
+
+## 24 Desember 2026 — satu formula scoring untuk practice dan room race
+- Menghapus sisa kondisi legacy yang memberi nol poin khusus untuk attempt `qualification` pada penyelesaian attempt.
+- Attempt aktif pada runtime baru hanya practice atau race room; formula poin tunggal tetap berdasarkan jumlah benar dan bonus BOOST.
+- Histori attempt qualification lama tetap disimpan; tidak ada penghapusan data.
+- Commit: `1dca88b642ac0b3aab416f3e5556f9563ea29469`.
+- CI/arsip untuk commit ini menunggu konfirmasi workflow; tidak ada deploy Production/Preview.
