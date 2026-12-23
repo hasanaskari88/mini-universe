@@ -469,3 +469,12 @@ Catatan ini **menggantikan status migration yang masih tertulis pending/gagal pa
 - Catatan sebelumnya menyatakan cabang qualification khusus pada Edge Function telah dihapus. Review RPC Production menunjukkan database sengaja tetap memberi nol poin pada attempt qualification historis.
 - Untuk menghindari respons UI yang berbeda dari ledger, guard tersebut dipulihkan pada commit `0b1959f6906ef4f89657b814f969040148284819`.
 - Ini bukan pengaktifan kembali alur qualification. Room aktif tetap hanya practice/race; attempt lama tetap historis dan tidak memperoleh reward retroaktif.
+
+
+## 24 Desember 2026 — perbaikan pemain yang finish lebih awal
+
+- Audit route Lounge → Racing menemukan pemain yang sudah menyelesaikan lima soal masih dipaksa kembali ke halaman race selama room belum berstatus finished.
+- Source Lounge kini membaca status attempt pemain sendiri. Pemain yang sudah completed/failed dapat menunggu di Lounge dan melihat hasil sementara; pemain yang masih active tetap diarahkan ke race.
+- Tombol SIAP/MULAI dan portal dibatasi hanya untuk room waiting; tombol keluar tetap tersedia.
+- Commit: `6c3c208efea98cd512b502639724a9572f112f93`.
+- Menunggu CI dan Code Archive; belum ada browser E2E, Production DB/function change, atau deployment.
