@@ -201,3 +201,12 @@ Diperbarui: 22 Desember 2026.
 - [ ] Pastikan tidak ada polling cepat atau write gerak ke database.
 
 Belum satu pun checklist di atas dinyatakan lulus hanya berdasarkan CI; browser/multi-akun harus diuji terpisah.
+
+
+### Tambahan pengujian concurrency dan pemain keluar
+- [ ] Uji ready toggle bersamaan dengan host start; hasil harus konsisten dan tidak menerima pemain yang belum siap.
+- [ ] Uji dua permintaan start bersamaan; hanya satu sesi/attempt per pemain.
+- [ ] Uji pemain keluar saat countdown dan saat balapan; attempt-nya menjadi failed dengan durasi dari timestamp start bersama.
+- [ ] Uji host keluar saat waiting dan saat racing; host waiting berpindah ke anggota berikutnya, sesi race tetap berjalan.
+- [ ] Uji pemain yang sudah keluar tetap tampil dengan nama yang benar pada standings.
+- [ ] Uji room menjadi finished jika attempt terakhir gagal karena pemain keluar.
