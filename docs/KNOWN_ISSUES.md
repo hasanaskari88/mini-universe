@@ -8,7 +8,7 @@ Tanggal pembaruan: 24 Desember 2026.
 
 - [ ] Hasil dua game HTML mandiri belum masuk ke profil, ledger poin, riwayat, atau leaderboard; kontrak penerimaan hasil yang aman belum dibuat.
 - [x] Mini Universe CI dan Supabase Functions CI batch terbaru sukses untuk attempt selesai saat reload, redirect ke Lounge, dan comparator ranking room/global.
-- [x] Code Archive final dokumentasi sukses (run 51461499895); arsip setelah pembaruan status akhir masih diproses.
+- [x] Code Archive final dokumentasi sukses (run 51461594157) setelah pembaruan status dan arsip.
 - [ ] Satu rilis terkoordinasi masih diperlukan karena Production masih menggunakan RPC start dan Edge Functions versi lama. Jangan deploy database/function/UI secara parsial.
 - [ ] E2E dua akun/perangkat: create/join, SIAP, countdown bersama, lima soal, BOOST, finish, hasil, leaderboard, leave, dan host transfer.
 - [ ] Reconnect dan regresi visual HP/desktop belum diuji di browser.
