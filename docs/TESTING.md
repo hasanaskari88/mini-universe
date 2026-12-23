@@ -7,9 +7,9 @@ Status rinci dan satu sumber kebenaran: [BATCH_REPAIR_STATUS_2026-12-24.md](BATC
 - [x] Clean migration reset CI #16 sukses untuk migration source saat itu.
 - [x] Mini Universe CI #523 sukses untuk perubahan bootstrap JWT kart sebelumnya.
 - [x] Supabase Functions CI #44 sukses untuk source Edge Function sebelumnya.
-- [ ] Mini Universe CI batch terbaru: menunggu untuk commit comparator ranking dan reload attempt selesai.
-- [ ] Supabase Functions CI batch terbaru: menunggu untuk perubahan start_room/resume attempt.
-- [ ] Code Archive final batch: jalankan setelah CI terbaru dan seluruh dokumentasi diperbarui.
+- [x] Mini Universe CI run 51455286889 sukses: TypeScript check dan production build.
+- [x] Supabase Functions CI run 51455286799 sukses: Deno check seluruh Edge Functions.
+- [ ] Code Archive dokumentasi final: menunggu workflow terakhir selesai.
 
 ## Verifikasi browser yang menunggu perangkat
 
