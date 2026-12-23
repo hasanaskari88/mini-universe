@@ -718,3 +718,14 @@ Yang masih menjadi gate rilis: migration 20261223010000–20261223040000 belum d
 - Migration CI #11 sedang berjalan; Main CI #499 antre; Functions CI #35 SUCCESS.
 - Sinkronisasi Production belum aktif: perlu migration lulus + apply, deploy Edge Function v8, endpoint TKA deploy, serta dua secret server.
 - Detail: [ADMIN_FOUNDATION_AND_UNIVERSE_ROADMAP_2026-12-23](ADMIN_FOUNDATION_AND_UNIVERSE_ROADMAP_2026-12-23.md).
+
+
+## Status akhir batch Pengelola dan Bank Soal — 23 Desember 2026
+- /admin/activity, /admin/questions, klasemen Lounge tiga lingkup, dan registry game sudah masuk Production.
+- Pengaturan paket per game tersedia di halaman Bank Soal; pemetaan tersimpan di tabel privat universe_game_question_assignments.
+- Migration CI #11 dan #13 SUCCESS; kedua migration diterapkan; total 26 migration.
+- Edge Function admin-player-management v9 ACTIVE dan leaderboard v8 ACTIVE; Functions CI #35/#36/#37 SUCCESS.
+- Main CI #506 SUCCESS; Code Archive #98 SUCCESS; Vercel Production dpl_DL9tKZNg8pxhS5hBRmye57YHPVuH READY.
+- Sync CBT belum aktif: endpoint TKA masih branch feat/grisan-readonly-question-sync dan secret belum dikonfigurasi.
+- Game runtime belum memakai assignment paket; adapter server dan validator jawaban adalah tahap lanjutan.
+- Detail: ADMIN_FOUNDATION_AND_UNIVERSE_ROADMAP_2026-12-23.md.
