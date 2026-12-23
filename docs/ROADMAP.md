@@ -221,7 +221,7 @@ Detail utama: [ROOM_ARCHITECTURE_RECONCILIATION_2026-12-23.md](ROOM_ARCHITECTURE
 - [x] Kart remote ditampilkan pada satu Three.js scene melalui private Realtime Broadcast terbatas sekitar 4 Hz/pemain; tanpa write posisi ke PostgreSQL.
 - [x] Cleanup expired room dipindah dari operasi baca/ready ke create room.
 - [ ] Review dan uji SQL migration pada database non-production.
-- [x] GitHub Actions Mini Universe CI #424 SUCCESS (TypeScript check + production build).
+- [x] GitHub Actions Mini Universe CI #429 SUCCESS (TypeScript check + production build).
 - [ ] Uji dua akun/perangkat untuk ketiga mode, countdown, answer/fail, host disconnect, active practice conflict, dan reconnect.
 - [ ] Uji 15 peserta dan ukur Realtime messages/latency/reconnect.
 - [x] Tampilan standings room dasar dari `racing_attempts` (peringkat, benar, durasi, BOOST).
