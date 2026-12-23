@@ -43,14 +43,25 @@ Deno.serve(async(req:Request)=>{
  }
 
  if(body.action==="question-list"){
-  const [{data:packages,error:packageError},{data:questionRows,error:questionError},{data:runs,error:runError}]=await Promise.all([
+  const [{data:packages,error:packageError},{data:questionRows,error:questionError},{data:runs,error:runError},{data:assignments,error:assignmentError}]=await Promise.all([
    admin.from("universe_question_packages").select("id,source_package_id,title,subtest,activity_type,target_mode,show_results,source_published_at,content_hash,is_active,synced_at").eq("source_key","tka-platform").order("title"),
    admin.from("universe_questions").select("package_id").eq("is_active",true).range(0,4999),
-   admin.from("universe_question_sync_runs").select("id,status,package_count,question_count,content_hash,message,started_at,finished_at").eq("source_key","tka-platform").order("finished_at",{ascending:false}).limit(5)
+   admin.from("universe_question_sync_runs").select("id,status,package_count,question_count,content_hash,message,started_at,finished_at").eq("source_key","tka-platform").order("finished_at",{ascending:false}).limit(5),
+   admin.from("universe_game_question_assignments").select("game_id,package_id,updated_at").order("game_id")
   ]);
-  if(packageError||questionError||runError)return reply({error:"Data bank soal belum dapat dimuat."},500);
+  if(packageError||questionError||runError||assignmentError)return reply({error:"Data bank soal belum dapat dimuat."},500);
   const counts=new Map<string,number>();for(const row of questionRows??[])counts.set(row.package_id,(counts.get(row.package_id)??0)+1);
-  return reply({packages:(packages??[]).map(p=>({...p,question_count:counts.get(p.id)??0})),runs:runs??[],configured:Boolean(Deno.env.get("TKA_QUESTION_SYNC_URL")&&Deno.env.get("TKA_QUESTION_SYNC_TOKEN"))});
+  return reply({packages:(packages??[]).map(p=>({...p,question_count:counts.get(p.id)??0})),runs:runs??[],assignments:assignments??[],configured:Boolean(Deno.env.get("TKA_QUESTION_SYNC_URL")&&Deno.env.get("TKA_QUESTION_SYNC_TOKEN"))});
+ }
+ if(body.action==="set-game-package"){
+  const gameId=typeof body.gameId==="string"?body.gameId.trim().toLowerCase():"",packageId=typeof body.packageId==="string"?body.packageId:"";
+  if(!/^[a-z0-9-]{2,50}$/.test(gameId))return reply({error:"ID permainan tidak valid."},400);
+  if(!validId(packageId))return reply({error:"Pilih paket soal yang valid."},400);
+  const {data:questionPackage,error:packageError}=await admin.from("universe_question_packages").select("id").eq("id",packageId).eq("source_key","tka-platform").eq("is_active",true).maybeSingle();
+  if(packageError||!questionPackage)return reply({error:"Paket soal tidak ditemukan atau belum aktif."},404);
+  const {error}=await admin.from("universe_game_question_assignments").upsert({game_id:gameId,package_id:packageId,updated_at:new Date().toISOString()},{onConflict:"game_id"});
+  if(error)return reply({error:"Paket soal belum berhasil dipasangkan ke permainan."},500);
+  return reply({ok:true,message:"Paket soal berhasil dipasangkan ke permainan."});
  }
  if(body.action==="question-sync"){
   const syncUrl=Deno.env.get("TKA_QUESTION_SYNC_URL")?.trim()??"",syncToken=Deno.env.get("TKA_QUESTION_SYNC_TOKEN")??"";
