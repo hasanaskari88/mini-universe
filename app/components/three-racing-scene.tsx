@@ -3,8 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 
+type RemoteKart = { playerId: string; lane: number; progress: number; gridPosition: number; boost: number };
 type Props = {
   lane: number;
+  roomRace?: boolean;
+  remotePlayers?: RemoteKart[];
   boost: number;
   paused: boolean;
   stopped: boolean;
@@ -16,14 +19,14 @@ type Props = {
 };
 
 export default function ThreeRacingScene({
-  lane, boost, paused, stopped, finishGate, onHit, onCoin, onQuizGate, onFinish,
+  lane, boost, paused, stopped, finishGate, roomRace = false, remotePlayers = [], onHit, onCoin, onQuizGate, onFinish,
 }: Props) {
   const host = useRef<HTMLDivElement>(null);
   const [supported, setSupported] = useState(true);
-  const values = useRef({ lane, boost, paused, stopped, finishGate, onHit, onCoin, onQuizGate, onFinish });
+  const values = useRef({ lane, boost, paused, stopped, finishGate, roomRace, remotePlayers, localGridPosition: 1, onHit, onCoin, onQuizGate, onFinish });
   useEffect(() => {
-    values.current = { lane, boost, paused, stopped, finishGate, onHit, onCoin, onQuizGate, onFinish };
-  }, [lane, boost, paused, stopped, finishGate, onHit, onCoin, onQuizGate, onFinish]);
+    values.current = { ...values.current, lane, boost, paused, stopped, finishGate, roomRace, remotePlayers, onHit, onCoin, onQuizGate, onFinish };
+  }, [lane, boost, paused, stopped, finishGate, roomRace, remotePlayers, onHit, onCoin, onQuizGate, onFinish]);
 
   useEffect(() => {
     const mount = host.current;
@@ -140,6 +143,7 @@ export default function ThreeRacingScene({
       { root: makeKart(green, material("#e9ffb8")), z: 7.5, lane: 2, targetLane: 2, lives: 3, stunUntil: 0, eliminated: false, pace: 0.62 },
     ];
     rivals.forEach(r => { r.root.scale.setScalar(.86); r.root.position.z = r.z; scene.add(r.root); });
+    const remoteKarts = new Map<string, THREE.Group>();
 
     const scenery: THREE.Group[] = [];
     for (let i = 0; i < 22; i++) {
@@ -244,8 +248,31 @@ export default function ThreeRacingScene({
           }
           if (gate.fired && gate.group.position.z > 20) gate.group.visible = false;
         });
+        rivals.forEach(rival => { rival.root.visible = !values.current.roomRace; });
+        const activeRemoteIds = new Set((values.current.remotePlayers || []).map(remote => remote.playerId));
+        for (const remote of values.current.remotePlayers || []) {
+          let kart = remoteKarts.get(remote.playerId);
+          if (!kart) {
+            const palette = ["#f16c65", "#45b86b", "#9b79e8", "#f29a38", "#e85c9c", "#26a6a1"];
+            const colorIndex = Math.abs(remote.playerId.split("").reduce((sum, char) => sum + char.charCodeAt(0), 0)) % palette.length;
+            kart = makeKart(material(palette[colorIndex]), material("#fff0c9"));
+            kart.scale.setScalar(.82);
+            scene.add(kart);
+            remoteKarts.set(remote.playerId, kart);
+          }
+          const targetX = laneX(remote.lane);
+          const gridOffset = (remote.gridPosition - (values.current.localGridPosition || 1)) * 2.35;
+          const progressOffset = (elapsed - remote.progress) * 18;
+          kart.position.x = THREE.MathUtils.lerp(kart.position.x, targetX, Math.min(1, dt * 9));
+          kart.position.z = THREE.MathUtils.lerp(kart.position.z, THREE.MathUtils.clamp(gridOffset - progressOffset, -70, 70), Math.min(1, dt * 5));
+          kart.position.y = .02 + Math.sin(elapsed * 9 + remote.gridPosition) * .02;
+          kart.visible = true;
+        }
+        for (const [playerId, kart] of remoteKarts) {
+          if (!activeRemoteIds.has(playerId)) kart.visible = false;
+        }
         rivals.forEach((rival, index) => {
-          if (rival.eliminated) return;
+          if (values.current.roomRace || rival.eliminated) return;
           const danger = obstacles.find(item => {
             const gap = item.mesh.position.z - rival.root.position.z;
             return item.lane === rival.lane && gap > -13 && gap < -1;
