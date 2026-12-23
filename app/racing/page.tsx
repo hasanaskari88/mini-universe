@@ -58,8 +58,11 @@ export default function RacingPage() {
     setLoading(true); setError(""); setAuthRequired(false);
     const { data: userData, error: userError } = await supabase.auth.getUser();
     if (userError || !userData.user) { setAuthRequired(true); setLoading(false); return; }
-    const activeRoomId = new URLSearchParams(window.location.search).get("roomId") || "";
-    const { data, error: invokeError } = await supabase.functions.invoke("racing-game", { body: { action: "start", grade, ...(activeRoomId ? { roomId: activeRoomId } : {}) } });
+    const params = new URLSearchParams(window.location.search);
+    const activeRoomId = params.get("roomId") || "";
+    const roomGrade = Number(params.get("grade"));
+    const activeGrade = activeRoomId && [3, 4, 5, 6].includes(roomGrade) ? roomGrade : grade;
+    const { data, error: invokeError } = await supabase.functions.invoke("racing-game", { body: { action: "start", grade: activeGrade, ...(activeRoomId ? { roomId: activeRoomId } : {}) } });
     if (invokeError || !data?.attemptId || !data?.question) {
       setError(data?.error || invokeError?.message || "Belum dapat memulai balapan.");
       setLoading(false); return;
