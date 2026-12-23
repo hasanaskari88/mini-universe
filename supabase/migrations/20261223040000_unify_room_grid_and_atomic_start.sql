@@ -9,6 +9,47 @@ alter table public.racing_rooms
   add constraint racing_rooms_grid_mode_check
   check (grid_mode in ('qualification', 'solo_best', 'random'));
 
+-- Host mode changes and ready resets happen in one transaction.
+create or replace function public.set_racing_room_grid_mode(
+  p_room_id uuid,
+  p_host_player_id uuid,
+  p_grid_mode text
+)
+returns boolean
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $
+declare target_room public.racing_rooms%rowtype;
+begin
+  if p_grid_mode not in ('qualification', 'solo_best', 'random') then
+    raise exception 'invalid_grid_mode';
+  end if;
+
+  select * into target_room
+  from public.racing_rooms
+  where id = p_room_id
+  for update;
+
+  if not found then raise exception 'room_not_found'; end if;
+  if target_room.host_player_id <> p_host_player_id then raise exception 'host_only'; end if;
+  if target_room.status <> 'waiting' then raise exception 'room_not_waiting'; end if;
+
+  update public.racing_rooms
+  set grid_mode = p_grid_mode, updated_at = now()
+  where id = p_room_id;
+
+  update public.racing_room_players
+  set is_ready = false
+  where room_id = p_room_id;
+
+  return true;
+end;
+$;
+
+revoke all on function public.set_racing_room_grid_mode(uuid, uuid, text) from public, anon, authenticated;
+grant execute on function public.set_racing_room_grid_mode(uuid, uuid, text) to service_role;
+
 -- Qualification is a placement run only. Practice and official races retain
 -- the existing reward formula; no duplicate reward is issued for qualification.
 create or replace function public.complete_racing_attempt(
