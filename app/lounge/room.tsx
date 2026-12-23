@@ -146,31 +146,57 @@ export default function LoungeRoom() {
   useEffect(() => {
     if (!room?.id) { setRoomChannelReady(false); return; }
     let alive = true;
+    let channel: ReturnType<typeof supabase.channel> | null = null;
     setRoomChannelReady(false);
-    const channel = supabase.channel("racing-room:" + room.id, { config: { private: true, broadcast: { self: false } } });
-    channel.on("broadcast", { event: "room_changed" }, () => { if (alive) void refreshRoom(room.id); });
-    channel.on("broadcast", { event: "chat_message" }, ({ payload }) => {
-      if (!alive || !payload || typeof payload.text !== "string" || typeof payload.playerId !== "string") return;
-      const text = payload.text.trim().slice(0, 120);
-      if (!text) return;
-      const incoming: ChatMessage = {
-        id: typeof payload.id === "string" ? payload.id : messageId(),
-        playerId: payload.playerId,
-        displayName: typeof payload.displayName === "string" ? payload.displayName.slice(0, 40) : "Pemain",
-        text, announcement: payload.announcement === true,
-      };
-      setChatMessages((current) => [...current.slice(-23), incoming]);
-      if (incoming.announcement) setAnnouncement(incoming.displayName + ": " + incoming.text);
-    });
-    channel.subscribe((status) => {
+
+    const connectRoomChannel = async () => {
+      const { data: { session }, error } = await supabase.auth.getSession();
       if (!alive) return;
-      if (status === "SUBSCRIBED") setRoomChannelReady(true);
-      else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") {
-        setRoomChannelReady(false);
-        setRoomError("Koneksi room terputus. Coba muat ulang room.");
+      if (error || !session?.access_token) {
+        setRoomError("Sesi pemain belum siap. Muat ulang room untuk menyambungkan kembali.");
+        return;
       }
+
+      // Set the player JWT before subscribe builds the private-channel join payload.
+      await supabase.realtime.setAuth(session.access_token);
+      if (!alive) return;
+
+      channel = supabase.channel("racing-room:" + room.id, { config: { private: true, broadcast: { self: false } } });
+      channel.on("broadcast", { event: "room_changed" }, () => { if (alive) void refreshRoom(room.id); });
+      channel.on("broadcast", { event: "chat_message" }, ({ payload }) => {
+        if (!alive || !payload || typeof payload.text !== "string" || typeof payload.playerId !== "string") return;
+        const text = payload.text.trim().slice(0, 120);
+        if (!text) return;
+        const incoming: ChatMessage = {
+          id: typeof payload.id === "string" ? payload.id : messageId(),
+          playerId: payload.playerId,
+          displayName: typeof payload.displayName === "string" ? payload.displayName.slice(0, 40) : "Pemain",
+          text, announcement: payload.announcement === true,
+        };
+        setChatMessages((current) => [...current.slice(-23), incoming]);
+        if (incoming.announcement) setAnnouncement(incoming.displayName + ": " + incoming.text);
+      });
+      channel.subscribe((status) => {
+        if (!alive) return;
+        if (status === "SUBSCRIBED") setRoomChannelReady(true);
+        else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") {
+          setRoomChannelReady(false);
+          setRoomError("Koneksi room terputus. Coba muat ulang room.");
+        }
+      });
+    };
+
+    void connectRoomChannel().catch((error) => {
+      if (!alive) return;
+      setRoomChannelReady(false);
+      setRoomError(error instanceof Error ? error.message : "Koneksi room belum tersedia. Coba muat ulang room.");
     });
-    return () => { alive = false; setRoomChannelReady(false); void supabase.removeChannel(channel); };
+
+    return () => {
+      alive = false;
+      setRoomChannelReady(false);
+      if (channel) void supabase.removeChannel(channel);
+    };
   }, [room?.id, supabase, refreshRoom]);
 
   async function createRoom() {
