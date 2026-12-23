@@ -427,3 +427,17 @@ Percobaan ulang Database Migration CI #14 juga gagal pada langkah `Start disposa
 - Log job #14 sudah diperiksa sampai baris error. `supabase start` berhasil; seluruh migration sampai `20261223140000_unify_room_gameplay_without_qualification.sql` berhasil diterapkan pada database lokal disposable.
 - Penyebab gagal yang sebenarnya: dua file migration memakai versi `20261223140000`, sehingga insert kedua ke `supabase_migrations.schema_migrations` melanggar primary key. Bukan kegagalan Docker/runner.
 - Perbaikan: pindahkan `universe_game_question_assignments` ke versi unik `20261223140100`. Jalankan ulang clean reset; jangan deploy ke Production sebelum reset lulus dan browser E2E dilakukan.
+
+
+## Hasil final validasi migration dan arsip — 24 Desember 2026
+
+Catatan ini **menggantikan status migration yang masih tertulis pending/gagal pada catatan sebelumnya**:
+
+- Commit perbaikan versi migration: `f205de32c78c5c0dc66b8a6f14bf05d58a9a4952`.
+- Database Migration CI #15: **SUCCESS**. `supabase start`, penerapan seluruh migration dari database disposable yang bersih (`supabase db reset`), dan penghentian stack semuanya sukses. Dengan demikian konflik versi `20261223140000` telah diperbaiki dengan memindahkan `universe_game_question_assignments` ke `20261223140100`.
+- Code Archive #154: **SUCCESS**; standalone HTML code archive berhasil dibuat dan diunggah.
+- Mini Universe CI #513 dan Supabase Functions CI #38 sebelumnya **SUCCESS** pada commit kode penyatuan room/gameplay. Commit `f205de3` hanya mengubah versi migration dan dokumentasi.
+- Browser E2E dua akun/perangkat belum dijalankan. Tidak tersedia browser automation pada sesi ini; jangan menyatakan SIAP/UNREADY, start/countdown, lima soal/BOOST, finish, leave/host transfer, reconnect, atau tampilan HP telah lolos uji interaktif.
+- Tidak ada perubahan database Production, Edge Function Production, atau deployment Production/Preview.
+
+**Gerbang berikutnya:** lakukan browser E2E dua akun pada environment aman sebelum rilis. Jika browser automation tetap tidak tersedia, gunakan uji manual dua perangkat dan catat hasil nyata; jangan menggantinya dengan klaim berdasarkan CI/build.
