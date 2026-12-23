@@ -1,0 +1,36 @@
+# Audit statis alur Room → Race — 24 Desember 2026
+
+## Tujuan
+Memastikan kode aktif konsisten dengan alur tunggal Grisan Universe: room waiting → semua anggota siap → host mulai → countdown bersama → lima soal dan BOOST → finish → hasil/riwayat/leaderboard. Audit statis ini dapat dikerjakan tanpa menunggu dua perangkat; hasilnya tidak menggantikan pengujian runtime.
+
+## Hasil pemeriksaan source
+
+- Lobby aktif tidak lagi membaca attempt qualification/solo-best untuk menentukan status pemain atau kesiapan.
+- UI Lounge hanya menampilkan status HOST / SIAP / MENUNGGU; halaman Racing dengan `roomId` masuk ke jalur balapan room bersama.
+- RPC `start_racing_room` membuat posisi start acak di server, memeriksa minimal dua anggota dan seluruh anggota siap, lalu membuat satu attempt race per anggota dengan timestamp countdown bersama.
+- `racing-game` menggunakan pipeline lima soal yang sama untuk practice dan race room; kunci jawaban tetap disimpan pada data server.
+- Ditemukan sisa cabang skor legacy di `racing-game`: attempt bertipe `qualification` masih diberi nol poin saat selesai. Cabang itu tidak lagi dibutuhkan untuk runtime aktif dan dihapus pada commit `1dca88b642ac0b3aab416f3e5556f9563ea29469`. Formula poin sekarang tunggal: jawaban benar × 10 ditambah bonus BOOST.
+- Migration tetap mengenali attempt qualification aktif lama hanya untuk menutupnya sebagai `failed` saat room dimulai. Ini merupakan pembersihan kompatibilitas; baris historis tidak dihapus dan tidak menjadi syarat siap/start.
+- Kolom `grid_mode` dipertahankan sebagai kompatibilitas skema, bukan sebagai pilihan runtime.
+- Cleanup room waiting yang kedaluwarsa dipanggil pada pemulihan `current/create`; `get` mengembalikan room kosong kepada UI agar daftar room dimuat ulang.
+
+## Batas hasil audit
+
+- Pemeriksaan ini adalah review source dan migration, bukan pengujian interaktif.
+- Clean migration CI #15 sebelumnya SUCCESS; Mini Universe CI #513 dan Supabase Functions CI #38 sebelumnya SUCCESS pada commit penyatuan flow. Perubahan scoring pada commit `1dca88b` harus menunggu hasil CI baru.
+- Code Archive #155 SUCCESS untuk dokumentasi/source sebelum commit scoring. Arsip baru harus diperiksa setelah perubahan ini.
+- Belum ada bukti browser dua akun/perangkat, reconnect, HP, atau kapasitas. Semua itu tetap berstatus menunggu verifikasi, tetapi tidak menghentikan audit dan perapian kode/dokumen yang dapat dilakukan sekarang.
+- Tidak ada perubahan Production database, Edge Function Production, Vercel Production, maupun Preview.
+
+## Pekerjaan lanjutan tanpa menunggu uji perangkat
+
+1. Audit jalur hasil: penyelesaian attempt → poin/ledger → leaderboard Lounge → riwayat /admin/activity.
+2. Audit konsistensi kontrak leave/host transfer dan pemulihan room dari source + migration.
+3. Periksa registry Hub Game dan batas penyimpanan skor game HTML (tetap terpisah sampai integrasi memang siap).
+4. Setelah audit statis dan CI selesai, rapikan daftar pengujian agar hanya memuat alur yang masih berlaku.
+
+## Verifikasi yang tetap ditunda
+
+Saat perangkat/akun tersedia, jalankan satu skenario dua pemain: buat room → pemain kedua join → keduanya SIAP → host mulai → countdown serempak → lima soal/BOOST → finish → periksa hasil, riwayat dan leaderboard → salah satu keluar dan host transfer. Catat hasil nyata, jangan tandai lulus hanya berdasarkan CI.
+
+---
