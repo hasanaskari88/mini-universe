@@ -26,7 +26,7 @@ function roomView(room: RoomRow, members: MemberRow[], profiles: ProfileRow[], q
   const byId = new Map(profiles.map((profile) => [profile.id, profile]));
   const elapsed = (attempt: QualificationRow) => attempt.elapsed_ms ?? (attempt.completed_at ? Math.max(0, Date.parse(attempt.completed_at) - Date.parse(attempt.created_at)) : Number.MAX_SAFE_INTEGER);
   const ranked = qualifications.filter((attempt) => attempt.status === "completed")
-    .sort((a, b) => b.correct_count - a.correct_count || elapsed(a) - elapsed(b) || a.player_id.localeCompare(b.player_id));
+    .sort((a, b) => b.correct_count - a.correct_count || elapsed(a) - elapsed(b) || b.boost - a.boost || a.player_id.localeCompare(b.player_id));
   const rankByPlayer = new Map(ranked.map((attempt, index) => [attempt.player_id, index + 1]));
   const raceRanked = raceAttempts.filter((attempt) => attempt.status === "completed").sort((a, b) => b.correct_count - a.correct_count || elapsed(a) - elapsed(b) || b.boost - a.boost || (a.grid_position || 99) - (b.grid_position || 99));
   const raceRankByPlayer = new Map(raceRanked.map((attempt, index) => [attempt.player_id, index + 1]));
