@@ -1,3 +1,4 @@
+-- Version 1: administrator-controlled package selection for each Universe game.
 -- Per-game selection of a synced question package. The question payload remains private.
 create table if not exists public.universe_game_question_assignments (
   game_id text primary key check (game_id ~ '^[a-z0-9-]{2,50}$'),
