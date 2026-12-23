@@ -75,3 +75,8 @@ Catatan status sebelumnya di atas kini diperbarui oleh source branch audit:
 - Supabase Functions CI #29 SUCCESS. Mini Universe CI #447 SUCCESS (TypeScript check dan production build).
 
 Belum ada uji SQL non-production, browser, dua akun, 15 peserta, atau pengukuran Realtime. Production masih pada schema lama; tidak ada migration/deploy Production/Vercel dan main tetap tidak berubah. Lihat [ROOM_MULTIPLAYER_IMPLEMENTATION_2026-12-23](ROOM_MULTIPLAYER_IMPLEMENTATION_2026-12-23.md) untuk detail dan daftar gap.
+
+## Status implementasi terbaru — 23 Desember 2026
+Bagian audit sebelumnya yang menyatakan fitur multiplayer belum dibuat merupakan snapshot historis. Source audit terbaru sudah memiliki mode qualification/solo-best/random, host start atomik, countdown bersama, race attempts, remote kart Broadcast, standings, refresh manual, lock roster pada start, dan penutupan attempt saat pemain leave di tengah race. CI #447 dan Supabase Functions CI #29 SUCCESS.
+
+Production masih pada 18 migration dan belum memiliki kolom konteks attempt/grid/durasi atau grid_mode; jangan deploy source sebelum migration teruji. Hanya project Production yang terhubung dan tidak ada development branch. Quotation branch adalah US$0.01344/jam; belum dibuat menunggu persetujuan. Browser test dua akun/15 peserta, reconnect visual penuh, serta host disconnect tanpa aksi leave masih pending.
