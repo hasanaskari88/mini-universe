@@ -88,3 +88,15 @@ Diperbarui: 23 Desember 2026.
 - [ ] Desktop dan ponsel; fallback WebGL aman.
 
 Tidak ada checklist browser/multi-akun/kapasitas yang boleh dinyatakan lulus hanya berdasarkan CI/build.
+
+
+## Audit HUD, kontrol touch, dan lintasan — 23 Desember 2026
+- [x] Dua HTML referensi dan source aktif dibandingkan.
+- [x] Source HUD diperbaiki agar teks tidak putih di atas kartu putih.
+- [x] Tap area sisi kiri/kanan lintasan mengubah lajur; swipe horizontal tetap didukung.
+- [x] Tombol arah layar dihilangkan; jeda tetap tersedia.
+- [x] Jarak obstacle terhadap gate diperlebar dan diselaraskan dengan periode recycle.
+- [ ] CI build/typecheck commit `b75ebe87`.
+- [ ] Deploy Production setelah CI sukses.
+- [ ] Uji visual pada desktop dan HP.
+- [ ] Uji dua akun sampai finish dan verifikasi hasil/leaderboard/riwayat.
