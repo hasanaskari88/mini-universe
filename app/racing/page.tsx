@@ -80,6 +80,11 @@ export default function RacingPage() {
     if (officialRoomRace && data.startedAt) {
       const waitMs = Math.max(0, Math.min(10000, Date.parse(data.startedAt) - Date.now()));
       if (waitMs > 0) await new Promise(resolve => window.setTimeout(resolve, waitMs));
+      const { data: activation, error: activationError } = await supabase.functions.invoke("racing-game", { body: { action: "activate_room", roomId: activeRoomId } });
+      if (activationError || activation?.error) {
+        setError(activation?.error || activationError?.message || "Balapan belum dapat diaktifkan.");
+        setLoading(false); return;
+      }
     }
     setAttemptId(data.attemptId); setQuestion(data.question as Question);
     if (officialRoomRace) {
