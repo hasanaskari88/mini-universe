@@ -588,3 +588,8 @@ Isi SQL keenam migration yang timestamp-nya berbeda telah dibandingkan dengan st
 - GitHub Actions #363 SUCCESS pada commit 86c5b0947b80ab925fde64b6d53980c997a1f6b3.
 - Vercel branch audit tetap 0 deployment; tidak ada preview atau production release.
 - Browser test dan Deno check belum dilakukan.
+
+
+## Status pengembangan 23 Desember 2026 — Lounge dan Admin
+
+Branch audit menambahkan persiapan kapasitas room 15 pemain, tampilan roster untuk 15 anggota, informasi kesiapan, serta pengelolaan PIN massal/custom dan cetak kartu. Migration kapasitas dan Edge Function admin belum diterapkan/deploy; Production tetap tidak berubah. Balapan dari Lounge masih Grisan Circuit solo. Starting grid berdasarkan satu free qualification run dan race session bersama ditunda sampai tersedia race-session ID, countdown server, dan metrik hasil kualifikasi yang valid. Rincian: [LOBBY_AND_PIN_BATCH_2026-12-23](LOBBY_AND_PIN_BATCH_2026-12-23.md).
