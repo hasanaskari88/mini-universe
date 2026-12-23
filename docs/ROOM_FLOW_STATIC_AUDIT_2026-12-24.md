@@ -54,6 +54,13 @@ Memastikan kode aktif konsisten dengan alur tunggal Grisan Universe: room waitin
 - Commit: `6c3c208efea98cd512b502639724a9572f112f93`.
 - Ini hasil review source; browser E2E belum dilakukan.
 
+## Pengurangan broadcast ganda saat start
+
+- Pemeriksaan trigger Production read-only memastikan trigger racing_rooms_broadcast_changes mengirim room_changed setelah UPDATE host_player_id/status, termasuk saat RPC start mengubah status ke starting.
+- racing-game start_room sebelumnya mengirim broadcast manual lagi setelah RPC, sehingga sinyal invalidasi yang sama dapat terkirim dua kali.
+- Broadcast manual setelah start dihapus pada commit 9900238b15a18dcd683e4b2a7117c43e0a15fcea; trigger database tetap menjadi sumber event untuk perubahan status. Jalur notifikasi lain tidak dihapus.
+- Tujuan: mengurangi event dan refresh snapshot berlebih tanpa mengubah private channel, policy, atau kontrak room.
+
 ## Batas hasil audit
 
 - Pemeriksaan ini adalah review source dan migration, bukan pengujian interaktif.
