@@ -137,6 +137,25 @@ export default function ThreeRacingScene({
       return root;
     };
 
+    const remoteBodyGeometry = new THREE.BoxGeometry(1.35, .34, 1.65);
+    const remoteNoseGeometry = new THREE.BoxGeometry(.95, .18, .48);
+    const remoteWheelGeometry = new THREE.CylinderGeometry(.23, .23, .18, 8);
+    const remoteAccent = material("#fff0c9"), remoteTire = material("#202a35"), remoteSeat = material("#26364b");
+    const makeRemoteKart = (color: string) => {
+      const root = new THREE.Group();
+      const body = new THREE.Mesh(remoteBodyGeometry, material(color));
+      body.position.y = .5; root.add(body);
+      const nose = new THREE.Mesh(remoteNoseGeometry, remoteAccent);
+      nose.position.set(0, .64, -.82); root.add(nose);
+      const seat = new THREE.Mesh(new THREE.BoxGeometry(.62, .42, .55), remoteSeat);
+      seat.position.set(0, .82, .12); root.add(seat);
+      for (const x of [-.68, .68]) for (const z of [-.48, .55]) {
+        const wheel = new THREE.Mesh(remoteWheelGeometry, remoteTire);
+        wheel.rotation.z = Math.PI / 2; wheel.position.set(x, .27, z); root.add(wheel);
+      }
+      return root;
+    };
+
     const player = makeKart(blue, yellow);
     player.position.set(0, 0, .8); scene.add(player);
     const rivals = [
@@ -256,7 +275,7 @@ export default function ThreeRacingScene({
           if (!kart) {
             const palette = ["#f16c65", "#45b86b", "#9b79e8", "#f29a38", "#e85c9c", "#26a6a1"];
             const colorIndex = Math.abs(remote.playerId.split("").reduce((sum, char) => sum + char.charCodeAt(0), 0)) % palette.length;
-            kart = makeKart(material(palette[colorIndex]), material("#fff0c9"));
+            kart = makeRemoteKart(palette[colorIndex]);
             kart.scale.setScalar(.82);
             scene.add(kart);
             remoteKarts.set(remote.playerId, kart);
