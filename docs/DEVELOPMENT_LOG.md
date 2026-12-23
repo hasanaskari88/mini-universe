@@ -145,3 +145,8 @@ Tidak ada perubahan runtime, schema, Edge Function, atau deployment pada tahap i
 - Vercel list deployments untuk branch audit kembali 0 record; tidak ada preview atau production deployment.
 - Supabase racing-game v10 dan migration 20261222125801 aktif.
 - Browser E2E, Deno lint/runtime, final answer retry, dan pengujian visual masih pending.
+
+
+## 23 Desember 2026 — Batch Lounge 15 pemain dan PIN massal
+
+Branch audit diperbarui dengan migration kapasitas 15 (belum diterapkan), scene Lounge untuk 14 avatar anggota selain pemain lokal, indikator kesiapan room, dan alur admin untuk reset PIN massal/custom. Edge Function admin-player-management source mendukung reset semua/pilihan, PIN khusus 6–8 digit, serta bulk-create dengan PIN pilihan. Semua kartu PIN hasil proses dapat dicetak bersama. Tidak ada perubahan Production; migration belum diterapkan dan Edge Function belum dideploy. Multiplayer race start/qualification/grid tetap ditahan karena backend saat ini hanya membuat attempt solo dan belum memiliki race-session bersama atau metrik finish untuk menentukan grid. Lihat [LOBBY_AND_PIN_BATCH_2026-12-23](LOBBY_AND_PIN_BATCH_2026-12-23.md).
