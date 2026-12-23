@@ -289,3 +289,13 @@ Peringkat kualifikasi juga diturunkan dari hasil tersimpan dengan urutan benar t
 - Meninjau alur lounge → start room → route race: host memulai lewat Edge Function, perubahan status room memicu navigasi anggota, countdown memakai timestamp server, dan kart remote memakai Broadcast 4 Hz. Ini review source, bukan bukti uji runtime.
 - Tidak membuat Supabase Development Branch, tidak menjalankan deployment, dan tidak mengubah `main` atau database Production.
 - Langkah verifikasi berikutnya tetap uji browser dua akun pada backend Supabase lokal yang sama; jika autentikasi/realtime lokal belum dapat dijalankan stabil, dokumentasikan blocker sebelum mempertimbangkan layanan cloud.
+
+
+## 23 Desember 2026 — fondasi Pengelola Universe
+- Audit source dan Supabase Grisan: profil, kelas/sekolah, ledger poin, racing_attempts, dan Edge Function admin.
+- Menambahkan action activity-summary ke admin-player-management; versi 7 aktif dengan verify_jwt tetap true.
+- Membuat route /admin/activity dan rekap server-side untuk peserta, klasemen kelas/sekolah, serta riwayat balapan.
+- Main CI #486 SUCCESS; Supabase Functions CI #34 SUCCESS; Vercel Production dpl_GCUyD9cvHThkien7sm1g9gZcnmPw READY.
+- Source lanjutan: klasemen Lounge tiga lingkup dan registry katalog HTML; Main CI #491 berjalan.
+- Audit TKA rekanan menemukan private answer-key RPC hanya untuk service_role dan endpoint latihan saat ini membutuhkan sesi pengguna. Supabase connector untuk project rekanan menolak akses read-only; tidak ada perubahan pada repo/database rekanan.
+- Rincian arsitektur, batas keamanan, dan urutan kerja dicatat pada ADMIN_FOUNDATION_AND_UNIVERSE_ROADMAP_2026-12-23.md.
