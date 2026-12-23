@@ -178,3 +178,13 @@ Pemeriksaan read-only terhadap katalog PostgreSQL Production menemukan:
 - [ ] Implementasikan coalescing refresh setelah penyebab auth dipastikan.
 - [ ] Uji dua akun/perangkat dan ukur jumlah event/request.
 - [ ] Tidak ada perubahan schema, deployment, atau provider baru.
+
+
+### Pengukuran volume event database
+
+Query agregat read-only ke `realtime.messages` Production untuk 24 jam terakhir saat pemeriksaan menghasilkan:
+- `room_changed`: **11 pesan**
+- topik room berbeda: **3**
+- Tidak ditemukan event lain untuk pola `racing-room:%` pada hasil agregat tersebut.
+
+Angka ini adalah jumlah pesan event yang tersimpan, bukan jumlah penerima dan bukan total billing message (Broadcast menghitung pesan keluar serta penerima). Meski demikian, volume event yang teramati sangat kecil dibanding kuota Free 2 juta pesan/bulan. Ini memperkuat keputusan untuk tidak memindahkan sinkronisasi waiting room ke provider eksternal saat ini. Pengukuran ini hanya snapshot 24 jam, bukan jaminan trafik bulan depan.
