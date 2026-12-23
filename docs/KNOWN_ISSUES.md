@@ -163,3 +163,12 @@ Detail bukti dan urutan batch: [PRODUCT_AUDIT_2026-12-22](PRODUCT_AUDIT_2026-12-
 - [x] GitHub Actions #363: TypeScript check dan production build SUCCESS.
 - [x] Vercel branch audit: 0 deployment setelah Batch 2.
 - [ ] Browser E2E dan uji final answer retry masih pending.
+
+
+## Tambahan 23 Desember 2026 — verifikasi Batch 3
+
+- Migration kapasitas 15 belum diterapkan; source-only sampai release window.
+- Edge Function admin-player-management dengan reset massal/custom belum dideploy.
+- Belum CI/build/Deno/browser test untuk batch ini.
+- Belum uji 15 pemain, dua akun/perangkat, reset massal 30 peserta, PIN custom, dan cetak kartu.
+- Room ready tetap bukan start. Multiplayer session/countdown/qualification/grid belum ada; game saat ini masih solo.
