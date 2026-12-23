@@ -111,7 +111,11 @@ begin
     select coalesce(jsonb_agg(jsonb_build_object(
       'playerId', a.player_id,
       'attemptId', a.id,
-      'gridPosition', a.grid_position
+      'gridPosition', a.grid_position,
+      'question', a.question,
+      'currentRound', a.current_round,
+      'correctCount', a.correct_count,
+      'boost', a.boost
     ) order by a.grid_position), '[]'::jsonb)
     into result_rows
     from public.racing_attempts a
@@ -252,7 +256,11 @@ begin
   select coalesce(jsonb_agg(jsonb_build_object(
     'playerId', a.player_id,
     'attemptId', a.id,
-    'gridPosition', a.grid_position
+    'gridPosition', a.grid_position,
+      'question', a.question,
+      'currentRound', a.current_round,
+      'correctCount', a.correct_count,
+      'boost', a.boost
   ) order by a.grid_position), '[]'::jsonb)
   into result_rows
   from public.racing_attempts a
