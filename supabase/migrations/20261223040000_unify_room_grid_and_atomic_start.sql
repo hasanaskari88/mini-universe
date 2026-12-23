@@ -220,6 +220,7 @@ begin
       case when target_room.grid_mode = 'solo_best' then
         case when s.player_id is null then 0 else 1 end
       end desc,
+      case when target_room.grid_mode = 'solo_best' and s.player_id is null then random() end,
       case when target_room.grid_mode = 'qualification' then q.correct_count
            when target_room.grid_mode = 'solo_best' then s.correct_count end desc nulls last,
       case when target_room.grid_mode = 'qualification' then q.elapsed_ms
