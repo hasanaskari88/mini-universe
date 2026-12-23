@@ -195,5 +195,13 @@ Bagian status awal pada dokumen ini adalah snapshot sebelum batch implementasi. 
 - RPC yang dibuat/diubah dalam migration terpadu memakai search_path kosong, relasi public-qualified, dan EXECUTE hanya untuk service_role.
 - Supabase Functions CI #29 SUCCESS; Mini Universe CI #447 SUCCESS.
 - Production masih 18 migration; empat migration room baru (20261223010000, 20261223023000, 20261223030000, 20261223040000) belum diterapkan dan belum diuji non-production. Jangan deploy.
-- Satu-satunya project Supabase yang terhubung adalah Production. Quotation development branch US$0.01344/jam; belum dibuat karena menunggu persetujuan biaya.
+- Satu-satunya project Supabase yang terhubung adalah Production. Tidak perlu membuat Development Branch untuk pengujian. Pengujian schema/RPC menggunakan PostgreSQL ephemeral gratis di GitHub Actions (repo public); tidak ada database cloud persisten atau biaya Supabase.
 - Belum ada uji browser dua akun, 15 peserta, reconnect visual penuh, atau host disconnect tanpa aksi leave.
+
+
+## 10. Strategi pengujian gratis dan terisolasi (keputusan 23 Desember 2026)
+- Dilarang menjadikan Supabase Development Branch berbayar sebagai prasyarat testing.
+- Repo public dapat menjalankan GitHub Actions pada runner sementara. Gunakan PostgreSQL ephemeral untuk validasi migration/RPC; semua data test hilang setelah job selesai.
+- Jalankan pemeriksaan source (Deno/TypeScript/build) dan database secara terpisah agar kegagalan mudah dilacak.
+- Untuk uji dua akun, gunakan lingkungan lokal yang menjalankan backend dan frontend yang sama; jangan membuat backend tiruan yang mengganti aturan server. Bila membutuhkan layanan auth/realtime lokal, gunakan stack lokal open-source dan data fixture, bukan project Production.
+- Production hanya menjadi target rilis setelah CI database lulus dan alur dua akun tervalidasi. Tidak ada migration/deploy Production otomatis dari workflow pengujian.
