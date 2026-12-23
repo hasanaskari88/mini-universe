@@ -222,3 +222,14 @@ Peringkat kualifikasi juga diturunkan dari hasil tersimpan dengan urutan benar t
 - Source room belum punya grid_mode/host start/countdown/official race/remote kart. Realtime roster sudah event-driven; tidak ada polling interval. Namun cleanupExpiredRooms masih dijalankan pada hampir semua aksi lobby dan perlu dipindah agar tidak menambah operasi tulis saat refresh.
 - Menetapkan satu kontrak untuk qualification, solo-best, random, fallback undian, host start atomik, countdown lokal dari timestamp server, satu ledger attempt, dan gerak kart Broadcast terbatas.
 - Tidak ada perubahan kode gameplay, migration, database, atau deployment dalam batch audit ini. Dokumen acuan: `ROOM_ARCHITECTURE_RECONCILIATION_2026-12-23.md`.
+
+
+## 23 Desember 2026 — implementasi terpadu room race
+- Menambahkan migration source untuk `grid_mode`, RPC perubahan mode/ready atomik, reward gating qualification, dan RPC start room atomik.
+- Menambahkan mode qualification, solo-best, random; solo-best memakai hasil practice terbaik sesuai kelas dan fallback undian server.
+- Memperluas `racing-lobby` untuk mode, roster, refresh, dan cleanup expired room hanya saat create.
+- Memperluas `racing-game` untuk start_room/activate_room, attempt race per anggota, countdown timestamp, status racing/finished, serta idempotensi reconnect.
+- Lounge memiliki pemilih mode, status hasil solo/fallback, refresh manual, ready sesuai mode, dan tombol start host.
+- Satu Three.js scene kini menerima kart remote melalui private Broadcast sekitar 4 Hz; tidak ada posisi per-frame di PostgreSQL.
+- Supabase Functions CI #20 SUCCESS (Deno type-check). Mini Universe CI #424 sedang berjalan saat catatan ini ditulis.
+- Tidak ada migration/deploy Production, deploy Vercel, perubahan main, atau klaim uji browser/multi-akun. Detail: [ROOM_MULTIPLAYER_IMPLEMENTATION_2026-12-23](ROOM_MULTIPLAYER_IMPLEMENTATION_2026-12-23.md).
