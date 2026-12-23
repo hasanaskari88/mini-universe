@@ -1,5 +1,21 @@
 # Roadmap Grisan Universe
 
+## Status pelaksanaan terbaru — 23 Desember 2026
+Bagian ini adalah acuan status saat ini. Checklist di bawah yang berasal dari tanggal lebih lama adalah arsip rencana/snapshot; jika bertentangan, ikuti status terbaru di sini dan catat perubahan di changelog.
+
+- [x] Lounge room-first, avatar 3D, room membership dan lobby server-authoritative.
+- [x] Grisan Circuit solo dengan lima soal server, BOOST, finish dan ledger.
+- [x] Implementasi source multiplayer race: tiga mode grid, atomic start, shared countdown, per-player race attempts, kart remote Broadcast, standings.
+- [x] Supabase Production sinkron 22/22 migration; Edge Functions aktif admin v6, leaderboard v7, racing-game v11, racing-lobby v5.
+- [x] Kapasitas room Production 2–15; data room/attempt lama dipertahankan.
+- [x] Main CI #462, Database Migration CI #5 dan Code Archive #12 SUCCESS.
+- [ ] Uji regresi solo di browser desktop/ponsel.
+- [ ] Uji end-to-end dua pemain pada tiga mode, countdown, lima soal/BOOST, finish, leave dan reconnect.
+- [ ] Setelah dua pemain stabil: uji bertahap 5 → 10 → 15 pemain dan ukur Realtime/latency.
+- [ ] Integrasi CBT read-only tetap backlog terpisah; jangan mengubah CBT atau membebani database sumber.
+
+**Langkah aktif berikutnya:** siapkan dan jalankan validasi browser dua pemain pada lingkungan lokal/ephemeral yang tidak menyentuh data Production. Perbaiki hanya temuan yang benar-benar terbukti, lalu perbarui dokumentasi dan arsip.
+
 Diperbarui: 23 Desember 2026.
 
 ## Fokus aktif — stabilisasi Grisan Circuit

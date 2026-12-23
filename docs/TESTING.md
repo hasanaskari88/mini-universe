@@ -1,6 +1,15 @@
 # Strategi Pengujian
 Diperbarui: 23 Desember 2026.
 
+## Status terbaru setelah sinkronisasi Production — 23 Desember 2026
+- Supabase Production telah diverifikasi 22/22 migration (terakhir `20261223040000`); Edge Functions aktif admin v6, leaderboard v7, racing-game v11, racing-lobby v5 dengan JWT verification.
+- Database Migration CI #5 SUCCESS: [run](https://github.com/heins14/grisan-universe/actions/runs/51271486122).
+- Main CI #462 SUCCESS: [run](https://github.com/heins14/grisan-universe/actions/runs/51271786923).
+- Code Archive #12 SUCCESS: [run](https://github.com/heins14/grisan-universe/actions/runs/51271792284).
+- Perubahan dokumentasi tidak memerlukan Vercel deployment; Git deployment untuk main tetap nonaktif.
+- Uji browser dua pemain, regresi solo desktop/ponsel, reconnect, dan beban 15 pemain **belum dilakukan**. Bukti CI, migration, dan deployment fungsi tidak boleh ditafsirkan sebagai bukti gameplay end-to-end.
+
+
 ## Prinsip
 - Pengujian harus gratis, terisolasi, dan menjalankan migration/kode asli; tidak membuat project cloud berbayar.
 - GitHub Actions menjalankan Supabase lokal sementara di runner untuk memvalidasi semua migration dari database kosong. Tidak memakai secret atau database Production.

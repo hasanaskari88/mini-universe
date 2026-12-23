@@ -1,55 +1,43 @@
-# STATUS TERKINI — 23 Desember 2026
+# STATUS TERKINI — 23 Desember 2026 (sinkronisasi Production selesai)
 
-Repository: `heins14/grisan-universe`. **Branch pengembangan utama: `main`**. Seluruh pekerjaan dari `audit/comprehensive-2026-12-22` telah digabung ke main melalui PR #3. Merge commit: `426e57d380097ebec8f82a88cb04b343ab9f74c1`. Jangan lanjutkan pengembangan di branch audit; semua perubahan berikutnya langsung ke main.
+Repository: `heins14/grisan-universe`. **Branch aktif satu-satunya: `main`**. PR #3 telah menggabungkan seluruh pekerjaan dari branch audit; branch audit dibekukan dan tidak digunakan untuk pengembangan.
 
-### Integrasi dan status rilis
-- Main HEAD saat pemeriksaan sinkronisasi: `1a558253a3851a8ec0fdfa69d3462c6f17a74303`.
-- Migration CI #4 SUCCESS dari database kosong; Main CI #457 dan Supabase Functions CI #32 SUCCESS.
-- Production Vercel READY pada source SHA main tersebut. Git-triggered deploy main kini dijeda; Production deploy berikutnya dilakukan sekali setelah backend sinkron.
-- Production DB masih pada 18 migration (terakhir `20261222125801`); empat migration room/grid masih pending. Kapasitas live 8, bukan 15. Satu room waiting dengan satu anggota dan 15 attempt lama tetap dipertahankan.
-- Edge Functions live: admin v5, lobby v4, racing-game v10, leaderboard v6. Belum seluruhnya sama dengan source main.
-- 375 commit yang sebelumnya hanya ada di branch audit telah masuk ke main.
-- PR: https://github.com/heins14/grisan-universe/pull/3
-- Source audit yang digabung: `90f73a4a374da62db888a2ecd0eb334f5e377d3c`.
-- Merge ini menyatukan UI/avatar, racing/lobby, room qualification/grid, admin PIN massal, migrations, Edge Functions, CI, dan dokumen.
-- **Source sudah di main; sinkronisasi backend Production belum selesai.** Rincian perbedaan schema, fungsi, dan langkah rilis ada di [Rekonsiliasi Production](PRODUCTION_SYNC_2026-12-23.md).
-- Belum ada klaim lulus untuk uji browser, dua akun/perangkat, atau room 15 pemain.
+### Tujuan produk yang tetap menjadi acuan
+Grisan Universe adalah dunia permainan edukatif 3D yang game-first, bukan dashboard sekolah. Alur utama: **Login → Lounge/Room → Grisan Circuit → lima soal dari server → BOOST/kecepatan berdasarkan jawaban → finish/hasil → leaderboard dan riwayat**. CBT sumber tetap terpisah dan read-only. Jangan mengubah alur ini atau memperluas lingkup tanpa keputusan baru dari pengguna.
 
-### Aturan kerja mulai sekarang
-1. `main` adalah satu-satunya jalur pengembangan aktif.
-2. Jangan membuat branch audit/fitur baru atau menumpuk commit di branch lain.
-3. Implementasi, pengujian, dokumentasi, arsip kode, dan catatan perubahan dilakukan langsung pada main.
-4. Catat setiap commit penting, file yang berubah, hasil uji, dan status rilis di dokumen arsip.
-5. Jangan membuat preview deployment. Production deploy hanya saat perubahan benar-benar siap dan database/fungsi sudah selaras.
+### Status kode, backend, dan rilis
+- Main HEAD saat pembaruan ini: `6161845c89e3cd157d6b214f0666187786d7278a`.
+- Supabase Production project `zkafqrtlobkelyaprncx`: **22/22 migration** sudah tercatat, terakhir `20261223040000`.
+- Empat migration room/grid yang sebelumnya pending sudah diterapkan atomik dengan timestamp asli: kapasitas room 2–15, konteks attempt, elapsed time, grid mode dan atomic start.
+- Edge Functions Production aktif dengan JWT verification: `admin-player-management` v6, `leaderboard` v7, `racing-game` v11, `racing-lobby` v5.
+- Schema/RPC diverifikasi; `racing_rooms.max_players` memiliki constraint 2–15. Room lama `DAP5R5` dan seluruh 15 attempt lama tetap dipertahankan.
+- Main CI #462 SUCCESS: [run](https://github.com/heins14/grisan-universe/actions/runs/51271786923). Database Migration CI #5 SUCCESS pada commit integrasi: [run](https://github.com/heins14/grisan-universe/actions/runs/51271486122).
+- Code Archive #12 SUCCESS dari commit `6161845c89e3cd157d6b214f0666187786d7278a`; artefak tersedia sampai 23 Maret 2027: [run dan artefak](https://github.com/heins14/grisan-universe/actions/runs/51271792284).
+- Vercel Production tetap pada deployment READY sebelumnya; tidak ada deploy baru untuk perubahan dokumentasi. `vercel.json` mempertahankan Git deployment `main: false`; jangan membuat preview deployment.
+- Detail sinkronisasi dan data lama: [PRODUCTION_SYNC](PRODUCTION_SYNC_2026-12-23.md).
 
+### Yang sudah diimplementasikan pada source dan Production
+- Room 2–15 pemain, mode grid `qualification` / `solo_best` / `random`, perubahan mode oleh host, reset ready atomik, validasi minimal dua pemain dan seluruh anggota siap.
+- Atomic room start membuat attempt race semua peserta pada satu ledger `racing_attempts`; countdown menggunakan timestamp server bersama.
+- Kart remote memakai private Realtime Broadcast sekitar 4 Hz; posisi tidak ditulis ke PostgreSQL per frame.
+- Qualification tidak memberi reward poin; practice dan race tetap memakai ledger poin yang sama.
+- Solo Grisan Circuit: lima soal server, BOOST, pause/finish, AI, audio sintetis, dan reward ledger sudah ada pada source.
 
-### Grisan Circuit room race
-- Source branch audit memiliki mode grid qualification, solo-best, dan random.
-- Host dapat mengubah mode sebelum start; status ready semua pemain direset secara atomik.
-- Start room memvalidasi minimal 2 pemain, semua siap, host, mode, dan attempt aktif; server menghitung grid dan membuat attempt race semua peserta dalam satu transaksi.
-- Countdown memakai `racing_rooms.started_at`; satu `racing_attempts` menyimpan practice/qualification/race.
-- Qualification tidak memberi poin tambahan. Practice dan race tetap menggunakan ledger poin yang sama.
-- Kart remote dirender pada satu Three.js scene dan disinkronkan lewat private Realtime Broadcast sekitar 4 Hz; posisi tidak ditulis ke PostgreSQL.
-- Cleanup expired room tidak lagi berjalan pada operasi baca/ready.
+### Gerbang validasi yang masih terbuka
+- **Belum ada klaim lulus untuk uji end-to-end dua pemain** menggunakan dua sesi login/perangkat: room create/join/ready, ketiga mode grid, countdown, kart remote, lima soal/BOOST, finish/standings, leave dan reconnect.
+- Uji visual/performa solo di desktop dan ponsel masih perlu dilakukan; uji 15 pemain dan target 20–100 concurrent adalah tahap sesudah dua pemain stabil, bukan klaim kapasitas saat ini.
+- CBT read-only belum terintegrasi. Fitur visi lain tetap backlog dan tidak boleh mengalihkan fokus dari penyelesaian alur utama.
+- Gunakan lingkungan lokal/ephemeral gratis untuk pengujian fungsional; jangan mengubah data pemain Production atau membuat layanan cloud berbiaya tanpa persetujuan.
 
-### Verifikasi dan rilis
-- Main CI #453 SUCCESS (TypeScript check dan production build) pada hasil integrasi.
-- Supabase Functions CI #31 SUCCESS (Deno type-check empat Edge Functions).
-- Code Archive HTML berhasil dibuat dari main; workflow run #5, artefak retensi 90 hari.
-- Database Migration CI pernah lulus pada source branch audit; trigger push kini dipusatkan ke main dan hasil run main setelah perbaikan masih ditunggu.
-- Belum ada uji browser, dua akun/perangkat, 15 peserta, atau pengukuran Realtime.
-- Production belum menerima migration room/grid terbaru atau deployment Edge Functions terbaru; belum ada klaim Production siap.
-- UI standings room dasar sudah membaca ledger; pemulihan penuh posisi lintasan saat reconnect dan pengujian browser masih perlu diselesaikan.
+### Aturan kerja
+1. Semua kode, migration, fungsi, dokumentasi dan arsip dikelola dari `main`.
+2. Cocokkan implementasi dengan tujuan produk, roadmap dan keputusan ADR sebelum menambah fitur.
+3. Uji berurutan: regresi solo → dua pemain → 5/10/15 pemain → target beban yang terukur.
+4. Catat hasil nyata; CI/build bukan pengganti browser E2E.
+5. Perbarui arsip induk, known issues, testing, changelog dan Code Archive setelah perubahan bermakna.
+6. Production deploy hanya sekali saat ada perubahan aplikasi yang memang perlu dirilis dan backend sudah selaras; docs-only tidak memicu Vercel.
 
-### Fokus berikutnya
-1. Rekonsiliasi empat migration pending dengan 18 versi yang sudah ada di Production.
-2. Terapkan migration melalui jalur yang mempertahankan version timestamp dan verifikasi data lama.
-3. Deploy Edge Functions main dengan JWT verification; verifikasi room dua akun.
-4. Lakukan satu Production deployment Vercel setelah backend selaras.
-5. Uji alur solo, room dua akun, reconnect, lalu kapasitas bertahap sampai 15 pemain; arsipkan hasilnya.
-
-Detail: [Rekonsiliasi Production](PRODUCTION_SYNC_2026-12-23.md) · [Implementasi Multiplayer](ROOM_MULTIPLAYER_IMPLEMENTATION_2026-12-23.md) · [Rekonsiliasi Arsitektur](ROOM_ARCHITECTURE_RECONCILIATION_2026-12-23.md) · [Roadmap](ROADMAP.md) · [Known Issues](KNOWN_ISSUES.md).
-
+Detail: [Roadmap](ROADMAP.md) · [Known Issues](KNOWN_ISSUES.md) · [Strategi Testing](TESTING.md) · [Implementasi Multiplayer](ROOM_MULTIPLAYER_IMPLEMENTATION_2026-12-23.md) · [Keputusan](DECISIONS.md).
 
 ---
 

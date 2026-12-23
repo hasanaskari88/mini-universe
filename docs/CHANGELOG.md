@@ -1,5 +1,15 @@
 # Catatan Perubahan
 
+## 23 Desember 2026 — sinkronisasi Production dan pembaruan status arsip
+- Empat migration room/grid diterapkan atomik ke Supabase Production; migration history menjadi 22/22 dengan timestamp asli.
+- Edge Functions Production aktif: admin-player-management v6, leaderboard v7, racing-game v11, racing-lobby v5; JWT verification tetap aktif.
+- Verifikasi schema/RPC dan pelestarian room lama serta 15 attempt lama dicatat pada [PRODUCTION_SYNC](PRODUCTION_SYNC_2026-12-23.md).
+- Main CI #462 SUCCESS; Database Migration CI #5 SUCCESS.
+- Memperbarui PROJECT_MASTER, ROADMAP, KNOWN_ISSUES, dan TESTING agar tidak lagi menyatakan migration/Edge Functions masih pending.
+- Code Archive #12 berhasil dibuat dari commit `6161845c89e3cd157d6b214f0666187786d7278a`; perubahan dokumen ini akan menghasilkan arsip baru setelah commit.
+- Uji browser dua pemain, regresi solo lintas perangkat, dan uji kapasitas tetap menjadi gerbang berikutnya; tidak ada klaim multiplayer siap pakai.
+- Tidak ada Vercel deployment baru karena perubahan ini dokumentasi saja dan Git deploy main dinonaktifkan.
+
 ## 23 Desember 2026 — CI main dan rekonsiliasi Production
 - Workflow Database Migration sekarang berjalan pada push main; run #4 SUCCESS untuk reset bersih seluruh migration.
 - Main CI #457 dan Supabase Functions CI #32 SUCCESS.
