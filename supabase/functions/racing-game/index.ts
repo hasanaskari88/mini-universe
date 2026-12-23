@@ -24,6 +24,27 @@ async function notifyRoomChanged(admin: any, roomId: string | null | undefined) 
  catch { /* Room refresh is best-effort; the saved attempt remains authoritative. */ }
  finally { await admin.removeChannel(channel); }
 }
+async function syncRoomRaceStatus(admin: any, roomId: string) {
+ const {data:room,error:roomError}=await admin.from("racing_rooms")
+  .select("id,status,started_at").eq("id",roomId).maybeSingle();
+ if(roomError||!room)return;
+ let changed=false;
+ if(room.status==="starting"&&room.started_at&&Date.parse(room.started_at)<=Date.now()){
+  const {data}=await admin.from("racing_rooms").update({status:"racing",updated_at:new Date().toISOString()})
+   .eq("id",roomId).eq("status","starting").select("id").maybeSingle();
+  changed=Boolean(data);
+ }
+ const {count:memberCount}=await admin.from("racing_room_players")
+  .select("player_id",{count:"exact",head:true}).eq("room_id",roomId);
+ const {data:attempts}=await admin.from("racing_attempts")
+  .select("status").eq("room_id",roomId).eq("attempt_type","race");
+ if((memberCount||0)>=2&&attempts?.length===memberCount&&attempts.every((item:{status:string})=>["completed","failed"].includes(item.status))){
+  const {data}=await admin.from("racing_rooms").update({status:"finished",updated_at:new Date().toISOString()})
+   .eq("id",roomId).in("status",["starting","racing"]).select("id").maybeSingle();
+  changed=changed||Boolean(data);
+ }
+ if(changed)await notifyRoomChanged(admin,roomId);
+}
 Deno.serve(async(req:Request)=>{
  if(req.method==="OPTIONS")return new Response("ok",{headers:cors});
  if(req.method!=="POST")return reply({error:"Metode tidak diizinkan."},405);
@@ -37,6 +58,20 @@ Deno.serve(async(req:Request)=>{
  const {data:profile,error:profileError}=await admin.from("game_profiles").select("role").eq("id",userData.user.id).maybeSingle();
  if(profileError||!profile||!["player","admin"].includes(profile.role))return reply({error:"Akun ini belum memiliki izin bermain."},403);
  let body:Record<string,unknown>;try{body=await req.json();}catch{return reply({error:"Permintaan tidak valid."},400);}
+ if(body.action==="activate_room"){
+  const roomId=typeof body.roomId==="string"?body.roomId:"";
+  if(!/^[0-9a-f-]{36}$/i.test(roomId))return reply({error:"Room tidak valid."},400);
+  const {data:room,error:roomError}=await admin.from("racing_rooms").select("id,status,started_at").eq("id",roomId).maybeSingle();
+  if(roomError||!room)return reply({error:"Room tidak ditemukan."},404);
+  const {data:member,error:memberError}=await admin.from("racing_room_players").select("player_id").eq("room_id",roomId).eq("player_id",userData.user.id).maybeSingle();
+  if(memberError||!member)return reply({error:"Kamu bukan anggota room ini."},403);
+  if(room.status==="racing")return reply({activated:true});
+  if(room.status!=="starting"||!room.started_at||Date.parse(room.started_at)>Date.now())return reply({error:"Countdown belum selesai."},409);
+  const {data:updated,error:updateError}=await admin.from("racing_rooms").update({status:"racing",updated_at:new Date().toISOString()}).eq("id",roomId).eq("status","starting").select("id").maybeSingle();
+  if(updateError)return reply({error:"Status balapan belum dapat diperbarui."},500);
+  if(updated)await notifyRoomChanged(admin,roomId);
+  return reply({activated:true});
+ }
  if(body.action==="start_room"){
   const roomId=typeof body.roomId==="string"?body.roomId:"";
   if(!/^[0-9a-f-]{36}$/i.test(roomId))return reply({error:"Room tidak valid."},400);
@@ -58,6 +93,7 @@ Deno.serve(async(req:Request)=>{
   if(startError||!session)return reply({error:startError?.message?.includes("minimum_two_players")?"Minimal dua pemain diperlukan.":startError?.message?.includes("all_players_must_be_ready")?"Semua pemain harus siap sebelum balapan dimulai.":startError?.message?.includes("qualification_incomplete")?"Semua pemain harus menyelesaikan kualifikasi terlebih dahulu.":startError?.message?.includes("player_has_active_attempt")?"Ada pemain yang masih memiliki balapan aktif. Selesaikan atau keluar dahulu.":startError?.message?.includes("host_only")?"Hanya host yang dapat memulai balapan.":"Balapan room belum dapat dimulai."},409);
   const ownAttempt=(session.attempts||[]).find((entry:{playerId:string})=>entry.playerId===userData.user.id);
   if(!ownAttempt)return reply({error:"Attempt balapan belum tersedia. Muat ulang room."},500);
+  await syncRoomRaceStatus(admin,roomId);
   await notifyRoomChanged(admin,roomId);
   return reply({roomId,attemptId:ownAttempt.attemptId,gridPosition:ownAttempt.gridPosition,startedAt:session.startedAt,status:session.status,grade:room.grade,attemptType:"race",question:publicQuestion(ownAttempt.question as StoredQuestion,Number(ownAttempt.currentRound||1)),correctCount:Number(ownAttempt.correctCount||0),boost:Number(ownAttempt.boost||0)});
  }
@@ -105,7 +141,7 @@ Deno.serve(async(req:Request)=>{
   const now=new Date().toISOString();
   const {data:failed,error:failError}=await admin.from("racing_attempts").update({status:"failed",completed_at:now,updated_at:now}).eq("id",attemptId).eq("player_id",userData.user.id).eq("status","active").select("id,room_id").maybeSingle();
   if(failError)return reply({error:"Status petualangan belum dapat disimpan."},500);
-  if(failed?.room_id)await notifyRoomChanged(admin,failed.room_id);
+  if(failed?.room_id)await syncRoomRaceStatus(admin,failed.room_id);
   return reply({failed:Boolean(failed)});
  }
  if(body.action==="answer"){
@@ -128,7 +164,7 @@ Deno.serve(async(req:Request)=>{
    });
    if(completeError)return reply({error:"Hasil balapan belum dapat disimpan. Coba lagi."},500);
    if(!completed)return reply({error:"Jawaban sudah diproses atau permainan berubah. Muat ulang permainan."},409);
-   if(attempt.room_id)await notifyRoomChanged(admin,attempt.room_id);
+   if(attempt.room_id)await syncRoomRaceStatus(admin,attempt.room_id);
   }else{
    const update={current_round:attempt.current_round+1,correct_count:correctCount,boost,question:nextQuestion,updated_at:now,question_started_at:now};
    const {data:changed,error:updateError}=await admin.from("racing_attempts").update(update).eq("id",attempt.id).eq("player_id",userData.user.id).eq("current_round",expectedRound).eq("status","active").select("id").maybeSingle();
