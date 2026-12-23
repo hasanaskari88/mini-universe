@@ -316,3 +316,15 @@ Rincian dan keputusan keamanan: [ADMIN_FOUNDATION_AND_UNIVERSE_ROADMAP_2026-12-2
 - [ ] Merge/deploy endpoint read-only TKA dan konfigurasi secret.
 - [ ] Sinkronisasi paket pertama dan verifikasi checksum serta private answer keys.
 - [ ] Adapter runtime untuk membaca assignment, menyajikan soal, memvalidasi jawaban di server, dan mencatat hasil.
+
+
+## Arah penyederhanaan yang disetujui — 23 Desember 2026
+Fokus berikutnya disusun ulang agar tidak menambah kompleksitas backend:
+1. Pertahankan `main` sebagai satu-satunya jalur kerja; jangan membuat branch fitur baru.
+2. Rapikan dokumentasi status dan katalog game HTML. Game tetap berjalan lokal dan mengirim ringkasan hasil satu kali setelah selesai.
+3. Pilih satu game HTML yang paling cocok untuk diadaptasi menjadi multiplayer berbasis room yang sudah ada. Jangan membuat layanan atau tabel baru. Bila integrasi realtime tidak sederhana, pertahankan versi solo dahulu.
+4. Sederhanakan rekap skor agar game HTML dapat mengirim hasil akhir ke riwayat pemain memakai jalur aplikasi yang sudah tersedia.
+5. Periksa opsi SSO CBT → Grisan yang paling sederhana. Tidak menyalin password; jangan mengimplementasikan integrasi sebelum kontrak login dari CBT dapat dipastikan.
+6. Bank soal rekanan dan fitur admin lanjutan ditunda sampai alur utama game, akun, dan rekap hasil sederhana serta stabil.
+
+**Tidak menjadi prioritas:** anti-cheat kompleks untuk game hobi, penambahan Edge Function hanya untuk game HTML, database terpisah per game, sinkronisasi gerakan per frame, dan deployment berulang untuk perubahan kecil.
