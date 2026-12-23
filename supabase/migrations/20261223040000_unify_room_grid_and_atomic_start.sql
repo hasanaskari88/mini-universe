@@ -247,7 +247,7 @@ begin
       where a.room_id = p_room_id
         and a.attempt_type = 'qualification'
         and a.status = 'completed'
-      order by a.player_id, a.correct_count desc, coalesce(a.elapsed_ms, 9223372036854775807) asc, a.boost desc, a.completed_at asc, a.id asc
+      order by a.player_id, a.correct_count desc, coalesce(a.elapsed_ms, greatest(0, floor(extract(epoch from (a.completed_at - a.created_at)) * 1000)::bigint)) asc, a.boost desc, a.completed_at asc, a.id asc
     ),
     solo_best as (
       select distinct on (a.player_id)
@@ -259,7 +259,7 @@ begin
         and a.attempt_type = 'practice'
         and a.status = 'completed'
         and a.question ->> 'grade' = target_room.grade::text
-      order by a.player_id, a.correct_count desc, coalesce(a.elapsed_ms, 9223372036854775807) asc, a.boost desc, a.completed_at asc, a.id asc
+      order by a.player_id, a.correct_count desc, coalesce(a.elapsed_ms, greatest(0, floor(extract(epoch from (a.completed_at - a.created_at)) * 1000)::bigint)) asc, a.boost desc, a.completed_at asc, a.id asc
     )
     select
       rm.player_id,
