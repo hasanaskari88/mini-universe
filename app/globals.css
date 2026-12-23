@@ -798,3 +798,53 @@ html:has(.buto-playing),body:has(.buto-playing){height:100%;overflow:hidden}
  .lounge-control-pad button{min-width:44px;min-height:42px}
  .lounge-room-bottom-actions{max-width:calc(100vw - 138px)}
 }
+
+
+/* Race HUD clarity + touch-first side steering. */
+.buto-playing .buto-hud {
+  border: 2px solid #f7d56b;
+  background: linear-gradient(120deg, rgba(13,55,48,.94), rgba(20,45,59,.92));
+  box-shadow: 0 8px 28px #06170e66, inset 0 1px 0 #ffffff22;
+}
+.buto-playing .race-stat {
+  padding: 9px 11px;
+  border: 1px solid #ffffff40;
+  border-radius: 13px;
+  color: #fff;
+  background: linear-gradient(145deg, rgba(38,105,76,.94), rgba(22,65,66,.94));
+  box-shadow: inset 0 1px 0 #ffffff20, 0 3px 0 #0b342d;
+}
+.buto-playing .race-stat small {
+  color: #ffe58a;
+  font-size: .66rem;
+  text-shadow: 0 1px 2px #092b26;
+}
+.buto-playing .race-stat strong {
+  color: #fff;
+  text-shadow: 0 1px 3px #092b26;
+}
+.buto-playing .boost-meter { background: #102f38; border: 1px solid #ffffff35; }
+.buto-playing .boost-meter i { background: linear-gradient(90deg,#44e1c1,#ffe36b); }
+.buto-playing .buto-controls { top: 112px; right: 14px; bottom: auto; }
+.buto-playing .buto-controls button:last-child {
+  width: 46px; min-width: 46px; min-height: 46px;
+  border: 2px solid #ffe58a; border-radius: 15px;
+  color: #26364b; background: linear-gradient(145deg,#ffe47a,#f5ad35);
+  box-shadow: 0 4px 0 #a66b1e; font-size: 1.15rem;
+}
+.buto-scene-touch { position: relative; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+@media(max-width:650px) {
+  .buto-playing .buto-hud { border-radius: 14px; }
+  .buto-playing .race-stat { padding: 7px 5px; border-radius: 10px; }
+  .buto-playing .race-stat small { font-size: .58rem; letter-spacing: .04em; }
+  .buto-playing .race-stat strong { font-size: .9rem; }
+  .buto-playing .buto-controls { top: 111px; right: 9px; }
+  .buto-playing .buto-controls button:last-child { width: 40px; min-width: 40px; min-height: 40px; }
+  .buto-scene-touch::before, .buto-scene-touch::after {
+    position: absolute; z-index: 4; top: 57%; color: #fff;
+    opacity: .3; font-size: 2rem; font-weight: 1000;
+    pointer-events: none; text-shadow: 0 2px 7px #092b26;
+  }
+  .buto-scene-touch::before { content: "◀"; left: 5%; }
+  .buto-scene-touch::after { content: "▶"; right: 5%; }
+}
