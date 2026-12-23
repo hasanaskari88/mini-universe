@@ -20,7 +20,7 @@ Deno.serve(async(req:Request)=>{
  let body:Record<string,unknown>;try{body=await req.json();}catch{return reply({error:"Permintaan tidak valid."},400);}
  const scope=body.scope==="class"||body.scope==="school"?body.scope:"global",mode=body.mode==="racing"?"racing":"overall";
  const [{data:profiles,error:profilesError},{data:classes,error:classesError}]=await Promise.all([
-  admin.from("game_profiles").select("id,display_name,class_id,role").in("role",["player","admin"]).limit(1000),
+  admin.from("game_profiles").select("id,display_name,class_id,role").eq("role","player").limit(1000),
   admin.from("game_classes").select("id,name,school_name").limit(1000),
  ]);
  if(profilesError||classesError)return reply({error:"Data peringkat belum dapat dimuat."},500);
