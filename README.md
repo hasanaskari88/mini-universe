@@ -81,3 +81,7 @@ Rancangan batch balapan bersama, kualifikasi gratis, dan starting grid tersedia 
 - Kualifikasi satu kali per pemain per room memakai `racing_attempts` dan `racing-game` yang sudah ada; solo tetap default jika tidak ada `roomId`.
 - Migration konteks attempt dan perubahan Edge Function masih di branch audit, belum diterapkan ke Supabase. Kapasitas DB aktif masih 8; migration kapasitas 15 belum diterapkan.
 - Balapan bersama, grid 15 kart, countdown, remote kart, browser test, dan deploy belum selesai. Detail: [ROOM_QUALIFICATION_IMPLEMENTATION_2026-12-23](docs/ROOM_QUALIFICATION_IMPLEMENTATION_2026-12-23.md).
+
+
+## Pembaruan room — roster kualifikasi
+Roster Lounge sekarang membaca status kualifikasi dari `racing_attempts`, menampilkan skor/waktu, dan hanya mengizinkan pemain menyatakan siap setelah finish kualifikasi. Penyelesaian/gagal kualifikasi menyiarkan pembaruan roster melalui Realtime. Durasi kualifikasi dicatat di `elapsed_ms` untuk dasar grid. Source dan migration masih di branch audit; belum ada deploy. Lihat [arsip implementasi](docs/ROOM_QUALIFICATION_IMPLEMENTATION_2026-12-23.md).
