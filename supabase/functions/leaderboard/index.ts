@@ -5,6 +5,11 @@ const cors = {"Access-Control-Allow-Origin":"*","Access-Control-Allow-Headers":"
 const reply=(body:Record<string,unknown>,status=200)=>new Response(JSON.stringify(body),{status,headers:{...cors,"Content-Type":"application/json"}});
 type RacingResult={player_id:string;points:number;correctCount:number;totalQuestions:number;elapsedSeconds:number;completedAt:number};
 function isBetter(candidate:RacingResult,current:RacingResult):boolean{return candidate.correctCount>current.correctCount||(candidate.correctCount===current.correctCount&&candidate.points>current.points)||(candidate.correctCount===current.correctCount&&candidate.points===current.points&&candidate.elapsedSeconds<current.elapsedSeconds)||(candidate.correctCount===current.correctCount&&candidate.points===current.points&&candidate.elapsedSeconds===current.elapsedSeconds&&candidate.completedAt<current.completedAt);}
+async function readAllPages<T>(queryPage:(from:number,to:number)=>Promise<{data:T[]|null;error:any}>):Promise<{data:T[]|null;error:any}>{
+ const rows:T[]=[];
+ for(let from=0;;from+=1000){const {data,error}=await queryPage(from,from+999);if(error)return{data:null,error};rows.push(...(data??[]));if(!data||data.length<1000)break;}
+ return{data:rows,error:null};
+}
 Deno.serve(async(req:Request)=>{
  if(req.method==="OPTIONS")return new Response("ok",{headers:cors});
  if(req.method!=="POST")return reply({error:"Metode tidak diizinkan."},405);
@@ -19,11 +24,12 @@ Deno.serve(async(req:Request)=>{
  if(meError||!me||!["player","admin"].includes(me.role))return reply({error:"Peringkat hanya tersedia untuk akun pemain dan admin."},403);
  let body:Record<string,unknown>;try{body=await req.json();}catch{return reply({error:"Permintaan tidak valid."},400);}
  const scope=body.scope==="class"||body.scope==="school"?body.scope:"global",mode=body.mode==="racing"?"racing":"overall";
- const [{data:profiles,error:profilesError},{data:classes,error:classesError}]=await Promise.all([
-  admin.from("game_profiles").select("id,display_name,class_id,role").eq("role","player").limit(1000),
-  admin.from("game_classes").select("id,name,school_name").limit(1000),
+ const [profileResult,classResult]=await Promise.all([
+  readAllPages((from,to)=>admin.from("game_profiles").select("id,display_name,class_id,role").eq("role","player").order("id").range(from,to)),
+  readAllPages((from,to)=>admin.from("game_classes").select("id,name,school_name").order("id").range(from,to)),
  ]);
- if(profilesError||classesError)return reply({error:"Data peringkat belum dapat dimuat."},500);
+ if(profileResult.error||classResult.error)return reply({error:"Data peringkat belum dapat dimuat."},500);
+ const profiles=profileResult.data??[],classes=classResult.data??[];
  const classById=new Map((classes??[]).map(item=>[item.id,item])),myClass=me.class_id?classById.get(me.class_id):undefined;
  let filtered=profiles??[],message="";
  if(scope==="class"){if(!me.class_id||!myClass){filtered=[];message="Akunmu belum ditempatkan di kelas oleh pengelola.";}else filtered=filtered.filter(player=>player.class_id===me.class_id);}
