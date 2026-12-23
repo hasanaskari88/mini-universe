@@ -12,8 +12,8 @@ Repository: `heins14/grisan-universe`. Main baseline yang dijaga tetap `a883cd6b
 - Cleanup expired room tidak lagi berjalan pada operasi baca/ready.
 
 ### Verifikasi dan rilis
-- Supabase Functions CI #20 SUCCESS (Deno type-check).
-- Mini Universe CI #424 SUCCESS (TypeScript check dan production build).
+- Supabase Functions CI #21 SUCCESS (Deno type-check).
+- Mini Universe CI #429 SUCCESS (TypeScript check dan production build).
 - Migration source belum diuji pada database non-production atau diterapkan ke Production.
 - Belum ada uji browser, dua akun/perangkat, 15 peserta, atau pengukuran Realtime.
 - Tidak ada deploy Edge Functions/Supabase/Vercel Production. `main` tetap tidak berubah.
