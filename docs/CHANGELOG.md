@@ -215,3 +215,10 @@
 - Attempt qualification lama tetap ada di riwayat aktivitas admin, tetapi tidak ikut peringkat balapan aktif.
 - Commit: `68e1758f860bad3d8ea12e937d70db89c2ad22c4`.
 - Belum dideploy ke Production; CI/arsip setelah patch perlu dikonfirmasi.
+
+
+## 24 Desember 2026 — penyamaan urutan peringkat room dan global
+- Hasil room dan leaderboard racing memakai urutan sama: jumlah benar, skor termasuk bonus BOOST, waktu server, lalu pemutus seri.
+- Leaderboard membaca `elapsed_ms` server agar countdown room tidak ikut dihitung.
+- Commit: `f0e26191319e6ad47764fcf396fef77f0a33b703`, `e8b7b59e9afc27d75d07ae6a5b24bc382f4608d0`.
+- Belum dideploy ke Production.
