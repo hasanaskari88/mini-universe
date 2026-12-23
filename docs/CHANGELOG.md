@@ -202,12 +202,10 @@
 - Keputusan rinci: ADR-028, ADR-029, ADR-030.
 
 
-## 24 Desember 2026 — satu formula scoring untuk practice dan room race
-- Menghapus sisa kondisi legacy yang memberi nol poin khusus untuk attempt `qualification` pada penyelesaian attempt.
-- Attempt aktif pada runtime baru hanya practice atau race room; formula poin tunggal tetap berdasarkan jumlah benar dan bonus BOOST.
-- Histori attempt qualification lama tetap disimpan; tidak ada penghapusan data.
-- Commit: `1dca88b642ac0b3aab416f3e5556f9563ea29469`.
-- CI/arsip untuk commit ini menunggu konfirmasi workflow; tidak ada deploy Production/Preview.
+## 24 Desember 2026 — sinkronisasi reward legacy
+- Edge Function mempertahankan guard nol poin untuk attempt `qualification` historis agar sama dengan RPC database; practice dan race room aktif tetap memakai formula normal.
+- Guard ini hanya kompatibilitas histori, bukan gerbang qualification pada alur room baru.
+- Koreksi pada commit `0b1959f6906ef4f89657b814f969040148284819`; tidak ada deploy Production/Preview.
 
 
 ## 24 Desember 2026 — leaderboard mengabaikan histori qualification
