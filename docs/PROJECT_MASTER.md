@@ -10,7 +10,12 @@ Alur aktif Grisan Universe: **Login → Lounge/Room → semua pemain SIAP → ho
 - Pengujian browser dua akun/perangkat, HP, reconnect dan kapasitas belum dilakukan karena perangkat belum tersedia. Status ini dicatat sebagai menunggu verifikasi, bukan blocker untuk audit statis dan pembaruan arsip.
 - Tidak ada perubahan Production DB, Edge Function Production, Vercel Production, atau Preview pada batch ini.
 
-**Pekerjaan aktif berikutnya:** audit penyelesaian attempt → poin/ledger → leaderboard → riwayat/admin; lanjut audit leave/host transfer/reconnect dari source dan migration. Jangan menambah fitur atau memperluas scope sebelum jalur inti rapi.
+**Pekerjaan aktif berikutnya:** lanjut audit leave/host transfer/reconnect dan konsistensi halaman hasil dari source + migration. Jangan menambah fitur atau memperluas scope sebelum jalur inti rapi.
+
+### Penanganan pemain yang finish lebih awal — 24 Desember 2026
+- Lounge tidak lagi memaksa pemain yang attempt-nya sudah selesai masuk kembali ke balapan saat anggota lain masih racing.
+- Pemain yang selesai dapat melihat hasil sementara, menunggu hasil room lengkap, atau keluar room. Tombol SIAP/MULAI hanya aktif pada status waiting.
+- Commit `6c3c208efea98cd512b502639724a9572f112f93`; menunggu CI.
 
 ### Penyelarasan klasemen source — 24 Desember 2026
 - Leaderboard racing mengecualikan attempt qualification lama dan hanya memakai practice/race.
