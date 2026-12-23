@@ -20,10 +20,10 @@ Repository: `heins14/grisan-universe`. Main baseline yang dijaga tetap `a883cd6b
 - UI standings room dasar sudah membaca ledger; pemulihan penuh posisi lintasan saat reconnect dan pengujian browser masih perlu diselesaikan.
 
 ### Fokus berikutnya
-1. Mini Universe CI #424 SUCCESS; lanjut review SQL migration pada database non-production.
+1. Mini Universe CI #429 SUCCESS; lanjut review SQL migration pada database non-production.
 2. Review SQL migration dan uji pada database non-production.
 3. Uji solo regression dan dua akun untuk ketiga mode, countdown, reconnect, answer/fail, dan active practice conflict.
-4. Selesaikan UI hasil akhir room; kemudian uji 15 peserta dan ukur Realtime.
+4. Uji standings room dasar; kemudian uji 15 peserta dan ukur Realtime.
 5. Rilis hanya setelah source, migration, Edge Functions, dan Vercel dikoordinasikan.
 
 Detail: [Implementasi Multiplayer](ROOM_MULTIPLAYER_IMPLEMENTATION_2026-12-23.md) · [Rekonsiliasi Arsitektur](ROOM_ARCHITECTURE_RECONCILIATION_2026-12-23.md) · [Roadmap](ROADMAP.md) · [Known Issues](KNOWN_ISSUES.md).
@@ -643,7 +643,7 @@ Desain sesi balapan bersama dan kualifikasi gratis telah diarsipkan. Satu room a
 - [x] Tambahkan validasi server untuk anggota room, status waiting, kelas, dan satu kualifikasi per pemain-room melalui `racing_attempts` yang sama.
 - [x] Pertahankan latihan solo sebagai default; attempt lama tetap `practice`.
 - [ ] Tampilkan status kualifikasi pada daftar anggota dan jadikan syarat tombol siap.
-- [ ] Implementasikan host start, countdown bersama, grid 5×3, 14 kart remote, serta hasil race pada attempt yang sama.
+- [x] Source audit: host start, countdown bersama, grid server-side, kart remote, dan standings dari attempt yang sama.
 - [ ] Terapkan migration, deploy Edge Function/Vercel secara terkoordinasi, lalu uji dua akun dan 15 akun.
 - Detail: [ROOM_QUALIFICATION_IMPLEMENTATION_2026-12-23.md](ROOM_QUALIFICATION_IMPLEMENTATION_2026-12-23.md). Belum ada perubahan Production.
 
