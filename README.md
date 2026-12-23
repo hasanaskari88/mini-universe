@@ -56,3 +56,10 @@ Batch Lounge 15 pemain dan pengelolaan PIN massal/custom sedang disiapkan pada b
 
 
 Pembaruan verifikasi 23 Desember 2026: CI #374 berhasil (TypeScript + production build). Source PIN massal sudah diperkuat dan migration room 15 telah dicocokkan dengan constraint database live. Belum ada migration/Edge Function/Vercel production deploy. Audit kebutuhan race session dan kualifikasi dicatat pada [LOBBY_AND_PIN_BATCH_2026-12-23](docs/LOBBY_AND_PIN_BATCH_2026-12-23.md).
+
+
+## Verifikasi final source — 23 Desember 2026
+- GitHub Actions #379 **SUCCESS**: TypeScript check dan Next.js production build.
+- Supabase Functions CI #5 **SUCCESS**: Deno type-check untuk `admin-player-management`, `racing-lobby`, `racing-game`, dan `leaderboard`.
+- CI Deno sempat menemukan ketidakcocokan tipe join kelas pada Edge Function admin serta tipe client/query pada lobby. Keduanya diperbaiki; empat Edge Function kini lolos Deno check.
+- Ini hanya validasi source. Belum ada uji autentikasi langsung, reset PIN akun nyata, atau room 15 pemain. Migration dan Edge Function admin tetap belum diterapkan/deploy.
