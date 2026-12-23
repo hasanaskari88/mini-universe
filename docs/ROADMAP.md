@@ -13,6 +13,7 @@
 - [x] Selaraskan filter attempt aktif dan tie-break leaderboard racing dengan hasil room; gunakan elapsed_ms server agar countdown tidak dihitung.
 - [x] Perbaiki loop navigasi pemain yang finish lebih awal: pemain selesai dapat menunggu hasil teman di Lounge; pemain active tetap diarahkan ke race.
 - [x] Hilangkan broadcast room_changed duplikat setelah start room; gunakan trigger status database yang sudah ada.
+- [x] Harden cleanup qualification historis: start room menutup attempt qualification aktif milik anggota, termasuk attempt yatim yang room_id-nya sudah NULL.
 - [ ] Audit leave/host transfer/reconnect secara statis dari source + migration.
 - [ ] Pengujian browser dua akun/perangkat tetap menunggu ketersediaan perangkat; bukan blocker pekerjaan audit dan dokumentasi.
 - [ ] Rilis Production hanya setelah perubahan kode/backend yang memang perlu dirilis sudah diverifikasi. Tidak ada Preview deployment.
