@@ -158,6 +158,36 @@ export default function ThreeRacingScene({
 
     const player = makeKart(blue, yellow);
     player.position.set(0, 0, .8); scene.add(player);
+
+    // Visible, lightweight boost feedback: twin exhaust flames and a cyan underglow.
+    const boostFlames: THREE.Mesh[] = [];
+    for (const x of [-.42, .42]) {
+      const outer = new THREE.Mesh(
+        new THREE.ConeGeometry(.2, .9, 8),
+        new THREE.MeshBasicMaterial({ color: "#ff9d35", transparent: true, opacity: .92, depthWrite: false, blending: THREE.AdditiveBlending }),
+      );
+      outer.rotation.x = Math.PI / 2; outer.position.set(x, .46, 1.18); outer.visible = false;
+      player.add(outer); boostFlames.push(outer);
+      const inner = new THREE.Mesh(
+        new THREE.ConeGeometry(.105, .62, 8),
+        new THREE.MeshBasicMaterial({ color: "#8cecff", transparent: true, opacity: .95, depthWrite: false, blending: THREE.AdditiveBlending }),
+      );
+      inner.rotation.x = Math.PI / 2; inner.position.set(x, .46, 1.38); inner.visible = false;
+      player.add(inner); boostFlames.push(inner);
+    }
+    const boostRing = new THREE.Mesh(
+      new THREE.TorusGeometry(1.35, .045, 6, 32),
+      new THREE.MeshBasicMaterial({ color: "#68e5ff", transparent: true, opacity: .72, depthWrite: false }),
+    );
+    boostRing.rotation.x = Math.PI / 2; boostRing.position.y = .18; boostRing.visible = false; player.add(boostRing);
+
+    const boostStreakMaterial = new THREE.MeshBasicMaterial({ color: "#d9f8ff", transparent: true, opacity: .62, depthWrite: false });
+    const boostStreaks: THREE.Mesh[] = [];
+    for (let i = 0; i < 10; i++) {
+      const streak = new THREE.Mesh(new THREE.BoxGeometry(.055, .035, 2.8), boostStreakMaterial);
+      streak.position.set((i % 2 ? -1 : 1) * (6.2 + (i % 3) * .55), .08, -12 - Math.floor(i / 2) * 11);
+      streak.visible = false; scene.add(streak); boostStreaks.push(streak);
+    }
     const rivals = [
       { root: makeKart(red, material("#fff0e6")), z: 4.5, lane: 0, targetLane: 0, lives: 3, stunUntil: 0, eliminated: false, pace: 0.42 },
       { root: makeKart(green, material("#e9ffb8")), z: 7.5, lane: 2, targetLane: 2, lives: 3, stunUntil: 0, eliminated: false, pace: 0.62 },
@@ -230,13 +260,31 @@ export default function ThreeRacingScene({
     finish.position.set(0, -.1, -85); finish.visible = false; scene.add(finish);
 
     const clock = new THREE.Clock();
-    let raf = 0, elapsed = 0, playerX = 0, finishStarted = false, finishDone = false, playerHitUntil = 0;
+    let raf = 0, elapsed = 0, playerX = 0, finishStarted = false, finishDone = false;
+    let obstacleHitUntil = 0, rivalBumpUntil = 0;
     const animate = () => {
       raf = requestAnimationFrame(animate);
       const dt = Math.min(clock.getDelta(), .04);
       if (!values.current.paused && !values.current.stopped) {
         elapsed += dt;
-        const speed = 18 + (values.current.boost >= 100 ? 5 : 0);
+        const boosting = values.current.boost >= 100;
+        const speed = 18 + (boosting ? 10 : 0);
+        const normalFov = mount.clientWidth / Math.max(1, mount.clientHeight) < .8 ? 66 : 58;
+        camera.fov = THREE.MathUtils.lerp(camera.fov, normalFov + (boosting ? 8 : 0), Math.min(1, dt * 4));
+        camera.updateProjectionMatrix();
+        boostFlames.forEach((flame, index) => {
+          flame.visible = boosting;
+          flame.scale.y = boosting ? .78 + Math.sin(elapsed * 34 + index * 1.7) * .22 : .01;
+        });
+        boostRing.visible = boosting;
+        boostRing.rotation.z += dt * (boosting ? 3.8 : 0);
+        boostStreaks.forEach((streak) => {
+          streak.visible = boosting;
+          if (boosting) {
+            streak.position.z += dt * (speed + 24);
+            if (streak.position.z > 5) streak.position.z = -66;
+          }
+        });
         playerX = THREE.MathUtils.lerp(playerX, laneX(values.current.lane), Math.min(1, dt * 8));
         player.position.x = playerX;
         player.rotation.z = (laneX(values.current.lane) - playerX) * -.035;
@@ -246,8 +294,8 @@ export default function ThreeRacingScene({
         scenery.forEach(tree => { tree.position.z += dt * speed * .82; if (tree.position.z > 12) tree.position.z -= 264; });
         obstacles.forEach(item => {
           item.mesh.position.z += dt * speed;
-          if (!item.hit && elapsed >= playerHitUntil && Math.abs(item.mesh.position.z - player.position.z) < 1.65 && Math.abs(playerX - laneX(item.lane)) < 1.55) {
-            item.hit = true; playerHitUntil = elapsed + 1.2; values.current.onHit?.();
+          if (!item.hit && elapsed >= obstacleHitUntil && Math.abs(item.mesh.position.z - player.position.z) < 1.65 && Math.abs(playerX - laneX(item.lane)) < 1.55) {
+            item.hit = true; obstacleHitUntil = elapsed + 1.2; values.current.onHit?.();
           }
           if (item.mesh.position.z > 5) {
             item.mesh.position.z -= 250;
@@ -329,13 +377,13 @@ export default function ThreeRacingScene({
           rival.root.position.z += dt * (speed - rivalSpeed);
           const kartGap = Math.abs(rival.root.position.z - player.position.z);
           const sideGap = Math.abs(rival.root.position.x - playerX);
-          if (elapsed >= playerHitUntil && kartGap < 1.9 && sideGap < 1.8) {
-            playerHitUntil = elapsed + 1.2;
+          if (elapsed >= rivalBumpUntil && kartGap < 1.9 && sideGap < 1.8) {
+            // Rival contact is cosmetic only: the player who gets bumped never loses a life.
+            rivalBumpUntil = elapsed + .85;
             rival.stunUntil = elapsed + 1.15;
             rival.root.position.z += 2.1;
             rival.targetLane = (rival.lane + (index === 0 ? 1 : 2)) % 3;
             rival.root.rotation.z = index === 0 ? .2 : -.2;
-            values.current.onHit?.();
           }
           rival.root.rotation.y = Math.sin(elapsed * 1.4 + index) * .035;
           rival.root.rotation.z = THREE.MathUtils.lerp(rival.root.rotation.z, 0, Math.min(1, dt * 2.5));

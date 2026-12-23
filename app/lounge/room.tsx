@@ -174,6 +174,7 @@ export default function LoungeRoom() {
       await lobbyAction("leave", { roomId: room.id });
       setRoom(null); setChatMessages([]); setAnnouncement("");
       await refreshRooms();
+      setRoomError("Kamu sudah keluar dari room. Sekarang bisa bergabung ke room teman.");
     } catch (error) { setRoomError(error instanceof Error ? error.message : "Belum dapat keluar dari room."); }
     finally { setRoomBusy(false); }
   }
@@ -285,7 +286,7 @@ export default function LoungeRoom() {
           <button className="lounge-ready-button" disabled={roomBusy || (room.gridMode === "qualification" && !myRoomPlayer?.isReady && myRoomPlayer?.qualificationStatus !== "qualified")} onClick={() => void toggleReady()}>{myRoomPlayer?.isReady ? "BATAL SIAP" : room.gridMode === "qualification" && myRoomPlayer?.qualificationStatus !== "qualified" ? "KUALIFIKASI DULU" : "SAYA SIAP"}</button>
           {room.gridMode === "qualification" ? <button className="lounge-enter" onClick={() => router.push(`/racing?roomId=${room.id}&grade=${room.grade}`)}>KUALIFIKASI ROOM →</button> : null}
           {myRoomPlayer?.isHost ? <button className="lounge-enter" disabled={roomBusy || room.players.length < 2 || readyCount !== room.players.length || room.status !== "waiting"} onClick={() => void startRoomRace()}>MULAI BALAPAN BERSAMA →</button> : null}
-          <button className="lounge-leave-button" disabled={roomBusy} onClick={() => void leaveRoom()}>KELUAR ROOM</button>
+          <button className="lounge-leave-button" disabled={roomBusy} onClick={() => void leaveRoom()}>KELUAR & GANTI ROOM</button>
         </div>
       </div>
       {roomError ? <p className="lounge-room-feedback" role="status">{roomError}</p> : null}
