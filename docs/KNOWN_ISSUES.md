@@ -345,7 +345,9 @@ Isu yang benar-benar masih terbuka:
 - [x] Event `room_changed` memicu `refreshRoom`; `getRoom` melakukan beberapa query database. Event beruntun dapat menyebabkan request snapshot berulang dan perlu dikoaleskan.
 - [x] Pengiriman server memakai `.send()` sebelum subscribe; dokumentasi Supabase menyebut mode ini menggunakan HTTP. Dependency web dikunci pada `@supabase/supabase-js 2.120.1`. Jangan menganggap server membuat WebSocket baru untuk setiap sinyal.
 - [ ] Telusuri dua log Unauthorized dan pastikan subscriber memakai sesi pemain yang benar sebelum subscribe.
-- [ ] Coalesce/debounce refresh event menjadi satu request aktif + paling banyak satu refresh susulan; pertahankan snapshot terakhir saat error.
+- [x] Frontend room snapshot refresh sudah dikoaleskan: debounce 120 ms, maksimal satu request aktif dan satu refresh susulan untuk invalidasi yang masuk saat fetch; snapshot terakhir dipertahankan saat error. Commit `36c4458`.
+- [x] Respons dan error dari room lama diabaikan setelah pemain berpindah room. Commit `e3233fe` dan `106436a`.
+- [ ] Validasi CI untuk commit kode terbaru dan uji browser dua akun/reconnect belum selesai.
 - [ ] Uji dua akun/perangkat dan ukur event, jumlah request `get`, latency, serta reconnect sebelum menyebut perbaikan selesai.
 - [x] Keputusan sementara: pertahankan Supabase Realtime yang sudah terintegrasi; jangan menambah provider, polling berkala, tabel, Edge Function, atau biaya baru.
 - Detail bukti dan evaluasi provider: [LOUNGE_WAITING_ROOM_SYNC_AUDIT_2026-12-23.md](LOUNGE_WAITING_ROOM_SYNC_AUDIT_2026-12-23.md).
