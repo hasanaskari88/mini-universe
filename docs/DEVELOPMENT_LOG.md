@@ -231,5 +231,7 @@ Peringkat kualifikasi juga diturunkan dari hasil tersimpan dengan urutan benar t
 - Memperluas `racing-game` untuk start_room/activate_room, attempt race per anggota, countdown timestamp, status racing/finished, serta idempotensi reconnect.
 - Lounge memiliki pemilih mode, status hasil solo/fallback, refresh manual, ready sesuai mode, dan tombol start host.
 - Satu Three.js scene kini menerima kart remote melalui private Broadcast sekitar 4 Hz; tidak ada posisi per-frame di PostgreSQL.
+- Countdown terlihat di UI dan timer soal dimulai pada timestamp server bersama; durasi race dihitung dari timestamp tersebut.
+- Kart remote memakai geometri ringan agar satu scene dapat menampilkan hingga 14 kart lain; standings akhir room dibaca dari ledger attempt.
 - Supabase Functions CI #27 SUCCESS (Deno type-check). Mini Universe CI #439 SUCCESS (TypeScript check dan production build).
 - Tidak ada migration/deploy Production, deploy Vercel, perubahan main, atau klaim uji browser/multi-akun. Detail: [ROOM_MULTIPLAYER_IMPLEMENTATION_2026-12-23](ROOM_MULTIPLAYER_IMPLEMENTATION_2026-12-23.md).
