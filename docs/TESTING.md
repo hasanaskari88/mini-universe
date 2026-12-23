@@ -12,6 +12,7 @@
 - [ ] Sebelum rilis, validasi parity satu paket: clean migration reset, Deno check, TypeScript/build, review RPC + Edge Functions + UI source. Jangan deploy hanya sebagian.
 
 ### Tetap menunggu perangkat/akun, bukan menghentikan pekerjaan
+- [x] Review source menemukan dan memperbaiki redirect loop pemain yang selesai lebih awal; CI diperlukan dan E2E tetap pending.
 - [ ] Dua akun: create/join → semua SIAP → host mulai → countdown bersama.
 - [ ] Lima soal, BOOST, finish, poin, leaderboard dan riwayat.
 - [ ] Leave saat waiting/race, host transfer, join room lain, dan reconnect.
