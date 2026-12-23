@@ -85,3 +85,5 @@ Rancangan batch balapan bersama, kualifikasi gratis, dan starting grid tersedia 
 
 ## Pembaruan room — roster kualifikasi
 Roster Lounge sekarang membaca status kualifikasi dari `racing_attempts`, menampilkan skor/waktu, dan hanya mengizinkan pemain menyatakan siap setelah finish kualifikasi. Penyelesaian/gagal kualifikasi menyiarkan pembaruan roster melalui Realtime. Durasi kualifikasi dicatat di `elapsed_ms` untuk dasar grid. Source dan migration masih di branch audit; belum ada deploy. Lihat [arsip implementasi](docs/ROOM_QUALIFICATION_IMPLEMENTATION_2026-12-23.md).
+
+Peringkat kualifikasi pada roster ditentukan oleh jawaban benar terbanyak, lalu waktu tercepat, dengan pemutus seri deterministik. Ini menjadi dasar urutan grid berikutnya; belum berarti kart sudah menempati grid multiplayer.
