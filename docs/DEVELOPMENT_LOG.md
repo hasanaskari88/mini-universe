@@ -375,3 +375,19 @@ Peringkat kualifikasi juga diturunkan dari hasil tersimpan dengan urutan benar t
 - Tidak ada kode aplikasi, Edge Function, SQL, atau Production yang diubah pada tahap audit ini. Audit full belum selesai; browser E2E dan audit regresi fitur lain masih pending.
 - Kontrak target: waiting → starting → racing → finished; kesiapan hanya `is_ready`; starting grid acak; satu attempt race; qualification hanya histori.
 - Detail: [ROOM_FLOW_ROOT_CAUSE_AUDIT_2026-12-23](ROOM_FLOW_ROOT_CAUSE_AUDIT_2026-12-23.md).
+
+
+## Penyatuan runtime room/gameplay — 23 Desember 2026
+
+Perubahan kode terkoordinasi masuk ke `main` pada commit `0c285e061dca596532da0ffb6ee6a9feaf481831`:
+
+- Lobby berhenti membaca attempt `qualification` dan `solo_best`; response pemain hanya membawa status identitas, host, dan `isReady`.
+- Guard kualifikasi dari aksi SIAP dan API mode starting-grid dihapus dari runtime aktif.
+- Lounge hanya menampilkan HOST/SIAP/MENUNGGU. Halaman Racing menganggap setiap URL dengan `roomId` sebagai balapan room bersama, bukan jalur kualifikasi.
+- RPC `start_racing_room` selalu mengacak grid di server. Attempt qualification aktif lama ditutup sebagai failed pada transaksi start; histori tidak dihapus dan attempt latihan solo tidak disentuh.
+- Room waiting kedaluwarsa dibersihkan pada pemulihan `current`; permintaan snapshot `get` juga mengembalikan `room:null` untuk room waiting kedaluwarsa. UI kembali memuat daftar room.
+- Kolom `grid_mode` masih dipertahankan untuk kompatibilitas skema, tetapi tidak dibaca runtime aktif. Default dan room waiting yang masih ada diubah menjadi `random` oleh migration baru.
+
+**Status validasi saat commit:** belum dinyatakan lulus. CI migration reset, Edge Function Deno check, TypeScript/build, dan Code Archive harus diperiksa. Browser E2E dua akun/perangkat masih wajib. Tidak ada perubahan langsung pada Production dan tidak ada deployment.
+
+**Kontrak tunggal:** room waiting → semua siap → host mulai (minimal dua pemain) → countdown bersama → race lima soal/BOOST → finish dan hasil. Realtime hanya pemicu refresh snapshot; snapshot lobby tetap sumber kebenaran.

@@ -394,3 +394,13 @@ Isu yang benar-benar masih terbuka:
 - Code Archive #146 SUCCESS pada commit kode yang sama.
 - Code Archive #147 SUCCESS pada commit arsip cc23ca3c75c06591412cd66b4598269c4cdb9939.
 - Browser E2E tetap belum dijalankan dari lingkungan ini; verifikasi interaktif SIAP/keluar/gabung ulang masih perlu dilakukan sebelum deployment Production.
+
+
+## Perbaikan terpadu room/gameplay — 23 Desember 2026
+
+- [x] Kode runtime disatukan: lobby dan UI tidak lagi memakai status qualification/solo-best.
+- [x] Room waiting kedaluwarsa dibersihkan pada pemulihan current; get mengembalikan room kosong jika kedaluwarsa.
+- [x] RPC start selalu membuat random grid di server; active qualification lama ditutup tanpa menghapus histori.
+- [ ] Migration reset, Deno check, TypeScript/build, Code Archive harus lulus.
+- [ ] Browser E2E dua akun: create/join/ready/start/countdown/5 soal/BOOST/finish/leave/host transfer/reconnect/expired room.
+- [ ] Audit full fitur Universe selain room/gameplay masih belum selesai.

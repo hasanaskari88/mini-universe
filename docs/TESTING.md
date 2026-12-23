@@ -222,3 +222,17 @@ Catatan: CI/build saja tidak membuktikan sinkronisasi browser dua akun. Jangan m
 - Code Archive #146 SUCCESS pada commit kode yang sama.
 - Code Archive #147 SUCCESS pada commit arsip cc23ca3c75c06591412cd66b4598269c4cdb9939.
 - Browser E2E tetap belum dijalankan dari lingkungan ini; verifikasi interaktif SIAP/keluar/gabung ulang masih perlu dilakukan sebelum deployment Production.
+
+
+## Regresi wajib setelah penyatuan room/gameplay — 23 Desember 2026
+
+- [ ] Database migration reset dari kosong.
+- [ ] Deno check untuk racing-lobby dan racing-game.
+- [ ] TypeScript check dan production build.
+- [ ] Code Archive workflow.
+- [ ] Browser dua akun: room baru selalu random; ready/unready sinkron; start hanya host setelah minimal dua pemain dan semua siap; countdown sama.
+- [ ] Lima soal, BOOST, finish, attempt tersimpan sekali, hasil/leaderboard benar.
+- [ ] Leave sebelum/saat race, host transfer, room expired, reload dan reconnect.
+- [ ] Uji desktop dan HP.
+
+CI/build bukan pengganti E2E. Belum ada klaim stabil atau deployment Production.

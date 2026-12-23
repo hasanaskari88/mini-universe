@@ -357,3 +357,11 @@ Fokus berikutnya disusun ulang agar tidak menambah kompleksitas backend:
 - [ ] Jangan deploy Production sampai auth dan coalescing lulus uji browser; dokumentasi-only commit tidak memicu Vercel deploy.
 
 Detail: [LOUNGE_WAITING_ROOM_SYNC_AUDIT_2026-12-23.md](LOUNGE_WAITING_ROOM_SYNC_AUDIT_2026-12-23.md). Rekap utama dan peta sistem: [PROJECT_MASTER.md](PROJECT_MASTER.md); keputusan, testing, dan riwayat: [DECISIONS.md](DECISIONS.md), [TESTING.md](TESTING.md), [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md).
+
+
+## Fokus stabilisasi aktif — 23 Desember 2026
+
+- Menyelesaikan satu alur Room → Ready → Start → Race → Finish/Leave tanpa kualifikasi runtime.
+- Luluskan CI migration reset, Deno check, TypeScript/build, dan Code Archive.
+- Uji browser dua akun/perangkat sampai hasil dan klasemen.
+- Setelah alur inti lulus, lanjut audit regresi fitur Universe lainnya. Tidak menambah fitur baru selama stabilisasi.
