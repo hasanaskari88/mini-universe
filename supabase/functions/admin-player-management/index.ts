@@ -29,7 +29,7 @@ Deno.serve(async(req:Request)=>{
   ]);
   if(pe||ce||ae)return reply({error:"Rekap aktivitas belum dapat dimuat."},500);
   const events:{player_id:string;points_delta:number}[]=[];
-  for(let from=0;from<20000;from+=1000){const {data,error}=await admin.from("player_point_events").select("player_id,points_delta").order("created_at").range(from,from+999);if(error)return reply({error:"Rekap poin belum dapat dimuat."},500);events.push(...(data??[]));if(!data||data.length<1000)break;}
+  for(let from=0;;from+=1000){const {data,error}=await admin.from("player_point_events").select("player_id,points_delta").order("created_at",{ascending:true}).order("id",{ascending:true}).range(from,from+999);if(error)return reply({error:"Rekap poin belum dapat dimuat."},500);events.push(...(data??[]));if(!data||data.length<1000)break;}
   const classById=new Map((classes??[]).map(item=>[item.id,item]));
   const statsByPlayer=new Map<string,{points:number;attempts:number;completed:number;lastActive:string|null}>();
   for(const event of events){const s=statsByPlayer.get(event.player_id)??{points:0,attempts:0,completed:0,lastActive:null};s.points+=Number(event.points_delta)||0;statsByPlayer.set(event.player_id,s);}
@@ -93,12 +93,10 @@ Deno.serve(async(req:Request)=>{
   return reply({ok:true,sync:syncResult,message:"Bank soal berhasil disinkronkan ke cache privat Grisan."});
  }
  if(body.action==="list"){
-  const [{data:players,error},{data:events}]=await Promise.all([
-   admin.from("game_profiles").select("id,username,display_name,avatar_key,created_at,class_id,class:game_classes(name,school_name)").eq("role","player").order("created_at",{ascending:false}),
-   admin.from("player_point_events").select("player_id,points_delta")
-  ]);
+  const {data:players,error}=await admin.from("game_profiles").select("id,username,display_name,avatar_key,created_at,class_id,class:game_classes(name,school_name)").eq("role","player").order("created_at",{ascending:false});
   if(error)return reply({error:"Daftar pemain gagal dimuat. Silakan muat ulang."},500);
-  const totals=new Map<string,number>();for(const event of events??[])totals.set(event.player_id,(totals.get(event.player_id)??0)+event.points_delta);
+  const totals=new Map<string,number>();
+  for(let from=0;;from+=1000){const {data:events,error:eventError}=await admin.from("player_point_events").select("player_id,points_delta").order("created_at",{ascending:true}).order("id",{ascending:true}).range(from,from+999);if(eventError)return reply({error:"Total poin pemain belum dapat dimuat."},500);for(const event of events??[])totals.set(event.player_id,(totals.get(event.player_id)??0)+event.points_delta);if(!events||events.length<1000)break;}
   return reply({players:(players??[]).map(({id,...p})=>({...p,points_total:totals.get(id)??0}))});
  }
  if(body.action==="list-classes"){
