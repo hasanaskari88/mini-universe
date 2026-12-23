@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useState, type FormEvent, type PointerEvent as ReactPointerEvent } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent, type PointerEvent as ReactPointerEvent } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import ThreeWorldScene from "../components/three-world-scene";
@@ -42,15 +42,46 @@ export default function LoungeRoom() {
     try { const data = await lobbyAction("list"); setRooms(data.rooms || []); setRoomError(""); }
     catch (error) { setRoomError(error instanceof Error ? error.message : "Daftar room belum dapat dimuat."); }
   }, [lobbyAction]);
-  const refreshRoom = useCallback(async (roomId: string) => {
-    try {
-      const data = await lobbyAction("get", { roomId });
-      setRoom(data.room || null);
-      setRoomError("");
-    } catch {
-      // Keep the last confirmed room snapshot during transient network/function errors.
-      setRoomError("Koneksi room sementara terganggu. Data terakhir tetap ditampilkan; coba segarkan kembali.");
-    }
+  const roomRefreshRef = useRef<{
+    inFlight: boolean;
+    pending: boolean;
+    timer: ReturnType<typeof setTimeout> | null;
+  }>({ inFlight: false, pending: false, timer: null });
+
+  const refreshRoom = useCallback((roomId: string) => {
+    const state = roomRefreshRef.current;
+    // Coalesce bursts of Realtime invalidations into one snapshot request.
+    if (state.timer) clearTimeout(state.timer);
+    state.timer = setTimeout(() => {
+      state.timer = null;
+      if (state.inFlight) {
+        state.pending = true;
+        return;
+      }
+
+      state.inFlight = true;
+      state.pending = false;
+      void (async () => {
+        try {
+          const data = await lobbyAction("get", { roomId });
+          setRoom(data.room || null);
+          setRoomError("");
+        } catch {
+          // Keep the last confirmed room snapshot during transient network/function errors.
+          setRoomError("Koneksi room sementara terganggu. Data terakhir tetap ditampilkan; coba segarkan kembali.");
+        } finally {
+          state.inFlight = false;
+          if (state.pending) {
+            state.pending = false;
+            // One trailing refresh covers changes received while the request was active.
+            state.timer = setTimeout(() => {
+              state.timer = null;
+              void refreshRoom(roomId);
+            }, 150);
+          }
+        }
+      })();
+    }, 120);
   }, [lobbyAction]);
 
   useEffect(() => {
@@ -85,6 +116,13 @@ export default function LoungeRoom() {
     void initialize();
     return () => { alive = false; };
   }, [supabase, lobbyAction, refreshRooms]);
+
+  useEffect(() => () => {
+    const state = roomRefreshRef.current;
+    if (state.timer) clearTimeout(state.timer);
+    state.timer = null;
+    state.pending = false;
+  }, []);
 
   useEffect(() => {
     if (room?.id && (room.status === "starting" || room.status === "racing")) {
