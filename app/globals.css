@@ -765,3 +765,36 @@ html:has(.buto-playing),body:has(.buto-playing){height:100%;overflow:hidden}
 .buto-playing .buto-room-exit{display:block;position:absolute;z-index:36;top:112px;left:14px;right:auto;bottom:auto;border:1px solid #ffffffbd;border-radius:999px;background:#fff1d9;color:#7b3b1c;padding:10px 14px;font-size:.72rem;font-weight:1000;box-shadow:0 5px 18px #102b1d44;cursor:pointer}
 .buto-playing .buto-room-exit:disabled{opacity:.65;cursor:wait}
 .buto-playing .buto-room-exit-error{position:absolute;z-index:38;top:158px;left:14px;max-width:min(360px,calc(100vw - 28px));padding:9px 12px;border-radius:12px;background:#7b2730ed;color:#fff;font-size:.72rem;box-shadow:0 5px 18px #102b1d44}
+
+
+/* Lounge mobile-first controls: collapsed panels keep the 3D world clear. */
+.lounge-room-dropdown{position:absolute;z-index:9;top:76px;right:18px;width:min(300px,calc(100vw - 28px))}
+.lounge-chat-dropdown{position:absolute;z-index:9;right:18px;bottom:96px;width:min(330px,calc(100vw - 28px))}
+.lounge-dropdown-trigger{display:flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:10px 14px;border:1px solid #ffffff70;border-radius:999px;background:#102b32e8;color:#fff;box-shadow:0 5px 18px #061b2455;font-size:.7rem;font-weight:1000;letter-spacing:.04em;cursor:pointer;list-style:none;backdrop-filter:blur(12px)}
+.lounge-dropdown-trigger::-webkit-details-marker{display:none}
+.lounge-dropdown-trigger::after{content:"▾";margin-left:4px;color:#ffe16a;font-size:.9rem}
+.lounge-room-dropdown[open]>.lounge-dropdown-trigger::after,.lounge-chat-dropdown[open]>.lounge-dropdown-trigger::after{content:"▴"}
+.lounge-room-sidebar{position:static;top:auto;right:auto;width:100%;max-height:min(55dvh,460px);margin-top:8px}
+.lounge-chat-panel{position:static;right:auto;bottom:auto;width:100%;max-height:min(42dvh,340px);margin-top:8px}
+.lounge-game-controls .lounge-control-pad{touch-action:none;user-select:none;-webkit-user-select:none}
+.lounge-control-pad button{min-width:46px;min-height:44px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.lounge-control-pad button:active{background:#ffe16a;color:#26354d;transform:translateY(2px)}
+@media(max-width:760px){
+ .lounge-room-dropdown{top:68px;right:10px;width:min(230px,calc(100vw - 20px))}
+ .lounge-room-sidebar{max-height:min(48dvh,390px);padding:10px}
+ .lounge-chat-dropdown{right:10px;bottom:calc(118px + env(safe-area-inset-bottom));width:min(300px,calc(100vw - 20px))}
+ .lounge-chat-panel{max-height:min(38dvh,300px)}
+ .lounge-chat-messages{min-height:34px;max-height:22dvh}
+ .lounge-dropdown-trigger{min-height:44px;font-size:.72rem}
+ .lounge-bottom.lounge-game-controls{bottom:calc(10px + env(safe-area-inset-bottom));align-items:flex-end}
+ .lounge-game-controls .lounge-control-pad{grid-template-columns:repeat(3,48px);grid-template-rows:repeat(2,44px);gap:5px}
+ .lounge-control-pad button{min-width:48px;min-height:44px;font-size:1.15rem}
+ .lounge-room-bottom-actions{max-width:calc(100vw - 150px)}
+}
+@media(max-width:420px){
+ .lounge-room-title{max-width:43%}
+ .lounge-room-title small{font-size:.58rem;line-height:1.3}
+ .lounge-game-controls .lounge-control-pad{grid-template-columns:repeat(3,44px);grid-template-rows:repeat(2,42px)}
+ .lounge-control-pad button{min-width:44px;min-height:42px}
+ .lounge-room-bottom-actions{max-width:calc(100vw - 138px)}
+}
