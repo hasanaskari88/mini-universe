@@ -203,3 +203,5 @@ Audit skema menunjukkan `racing_rooms.started_at` sudah tersedia, tetapi attempt
 
 ## 23 Desember 2026 — kualifikasi room terhubung ke roster
 Lounge menampilkan status, skor, dan durasi kualifikasi dari ledger `racing_attempts`. Tombol siap dikunci sampai pemain menyelesaikan kualifikasi; validasi dilakukan kembali oleh `racing-lobby`. `racing-game` mengirim broadcast perubahan room setelah attempt selesai/gagal. RPC penyelesaian attempt mencatat durasi ke `elapsed_ms` dalam transaksi yang sama dengan hasil/poin. Belum ada starting grid atau race bersama. Belum deploy. Detail di `ROOM_QUALIFICATION_IMPLEMENTATION_2026-12-23.md`.
+
+Peringkat kualifikasi juga diturunkan dari hasil tersimpan dengan urutan benar terbanyak, waktu tercepat, lalu ID pemain untuk hasil seri. Roster menampilkan peringkat tersebut sebagai dasar penyusunan grid nanti; belum ada posisi kart atau balapan multiplayer yang aktif.
