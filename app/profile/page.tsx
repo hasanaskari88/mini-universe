@@ -21,6 +21,7 @@ export default async function PlayerProfilePage({searchParams}:ProfilePageProps)
 
  return <main className="auth-shell"><section className="auth-card profile-card profile-edit-card">
   <Link className="brand auth-brand" href="/lounge"><span className="brand-mark" aria-hidden="true">✦</span><span>grisan universe<span className="brand-period">.</span></span></Link>
+  <Link className="profile-return-lounge" href="/lounge">← Kembali ke Lounge</Link>
   <span className="eyebrow">PLAYER PROFILE</span><h1>Kenali Explorer-mu</h1><p className="auth-description">Bangun karakter khasmu. Pilih gaya, rambut, pakaian, warna, dan aksesori; semua pilihan bebas dipadukan.</p>
   {saved==="1"?<p className="profile-success" role="status">Profil berhasil diperbarui.</p>:null}{formError?<p className="auth-error" role="alert">Nama atau pilihan avatar belum sesuai. Coba periksa kembali.</p>:null}
   <div className="player-record-summary"><div><span>Kelas</span><strong>{profile.class?.name??"Belum ditentukan"}</strong><small>{profile.class?.school_name??"Hubungi pengelola untuk penempatan kelas"}</small></div><div><span>Total poin</span><strong>{totalPoints.toLocaleString("id-ID")}</strong><small>poin terkumpul</small></div></div>

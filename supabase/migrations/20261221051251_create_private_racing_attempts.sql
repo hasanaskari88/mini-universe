@@ -1,4 +1,3 @@
--- Private server-managed attempts for Grisan Racing.
 create table public.racing_attempts (
   id uuid primary key default gen_random_uuid(),
   player_id uuid not null references public.game_profiles(id) on delete cascade,

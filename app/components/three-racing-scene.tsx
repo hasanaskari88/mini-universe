@@ -3,8 +3,12 @@
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 
+type RemoteKart = { playerId: string; lane: number; progress: number; gridPosition: number; boost: number };
 type Props = {
   lane: number;
+  roomRace?: boolean;
+  remotePlayers?: RemoteKart[];
+  localGridPosition?: number;
   boost: number;
   paused: boolean;
   stopped: boolean;
@@ -16,14 +20,14 @@ type Props = {
 };
 
 export default function ThreeRacingScene({
-  lane, boost, paused, stopped, finishGate, onHit, onCoin, onQuizGate, onFinish,
+  lane, boost, paused, stopped, finishGate, roomRace = false, remotePlayers = [], localGridPosition = 1, onHit, onCoin, onQuizGate, onFinish,
 }: Props) {
   const host = useRef<HTMLDivElement>(null);
   const [supported, setSupported] = useState(true);
-  const values = useRef({ lane, boost, paused, stopped, finishGate, onHit, onCoin, onQuizGate, onFinish });
+  const values = useRef({ lane, boost, paused, stopped, finishGate, roomRace, remotePlayers, localGridPosition, onHit, onCoin, onQuizGate, onFinish });
   useEffect(() => {
-    values.current = { lane, boost, paused, stopped, finishGate, onHit, onCoin, onQuizGate, onFinish };
-  }, [lane, boost, paused, stopped, finishGate, onHit, onCoin, onQuizGate, onFinish]);
+    values.current = { ...values.current, lane, boost, paused, stopped, finishGate, roomRace, remotePlayers, localGridPosition, onHit, onCoin, onQuizGate, onFinish };
+  }, [lane, boost, paused, stopped, finishGate, roomRace, remotePlayers, localGridPosition, onHit, onCoin, onQuizGate, onFinish]);
 
   useEffect(() => {
     const mount = host.current;
@@ -64,20 +68,22 @@ export default function ThreeRacingScene({
     const material = (color: string, roughness = .78) => new THREE.MeshStandardMaterial({ color, roughness });
     const grass = material("#64c879"), asphalt = material("#343e55"), line = material("#f7e8b1");
     const green = material("#45b86b"), yellow = material("#ffd34e"), red = material("#f16c65");
+    // Wider three-lane solo circuit. The 15-player room grid is planned, not rendered in this scene yet.
+    const laneX = (index: number) => (index - 1) * 5.5;
     const blue = material("#3c9ee8"), dark = material("#26364b"), tire = material("#202a35");
     const ground = new THREE.Mesh(new THREE.PlaneGeometry(180, 1200), grass);
     ground.rotation.x = -Math.PI / 2; ground.position.set(0, -.42, -570); scene.add(ground);
-    const road = new THREE.Mesh(new THREE.BoxGeometry(15, .22, 1200), asphalt);
+    const road = new THREE.Mesh(new THREE.BoxGeometry(20, .22, 1200), asphalt);
     road.position.set(0, -.27, -570); scene.add(road);
-    for (const x of [-5, 5]) {
+    for (const x of [-9.5, 9.5]) {
       const stripe = new THREE.Mesh(new THREE.BoxGeometry(.12, .035, 1200), line);
       stripe.position.set(x, -.13, -570); scene.add(stripe);
     }
     const marks: THREE.Mesh[] = [];
     for (let i = 0; i < 42; i++) {
       const m = new THREE.Mesh(new THREE.BoxGeometry(.12, .04, 1.5), line);
-      m.position.set(-2.5, -.12, 4 - i * 4); scene.add(m); marks.push(m);
-      const other = m.clone(); other.position.x = 2.5; scene.add(other); marks.push(other);
+      m.position.set(-2.75, -.12, 4 - i * 4); scene.add(m); marks.push(m);
+      const other = m.clone(); other.position.x = 2.75; scene.add(other); marks.push(other);
     }
 
     const makeKart = (bodyColor: THREE.Material, accent: THREE.Material) => {
@@ -131,6 +137,25 @@ export default function ThreeRacingScene({
       return root;
     };
 
+    const remoteBodyGeometry = new THREE.BoxGeometry(1.35, .34, 1.65);
+    const remoteNoseGeometry = new THREE.BoxGeometry(.95, .18, .48);
+    const remoteWheelGeometry = new THREE.CylinderGeometry(.23, .23, .18, 8);
+    const remoteAccent = material("#fff0c9"), remoteTire = material("#202a35"), remoteSeat = material("#26364b");
+    const makeRemoteKart = (color: string) => {
+      const root = new THREE.Group();
+      const body = new THREE.Mesh(remoteBodyGeometry, material(color));
+      body.position.y = .5; root.add(body);
+      const nose = new THREE.Mesh(remoteNoseGeometry, remoteAccent);
+      nose.position.set(0, .64, -.82); root.add(nose);
+      const seat = new THREE.Mesh(new THREE.BoxGeometry(.62, .42, .55), remoteSeat);
+      seat.position.set(0, .82, .12); root.add(seat);
+      for (const x of [-.68, .68]) for (const z of [-.48, .55]) {
+        const wheel = new THREE.Mesh(remoteWheelGeometry, remoteTire);
+        wheel.rotation.z = Math.PI / 2; wheel.position.set(x, .27, z); root.add(wheel);
+      }
+      return root;
+    };
+
     const player = makeKart(blue, yellow);
     player.position.set(0, 0, .8); scene.add(player);
     const rivals = [
@@ -138,6 +163,7 @@ export default function ThreeRacingScene({
       { root: makeKart(green, material("#e9ffb8")), z: 7.5, lane: 2, targetLane: 2, lives: 3, stunUntil: 0, eliminated: false, pace: 0.62 },
     ];
     rivals.forEach(r => { r.root.scale.setScalar(.86); r.root.position.z = r.z; scene.add(r.root); });
+    const remoteKarts = new Map<string, THREE.Group>();
 
     const scenery: THREE.Group[] = [];
     for (let i = 0; i < 22; i++) {
@@ -147,7 +173,7 @@ export default function ThreeRacingScene({
         trunk.position.y = .35; tree.add(trunk);
         const crown = new THREE.Mesh(new THREE.DodecahedronGeometry(1.05, 0), material(i % 2 ? "#269b58" : "#43b96a"));
         crown.position.y = 1.65; tree.add(crown);
-        tree.position.set(side * (9 + (i % 3)), -.3, -i * 12 - 8); scene.add(tree); scenery.push(tree);
+        tree.position.set(side * (12 + (i % 3)), -.3, -i * 12 - 8); scene.add(tree); scenery.push(tree);
       }
     }
 
@@ -159,14 +185,14 @@ export default function ThreeRacingScene({
       const glow = new THREE.Mesh(new THREE.TorusGeometry(.85, .07, 6, 16), yellow);
       glow.rotation.x = Math.PI / 2; glow.position.y = .12; group.add(glow);
       const laneIndex = (i * 2 + 1) % 3;
-      group.position.set((laneIndex - 1) * 4.5, -.12, -27 - i * 25);
+      group.position.set(laneX(laneIndex), -.12, -35 - i * 25);
       scene.add(group); obstacles.push({ mesh: group, lane: laneIndex, hit: false, rivalHits: new Set<number>() });
     }
 
     const coins: THREE.Mesh[] = [];
     for (let i = 0; i < 24; i++) {
       const coin = new THREE.Mesh(new THREE.TorusGeometry(.32, .12, 8, 14), yellow);
-      coin.position.set(((i % 3) - 1) * 4.5, .95, -13 - i * 8.5);
+      coin.position.set(laneX(i % 3), .95, -13 - i * 8.5);
       scene.add(coin); coins.push(coin);
     }
 
@@ -174,20 +200,20 @@ export default function ThreeRacingScene({
     for (let round = 1; round <= 5; round++) {
       const gate = new THREE.Group();
       const postMaterial = material("#6b5bd2");
-      for (const x of [-6.6, 6.6]) {
+      for (const x of [-9.2, 9.2]) {
         const post = new THREE.Mesh(new THREE.BoxGeometry(.7, 5, .7), postMaterial);
         post.position.set(x, 2.5, 0); gate.add(post);
       }
-      const beam = new THREE.Mesh(new THREE.BoxGeometry(14, .85, .85), yellow);
+      const beam = new THREE.Mesh(new THREE.BoxGeometry(19, .85, .85), yellow);
       beam.position.y = 4.7; gate.add(beam);
-      const hoop = new THREE.Mesh(new THREE.TorusGeometry(4.9, .12, 8, 32), material("#65e4ff", .35));
+      const hoop = new THREE.Mesh(new THREE.TorusGeometry(6.2, .12, 8, 32), material("#65e4ff", .35));
       hoop.position.y = 2.35; gate.add(hoop);
-      gate.position.set(0, -.1, -82 - (round - 1) * 216);
+      gate.position.set(0, -.1, -82 - (round - 1) * 250);
       scene.add(gate); gates.push({ group: gate, round, fired: false });
     }
 
     const finish = new THREE.Group();
-    for (const x of [-6.7, 6.7]) {
+    for (const x of [-9.3, 9.3]) {
       const post = new THREE.Mesh(new THREE.BoxGeometry(.8, 6, .8), yellow);
       post.position.set(x, 3, 0); finish.add(post);
     }
@@ -199,13 +225,12 @@ export default function ThreeRacingScene({
       ctx.fillStyle = "#26364b"; ctx.font = "bold 48px sans-serif"; ctx.textAlign = "center";
       ctx.textBaseline = "middle"; ctx.fillText("GRISAN CIRCUIT", 256, 64);
     }
-    const banner = new THREE.Mesh(new THREE.BoxGeometry(13.5, 1.7, .35), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(bannerCanvas) }));
+    const banner = new THREE.Mesh(new THREE.BoxGeometry(18.5, 1.7, .35), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(bannerCanvas) }));
     banner.position.y = 5; finish.add(banner);
     finish.position.set(0, -.1, -85); finish.visible = false; scene.add(finish);
 
     const clock = new THREE.Clock();
     let raf = 0, elapsed = 0, playerX = 0, finishStarted = false, finishDone = false, playerHitUntil = 0;
-    const laneX = (index: number) => (index - 1) * 4.5;
     const animate = () => {
       raf = requestAnimationFrame(animate);
       const dt = Math.min(clock.getDelta(), .04);
@@ -222,10 +247,10 @@ export default function ThreeRacingScene({
         obstacles.forEach(item => {
           item.mesh.position.z += dt * speed;
           if (!item.hit && elapsed >= playerHitUntil && Math.abs(item.mesh.position.z - player.position.z) < 1.65 && Math.abs(playerX - laneX(item.lane)) < 1.55) {
-            item.hit = true; playerHitUntil = elapsed + 0.9; values.current.onHit?.();
+            item.hit = true; playerHitUntil = elapsed + 1.2; values.current.onHit?.();
           }
           if (item.mesh.position.z > 5) {
-            item.mesh.position.z -= 225;
+            item.mesh.position.z -= 250;
             item.lane = (item.lane + 1 + Math.floor(elapsed) % 2) % 3;
             item.mesh.position.x = laneX(item.lane); item.hit = false; item.rivalHits.clear();
           }
@@ -243,8 +268,31 @@ export default function ThreeRacingScene({
           }
           if (gate.fired && gate.group.position.z > 20) gate.group.visible = false;
         });
+        rivals.forEach(rival => { rival.root.visible = !values.current.roomRace; });
+        const activeRemoteIds = new Set((values.current.remotePlayers || []).map(remote => remote.playerId));
+        for (const remote of values.current.remotePlayers || []) {
+          let kart = remoteKarts.get(remote.playerId);
+          if (!kart) {
+            const palette = ["#f16c65", "#45b86b", "#9b79e8", "#f29a38", "#e85c9c", "#26a6a1"];
+            const colorIndex = Math.abs(remote.playerId.split("").reduce((sum, char) => sum + char.charCodeAt(0), 0)) % palette.length;
+            kart = makeRemoteKart(palette[colorIndex]);
+            kart.scale.setScalar(.82);
+            scene.add(kart);
+            remoteKarts.set(remote.playerId, kart);
+          }
+          const targetX = laneX(remote.lane);
+          const gridOffset = (remote.gridPosition - (values.current.localGridPosition || 1)) * 2.35;
+          const progressOffset = (elapsed - remote.progress) * 18;
+          kart.position.x = THREE.MathUtils.lerp(kart.position.x, targetX, Math.min(1, dt * 9));
+          kart.position.z = THREE.MathUtils.lerp(kart.position.z, THREE.MathUtils.clamp(gridOffset + progressOffset, -70, 70), Math.min(1, dt * 5));
+          kart.position.y = .02 + Math.sin(elapsed * 9 + remote.gridPosition) * .02;
+          kart.visible = true;
+        }
+        for (const [playerId, kart] of remoteKarts) {
+          if (!activeRemoteIds.has(playerId)) kart.visible = false;
+        }
         rivals.forEach((rival, index) => {
-          if (rival.eliminated) return;
+          if (values.current.roomRace || rival.eliminated) return;
           const danger = obstacles.find(item => {
             const gap = item.mesh.position.z - rival.root.position.z;
             return item.lane === rival.lane && gap > -13 && gap < -1;
@@ -282,7 +330,7 @@ export default function ThreeRacingScene({
           const kartGap = Math.abs(rival.root.position.z - player.position.z);
           const sideGap = Math.abs(rival.root.position.x - playerX);
           if (elapsed >= playerHitUntil && kartGap < 1.9 && sideGap < 1.8) {
-            playerHitUntil = elapsed + 1.15;
+            playerHitUntil = elapsed + 1.2;
             rival.stunUntil = elapsed + 1.15;
             rival.root.position.z += 2.1;
             rival.targetLane = (rival.lane + (index === 0 ? 1 : 2)) % 3;
@@ -319,7 +367,7 @@ export default function ThreeRacingScene({
   }, []);
 
   return (
-    <div ref={host} className="three-scene-host three-racing-scene buto-three-scene" role="img" aria-label="Balapan kart tiga lajur dengan dua rival, rintangan, koin, dan gerbang kuis">
+    <div ref={host} className="three-scene-host three-racing-scene buto-three-scene" role="img" aria-label={roomRace ? "Balapan kart bersama pemain room, rintangan, koin, dan gerbang kuis" : "Balapan kart tiga lajur dengan dua rival, rintangan, koin, dan gerbang kuis"}>
       {!supported && <div className="three-fallback">Tampilan 3D tidak tersedia di perangkat ini.</div>}
       <div className="three-scene-caption"><span>GRISAN CIRCUIT · WORLD 01</span><b>LET'S RACE!</b><span className="three-boost-label">BOOST {boost}%</span></div>
     </div>

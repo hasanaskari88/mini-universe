@@ -58,3 +58,37 @@ Status READY hanya membuktikan build/deploy Vercel. CI membuktikan pemeriksaan y
 - Alias aktif: `https://grisan-universe-heins14-6684.vercel.app`, `https://mini-universe.vercel.app`.
 - Deployment ini memuat fallback WebGL editor avatar dan dokumen audit/reconciliation yang telah disatukan.
 - Ini membuktikan build/deployment berhasil, bukan uji browser atau fitur end-to-end. Lanjutkan checklist manual pada `TESTING.md`.
+
+
+## Rekonsiliasi audit — 22 Desember 2026
+- Audit source branch main pada HEAD `a883cd6be100938ccd6450005dc7a308eb6add11`; audit report dan migration map ada pada docs.
+- CI #354 SUCCESS untuk source code commit `c27d0374775fc30b9ad905d602521ab1e5dea04d`; pemeriksaan hanya typecheck dan production build. Docs-only commits tidak memicu workflow karena paths-ignore.
+- Tidak ada package-lock.json; workflow memakai npm install. Edge Function Deno checks, migration checks dan browser E2E belum ada.
+- Sebelum deploy berikutnya, selesaikan migration reconciliation dan database default/privilege batch. Jangan menjalankan db push sebelum file versions cocok dengan migration history live.
+- Branch audit `audit/comprehensive-2026-12-22` menyimpan dokumentasi audit; branch ini tidak dimaksudkan untuk Production deploy. Gabungkan perubahan kode dan dokumen dalam satu release setelah seluruh checklist lolos.
+- Production READY/CI success tidak membuktikan avatar, HUD, room, dan racing sudah diuji browser.
+\n\n## Batch 0 database-only — 22 Desember 2026\n- Migration forward-only `20261222124702_fix_avatar_defaults_and_game_profile_privileges` telah diterapkan ke Supabase live dan diverifikasi.\n- Rekonsiliasi 17 nama/versi migration disimpan pada branch `audit/comprehensive-2026-12-22`; tidak ada kode aplikasi yang diubah atau deployment Vercel baru pada batch ini.\n- Jangan menganggap perubahan database ini sebagai rilis UI; uji provisioning admin dan edit profil browser tetap diperlukan. Gabungkan branch audit bersama batch aplikasi berikutnya agar tidak memicu deployment kecil berulang.
+
+## Batch 1 Avatar Studio — belum dirilis
+- Perubahan kode Avatar Studio dan thumbnail ada di branch `audit/comprehensive-2026-12-22`.
+- Belum menjalankan CI/build/browser test; tidak ada deployment Vercel dari Batch 0 atau Batch 1.
+- Jangan merge/deploy hanya untuk fitur avatar ini sebelum pemeriksaan typecheck/build, visual, simpan/muat ulang, dua akun, dan desktop/ponsel dilakukan. Gabungkan dengan Batch 2/3 dalam satu rilis jika tidak ada kebutuhan hotfix.
+
+## Pemeriksaan Batch 1 — 22 Desember 2026
+- GitHub Actions #355 SUCCESS (TypeScript check + production build) pada branch audit.
+- Vercel list deployments untuk branch audit mengembalikan 0 record; tidak ada preview atau production deployment yang terbuat.
+- Rilis tetap ditahan sampai inspeksi browser dan integrasi batch berikutnya selesai.
+
+## Batch 2 — Supabase Edge Function
+- Migration `20261222125801_stabilize_racing_attempts_and_question_timing` telah diterapkan.
+- Edge Function `racing-game` v10 telah di-deploy ke Supabase dengan JWT verification tetap aktif.
+- Perubahan UI/scene dan dokumentasi ada di branch audit; belum ada deployment Vercel untuk branch audit.
+
+## CI Batch 2
+- GitHub Actions #362 SUCCESS untuk TypeScript check dan production build.
+- Supabase Edge Function racing-game v10 sudah aktif dengan verify_jwt=true.
+- Vercel branch audit tetap 0 deployment; tidak ada preview maupun production deploy.
+
+## Verifikasi akhir Batch 2
+- GitHub Actions #363 SUCCESS untuk TypeScript check dan production build.
+- Vercel branch audit tetap 0 deployment; Production alias tidak diubah.

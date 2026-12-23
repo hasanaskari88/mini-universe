@@ -24,3 +24,20 @@ Topic Realtime privat: `racing-room:<room-uuid>`. Trigger database mengirim `roo
 - `racing-game`: start/answer/fail; kunci jawaban dan reward tetap server-side.
 - `admin-player-management`: provisioning akun dan pengelolaan pemain/kelas.
 - `leaderboard`: agregasi poin sesuai scope.
+
+
+## Room race — source audit 23 Desember 2026
+- `racing-lobby` action `create` menerima `gridMode`: `qualification | solo_best | random`.
+- `racing-lobby` action `grid_mode` hanya untuk host saat room waiting; server mengubah mode dan reset ready secara atomik.
+- `racing-lobby` action `get` mengembalikan `gridMode`, `startedAt`, status kualifikasi, ketersediaan hasil solo-best, dan `raceResults` dari attempt yang sama.
+- `racing-game` action `start_room` hanya dapat dimulai host; server membuat semua attempt race sekaligus melalui RPC dan mengembalikan attempt milik pemanggil.
+- `racing-game` action `activate_room` mengaktifkan status racing setelah `started_at` tercapai; idempotent untuk anggota room yang sama.
+- `answer` dan `fail` tetap memakai attempt yang ada. Fail menggunakan RPC atomik untuk status/durasi. Qualification tidak menghasilkan poin; race/practice memakai reward ledger yang sama.
+- Kart movement menggunakan private Supabase Realtime Broadcast event `kart_position` (lane/progress/gridPosition/boost), bukan REST/DB write per frame.
+
+Source audit only. Production belum memiliki migration yang diperlukan dan belum menerima deploy Edge Function.
+
+
+### Room departure behavior — 23 Desember 2026
+- `racing-lobby` action `leave` tetap memakai RPC `leave_racing_room` yang sama. Saat sesi starting/racing, attempt race pemain yang keluar ditandai failed dengan elapsed dari start room bersama; standings tetap menyimpan pemain tersebut.
+- Jika seluruh race attempts sudah completed/failed, room berubah menjadi finished, termasuk ketika attempt terakhir menjadi failed karena pemain keluar.

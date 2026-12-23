@@ -1,0 +1,49 @@
+name: Database Migration CI
+
+on:
+  push:
+    branches:
+      - audit/comprehensive-2026-12-22
+    paths:
+      - "supabase/migrations/**"
+      - "supabase/config.toml"
+      - ".github/workflows/database-migrations.yml"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "supabase/migrations/**"
+      - "supabase/config.toml"
+      - ".github/workflows/database-migrations.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: database-migrations-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  migration-reset:
+    name: Apply all migrations on disposable local Supabase
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Supabase CLI
+        uses: supabase/setup-cli@v1
+        with:
+          version: latest
+
+      - name: Start disposable local Supabase stack
+        run: supabase start
+
+      - name: Apply every migration from a clean database
+        run: supabase db reset --local
+
+      - name: Stop and discard local stack
+        if: always()
+        run: supabase stop --no-backup

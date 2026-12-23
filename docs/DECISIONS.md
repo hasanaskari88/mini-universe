@@ -145,3 +145,44 @@ Keputusan:
 - Rate limit saat ini hanya best-effort per instance Edge Function; bukan jaminan global atau moderasi konten.
 Alasan: Mencegah state palsu, kondisi race pada host/leave, roster yang tidak konsisten, dan pengiriman identitas chat yang dapat dipalsukan oleh browser.
 Batas: Pastikan Realtime Allow public access nonaktif dan lakukan uji dua akun. Belum ada countdown/race session, sinkronisasi kart, atau physics authoritative.
+
+
+## ADR-023 — Mode starting grid opsional dan pembaruan room event-driven
+Status: Disetujui sebagai arah implementasi, 23 Desember 2026.
+Keputusan:
+- Room mendukung tiga mode: kualifikasi room, hasil solo/practice terbaik yang sudah selesai, atau starting grid acak.
+- Mode hasil solo menggunakan attempt practice selesai milik pemain sendiri; pemain tanpa hasil valid masuk undian server sebagai fallback.
+- Mode acak dan semua tie-break disusun server-side; posisi grid race disimpan pada `racing_attempts.grid_position`.
+- Roster memakai private Supabase Realtime Broadcast sebagai sinyal perubahan dan snapshot Edge Function sebagai sumber kebenaran; tersedia refresh manual saat perlu.
+- Tidak menambahkan polling berkala/agresif, posisi kart per frame ke PostgreSQL, tabel hasil paralel, atau layanan realtime eksternal pada tahap ini.
+- Countdown memakai `racing_rooms.started_at`; attempt dan hasil tetap di `racing_attempts`.
+Alasan: Memberi fleksibilitas kepada pemain, menghindari kualifikasi berulang, dan menekan beban database tanpa menambah kompleksitas operasional.
+Batas: Keputusan ini belum diimplementasikan. Layanan realtime terpisah hanya dievaluasi bila pengukuran membuktikan Supabase Realtime tidak cukup. Lihat [Keputusan Starting Grid dan Realtime Room](ROOM_STARTING_GRID_AND_REALTIME_DECISIONS_2026-12-23.md).
+
+
+## ADR-024 — Satu kontrak terpadu untuk room multiplayer
+Status: Arah arsitektur disetujui untuk implementasi bertahap, 23 Desember 2026.
+- Starting grid memiliki tiga mode: qualification, solo-best, random. Mode disimpan di `racing_rooms` dan dikunci saat start.
+- Mode solo-best mengambil hasil practice selesai milik pemain yang sama; peserta tanpa hasil valid mendapat fallback undian server.
+- Qualification menentukan grid saja; reward harus dikontrol eksplisit berdasarkan `attempt_type` agar tidak terjadi poin ganda.
+- Host start harus atomik/idempotent untuk semua anggota; satu sesi menyiapkan attempt race pada `racing_attempts` yang sama.
+- `started_at` menjadi timestamp countdown bersama. Semua klien menghitung mundur lokal, bukan membaca DB per detik.
+- Roster memakai private Realtime Broadcast → snapshot Edge Function; refresh manual menjadi fallback. Tidak ada polling berkala.
+- Pembersihan room kedaluwarsa tidak dijalankan pada setiap aksi lobby; cukup saat create atau maintenance terjadwal.
+- Posisi kart hanya melalui transport realtime terbatas, tidak ditulis per frame ke Postgres. Layanan eksternal hanya dipertimbangkan setelah uji beban/latency.
+- Tetap satu scene Three.js, satu `racing-game`, satu `racing_attempts`, satu `racing_rooms`, dan satu `racing_room_players`.
+Detail dan status Production: [ROOM_ARCHITECTURE_RECONCILIATION_2026-12-23.md](ROOM_ARCHITECTURE_RECONCILIATION_2026-12-23.md). Dokumen ini menggantikan asumsi implementasi parsial yang hanya mewajibkan qualification.
+
+
+## ADR-025 — Satu starting-grid contract dan satu race session atomik
+**Status:** Disetujui dan diimplementasikan pada source branch audit, 23 Desember 2026; belum dirilis.
+
+**Keputusan:** Host memilih salah satu mode grid: `qualification`, `solo_best`, atau `random`. Mode disimpan pada `racing_rooms.grid_mode`. Qualification memakai satu attempt room; solo-best memakai attempt practice selesai terbaik sesuai kelas dan slot undian untuk pemain tanpa hasil; random diacak server sekali. Perubahan mode sebelum start me-reset semua ready.
+
+Start dilakukan melalui satu RPC transaksi: validasi host/minimum 2/semua ready/attempt aktif, hitung grid server-side, buat semua attempt `race` pada `racing_attempts`, simpan grid position, dan jadwalkan countdown melalui `racing_rooms.started_at`. Tidak ada tabel hasil/kualifikasi paralel. Qualification tidak memberi poin tambahan; practice dan race tetap melalui reward ledger yang sama.
+
+**Realtime:** Roster/status/chat tetap private Broadcast event → snapshot server. Posisi kart dikirim lewat private Broadcast terbatas sekitar 4 Hz dan hanya untuk rendering; tidak ditulis ke PostgreSQL. Jika pengukuran membuktikan batas Supabase Realtime tidak memadai, evaluasi transport khusus setelah uji 2 dan 15 peserta.
+
+**Alasan:** Menjaga alur Login → Lounge → grid → countdown → Grisan Circuit → hasil, menghindari sistem attempt/score/timer paralel, serta mengurangi beban database.
+
+**Konsekuensi:** Migration, Edge Functions, UI, dan scene harus dirilis bersama. Source branch audit belum diuji browser/multi-akun dan Production tidak berubah. Detail implementasi: [ROOM_MULTIPLAYER_IMPLEMENTATION_2026-12-23](ROOM_MULTIPLAYER_IMPLEMENTATION_2026-12-23.md).

@@ -1,21 +1,161 @@
 "use client";
-import {useEffect,useRef,useState} from "react";import * as THREE from "three";
-import {buildAvatarModel,DEFAULT_AVATAR_CONFIG,type AvatarConfig} from "./avatar-model";
-const groups={
- genderStyle:{label:"Gaya karakter",items:[["masculine","🧑","Maskulin"],["feminine","👧","Feminin"]]},
- hairStyle:{label:"Model rambut",items:[["short","✂️","Pendek"],["curly","🌀","Keriting"],["long","💇","Panjang"],["spiky","⚡","Runcing"],["bob","🌸","Bob"],["ponytail","🎀","Kuncir"],["bun","🍡","Sanggul"]]},
- outfitStyle:{label:"Model pakaian",items:[["tee","👕","Kaos"],["hoodie","🧥","Hoodie"],["jacket","🥼","Jaket"],["overalls","👖","Overall"]]},
- accessory:{label:"Topi & aksesori",items:[["none","🙂","Tanpa"],["cap","🧢","Topi"],["beanie","🎿","Kupluk"],["headphones","🎧","Headphone"],["glasses","👓","Kacamata"],["bow","🎀","Pita"],["crown","👑","Mahkota"],["comet","☄️","Komet"],["leaf","🍃","Daun"],["star","⭐","Bintang"]]}
+
+import { useEffect, useRef, useState } from "react";
+import * as THREE from "three";
+import { buildAvatarModel, DEFAULT_AVATAR_CONFIG, type AvatarConfig } from "./avatar-model";
+
+const groups = {
+  genderStyle: { label: "Gaya karakter", items: [["masculine", "🧑", "Maskulin"], ["feminine", "👧", "Feminin"]] },
+  hairStyle: { label: "Model rambut", items: [["short", "✂️", "Pendek"], ["curly", "🌀", "Keriting"], ["long", "💇", "Panjang"], ["bob", "🌸", "Bob"], ["ponytail", "🎀", "Kuncir"], ["bun", "🍡", "Sanggul"]] },
+  outfitStyle: { label: "Model pakaian", items: [["tee", "👕", "Kaos"], ["hoodie", "🧥", "Hoodie"], ["jacket", "🥼", "Jaket"], ["overalls", "👖", "Overall"]] },
+  accessory: { label: "Topi & aksesori", items: [["none", "🙂", "Tanpa"], ["cap", "🧢", "Topi"], ["beanie", "🎿", "Kupluk"], ["headphones", "🎧", "Headphone"], ["glasses", "👓", "Kacamata"], ["bow", "🎀", "Pita"], ["crown", "👑", "Mahkota"], ["comet", "☄️", "Komet"], ["leaf", "🍃", "Daun"], ["star", "⭐", "Bintang"]] },
 } as const;
-const colors={
- skinColor:{label:"Warna kulit",items:[["#f5c49e","Madu"],["#e8ae83","Hangat"],["#c9875d","Sawo matang"],["#75452f","Cokelat"]]},
- hairColor:{label:"Warna rambut",items:[["#49352e","Cokelat"],["#211b25","Hitam"],["#b87942","Karamel"],["#d9d4ca","Perak"],["#315b48","Hijau"],["#40365f","Ungu"]]},
- eyeColor:{label:"Warna mata",items:[["#3b5273","Biru"],["#2f795e","Hijau"],["#553b86","Ungu"],["#6b4939","Cokelat"]]},
- shirtColor:{label:"Warna atasan",items:[["#ff875f","Jingga"],["#4f9cff","Biru"],["#39bd83","Hijau"],["#a27aff","Ungu"],["#f05f9b","Merah muda"],["#ffd45c","Kuning"],["#ffffff","Putih"],["#344b70","Navy"]]},
- pantsColor:{label:"Warna bawahan",items:[["#344b70","Navy"],["#4c5d7d","Biru abu"],["#684b83","Ungu"],["#34745f","Hijau"],["#e58b52","Tanah"],["#343b4a","Arang"]]},
- shoeColor:{label:"Warna sepatu",items:[["#f7f8ff","Putih"],["#ffd45c","Kuning"],["#ff875f","Jingga"],["#344b70","Navy"],["#343b4a","Hitam"]]},
- accessoryColor:{label:"Warna aksesori",items:[["#ffd45c","Emas"],["#ff7e9f","Merah muda"],["#4f9cff","Biru"],["#39bd83","Hijau"],["#ffffff","Putih"],["#a27aff","Ungu"]]}
+const colors = {
+  skinColor: { label: "Warna kulit", items: [["#f5c49e", "Madu"], ["#e8ae83", "Hangat"], ["#c9875d", "Sawo matang"], ["#75452f", "Cokelat"]] },
+  hairColor: { label: "Warna rambut", items: [["#49352e", "Cokelat"], ["#211b25", "Hitam"], ["#b87942", "Karamel"], ["#d9d4ca", "Perak"], ["#315b48", "Hijau"], ["#40365f", "Ungu"]] },
+  eyeColor: { label: "Warna mata", items: [["#3b5273", "Biru"], ["#2f795e", "Hijau"], ["#553b86", "Ungu"], ["#6b4939", "Cokelat"]] },
+  shirtColor: { label: "Warna atasan", items: [["#ff875f", "Jingga"], ["#4f9cff", "Biru"], ["#39bd83", "Hijau"], ["#a27aff", "Ungu"], ["#f05f9b", "Merah muda"], ["#ffd45c", "Kuning"], ["#ffffff", "Putih"], ["#344b70", "Navy"]] },
+  pantsColor: { label: "Warna bawahan", items: [["#344b70", "Navy"], ["#4c5d7d", "Biru abu"], ["#684b83", "Ungu"], ["#34745f", "Hijau"], ["#e58b52", "Tanah"], ["#343b4a", "Arang"]] },
+  shoeColor: { label: "Warna sepatu", items: [["#f7f8ff", "Putih"], ["#ffd45c", "Kuning"], ["#ff875f", "Jingga"], ["#344b70", "Navy"], ["#343b4a", "Hitam"]] },
+  accessoryColor: { label: "Warna aksesori", items: [["#ffd45c", "Emas"], ["#ff7e9f", "Merah muda"], ["#4f9cff", "Biru"], ["#39bd83", "Hijau"], ["#ffffff", "Putih"], ["#a27aff", "Ungu"]] },
 } as const;
-type GroupKey=keyof typeof groups;type ColorKey=keyof typeof colors;
-function Preview({config}:{config:AvatarConfig}){const host=useRef<HTMLDivElement>(null),sig=JSON.stringify(config);useEffect(()=>{const el=host.current;if(!el)return;let renderer:THREE.WebGLRenderer;try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:"low-power"});}catch{el.textContent="Pratinjau 3D tidak tersedia. Pilihan tetap dapat disimpan.";return;}renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.setSize(el.clientWidth||260,el.clientHeight||260);renderer.outputColorSpace=THREE.SRGBColorSpace;el.replaceChildren(renderer.domElement);const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(32,(el.clientWidth||260)/(el.clientHeight||260),.1,30);camera.position.set(0,2.1,7.4);camera.lookAt(0,1.25,0);scene.add(new THREE.HemisphereLight("#fff","#607c9b",2));const light=new THREE.DirectionalLight("#fff0d5",2.2);light.position.set(-3,5,5);scene.add(light);const avatar=buildAvatarModel(config);scene.add(avatar);const platform=new THREE.Mesh(new THREE.CylinderGeometry(1.25,1.35,.18,40),new THREE.MeshStandardMaterial({color:"#8bd9c0"}));platform.position.y=-.08;scene.add(platform);let raf=0,alive=true;const observer=new ResizeObserver(()=>{if(!el.clientWidth||!el.clientHeight)return;camera.aspect=el.clientWidth/el.clientHeight;camera.updateProjectionMatrix();renderer.setSize(el.clientWidth,el.clientHeight);});observer.observe(el);const animate=()=>{if(!alive)return;raf=requestAnimationFrame(animate);avatar.rotation.y=Math.sin(performance.now()*.00045)*.16;renderer.render(scene,camera);};animate();return()=>{alive=false;cancelAnimationFrame(raf);observer.disconnect();scene.traverse(o=>{if(o instanceof THREE.Mesh){o.geometry.dispose();const ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach(m=>m.dispose());}});renderer.dispose();renderer.domElement.remove();};},[sig]);return <div className="avatar-preview-3d" ref={host} role="img" aria-label="Pratinjau karakter 3D"/>;}
-export default function AvatarCustomizer({initialConfig}:{initialConfig:AvatarConfig}){const [config,setConfig]=useState<AvatarConfig>({...DEFAULT_AVATAR_CONFIG,...initialConfig});const update=(key:keyof AvatarConfig,value:string)=>setConfig(c=>({...c,[key]:value}));const randomize=()=>{const next={...config};(Object.keys(groups) as GroupKey[]).forEach(k=>{const items=groups[k].items;next[k]=items[Math.floor(Math.random()*items.length)][0] as never;});(Object.keys(colors) as ColorKey[]).forEach(k=>{const items=colors[k].items;next[k]=items[Math.floor(Math.random()*items.length)][0] as never;});setConfig(next);};return <div className="avatar-studio">{Object.entries(config).map(([k,v])=><input key={k} type="hidden" name={k} value={v}/>)}<div className="avatar-preview-wrap"><Preview config={config}/><span>PRATINJAU 3D · LANGSUNG</span></div><div className="avatar-studio-actions"><button type="button" onClick={randomize}>🎲 Acak gaya</button><button type="button" onClick={()=>setConfig({...DEFAULT_AVATAR_CONFIG})}>↺ Mulai ulang</button></div><p className="avatar-studio-hint">Pilih gambar atau warna. Semua gaya bebas dipadukan.</p>{(Object.keys(groups) as GroupKey[]).map(k=><section className="avatar-choice-section" key={k}><h3>{groups[k].label}</h3><div className="avatar-choice-cards">{groups[k].items.map(([v,ico,label])=><button type="button" key={v} className={config[k]===v?"avatar-choice-card selected":"avatar-choice-card"} aria-pressed={config[k]===v} onClick={()=>update(k,v)}><span className="avatar-choice-icon">{ico}</span><span>{label}</span></button>)}</div></section>)}{(Object.keys(colors) as ColorKey[]).map(k=><section className="avatar-choice-section" key={k}><h3>{colors[k].label}</h3><div className="avatar-color-options">{colors[k].items.map(([v,label])=><button type="button" key={v} className={config[k]===v?"avatar-color-choice selected":"avatar-color-choice"} aria-label={label} aria-pressed={config[k]===v} onClick={()=>update(k,v)}><span style={{backgroundColor:v}}/><small>{label}</small></button>)}</div></section>)}</div>}
+
+type GroupKey = keyof typeof groups;
+type ColorKey = keyof typeof colors;
+type TabKey = "character" | "clothing" | "accessories";
+const tabs: { id: TabKey; label: string; groups: GroupKey[]; colors: ColorKey[] }[] = [
+  { id: "character", label: "Karakter", groups: ["genderStyle", "hairStyle"], colors: ["skinColor", "hairColor", "eyeColor"] },
+  { id: "clothing", label: "Pakaian", groups: ["outfitStyle"], colors: ["shirtColor", "pantsColor", "shoeColor"] },
+  { id: "accessories", label: "Aksesori", groups: ["accessory"], colors: ["accessoryColor"] },
+];
+
+function Preview({ config }: { config: AvatarConfig }) {
+  const host = useRef<HTMLDivElement>(null);
+  const signature = JSON.stringify(config);
+  useEffect(() => {
+    const element = host.current;
+    if (!element) return;
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "low-power" });
+    } catch {
+      element.textContent = "Pratinjau 3D tidak tersedia. Pilihan tetap dapat disimpan.";
+      return;
+    }
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    const width = element.clientWidth || 260, height = element.clientHeight || 260;
+    renderer.setSize(width, height);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    element.replaceChildren(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(32, width / height, 0.1, 30);
+    camera.position.set(0, 2.15, 7.6);
+    camera.lookAt(0, 1.35, 0);
+    scene.add(new THREE.HemisphereLight("#fff", "#607c9b", 2));
+    const light = new THREE.DirectionalLight("#fff0d5", 2.2);
+    light.position.set(-3, 5, 5);
+    scene.add(light);
+    const avatar = buildAvatarModel(config);
+    scene.add(avatar);
+    const platform = new THREE.Mesh(new THREE.BoxGeometry(2.25, 0.16, 1.65), new THREE.MeshStandardMaterial({ color: "#8bd9c0" }));
+    platform.position.y = -0.08;
+    scene.add(platform);
+
+    let frame = 0, alive = true;
+    const observer = new ResizeObserver(() => {
+      if (!element.clientWidth || !element.clientHeight) return;
+      camera.aspect = element.clientWidth / element.clientHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(element.clientWidth, element.clientHeight);
+    });
+    observer.observe(element);
+    const animate = () => {
+      if (!alive) return;
+      frame = requestAnimationFrame(animate);
+      avatar.rotation.y = Math.sin(performance.now() * 0.0004) * 0.16;
+      renderer.render(scene, camera);
+    };
+    animate();
+    return () => {
+      alive = false;
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      scene.traverse((object) => {
+        if (object instanceof THREE.Mesh) {
+          object.geometry.dispose();
+          const materials = Array.isArray(object.material) ? object.material : [object.material];
+          materials.forEach((material) => material.dispose());
+        }
+      });
+      renderer.dispose();
+      renderer.domElement.remove();
+    };
+  }, [signature]);
+  return <div className="avatar-preview-3d" ref={host} role="img" aria-label="Pratinjau karakter 3D berbentuk kotak" />;
+}
+
+export default function AvatarCustomizer({ initialConfig }: { initialConfig: AvatarConfig }) {
+  const [config, setConfig] = useState<AvatarConfig>({ ...DEFAULT_AVATAR_CONFIG, ...initialConfig });
+  const [activeTab, setActiveTab] = useState<TabKey>("character");
+  const update = (key: keyof AvatarConfig, value: string) => setConfig((current) => ({ ...current, [key]: value }));
+  const randomize = () => {
+    const next = { ...config };
+    (Object.keys(groups) as GroupKey[]).forEach((key) => {
+      const options = groups[key].items;
+      next[key] = options[Math.floor(Math.random() * options.length)][0] as never;
+    });
+    (Object.keys(colors) as ColorKey[]).forEach((key) => {
+      const options = colors[key].items;
+      next[key] = options[Math.floor(Math.random() * options.length)][0] as never;
+    });
+    setConfig(next);
+  };
+  const active = tabs.find((tab) => tab.id === activeTab) ?? tabs[0];
+
+  return (
+    <div className="avatar-studio">
+      {Object.entries(config).map(([key, value]) => <input key={key} type="hidden" name={key} value={value} />)}
+      <div className="avatar-preview-wrap">
+        <Preview config={config} />
+        <span>AVATAR VOXEL · PRATINJAU LANGSUNG</span>
+      </div>
+      <div className="avatar-studio-actions">
+        <button type="button" onClick={randomize}>🎲 Acak gaya</button>
+        <button type="button" onClick={() => setConfig({ ...DEFAULT_AVATAR_CONFIG })}>↺ Mulai ulang</button>
+      </div>
+      <p className="avatar-studio-hint">Pilih tab untuk mengubah karakter, pakaian, atau aksesori.</p>
+      <div className="avatar-studio-tabs" role="tablist" aria-label="Kategori kustomisasi avatar">
+        {tabs.map((tab) => (
+          <button key={tab.id} type="button" role="tab" aria-selected={activeTab === tab.id} className={activeTab === tab.id ? "active" : ""} onClick={() => setActiveTab(tab.id)}>{tab.label}</button>
+        ))}
+      </div>
+      <div className="avatar-studio-panel" role="tabpanel">
+        {active.groups.map((key) => (
+          <section className="avatar-choice-section" key={key}>
+            <h3>{groups[key].label}</h3>
+            <div className="avatar-choice-cards">
+              {groups[key].items.map(([value, icon, label]) => (
+                <button type="button" key={value} className={config[key] === value ? "avatar-choice-card selected" : "avatar-choice-card"} aria-pressed={config[key] === value} onClick={() => update(key, value)}>
+                  <span className="avatar-choice-icon">{icon}</span><span>{label}</span>
+                </button>
+              ))}
+            </div>
+          </section>
+        ))}
+        {active.colors.map((key) => (
+          <section className="avatar-choice-section" key={key}>
+            <h3>{colors[key].label}</h3>
+            <div className="avatar-color-options">
+              {colors[key].items.map(([value, label]) => (
+                <button type="button" key={value} className={config[key] === value ? "avatar-color-choice selected" : "avatar-color-choice"} aria-label={label} aria-pressed={config[key] === value} onClick={() => update(key, value)}>
+                  <span style={{ backgroundColor: value }} /><small>{label}</small>
+                </button>
+              ))}
+            </div>
+          </section>
+        ))}
+      </div>
+    </div>
+  );
+}

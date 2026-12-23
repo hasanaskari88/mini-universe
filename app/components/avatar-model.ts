@@ -1,33 +1,168 @@
 import * as THREE from "three";
-export type AvatarConfig={genderStyle:"masculine"|"feminine";skinColor:string;hairStyle:"short"|"curly"|"long"|"spiky"|"bob"|"ponytail"|"bun";hairColor:string;eyeColor:string;shirtColor:string;pantsColor:string;shoeColor:string;outfitStyle:"tee"|"hoodie"|"jacket"|"overalls";accessory:"none"|"cap"|"beanie"|"headphones"|"glasses"|"bow"|"crown"|"comet"|"leaf"|"star";accessoryColor:string};
-export const DEFAULT_AVATAR_CONFIG:AvatarConfig={genderStyle:"masculine",skinColor:"#f5c49e",hairStyle:"short",hairColor:"#49352e",eyeColor:"#3b5273",shirtColor:"#ff875f",pantsColor:"#344b70",shoeColor:"#f7f8ff",outfitStyle:"tee",accessory:"cap",accessoryColor:"#ffd45c"};
-export function buildAvatarModel(c:AvatarConfig,index=0){
- const a=new THREE.Group(),m=(color:string)=>new THREE.MeshStandardMaterial({color,roughness:.75});
- const skin=m(c.skinColor),hair=m(c.hairColor),shirt=m(c.shirtColor),pants=m(c.pantsColor),shoe=m(c.shoeColor),eye=m(c.eyeColor),accent=m(c.accessoryColor),dark=m("#34415f");
- const add=(g:THREE.BufferGeometry,mat:THREE.Material,x=0,y=0,z=0)=>{const o=new THREE.Mesh(g,mat);o.position.set(x,y,z);a.add(o);return o;};
- const torso=add(new THREE.CapsuleGeometry(.38,.52,5,12),shirt,0,1.02);torso.scale.set(c.genderStyle==="feminine"?.92:1,1,.76);
- if(c.outfitStyle==="hoodie"){add(new THREE.TorusGeometry(.27,.09,8,18,Math.PI),shirt,0,1.48,-.16).rotation.x=Math.PI;add(new THREE.BoxGeometry(.045,.42,.025),accent,0,1.03,.292);}
- if(c.outfitStyle==="jacket"){add(new THREE.CapsuleGeometry(.405,.53,5,12),accent,0,1.02,-.02).scale.set(1,.99,.74);add(new THREE.BoxGeometry(.05,.7,.03),dark,0,1.04,.29);}
- if(c.outfitStyle==="overalls"){add(new THREE.BoxGeometry(.38,.48,.09),m("#4c79b9"),0,.86,.29);for(const x of [-.2,.2])add(new THREE.BoxGeometry(.07,.48,.07),m("#4c79b9"),x,1.15,.25);}
- add(new THREE.SphereGeometry(.39,22,16),skin,0,1.78);
- const cap=add(new THREE.SphereGeometry(.405,20,14),hair,0,2.04,-.015);cap.scale.set(1.02,c.hairStyle==="curly"?.68:.5,1.02);
- if(c.hairStyle==="spiky"){cap.geometry.dispose();cap.geometry=new THREE.ConeGeometry(.43,.72,8);cap.position.y=2.18;cap.scale.set(1,.85,1);}
- if(["long","bob"].includes(c.hairStyle)){for(const x of [-1,1])add(new THREE.CapsuleGeometry(.13,c.hairStyle==="bob"?.25:.46,4,8),hair,x*.31,1.77,-.02);add(new THREE.CapsuleGeometry(.16,.38,4,8),hair,0,1.67,-.29);}
- if(c.hairStyle==="curly")for(const x of [-.25,-.08,.08,.25])add(new THREE.SphereGeometry(.14,10,8),hair,x,2.12,.02);
- if(c.hairStyle==="ponytail"){add(new THREE.CapsuleGeometry(.13,.42,4,8),hair,.34,1.83,-.3).rotation.z=-.35;add(new THREE.SphereGeometry(.15,10,8),hair,.34,2.04,-.3);}
- if(c.hairStyle==="bun")add(new THREE.SphereGeometry(.18,12,10),hair,0,2.32,-.25);
- for(const x of [-.145,.145]){add(new THREE.SphereGeometry(.047,12,10),eye,x,1.82,.355);add(new THREE.BoxGeometry(.12,.025,.025),hair,x,1.91,.35);}
- add(new THREE.SphereGeometry(.05,10,8),skin,0,1.72,.38);const smile=add(new THREE.TorusGeometry(.09,.018,6,14,Math.PI),dark,0,1.66,.36);smile.rotation.z=Math.PI;
- if(c.accessory==="cap"){const d=add(new THREE.SphereGeometry(.43,20,12,0,Math.PI*2,0,Math.PI/2),accent,0,2.12);d.scale.set(1.02,.72,.98);const b=add(new THREE.SphereGeometry(.34,16,8),accent,0,2.03,.29);b.scale.set(1,.16,.58);}
- if(c.accessory==="beanie"){const d=add(new THREE.SphereGeometry(.42,18,12),accent,0,2.08);d.scale.y=.75;add(new THREE.TorusGeometry(.38,.055,8,20),dark,0,1.99);add(new THREE.SphereGeometry(.09,10,8),accent,0,2.42);}
- if(c.accessory==="headphones"){const h=add(new THREE.TorusGeometry(.43,.055,8,24,Math.PI),dark,0,2.05);h.rotation.z=Math.PI;for(const x of [-.4,.4])add(new THREE.CapsuleGeometry(.09,.18,4,8),accent,x,1.82);}
- if(c.accessory==="glasses"){for(const x of [-.14,.14])add(new THREE.TorusGeometry(.105,.025,8,18),dark,x,1.82,.385);add(new THREE.BoxGeometry(.09,.025,.025),dark,0,1.82,.39);}
- if(c.accessory==="bow"){for(const x of [-.28,-.08]){const b=add(new THREE.SphereGeometry(.12,12,8),accent,x,2.08,.12);b.scale.set(1,.72,.45);}add(new THREE.SphereGeometry(.05,10,8),dark,-.18,2.08,.18);}
- if(c.accessory==="crown"){add(new THREE.CylinderGeometry(.29,.34,.12,20),accent,0,2.12);for(const x of [-.22,0,.22])add(new THREE.ConeGeometry(.1,.22,6),accent,x,2.27);}
- if(c.accessory==="comet"){const o=add(new THREE.TorusGeometry(.48,.035,7,24),accent,0,2.04);o.rotation.x=.5;add(new THREE.SphereGeometry(.12,12,10),accent,.42,2.24);}
- if(c.accessory==="leaf"){const l=add(new THREE.SphereGeometry(.17,12,10),accent,.29,2.18);l.scale.set(.55,1.45,.4);l.rotation.z=-.5;}
- if(c.accessory==="star")add(new THREE.IcosahedronGeometry(.18,0),accent,0,2.42);
- const arms:THREE.Group[]=[],legs:THREE.Group[]=[];
- for(const side of [-1,1]){const arm=new THREE.Group();arm.position.set(side*.38,1.32,0);const sleeve=new THREE.Mesh(new THREE.CapsuleGeometry(.14,.43,4,8),shirt);sleeve.rotation.z=side*-.2;sleeve.position.y=-.22;arm.add(sleeve);const hand=new THREE.Mesh(new THREE.SphereGeometry(.14,12,10),skin);hand.position.set(side*.035,-.52,.02);arm.add(hand);a.add(arm);arms.push(arm);const leg=new THREE.Group();leg.position.set(side*.19,.48,0);const trouser=new THREE.Mesh(new THREE.CapsuleGeometry(.145,.42,4,8),pants);trouser.position.y=-.19;leg.add(trouser);const foot=new THREE.Mesh(new THREE.BoxGeometry(.28,.14,.42),shoe);foot.position.set(0,-.48,.09);leg.add(foot);a.add(leg);legs.push(leg);}
- a.userData.bobOffset=index*.7;a.userData.arms=arms;a.userData.legs=legs;return a;
+
+export type AvatarConfig = {
+  genderStyle: "masculine" | "feminine";
+  skinColor: string;
+  hairStyle: "short" | "curly" | "long" | "spiky" | "bob" | "ponytail" | "bun";
+  hairColor: string;
+  eyeColor: string;
+  shirtColor: string;
+  pantsColor: string;
+  shoeColor: string;
+  outfitStyle: "tee" | "hoodie" | "jacket" | "overalls";
+  accessory: "none" | "cap" | "beanie" | "headphones" | "glasses" | "bow" | "crown" | "comet" | "leaf" | "star";
+  accessoryColor: string;
+};
+
+export const DEFAULT_AVATAR_CONFIG: AvatarConfig = {
+  genderStyle: "masculine", skinColor: "#f5c49e", hairStyle: "short",
+  hairColor: "#49352e", eyeColor: "#3b5273", shirtColor: "#ff875f",
+  pantsColor: "#344b70", shoeColor: "#f7f8ff", outfitStyle: "tee",
+  accessory: "cap", accessoryColor: "#ffd45c",
+};
+
+// Low-poly voxel character: shared by the editor preview and Lounge scene.
+export function buildAvatarModel(c: AvatarConfig, index = 0) {
+  const root = new THREE.Group();
+  const mat = (color: string) => new THREE.MeshStandardMaterial({ color, roughness: 0.78 });
+  const skin = mat(c.skinColor), hair = mat(c.hairColor), shirt = mat(c.shirtColor);
+  const pants = mat(c.pantsColor), shoes = mat(c.shoeColor), eyes = mat(c.eyeColor);
+  const accent = mat(c.accessoryColor), dark = mat("#34415f");
+  const add = (geometry: THREE.BufferGeometry, material: THREE.Material, x = 0, y = 0, z = 0) => {
+    const mesh = new THREE.Mesh(geometry, material);
+    mesh.position.set(x, y, z);
+    root.add(mesh);
+    return mesh;
+  };
+  const block = (w: number, h: number, d: number, material: THREE.Material, x = 0, y = 0, z = 0) =>
+    add(new THREE.BoxGeometry(w, h, d), material, x, y, z);
+
+  // Legs are separate groups so the Lounge idle/walk animation remains compatible.
+  const legs: THREE.Group[] = [];
+  for (const side of [-1, 1]) {
+    const leg = new THREE.Group();
+    leg.position.set(side * (c.genderStyle === "feminine" ? 0.17 : 0.19), 0.53, 0);
+    const trousers = new THREE.Mesh(new THREE.BoxGeometry(0.29, 0.58, 0.34), pants);
+    trousers.position.y = -0.18;
+    leg.add(trousers);
+    const foot = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.18, 0.48), shoes);
+    foot.position.set(0, -0.53, 0.075);
+    leg.add(foot);
+    root.add(leg);
+    legs.push(leg);
+  }
+
+  // Torso and complete outfit silhouette.
+  block(c.genderStyle === "feminine" ? 0.68 : 0.72, 0.78, 0.42, shirt, 0, 1.12, 0);
+  if (c.outfitStyle === "hoodie") {
+    block(0.43, 0.23, 0.16, shirt, 0, 1.61, -0.17); // hood behind neck
+    block(0.46, 0.22, 0.035, accent, 0, 0.93, 0.23); // front pocket
+    block(0.035, 0.42, 0.025, dark, 0, 1.18, 0.226);
+  }
+  if (c.outfitStyle === "jacket") {
+    block(0.16, 0.76, 0.055, accent, -0.25, 1.12, 0.23);
+    block(0.16, 0.76, 0.055, accent, 0.25, 1.12, 0.23);
+    block(0.035, 0.7, 0.035, dark, 0, 1.12, 0.26);
+  }
+  if (c.outfitStyle === "overalls") {
+    block(0.49, 0.43, 0.08, mat("#4c79b9"), 0, 0.96, 0.245);
+    block(0.09, 0.34, 0.075, mat("#4c79b9"), -0.19, 1.34, 0.23);
+    block(0.09, 0.34, 0.075, mat("#4c79b9"), 0.19, 1.34, 0.23);
+    block(0.055, 0.055, 0.025, accent, -0.19, 1.25, 0.28);
+    block(0.055, 0.055, 0.025, accent, 0.19, 1.25, 0.28);
+  }
+
+  // Head, neck and face use square geometry for a consistent Roblox/voxel read.
+  block(0.22, 0.18, 0.2, skin, 0, 1.59, 0);
+  block(0.72, 0.72, 0.64, skin, 0, 2.02, 0);
+  for (const side of [-1, 1]) {
+    block(0.075, 0.075, 0.035, eyes, side * 0.16, 2.08, 0.337);
+    block(0.1, 0.025, 0.035, hair, side * 0.16, 2.2, 0.34);
+  }
+  block(0.07, 0.055, 0.035, skin, 0, 1.94, 0.34);
+  block(0.18, 0.025, 0.025, dark, 0, 1.82, 0.34);
+
+  // Hair styles are all rounded-off voxel blocks; legacy "spiky" saves render as short hair.
+  const cap = block(0.78, 0.2, 0.7, hair, 0, 2.43, -0.01);
+  block(0.78, 0.12, 0.16, hair, 0, 2.31, 0.28);
+  if (c.hairStyle === "curly") {
+    for (const x of [-0.28, -0.1, 0.1, 0.28]) block(0.18, 0.18, 0.18, hair, x, 2.53, 0.12);
+  }
+  if (c.hairStyle === "long" || c.hairStyle === "bob") {
+    const length = c.hairStyle === "long" ? 0.68 : 0.36;
+    for (const x of [-0.31, 0.31]) block(0.16, length, 0.62, hair, x, 2.08 - length / 2, -0.02);
+    if (c.hairStyle === "long") block(0.58, 0.2, 0.16, hair, 0, 1.72, -0.2);
+  }
+  if (c.hairStyle === "ponytail") {
+    block(0.18, 0.48, 0.2, hair, 0.38, 2.03, -0.34);
+    block(0.22, 0.2, 0.22, accent, 0.38, 2.27, -0.34);
+  }
+  if (c.hairStyle === "bun") block(0.25, 0.22, 0.25, hair, 0, 2.64, -0.22);
+  // "spiky" is deliberately a short block haircut for old saved profiles.
+  if (c.hairStyle === "spiky") cap.scale.set(1, 0.8, 1);
+
+  // Arms include full sleeves and hands; style changes affect sleeves as well as torso.
+  const arms: THREE.Group[] = [];
+  for (const side of [-1, 1]) {
+    const arm = new THREE.Group();
+    arm.position.set(side * (c.genderStyle === "feminine" ? 0.41 : 0.43), 1.37, 0);
+    const sleeveMaterial = c.outfitStyle === "jacket" ? accent : shirt;
+    const sleeve = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.58, 0.34), sleeveMaterial);
+    sleeve.position.y = -0.24;
+    arm.add(sleeve);
+    const hand = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.2, 0.24), skin);
+    hand.position.set(side * 0.015, -0.61, 0.015);
+    arm.add(hand);
+    root.add(arm);
+    arms.push(arm);
+  }
+
+  // Accessories sit on the block head and stay inside its silhouette.
+  if (c.accessory === "cap") {
+    block(0.82, 0.12, 0.76, accent, 0, 2.53, 0);
+    block(0.9, 0.08, 0.38, accent, 0, 2.45, 0.29);
+  }
+  if (c.accessory === "beanie") {
+    block(0.78, 0.25, 0.68, accent, 0, 2.52, 0);
+    block(0.8, 0.09, 0.7, dark, 0, 2.39, 0);
+    block(0.14, 0.12, 0.14, accent, 0, 2.7, -0.02);
+  }
+  if (c.accessory === "headphones") {
+    block(0.12, 0.48, 0.14, dark, -0.4, 2.15, 0);
+    block(0.12, 0.48, 0.14, dark, 0.4, 2.15, 0);
+    block(0.14, 0.22, 0.18, accent, -0.42, 2.02, 0.02);
+    block(0.14, 0.22, 0.18, accent, 0.42, 2.02, 0.02);
+    block(0.76, 0.1, 0.12, dark, 0, 2.45, -0.2);
+  }
+  if (c.accessory === "glasses") {
+    for (const side of [-1, 1]) {
+      const lens = add(new THREE.BoxGeometry(0.22, 0.14, 0.035), dark, side * 0.15, 2.08, 0.37);
+      lens.material = dark;
+      block(0.08, 0.035, 0.035, accent, side * 0.15, 2.08, 0.395);
+    }
+    block(0.12, 0.035, 0.035, dark, 0, 2.08, 0.37);
+  }
+  if (c.accessory === "bow") {
+    block(0.19, 0.16, 0.08, accent, -0.23, 2.5, 0.22);
+    block(0.19, 0.16, 0.08, accent, -0.04, 2.5, 0.22);
+    block(0.07, 0.07, 0.08, dark, -0.14, 2.5, 0.28);
+  }
+  if (c.accessory === "crown") {
+    block(0.48, 0.1, 0.32, accent, 0, 2.48, 0);
+    for (const x of [-0.18, 0, 0.18]) block(0.1, 0.18, 0.1, accent, x, 2.61, 0);
+  }
+  if (c.accessory === "comet") {
+    block(0.12, 0.44, 0.12, accent, 0.38, 2.52, 0.12);
+    block(0.2, 0.12, 0.12, accent, 0.38, 2.76, 0.12);
+  }
+  if (c.accessory === "leaf") {
+    const leaf = block(0.16, 0.32, 0.1, accent, 0.3, 2.57, 0.08);
+    leaf.rotation.z = -0.35;
+  }
+  if (c.accessory === "star") block(0.22, 0.22, 0.12, accent, 0, 2.69, 0.12);
+
+  root.userData.bobOffset = index * 0.7;
+  root.userData.arms = arms;
+  root.userData.legs = legs;
+  return root;
 }

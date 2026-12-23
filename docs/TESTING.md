@@ -1,88 +1,51 @@
 # Strategi Pengujian
-Diperbarui: 22 Desember 2026.
+Diperbarui: 23 Desember 2026.
 
-## Bukti kode dan server
-- GitHub main berisi perbaikan lima soal dan finalisasi reward atomik.
-- Migration `atomic_racing_completion_and_five_question_limits` berhasil diterapkan.
-- Edge Function racing-game v9 dan leaderboard v6 aktif dengan JWT verification.
-- Ini bukan bukti browser E2E, uji dua akun, atau visual/performa perangkat.
+## Prinsip
+- Pengujian harus gratis, terisolasi, dan menjalankan migration/kode asli; tidak membuat project cloud berbayar.
+- GitHub Actions menjalankan Supabase lokal sementara di runner untuk memvalidasi semua migration dari database kosong. Tidak memakai secret atau database Production.
+- CI bukan bukti browser E2E, uji dua akun/perangkat, visual, realtime movement, atau kapasitas 15 pemain.
 
-## Gameplay solo
-- [ ] Desktop/ponsel: mulai, pindah lajur, pause/resume, finish, retry.
-- [ ] BOOST manual membuka soal dan menghentikan simulasi.
-- [ ] Jawaban benar menambah charge; salah tidak menambah charge.
-- [ ] Tepat lima gerbang dan lima ronde soal.
-- [ ] AI menghindari rintangan, menerima penalti tabrakan, dan tidak teleport.
-- [ ] Efek dan musik bisa dimatikan terpisah; preferensi tersimpan.
-- [ ] Musik berhenti saat pause/kuis/game over/finish/keluar.
-- [ ] HUD, audio, BOOST dan kontrol tidak bertumpuk di desktop/ponsel.
-- [ ] WebGL dan frame rate diuji di ponsel kelas menengah.
-- [x] Total soal leaderboard disamakan menjadi lima.
-- [x] Attempt selesai dan reward ledger ditulis dalam satu RPC/transaksi.
-- [x] Constraint attempt membatasi ronde 1–5 dan jawaban benar 0–5.
-- [ ] Uji lima soal penuh, hasil poin, dan leaderboard melalui browser.
-- [ ] Uji pengiriman jawaban ronde terakhir bersamaan/berulang; pastikan hanya satu reward.
+## Bukti CI terbaru — 23 Desember 2026
+- [x] Database Migration CI run #2, commit `19a33287a7099fac7f50a51ceb266a05e7e00309`: stack lokal berhasil dimulai, semua migration berhasil diterapkan dari database kosong, dan stack dihentikan/dibuang. [Run](https://github.com/heins14/grisan-universe/actions/runs/51255474510).
+- [x] Mini Universe CI run #451, commit sama: TypeScript check dan production build SUCCESS. [Run](https://github.com/heins14/grisan-universe/actions/runs/51255474484).
+- [x] Kesalahan delimiter PL/pgSQL `leave_racing_room` diperbaiki sebelum migration CI sukses.
+- [x] Supabase Functions CI #29: Deno type-check seluruh Edge Functions berhasil setelah perubahan server room. Catatan: ini pemeriksaan tipe, bukan uji runtime Edge Function.
+- [ ] Browser E2E dan dua akun nyata belum dijalankan.
+- [ ] Uji 15 pemain dan pengukuran Realtime belum dijalankan.
+- Catatan: migration CI memvalidasi instalasi bersih, bukan upgrade otomatis dari schema Production. Tidak ada perubahan Production.
 
-## Lobby dan keamanan
-- [x] Tabel room/membership, RLS, RPC join row-lock dan Edge Function tersedia.
-- [ ] Dua akun: create, join, roster, ready/unready, host transfer.
-- [ ] Private channel anggota dan penolakan non-anggota.
-- [ ] Realtime Allow public access nonaktif.
-- [ ] Chat dua arah, ticker, ephemeral, batas 120 karakter, tautan ditolak.
+## Room race — urutan uji wajib
+### Dua akun/perangkat
+- [ ] Create room mode qualification; akun kedua join; roster dan mode konsisten.
+- [ ] Qualification: satu attempt per pemain, jawaban/hasil/durasi muncul dan status tersiar tanpa polling.
+- [ ] Ready ditolak sebelum qualification selesai; host ganti mode ke solo-best/random dan semua ready direset.
+- [ ] Solo-best: practice terbaik sesuai grade/class menentukan grid; tanpa hasil mendapat fallback acak tersimpan.
+- [ ] Random: grid ditetapkan satu kali dan tidak berubah setelah refresh/reconnect.
+- [ ] Minimal 2 pemain dan semua anggota siap; start ditolak jika ada anggota belum siap.
+- [ ] Klik start ganda menghasilkan satu sesi dan satu race attempt per pemain.
+- [ ] Countdown menggunakan timestamp server yang sama.
+- [ ] Kart remote bergerak via private Broadcast; tidak ada write per frame ke PostgreSQL.
+- [ ] Jawaban, BOOST, fail, reward, dan hasil tervalidasi server; qualification tidak memberi reward.
+- [ ] Reconnect saat waiting/countdown/race memulihkan sesi; catat keterbatasan posisi lintasan jika belum dipulihkan.
+- [ ] Semua attempt terminal membuat room finished dan standings tampil.
+- [ ] Host leave/disconnect dan player leave tidak membuat room/session menggantung.
 
-## Kontrol perangkat
-- [ ] HP: tombol kiri/kanan satu tangan; swipe horizontal; swipe vertikal tidak mengubah lajur.
-- [ ] Desktop: panah dan A/D berfungsi.
-- [ ] Rival terlihat dari awal dan mengejar wajar; tabrakan tidak berulang tanpa cooldown.
-- [ ] Avatar, room list, lounge dan input chat tidak rusak di desktop/ponsel.
+### Uji kapasitas
+- [ ] Bertahap 2 → 5 → 10 → 15 akun/perangkat.
+- [ ] Ukur pesan Broadcast, latency, kart stale, reconnect, Realtime quota dan PostgreSQL.
+- [ ] Pastikan tidak ada polling cepat atau write gerak ke database.
 
-## Multiplayer race — belum tersedia
-- [ ] Countdown bersama, race session, attempt per pemain, snapshot kart, reconnect, dan uji beban 20–100 pemain.
+## Regresi gameplay solo
+- [ ] Login → Lounge → Racing → lima soal → finish → leaderboard pada desktop dan ponsel.
+- [ ] Pindah lajur, pause/resume, BOOST, tabrakan, game over, retry dan hasil tersimpan.
+- [ ] Skor sesi, poin akun, reward ledger dan leaderboard konsisten.
+- [ ] Audio, HUD, WebGL fallback, kontrol sentuh, dan frame rate diuji pada perangkat nyata.
 
-## Pemeriksaan visual avatar dan balapan (pembaruan 22 Desember 2026)
-- [ ] Ganti setiap pilihan avatar di Profil, simpan, lalu pastikan model 3D lokal di lounge berubah sesuai pilihan.
-- [ ] Masuk dengan dua akun berbeda; pastikan karakter 3D pemain lain memakai avatar_key masing-masing.
-- [ ] Pastikan aksesori Petualang/Komet/Penjaga Hutan/Bintang terlihat dan tidak saling tertukar.
-- [ ] Gerakkan avatar lokal; pastikan pose tangan/kaki tidak patah dan tetap responsif.
-- [ ] Periksa pembalap/kart dari kamera balapan di desktop dan ponsel; pastikan detail tidak menutupi HUD atau mengganggu frame rate.
-- Catatan: perubahan geometri 3D sudah diterapkan pada kode, tetapi belum diverifikasi lewat browser/perangkat nyata.
+## Avatar dan Lounge
+- [ ] Simpan/muat ulang avatar; roster dua akun menampilkan avatar masing-masing.
+- [ ] Periksa aksesori, outfit, pose, gerak, kamera dan clipping.
+- [ ] Uji room list, refresh manual, chat, private channel, ready/unready, host transfer.
+- [ ] Desktop dan ponsel; fallback WebGL aman.
 
-
-## Gerak avatar Lounge — pembaruan 22 Desember 2026
-- [ ] WASD/panah: avatar menghadap arah maju/kiri/kanan/mundur sesuai vektor gerak, tidak berjalan mundur saat berpindah arah.
-- [ ] Gerak diagonal tetap memiliki kecepatan yang sama dengan gerak lurus.
-- [ ] Putaran arah terasa halus dan tidak membuat karakter berputar penuh saat melintasi sudut -180/180 derajat.
-- [ ] Ayunan lengan dan kaki selaras dengan gerak; idle kembali saat input dilepas.
-- [ ] Uji keyboard, kontrol sentuh (jika tersedia), dan performa desktop/ponsel.
-- Catatan implementasi kode dasar sudah masuk; semua item pengujian di atas masih belum diverifikasi lewat browser nyata.
-
-
-## Kustomisasi avatar — 22 Desember 2026
-- [ ] Ubah warna kulit/rambut/mata, model rambut, pakaian, sepatu, dan aksesori; simpan lalu muat ulang profil.
-- [ ] Pastikan setiap pilihan tersimpan di `game_profiles.avatar_config` dan ditolak bila nilai di luar allowlist.
-- [ ] Masuk dua akun ke room yang sama; pastikan roster 3D menampilkan konfigurasi masing-masing.
-- [ ] Periksa semua model rambut/aksesori di desktop dan ponsel; pastikan tidak clipping.
-- [ ] Pastikan akun lama tetap tampil dengan preset fallback dan alur Grisan Circuit tidak berubah.
-- Catatan: migration dan kode sudah diterapkan; checklist ini belum diuji lewat browser nyata.
-
-
-## Pratinjau 3D Profil — pembaruan 22 Desember 2026
-- [ ] Buka Profil; pastikan karakter 3D tampil dan dapat berputar ringan.
-- [ ] Ubah setiap pilihan; pastikan preview berubah tanpa submit.
-- [ ] Acak dan Atur ulang tidak menyimpan otomatis; tombol Simpan menyimpan pilihan terakhir.
-- [ ] WebGL tidak tersedia: kontrol tetap bisa dipakai dan pesan fallback tampil.
-- [ ] Setelah simpan dan muat ulang, preview Profil dan avatar Lounge memakai konfigurasi tersimpan.
-- Catatan: kode preview sudah ditambahkan; semua butir masih menunggu uji browser nyata.
-
-
-## Audit terpadu — pengujian tambahan wajib (22 Desember 2026)
-- [ ] Profil menampilkan tombol kembali Lounge yang eksplisit dan bekerja.
-- [ ] Avatar voxel: kepala, badan, lengan, tangan, kaki, sepatu; rambut tidak runcing; semua opsi pakaian mengubah outfit utuh.
-- [ ] Tab editor berpindah tanpa scroll panjang; preview tetap terlihat dan pilihan tidak hilang.
-- [ ] Aksesori diperiksa dari depan/samping/belakang pada editor dan Lounge.
-- [ ] Setelah tiap gerbang kuis tersedia zona aman sebelum obstacle pada semua ronde/lajur.
-- [ ] Satu tabrakan mengurangi satu nyawa, memicu pemulihan/respawn dan perlindungan; tidak ada tabrakan beruntun saat resume.
-- [ ] Tiga nyawa habis menghasilkan game over; attempt gagal tidak dihitung sebagai hasil selesai.
-- [ ] HUD ronde, nyawa, koin, skor sesi, poin akun, BOOST; kontras, ukuran, stacking dan posisi diuji desktop/ponsel.
-- [ ] Cocokkan skor sesi, reward server, player_point_events, profil dan leaderboard.
-- [ ] Uji pause/resume saat kuis, jawaban lambat, request error, retry, finish dan restart.
+Tidak ada checklist browser/multi-akun/kapasitas yang boleh dinyatakan lulus hanya berdasarkan CI/build.

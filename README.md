@@ -1,10 +1,12 @@
+> **Status implementasi terbaru — 23 Desember 2026:** Branch audit kini memuat pilihan starting grid qualification/solo-best/random, start room atomik, countdown bersama, attempt race pada ledger yang sama, dan kart remote melalui private Realtime Broadcast. Detail: [Implementasi Multiplayer](docs/ROOM_MULTIPLAYER_IMPLEMENTATION_2026-12-23.md) dan [Rekonsiliasi Arsitektur](docs/ROOM_ARCHITECTURE_RECONCILIATION_2026-12-23.md). Ini belum dirilis: `main`, Supabase Production, dan Vercel Production tetap tidak berubah. CI #447 (TypeScript + production build) dan Supabase Functions CI #29 SUCCESS. Uji browser, dua akun, 15 peserta, SQL migration non-production, dan pemulihan penuh saat reconnect masih terbuka; standings room dasar sudah tersedia di source audit.
+
 # Grisan Universe
 
 **Grisan Universe** adalah dunia permainan edukatif untuk anak. Lounge menjadi ruang tunggu/dunia 3D; **Grisan Circuit** adalah balapan kart edukatif.
 
 ## Status terverifikasi — 22 Desember 2026
 - Repository: `heins14/grisan-universe`, branch `main`.
-- HEAD repository saat ini: `36592a335135d8dcae382746b742462a40433f17` (commit sesudah kode avatar hanya dokumentasi).
+- HEAD kode aplikasi pada main yang menjadi baseline audit: `a883cd6be100938ccd6450005dc7a308eb6add11`. Perubahan audit/Batch 0/Batch 1 disimpan terpisah pada branch `audit/comprehensive-2026-12-22`.
 - Stack aktif: Next.js App Router, React, TypeScript, Three.js, Supabase Auth/PostgreSQL/Edge Functions/Realtime.
 - Login kode pemain, profil, panel admin/pengelolaan peserta, kelas, kartu login, leaderboard, dan Lounge tersedia di kode.
 - Lounge room-first: daftar room, kode undangan, roster, ready/unready, host transfer, leave, dan chat sementara yang divalidasi server.
@@ -13,7 +15,7 @@
 - GitHub Actions #354 untuk commit `c27d037` SUCCESS (TypeScript check dan production build).
 - Vercel Production `dpl_6WMt6pan4yKJYd2spT6MjndacZLF` READY untuk source SHA `c27d0374775fc30b9ad905d602521ab1e5dea04d`.
 
-- Migration avatar studio sudah diterapkan dan diverifikasi pada 3 profil. Uji browser nyata, simpan/muat ulang, dan pemeriksaan visual perangkat masih pending.
+- Migration Avatar Studio dan perbaikan default/privilege Batch 0 sudah diterapkan di Supabase; 3 profil existing tetap lengkap. Uji provisioning akun baru dan browser masih pending.
 
 ## Batas produk yang wajib dijaga
 - Alur: Login → Lounge/room → Grisan Circuit solo dengan AI rival → lima soal → BOOST → finish/hasil → leaderboard.
@@ -29,3 +31,71 @@
 
 ## Dokumentasi
 [Audit Terpadu](docs/PRODUCT_AUDIT_2026-12-22.md) · [Avatar Studio](docs/AVATAR_STUDIO_2026-12-22.md) · [Arsip Induk](docs/PROJECT_MASTER.md) · [Audit Kode](docs/CODE_AUDIT_2026-12-22.md) · [Rekonsiliasi Status](docs/STATE_RECONCILIATION_2026-12-22.md) · [Arsitektur](docs/ARCHITECTURE.md) · [Database](docs/DATABASE.md) · [API](docs/API.md) · [Keamanan](docs/SECURITY.md) · [Grisan Circuit](docs/GRISAN_CIRCUIT.md) · [Roadmap](docs/ROADMAP.md) · [Pengujian](docs/TESTING.md) · [Deployment](docs/DEPLOYMENT.md) · [Log](docs/DEVELOPMENT_LOG.md) · [Keputusan](docs/DECISIONS.md)
+
+
+## Audit menyeluruh 22 Desember 2026
+Audit statis repository dan live Supabase menemukan risiko provisioning akun baru akibat default avatar_config lama, privilege tabel game_profiles yang berlebih, migration timestamp drift, attempt racing aktif yang menumpuk, serta masalah avatar, spacing obstacle, nyawa, HUD, BOOST, dan konsistensi skor. Tidak ada runtime code yang diubah pada tahap audit. Rincian dan urutan batch: [Audit Terpadu](docs/PRODUCT_AUDIT_2026-12-22.md) · [Rekonsiliasi Migration](docs/MIGRATION_RECONCILIATION_2026-12-22.md).
+
+## Batch 1 Avatar Studio — status branch audit
+Builder 3D bersama kini menggunakan bentuk voxel/kotak; editor memiliki tab Karakter/Pakaian/Aksesori; outfit mencakup badan dan lengan; profil memiliki tombol kembali Lounge; thumbnail SVG lokal menggantikan avatar DiceBear di header/kartu/roster. Nilai rambut legacy spiky tetap kompatibel tetapi dirender sebagai rambut pendek. Perubahan belum diuji build/browser dan belum dirilis. Lihat [Avatar Studio](docs/AVATAR_STUDIO_2026-12-22.md) dan [Testing](docs/TESTING.md).
+
+## Verifikasi Batch 1
+GitHub Actions #355 berhasil menjalankan TypeScript check dan production build pada branch audit. Belum ada deployment Vercel dari branch ini dan belum ada uji browser/visual; rilis masih ditahan.
+
+## Batch 2 Grisan Circuit — status branch audit
+Lintasan dan jarak gate diperpanjang dengan zona aman setelah soal; cooldown tabrakan menjadi 1,2 detik; HUD membedakan SKOR SESI dan POIN AKUN; Edge Function racing-game v10 menggunakan question_started_at dan menegakkan satu attempt aktif per pemain. Delapan attempt aktif lama ditutup sebagai failed tanpa menghapus histori. Belum ada deployment Vercel dan uji browser masih pending.
+
+## Verifikasi Batch 2
+GitHub Actions #362 SUCCESS untuk TypeScript check dan production build. Supabase Edge Function racing-game v10 aktif. Branch audit tetap tidak memiliki deployment Vercel; uji browser masih menunggu.
+
+## Verifikasi akhir Batch 2
+GitHub Actions #363 SUCCESS untuk TypeScript check dan production build. Tidak ada deployment Vercel dari branch audit; browser test masih pending.
+
+
+## Pembaruan terbaru — 23 Desember 2026
+
+Batch Lounge 15 pemain dan pengelolaan PIN massal/custom sedang disiapkan pada branch audit. Rincian perubahan, batasan multiplayer, dan status verifikasi ada di [docs/LOBBY_AND_PIN_BATCH_2026-12-23.md](docs/LOBBY_AND_PIN_BATCH_2026-12-23.md). Belum ada perubahan Production; migration kapasitas dan Edge Function admin menunggu rilis terkoordinasi.
+
+
+Pembaruan verifikasi 23 Desember 2026: CI #374 berhasil (TypeScript + production build). Source PIN massal sudah diperkuat dan migration room 15 telah dicocokkan dengan constraint database live. Belum ada migration/Edge Function/Vercel production deploy. Audit kebutuhan race session dan kualifikasi dicatat pada [LOBBY_AND_PIN_BATCH_2026-12-23](docs/LOBBY_AND_PIN_BATCH_2026-12-23.md).
+
+
+## Verifikasi final source — 23 Desember 2026
+- GitHub Actions #379 **SUCCESS**: TypeScript check dan Next.js production build.
+- Supabase Functions CI #5 **SUCCESS**: Deno type-check untuk `admin-player-management`, `racing-lobby`, `racing-game`, dan `leaderboard`.
+- CI Deno sempat menemukan ketidakcocokan tipe join kelas pada Edge Function admin serta tipe client/query pada lobby. Keduanya diperbaiki; empat Edge Function kini lolos Deno check.
+- Ini hanya validasi source. Belum ada uji autentikasi langsung, reset PIN akun nyata, atau room 15 pemain. Migration dan Edge Function admin tetap belum diterapkan/deploy.
+
+
+Rancangan batch balapan bersama, kualifikasi gratis, dan starting grid tersedia di [docs/RACE_SESSION_AND_QUALIFICATION_DESIGN_2026-12-23.md](docs/RACE_SESSION_AND_QUALIFICATION_DESIGN_2026-12-23.md). Desain memakai Broadcast per checkpoint agar tetap hemat dan tidak menulis posisi kart per frame.
+
+
+## Arsip desain lintasan
+- [Riset lebar lintasan dan starting grid 15 peserta](docs/TRACK_WIDTH_AND_GRID_RESEARCH_2026-12-23.md)
+- [Desain sesi balapan room dan kualifikasi](docs/RACE_SESSION_AND_QUALIFICATION_DESIGN_2026-12-23.md)
+
+## Arsip integrasi gameplay
+- [Audit integrasi dan sumber data tunggal](docs/INTEGRATION_AUDIT_2026-12-23.md)
+
+
+## Implementasi kualifikasi room — 23 Desember 2026
+- Portal Lounge kini membuka halaman Grisan Circuit yang sama dengan konteks room dan kelas.
+- Kualifikasi satu kali per pemain per room memakai `racing_attempts` dan `racing-game` yang sudah ada; solo tetap default jika tidak ada `roomId`.
+- Migration konteks attempt dan perubahan Edge Function masih di branch audit, belum diterapkan ke Supabase. Kapasitas DB aktif masih 8; migration kapasitas 15 belum diterapkan.
+- Balapan bersama, grid 15 kart, countdown, remote kart, browser test, dan deploy belum selesai. Detail: [ROOM_QUALIFICATION_IMPLEMENTATION_2026-12-23](docs/ROOM_QUALIFICATION_IMPLEMENTATION_2026-12-23.md).
+
+
+## Pembaruan room — roster kualifikasi
+Roster Lounge sekarang membaca status kualifikasi dari `racing_attempts`, menampilkan skor/waktu, dan hanya mengizinkan pemain menyatakan siap setelah finish kualifikasi. Penyelesaian/gagal kualifikasi menyiarkan pembaruan roster melalui Realtime. Durasi kualifikasi dicatat di `elapsed_ms` untuk dasar grid. Source dan migration masih di branch audit; belum ada deploy. Lihat [arsip implementasi](docs/ROOM_QUALIFICATION_IMPLEMENTATION_2026-12-23.md).
+
+Peringkat kualifikasi pada roster ditentukan oleh jawaban benar terbanyak, lalu waktu tercepat, dengan pemutus seri deterministik. Ini menjadi dasar urutan grid berikutnya; belum berarti kart sudah menempati grid multiplayer.
+
+
+## Keputusan room terbaru — 23 Desember 2026
+Mode starting grid dirancang fleksibel: kualifikasi khusus, hasil solo terbaik, atau undian server. Pembaruan roster memakai Realtime event-driven dan refresh manual sebagai cadangan; tidak ada polling agresif. Lihat [Keputusan Starting Grid dan Realtime Room](docs/ROOM_STARTING_GRID_AND_REALTIME_DECISIONS_2026-12-23.md).
+
+
+## Audit arsitektur room terpadu — 23 Desember 2026
+Rancangan room, tiga mode starting grid, attempt tunggal, countdown, Realtime, sinkronisasi kart, dan rilis telah disatukan dalam satu audit arsitektur. Audit read-only Production menemukan schema masih pada 18 migration, kapasitas room 8, dan belum memiliki konteks attempt room. Jangan deploy source audit sebelum migration dan Edge Function dirilis terkoordinasi. Lihat [ROOM_ARCHITECTURE_RECONCILIATION_2026-12-23.md](docs/ROOM_ARCHITECTURE_RECONCILIATION_2026-12-23.md).
+
+> **Status terkini 23 Desember 2026 (menggantikan snapshot lama di bawah):** Mode grid qualification/solo-best/random, atomic host start, countdown, remote kart, standings, refresh manual, roster locking, dan penanganan pemain keluar saat race sudah tersedia di source audit. CI #447 dan Supabase Functions CI #29 SUCCESS. Migration masih belum diuji/dijalankan. Satu-satunya Supabase project yang terhubung adalah Production; development branch dikutip US$0.01344/jam dan belum dibuat tanpa persetujuan biaya. Belum ada browser test dua akun/15 akun, reconnect visual penuh, atau deploy Production.

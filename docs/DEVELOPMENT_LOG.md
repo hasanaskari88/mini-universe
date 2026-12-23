@@ -62,3 +62,204 @@ Room belum menjadi multiplayer race. Tidak ada penyimpanan chat. Pengujian dua a
 - Nyawa hanya mengurangi kesempatan dan game over pada nol; fail action tidak menulis reward. HUD skor sesi lokal berbeda dari poin server yang masuk ledger.
 - Tidak ada patch runtime pada commit arsip ini. Audit semua route, server actions/migrations/RLS/CI dan browser E2E masih perlu dilanjutkan.
 - Rincian: [PRODUCT_AUDIT_2026-12-22](PRODUCT_AUDIT_2026-12-22.md).
+
+
+## 22 Desember 2026 — audit menyeluruh repository dan Supabase
+- Audit statis diperluas ke seluruh route, komponen utama, server actions, Edge Functions, CSS, migrations, dokumentasi, CI, serta schema/privilege/RLS live Supabase.
+- Live DB: 3 profil lengkap avatar_config; 2 kelas; 2 point events; 15 attempts (8 active, 5 failed, 2 completed); 1 room waiting dan 2 membership.
+- Menemukan default avatar_config lama tidak memenuhi constraint terbaru; admin bulk-create tidak mengirim avatar_config sehingga akun baru berisiko gagal dibuat.
+- Menemukan privilege authenticated TRUNCATE/TRIGGER/REFERENCES pada game_profiles; perlu revoke dan regrant minimum.
+- Enam timestamp migration repository berbeda dari migration history live; urutan migration avatar lokal terbalik. Jangan db push sebelum rekonsiliasi.
+- Supabase Issues: Leaked Password Protection nonaktif; FK racing_rooms.host_player_id belum terindeks; RLS racing_attempts tanpa policy memang server-only.
+- Menemukan 8 attempt aktif pada satu akun karena start tidak membatasi attempt aktif dan tidak ada expiry.
+- Mengonfirmasi avatar, obstacle spacing, respawn/nyawa, HUD overlay, skor lokal vs poin server, BOOST timer, dan question timing perlu satu batch.
+- Tidak ada perubahan runtime, schema, Edge Function, atau deployment pada tahap audit. Rincian: PRODUCT_AUDIT_2026-12-22.md dan MIGRATION_RECONCILIATION_2026-12-22.md.
+
+## 22 Desember 2026 — inventaris awal masukan Lounge dan Admin
+
+### Jalur kode yang sudah ditelusuri
+- UI lounge/room: `app/lounge/page.tsx` dan `app/lounge/room.tsx`.
+- Server room: `supabase/functions/racing-lobby/index.ts`; operasi saat ini meliputi list/current/create/join/get/ready/leave/chat.
+- Status siap disimpan sebagai `is_ready`; tidak ada action start, countdown, race session, atau perhitungan starting grid pada kontrak lobby yang diperiksa.
+- UI menampilkan jumlah anggota terhadap `room.maxPlayers`, roster status HOST/SIAP/MENUNGGU, dan tombol Siap. Tombol tersebut tidak memulai balapan.
+- Admin server: `supabase/functions/admin-player-management/index.ts`; bulk-create sudah ada, tetapi reset-password hanya menangani satu peserta per request dan mengembalikan satu credential. PIN saat create dibuat otomatis 8 digit; reset-password juga membuat PIN otomatis, belum ada PIN custom pada action yang diperiksa.
+- Racing tetap dikelola terpisah oleh `app/racing/page.tsx`, `app/components/three-racing-scene.tsx`, dan Edge Function `racing-game`.
+
+### Masukan yang diarsipkan
+- Target room 15 pemain, start bersama minimal dua pemain, kualifikasi gratis satu kali untuk starting grid, lintasan lebih panjang dan lebih menantang.
+- Reset PIN dan cetak kartu untuk banyak peserta sekaligus, PIN dapat ditentukan admin, serta identitas akun tetap stabil agar riwayat tidak terpecah.
+- Nickname random diperlakukan sebagai nama tampilan/alias; jangan membuat akun baru setiap login.
+
+Tidak ada perubahan runtime, schema, Edge Function, atau deployment pada tahap inventaris ini. Detail desain dan urutan ada di ROADMAP.md, KNOWN_ISSUES.md, dan ARCHITECTURE.md.
+
+## 22 Desember 2026 — Batch 0 rekonsiliasi database selesai
+- Memulihkan lima nama file migration ke timestamp live Supabase dan memulihkan migration avatar awal ke SQL/versi live 20261222074925.
+- Menghapus file migration avatar 20261222130000 yang bukan bagian dari riwayat live dan memiliki isi/urutan yang tidak cocok.
+- Menerapkan migration forward-only live 20261222124702 untuk default avatar_config lengkap dan penguatan privilege game_profiles.
+- Memverifikasi 17 versi migration live, default baru, constraint tervalidasi, 3/3 profil tetap lengkap, dan privilege authenticated sesuai least privilege.
+- Tidak ada akun atau riwayat pemain yang dihapus; tidak ada Edge Function atau UI yang diubah; belum ada deployment Vercel.
+- Penerimaan akhir Batch 0 masih memerlukan uji bulk-create peserta baru dan edit profil melalui browser, serta pemeriksaan CLI lokal bila environment tersedia.
+
+## 22 Desember 2026 — Batch 1 Avatar Studio voxel (implementasi di branch audit)
+- Mengganti builder bersama `app/components/avatar-model.ts` dari dominan Sphere/Capsule menjadi proporsi voxel berbasis BoxGeometry untuk kepala, torso, lengan, tangan, kaki, sepatu, rambut, dan aksesori.
+- Rambut runcing/kerucut dihapus dari pilihan baru; data lama dengan nilai `spiky` tetap kompatibel dan dirender sebagai rambut pendek berbentuk kotak.
+- Setiap model pakaian kini memiliki detail berbeda; lengan dan bawahan ikut dibentuk sebagai satu outfit, bukan hanya torso.
+- Editor `avatar-customizer.tsx` dibagi menjadi tab Karakter, Pakaian, Aksesori. Preview 3D tetap di atas tab; Acak/Mulai ulang tidak menyimpan otomatis.
+- Menambahkan tombol Kembali ke Lounge pada Profil.
+- Menambahkan `avatar-thumbnail.tsx` berbasis SVG lokal agar header, kartu room, dan roster memakai identitas visual/warna avatar tanpa request DiceBear eksternal; scene Lounge tetap memakai builder 3D yang sama.
+- Tidak mengubah schema, Edge Function, gameplay, room capacity, atau alur Login → Lounge → Circuit. Tidak menambah dependency.
+- Perubahan hanya ada di branch audit; belum CI/build, browser, visual multi-angle, desktop/ponsel, dan belum Production deploy. Semua checklist penerimaan tetap harus lulus sebelum rilis.
+
+## 22 Desember 2026 — inventaris lanjutan target room 15
+- Saat meninjau `three-world-scene.tsx`, ditemukan batas `current.slice(0, 12)` untuk avatar remote.
+- Ini belum membatasi room saat ini yang maksimal 8, tetapi perlu diselaraskan jika target room dinaikkan menjadi 15. Formasi, kamera, dan performa harus diubah sebagai satu desain.
+- Belum ada perubahan pada scene atau kapasitas room.
+
+## 22 Desember 2026 — CI Batch 1
+- Menambahkan branch audit ke trigger push workflow CI agar perubahan dapat diperiksa tanpa merge ke main.
+- GitHub Actions #355 pada commit `58605748426d9fc00e69e52496a0705f9fc94841` berhasil: npm install, TypeScript check, dan production build SUCCESS.
+- Pemeriksaan Vercel untuk branch audit mengembalikan 0 deployment; tidak ada preview/production deployment yang dibuat dari batch ini.
+- Browser E2E dan inspeksi visual tetap belum dilakukan.
+
+## 22 Desember 2026 — Batch 2 Grisan Circuit stabilization
+- Lintasan diperpanjang: jarak antar gate dari 216 menjadi 250 unit; period recycle obstacle juga 250 agar pola berulang sinkron dengan gate.
+- Obstacle digeser ke posisi awal -35 dengan jarak 25; setelah gate, obstacle berikutnya memiliki zona aman sekitar 28 unit (sekitar 1,2 detik pada speed 23), menghindari tabrakan instan saat resume.
+- Cooldown setelah tabrakan dinaikkan menjadi 1,2 detik.
+- HUD membedakan KOIN SESI, SKOR SESI, dan POIN AKUN; overlay kartu kuis dikurangi gelapnya agar HUD lebih terbaca.
+- Penjelasan game over menyebut tiga nyawa sebagai toleransi tabrakan; game over hanya setelah tiga nyawa habis.
+- Migration 20261222125801 menambah question_started_at, menutup 8 attempt aktif lama menjadi failed tanpa menghapus baris, dan menegakkan satu attempt active per pemain.
+- Edge Function racing-game v10 aktif: start menutup attempt aktif lama; BOOST dihitung dari waktu sejak soal dibuka, bukan sejak update perjalanan sebelumnya.
+- Tidak mengubah alur lima soal, BOOST, finish, dan leaderboard. Vercel belum dideploy.
+
+## 22 Desember 2026 — CI Batch 2
+- GitHub Actions #362 lulus pada commit 143487d4964275ef7694fe5d2493fc22f1344ded: npm install, TypeScript check, dan production build SUCCESS.
+- Pemeriksaan Vercel branch audit setelah perubahan Batch 2 tetap 0 deployment.
+- Supabase Edge Function racing-game v10 aktif; browser test dan Deno check terpisah belum dilakukan.
+
+## 22 Desember 2026 — kejelasan siklus BOOST
+- HUD kini menampilkan BOOST sebagai charge sebelum dipakai, status AKTIF dan sisa detik selama burst, lalu TERPAKAI/0% setelah burst habis.
+- Nilai BOOST server tidak direset; tetap menjadi bagian perhitungan reward akun. Ini memisahkan visual durasi boost dari nilai reward.
+
+## 22 Desember 2026 — verifikasi akhir Batch 2
+- GitHub Actions #363 SUCCESS pada commit 86c5b0947b80ab925fde64b6d53980c997a1f6b3: npm install, TypeScript check, production build.
+- Vercel list deployments untuk branch audit kembali 0 record; tidak ada preview atau production deployment.
+- Supabase racing-game v10 dan migration 20261222125801 aktif.
+- Browser E2E, Deno lint/runtime, final answer retry, dan pengujian visual masih pending.
+
+
+## 23 Desember 2026 — Batch Lounge 15 pemain dan PIN massal
+
+Branch audit diperbarui dengan migration kapasitas 15 (belum diterapkan), scene Lounge untuk 14 avatar anggota selain pemain lokal, indikator kesiapan room, dan alur admin untuk reset PIN massal/custom. Edge Function admin-player-management source mendukung reset semua/pilihan, PIN khusus 6–8 digit, serta bulk-create dengan PIN pilihan. Semua kartu PIN hasil proses dapat dicetak bersama. Tidak ada perubahan Production; migration belum diterapkan dan Edge Function belum dideploy. Multiplayer race start/qualification/grid tetap ditahan karena backend saat ini hanya membuat attempt solo dan belum memiliki race-session bersama atau metrik finish untuk menentukan grid. Lihat [LOBBY_AND_PIN_BATCH_2026-12-23](LOBBY_AND_PIN_BATCH_2026-12-23.md).
+
+
+### 23 Desember 2026 — hardening batch PIN dan verifikasi kapasitas
+Audit langsung pada database memastikan batas room aktif masih 2–8/default 8 dan RPC join menggunakan nilai `max_players` dari setiap room. Migration 15 pemain disesuaikan dengan constraint yang benar. Source admin diperkuat: format dan kode target PIN divalidasi, duplikasi kode/PIN ditolak, PIN otomatis dibuat unik per batch; tombol Reset PIN pada daftar peserta langsung membuka tab kartu. CI #371 lulus untuk revisi sebelumnya; CI #373 berjalan untuk perbaikan terbaru. Belum deploy Edge Function, belum apply migration, dan belum deploy Vercel. Rincian ada di [LOBBY_AND_PIN_BATCH_2026-12-23](LOBBY_AND_PIN_BATCH_2026-12-23.md).
+
+
+## Status verifikasi terakhir
+- GitHub Actions #374 **SUCCESS** pada commit kode `e261febe388162360c72de1aee37b67e6a5b4824`: TypeScript check dan Next.js production build berhasil. UI commit `6cd7cda` dan perubahan Edge Function admin `f58b020` + `e261febe` termasuk dalam tree yang diuji; commit setelahnya hanya memperbarui arsip.
+- Branch audit terakhir saat pembaruan catatan: `0951fbe0283ef35c191b78950263ca09a7f89158` (dokumen).
+- CI tersebut tidak menjalankan Deno check untuk Supabase Edge Functions. Fungsi admin belum dideploy; validasi runtime autentikasi dan reset PIN tetap menunggu pengujian staging/terkontrol.
+- Audit skema race: `racing_rooms.started_at` tersedia, tetapi `racing_attempts` belum memiliki `room_id`, jenis attempt, atau durasi finish. Artinya sesi room dan hasil kualifikasi belum dapat dihubungkan secara aman; desain sesi berikutnya perlu mengikat attempt pada room, menyimpan waktu hasil dari server, dan membatasi satu kualifikasi per pemain per room.
+
+
+## Verifikasi final source — 23 Desember 2026
+- GitHub Actions #379 **SUCCESS**: TypeScript check dan Next.js production build.
+- Supabase Functions CI #5 **SUCCESS**: Deno type-check untuk `admin-player-management`, `racing-lobby`, `racing-game`, dan `leaderboard`.
+- CI Deno sempat menemukan ketidakcocokan tipe join kelas pada Edge Function admin serta tipe client/query pada lobby. Keduanya diperbaiki; empat Edge Function kini lolos Deno check.
+- Ini hanya validasi source. Belum ada uji autentikasi langsung, reset PIN akun nyata, atau room 15 pemain. Migration dan Edge Function admin tetap belum diterapkan/deploy.
+
+
+### 23 Desember 2026 — desain race session
+Audit skema menunjukkan `racing_rooms.started_at` sudah tersedia, tetapi attempt belum terikat room. Disusun rancangan satu room sebagai satu event, satu kualifikasi gratis per pemain/room, grid dari skor server, countdown bersama, lima checkpoint, dan Broadcast per jawaban tervalidasi tanpa penulisan koordinat per frame. Rancangan ini menjadi dasar implementasi batch berikutnya; belum ada migration atau kode multiplayer session yang diterapkan. Lihat [RACE_SESSION_AND_QUALIFICATION_DESIGN_2026-12-23](RACE_SESSION_AND_QUALIFICATION_DESIGN_2026-12-23.md).
+
+## Batch 3C — lintasan untuk 15 peserta (23 Desember 2026)
+- [x] Lebar jalan dinaikkan dari 15 menjadi 20 unit (sekitar 33% lebih lebar) agar tiga jalur utama memiliki ruang samping lebih lega.
+- [x] Jarak pusat jalur diatur ulang dari 4,5 menjadi 5,5 unit; garis pembatas, rintangan, koin, gerbang soal, dan gerbang finish ikut diselaraskan dengan geometri baru.
+- [x] Starting grid untuk 15 peserta dirancang sebagai 5 baris × 3 kolom, bukan 15 jalur berdampingan. Ini mempertahankan tiga jalur kendali yang sudah dipakai solo game sekaligus memberi ruang antrean start yang realistis.
+- [ ] Validasi visual kamera, tikungan, tabrakan, dan formasi 15 kart dalam browser sebelum rilis.
+- [ ] Geometry track saat ini masih lurus; penambahan tikungan/variasi rute dilakukan setelah sistem progres/gate diperbarui agar obstacle dan lima soal tetap sinkron.
+- Referensi desain: SuperTuxKart menyarankan track tidak terlalu sempit dan menyebut track perlu tetap playable hingga 20 kart; Game Developer membahas lebar track dan peluang passing; Mario Kart 8 Director menjelaskan track perlu didesain ulang saat jumlah pemain, perilaku kart, dan kamera berubah. Lihat [TRACK_WIDTH_AND_GRID_RESEARCH_2026-12-23.md](TRACK_WIDTH_AND_GRID_RESEARCH_2026-12-23.md).
+
+
+## Integrasi gameplay — koreksi audit 23 Desember 2026
+- Lebar jalan dan tiga lane adalah perubahan geometri pada scene balap yang sudah ada; tidak dibuat engine atau sistem lane baru.
+- Room 15 anggota belum berarti 15 kart tampil. Scene balap saat ini masih menampilkan kart lokal + dua rival AI; grid 5×3 masih rancangan.
+- Attempt, kualifikasi, dan hasil race selanjutnya harus memakai `racing_attempts` yang sama. Tidak membuat tabel qualification/results paralel.
+- Room tetap memakai `racing_rooms` dan `racing_room_players`; countdown memakai `started_at` yang sudah tersedia.
+- Temuan integrasi dan batas implementasi: [INTEGRATION_AUDIT_2026-12-23.md](INTEGRATION_AUDIT_2026-12-23.md).
+- Rancangan sesi telah direvisi agar memperluas `racing-game` dan `racing_attempts`, bukan membuat jalur attempt kedua.
+
+
+## Status kualifikasi room — 23 Desember 2026
+- [x] Hubungkan portal Lounge ke halaman Grisan Circuit yang sama dengan konteks `roomId` dan kelas room.
+- [x] Tambahkan validasi server untuk anggota room, status waiting, kelas, dan satu kualifikasi per pemain-room melalui `racing_attempts` yang sama.
+- [x] Pertahankan latihan solo sebagai default; attempt lama tetap `practice`.
+- [ ] Tampilkan status kualifikasi pada daftar anggota dan jadikan syarat tombol siap.
+- [ ] Implementasikan host start, countdown bersama, grid 5×3, 14 kart remote, serta hasil race pada attempt yang sama.
+- [ ] Terapkan migration, deploy Edge Function/Vercel secara terkoordinasi, lalu uji dua akun dan 15 akun.
+- Detail: [ROOM_QUALIFICATION_IMPLEMENTATION_2026-12-23.md](ROOM_QUALIFICATION_IMPLEMENTATION_2026-12-23.md). Belum ada perubahan Production.
+
+
+## 23 Desember 2026 — kualifikasi room terhubung ke roster
+Lounge menampilkan status, skor, dan durasi kualifikasi dari ledger `racing_attempts`. Tombol siap dikunci sampai pemain menyelesaikan kualifikasi; validasi dilakukan kembali oleh `racing-lobby`. `racing-game` mengirim broadcast perubahan room setelah attempt selesai/gagal. RPC penyelesaian attempt mencatat durasi ke `elapsed_ms` dalam transaksi yang sama dengan hasil/poin. Belum ada starting grid atau race bersama. Belum deploy. Detail di `ROOM_QUALIFICATION_IMPLEMENTATION_2026-12-23.md`.
+
+Peringkat kualifikasi juga diturunkan dari hasil tersimpan dengan urutan benar terbanyak, waktu tercepat, lalu ID pemain untuk hasil seri. Roster menampilkan peringkat tersebut sebagai dasar penyusunan grid nanti; belum ada posisi kart atau balapan multiplayer yang aktif.
+
+
+## 23 Desember 2026 — keputusan mode starting grid dan penghematan realtime
+- Menambahkan keputusan desain tiga mode starting grid: kualifikasi room, hasil solo/practice terbaik, atau undian server.
+- Mode hasil solo menggunakan riwayat `racing_attempts` yang sudah selesai; peserta tanpa hasil valid memakai fallback undian server, bukan dipaksa mengulang kualifikasi.
+- Mengonfirmasi arsitektur room menggunakan private Realtime Broadcast untuk sinyal perubahan dan Edge Function untuk snapshot. Daftar room memiliki refresh manual; tidak ditambahkan polling berkala.
+- Refresh manual room akan menjadi fallback ketika Realtime putus. Tidak menulis posisi kart per frame ke PostgreSQL.
+- Belum mengimplementasikan mode grid, host start, countdown, atau kart remote; belum ada migration/deploy dan uji browser/multi-akun.
+- Lihat `ROOM_STARTING_GRID_AND_REALTIME_DECISIONS_2026-12-23.md`.
+
+
+## 23 Desember 2026 — audit ulang menyeluruh room dan multiplayer
+- Audit ulang source branch dan schema Supabase Production secara read-only agar mode grid opsional tidak menjadi tambalan di atas sistem kualifikasi wajib.
+- Temuan: Production masih 18 migration, capacity 8, belum memiliki room_id/attempt_type/grid_position/elapsed_ms; fungsi live racing-lobby v4 dan racing-game v10. `started_at` dan trigger Broadcast sudah ada.
+- Source room belum punya grid_mode/host start/countdown/official race/remote kart. Realtime roster sudah event-driven; tidak ada polling interval. Namun cleanupExpiredRooms masih dijalankan pada hampir semua aksi lobby dan perlu dipindah agar tidak menambah operasi tulis saat refresh.
+- Menetapkan satu kontrak untuk qualification, solo-best, random, fallback undian, host start atomik, countdown lokal dari timestamp server, satu ledger attempt, dan gerak kart Broadcast terbatas.
+- Tidak ada perubahan kode gameplay, migration, database, atau deployment dalam batch audit ini. Dokumen acuan: `ROOM_ARCHITECTURE_RECONCILIATION_2026-12-23.md`.
+
+
+## 23 Desember 2026 — implementasi terpadu room race
+- Menambahkan migration source untuk `grid_mode`, RPC perubahan mode/ready atomik, reward gating qualification, RPC fail+elapsed atomik, dan RPC start room atomik.
+- Menambahkan mode qualification, solo-best, random; solo-best memakai hasil practice terbaik sesuai kelas dan fallback undian server.
+- Memperluas `racing-lobby` untuk mode, roster, refresh, dan cleanup expired room hanya saat create.
+- Memperluas `racing-game` untuk start_room/activate_room, attempt race per anggota, countdown timestamp, status racing/finished, serta idempotensi reconnect.
+- Lounge memiliki pemilih mode, status hasil solo/fallback, refresh manual, ready sesuai mode, dan tombol start host.
+- Satu Three.js scene kini menerima kart remote melalui private Broadcast sekitar 4 Hz; tidak ada posisi per-frame di PostgreSQL.
+- Countdown terlihat di UI dan timer soal dimulai pada timestamp server bersama; durasi race dihitung dari timestamp tersebut.
+- Kart remote memakai geometri ringan agar satu scene dapat menampilkan hingga 14 kart lain; standings akhir room dibaca dari ledger attempt.
+- Supabase Functions CI #28 SUCCESS (Deno type-check). Mini Universe CI #443 SUCCESS (TypeScript check dan production build).
+- Tidak ada migration/deploy Production, deploy Vercel, perubahan main, atau klaim uji browser/multi-akun. Detail: [ROOM_MULTIPLAYER_IMPLEMENTATION_2026-12-23](ROOM_MULTIPLAYER_IMPLEMENTATION_2026-12-23.md).
+
+
+### 23 Desember 2026 — hardening transaksi room
+- Mengunci seluruh roster row pada atomic start untuk mencegah race condition antara perubahan ready/leave dan start.
+- Mengubah RPC leave agar attempt pemain yang keluar saat race menjadi failed dengan durasi resmi, menjaga riwayat dan standings; profil pemain yang keluar tetap diambil untuk hasil room.
+- Mengubah RPC pada migration terpadu ke `search_path = ''` dan schema-qualified relation.
+- Supabase Functions CI #29 SUCCESS. Mini Universe CI #447 SUCCESS (TypeScript check dan production build).
+- Tidak ada perubahan Production. Migration belum diuji karena belum tersedia development database; quotation Supabase branch US$0.01344/jam, belum dibuat menunggu persetujuan biaya.
+
+- Status verifikasi akhir batch: Supabase Functions CI #29 SUCCESS dan Mini Universe CI #447 SUCCESS (TypeScript + production build).
+- Catatan biaya pengujian: development branch Supabase dikutip US$0.01344/jam; belum dibuat dan tidak ada biaya yang berjalan.
+
+
+## 23 Desember 2026 — Pengujian lokal gratis
+- Menambahkan `.github/workflows/database-migrations.yml` dan `supabase/config.toml` untuk menjalankan Supabase lokal sementara pada GitHub Actions.
+- Migration CI #2 sukses: semua migration dari database kosong diterapkan, kemudian stack dihentikan/dibuang. [Run](https://github.com/heins14/grisan-universe/actions/runs/51255474510).
+- Mini Universe CI #451 sukses: TypeScript check dan production build. [Run](https://github.com/heins14/grisan-universe/actions/runs/51255474484).
+- Memperbaiki delimiter SQL `leave_racing_room` yang sebelumnya membuat migration tidak valid.
+- Tidak membuat Supabase Development Branch/project cloud kedua; tidak ada perubahan Production atau deployment.
+- Deno type-check Edge Functions sudah lulus pada Supabase Functions CI #29; browser E2E, uji dua akun/perangkat, dan uji kapasitas tetap belum dilakukan.
+
+## 23 Desember 2026 — sinkronisasi arsip dan review multiplayer
+- Meninjau ulang dokumen implementasi multiplayer, rekonsiliasi arsitektur, strategi testing, dan known issues terhadap hasil CI terbaru.
+- Memperbaiki catatan historis yang sebelumnya masih menyebut migration belum pernah diuji: seluruh migration sudah lulus instalasi bersih pada Supabase lokal ephemeral melalui GitHub Actions; Production tetap belum disentuh.
+- Memperjelas bahwa uji instalasi bersih tidak sama dengan uji upgrade dari schema Production, dan tidak menggantikan browser/two-account/15-player E2E.
+- Meninjau alur lounge → start room → route race: host memulai lewat Edge Function, perubahan status room memicu navigasi anggota, countdown memakai timestamp server, dan kart remote memakai Broadcast 4 Hz. Ini review source, bukan bukti uji runtime.
+- Tidak membuat Supabase Development Branch, tidak menjalankan deployment, dan tidak mengubah `main` atau database Production.
+- Langkah verifikasi berikutnya tetap uji browser dua akun pada backend Supabase lokal yang sama; jika autentikasi/realtime lokal belum dapat dijalankan stabil, dokumentasikan blocker sebelum mempertimbangkan layanan cloud.

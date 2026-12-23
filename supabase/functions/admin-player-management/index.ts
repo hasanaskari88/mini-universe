@@ -3,6 +3,7 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 const cors={"Access-Control-Allow-Origin":"*","Access-Control-Allow-Headers":"authorization, x-client-info, apikey, content-type","Access-Control-Allow-Methods":"POST, OPTIONS"};
 const reply=(body:Record<string,unknown>,status=200)=>new Response(JSON.stringify(body),{status,headers:{...cors,"Content-Type":"application/json"}});
 const makePassword=()=>String(crypto.getRandomValues(new Uint32Array(1))[0]%100000000).padStart(8,"0");
+const makeUniquePassword=(used:Set<string>)=>{let pin="";do{pin=makePassword()}while(used.has(pin));used.add(pin);return pin};
 const validCode=(v:unknown)=>typeof v==="string"&&/^[a-z0-9_]{3,20}$/.test(v.trim().toLowerCase());
 const validId=(v:unknown)=>typeof v==="string"&&/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(v);
 Deno.serve(async(req:Request)=>{
@@ -69,13 +70,17 @@ Deno.serve(async(req:Request)=>{
   if(!validId(classId))return reply({error:"Pilih kelas terlebih dahulu sebelum membuat akun."},400);
   const {data:room}=await admin.from("game_classes").select("id,name,school_name").eq("id",classId).maybeSingle();
   if(!room)return reply({error:"Kelas yang dipilih tidak ditemukan."},404);
-  const credentials:{username:string;displayName:string;password:string;className:string}[]=[],failed:{username:string;reason:string}[]=[],seen=new Set<string>();
+  const credentials:{username:string;displayName:string;password:string;className:string}[]=[],failed:{username:string;reason:string}[]=[],seen=new Set<string>(),usedPins=new Set<string>();
   for(const row of rows){
    const username=typeof row?.username==="string"?row.username.trim().toLowerCase():"",displayName=typeof row?.displayName==="string"?row.displayName.trim():"";
    if(!validCode(username)){failed.push({username:username||"(kosong)",reason:"Kode harus 3–20 karakter (huruf kecil, angka, garis bawah)."});continue}
    if(displayName.length<1||displayName.length>40){failed.push({username,reason:"Nama tampilan harus 1–40 karakter."});continue}
    if(seen.has(username)){failed.push({username,reason:"Kode muncul lebih dari sekali pada daftar ini."});continue}seen.add(username);
-   const password=makePassword();
+   const customPin=typeof row?.pin==="string"?row.pin.trim():"";
+   if(customPin&&!/^\d{6,8}$/.test(customPin)){failed.push({username,reason:"PIN khusus harus 6–8 angka."});continue}
+   if(customPin&&usedPins.has(customPin)){failed.push({username,reason:"PIN khusus sudah dipakai pada daftar ini."});continue}
+   if(customPin)usedPins.add(customPin);
+   const password=customPin?(usedPins.add(customPin),customPin):makeUniquePassword(usedPins);
    const {data:created,error:createError}=await admin.auth.admin.createUser({email:username+"@players.grisan.invalid",password,email_confirm:true,user_metadata:{player_code:username}});
    if(createError||!created.user){failed.push({username,reason:createError?.message?.includes("already")?"Kode pemain sudah digunakan.":"Akun tidak berhasil dibuat."});continue}
    const {error:insertError}=await admin.from("game_profiles").insert({id:created.user.id,username,display_name:displayName,role:"player",class_id:classId});
@@ -84,14 +89,58 @@ Deno.serve(async(req:Request)=>{
   }
   return reply({ok:credentials.length>0,message:credentials.length+" akun berhasil dibuat"+(failed.length?"; "+failed.length+" baris perlu diperiksa.":"."),credentials,failed});
  }
+ if(body.action==="reset-passwords"){
+  if(body.players!==undefined&&!Array.isArray(body.players))return reply({error:"Daftar pemain untuk reset tidak valid."},400);
+  const requested=Array.isArray(body.players)?body.players:null;
+  if(requested&&(!requested.length||requested.length>100))return reply({error:"Pilih 1–100 pemain untuk reset massal."},400);
+  const normalized=requested?.map((row)=>({
+   username:typeof row?.username==="string"?row.username.trim().toLowerCase():"",
+   pin:typeof row?.pin==="string"?row.pin.trim():"",
+  }))??null;
+  if(normalized&&normalized.some((row)=>!validCode(row.username)))return reply({error:"Setiap baris harus memiliki kode pemain yang valid."},400);
+  if(normalized&&new Set(normalized.map((row)=>row.username)).size!==normalized.length)return reply({error:"Kode pemain tidak boleh berulang."},400);
+  if(normalized&&normalized.some((row)=>row.pin&&!/^\d{6,8}$/.test(row.pin)))return reply({error:"PIN khusus harus 6–8 angka."},400);
+  const customPins=new Set((normalized??[]).map((row)=>row.pin).filter(Boolean));
+  if(normalized&&customPins.size!==normalized.filter((row)=>row.pin).length)return reply({error:"Setiap pemain harus memiliki PIN khusus yang berbeda."},400);
+  const {data:allPlayers,error:listError}=await admin.from("game_profiles").select("id,username,display_name,class_id").eq("role","player").order("username");
+  if(listError)return reply({error:"Daftar pemain belum dapat dimuat."},500);
+  const selected=normalized?new Set(normalized.map((row)=>row.username)):null;
+  const players=(allPlayers??[]).filter((player)=>!selected||selected.has(player.username));
+  if(normalized&&players.length!==normalized.length)return reply({error:"Ada kode pemain yang tidak ditemukan."},400);
+  if(!players.length)return reply({error:"Belum ada pemain untuk direset."},404);
+  const classIds=[...new Set(players.map((player)=>player.class_id).filter((id):id is string=>typeof id==="string"))];
+  const {data:classes,error:classListError}=classIds.length
+   ?await admin.from("game_classes").select("id,name").in("id",classIds)
+   :{data:[],error:null};
+  if(classListError)return reply({error:"Data kelas belum dapat dimuat untuk kartu PIN."},500);
+  const classNames=new Map((classes??[]).map((item)=>[item.id,item.name]));
+  const usedPins=new Set(customPins);
+  const credentials:{username:string;displayName:string;password:string;className:string}[]=[],failed:{username:string;reason:string}[]=[];
+  for(const player of players){
+   const row=normalized?.find((item)=>item.username===player.username);
+   const password=row?.pin||makeUniquePassword(usedPins);
+   const {error}=await admin.auth.admin.updateUserById(player.id,{password});
+   if(error){failed.push({username:player.username,reason:"PIN gagal diperbarui; coba ulangi peserta ini."});continue}
+   credentials.push({username:player.username,displayName:player.display_name,password,className:classNames.get(player.class_id??"")??"Belum ditentukan"});
+  }
+  return reply({ok:credentials.length>0,message:credentials.length+" PIN berhasil diperbarui"+(failed.length?"; "+failed.length+" peserta gagal.": "."),credentials,failed});
+ }
  if(body.action==="reset-password"){
   const username=typeof body.username==="string"?body.username.trim().toLowerCase():"";
   if(!validCode(username))return reply({error:"Kode pemain tidak sesuai."},400);
-  const {data:player,error:findError}=await admin.from("game_profiles").select("id,username,display_name,class:game_classes(name)").eq("username",username).eq("role","player").maybeSingle();
+  const {data:player,error:findError}=await admin.from("game_profiles").select("id,username,display_name,class_id").eq("username",username).eq("role","player").maybeSingle();
   if(findError||!player)return reply({error:"Pemain tidak ditemukan."},404);
-  const password=makePassword(),{error}=await admin.auth.admin.updateUserById(player.id,{password});
+  let className="Belum ditentukan";
+  if(player.class_id){
+   const {data:playerClass,error:classError}=await admin.from("game_classes").select("name").eq("id",player.class_id).maybeSingle();
+   if(classError)return reply({error:"Data kelas belum dapat dimuat untuk kartu PIN."},500);
+   className=playerClass?.name??className;
+  }
+  const customPin=typeof body.pin==="string"?body.pin.trim():"";
+  if(customPin&&!/^\d{6,8}$/.test(customPin))return reply({error:"PIN khusus harus 6–8 angka."},400);
+  const password=customPin||makePassword(),{error}=await admin.auth.admin.updateUserById(player.id,{password});
   if(error)return reply({error:"PIN belum berhasil diperbarui."},400);
-  return reply({ok:true,message:"PIN login diatur ulang. Kartu lama tidak berlaku; cetak kartu baru.",credentials:[{username:player.username,displayName:player.display_name,password,className:player.class?.name??"Belum ditentukan"}]});
+  return reply({ok:true,message:"PIN login diatur ulang. Kartu lama tidak berlaku; cetak kartu baru.",credentials:[{username:player.username,displayName:player.display_name,password,className}]});
  }
  return reply({error:"Aksi tidak dikenal."},400);
 });

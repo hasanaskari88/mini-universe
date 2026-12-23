@@ -22,6 +22,11 @@ export type Database = {
           created_at: string
           updated_at: string
           completed_at: string | null
+          question_started_at: string
+          room_id: string | null
+          attempt_type: string
+          grid_position: number | null
+          elapsed_ms: number | null
         }
         Insert: {
           id?: string
@@ -34,6 +39,11 @@ export type Database = {
           created_at?: string
           updated_at?: string
           completed_at?: string | null
+          question_started_at?: string
+          room_id?: string | null
+          attempt_type?: string
+          grid_position?: number | null
+          elapsed_ms?: number | null
         }
         Update: {
           id?: string
@@ -46,6 +56,11 @@ export type Database = {
           created_at?: string
           updated_at?: string
           completed_at?: string | null
+          question_started_at?: string
+          room_id?: string | null
+          attempt_type?: string
+          grid_position?: number | null
+          elapsed_ms?: number | null
         }
         Relationships: [
           {
@@ -53,6 +68,13 @@ export type Database = {
             columns: ["player_id"]
             isOneToOne: false
             referencedRelation: "game_profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "racing_attempts_room_id_fkey"
+            columns: ["room_id"]
+            isOneToOne: false
+            referencedRelation: "racing_rooms"
             referencedColumns: ["id"]
           }
         ]

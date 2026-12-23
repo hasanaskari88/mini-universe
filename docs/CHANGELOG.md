@@ -47,3 +47,37 @@
 - Mencatat temuan avatar voxel/outfit/tab/navigation, spacing gerbang-rintangan, nyawa, skor sesi vs poin ledger, dan HUD.
 - Tidak ada perubahan runtime atau gameplay pada pembaruan arsip ini.
 - Lihat [PRODUCT_AUDIT_2026-12-22](PRODUCT_AUDIT_2026-12-22.md).
+
+
+## 22 Desember 2026 — audit kode menyeluruh (tanpa perubahan runtime)
+- Audit diperluas ke repository, Edge Functions, migrations, CI, dan live Supabase.
+- Dicatat risiko default avatar_config, privilege game_profiles, migration timestamp drift, active racing attempts, avatar visual, obstacle spacing, nyawa, HUD, BOOST, skor, room refresh, dan admin.
+- Rencana batch 0–3 disusun sebelum implementasi. Tidak ada perubahan aplikasi/database pada tahap ini.
+- Detail: [Audit Terpadu](PRODUCT_AUDIT_2026-12-22.md) dan [Rekonsiliasi Migration](MIGRATION_RECONCILIATION_2026-12-22.md).
+
+## 22 Desember 2026 — Batch 1 Avatar Studio voxel (branch audit, belum rilis)
+- Builder 3D bersama diubah menjadi karakter voxel/kotak untuk editor dan Lounge.
+- Rambut runcing dihapus dari pilihan baru; data lama dirender sebagai rambut pendek.
+- Outfit kini membedakan detail badan dan lengan; bawahan serta sepatu dibangun utuh.
+- Editor dibagi menjadi tab Karakter, Pakaian, Aksesori; preview tetap terlihat.
+- Tombol Kembali ke Lounge ditambahkan pada Profil.
+- Thumbnail SVG lokal dipakai pada header, kartu room, dan roster; menghindari request DiceBear.
+- Tidak mengubah alur gameplay, room, database, atau dependency.
+- Belum build/typecheck/browser test dan belum Production deploy.
+
+## 22 Desember 2026 — verifikasi CI Batch 1
+- GitHub Actions #355 lulus untuk TypeScript check dan production build pada branch audit.
+- Branch audit tidak menghasilkan deployment Vercel (0 deployment terdaftar).
+- Belum ada rilis ke main/Production dan belum ada uji browser.
+
+## 22 Desember 2026 — Batch 2 Grisan Circuit stabilization
+- Lintasan dibuat lebih panjang dengan gate interval 250 dan obstacle recycle yang selaras.
+- Zona aman setelah gate ditingkatkan; cooldown hit menjadi 1,2 detik.
+- HUD memisahkan skor sesi dan poin akun; overlay soal dibuat lebih transparan.
+- Aturan tiga nyawa diperjelas.
+- question_started_at memperbaiki perhitungan BOOST; satu active attempt per pemain ditegakkan.
+- Delapan attempt lama ditutup sebagai failed tanpa menghapus histori.
+- Edge Function racing-game v10 aktif. Vercel belum dideploy; uji browser masih pending.
+
+## 22 Desember 2026 — status BOOST lebih jelas
+- Meter menunjukkan charge, durasi aktif, dan status terpakai. Nilai BOOST server tetap utuh untuk perhitungan reward.
