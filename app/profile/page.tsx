@@ -29,7 +29,7 @@ export default async function PlayerProfilePage({searchParams}:ProfilePageProps)
   <Link className="profile-return-lounge" href="/lounge">← Kembali ke Lounge</Link>
   <span className="eyebrow">PLAYER PROFILE</span><h1>Kenali Explorer-mu</h1><p className="auth-description">Bangun karakter khasmu. Pilih gaya, rambut, pakaian, warna, dan aksesori; semua pilihan bebas dipadukan.</p>
   {saved==="1"?<p className="profile-success" role="status">Profil berhasil diperbarui.</p>:null}{formError?<p className="auth-error" role="alert">Nama atau pilihan avatar belum sesuai. Coba periksa kembali.</p>:null}
-  <div className="player-record-summary"><div><span>Kelas</span><strong>{profile.class?.name??"Belum ditentukan"}</strong><small>{profile.class?.school_name??"Hubungi pengelola untuk penempatan kelas"}</small></div><div><span>Total poin</span><strong>{totalPoints.toLocaleString("id-ID")}</strong><small>poin terkumpul</small></div></div>
+  <div className="player-record-summary"><div><span>Kelas</span><strong>{profile.class?.name??"Belum ditentukan"}</strong><small>{profile.class?.school_name??"Hubungi pengelola untuk penempatan kelas"}</small></div><div><span>Total poin</span><strong>{pointHistoryError?"—":totalPoints.toLocaleString("id-ID")}</strong><small>poin terkumpul</small></div></div>
   <form className="auth-form profile-form" action={updatePlayerProfile}><label htmlFor="displayName">Nama tampilan</label><input id="displayName" name="displayName" type="text" minLength={1} maxLength={40} defaultValue={profile.display_name} required/>
    <input type="hidden" name="avatarKey" value={currentAvatar.key}/>
    <p className="profile-avatar-help">Ubah penampilan dan lihat hasil karakter 3D secara langsung. Simpan jika sudah cocok.</p>
