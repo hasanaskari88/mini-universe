@@ -7,7 +7,7 @@ Tanggal pembaruan: 24 Desember 2026.
 ## Belum selesai
 
 - [x] Mini Universe CI dan Supabase Functions CI batch terbaru sukses untuk attempt selesai saat reload, redirect ke Lounge, dan comparator ranking room/global.
-- [ ] Code Archive untuk dokumentasi final menunggu workflow terakhir selesai.
+- [x] Code Archive final dokumentasi sukses (run 51455538275).
 - [ ] Satu rilis terkoordinasi masih diperlukan karena Production masih menggunakan RPC start dan Edge Functions versi lama. Jangan deploy database/function/UI secara parsial.
 - [ ] E2E dua akun/perangkat: create/join, SIAP, countdown bersama, lima soal, BOOST, finish, hasil, leaderboard, leave, dan host transfer.
 - [ ] Reconnect dan regresi visual HP/desktop belum diuji di browser.
