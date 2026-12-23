@@ -79,3 +79,12 @@ Branch audit tetap menjadi tempat integrasi. `main`, Supabase Production, dan Ve
 - Tujuan test adalah menjalankan migration asli dan seluruh schema project, bukan mock schema atau backend tiruan.
 
 - Hasil run pertama #1: gagal pada validasi konfigurasi CLI karena opsi `inbucket` lama tidak didukung versi Supabase CLI terbaru; kegagalan terjadi sebelum stack/database dimulai dan belum menguji migration. Konfigurasi diperbaiki dengan memakai default SMTP lokal. Run kedua #2 sedang queued saat pembaruan ini; tunggu hasilnya sebelum menyatakan migration lulus.
+
+
+### Hasil CI final pembaruan ini — 23 Desember 2026
+- [x] Database Migration CI #2 SUCCESS pada commit `19a33287a7099fac7f50a51ceb266a05e7e00309`: start stack lokal, apply seluruh migration dari database kosong, stop/discard stack.
+- [x] Mini Universe CI #451 SUCCESS pada commit yang sama: TypeScript check dan production build.
+- Run database: https://github.com/heins14/grisan-universe/actions/runs/51255474510
+- Run build: https://github.com/heins14/grisan-universe/actions/runs/51255474484
+- Tidak ada Supabase cloud development project, secret Production, perubahan DB Production, atau deployment.
+- Dua akun/browser, Deno check dan kapasitas 15 pemain tetap pending; CI migration/build bukan pengganti tes tersebut.
