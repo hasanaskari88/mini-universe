@@ -5,7 +5,9 @@
 - [x] Start server memeriksa minimal dua anggota dan semua siap, lalu menetapkan grid acak dan countdown bersama.
 - [x] Sisa cabang poin khusus qualification di `racing-game` dihapus pada commit `1dca88b642ac0b3aab416f3e5556f9563ea29469`.
 - [x] Histori qualification lama tetap disimpan; migration hanya menutup attempt legacy yang masih aktif saat start room.
-- [ ] CI baru untuk commit scoring dan Code Archive sesudah perubahan tersebut perlu dikonfirmasi.
+- [ ] CI baru untuk commit scoring/leaderboard dan Code Archive setelah patch terbaru perlu dikonfirmasi.
+- [x] Leaderboard racing source difilter hanya ke attempt practice/race; attempt qualification lama tidak lagi ikut peringkat aktif.
+- [ ] Source `main` belum sama dengan Production: database live 26 migration dan RPC start masih memiliki qualification/solo-best; Edge Functions live racing-lobby v6, racing-game v12, leaderboard v8, admin-player-management v9. Perlu satu rilis terkoordinasi setelah validasi, bukan deploy parsial.
 - [ ] Audit jalur hasil/poin/leaderboard/riwayat dan leave/host transfer masih dikerjakan secara statis.
 - [ ] Browser E2E dua akun, reconnect, visual HP/desktop, dan kapasitas tetap menunggu perangkat. Ini bukan alasan menghentikan pekerjaan statis.
 - Tidak ada perubahan Production DB, Edge Function Production, atau deployment pada batch audit ini.
