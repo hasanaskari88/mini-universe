@@ -182,3 +182,5 @@ Detail: [Batch Lounge dan PIN 23 Desember 2026](LOBBY_AND_PIN_BATCH_2026-12-23.m
 - [ ] Host start, countdown bersama, dan satu official race attempt per pemain pada sesi room.
 - [ ] Render seluruh 15 kart dan validasi 2 akun lalu 15 akun.
 - Arsip: [ROOM_QUALIFICATION_IMPLEMENTATION_2026-12-23.md](ROOM_QUALIFICATION_IMPLEMENTATION_2026-12-23.md).
+
+- [x] Hitung peringkat kualifikasi deterministik (benar terbanyak, waktu tercepat, ID sebagai pemutus seri) dan tampilkan di roster. Ini dasar urutan grid; visual grid 5×3 tetap belum dibuat.
