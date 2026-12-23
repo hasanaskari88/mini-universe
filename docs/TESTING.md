@@ -59,6 +59,9 @@ Diperbarui: 23 Desember 2026.
 - [ ] Audio, HUD, WebGL fallback, kontrol sentuh, dan frame rate diuji pada perangkat nyata.
 
 ## Avatar dan Lounge
+- [ ] Uji dropdown roster/chat pada layar ponsel portrait dan landscape; pastikan tidak menutup portal atau tombol utama.
+- [ ] Uji tombol gerak sentuh: tap, tahan, geser keluar tombol, pointer cancel, dan perpindahan arah; pastikan avatar berhenti setelah sentuhan dilepas.
+- [ ] Regresi kontrol keyboard WASD/panah desktop setelah pointer control ditambahkan.
 - [ ] Simpan/muat ulang avatar; roster dua akun menampilkan avatar masing-masing.
 - [ ] Periksa aksesori, outfit, pose, gerak, kamera dan clipping.
 - [ ] Uji room list, refresh manual, chat, private channel, ready/unready, host transfer.
