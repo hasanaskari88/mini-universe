@@ -1,0 +1,33 @@
+# Implementasi Kualifikasi Room — 23 Desember 2026
+
+## Tujuan batch
+Menghubungkan portal Lounge ke halaman Grisan Circuit yang sama untuk menjalankan satu kali kualifikasi per pemain per room. Ini adalah tahap fondasi sesi bersama, bukan klaim bahwa balapan multiplayer sudah selesai.
+
+## Perubahan source pada branch audit
+- Migration `20261223023000_add_room_context_to_racing_attempts.sql` menambahkan `room_id`, `attempt_type`, `grid_position`, dan `elapsed_ms` ke `racing_attempts` yang sudah ada.
+- Riwayat lama tetap dipertahankan dan otomatis bertipe `practice`.
+- Unique partial index mencegah lebih dari satu attempt `qualification` atau `race` untuk pemain yang sama pada room yang sama. Attempt gagal tetap menghabiskan kesempatan kualifikasi satu kali.
+- Edge Function `racing-game` tetap menjadi satu-satunya endpoint start/answer/fail. Action `start` menerima `roomId` opsional, memvalidasi room masih menunggu, kelas cocok, dan pemain merupakan anggota room.
+- Tanpa `roomId`, perilaku latihan solo tetap seperti sebelumnya.
+- Portal dan tombol Lounge membawa `roomId` serta kelas room ke halaman `/racing`; tidak dibuat halaman atau engine kedua.
+- Halaman balap menampilkan mode kualifikasi dan kembali ke Lounge setelah hasil/attempt gagal.
+
+## Batas yang belum boleh dianggap selesai
+- Tombol siap masih hanya status lobby; belum memulai race bersama.
+- Kualifikasi belum dipakai untuk menyusun starting grid.
+- Belum ada host start, countdown bersama, status room `starting/racing/finished`, remote kart, atau hasil race bersama.
+- Scene masih memvisualisasikan kart lokal dan dua rival AI; belum menampilkan 14 peserta room.
+- Migration kapasitas 15 yang sudah ada di source belum diterapkan ke database aktif.
+- Migration kualifikasi baru dan Edge Function source belum diterapkan/deploy ke Supabase.
+- Belum ada deploy Vercel, browser test, dua akun, atau uji 15 akun.
+
+## Validasi wajib sebelum rilis
+1. Jalankan CI TypeScript + Next build dan Deno checks.
+2. Uji solo: start, lima soal, BOOST, finish, poin, retry.
+3. Uji room: anggota valid, non-anggota ditolak, room expired/closed ditolak, kelas mismatch ditolak.
+4. Uji satu kualifikasi sukses dan satu kualifikasi gagal; keduanya harus menolak percobaan kedua.
+5. Uji dua akun sebelum memperluas ke 15 akun.
+6. Baru setelah seluruh sesi room, grid, dan remote karts selesai, jalankan migration dan deploy terkoordinasi.
+
+## Prinsip yang dipertahankan
+Satu `racing_attempts`, satu `racing-game`, satu scene balap, room lama tetap sumber membership, dan `racing_rooms.started_at` tetap disiapkan sebagai satu-satunya timestamp countdown. Tidak ada koordinat kart per frame yang ditulis ke database.
