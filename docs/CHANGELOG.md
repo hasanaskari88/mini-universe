@@ -244,3 +244,10 @@
 - Database Migration CI #15 sebelumnya SUCCESS untuk clean reset seluruh migration pada source main.
 - Browser E2E dua akun/perangkat belum dilakukan. Status ini tetap menunggu perangkat; tidak menghentikan audit source dan arsip.
 - Tidak ada perubahan Production DB, deploy Edge Function Production, Vercel Production, maupun Preview deployment.
+
+
+## 24 Desember 2026 — hardening attempt qualification yatim
+- Start room kini menutup attempt qualification lama yang masih active milik anggota, termasuk baris yang room_id-nya sudah NULL setelah room expired dihapus.
+- Attempt practice aktif tetap tidak disentuh; seluruh histori tetap dipertahankan.
+- Commit migration: edba3762498b950d7726d8191eab876034512d49.
+- Menunggu clean migration CI; tidak ada perubahan Production.
