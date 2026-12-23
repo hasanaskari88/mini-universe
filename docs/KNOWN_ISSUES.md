@@ -317,3 +317,11 @@ Isu yang benar-benar masih terbuka:
 - [x] Posisi obstacle diubah agar tidak berdekatan dengan gate.
 - [ ] Uji visual browser/HP belum dilakukan.
 - [ ] E2E multiplayer dua akun sampai finish tetap terbuka.
+
+
+## Penyederhanaan dan integrasi yang belum selesai — 23 Desember 2026
+- [ ] Game HTML saat ini berjalan mandiri dan belum mengirim skor ke riwayat pemain.
+- [ ] Belum dipilih game HTML yang paling ringan untuk adaptasi multiplayer melalui room/lounge yang sudah ada.
+- [ ] Login CBT dan Grisan masih memakai dua sistem Auth berbeda; SSO belum tersedia/teruji. Jangan menyebut login satu kali sudah aktif.
+- [ ] Endpoint sinkronisasi bank soal rekanan belum aktif. Pekerjaan ini ditunda sampai alur utama game dan hasil akhir sederhana stabil.
+- [ ] Uji visual/play-through game HTML desktop dan HP masih diperlukan.
