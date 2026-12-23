@@ -12,6 +12,11 @@ Gunakan tabel yang sudah ada:
 
 Jangan membuat `racing_room_qualifications` atau `racing_room_results` sebagai tabel baru. Hasil kualifikasi dan race diturunkan dari `racing_attempts` yang sudah ada. Leaderboard dan riwayat tetap membaca sumber data yang sama.
 
+## Titik integrasi UI yang sudah diaudit
+- Tombol dari Lounge saat ini mengarah ke `/racing` tanpa room ID.
+- Halaman `/racing` memanggil action `start` tanpa konteks room; ini memang masih mode solo.
+- Batch multiplayer harus menambahkan konteks room secara eksplisit tanpa mengubah perilaku default solo. Jangan membuat halaman atau tombol race kedua yang terpisah.
+
 ## Batasan untuk mencegah bentrok
 1. Attempt lama tanpa `room_id` diperlakukan sebagai `practice`; histori yang ada tidak diubah.
 2. Solo practice tetap memakai action `start/answer/fail` yang sekarang. Parameter room hanya opsional dan divalidasi di server.
