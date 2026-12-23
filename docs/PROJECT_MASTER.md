@@ -1,3 +1,12 @@
+# STATUS TERKINI — 23 Desember 2026 (fondasi pengelola, klasemen Lounge, katalog game)
+
+## Pengelola dan data Universe
+- Panel peserta/kartu PIN tetap tersedia; route baru /admin/activity menampilkan rekap peserta, kelas/sekolah, poin, aktivitas, dan riwayat Grisan Circuit.
+- Edge Function admin-player-management v7 ACTIVE, JWT tetap wajib; action activity-summary dibatasi role admin.
+- Dashboard admin source: commit e41bfba56d69fc5a79dd970e4959b17eaacc7bc6; Main CI #486 SUCCESS; Vercel Production dpl_GCUyD9cvHThkien7sm1g9gZcnmPw READY.
+- Source lanjutan pada main menambah klasemen Universe/sekolah/kelas di Lounge serta registry game HTML. Main CI #491 sedang berjalan saat status ini dicatat; source setelah commit e41bfba belum masuk Production.
+- Audit tujuan, keputusan integrasi soal CBT, dan roadmap: [ADMIN_FOUNDATION_AND_UNIVERSE_ROADMAP_2026-12-23](ADMIN_FOUNDATION_AND_UNIVERSE_ROADMAP_2026-12-23.md).
+
 # STATUS TERKINI — 23 Desember 2026 (HUD dan kontrol sentuh Grisan Circuit diperbaiki)
 
 ## Hub Game HTML mandiri — 23 Desember 2026
