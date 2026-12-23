@@ -211,9 +211,11 @@ begin
     question_data := p_questions -> member.player_id::text;
     if question_data is null
       or jsonb_typeof(question_data) <> 'object'
-      or question_data ->> 'grade' <> target_room.grade::text
-      or jsonb_typeof(question_data -> 'choices') <> 'array'
-      or question_data ->> 'answer' is null then
+      or coalesce(question_data ->> 'grade', '') <> target_room.grade::text
+      or jsonb_typeof(question_data -> 'choices') is distinct from 'array'
+      or question_data ->> 'prompt' is null
+      or question_data ->> 'answer' is null
+      or question_data ->> 'hint' is null then
       raise exception 'missing_or_invalid_race_question';
     end if;
   end loop;
