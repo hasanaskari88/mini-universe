@@ -10,7 +10,7 @@ Diperbarui: 23 Desember 2026.
 - [x] Database Migration CI run #2, commit `19a33287a7099fac7f50a51ceb266a05e7e00309`: stack lokal berhasil dimulai, semua migration berhasil diterapkan dari database kosong, dan stack dihentikan/dibuang. [Run](https://github.com/heins14/grisan-universe/actions/runs/51255474510).
 - [x] Mini Universe CI run #451, commit sama: TypeScript check dan production build SUCCESS. [Run](https://github.com/heins14/grisan-universe/actions/runs/51255474484).
 - [x] Kesalahan delimiter PL/pgSQL `leave_racing_room` diperbaiki sebelum migration CI sukses.
-- [ ] Deno check terpisah untuk seluruh Edge Functions.
+- [x] Supabase Functions CI #29: Deno type-check seluruh Edge Functions berhasil setelah perubahan server room. Catatan: ini pemeriksaan tipe, bukan uji runtime Edge Function.
 - [ ] Browser E2E dan dua akun nyata belum dijalankan.
 - [ ] Uji 15 pemain dan pengukuran Realtime belum dijalankan.
 - Catatan: migration CI memvalidasi instalasi bersih, bukan upgrade otomatis dari schema Production. Tidak ada perubahan Production.
