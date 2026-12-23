@@ -41,6 +41,46 @@ Deno.serve(async(req:Request)=>{
   const cutoff=Date.now()-7*24*60*60*1000,active=players.filter(p=>p.last_active&&new Date(p.last_active).getTime()>=cutoff).length;
   return reply({stats:{players:players.length,classes:(classes??[]).length,attempts:(attempts??[]).length,completedAttempts:(attempts??[]).filter(a=>a.status==="completed").length,activePlayers7d:active},players,classStandings:[...classTotals.values()].sort((a,b)=>b.points-a.points),schoolStandings:[...schoolTotals.values()].sort((a,b)=>b.points-a.points),recentAttempts:latest});
  }
+
+ if(body.action==="question-list"){
+  const [{data:packages,error:packageError},{data:questionRows,error:questionError},{data:runs,error:runError}]=await Promise.all([
+   admin.from("universe_question_packages").select("id,source_package_id,title,subtest,activity_type,target_mode,show_results,source_published_at,content_hash,is_active,synced_at").eq("source_key","tka-platform").order("title"),
+   admin.from("universe_questions").select("package_id").eq("is_active",true).range(0,4999),
+   admin.from("universe_question_sync_runs").select("id,status,package_count,question_count,content_hash,message,started_at,finished_at").eq("source_key","tka-platform").order("finished_at",{ascending:false}).limit(5)
+  ]);
+  if(packageError||questionError||runError)return reply({error:"Data bank soal belum dapat dimuat."},500);
+  const counts=new Map<string,number>();for(const row of questionRows??[])counts.set(row.package_id,(counts.get(row.package_id)??0)+1);
+  return reply({packages:(packages??[]).map(p=>({...p,question_count:counts.get(p.id)??0})),runs:runs??[],configured:Boolean(Deno.env.get("TKA_QUESTION_SYNC_URL")&&Deno.env.get("TKA_QUESTION_SYNC_TOKEN"))});
+ }
+ if(body.action==="question-sync"){
+  const syncUrl=Deno.env.get("TKA_QUESTION_SYNC_URL")?.trim()??"",syncToken=Deno.env.get("TKA_QUESTION_SYNC_TOKEN")??"";
+  if(!syncUrl||!syncToken)return reply({error:"Integrasi CBT belum dikonfigurasi. Secret sumber soal belum tersedia di server."},503);
+  let endpoint:URL;try{endpoint=new URL(syncUrl)}catch{return reply({error:"Alamat integrasi soal tidak valid."},500)}
+  if(endpoint.protocol!=="https:"||endpoint.pathname!=="/api/integrations/grisan/questions")return reply({error:"Alamat integrasi harus HTTPS dan memakai endpoint resmi Grisan."},500);
+  let snapshot:Record<string,unknown>;
+  try{
+   const response=await fetch(endpoint,{method:"GET",headers:{Authorization:"Bearer "+syncToken,Accept:"application/json"},cache:"no-store",signal:AbortSignal.timeout(30000)});
+   snapshot=await response.json() as Record<string,unknown>;
+   if(!response.ok)throw new Error("Sumber soal menolak sinkronisasi.");
+  }catch(error){
+   await admin.from("universe_question_sync_runs").insert({source_key:"tka-platform",status:"failed",message:"Sumber soal tidak dapat dihubungi atau menolak permintaan."});
+   return reply({error:error instanceof Error?error.message:"Sumber soal gagal dihubungi."},502);
+  }
+  const packages=Array.isArray(snapshot.packages)?snapshot.packages as Record<string,unknown>[]:[];
+  const totalQuestions=packages.reduce((sum,p)=>sum+(Array.isArray(p.questions)?p.questions.length:0),0);
+  if(!packages.length||packages.length>100||totalQuestions<1||totalQuestions>5000||packages.some(p=>typeof p.id!=="string"||typeof p.title!=="string"||!Array.isArray(p.questions)||p.questions.length===0)){
+   await admin.from("universe_question_sync_runs").insert({source_key:"tka-platform",status:"failed",package_count:packages.length,question_count:totalQuestions,message:"Snapshot sumber tidak sesuai format atau batas sinkronisasi."});
+   return reply({error:"Snapshot soal kosong, tidak lengkap, atau melebihi batas aman."},422);
+  }
+  const digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(JSON.stringify(packages)));
+  const contentHash=Array.from(new Uint8Array(digest)).map(byte=>byte.toString(16).padStart(2,"0")).join("");
+  const {data:syncResult,error:syncError}=await admin.rpc("sync_universe_question_snapshot",{p_packages:packages,p_content_hash:contentHash});
+  if(syncError){
+   await admin.from("universe_question_sync_runs").insert({source_key:"tka-platform",status:"failed",package_count:packages.length,question_count:totalQuestions,content_hash:contentHash,message:"Database menolak snapshot soal; data lama dipertahankan."});
+   return reply({error:"Snapshot gagal disimpan. Data bank soal sebelumnya tetap dipertahankan."},500);
+  }
+  return reply({ok:true,sync:syncResult,message:"Bank soal berhasil disinkronkan ke cache privat Grisan."});
+ }
  if(body.action==="list"){
   const [{data:players,error},{data:events}]=await Promise.all([
    admin.from("game_profiles").select("id,username,display_name,avatar_key,created_at,class_id,class:game_classes(name,school_name)").eq("role","player").order("created_at",{ascending:false}),
