@@ -305,3 +305,14 @@ Rincian dan keputusan keamanan: [ADMIN_FOUNDATION_AND_UNIVERSE_ROADMAP_2026-12-2
 - [ ] Merge/deploy endpoint rekanan setelah build dan schema diverifikasi.
 - [ ] Set TKA_QUESTION_SYNC_URL dan TKA_QUESTION_SYNC_TOKEN sebagai secret server.
 - [ ] Uji sync read-only, cek jumlah paket/soal, checksum, serta kunci tetap privat.
+
+
+## Update setelah implementasi per-game question settings — 23 Desember 2026
+- [x] Tabel assignment paket soal per game, RLS aktif dan hanya service_role.
+- [x] Halaman /admin/questions dapat menyimpan pilihan paket untuk Grisan Circuit dan game pada registry.
+- [x] Migration CI #13 SUCCESS dan migration Production diterapkan.
+- [x] Edge Function admin-player-management v9 dan leaderboard v8 ACTIVE.
+- [x] Main CI #506 SUCCESS, Code Archive #98 SUCCESS, Vercel Production READY.
+- [ ] Merge/deploy endpoint read-only TKA dan konfigurasi secret.
+- [ ] Sinkronisasi paket pertama dan verifikasi checksum serta private answer keys.
+- [ ] Adapter runtime untuk membaca assignment, menyajikan soal, memvalidasi jawaban di server, dan mencatat hasil.
