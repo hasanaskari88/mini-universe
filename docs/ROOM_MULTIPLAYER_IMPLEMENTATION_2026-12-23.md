@@ -39,7 +39,7 @@ Migration belum diterapkan ke database mana pun. SQL perlu direview dan diuji pa
 - Posisi kart dikirim melalui private Supabase Realtime Broadcast, target 4 pesan/detik/pemain; data gerak tidak ditulis ke PostgreSQL. Kart remote yang tidak mengirim pembaruan dihapus dari tampilan setelah 3 detik.
 
 ## Verifikasi
-- Supabase Functions CI #28 SUCCESS pada commit `da2c631`: Deno type-check untuk seluruh Edge Functions.
+- Supabase Functions CI #28 SUCCESS pada commit `3b467de8a0c129b36fae1a7de7ead23adc9bbf18`: Deno type-check untuk seluruh Edge Functions.
 - Mini Universe CI #443 SUCCESS (TypeScript check dan production build).
 - Belum ada uji browser, dua akun/perangkat, uji room 15 peserta, pengukuran Realtime, atau uji reconnect langsung.
 - Tidak ada migration Production, deploy Edge Function Production, deploy Vercel, atau perubahan `main`.
