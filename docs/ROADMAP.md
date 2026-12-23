@@ -341,4 +341,4 @@ Fokus berikutnya disusun ulang agar tidak menambah kompleksitas backend:
 - [ ] Ukur event, request snapshot, latency, serta error setelah perbaikan.
 - [ ] Jangan deploy Production sampai auth dan coalescing diuji; dokumentasi-only commit tidak memicu Vercel deploy.
 
-Detail: [LOUNGE_WAITING_ROOM_SYNC_AUDIT_2026-12-23.md](LOUNGE_WAITING_ROOM_SYNC_AUDIT_2026-12-23.md).
+Detail: [LOUNGE_WAITING_ROOM_SYNC_AUDIT_2026-12-23.md](LOUNGE_WAITING_ROOM_SYNC_AUDIT_2026-12-23.md). Rekap utama dan peta sistem: [PROJECT_MASTER.md](PROJECT_MASTER.md); keputusan, testing, dan riwayat: [DECISIONS.md](DECISIONS.md), [TESTING.md](TESTING.md), [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md).
