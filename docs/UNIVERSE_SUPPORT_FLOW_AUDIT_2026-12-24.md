@@ -2,7 +2,7 @@
 
 Tanggal: 24 Desember 2026  
 Branch: `main`  
-Status: audit source selesai; belum ada perubahan runtime pada batch ini.
+Status: audit source selesai; temuan paginasi profil/kelas sudah diperbaiki dan lolos CI. Integrasi paket soal dan hasil HTML tetap menjadi pekerjaan lanjutan.
 
 ## Tujuan dan batas
 
@@ -18,9 +18,9 @@ Hub Game HTML tetap menjadi ruang permainan tambahan. Audit tidak mengubah game,
 |---|---|---|
 | Gerbang admin | Halaman admin memeriksa sesi dan role admin; Edge Function admin-player-management memvalidasi JWT dan role lagi | Pemeriksaan akses berlapis sudah ada pada jalur yang diperiksa |
 | Kelola pemain | Bulk-create hingga 100 akun, edit nama, penempatan kelas, reset PIN satuan/massal, dan cetak kartu login tersedia | Belum ada tindakan non-destruktif untuk menonaktifkan akun; jangan menghapus profil karena riwayat dan ledger harus tetap utuh |
-| Rekap aktivitas | Profil/kelas, attempt, dan ledger dihitung di server; attempt dan ledger sudah dipaginasi | Query profil dan kelas masih satu halaman pada activity-summary; berpotensi terpotong saat melewati batas respons |
-| Daftar peserta dan reset PIN massal | Ledger poin sudah dipaginasi | Query daftar profil pada action list dan reset-passwords belum dipaginasi |
-| Leaderboard | Ledger poin dan riwayat attempt dibaca bertahap; peringkat global/sekolah/kelas tersedia | Query profil dan kelas dibatasi satu halaman 1.000 baris; belum menjadi masalah pada skala awal, tetapi membatasi pertumbuhan Universe |
+| Rekap aktivitas | Profil/kelas, attempt, dan ledger dihitung di server dan dibaca bertahap | Paginasi profil/kelas sudah diseragamkan pada batch ini |
+| Daftar peserta dan reset PIN massal | Profil dan ledger poin dibaca bertahap | Paginasi sudah diseragamkan pada batch ini |
+| Leaderboard | Profil, kelas, ledger poin, dan riwayat attempt dibaca bertahap | Batas satu halaman 1.000 profil/kelas sudah dihilangkan |
 | Bank soal | Sinkronisasi CBT read-only menyimpan cache privat; admin dapat memasangkan paket ke ID game | Assignment saat ini hanya disimpan/ditampilkan oleh panel. Racing runtime masih membuat soal melalui generator lokal server; game HTML memakai QUIZ_DATA statis. Belum ada runtime yang membaca assignment |
 | Hub Game | Katalog terpusat mengarahkan ke dua HTML statis di `public/games/` | Game berjalan mandiri dan membutuhkan CDN eksternal untuk sebagian aset/library |
 | Hasil game HTML | Layar hasil dan skor dihitung di browser | Tidak ada submit hasil ke server, profil, ledger, riwayat, atau leaderboard. Nilai browser tidak boleh langsung diberi poin tanpa validasi |
@@ -40,7 +40,7 @@ Temuan statis pada source:
 
 Dampak sekarang kemungkinan rendah untuk skala awal satu sekolah dan 20–100 pemain. Namun, akar masalahnya sama: data profil/kelas belum mengikuti pola paginasi yang sudah diterapkan untuk ledger dan attempt.
 
-**Perbaikan yang disarankan:** satu batch konsistensi paginasi pada semua query daftar profil/kelas di dua Edge Function tersebut. Gunakan urutan stabil dengan ID sebagai tie-break agar halaman tidak tumpang tindih. Tidak perlu migration atau tabel baru.
+**Perbaikan dilakukan:** helper paginasi bersama diterapkan pada activity-summary, daftar pemain, daftar kelas, reset PIN massal, dan leaderboard. Setiap query memakai urutan stabil dengan ID sebagai tie-break. Tidak ada migration atau tabel baru. Commit final: `39a86c9a3116b560a1caf4af3e6f67f10ef2ac7c` (admin) dan `e2c3ed72749c28e3c83f507110afa8414de9fc79` (leaderboard).
 
 ### B. Konfigurasi paket soal belum menjadi sumber runtime
 
@@ -66,7 +66,7 @@ Panel saat ini menyediakan tambah, edit nama, pindah kelas, dan reset PIN. Tidak
 
 ## Urutan kerja paling sederhana
 
-1. **Batch teknis kecil:** samakan paginasi profil/kelas pada admin activity, daftar pemain, reset massal, dan leaderboard. Tidak perlu mengubah tampilan atau skema.
+1. **Batch teknis kecil — selesai:** paginasi profil/kelas pada admin activity, daftar peserta, daftar kelas, reset PIN massal, dan leaderboard sudah diseragamkan; tidak mengubah tampilan atau skema.
 2. **Batch integrasi belajar:** hubungkan assignment paket soal ke runtime server untuk Grisan Circuit terlebih dahulu; pertahankan generator sebagai fallback yang jelas sampai sinkronisasi benar-benar aktif.
 3. **Batch game HTML:** setelah kontrak sesi/validator tersedia, kirim satu ringkasan hasil saat permainan selesai. Jangan mengirim frame, posisi, gerakan, atau timer terus-menerus.
 4. **Verifikasi lapangan:** uji dua akun/perangkat, hasil dan leaderboard, kemudian HP/desktop dan beban sesuai kapasitas yang ditargetkan.
@@ -76,10 +76,10 @@ Urutan ini menjaga alur awal dan mencegah pekerjaan visual atau integrasi skor y
 ## Validasi dan batas klaim
 
 - Audit ini bersifat statis terhadap source `main`; bukan bukti interaksi browser.
-- Batch ledger sebelumnya telah memiliki Mini Universe CI `51461359260` SUCCESS dan Supabase Functions CI `51461353094` SUCCESS.
-- Code Archive `51461594157` tercatat SUCCESS untuk arsip pada batch ledger.
-- Temuan baru pada dokumen ini belum merupakan perbaikan kode dan belum memiliki CI khusus.
-- Tidak ada migration, perubahan Production DB, Edge Function deploy, Vercel Production deploy, atau Preview deploy pada audit ini.
+- Mini Universe CI run `51462469809` SUCCESS (TypeScript check + production build).
+- Supabase Functions CI run `51462469871` SUCCESS (Deno check seluruh Edge Functions, termasuk admin-player-management dan leaderboard).
+- Code Archive run `51462469892` SUCCESS; artifact `grisan-universe-code-archive-e2c3ed72749c28e3c83f507110afa8414de9fc79` tersedia (ID `17716734281`).
+- Tidak ada perubahan migration/schema, Production DB, Edge Function deploy, Vercel Production deploy, atau Preview deploy pada batch ini.
 - E2E dua akun/perangkat, reconnect, visual HP/desktop, dan beban 20–100 pemain tetap pending.
 
 ## Dokumen terkait
