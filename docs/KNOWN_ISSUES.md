@@ -307,3 +307,13 @@ Isu yang benar-benar masih terbuka:
 - [ ] Belum ada browser E2E atau uji dua akun/perangkat; multiplayer belum boleh dinyatakan tervalidasi end-to-end.
 - [ ] Belum mengukur kapasitas Realtime 15 pemain.
 - [ ] Migration belum diterapkan ke Supabase Production; uji upgrade terhadap snapshot/schema Production masih terbuka.
+
+
+## HUD, touch steering, dan obstacle — 23 Desember 2026
+- [x] Ditemukan penyebab HUD sulit dibaca: kartu `.race-stat` putih dengan teks putih pada mode game.
+- [x] Panel HUD diperbarui dengan kontras tinggi dan gaya menyatu dengan lintasan.
+- [x] Tap sisi kiri/kanan lintasan dan swipe horizontal sama-sama mendukung steering.
+- [x] Tombol arah di layar dihilangkan; tombol jeda dipertahankan.
+- [x] Posisi obstacle diubah agar tidak berdekatan dengan gate.
+- [ ] Uji visual browser/HP belum dilakukan.
+- [ ] E2E multiplayer dua akun sampai finish tetap terbuka.
