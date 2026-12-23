@@ -43,3 +43,9 @@ Menghubungkan portal Lounge ke halaman Grisan Circuit yang sama untuk menjalanka
 
 ## Prinsip yang dipertahankan
 Satu `racing_attempts`, satu `racing-game`, satu scene balap, room lama tetap sumber membership, dan `racing_rooms.started_at` tetap disiapkan sebagai satu-satunya timestamp countdown. Tidak ada koordinat kart per frame yang ditulis ke database.
+
+
+## Keputusan lanjutan sebelum kode final — 23 Desember 2026
+Mode kualifikasi saat ini tidak lagi dianggap satu-satunya pilihan final. Host akan dapat memilih kualifikasi khusus, hasil solo/practice terbaik yang sudah tersimpan, atau starting grid acak. Dalam mode hasil solo, peserta tanpa hasil sah mendapat fallback undian server. Kelayakan siap harus mengikuti mode yang dipilih, bukan selalu mewajibkan qualification attempt.
+
+Untuk pembaruan room, gunakan private Realtime Broadcast sebagai sinyal dan Edge Function sebagai sumber snapshot; tambahkan refresh manual di room sebagai fallback ketika kanal terputus. Jangan menambahkan polling berkala/agresif. Belum perlu layanan realtime terpisah. Detail kontrak dan urutan implementasi dicatat di [ROOM_STARTING_GRID_AND_REALTIME_DECISIONS_2026-12-23.md](ROOM_STARTING_GRID_AND_REALTIME_DECISIONS_2026-12-23.md).
