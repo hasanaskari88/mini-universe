@@ -20,7 +20,7 @@ Repository: `heins14/grisan-universe`. Main baseline yang dijaga tetap `a883cd6b
 - Hasil akhir room/leaderboard bersama dan pemulihan penuh posisi lintasan saat reconnect masih perlu diselesaikan.
 
 ### Fokus berikutnya
-1. Tunggu Mini Universe CI #424 dan perbaiki jika gagal.
+1. Mini Universe CI #424 SUCCESS; lanjut review SQL migration pada database non-production.
 2. Review SQL migration dan uji pada database non-production.
 3. Uji solo regression dan dua akun untuk ketiga mode, countdown, reconnect, answer/fail, dan active practice conflict.
 4. Selesaikan UI hasil akhir room; kemudian uji 15 peserta dan ukur Realtime.
