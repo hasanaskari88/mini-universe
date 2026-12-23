@@ -70,3 +70,10 @@ Branch audit tetap menjadi tempat integrasi. `main`, Supabase Production, dan Ve
 - Validasi schema/RPC dijalankan pada PostgreSQL ephemeral di GitHub Actions; setelah selesai, container dibuang.
 - Uji UI dan dua akun memakai browser/dev server lokal dengan backend test lokal/ephemeral; tidak mengubah data Production.
 - Hanya pengujian kapasitas/latensi yang benar-benar membutuhkan layanan realtime remote yang boleh dipertimbangkan kemudian, dan tidak dibuat sebelum ada bukti kebutuhan serta persetujuan biaya.
+
+### Pembaruan implementasi pengujian gratis — 23 Desember 2026
+- Ditambahkan `supabase/config.toml` untuk menjalankan stack lokal terisolasi.
+- Ditambahkan `.github/workflows/database-migrations.yml`: GitHub Actions menjalankan stack Supabase lokal sementara, menerapkan seluruh migration dari database kosong (`supabase db reset --local`), lalu menghentikan dan membuang stack.
+- Repository bersifat public; job berjalan pada runner GitHub Actions, bukan membuat instance cloud Supabase. Tidak ada secret Production, tidak ada koneksi ke DB Production, dan tidak ada deploy.
+- Run pertama: [Database Migration CI #1](https://github.com/heins14/grisan-universe/actions/runs/51255402529) — status saat pencatatan: queued. Belum boleh disebut lulus sampai job selesai.
+- Tujuan test adalah menjalankan migration asli dan seluruh schema project, bukan mock schema atau backend tiruan.
