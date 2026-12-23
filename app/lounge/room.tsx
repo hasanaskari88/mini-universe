@@ -8,9 +8,9 @@ import AvatarThumbnail from "../components/avatar-thumbnail";
 import LoungeLeaderboard from "./leaderboard";
 
 type RoomPlayer = { display_name: string; avatar_key: string; avatar_config?: import("../components/three-world-scene").AvatarConfig };
-type LobbyPlayer = { playerId: string; displayName: string; avatarKey: string; avatarConfig?: import("../components/three-world-scene").AvatarConfig; isReady: boolean; isHost: boolean; qualificationStatus: "not_started" | "in_progress" | "failed" | "qualified"; qualificationRank: number | null; qualificationCorrect: number | null; qualificationBoost: number | null; qualificationElapsedMs: number | null; soloBestStatus: "available" | "random_fallback"; soloBestCorrect: number | null; soloBestBoost: number | null };
+type LobbyPlayer = { playerId: string; displayName: string; avatarKey: string; avatarConfig?: import("../components/three-world-scene").AvatarConfig; isReady: boolean; isHost: boolean };
 type RaceResult = { playerId: string; displayName: string; gridPosition: number | null; status: string; rank: number | null; correctCount: number; boost: number; elapsedMs: number | null };
-type LobbyRoom = { id: string; roomCode: string; hostPlayerId: string; grade: number; maxPlayers: number; status: string; gridMode: "qualification" | "solo_best" | "random"; startedAt: string | null; createdAt: string; expiresAt: string; players: LobbyPlayer[]; raceResults: RaceResult[] };
+type LobbyRoom = { id: string; roomCode: string; hostPlayerId: string; grade: number; maxPlayers: number; status: string; startedAt: string | null; createdAt: string; expiresAt: string; players: LobbyPlayer[]; raceResults: RaceResult[] };
 type ChatMessage = { id: string; playerId: string; displayName: string; text: string; announcement: boolean };
 
 function messageId() { return typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(36).slice(2); }
@@ -67,6 +67,7 @@ export default function LoungeRoom() {
           const data = await lobbyAction("get", { roomId });
           if (activeRoomIdRef.current === roomId) {
             setRoom(data.room || null);
+            if (!data.room) void refreshRooms();
             setRoomError("");
           }
         } catch {
@@ -88,7 +89,7 @@ export default function LoungeRoom() {
         }
       })();
     }, 120);
-  }, [lobbyAction]);
+  }, [lobbyAction, refreshRooms]);
 
   useEffect(() => {
     let alive = true;
@@ -323,7 +324,7 @@ export default function LoungeRoom() {
     {announcement ? <div className="lounge-announcement" role="status"><span>📢</span><div><b>PENGUMUMAN ROOM</b><strong>{announcement}</strong></div></div> : null}
     <section className="lounge-room">
       <ThreeWorldScene players={room.players.filter((member) => member.playerId !== currentUserId).map((member) => ({ display_name: member.displayName, avatar_key: member.avatarKey, avatar_config: member.avatarConfig }))} localAvatarKey={player?.avatar_key || "explorer-01"} localAvatarConfig={player?.avatar_config} onEnter={() => { if (myRoomPlayer?.isHost) void startRoomRace(); else setRoomError("Tunggu host memulai balapan setelah semua pemain siap."); }}/>
-      <div className="lounge-room-title"><span>{room.status === "finished" ? "RACE FINISHED" : "WAITING LOUNGE"}</span><strong>{room.status === "finished" ? "Balapan selesai!" : "Tempat berkumpul sebelum balapan"}</strong><small>{room.status === "finished" ? "Lihat hasil dan peringkat balapan room." : `${readyCount}/${room.players.length} pemain siap · Minimal 2 pemain. ${room.gridMode === "qualification" ? "Semua pemain tekan SIAP, lalu host mulai. Posisi start diacak otomatis." : room.gridMode === "solo_best" ? "Posisi start diacak otomatis." : "Posisi start ditentukan secara acak oleh server."}`}</small></div>
+      <div className="lounge-room-title"><span>{room.status === "finished" ? "RACE FINISHED" : "WAITING LOUNGE"}</span><strong>{room.status === "finished" ? "Balapan selesai!" : "Tempat berkumpul sebelum balapan"}</strong><small>{room.status === "finished" ? "Lihat hasil dan peringkat balapan room." : `${readyCount}/${room.players.length} pemain siap · Minimal 2 pemain. Semua pemain tekan SIAP, lalu host mulai. Posisi start diacak oleh server.`}</small></div>
       {room.status === "finished" ? <section className="lounge-room-results" aria-label="Hasil balapan room">
         <header><strong>🏆 HASIL BALAPAN</strong><span>{room.raceResults.length} PEMAIN</span></header>
         <ol>{room.raceResults.map(result => <li key={result.playerId}>
@@ -338,7 +339,7 @@ export default function LoungeRoom() {
         <div className="lounge-sidebar-heading"><strong>PEMAIN ROOM</strong><span>{room.players.length}/{room.maxPlayers}</span></div>
         <button className="room-refresh-button" disabled={roomBusy} onClick={() => void refreshRoom(room.id)}>↻ SEGARKAN ROOM</button>
         <small>POSISI START ACAK OTOMATIS</small>
-        <ul>{room.players.map((member) => <li key={member.playerId}><AvatarThumbnail config={member.avatarConfig} avatarKey={member.avatarKey} name={member.displayName}/><span><b>{member.displayName}</b><small>{member.isHost ? "HOST · " : ""}{room.gridMode === "solo_best" ? member.soloBestStatus === "available" ? `HASIL LATIHAN · ${member.soloBestCorrect ?? 0}/5` : "POSISI UNDIAN" : room.gridMode === "random" ? "POSISI ACAK" : member.qualificationStatus === "qualified" ? `#${member.qualificationRank ?? "–"} · ${member.qualificationCorrect ?? 0}/5${member.qualificationElapsedMs != null ? ` · ${(member.qualificationElapsedMs / 1000).toFixed(1)} dtk` : ""}` : member.qualificationStatus === "failed" ? "KUALIFIKASI GAGAL" : member.qualificationStatus === "in_progress" ? "SEDANG KUALIFIKASI" : "BELUM KUALIFIKASI"} · {member.isReady ? "SIAP" : "MENUNGGU"}</small></span>{member.isReady ? <i>✓</i> : null}</li>)}</ul>
+        <ul>{room.players.map((member) => <li key={member.playerId}><AvatarThumbnail config={member.avatarConfig} avatarKey={member.avatarKey} name={member.displayName}/><span><b>{member.displayName}</b><small>{member.isHost ? "HOST · " : ""}{member.isReady ? "SIAP" : "MENUNGGU"}</small></span>{member.isReady ? <i>✓</i> : null}</li>)}</ul>
         <div className="lounge-sidebar-code"><small>KODE ROOM</small><b>{room.roomCode}</b><button onClick={() => { void navigator.clipboard?.writeText(room.roomCode).then(() => setRoomError("Kode room berhasil disalin.")).catch(() => setRoomError("Tidak dapat menyalin otomatis.")); }}>SALIN</button></div>
         <Link href="/profile" className="lounge-edit-avatar">✦ UBAH AVATAR</Link>
         </aside>

@@ -12,70 +12,26 @@ const reply = (body: Record<string, unknown>, status = 200) =>
 type RoomRow = {
   id: string; room_code: string; host_player_id: string; grade: number;
   max_players: number; status: string; created_at: string; expires_at: string;
-  grid_mode: "qualification" | "solo_best" | "random"; started_at: string | null;
+  started_at: string | null;
 };
 type MemberRow = { room_id: string; player_id: string; is_ready: boolean; joined_at: string };
 type ProfileRow = { id: string; display_name: string; avatar_key: string; avatar_config: Record<string,string> };
 
-type QualificationRow = { player_id: string; status: string; correct_count: number; boost: number; elapsed_ms: number | null; created_at: string; completed_at: string | null };
-type RaceAttemptRow = QualificationRow & { grid_position: number | null };
+type RaceAttemptRow = { player_id: string; status: string; correct_count: number; boost: number; elapsed_ms: number | null; created_at: string; completed_at: string | null; grid_position: number | null };
 
-function roomView(room: RoomRow, members: MemberRow[], profiles: ProfileRow[], qualifications: QualificationRow[] = [], soloBests: QualificationRow[] = [], raceAttempts: RaceAttemptRow[] = []) {
-  const qualificationByPlayer = new Map(qualifications.map((attempt) => [attempt.player_id, attempt]));
-  const soloBestByPlayer = new Map(soloBests.map((attempt) => [attempt.player_id, attempt]));
-  const byId = new Map(profiles.map((profile) => [profile.id, profile]));
-  const elapsed = (attempt: QualificationRow) => attempt.elapsed_ms ?? (attempt.completed_at ? Math.max(0, Date.parse(attempt.completed_at) - Date.parse(attempt.created_at)) : Number.MAX_SAFE_INTEGER);
-  const ranked = qualifications.filter((attempt) => attempt.status === "completed")
-    .sort((a, b) => b.correct_count - a.correct_count || elapsed(a) - elapsed(b) || b.boost - a.boost || a.player_id.localeCompare(b.player_id));
-  const rankByPlayer = new Map(ranked.map((attempt, index) => [attempt.player_id, index + 1]));
-  const raceRanked = raceAttempts.filter((attempt) => attempt.status === "completed").sort((a, b) => b.correct_count - a.correct_count || elapsed(a) - elapsed(b) || b.boost - a.boost || (a.grid_position || 99) - (b.grid_position || 99));
-  const raceRankByPlayer = new Map(raceRanked.map((attempt, index) => [attempt.player_id, index + 1]));
-  return {
-    id: room.id,
-    roomCode: room.room_code,
-    hostPlayerId: room.host_player_id,
-    grade: room.grade,
-    maxPlayers: room.max_players,
-    status: room.status,
-    gridMode: room.grid_mode,
-    startedAt: room.started_at,
-    createdAt: room.created_at,
-    expiresAt: room.expires_at,
-    raceResults: raceAttempts.map((attempt) => {
-      const profile = byId.get(attempt.player_id);
-      return { playerId: attempt.player_id, displayName: profile?.display_name || "Pemain", gridPosition: attempt.grid_position, status: attempt.status, rank: raceRankByPlayer.get(attempt.player_id) ?? null, correctCount: attempt.correct_count, boost: attempt.boost, elapsedMs: attempt.elapsed_ms ?? (attempt.completed_at ? Math.max(0, Date.parse(attempt.completed_at) - Date.parse(attempt.created_at)) : null) };
-    }).sort((a, b) => (a.rank ?? 99) - (b.rank ?? 99) || (a.gridPosition ?? 99) - (b.gridPosition ?? 99)),
-    players: members.map((member) => {
-      const profile = byId.get(member.player_id);
-      return {
-        playerId: member.player_id,
-        displayName: profile?.display_name || "Pemain",
-        avatarKey: profile?.avatar_key || "explorer-01",
-        avatarConfig: profile?.avatar_config || null,
-        isReady: member.is_ready,
-        isHost: member.player_id === room.host_player_id,
-        qualificationStatus: qualificationByPlayer.get(member.player_id)?.status === "completed" ? "qualified"
-          : qualificationByPlayer.get(member.player_id)?.status === "failed" ? "failed"
-          : qualificationByPlayer.get(member.player_id)?.status === "active" ? "in_progress" : "not_started",
-        qualificationRank: rankByPlayer.get(member.player_id) ?? null,
-        qualificationCorrect: qualificationByPlayer.get(member.player_id)?.correct_count ?? null,
-        qualificationBoost: qualificationByPlayer.get(member.player_id)?.boost ?? null,
-        qualificationElapsedMs: (() => {
-          const attempt = qualificationByPlayer.get(member.player_id);
-          if (!attempt || attempt.status !== "completed") return null;
-          return attempt.elapsed_ms ?? (attempt.completed_at ? Math.max(0, Date.parse(attempt.completed_at) - Date.parse(attempt.created_at)) : null);
-        })(),
-        soloBestStatus: soloBestByPlayer.has(member.player_id) ? "available" : "random_fallback",
-        soloBestCorrect: soloBestByPlayer.get(member.player_id)?.correct_count ?? null,
-        soloBestBoost: soloBestByPlayer.get(member.player_id)?.boost ?? null,
-      };
-    }),
-  };
+function roomView(room: RoomRow, members: MemberRow[], profiles: ProfileRow[], raceAttempts: RaceAttemptRow[] = []) {
+ const byId = new Map(profiles.map(p => [p.id,p]));
+ const elapsed = (a: RaceAttemptRow) => a.elapsed_ms ?? (a.completed_at ? Math.max(0,Date.parse(a.completed_at)-Date.parse(a.created_at)) : Number.MAX_SAFE_INTEGER);
+ const ranked = raceAttempts.filter(a=>a.status==="completed").sort((a,b)=>b.correct_count-a.correct_count||elapsed(a)-elapsed(b)||b.boost-a.boost||(a.grid_position||99)-(b.grid_position||99));
+ const rank = new Map(ranked.map((a,i)=>[a.player_id,i+1]));
+ return {id:room.id,roomCode:room.room_code,hostPlayerId:room.host_player_id,grade:room.grade,maxPlayers:room.max_players,status:room.status,startedAt:room.started_at,createdAt:room.created_at,expiresAt:room.expires_at,
+ raceResults:raceAttempts.map(a=>({playerId:a.player_id,displayName:byId.get(a.player_id)?.display_name||"Pemain",gridPosition:a.grid_position,status:a.status,rank:rank.get(a.player_id)??null,correctCount:a.correct_count,boost:a.boost,elapsedMs:a.elapsed_ms??(a.completed_at?Math.max(0,Date.parse(a.completed_at)-Date.parse(a.created_at)):null)})).sort((a,b)=>(a.rank??99)-(b.rank??99)||(a.gridPosition??99)-(b.gridPosition??99)),
+ players:members.map(m=>{const p=byId.get(m.player_id);return {playerId:m.player_id,displayName:p?.display_name||"Pemain",avatarKey:p?.avatar_key||"explorer-01",avatarConfig:p?.avatar_config||null,isReady:m.is_ready,isHost:m.player_id===room.host_player_id};})};
 }
 
 async function getRoom(admin: any, roomId: string) {
   const { data: room, error } = await admin.from("racing_rooms")
-    .select("id,room_code,host_player_id,grade,max_players,status,grid_mode,started_at,created_at,expires_at")
+    .select("id,room_code,host_player_id,grade,max_players,status,started_at,created_at,expires_at")
     .eq("id", roomId).maybeSingle();
   if (error) throw new Error("room_read_failed");
   if (!room) return null;
@@ -92,33 +48,13 @@ async function getRoom(admin: any, roomId: string) {
     ? await admin.from("game_profiles").select("id,display_name,avatar_key,avatar_config").in("id", profileIds)
     : { data: [] as ProfileRow[], error: null };
   if (profileError) throw new Error("profile_read_failed");
-  const { data: qualifications, error: qualificationError } = room.grid_mode === "qualification"
-    ? await admin.from("racing_attempts").select("player_id,status,correct_count,boost,elapsed_ms,created_at,completed_at")
-      .eq("room_id", roomId).eq("attempt_type", "qualification")
-    : { data: [] as QualificationRow[], error: null };
-  if (qualificationError) throw new Error("qualification_read_failed");
-  const { data: soloBests, error: soloBestError } = room.grid_mode === "solo_best" && ids.length
-    ? await admin.from("racing_attempts").select("player_id,status,correct_count,boost,elapsed_ms,created_at,completed_at")
-      .in("player_id", ids).is("room_id", null).eq("attempt_type", "practice").eq("status", "completed")
-      .eq("question->>grade", String(room.grade)).order("correct_count", { ascending: false }).order("elapsed_ms", { ascending: true })
-    : { data: [] as QualificationRow[], error: null };
-  if (soloBestError) throw new Error("solo_best_read_failed");
-  const bestByPlayer = new Map<string, QualificationRow>();
-  const soloBestRows = ((soloBests || []) as QualificationRow[]).sort((a, b) => {
-    const duration = (item: QualificationRow) => item.elapsed_ms ?? (item.completed_at ? Math.max(0, Date.parse(item.completed_at) - Date.parse(item.created_at)) : Number.MAX_SAFE_INTEGER);
-    return b.correct_count - a.correct_count || duration(a) - duration(b) || b.boost - a.boost
-      || Date.parse(a.completed_at || a.created_at) - Date.parse(b.completed_at || b.created_at) || a.player_id.localeCompare(b.player_id);
-  });
-  for (const attempt of soloBestRows) {
-    if (!bestByPlayer.has(attempt.player_id)) bestByPlayer.set(attempt.player_id, attempt);
-  }
-  return roomView(room as RoomRow, (members || []) as MemberRow[], (profiles || []) as ProfileRow[], (qualifications || []) as QualificationRow[], [...bestByPlayer.values()], (raceAttempts || []) as RaceAttemptRow[]);
+  return roomView(room as RoomRow, (members || []) as MemberRow[], (profiles || []) as ProfileRow[], (raceAttempts || []) as RaceAttemptRow[]);
 }
 
 async function listRooms(admin: any) {
   const now = new Date().toISOString();
   const { data: rooms, error } = await admin.from("racing_rooms")
-    .select("id,room_code,host_player_id,grade,max_players,status,grid_mode,started_at,created_at,expires_at")
+    .select("id,room_code,host_player_id,grade,max_players,status,started_at,created_at,expires_at")
     .eq("status", "waiting").gt("expires_at", now).order("created_at", { ascending: false }).limit(12);
   if (error) throw new Error("room_list_failed");
   if (!rooms?.length) return [];
@@ -196,7 +132,7 @@ Deno.serve(async (req: Request) => {
   const action = body.action;
 
   try {
-  if (action === "create") await cleanupExpiredRooms(admin);
+  if (["create", "current"].includes(String(action))) await cleanupExpiredRooms(admin);
   if (action === "list") return reply({ rooms: await listRooms(admin) });
 
   if (action === "current") {
@@ -210,9 +146,7 @@ Deno.serve(async (req: Request) => {
 
   if (action === "create") {
     const grade = Number(body.grade ?? 3);
-    const gridMode = "random";
     if (![3, 4, 5, 6].includes(grade)) return reply({ error: "Kelas room tidak valid." }, 400);
-    if (!["qualification", "solo_best", "random"].includes(gridMode)) return reply({ error: "Mode starting grid tidak valid." }, 400);
 
     for (let attempt = 0; attempt < 5; attempt++) {
       const { data: roomId, error } = await admin.rpc("create_racing_room", {
@@ -225,8 +159,6 @@ Deno.serve(async (req: Request) => {
         return reply({ error: "Room belum dapat dibuat. Coba lagi." }, 500);
       }
       if (!roomId) continue;
-      const { error: modeError } = await admin.from("racing_rooms").update({ grid_mode: gridMode }).eq("id", roomId);
-      if (modeError) return reply({ error: "Mode starting grid belum dapat disimpan." }, 500);
       const room = await getRoom(admin, roomId as string);
       if (!room) return reply({ error: "Room dibuat, tetapi datanya belum dapat dimuat." }, 500);
       return reply({ room });
@@ -286,34 +218,20 @@ Deno.serve(async (req: Request) => {
     return reply({ message });
   }
 
-  if (["get", "ready", "grid_mode", "leave"].includes(String(action))) {
+  if (["get", "ready", "leave"].includes(String(action))) {
     const roomId = typeof body.roomId === "string" ? body.roomId : "";
     if (!/^[0-9a-f-]{36}$/i.test(roomId)) return reply({ error: "Room tidak valid." }, 400);
     const room = await getRoom(admin, roomId);
+    if (action === "get" && room?.status === "waiting" && Date.parse(room.expiresAt) <= Date.now()) { await cleanupExpiredRooms(admin); return reply({ room: null }); }
+    if (!room && action === "get") return reply({ room: null });
     if (!room || !room.players.some((member) => member.playerId === userId)) {
       return reply({ error: "Kamu bukan anggota room ini." }, 403);
     }
     if (action === "get") return reply({ room });
 
-    if (action === "grid_mode") {
-      if (room.status !== "waiting") return reply({ error: "Mode hanya dapat diubah sebelum balapan dimulai." }, 409);
-      if (room.hostPlayerId !== userId) return reply({ error: "Hanya host yang dapat mengubah mode starting grid." }, 403);
-      const gridMode = String(body.gridMode ?? "");
-      if (!["qualification", "solo_best", "random"].includes(gridMode)) return reply({ error: "Mode starting grid tidak valid." }, 400);
-      const { data: modeChanged, error: modeError } = await admin.rpc("set_racing_room_grid_mode", {
-        p_room_id: roomId, p_host_player_id: userId, p_grid_mode: gridMode,
-      });
-      if (modeError || !modeChanged) return reply({ error: "Mode starting grid belum dapat disimpan. Pastikan room masih menunggu." }, 409);
-      return reply({ room: await getRoom(admin, roomId) });
-    }
-
     if (action === "ready") {
       if (room.status !== "waiting") return reply({ error: "Room sudah tidak dalam status menunggu." }, 409);
       if (typeof body.isReady !== "boolean") return reply({ error: "Status siap tidak valid." }, 400);
-      const myMember = room.players.find((member: { playerId: string }) => member.playerId === userId);
-      if (body.isReady && room.gridMode === "qualification" && myMember?.qualificationStatus !== "qualified") {
-        return reply({ error: "Selesaikan kualifikasi room sampai finish sebelum menyatakan siap." }, 409);
-      }
       const { data, error } = await admin.from("racing_room_players")
         .update({ is_ready: body.isReady })
         .eq("room_id", roomId).eq("player_id", userId)

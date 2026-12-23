@@ -3,7 +3,7 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 const cors = {"Access-Control-Allow-Origin":"*","Access-Control-Allow-Headers":"authorization, x-client-info, apikey, content-type","Access-Control-Allow-Methods":"POST, OPTIONS"};
 const reply=(body:Record<string,unknown>,status=200)=>new Response(JSON.stringify(body),{status,headers:{...cors,"Content-Type":"application/json"}});
 type StoredQuestion={prompt:string;answer:number;choices:number[];hint:string;grade:number};
-// Solo practice and room qualification intentionally share this five-question pipeline.
+// Solo practice and multiplayer room races use the same five-question pipeline.
 const TOTAL=5;
 function shuffled<T>(items:T[]):T[]{const copy=[...items];for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]];}return copy;}
 function makeQuestion(grade:number):StoredQuestion{
@@ -69,7 +69,7 @@ Deno.serve(async(req:Request)=>{
   const roomId=typeof body.roomId==="string"?body.roomId:"";
   if(!/^[0-9a-f-]{36}$/i.test(roomId))return reply({error:"Room tidak valid."},400);
   const {data:room,error:roomError}=await admin.from("racing_rooms")
-   .select("id,grade,status,expires_at,host_player_id,grid_mode,started_at").eq("id",roomId).maybeSingle();
+   .select("id,grade,status,expires_at,host_player_id,started_at").eq("id",roomId).maybeSingle();
   if(roomError||!room)return reply({error:"Room tidak ditemukan."},404);
   if(room.status==="waiting"&&room.host_player_id!==userData.user.id)return reply({error:"Hanya host yang dapat memulai balapan."},403);
   if(room.status!=="waiting"&&room.status!=="starting"&&room.status!=="racing")return reply({error:"Room belum siap dimulai."},409);
@@ -83,7 +83,7 @@ Deno.serve(async(req:Request)=>{
   const {data:session,error:startError}=await admin.rpc("start_racing_room",{
    p_room_id:roomId,p_host_player_id:userData.user.id,p_questions:questions,
   });
-  if(startError||!session)return reply({error:startError?.message?.includes("minimum_two_players")?"Minimal dua pemain diperlukan.":startError?.message?.includes("all_players_must_be_ready")?"Semua pemain harus siap sebelum balapan dimulai.":startError?.message?.includes("qualification_incomplete")?"Semua pemain harus menyelesaikan kualifikasi terlebih dahulu.":startError?.message?.includes("player_has_active_attempt")?"Ada pemain yang masih memiliki balapan aktif. Selesaikan atau keluar dahulu.":startError?.message?.includes("host_only")?"Hanya host yang dapat memulai balapan.":"Balapan room belum dapat dimulai."},409);
+  if(startError||!session)return reply({error:startError?.message?.includes("minimum_two_players")?"Minimal dua pemain diperlukan.":startError?.message?.includes("all_players_must_be_ready")?"Semua pemain harus siap sebelum balapan dimulai.":startError?.message?.includes("player_has_active_attempt")?"Ada pemain yang masih memiliki balapan aktif. Selesaikan atau keluar dahulu.":startError?.message?.includes("host_only")?"Hanya host yang dapat memulai balapan.":"Balapan room belum dapat dimulai."},409);
   const ownAttempt=(session.attempts||[]).find((entry:{playerId:string})=>entry.playerId===userData.user.id);
   if(!ownAttempt)return reply({error:"Attempt balapan belum tersedia. Muat ulang room."},500);
   await syncRoomRaceStatus(admin,roomId);
@@ -92,7 +92,7 @@ Deno.serve(async(req:Request)=>{
  }
  if(body.action==="start"){
   const grade=Number(body.grade);if(![3,4,5,6].includes(grade))return reply({error:"Pilih kelas 3, 4, 5, atau 6."},400);
-  if(typeof body.roomId==="string"&&body.roomId)return reply({error:"Kualifikasi room sudah disederhanakan. Kembali ke Lounge dan mulai balapan bersama."},410);
+  if(typeof body.roomId==="string"&&body.roomId)return reply({error:"Mulai balapan room melalui Lounge."},410);
   const attemptType="practice";
   const {data:activeAttempt,error:activeError}=await admin.from("racing_attempts")
    .select("id").eq("player_id",userData.user.id).eq("status","active").limit(1).maybeSingle();
@@ -105,7 +105,7 @@ Deno.serve(async(req:Request)=>{
    .insert(attemptRow)
    .select("id").single();
   if(error||!attempt){
-   if(error?.code==="23505")return reply({error:"Kualifikasi room sudah pernah digunakan."},409);
+   if(error?.code==="23505")return reply({error:"Balapan sebelumnya masih tercatat. Muat ulang atau selesaikan sesi aktif."},409);
    return reply({error:"Belum dapat memulai petualangan. Coba lagi."},500);
   }
   return reply({attemptId:attempt.id,grade,attemptType,roomId:null,question:publicQuestion(question,1)});

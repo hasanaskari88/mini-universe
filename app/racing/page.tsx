@@ -61,7 +61,7 @@ export default function RacingPage() {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     setRoomId(params.get("roomId") || "");
-    setRaceMode(params.get("mode") === "race");
+    setRaceMode(Boolean(params.get("roomId")));
     const roomGrade = Number(params.get("grade"));
     if ([3, 4, 5, 6].includes(roomGrade)) setGrade(roomGrade);
   }, []);
@@ -76,7 +76,7 @@ export default function RacingPage() {
     const activeRoomId = params.get("roomId") || "";
     const roomGrade = Number(params.get("grade"));
     const activeGrade = activeRoomId && [3, 4, 5, 6].includes(roomGrade) ? roomGrade : grade;
-    const officialRoomRace = params.get("mode") === "race" && Boolean(activeRoomId);
+    const officialRoomRace = Boolean(activeRoomId);
     const { data, error: invokeError } = await supabase.functions.invoke("racing-game", { body: officialRoomRace ? { action: "start_room", roomId: activeRoomId } : { action: "start", grade: activeGrade, ...(activeRoomId ? { roomId: activeRoomId } : {}) } });
     if (invokeError || !data?.attemptId || !data?.question) {
       setError(data?.error || invokeError?.message || "Belum dapat memulai balapan.");
@@ -309,9 +309,9 @@ export default function RacingPage() {
       </header>
       <section className="racing-wrap buto-wrap">
         <div className="racing-title">
-          <span className="eyebrow">🏁 GRISAN CIRCUIT · {raceMode ? "BALAPAN ROOM" : roomId ? "KUALIFIKASI ROOM" : "MATH RACE"}</span>
+          <span className="eyebrow">🏁 GRISAN CIRCUIT · {raceMode ? "BALAPAN ROOM" : roomId ? "BALAPAN ROOM" : "MATH RACE"}</span>
           <h1>GRISAN <span>CIRCUIT</span></h1>
-          <p>{raceMode ? "Balapan bersama teman! Semua pemain memulai dari countdown yang sama." : roomId ? "Selesaikan satu kali kualifikasi untuk menentukan posisi awal balapan room." : "Balapan, hindari rintangan, kumpulkan koin, dan jawab soal untuk mengisi BOOST!"}</p>
+          <p>{raceMode ? "Balapan bersama teman! Semua pemain memulai dari countdown yang sama." : roomId ? "Balapan bersama teman! Posisi awal diacak oleh server." : "Balapan, hindari rintangan, kumpulkan koin, dan jawab soal untuk mengisi BOOST!"}</p>
         </div>
         <div className="buto-scene-touch"
           onTouchStart={event => {
@@ -353,12 +353,12 @@ export default function RacingPage() {
         <section className="race-question-card buto-question-card">
           {loading ? <div className="race-finish-panel"><span className="finish-trophy">🏁</span><h2>Menyiapkan balapan…</h2><p>Menyiapkan lintasan dan soal.</p></div>
           : authRequired ? <div className="race-finish-panel"><span className="finish-trophy">🔐</span><h2>Masuk untuk bermain</h2><p>Hasil permainan akan disimpan pada akunmu.</p><Link className="race-primary" href="/login">Masuk ke akun pemain →</Link></div>
-          : !started ? <div className="race-finish-panel buto-start-panel"><span className="finish-trophy">🏎️</span><h2>{raceMode ? "Menyiapkan balapan bersama..." : roomId ? "Siap kualifikasi?" : "Siap balapan?"}</h2><p>{raceMode ? countdown !== null ? `Balapan dimulai dalam ${countdown}...` : "Menghubungkan pemain dan menyelaraskan countdown." : roomId ? "Satu kesempatan untuk mencatat hasil kualifikasi room." : "Pilih kelas untuk memulai Grisan Circuit."}</p>
+          : !started ? <div className="race-finish-panel buto-start-panel"><span className="finish-trophy">🏎️</span><h2>{raceMode ? "Menyiapkan balapan bersama..." : roomId ? "Menyiapkan balapan bersama..." : "Siap balapan?"}</h2><p>{raceMode ? countdown !== null ? `Balapan dimulai dalam ${countdown}...` : "Menghubungkan pemain dan menyelaraskan countdown." : roomId ? "Menghubungkan pemain dan menyelaraskan countdown." : "Pilih kelas untuk memulai Grisan Circuit."}</p>
               {!roomId ? <div className="grade-picker" role="group" aria-label="Pilih kelas">{[3, 4, 5, 6].map(value => <button key={value} className={grade === value ? "selected" : ""} onClick={() => setGrade(value)}>Kelas {value}</button>)}</div> : <div className="grade-hint">Kelas room: {grade}</div>}
               <div className="grade-hint">{"Perkalian & pembagian dasar · angka 1–10 · hasil maksimal 100"}</div>
-              <button className="race-primary" onClick={() => void startRace()}>{roomId ? "MULAI KUALIFIKASI →" : "MULAI BALAPAN →"}</button>{error ? <p role="alert" className="race-instruction">{error}</p> : null}</div>
+              <button className="race-primary" onClick={() => void startRace()}>MULAI BALAPAN →</button>{error ? <p role="alert" className="race-instruction">{error}</p> : null}</div>
           : gameOver ? <div className="race-finish-panel"><span className="finish-trophy">🏁</span><h2>Balapan selesai</h2><p>Pelindung habis karena rintangan. Balapan tetap dapat dilanjutkan sampai lima soal selesai.</p><p className="race-final-score">{correct}/5 benar · {coins} koin</p>{roomId ? <Link className="race-primary" href="/lounge">KEMBALI KE ROOM →</Link> : <button className="race-primary" onClick={() => { setStarted(false); setQuestion(null); setError(""); }}>COBA LAGI ↻</button>}</div>
-          : escaped ? <div className="race-finish-panel"><span className="finish-trophy">🏆</span><h2>FINISH!</h2><p className="race-final-score">{correct} dari 5 benar · Nilai {correct * 20}/100</p><p className="race-final-score">+{points ?? 0} POIN</p><p>{coins} koin terkumpul. Poin akun sudah dicatat.</p>{roomId ? <Link className="race-primary" href="/lounge">{raceMode ? "BALAPAN SELESAI · LIHAT HASIL →" : "KUALIFIKASI SELESAI · KEMBALI →"}</Link> : <button className="race-primary" onClick={() => { setStarted(false); setQuestion(null); setError(""); }}>BALAP LAGI ↻</button>}</div>
+          : escaped ? <div className="race-finish-panel"><span className="finish-trophy">🏆</span><h2>FINISH!</h2><p className="race-final-score">{correct} dari 5 benar · Nilai {correct * 20}/100</p><p className="race-final-score">+{points ?? 0} POIN</p><p>{coins} koin terkumpul. Poin akun sudah dicatat.</p>{roomId ? <Link className="race-primary" href="/lounge">BALAPAN SELESAI · LIHAT HASIL →</Link> : <button className="race-primary" onClick={() => { setStarted(false); setQuestion(null); setError(""); }}>BALAP LAGI ↻</button>}</div>
           : paused && !quizOpen ? <div className="race-finish-panel"><span className="finish-trophy">⏸️</span><h2>Balapan dijeda</h2><p>Lintasan berhenti sementara. Tekan lanjut saat siap.</p><button className="race-primary" onClick={() => setPaused(false)}>LANJUTKAN BALAPAN →</button></div>
           : finished && !quizOpen && !finishRun ? <div className="race-finish-panel"><span className="finish-trophy">🏁</span><h2>Gerbang finish sudah dekat!</h2><p>{correct}/5 jawaban benar · Nilai {correct * 20}/100</p><p>Hadapi lintasan terakhir.</p><button className="race-primary" onClick={nextSegment}>MENUJU FINISH →</button></div>
           : quizOpen && question ? <>
