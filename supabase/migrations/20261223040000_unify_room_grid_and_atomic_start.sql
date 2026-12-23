@@ -1,3 +1,4 @@
+-- Production sync automation trigger; schema behavior unchanged.
 -- Unified room grid contract: one room mode, one attempt ledger, one atomic start.
 alter table public.racing_rooms
   add column if not exists grid_mode text not null default 'qualification';
