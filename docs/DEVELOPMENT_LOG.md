@@ -319,3 +319,13 @@ Peringkat kualifikasi juga diturunkan dari hasil tersimpan dengan urutan benar t
 - Keputusan sistemik: pertahankan Supabase Realtime, snapshot server, private policy, dan refresh manual room-list. Tidak menambah provider, polling, schema, migration, tabel, Edge Function, atau logging per frame.
 - Pekerjaan berikutnya ditetapkan di Roadmap: telusuri auth, coalesce refresh snapshot, uji dua akun/reconnect, ukur request/latency, lalu perbarui seluruh arsip sebelum gerbang rilis.
 - Tidak ada perubahan kode, database, atau deployment Production pada batch dokumentasi ini.
+
+
+## 23 Desember 2026 — coalescing refresh Lounge
+- Source `app/lounge/room.tsx` diperbarui agar invalidasi `room_changed` didebounce 120 ms sebelum mengambil snapshot.
+- Hanya satu request snapshot aktif; invalidasi saat fetch ditandai dan menghasilkan satu refresh susulan setelah request selesai. Error mempertahankan snapshot terakhir.
+- Respons dan error dari room lama diabaikan setelah room aktif berganti; timer tertunda dibersihkan saat room berubah/unmount.
+- Perubahan kode berada pada commit `36c4458`, `e3233fe`, dan `106436a` di `main`. Tidak ada perubahan schema, RLS, trigger, Edge Function, atau provider.
+- Main CI #507 (TypeScript + production build) berjalan pada commit awal coalescing; Code Archive #127 SUCCESS. Pemeriksaan CI untuk commit guard terakhir masih perlu dikonfirmasi.
+- Dua log Unauthorized belum memiliki akar penyebab terbukti; tidak mengubah private policy atau menganggap isu auth selesai.
+- Browser test dua akun, reconnect, dan pengukuran setelah patch belum dilakukan. Tidak ada deploy Production.
