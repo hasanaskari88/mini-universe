@@ -349,3 +349,5 @@ Isu yang benar-benar masih terbuka:
 - [ ] Uji dua akun/perangkat dan ukur event, jumlah request `get`, latency, serta reconnect sebelum menyebut perbaikan selesai.
 - [x] Keputusan sementara: pertahankan Supabase Realtime yang sudah terintegrasi; jangan menambah provider, polling berkala, tabel, Edge Function, atau biaya baru.
 - Detail bukti dan evaluasi provider: [LOUNGE_WAITING_ROOM_SYNC_AUDIT_2026-12-23.md](LOUNGE_WAITING_ROOM_SYNC_AUDIT_2026-12-23.md).
+
+- [x] Query agregat read-only `realtime.messages` Production (24 jam saat audit): 11 `room_changed` untuk 3 topik room. Ini jumlah event tersimpan, bukan jumlah penerima/billing messages; volume saat ini sangat kecil dibanding kuota Free 2 juta/bulan.
