@@ -37,6 +37,28 @@ Deno.serve(async(req:Request)=>{
  const {data:profile,error:profileError}=await admin.from("game_profiles").select("role").eq("id",userData.user.id).maybeSingle();
  if(profileError||!profile||!["player","admin"].includes(profile.role))return reply({error:"Akun ini belum memiliki izin bermain."},403);
  let body:Record<string,unknown>;try{body=await req.json();}catch{return reply({error:"Permintaan tidak valid."},400);}
+ if(body.action==="start_room"){
+  const roomId=typeof body.roomId==="string"?body.roomId:"";
+  if(!/^[0-9a-f-]{36}$/i.test(roomId))return reply({error:"Room tidak valid."},400);
+  const {data:room,error:roomError}=await admin.from("racing_rooms")
+   .select("id,grade,status,expires_at,host_player_id,grid_mode,started_at").eq("id",roomId).maybeSingle();
+  if(roomError||!room)return reply({error:"Room tidak ditemukan."},404);
+  if(room.host_player_id!==userData.user.id)return reply({error:"Hanya host yang dapat memulai balapan."},403);
+  if(room.status!=="waiting"&&room.status!=="starting"&&room.status!=="racing")return reply({error:"Room belum siap dimulai."},409);
+  const {data:members,error:membersError}=await admin.from("racing_room_players")
+   .select("player_id").eq("room_id",roomId);
+  if(membersError||!members?.length)return reply({error:"Daftar pemain room belum dapat dimuat."},500);
+  const questions:Record<string,StoredQuestion>={};
+  for(const member of members)questions[member.player_id]=makeQuestion(room.grade);
+  const {data:session,error:startError}=await admin.rpc("start_racing_room",{
+   p_room_id:roomId,p_host_player_id:userData.user.id,p_questions:questions,
+  });
+  if(startError||!session)return reply({error:startError?.message?.includes("minimum_two_players")?"Minimal dua pemain diperlukan.":startError?.message?.includes("all_players_must_be_ready")?"Semua pemain harus siap sebelum balapan dimulai.":startError?.message?.includes("qualification_incomplete")?"Semua pemain harus menyelesaikan kualifikasi terlebih dahulu.":startError?.message?.includes("player_has_active_attempt")?"Ada pemain yang masih memiliki balapan aktif. Selesaikan atau keluar dahulu.":startError?.message?.includes("host_only")?"Hanya host yang dapat memulai balapan.":"Balapan room belum dapat dimulai."},409);
+  const ownAttempt=(session.attempts||[]).find((entry:{playerId:string})=>entry.playerId===userData.user.id);
+  if(!ownAttempt)return reply({error:"Attempt balapan belum tersedia. Muat ulang room."},500);
+  await notifyRoomChanged(admin,roomId);
+  return reply({roomId,attemptId:ownAttempt.attemptId,gridPosition:ownAttempt.gridPosition,startedAt:session.startedAt,status:session.status,grade:room.grade,attemptType:"race",question:publicQuestion(questions[userData.user.id],1)});
+ }
  if(body.action==="start"){
   const grade=Number(body.grade);if(![3,4,5,6].includes(grade))return reply({error:"Pilih kelas 3, 4, 5, atau 6."},400);
   const roomId=typeof body.roomId==="string"?body.roomId:"";
@@ -58,11 +80,11 @@ Deno.serve(async(req:Request)=>{
    if(prior)return reply({error:"Kualifikasi room hanya dapat dilakukan satu kali."},409);
    attemptType="qualification";
   }
+  const {data:activeAttempt,error:activeError}=await admin.from("racing_attempts")
+   .select("id").eq("player_id",userData.user.id).eq("status","active").limit(1).maybeSingle();
+  if(activeError)return reply({error:"Status balapan sebelumnya belum dapat diperiksa."},500);
+  if(activeAttempt)return reply({error:"Masih ada balapan aktif. Selesaikan dahulu sebelum memulai yang baru."},409);
   const now=new Date().toISOString();
-  const {error:closeError}=await admin.from("racing_attempts")
-   .update({status:"failed",completed_at:now,updated_at:now})
-   .eq("player_id",userData.user.id).eq("status","active");
-  if(closeError)return reply({error:"Balapan sebelumnya belum dapat ditutup. Coba lagi."},500);
   const question=makeQuestion(grade);
   const attemptRow:Record<string,unknown>={player_id:userData.user.id,question,current_round:1,correct_count:0,boost:0,question_started_at:now,attempt_type:attemptType};
   if(roomId)attemptRow.room_id=roomId;
@@ -87,7 +109,7 @@ Deno.serve(async(req:Request)=>{
  if(body.action==="answer"){
   const attemptId=typeof body.attemptId==="string"?body.attemptId:"",choice=Number(body.choice),expectedRound=Number(body.round);
   if(!/^[0-9a-f-]{36}$/i.test(attemptId)||!Number.isInteger(choice)||!Number.isInteger(expectedRound))return reply({error:"Jawaban tidak valid."},400);
-  const {data:attempt,error}=await admin.from("racing_attempts").select("id,player_id,room_id,current_round,correct_count,boost,question,status,updated_at,question_started_at").eq("id",attemptId).eq("player_id",userData.user.id).maybeSingle();
+  const {data:attempt,error}=await admin.from("racing_attempts").select("id,player_id,room_id,attempt_type,current_round,correct_count,boost,question,status,updated_at,question_started_at").eq("id",attemptId).eq("player_id",userData.user.id).maybeSingle();
   if(error||!attempt||attempt.status!=="active")return reply({error:"Petualangan tidak ditemukan atau sudah selesai."},404);
   if(attempt.current_round!==expectedRound)return reply({error:"Jawaban ronde ini sudah dikirim. Lanjutkan ke soal berikutnya."},409);
   const q=attempt.question as StoredQuestion;
@@ -97,7 +119,7 @@ Deno.serve(async(req:Request)=>{
   const nextQuestion=finished?null:makeQuestion(q.grade),now=new Date().toISOString();
   let points:number|null=null;
   if(finished){
-   points=correctCount*10+Math.floor(boost/10);
+   points=attempt.attempt_type==="qualification"?0:correctCount*10+Math.floor(boost/10);
    const {data:completed,error:completeError}=await admin.rpc("complete_racing_attempt",{
     p_attempt_id:attempt.id,p_player_id:userData.user.id,p_expected_round:expectedRound,
     p_correct_count:correctCount,p_boost:boost,p_completed_at:now,
