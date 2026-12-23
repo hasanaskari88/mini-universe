@@ -8,7 +8,8 @@ import AvatarThumbnail from "../components/avatar-thumbnail";
 
 type RoomPlayer = { display_name: string; avatar_key: string; avatar_config?: import("../components/three-world-scene").AvatarConfig };
 type LobbyPlayer = { playerId: string; displayName: string; avatarKey: string; avatarConfig?: import("../components/three-world-scene").AvatarConfig; isReady: boolean; isHost: boolean; qualificationStatus: "not_started" | "in_progress" | "failed" | "qualified"; qualificationRank: number | null; qualificationCorrect: number | null; qualificationBoost: number | null; qualificationElapsedMs: number | null; soloBestStatus: "available" | "random_fallback"; soloBestCorrect: number | null; soloBestBoost: number | null };
-type LobbyRoom = { id: string; roomCode: string; hostPlayerId: string; grade: number; maxPlayers: number; status: string; gridMode: "qualification" | "solo_best" | "random"; startedAt: string | null; createdAt: string; expiresAt: string; players: LobbyPlayer[] };
+type RaceResult = { playerId: string; displayName: string; gridPosition: number | null; status: string; rank: number | null; correctCount: number; boost: number; elapsedMs: number | null };
+type LobbyRoom = { id: string; roomCode: string; hostPlayerId: string; grade: number; maxPlayers: number; status: string; gridMode: "qualification" | "solo_best" | "random"; startedAt: string | null; createdAt: string; expiresAt: string; players: LobbyPlayer[]; raceResults: RaceResult[] };
 type ChatMessage = { id: string; playerId: string; displayName: string; text: string; announcement: boolean };
 
 function messageId() { return typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(36).slice(2); }
@@ -243,6 +244,14 @@ export default function LoungeRoom() {
     <section className="lounge-room">
       <ThreeWorldScene players={room.players.filter((member) => member.playerId !== currentUserId).map((member) => ({ display_name: member.displayName, avatar_key: member.avatarKey, avatar_config: member.avatarConfig }))} localAvatarKey={player?.avatar_key || "explorer-01"} localAvatarConfig={player?.avatar_config} onEnter={() => router.push(`/racing?roomId=${room.id}&grade=${room.grade}`)}/>
       <div className="lounge-room-title"><span>WAITING LOUNGE</span><strong>Tempat berkumpul sebelum balapan</strong><small>{readyCount}/{room.players.length} pemain siap · Minimal 2 pemain. {room.gridMode === "qualification" ? "Selesaikan satu kali kualifikasi untuk menentukan posisi start." : room.gridMode === "solo_best" ? "Hasil latihan terbaik digunakan; pemain tanpa hasil mendapat posisi acak." : "Posisi start ditentukan secara acak oleh server."}</small></div>
+      {room.status === "finished" ? <section className="lounge-room-results" aria-label="Hasil balapan room">
+        <header><strong>🏆 HASIL BALAPAN</strong><span>{room.raceResults.length} PEMAIN</span></header>
+        <ol>{room.raceResults.map(result => <li key={result.playerId}>
+          <b>{result.rank ? `#${result.rank}` : "—"} {result.displayName}</b>
+          <span>{result.status === "completed" ? `${result.correctCount}/5 benar · ${result.elapsedMs != null ? (result.elapsedMs / 1000).toFixed(1) + " dtk" : "—"} · BOOST ${result.boost}%` : "Belum menyelesaikan balapan"}</span>
+        </li>)}</ol>
+      </section> : null}
+
       <aside className="lounge-room-sidebar">
         <div className="lounge-sidebar-heading"><strong>PEMAIN ROOM</strong><span>{room.players.length}/{room.maxPlayers}</span></div>
         <button className="room-refresh-button" disabled={roomBusy} onClick={() => void refreshRoom(room.id)}>↻ SEGARKAN ROOM</button>
