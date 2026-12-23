@@ -81,6 +81,9 @@ begin
   if p_packages is null or jsonb_typeof(p_packages) <> 'array' then
     raise exception 'Snapshot paket harus berupa array';
   end if;
+  if jsonb_array_length(p_packages) < 1 then
+    raise exception 'Snapshot tidak boleh mengosongkan seluruh bank soal';
+  end if;
   if jsonb_array_length(p_packages) > 100 then
     raise exception 'Jumlah paket melebihi batas sinkronisasi';
   end if;
@@ -101,7 +104,7 @@ begin
     if jsonb_typeof(v_package) <> 'object'
        or nullif(v_package->>'id', '') is null
        or nullif(v_package->>'title', '') is null
-       or jsonb_typeof(v_package->'questions') <> 'array' then
+       or coalesce(jsonb_typeof(v_package->'questions'), '') <> 'array' then
       raise exception 'Metadata paket atau daftar soal tidak valid';
     end if;
 
