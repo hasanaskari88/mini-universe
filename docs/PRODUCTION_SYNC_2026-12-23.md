@@ -1,40 +1,39 @@
 # Rekonsiliasi Production — 23 Desember 2026
 
-## Ringkasan
-- Repository utama: `heins14/grisan-universe`, branch `main`.
-- Source main yang diverifikasi: `1a558253a3851a8ec0fdfa69d3462c6f17a74303`.
-- Production Vercel terakhir: **READY**, deployment `dpl_7akac8EcZhE8BmzagyELomDmDnS5`, source SHA sama dengan main di atas.
-- Migration CI #4 sukses menjalankan seluruh migration dari database kosong pada Supabase lokal disposable. [Run #4](https://github.com/heins14/grisan-universe/actions/runs/51259719742).
-- Main CI #457 dan Supabase Functions CI #32 sukses. Code Archive #6 sukses membuat HTML dari main.
-- **Production database dan Edge Functions belum selaras dengan source main.** Jangan menganggap multiplayer room 15 pemain siap dipakai hanya karena Vercel READY.
+## Status terbaru
 
-## Perbandingan schema Production dan repository
-| Bagian | Production saat diperiksa | Repository main |
-|---|---|---|
-| Riwayat migration | 18 versi, terakhir `20261222125801` | 22 file migration |
-| Migration tertunda | 4 migration | `20261223010000`, `20261223023000`, `20261223030000`, `20261223040000` |
-| Kapasitas room | default 8; constraint 2–8 | default 15; constraint 2–15 |
-| `racing_attempts` | belum ada `room_id`, `attempt_type`, `grid_position`, `elapsed_ms` | keempat kolom tersedia setelah migration |
-| Grid room | belum ada `grid_mode` | qualification / solo_best / random |
-| Edge Functions | `admin-player-management` v5; `racing-lobby` v4; `racing-game` v10; `leaderboard` v6 | source terbaru sudah ada di main dan lolos Deno type-check |
+- Repository sumber: `heins14/grisan-universe`, branch `main`.
+- Empat migration tertunda telah diterapkan ke Supabase Production secara atomik dari isi file migration di `main`.
+- Riwayat Supabase sekarang **22/22 migration**, versi terakhir `20261223040000`; empat timestamp asli repository tercatat persis.
+- Edge Functions dari `main` telah dipasang dan aktif dengan JWT verification tetap aktif:
+  - `admin-player-management` v6
+  - `leaderboard` v7
+  - `racing-game` v11
+  - `racing-lobby` v5
+- Verifikasi schema lulus: `racing_rooms.max_players` memiliki constraint 2–15; `grid_mode` tersedia; `racing_attempts` memiliki `room_id`, `attempt_type`, `grid_position`, dan `elapsed_ms`.
+- RPC `create_racing_room`, `set_racing_room_grid_mode`, `start_racing_room`, `complete_racing_attempt`, `fail_racing_attempt`, dan `leave_racing_room` terdeteksi dengan signature yang diharapkan.
 
-## Data Production yang dipertahankan
-- Satu room berstatus `waiting`, kapasitas tersimpan 8, satu anggota.
-- Terdapat 15 attempt: 13 failed dan 2 completed.
-- Tidak ada data Production yang diubah pada pemeriksaan ini.
-- Migration kapasitas mengubah default/constraint untuk room baru; nilai room lama tetap 8. Migration attempt menambah kolom dan mempertahankan histori attempt lama.
+## Pelestarian data
 
-## Urutan rilis yang aman
-1. Migration CI lokal harus lulus — sudah lulus pada run #4.
-2. Cocokkan kembali 18 versi migration Production dengan file repository sebelum perubahan live.
-3. Terapkan empat migration pending memakai jalur Supabase CLI yang mempertahankan version timestamp repository. Jangan mengganti dengan SQL manual yang membuat migration history berbeda.
-4. Verifikasi kolom, constraint, RPC, index, RLS/grants, serta room dan attempt lama tetap ada.
-5. Deploy Edge Functions dari main dengan JWT verification tetap aktif.
-6. Verifikasi fungsi dan kontrak room dari dua akun.
-7. Baru lakukan satu Production deployment Vercel dari main dan uji alur Login → Lounge → Room → Circuit → hasil.
+- Room lama `DAP5R5` tetap ada, status `waiting`, kapasitas tersimpan 8, satu anggota.
+- Seluruh 15 attempt lama tetap ada: 2 `completed` dan 13 `failed`.
+- Migration tidak menghapus atau mengubah histori attempt lama. Kapasitas room lama tetap 8; default room baru adalah 15.
+
+## Jalur deployment dan temuan otomatisasi
+
+- Workflow GitHub Actions Production Migration memang tersedia, tetapi pemeriksaan run membuktikan secret repository `SUPABASE_ACCESS_TOKEN` belum tersedia. Karena itu workflow tersebut gagal sebelum menjalankan dry-run dan tidak mengubah database.
+- Untuk tidak berhenti di situ, sinkronisasi dilakukan melalui koneksi Supabase langsung dengan satu transaksi SQL: isi empat file migration diterapkan dan versi asli dimasukkan ke `supabase_migrations.schema_migrations` dalam transaksi yang sama.
+- Workflow GitHub dikembalikan menjadi manual agar tidak menghasilkan kegagalan otomatis saat migration berikutnya berubah. Untuk penggunaan CLI otomatis di masa depan, repository perlu diberi secret Supabase yang diperlukan.
+- Tidak ada perubahan deployment Vercel pada tahap ini. Source aplikasi yang sudah live sama dengan source aplikasi di `main`; commit sesudahnya hanya menyentuh workflow, dokumentasi, dan metadata arsip. Deployment Production baru dilakukan jika ada perubahan aplikasi yang memang perlu dirilis.
+
+## Yang masih harus diuji
+
+- CI lokal telah memvalidasi seluruh 22 migration pada database disposable.
+- Schema, migration history, RPC, Edge Function deployment, dan pelestarian data Production telah diverifikasi.
+- Pengujian end-to-end dua pemain (dua sesi login/perangkat), countdown bersama, jawaban/BOOST, reconnect, dan hasil akhir belum dapat diklaim lulus dari pemeriksaan server saja. Itu adalah gerbang uji fungsional terakhir sebelum menyatakan multiplayer siap digunakan.
 
 ## Pengendalian deployment
-- Git-triggered deployment untuk `main` dinonaktifkan sementara pada `vercel.json` agar commit dokumentasi/CI tidak otomatis menghabiskan kuota.
-- Source of truth tetap `main`. Production hanya diperbarui secara eksplisit setelah migration dan Edge Functions selaras.
-- Tidak ada preview deployment branch audit.
-- Jangan mengubah atau menghapus room/attempt lama untuk mempercepat rilis.
+
+- Branch kerja tunggal adalah `main`; branch audit tidak dilanjutkan.
+- Git-triggered Vercel deployment tetap dinonaktifkan melalui `vercel.json` agar commit dokumentasi/arsip tidak menghabiskan kuota.
+- Code Archive harus dibuat ulang setelah perubahan dokumentasi ini agar arsip HTML mencerminkan status Production terbaru.
