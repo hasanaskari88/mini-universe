@@ -12,6 +12,10 @@ Alur aktif Grisan Universe: **Login → Lounge/Room → semua pemain SIAP → ho
 
 **Pekerjaan aktif berikutnya:** lanjut audit leave/host transfer/reconnect dan konsistensi halaman hasil dari source + migration. Jangan menambah fitur atau memperluas scope sebelum jalur inti rapi.
 
+### Pengurangan broadcast ganda — 24 Desember 2026
+- Start room kini mengandalkan trigger database yang sudah ada untuk room_changed; broadcast manual duplikat di Edge Function dihapus.
+- Commit 9900238b15a18dcd683e4b2a7117c43e0a15fcea; CI menunggu.
+
 ### Penanganan pemain yang finish lebih awal — 24 Desember 2026
 - Lounge tidak lagi memaksa pemain yang attempt-nya sudah selesai masuk kembali ke balapan saat anggota lain masih racing.
 - Pemain yang selesai dapat melihat hasil sementara, menunggu hasil room lengkap, atau keluar room. Tombol SIAP/MULAI hanya aktif pada status waiting.
