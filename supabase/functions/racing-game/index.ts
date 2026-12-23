@@ -140,7 +140,7 @@ Deno.serve(async(req:Request)=>{
   const nextQuestion=finished?null:makeQuestion(q.grade),now=new Date().toISOString();
   let points:number|null=null;
   if(finished){
-   points=attempt.attempt_type==="qualification"?0:correctCount*10+Math.floor(boost/10);
+   points=correctCount*10+Math.floor(boost/10);
    const {data:completed,error:completeError}=await admin.rpc("complete_racing_attempt",{
     p_attempt_id:attempt.id,p_player_id:userData.user.id,p_expected_round:expectedRound,
     p_correct_count:correctCount,p_boost:boost,p_completed_at:now,
