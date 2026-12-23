@@ -2,7 +2,7 @@
 Diperbarui: 23 Desember 2026.
 
 ## Status terbaru — 23 Desember 2026
-Branch audit memuat pilihan mode grid, start room atomik, countdown, official race attempts, private Broadcast untuk kart remote, dan standings room dasar. Supabase Functions CI #27 serta Mini Universe CI #439 SUCCESS. Migration belum diuji di non-production/Production; browser, dua akun, 15 peserta, pengukuran Realtime, dan reconnect penuh masih terbuka. `main` dan Production tidak berubah.
+Branch audit memuat pilihan mode grid, start room atomik, countdown, official race attempts, private Broadcast untuk kart remote, dan standings room dasar. Supabase Functions CI #28 serta Mini Universe CI #443 SUCCESS. Migration belum diuji di non-production/Production; browser, dua akun, 15 peserta, pengukuran Realtime, dan reconnect penuh masih terbuka. `main` dan Production tidak berubah.
 
 
 ## Selesai di sisi kode/server
@@ -253,7 +253,7 @@ Detail bukti dan urutan batch: [PRODUCT_AUDIT_2026-12-22](PRODUCT_AUDIT_2026-12-
 - [x] Kart remote lewat private Realtime Broadcast; gerak tidak menulis ke PostgreSQL.
 - [x] Refresh manual room; cleanup expired tidak lagi berjalan pada setiap pembacaan/ready.
 - [ ] Migration source belum diuji atau diterapkan di non-production/Production.
-- [x] Mini Universe CI #439 SUCCESS (TypeScript check dan production build).
+- [x] Mini Universe CI #443 SUCCESS (TypeScript check dan production build).
 - [ ] Reconnect memulihkan attempt dan soal, tetapi posisi lintasan/state visual perlu uji dan penyempurnaan.
 - [x] Standings room dasar sudah ditampilkan dari ledger; [ ] uji browser dan sambungan ke leaderboard global masih terbuka.
 - [ ] Uji dua akun/perangkat, host disconnect/leave, mode fallback, dan klik start ganda belum dilakukan.
