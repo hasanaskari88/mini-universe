@@ -225,7 +225,7 @@ Peringkat kualifikasi juga diturunkan dari hasil tersimpan dengan urutan benar t
 
 
 ## 23 Desember 2026 — implementasi terpadu room race
-- Menambahkan migration source untuk `grid_mode`, RPC perubahan mode/ready atomik, reward gating qualification, dan RPC start room atomik.
+- Menambahkan migration source untuk `grid_mode`, RPC perubahan mode/ready atomik, reward gating qualification, RPC fail+elapsed atomik, dan RPC start room atomik.
 - Menambahkan mode qualification, solo-best, random; solo-best memakai hasil practice terbaik sesuai kelas dan fallback undian server.
 - Memperluas `racing-lobby` untuk mode, roster, refresh, dan cleanup expired room hanya saat create.
 - Memperluas `racing-game` untuk start_room/activate_room, attempt race per anggota, countdown timestamp, status racing/finished, serta idempotensi reconnect.
