@@ -51,6 +51,7 @@ export default function RacingPage() {
   const touchStartY = useRef<number | null>(null);
   const failedRef = useRef(false);
   const livesRef = useRef(3);
+  const autoStartRequested = useRef(false);
   const boostActive = boostMs > 0;
 
   useEffect(() => {
@@ -102,7 +103,10 @@ export default function RacingPage() {
   }, [audio, grade, supabase]);
 
   useEffect(() => {
-    if (raceMode && roomId) void startRace();
+    if (raceMode && roomId && !autoStartRequested.current) {
+      autoStartRequested.current = true;
+      void startRace();
+    }
   }, [raceMode, roomId, startRace]);
 
   useEffect(() => {
