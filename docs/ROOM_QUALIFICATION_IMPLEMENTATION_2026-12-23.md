@@ -37,8 +37,8 @@ Menghubungkan portal Lounge ke halaman Grisan Circuit yang sama untuk menjalanka
 
 ## CI source check
 - Supabase Functions CI run #7: **SUCCESS** — seluruh empat Edge Function lolos Deno check sebelum batch ini.
-- Supabase Functions CI run #10: **SUCCESS** — keempat Edge Function lolos Deno check setelah perbaikan tipe broadcast.
-- Mini Universe CI run #395: **SUCCESS** — TypeScript check dan Next.js production build lulus.
+- Supabase Functions CI run #11: **SUCCESS** — keempat Edge Function lolos Deno check, termasuk peringkat kualifikasi dan broadcast room.
+- Mini Universe CI run #397: **SUCCESS** — TypeScript check dan Next.js production build lulus.
 - Mini Universe CI run #389: **SUCCESS** — TypeScript check dan Next.js production build lulus untuk batch sebelumnya.
 
 ## Prinsip yang dipertahankan
