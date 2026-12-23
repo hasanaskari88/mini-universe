@@ -184,3 +184,15 @@ Detail: [Batch Lounge dan PIN 23 Desember 2026](LOBBY_AND_PIN_BATCH_2026-12-23.m
 - Arsip: [ROOM_QUALIFICATION_IMPLEMENTATION_2026-12-23.md](ROOM_QUALIFICATION_IMPLEMENTATION_2026-12-23.md).
 
 - [x] Hitung peringkat kualifikasi deterministik (benar terbanyak, waktu tercepat, ID sebagai pemutus seri) dan tampilkan di roster. Ini dasar urutan grid; visual grid 5×3 tetap belum dibuat.
+
+
+## Starting grid fleksibel dan realtime hemat — keputusan 23 Desember 2026
+- [x] Tetapkan mode kualifikasi khusus, hasil solo/practice terbaik, dan acak server-side.
+- [x] Tetapkan fallback undian bagi peserta mode hasil solo yang belum memiliki hasil solo valid.
+- [x] Tetapkan private Realtime event-driven + snapshot server, dengan refresh manual sebagai cadangan; tanpa polling agresif.
+- [ ] Tambahkan mode grid ke kontrak room dan roster.
+- [ ] Terapkan aturan kelayakan ready dan host start sesuai mode.
+- [ ] Susun grid server-side dan simpan snapshot posisi pada `racing_attempts.grid_position`.
+- [ ] Countdown memakai `racing_rooms.started_at`; lanjutkan ke kart remote dan Broadcast terbatas.
+- [ ] Ukur beban/latency sebelum mempertimbangkan layanan realtime terpisah.
+- Detail: [ROOM_STARTING_GRID_AND_REALTIME_DECISIONS_2026-12-23.md](ROOM_STARTING_GRID_AND_REALTIME_DECISIONS_2026-12-23.md).
