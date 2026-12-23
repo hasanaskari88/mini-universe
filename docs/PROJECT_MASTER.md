@@ -634,3 +634,7 @@ Desain sesi balapan bersama dan kualifikasi gratis telah diarsipkan. Satu room a
 - [ ] Implementasikan host start, countdown bersama, grid 5×3, 14 kart remote, serta hasil race pada attempt yang sama.
 - [ ] Terapkan migration, deploy Edge Function/Vercel secara terkoordinasi, lalu uji dua akun dan 15 akun.
 - Detail: [ROOM_QUALIFICATION_IMPLEMENTATION_2026-12-23.md](ROOM_QUALIFICATION_IMPLEMENTATION_2026-12-23.md). Belum ada perubahan Production.
+
+
+## Room qualification update
+Kualifikasi kini terhubung dengan roster Lounge: status, skor, dan waktu disimpan/dibaca dari `racing_attempts`; pemain hanya dapat menyatakan siap setelah kualifikasi selesai. Durasi dicatat melalui RPC penyelesaian yang sama. Fitur sesi balapan bersama dan grid 15 kart masih pekerjaan berikutnya. Source belum di-deploy. Arsip teknis: `ROOM_QUALIFICATION_IMPLEMENTATION_2026-12-23.md`.
