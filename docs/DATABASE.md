@@ -70,7 +70,7 @@ Migration 20261222041658_harden_room_lifecycle_and_server_broadcasts:
 Migration baru `20261223040000_unify_room_grid_and_atomic_start.sql` menambahkan:
 - `racing_rooms.grid_mode`: `qualification | solo_best | random`.
 - RPC `set_racing_room_grid_mode(room, host, mode)`: lock room, cek host/status, update mode dan reset seluruh `is_ready=false` dalam satu transaksi.
-- RPC `start_racing_room(room, host, questions)`: idempotent; validasi roster, minimum 2, semua ready, eligibility mode, dan konflik attempt aktif; hitung/persist grid; buat attempt race seluruh pemain; atur `started_at` bersama.
+- RPC `start_racing_room(room, host, questions)`: idempotent; validasi roster, minimum 2, semua ready, eligibility mode, dan konflik attempt aktif; hitung/persist grid; buat attempt race seluruh pemain; atur `started_at` dan `question_started_at` bersama agar timer soal mulai tepat setelah countdown.
 - RPC `fail_racing_attempt(attempt, player, failed_at)`: menandai attempt failed dan menghitung elapsed time secara atomik.
 - `complete_racing_attempt` reward gating: qualification hanya placement dan tidak memberi poin tambahan; practice/race tetap melalui `player_point_events`.
 
