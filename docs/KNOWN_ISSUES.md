@@ -325,3 +325,13 @@ Isu yang benar-benar masih terbuka:
 - [ ] Login CBT dan Grisan masih memakai dua sistem Auth berbeda; SSO belum tersedia/teruji. Jangan menyebut login satu kali sudah aktif.
 - [ ] Endpoint sinkronisasi bank soal rekanan belum aktif. Pekerjaan ini ditunda sampai alur utama game dan hasil akhir sederhana stabil.
 - [ ] Uji visual/play-through game HTML desktop dan HP masih diperlukan.
+
+
+## Audit sinkronisasi Lounge/Waiting Room — 23 Desember 2026
+- [x] Source frontend sudah subscribe private Broadcast `room_changed` pada channel `racing-room:<id>` dan mengambil snapshot ulang melalui `racing-lobby?action=get`.
+- [x] Ditemukan celah: aksi `join`, `ready`, `grid_mode`, dan `leave` di `racing-lobby` belum mengirim `room_changed` setelah mutasi berhasil. Pemanggil melihat snapshot terbaru dari respons, tetapi anggota lain dapat tertinggal.
+- [x] `racing-game` sudah memiliki `notifyRoomChanged` untuk beberapa transisi attempt/race; event belum mencakup lifecycle lobby.
+- [x] Daftar room belum berlangganan invalidasi room-list; pembaruan saat ini mengandalkan tombol segarkan manual.
+- [ ] Uji dua akun/perangkat untuk join, ready, mode, leave, dan reconnect masih pending. Temuan di atas berasal dari inspeksi source, bukan klaim uji runtime.
+- [ ] Perbaikan yang disarankan: satu helper Broadcast di `racing-lobby`, dipanggil setelah mutasi sukses; snapshot Edge Function tetap sumber kebenaran, refresh manual fallback, tanpa polling atau tabel/layanan baru.
+- Detail temuan, peta arsitektur, dan rencana verifikasi: [LOUNGE_WAITING_ROOM_SYNC_AUDIT_2026-12-23.md](LOUNGE_WAITING_ROOM_SYNC_AUDIT_2026-12-23.md).
