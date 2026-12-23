@@ -100,3 +100,13 @@ Tidak ada checklist browser/multi-akun/kapasitas yang boleh dinyatakan lulus han
 - [ ] Deploy Production setelah CI sukses.
 - [ ] Uji visual pada desktop dan HP.
 - [ ] Uji dua akun sampai finish dan verifikasi hasil/leaderboard/riwayat.
+
+
+## Rilis HUD dan kontrol sentuh — 23 Desember 2026
+- [x] Main CI #475 SUCCESS untuk perubahan scene/HUD/steering.
+- [x] Main CI #476 SUCCESS untuk teks petunjuk kontrol terbaru.
+- [x] Code Archive #46 SUCCESS untuk commit `5a5041c0481c50fb89548db1b3c72335c287299c`.
+- [x] Vercel Production `dpl_CPJZb8jbUWtRABa4GxeuK7zVheSh` READY.
+- [x] `/racing` HTTP 200; HTML production memuat petunjuk sentuh sisi kiri/kanan dan tidak lagi menyebut tombol arah layar.
+- [ ] Uji visual langsung di HP dan desktop.
+- [ ] Uji dua akun sampai finish dan cek hasil, leaderboard, serta riwayat.
