@@ -102,3 +102,18 @@ Nickname cepat/random boleh menjadi tampilan atau alias, tetapi jangan membuat a
 - [x] GitHub Actions #355 — TypeScript check dan production build SUCCESS.
 - [x] Tidak ada Vercel preview/production deployment dari branch audit.
 - [ ] Uji browser visual, simpan/muat ulang, dua akun, multi-angle, desktop/ponsel sebelum rilis.
+
+
+## Implementasi Batch 3A/3B — 23 Desember 2026
+
+- [x] Source migration untuk kapasitas room baru 15 pemain; existing room mempertahankan kapasitas tersimpan. **Belum diterapkan ke Supabase.**
+- [x] Source RPC create room menetapkan kapasitas 15; join tetap divalidasi atomik di database.
+- [x] Roster Lounge/scene disiapkan untuk 15 pemain (14 avatar anggota lain + avatar lokal).
+- [x] Lounge menampilkan jumlah pemain siap dan menjelaskan bahwa status siap belum memulai balapan bersama.
+- [x] Admin: source reset PIN massal semua/peserta pilihan, PIN khusus 6–8 angka, hasil sukses/gagal per pemain, serta cetak banyak kartu.
+- [x] PIN khusus tersedia pada pembuatan akun massal.
+- [ ] Terapkan migration dan deploy Edge Function admin saat rilis terkoordinasi.
+- [ ] CI/build, Deno check, uji browser, reset 30 peserta, dan cetak kartu.
+- [ ] Multiplayer start/countdown/session/qualification/grid belum dibuat: solo race belum memiliki session ID bersama dan metrik finish kualifikasi. Jangan menampilkan tombol mulai bersama sebelum kontrak itu tersedia.
+
+Detail: [Batch Lounge dan PIN 23 Desember 2026](LOBBY_AND_PIN_BATCH_2026-12-23.md).
