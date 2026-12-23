@@ -1,3 +1,4 @@
+-- Grisan Universe question-bank integration foundation, version 1.
 -- Private, server-only cache for the TKA partner question bank.
 create table if not exists public.universe_question_packages (
   id uuid primary key default gen_random_uuid(),
