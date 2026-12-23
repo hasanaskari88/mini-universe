@@ -478,3 +478,11 @@ Catatan ini **menggantikan status migration yang masih tertulis pending/gagal pa
 - Tombol SIAP/MULAI dan portal dibatasi hanya untuk room waiting; tombol keluar tetap tersedia.
 - Commit: `6c3c208efea98cd512b502639724a9572f112f93`.
 - Menunggu CI dan Code Archive; belum ada browser E2E, Production DB/function change, atau deployment.
+
+
+## 24 Desember 2026 — mengurangi broadcast room duplikat
+
+- Pemeriksaan trigger Production menunjukkan UPDATE status room otomatis memicu private room_changed.
+- Edge Function racing-game start_room sebelumnya mengirim event yang sama sekali lagi. Broadcast manual duplikat dihapus pada commit 9900238b15a18dcd683e4b2a7117c43e0a15fcea.
+- Tidak mengubah trigger, policy, private channel, atau database Production; hanya source Edge Function.
+- Menunggu Supabase Functions CI dan Code Archive; tidak ada deploy.
