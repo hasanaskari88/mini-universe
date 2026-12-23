@@ -15,10 +15,10 @@
 - [x] Hilangkan broadcast room_changed duplikat setelah start room; gunakan trigger status database yang sudah ada.
 - [x] Samakan bootstrap JWT private channel kart dengan Lounge; subscribe hanya setelah getSession + realtime.setAuth.
 - [x] Harden cleanup qualification historis: start room menutup attempt qualification aktif milik anggota, termasuk attempt yatim yang room_id-nya sudah NULL.
-- [ ] Audit leave/host transfer/reconnect secara statis dari source + migration.
+- [x] Review source SQL leave/host transfer: attempt race ditutup sebagai failed, membership dihapus, host dipindah atau room terakhir dihapus, dan room selesai bila tidak ada attempt aktif.
 - [ ] Pengujian browser dua akun/perangkat tetap menunggu ketersediaan perangkat; bukan blocker pekerjaan audit dan dokumentasi.
 - [ ] Rilis Production hanya setelah perubahan kode/backend yang memang perlu dirilis sudah diverifikasi. Tidak ada Preview deployment.
 
-Detail audit: [ROOM_FLOW_STATIC_AUDIT_2026-12-24](ROOM_FLOW_STATIC_AUDIT_2026-12-24.md).
+Status batch otoritatif: [BATCH_REPAIR_STATUS_2026-12-24](BATCH_REPAIR_STATUS_2026-12-24.md). Detail teknis: [ROOM_FLOW_STATIC_AUDIT_2026-12-24](ROOM_FLOW_STATIC_AUDIT_2026-12-24.md).
 
 # Roadmap Grisan Universe
