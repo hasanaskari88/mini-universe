@@ -1,24 +1,14 @@
 ## Prioritas aktif — 24 Desember 2026
 
-**Fokus sekarang: audit hasil balapan dan sinkronisasi arsip, bukan menunggu pengujian manual.**
+**Fokus: tutup celah konsistensi data dan sambungkan alur belajar tanpa mengganggu Grisan Circuit.**
 
-- [x] Satukan alur room: semua siap → host mulai → grid acak server → countdown → lima soal/BOOST.
-- [x] Hapus qualification dari status lobby, ready guard, UI aktif, dan routing room.
-- [x] Bersihkan pemulihan room waiting yang kedaluwarsa pada jalur current/get.
-- [x] Pertahankan attempt qualification lama sebagai histori; tidak menghapus catatan.
-- [x] Selaraskan guard reward legacy di Edge Function dengan RPC database; qualification historis tetap nol poin, practice/race aktif memakai formula normal (commit 0b1959f).
-- [x] Mini Universe CI #521, Supabase Functions CI #44, Code Archive #197 dan #204 SUCCESS untuk source serta arsip terbaru.
-- [ ] Siapkan satu rilis terkoordinasi setelah source stabil: migration penyatuan room + Edge Functions + aplikasi. Production saat ini masih 26 migration dan RPC start lama; jangan deploy parsial.
-- [x] Audit jalur hasil source: complete attempt → player_point_events → overall leaderboard/admin activity.
-- [x] Selaraskan filter attempt aktif dan tie-break leaderboard racing dengan hasil room; gunakan elapsed_ms server agar countdown tidak dihitung.
-- [x] Perbaiki loop navigasi pemain yang finish lebih awal: pemain selesai dapat menunggu hasil teman di Lounge; pemain active tetap diarahkan ke race.
-- [x] Hilangkan broadcast room_changed duplikat setelah start room; gunakan trigger status database yang sudah ada.
-- [x] Samakan bootstrap JWT private channel kart dengan Lounge; subscribe hanya setelah getSession + realtime.setAuth.
-- [x] Harden cleanup qualification historis: start room menutup attempt qualification aktif milik anggota, termasuk attempt yatim yang room_id-nya sudah NULL.
-- [x] Review source SQL leave/host transfer: attempt race ditutup sebagai failed, membership dihapus, host dipindah atau room terakhir dihapus, dan room selesai bila tidak ada attempt aktif.
-- [ ] Pengujian browser dua akun/perangkat tetap menunggu ketersediaan perangkat; bukan blocker pekerjaan audit dan dokumentasi.
-- [ ] Rilis Production hanya setelah perubahan kode/backend yang memang perlu dirilis sudah diverifikasi. Tidak ada Preview deployment.
+- [x] Audit terpadu admin, Lounge, Hub Game, bank soal, hasil, dan leaderboard.
+- [ ] Satu batch paginasi profil/kelas pada admin activity, daftar peserta, reset PIN massal, dan leaderboard.
+- [ ] Hubungkan assignment paket soal aktif ke runtime server; kunci jawaban dan validasi tetap privat.
+- [ ] Tetapkan kontrak sesi/hasil HTML sebelum menyimpan hasil atau memberi poin.
+- [ ] E2E dua akun/perangkat, reconnect, visual HP/desktop, dan beban tetap menunggu perangkat; bukan alasan menghentikan audit statis.
+- [ ] Rilis Production hanya setelah gerbang rilis terkoordinasi. Tidak ada Preview deployment.
 
-Status batch otoritatif: [BATCH_REPAIR_STATUS_2026-12-24](BATCH_REPAIR_STATUS_2026-12-24.md). Detail teknis: [ROOM_FLOW_STATIC_AUDIT_2026-12-24](ROOM_FLOW_STATIC_AUDIT_2026-12-24.md).
+Detail temuan dan urutan batch: [Audit Terpadu Admin, Lounge, Hub Game, dan Hasil](UNIVERSE_SUPPORT_FLOW_AUDIT_2026-12-24.md). Status Room/Race: [BATCH_REPAIR_STATUS_2026-12-24](BATCH_REPAIR_STATUS_2026-12-24.md). Status ledger: [POINT_LEDGER_AUDIT_2026-12-24](POINT_LEDGER_AUDIT_2026-12-24.md).
 
 # Roadmap Grisan Universe
