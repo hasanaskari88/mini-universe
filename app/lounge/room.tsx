@@ -139,10 +139,11 @@ export default function LoungeRoom() {
   }, [room?.id]);
 
   useEffect(() => {
-    if (room?.id && (room.status === "starting" || room.status === "racing")) {
-      router.replace(`/racing?roomId=${room.id}&grade=${room.grade}&mode=race`);
-    }
-  }, [room?.id, room?.grade, room?.status, router]);
+    if (!room?.id || (room.status !== "starting" && room.status !== "racing")) return;
+    const ownAttempt = room.raceResults.find(result => result.playerId === currentUserId);
+    const ownAttemptFinished = ownAttempt?.status === "completed" || ownAttempt?.status === "failed";
+    if (!ownAttemptFinished) router.replace(`/racing?roomId=${room.id}&grade=${room.grade}&mode=race`);
+  }, [room?.id, room?.grade, room?.status, room?.raceResults, currentUserId, router]);
 
   useEffect(() => {
     if (!room?.id) { setRoomChannelReady(false); return; }
@@ -313,6 +314,8 @@ export default function LoungeRoom() {
   </main>;
 
   const myRoomPlayer = room.players.find((member) => member.playerId === currentUserId);
+  const myRaceResult = room.raceResults.find((result) => result.playerId === currentUserId);
+  const ownRaceFinished = myRaceResult?.status === "completed" || myRaceResult?.status === "failed";
   const readyCount = room.players.filter((member) => member.isReady).length;
   return <main className="online-lounge">
     <header className="lounge-topbar">
@@ -323,13 +326,13 @@ export default function LoungeRoom() {
     </header>
     {announcement ? <div className="lounge-announcement" role="status"><span>📢</span><div><b>PENGUMUMAN ROOM</b><strong>{announcement}</strong></div></div> : null}
     <section className="lounge-room">
-      <ThreeWorldScene players={room.players.filter((member) => member.playerId !== currentUserId).map((member) => ({ display_name: member.displayName, avatar_key: member.avatarKey, avatar_config: member.avatarConfig }))} localAvatarKey={player?.avatar_key || "explorer-01"} localAvatarConfig={player?.avatar_config} onEnter={() => { if (myRoomPlayer?.isHost) void startRoomRace(); else setRoomError("Tunggu host memulai balapan setelah semua pemain siap."); }}/>
-      <div className="lounge-room-title"><span>{room.status === "finished" ? "RACE FINISHED" : "WAITING LOUNGE"}</span><strong>{room.status === "finished" ? "Balapan selesai!" : "Tempat berkumpul sebelum balapan"}</strong><small>{room.status === "finished" ? "Lihat hasil dan peringkat balapan room." : `${readyCount}/${room.players.length} pemain siap · Minimal 2 pemain. Semua pemain tekan SIAP, lalu host mulai. Posisi start diacak oleh server.`}</small></div>
-      {room.status === "finished" ? <section className="lounge-room-results" aria-label="Hasil balapan room">
-        <header><strong>🏆 HASIL BALAPAN</strong><span>{room.raceResults.length} PEMAIN</span></header>
+      <ThreeWorldScene players={room.players.filter((member) => member.playerId !== currentUserId).map((member) => ({ display_name: member.displayName, avatar_key: member.avatarKey, avatar_config: member.avatarConfig }))} localAvatarKey={player?.avatar_key || "explorer-01"} localAvatarConfig={player?.avatar_config} onEnter={() => { if (room.status !== "waiting") setRoomError(room.status === "finished" ? "Balapan room sudah selesai." : "Balapan sudah dimulai. Selesaikan balapanmu atau tunggu hasil room."); else if (myRoomPlayer?.isHost) void startRoomRace(); else setRoomError("Tunggu host memulai balapan setelah semua pemain siap."); }}/>
+      <div className="lounge-room-title"><span>{room.status === "finished" ? "RACE FINISHED" : room.status === "racing" ? (ownRaceFinished ? "YOUR RACE FINISHED" : "RACE IN PROGRESS") : room.status === "starting" ? "COUNTDOWN" : "WAITING LOUNGE"}</span><strong>{room.status === "finished" ? "Balapan selesai!" : room.status === "racing" && ownRaceFinished ? "Kamu sudah finish!" : room.status === "racing" ? "Balapan sedang berlangsung" : room.status === "starting" ? "Balapan segera dimulai" : "Tempat berkumpul sebelum balapan"}</strong><small>{room.status === "finished" ? "Lihat hasil dan peringkat balapan room." : room.status === "racing" && ownRaceFinished ? "Menunggu pemain lain menyelesaikan balapan. Hasil room akan lengkap setelah semua attempt selesai." : room.status === "racing" ? "Selesaikan lima soal untuk mencapai finish." : room.status === "starting" ? "Countdown bersama sedang berjalan." : `${readyCount}/${room.players.length} pemain siap · Minimal 2 pemain. Semua pemain tekan SIAP, lalu host mulai. Posisi start diacak oleh server.`}</small></div>
+      {room.status === "finished" || ownRaceFinished ? <section className="lounge-room-results" aria-label="Hasil balapan room">
+        <header><strong>🏆 {room.status === "finished" ? "HASIL BALAPAN" : "HASIL SEMENTARA"}</strong><span>{room.raceResults.filter(result => result.status === "completed").length}/{room.raceResults.length} FINISH</span></header>
         <ol>{room.raceResults.map(result => <li key={result.playerId}>
           <b>{result.rank ? `#${result.rank}` : "—"} {result.displayName}</b>
-          <span>{result.status === "completed" ? `${result.correctCount}/5 benar · ${result.elapsedMs != null ? (result.elapsedMs / 1000).toFixed(1) + " dtk" : "—"} · BOOST ${result.boost}%` : "Belum menyelesaikan balapan"}</span>
+          <span>{result.status === "completed" ? `${result.correctCount}/5 benar · ${result.elapsedMs != null ? (result.elapsedMs / 1000).toFixed(1) + " dtk" : "—"} · BOOST ${result.boost}%` : result.status === "failed" ? "Belum menyelesaikan balapan" : "Sedang balapan"}</span>
         </li>)}</ol>
       </section> : null}
 
@@ -364,8 +367,8 @@ export default function LoungeRoom() {
         <div className="lounge-control-pad" aria-label="Kontrol gerak avatar"><button onPointerDown={(event) => startMove(event, "ArrowLeft")} onPointerUp={(event) => stopMove(event, "ArrowLeft")} onPointerCancel={(event) => stopMove(event, "ArrowLeft")} onLostPointerCapture={() => window.dispatchEvent(new KeyboardEvent("keyup", { key: "ArrowLeft" }))} aria-label="Bergerak kiri">←</button><button onPointerDown={(event) => startMove(event, "ArrowUp")} onPointerUp={(event) => stopMove(event, "ArrowUp")} onPointerCancel={(event) => stopMove(event, "ArrowUp")} onLostPointerCapture={() => window.dispatchEvent(new KeyboardEvent("keyup", { key: "ArrowUp" }))} aria-label="Bergerak maju">↑</button><button onPointerDown={(event) => startMove(event, "ArrowDown")} onPointerUp={(event) => stopMove(event, "ArrowDown")} onPointerCancel={(event) => stopMove(event, "ArrowDown")} onLostPointerCapture={() => window.dispatchEvent(new KeyboardEvent("keyup", { key: "ArrowDown" }))} aria-label="Bergerak mundur">↓</button><button onPointerDown={(event) => startMove(event, "ArrowRight")} onPointerUp={(event) => stopMove(event, "ArrowRight")} onPointerCancel={(event) => stopMove(event, "ArrowRight")} onLostPointerCapture={() => window.dispatchEvent(new KeyboardEvent("keyup", { key: "ArrowRight" }))} aria-label="Bergerak kanan">→</button></div>
         <span className="lounge-hint">GERAKKAN AVATAR · DEKATI PORTAL BIRU · TEKAN E</span>
         <div className="lounge-room-bottom-actions">
-          <button className="lounge-ready-button" disabled={roomBusy} onClick={() => void toggleReady()}>{myRoomPlayer?.isReady ? "BATAL SIAP" : "SAYA SIAP"}</button>
-          {myRoomPlayer?.isHost ? <button className="lounge-enter" disabled={roomBusy || room.players.length < 2 || readyCount !== room.players.length || room.status !== "waiting"} onClick={() => void startRoomRace()}>MULAI BALAPAN BERSAMA →</button> : null}
+          {room.status === "waiting" ? <button className="lounge-ready-button" disabled={roomBusy} onClick={() => void toggleReady()}>{myRoomPlayer?.isReady ? "BATAL SIAP" : "SAYA SIAP"}</button> : null}
+          {myRoomPlayer?.isHost && room.status === "waiting" ? <button className="lounge-enter" disabled={roomBusy || room.players.length < 2 || readyCount !== room.players.length} onClick={() => void startRoomRace()}>MULAI BALAPAN BERSAMA →</button> : null}
           <button className="lounge-leave-button" disabled={roomBusy} onClick={() => void leaveRoom()}>KELUAR & GANTI ROOM</button>
         </div>
       </div>
