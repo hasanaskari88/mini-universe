@@ -441,3 +441,14 @@ Catatan ini **menggantikan status migration yang masih tertulis pending/gagal pa
 - CI dan Code Archive yang dipicu commit scoring/dokumentasi harus diperiksa setelah workflow selesai; tidak menganggap sukses sebelum ada hasil.
 - Pengujian dua akun/perangkat, HP dan reconnect tetap menunggu ketersediaan perangkat, tetapi tidak menghentikan audit statis.
 - Tidak ada perubahan Production database, Edge Function Production, Vercel Production, atau Preview deployment.
+
+
+## 24 Desember 2026 — audit leaderboard dan baseline Production
+
+- Audit source menemukan leaderboard mode racing sebelumnya membaca seluruh attempt completed, termasuk attempt qualification lama.
+- Memperbaiki query `supabase/functions/leaderboard/index.ts` agar hanya memasukkan attempt `practice` dan `race`; histori qualification tetap tersedia di dashboard aktivitas admin.
+- Pemeriksaan Supabase Production read-only: 26 migration; Edge Functions `racing-lobby v6`, `racing-game v12`, `leaderboard v8`, `admin-player-management v9` ACTIVE dengan `verify_jwt=true`.
+- Definisi RPC `start_racing_room` di Production masih memakai `grid_mode`, qualification/solo-best. Migration penyatuan room pada source `main` belum diterapkan di Production.
+- Artinya source terbaru belum menjadi versi live. Tidak melakukan perubahan Production DB, deploy Edge Function, Vercel Production, atau Preview.
+- Rilis selanjutnya harus terkoordinasi setelah validasi source, bukan deploy parsial.
+- Detail: [ROOM_FLOW_STATIC_AUDIT_2026-12-24](ROOM_FLOW_STATIC_AUDIT_2026-12-24.md).
