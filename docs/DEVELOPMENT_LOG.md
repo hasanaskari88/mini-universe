@@ -1,3 +1,12 @@
+## 24 Desember 2026 — audit terpadu alur pendukung
+- Audit source mencakup admin/player management, rekap aktivitas, leaderboard Lounge, bank soal, katalog Hub Game, dan dua game HTML.
+- Gerbang admin berlapis sudah ada; panel mendukung bulk-create, edit nama, penempatan kelas, reset PIN, dan cetak kartu login.
+- Ditemukan query profil/kelas belum dipaginasi di admin activity, daftar pemain, reset PIN massal, dan leaderboard; ledger/attempt sudah dibaca bertahap.
+- Assignment paket soal di panel belum digunakan oleh runtime; Grisan Circuit masih memakai generator server dan HTML memakai QUIZ_DATA statis.
+- Hasil HTML belum memiliki sesi server/validator. Tidak boleh memberi poin resmi berdasarkan angka mentah browser.
+- Tidak ada perubahan runtime, migration, Production DB, Edge Function deploy, atau Vercel deployment pada audit ini.
+- Rincian dan urutan batch: [Audit Terpadu Admin, Lounge, Hub Game, dan Hasil](UNIVERSE_SUPPORT_FLOW_AUDIT_2026-12-24.md).
+
 ## 24 Desember 2026 — validasi akhir audit ledger poin
 - Mini Universe CI run 51461359260 SUCCESS (TypeScript check + production build).
 - Supabase Functions CI run 51461353094 SUCCESS (Deno check racing-lobby, racing-game, leaderboard, admin-player-management).
