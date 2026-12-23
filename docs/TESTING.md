@@ -157,3 +157,20 @@ Tidak ada checklist browser/multi-akun/kapasitas yang boleh dinyatakan lulus han
 - [ ] Uji leaderboard Universe/sekolah/kelas dengan akun nyata.
 - [ ] Uji soal dan validasi server pada setiap game; mapping paket belum berarti runtime game sudah memakai bank cache.
 - [ ] Uji visual desktop/HP dan E2E dua akun.
+
+
+## Lounge / Waiting Room sync — baseline dan gerbang verifikasi (23 Desember 2026)
+- [x] Verifikasi read-only Production: trigger database mengirim private `room_changed`; snapshot dibaca melalui `racing-lobby?action=get`.
+- [x] Verifikasi private channel policy tetap berbasis keanggotaan room.
+- [x] Baseline log: dua penolakan `Unauthorized` pada private topic; penyebab belum diketahui.
+- [x] Baseline volume 24 jam: 11 event tersimpan pada 3 room topic; bukan hitungan billing messages.
+- [ ] Telusuri lifecycle auth/session dan token sebelum subscribe; uji expiry/refresh token, urutan join-subscribe, pergantian room, dan cleanup channel lama.
+- [ ] Implementasikan coalescing setelah penyebab auth dipahami: paling banyak satu request snapshot aktif dan satu susulan jika event baru masuk saat fetch berlangsung.
+- [ ] Pastikan snapshot terakhir tetap terlihat saat refresh gagal dan tombol refresh manual tetap berfungsi.
+- [ ] Dua akun: join, ready/unready, perubahan mode, leave/host transfer; semua layar harus menampilkan roster/status yang sama.
+- [ ] Reconnect dan pergantian sesi: tidak ada channel ganda, membership ganda, atau request refresh bertumpuk.
+- [ ] Ukur event, jumlah `get`, latency, error channel dan penggunaan Realtime setelah patch.
+- [ ] Regresi Grisan Circuit, hasil, reward ledger dan leaderboard.
+- [ ] Baru setelah semua langkah lulus, tandai Roadmap/Known Issues selesai dan pertimbangkan deploy Production.
+
+Catatan: CI/build saja tidak membuktikan sinkronisasi browser dua akun. Jangan mengaktifkan polling, channel public, broadcast duplikat, atau provider baru sebagai jalan pintas.
