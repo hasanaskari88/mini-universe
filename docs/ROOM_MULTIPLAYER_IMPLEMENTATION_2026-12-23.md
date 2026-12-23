@@ -19,7 +19,7 @@ File baru: `supabase/migrations/20261223040000_unify_room_grid_and_atomic_start.
 - Mode solo-best memakai hasil practice selesai sesuai kelas; pemain tanpa hasil sah mendapat slot fallback acak. Mode random diacak sekali dan posisi disimpan.
 - Jika host memilih mode non-kualifikasi, kualifikasi room yang masih aktif ditutup sebagai failed dalam transaksi start; attempt practice aktif tidak disentuh dan tetap memblokir start.
 
-Migration belum diterapkan ke database mana pun. SQL perlu direview dan diuji pada lingkungan non-production sebelum rilis.
+Migration telah lulus pengujian instalasi bersih pada Supabase lokal sementara melalui GitHub Actions. Migration belum diterapkan ke Supabase Production; review rilis tetap wajib.
 
 ### Edge Functions
 - `racing-lobby`: menyertakan grid mode/timestamp pada snapshot; pilihan mode hanya untuk host saat room waiting; reset ready atomik; ready tidak mewajibkan qualification untuk mode solo-best/random.
@@ -61,7 +61,7 @@ Branch audit tetap menjadi tempat integrasi. `main`, Supabase Production, dan Ve
 - RPC leave kini menutup attempt race pemain yang keluar saat status starting/racing sebagai failed, mencatat durasi dari timestamp start bersama, mempertahankan attempt untuk standings, dan menyelesaikan room jika seluruh attempt sudah terminal.
 - Roster hasil mengambil profil berdasarkan seluruh attempt race, sehingga nama pemain yang keluar tetap terlihat di hasil.
 - RPC baru/diubah memakai `search_path = ''` dan seluruh tabel dirujuk dengan schema `public`; akses execute dibatasi ke `service_role`.
-- Supabase Functions CI #29 SUCCESS setelah perubahan Edge Function. Migration SQL masih belum dapat diuji: akun hanya memiliki project Production aktif dan belum ada development branch.
+- Supabase Functions CI #29 SUCCESS setelah perubahan Edge Function. Catatan ini adalah snapshot sebelum pengujian lokal; hasil terbaru tercatat pada bagian verifikasi final di bawah.
 - Quotation Supabase untuk development branch: **US$0.01344 per jam**. Branch belum dibuat dan tidak ada biaya yang dimulai; perlu persetujuan eksplisit sebelum membuatnya.
 
 
@@ -86,5 +86,6 @@ Branch audit tetap menjadi tempat integrasi. `main`, Supabase Production, dan Ve
 - [x] Mini Universe CI #451 SUCCESS pada commit yang sama: TypeScript check dan production build.
 - Run database: https://github.com/heins14/grisan-universe/actions/runs/51255474510
 - Run build: https://github.com/heins14/grisan-universe/actions/runs/51255474484
+- Kedua hasil ini menggantikan catatan historis sebelumnya yang menyatakan migration belum dapat diuji. Pengujian tersebut berjalan di runner GitHub Actions dengan stack Supabase lokal ephemeral, bukan pada Production atau Development Branch cloud.
 - Tidak ada Supabase cloud development project, secret Production, perubahan DB Production, atau deployment.
 - Dua akun/browser, Deno check dan kapasitas 15 pemain tetap pending; CI migration/build bukan pengganti tes tersebut.
