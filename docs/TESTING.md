@@ -119,3 +119,11 @@ Tidak ada checklist browser/multi-akun/kapasitas yang boleh dinyatakan lulus han
 - [ ] Gunakan tombol kembali ke Hub Game dari masing-masing permainan.
 - [ ] Pastikan Grisan Circuit, room, dan leaderboard tidak berubah.
 - Catatan: game HTML mandiri belum menyimpan skor ke profil/leaderboard.
+
+
+## Hasil smoke check Hub Game — 23 Desember 2026
+- [x] Main CI #481 SUCCESS (TypeScript + Production build).
+- [x] Production READY: `dpl_3B4fQH5Edr2VJN7BYBPvJdf5YeWx`.
+- [x] HTTP 200: `/games`, `/games/dikejar-macan.html`, `/games/sirkus-3d.html`, `/lounge`.
+- [x] HTML Lounge memuat tautan `/games`.
+- [ ] Uji visual dan main sampai selesai pada desktop/HP.
