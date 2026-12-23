@@ -254,7 +254,7 @@ Peringkat kualifikasi juga diturunkan dari hasil tersimpan dengan urutan benar t
 - Mini Universe CI #451 sukses: TypeScript check dan production build. [Run](https://github.com/heins14/grisan-universe/actions/runs/51255474484).
 - Memperbaiki delimiter SQL `leave_racing_room` yang sebelumnya membuat migration tidak valid.
 - Tidak membuat Supabase Development Branch/project cloud kedua; tidak ada perubahan Production atau deployment.
-- Browser E2E, uji dua akun/perangkat, Deno check, dan uji kapasitas tetap belum dilakukan.
+- Deno type-check Edge Functions sudah lulus pada Supabase Functions CI #29; browser E2E, uji dua akun/perangkat, dan uji kapasitas tetap belum dilakukan.
 
 ## 23 Desember 2026 — sinkronisasi arsip dan review multiplayer
 - Meninjau ulang dokumen implementasi multiplayer, rekonsiliasi arsitektur, strategi testing, dan known issues terhadap hasil CI terbaru.
