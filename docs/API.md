@@ -32,7 +32,7 @@ Topic Realtime privat: `racing-room:<room-uuid>`. Trigger database mengirim `roo
 - `racing-lobby` action `get` mengembalikan `gridMode`, `startedAt`, status kualifikasi, ketersediaan hasil solo-best, dan `raceResults` dari attempt yang sama.
 - `racing-game` action `start_room` hanya dapat dimulai host; server membuat semua attempt race sekaligus melalui RPC dan mengembalikan attempt milik pemanggil.
 - `racing-game` action `activate_room` mengaktifkan status racing setelah `started_at` tercapai; idempotent untuk anggota room yang sama.
-- `answer` dan `fail` tetap memakai attempt yang ada. Qualification tidak menghasilkan poin; race/practice memakai reward ledger yang sama.
+- `answer` dan `fail` tetap memakai attempt yang ada. Fail menggunakan RPC atomik untuk status/durasi. Qualification tidak menghasilkan poin; race/practice memakai reward ledger yang sama.
 - Kart movement menggunakan private Supabase Realtime Broadcast event `kart_position` (lane/progress/gridPosition/boost), bukan REST/DB write per frame.
 
 Source audit only. Production belum memiliki migration yang diperlukan dan belum menerima deploy Edge Function.
