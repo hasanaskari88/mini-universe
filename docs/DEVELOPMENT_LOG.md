@@ -452,3 +452,13 @@ Catatan ini **menggantikan status migration yang masih tertulis pending/gagal pa
 - Artinya source terbaru belum menjadi versi live. Tidak melakukan perubahan Production DB, deploy Edge Function, Vercel Production, atau Preview.
 - Rilis selanjutnya harus terkoordinasi setelah validasi source, bukan deploy parsial.
 - Detail: [ROOM_FLOW_STATIC_AUDIT_2026-12-24](ROOM_FLOW_STATIC_AUDIT_2026-12-24.md).
+
+
+## 24 Desember 2026 — penyelarasan hasil room dan leaderboard
+
+- Review `racing-lobby` dan `leaderboard` menemukan urutan tie-break berbeda: hasil room mendahulukan waktu, leaderboard global mendahulukan skor/BOOST.
+- Hasil room kini memakai urutan jumlah benar → skor/BOOST → elapsed server → posisi grid.
+- Leaderboard global membaca `elapsed_ms` yang sudah dihitung server; countdown bersama tidak ikut dihitung sebagai waktu balapan.
+- Query leaderboard tetap mengecualikan attempt qualification lama; practice dan race tetap masuk peringkat.
+- Perubahan source: `f0e26191319e6ad47764fcf396fef77f0a33b703`, `e8b7b59e9afc27d75d07ae6a5b24bc382f4608d0`.
+- CI/Code Archive untuk patch terbaru menunggu hasil workflow; Production tidak diubah.
