@@ -1,0 +1,38 @@
+# Audit Integrasi Gameplay — 23 Desember 2026
+
+## Kesimpulan
+Masukan kapasitas 15, grid, dan lebar lintasan harus menjadi pelengkap kode Grisan Circuit yang sudah berjalan. Implementasi harus memperluas sumber data dan engine yang ada, bukan membuat jalur paralel.
+
+## Peta source saat audit
+- `app/components/three-racing-scene.tsx`: satu scene Three.js yang menangani kart pemain, dua rival AI, tiga lane, obstacle, coin, lima gate, BOOST-driven speed, dan finish callback.
+- `supabase/functions/racing-game/index.ts`: satu endpoint untuk `start`, `answer`, dan `fail`; memvalidasi soal, timer jawaban, BOOST, dan penyelesaian.
+- `racing_attempts`: sumber attempt, current round, correct count, boost, status, dan riwayat.
+- `racing_rooms` + `racing_room_players`: sumber room/lobby, anggota, ready, dan lifecycle.
+- `app/lounge/room.tsx`: UI Lounge/room.
+- `app/admin/players/page.tsx` + `supabase/functions/admin-player-management`: administrasi peserta dan PIN.
+
+## Perubahan yang benar-benar dilakukan
+- Jalan 3-lane dilebarkan dari 15 ke 20 unit; jarak lane dari 4,5 ke 5,5 unit.
+- Marka pemisah, obstacle, coin, quiz gate, dan finish diselaraskan dengan koordinat baru.
+- Scenery pohon perlu digeser ke luar badan jalan setelah lebar jalan berubah; perbaikan posisi pohon termasuk dalam audit integrasi ini.
+- Tidak ada engine baru, tabel skor baru, atau sistem lane baru.
+- Source kapasitas room 15 dan pengelolaan PIN massal tetap merupakan fitur lobby/admin terpisah, bukan duplikasi gameplay.
+
+## Yang belum diimplementasikan
+- Room race session dan attempt yang terikat room.
+- Kualifikasi gratis satu kali per peserta per room.
+- Grid 15 kart dan visual remote participants.
+- Countdown bersama dan hasil race per room.
+- Uji browser untuk kamera/collision, uji dua akun, dan uji 15 akun.
+
+## Aturan implementasi selanjutnya
+1. Pertahankan `racing-game` sebagai satu-satunya jalur start/answer/fail.
+2. Tambahkan konteks room opsional ke `racing_attempts`; jangan buat tabel paralel untuk qualification/results.
+3. Gunakan room membership dan `started_at` yang sudah ada; jangan buat sistem room/timer baru.
+4. Pertahankan kontrol tiga lane dan fungsi koordinat lane tunggal.
+5. Server menjadi sumber kebenaran untuk jawaban, BOOST, durasi, grid, dan hasil; client hanya mengatur rendering/interpolasi.
+6. Jangan menulis posisi kart setiap frame ke database.
+7. Integrasikan migration, Edge Function, UI, dan scene dalam satu batch; jangan deploy sebagian.
+
+## Status rilis
+Branch audit saja. Belum ada migration atau Edge Function baru untuk session, belum ada deployment Vercel, dan Production tidak berubah.
