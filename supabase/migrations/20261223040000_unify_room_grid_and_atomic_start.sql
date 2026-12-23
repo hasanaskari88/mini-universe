@@ -19,7 +19,7 @@ returns boolean
 language plpgsql
 security definer
 set search_path = public, pg_temp
-as $
+as $$
 declare target_room public.racing_rooms%rowtype;
 begin
   if p_grid_mode not in ('qualification', 'solo_best', 'random') then
@@ -45,7 +45,7 @@ begin
 
   return true;
 end;
-$;
+$$;
 
 revoke all on function public.set_racing_room_grid_mode(uuid, uuid, text) from public, anon, authenticated;
 grant execute on function public.set_racing_room_grid_mode(uuid, uuid, text) to service_role;
@@ -125,7 +125,7 @@ returns boolean
 language plpgsql
 security definer
 set search_path = public, pg_temp
-as $
+as $$
 declare target public.racing_attempts%rowtype;
 begin
   select * into target
@@ -144,7 +144,7 @@ begin
 
   return true;
 end;
-$;
+$$;
 
 revoke all on function public.fail_racing_attempt(uuid, uuid, timestamptz) from public, anon, authenticated;
 grant execute on function public.fail_racing_attempt(uuid, uuid, timestamptz) to service_role;
