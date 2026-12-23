@@ -22,12 +22,13 @@ Deno.serve(async(req:Request)=>{
  let body:Record<string,unknown>;try{body=await req.json()}catch{return reply({error:"Data permintaan tidak valid."},400)}
 
  if(body.action==="activity-summary"){
-  const [{data:profiles,error:pe},{data:classes,error:ce},{data:attempts,error:ae}]=await Promise.all([
+  const [{data:profiles,error:pe},{data:classes,error:ce}]=await Promise.all([
    admin.from("game_profiles").select("id,username,display_name,class_id,created_at").eq("role","player").order("display_name"),
-   admin.from("game_classes").select("id,name,school_name").order("school_name").order("name"),
-   admin.from("racing_attempts").select("id,player_id,attempt_type,status,correct_count,boost,elapsed_ms,created_at,completed_at").order("created_at",{ascending:false}).limit(5000)
+   admin.from("game_classes").select("id,name,school_name").order("school_name").order("name")
   ]);
-  if(pe||ce||ae)return reply({error:"Rekap aktivitas belum dapat dimuat."},500);
+  if(pe||ce)return reply({error:"Rekap aktivitas belum dapat dimuat."},500);
+  const attempts: {id:string;player_id:string;attempt_type:string;status:string;correct_count:number;boost:number;elapsed_ms:number|null;created_at:string;completed_at:string|null}[]=[];
+  for(let from=0;;from+=1000){const {data:page,error}=await admin.from("racing_attempts").select("id,player_id,attempt_type,status,correct_count,boost,elapsed_ms,created_at,completed_at").order("created_at",{ascending:false}).order("id",{ascending:false}).range(from,from+999);if(error)return reply({error:"Riwayat permainan belum dapat dimuat."},500);attempts.push(...(page??[]));if(!page||page.length<1000)break;}
   const events:{player_id:string;points_delta:number}[]=[];
   for(let from=0;;from+=1000){const {data,error}=await admin.from("player_point_events").select("player_id,points_delta").order("created_at",{ascending:true}).order("id",{ascending:true}).range(from,from+999);if(error)return reply({error:"Rekap poin belum dapat dimuat."},500);events.push(...(data??[]));if(!data||data.length<1000)break;}
   const classById=new Map((classes??[]).map(item=>[item.id,item]));
