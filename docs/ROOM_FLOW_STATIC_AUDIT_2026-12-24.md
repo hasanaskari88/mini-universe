@@ -9,10 +9,16 @@ Memastikan kode aktif konsisten dengan alur tunggal Grisan Universe: room waitin
 - UI Lounge hanya menampilkan status HOST / SIAP / MENUNGGU; halaman Racing dengan `roomId` masuk ke jalur balapan room bersama.
 - RPC `start_racing_room` membuat posisi start acak di server, memeriksa minimal dua anggota dan seluruh anggota siap, lalu membuat satu attempt race per anggota dengan timestamp countdown bersama.
 - `racing-game` menggunakan pipeline lima soal yang sama untuk practice dan race room; kunci jawaban tetap disimpan pada data server.
-- Ditemukan sisa cabang skor legacy di `racing-game`: attempt bertipe `qualification` masih diberi nol poin saat selesai. Cabang itu tidak lagi dibutuhkan untuk runtime aktif dan dihapus pada commit `1dca88b642ac0b3aab416f3e5556f9563ea29469`. Formula poin sekarang tunggal: jawaban benar × 10 ditambah bonus BOOST.
+- Ditemukan sisa cabang skor legacy di `racing-game`. Cabang ini dipertahankan kembali pada commit `0b1959f6906ef4f89657b814f969040148284819` agar respons Edge Function konsisten dengan RPC database: attempt `qualification` historis tetap bernilai nol, sedangkan attempt aktif `practice/race` memakai formula jawaban benar × 10 ditambah bonus BOOST. Percobaan penghapusan sementara pada `1dca88b` dibatalkan setelah review RPC.
 - Migration tetap mengenali attempt qualification aktif lama hanya untuk menutupnya sebagai `failed` saat room dimulai. Ini merupakan pembersihan kompatibilitas; baris historis tidak dihapus dan tidak menjadi syarat siap/start.
 - Kolom `grid_mode` dipertahankan sebagai kompatibilitas skema, bukan sebagai pilihan runtime.
 - Cleanup room waiting yang kedaluwarsa dipanggil pada pemulihan `current/create`; `get` mengembalikan room kosong kepada UI agar daftar room dimuat ulang.
+
+## Koreksi sinkronisasi reward legacy
+
+- Review RPC Production menunjukkan `complete_racing_attempt` tetap memberi reward nol pada attempt `qualification` historis.
+- Edge Function sempat diubah untuk selalu mengembalikan formula normal, yang berpotensi menampilkan poin berbeda dari ledger untuk attempt legacy yang masih aktif.
+- Guard `attempt_type === qualification ? 0 : normalScore` dipulihkan pada commit `0b1959f6906ef4f89657b814f969040148284819`. Ini kompatibilitas data lama, bukan gerbang kualifikasi untuk room baru.
 
 ## Audit jalur hasil dan peringkat
 
