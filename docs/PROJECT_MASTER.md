@@ -12,6 +12,13 @@ Alur aktif Grisan Universe: **Login → Lounge/Room → semua pemain SIAP → ho
 
 **Pekerjaan aktif berikutnya:** audit penyelesaian attempt → poin/ledger → leaderboard → riwayat/admin; lanjut audit leave/host transfer/reconnect dari source dan migration. Jangan menambah fitur atau memperluas scope sebelum jalur inti rapi.
 
+### Baseline Production — pemeriksaan baca-saja 24 Desember 2026
+- Supabase Production `zkafqrtlobkelyaprncx`: 26 migration tercatat.
+- Edge Functions ACTIVE, `verify_jwt=true`: `racing-lobby v6`, `racing-game v12`, `leaderboard v8`, `admin-player-management v9`.
+- RPC `start_racing_room` Production masih memuat `grid_mode` dan qualification/solo-best; migration penyatuan flow pada `main` belum diterapkan di Production.
+- Source perubahan scoring dan filter leaderboard juga belum dideploy ke Edge Functions Production.
+- Ini adalah perbedaan source dan live yang disengaja selama verifikasi; jangan menganggap source `main` sudah aktif di website. Rilis harus terkoordinasi, bukan deploy parsial.
+
 Detail: [Audit Statis Room → Race 24 Desember 2026](ROOM_FLOW_STATIC_AUDIT_2026-12-24.md) · [Roadmap](ROADMAP.md) · [Known Issues](KNOWN_ISSUES.md) · [Testing](TESTING.md).
 
 ---
