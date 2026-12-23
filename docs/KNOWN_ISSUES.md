@@ -3,7 +3,7 @@
 - [x] Qualification tidak lagi menjadi status/gerbang pada lobby, UI, ready, atau routing room aktif.
 - [x] Room waiting kedaluwarsa dibersihkan pada pemulihan current; get mengembalikan room:null untuk UI.
 - [x] Start server memeriksa minimal dua anggota dan semua siap, lalu menetapkan grid acak dan countdown bersama.
-- [x] Sisa cabang poin khusus qualification di `racing-game` dihapus pada commit `1dca88b642ac0b3aab416f3e5556f9563ea29469`.
+- [x] Guard reward nol untuk attempt qualification historis dipertahankan di `racing-game` agar sama dengan RPC database; practice/race aktif memakai formula normal. Koreksi sinkronisasi pada commit `0b1959f6906ef4f89657b814f969040148284819`.
 - [x] Histori qualification lama tetap disimpan; migration hanya menutup attempt legacy yang masih aktif saat start room.
 - [ ] CI baru untuk commit scoring/leaderboard dan Code Archive setelah patch terbaru perlu dikonfirmasi.
 - [x] Leaderboard racing source difilter hanya ke attempt practice/race; attempt qualification lama tidak lagi ikut peringkat aktif.
