@@ -9,7 +9,8 @@
 - [x] Hapus cabang scoring qualification yang tersisa pada runtime aktif (commit 1dca88b).
 - [ ] Konfirmasi CI untuk commit scoring/leaderboard dan arsip kode terbaru.
 - [ ] Siapkan satu rilis terkoordinasi setelah source stabil: migration penyatuan room + Edge Functions + aplikasi. Production saat ini masih 26 migration dan RPC start lama; jangan deploy parsial.
-- [ ] Audit jalur hasil: complete attempt → poin/ledger → leaderboard → riwayat/admin.
+- [x] Audit jalur hasil source: complete attempt → player_point_events → overall leaderboard/admin activity.
+- [x] Selaraskan filter attempt aktif dan tie-break leaderboard racing dengan hasil room; gunakan elapsed_ms server agar countdown tidak dihitung.
 - [ ] Audit leave/host transfer/reconnect secara statis dari source + migration.
 - [ ] Pengujian browser dua akun/perangkat tetap menunggu ketersediaan perangkat; bukan blocker pekerjaan audit dan dokumentasi.
 - [ ] Rilis Production hanya setelah perubahan kode/backend yang memang perlu dirilis sudah diverifikasi. Tidak ada Preview deployment.
