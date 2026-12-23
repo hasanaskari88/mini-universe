@@ -10,7 +10,7 @@ Diperbarui: 23 Desember 2026.
 - [ ] Uji dua akun hingga finish, lalu verifikasi hasil/leaderboard/riwayat.
 
 ## Status rilis room sederhana — 23 Desember 2026
-- Main CI #471 SUCCESS; Functions CI #33 SUCCESS; Database Migration CI #7 SUCCESS; Code Archive #34 SUCCESS.
+- Main CI #472 SUCCESS; Functions CI #33 SUCCESS; Database Migration CI #8 SUCCESS; Code Archive #35 SUCCESS.
 - Supabase Production 24/24 migration; racing-game v12 dan racing-lobby v6 ACTIVE.
 - Vercel Production deployment `dpl_5wjKjfDN2u1JXvoMiFjrrAws5wdh` READY pada commit `9ed7f2e`; `/lounge` dan `/racing` HTTP 200.
 - CI #8 sedang memeriksa nama file migration yang disejajarkan dengan versi Production.

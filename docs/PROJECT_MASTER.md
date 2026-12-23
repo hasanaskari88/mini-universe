@@ -10,9 +10,9 @@ Grisan Universe adalah dunia permainan edukatif 3D yang game-first, bukan dashbo
 - Supabase Production project `zkafqrtlobkelyaprncx`: **24/24 migration**; terbaru `20261223080807_simplify_room_start_without_qualification`.
 - Edge Functions aktif dengan JWT verification: admin-player-management v6, leaderboard v7, **racing-game v12, racing-lobby v6**; semua ACTIVE dengan `verify_jwt=true`.
 - Migration terbaru memperbaiki `leave_racing_room`: attempt qualification/race aktif ditutup sebagai failed saat pemain keluar; membership dihapus; host dipindahkan ke anggota tertua; room dihapus saat kosong.
-- Main CI #471 SUCCESS (TypeScript + production build): [run](https://github.com/heins14/grisan-universe/actions/runs/51282890181).
-- Database Migration CI #7 SUCCESS (seluruh migration dari database kosong): [run](https://github.com/heins14/grisan-universe/actions/runs/51282755331). CI #8 sedang memvalidasi nama migration yang disamakan dengan versi Production.
-- Code Archive #34 SUCCESS, artefak mencakup source room sederhana: [run dan artefak](https://github.com/heins14/grisan-universe/actions/runs/51283405871).
+- Main CI #472 SUCCESS (TypeScript + production build): [run](https://github.com/heins14/grisan-universe/actions/runs/51283405811).
+- Database Migration CI #8 SUCCESS (seluruh migration dari database kosong): [run](https://github.com/heins14/grisan-universe/actions/runs/51282755331). CI #8 SUCCESS; nama migration sudah sama dengan versi Production.
+- Code Archive #35 SUCCESS, artefak mencakup source room sederhana: [run dan artefak](https://github.com/heins14/grisan-universe/actions/runs/51283666820).
 - Vercel Production READY: deployment `dpl_5wjKjfDN2u1JXvoMiFjrrAws5wdh`, commit `9ed7f2e`; alias [grisan-universe](https://grisan-universe-heins14-6684.vercel.app). Tidak ada preview deployment.
 - Git-triggered Vercel deploy tetap dinonaktifkan di `vercel.json`; perubahan docs/archive tidak membuat deployment.
 

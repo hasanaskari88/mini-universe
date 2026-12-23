@@ -7,7 +7,7 @@
 - Riwayat kualifikasi yang sudah ada tetap dipertahankan. Jumlah soal balapan, perhitungan BOOST, reward, dan leaderboard tidak diubah.
 - Saat host memulai, fungsi mengirim `room_changed` agar pemain lain ikut berpindah ke layar balapan.
 - Diagnosis log: HTTP 409 dipicu riwayat kualifikasi gagal yang memblokir percobaan berikutnya.
-- Main CI #471, Functions CI #33, Database Migration CI #7, dan Code Archive #34 SUCCESS.
+- Main CI #472, Functions CI #33, Database Migration CI #8, dan Code Archive #35 SUCCESS.
 - Supabase Production 24/24 migration; Edge Functions racing-game v12 dan racing-lobby v6 ACTIVE.
 - Vercel Production deployment `dpl_5wjKjfDN2u1JXvoMiFjrrAws5wdh` READY; halaman `/lounge` dan `/racing` merespons HTTP 200.
 

@@ -4,7 +4,7 @@
 - [x] Keputusan simplifikasi: hapus kualifikasi room terpisah; room baru memakai posisi start acak otomatis. Alur cukup siap → host mulai → lima soal balapan.
 - [x] Migration Production 24/24; `grid_mode` default `random`, waiting room aktif dikonversi ke random.
 - [x] Edge Functions Production: racing-game v12 dan racing-lobby v6 ACTIVE; JWT verification tetap aktif.
-- [x] Main CI #471, Functions CI #33, Database Migration CI #7, Code Archive #34 SUCCESS.
+- [x] Main CI #472, Functions CI #33, Database Migration CI #8, Code Archive #35 SUCCESS.
 - [x] Vercel Production READY pada commit `9ed7f2e`; `/lounge` dan `/racing` merespons HTTP 200.
 Bagian ini menjadi acuan aktif. Checklist dan snapshot lebih lama tetap disimpan sebagai riwayat; bila berbeda, ikuti bagian ini.
 
@@ -17,7 +17,7 @@ Bagian ini menjadi acuan aktif. Checklist dan snapshot lebih lama tetap disimpan
 - [x] Keluar room dari Lounge dan layar race; attempt aktif ditutup, host ditransfer, pemain dapat pindah room.
 - [x] Lounge: roster dan chat dalam dropdown agar scene 3D lebih lega; chat tertutup secara default.
 - [x] Lounge: tombol gerak mendukung sentuh tahan di HP, tanpa menghapus kontrol keyboard desktop.
-- [x] Main CI #471, Functions CI #33, Database Migration CI #7, Code Archive #34 SUCCESS; Vercel Production deployment `dpl_5wjKjfDN2u1JXvoMiFjrrAws5wdh` READY.
+- [x] Main CI #471, Functions CI #33, Database Migration CI #7, Code Archive #35 SUCCESS; Vercel Production deployment `dpl_5wjKjfDN2u1JXvoMiFjrrAws5wdh` READY.
 - [x] Vercel Production READY pada commit `9ed7f2e`.
 - [ ] Browser E2E dua akun/perangkat untuk collision, BOOST, leave/host transfer/join room teman dan hasil.
 - [ ] Uji fisik HP: dropdown roster/chat, safe-area, sentuh tahan, pelepasan tombol, dan regresi keyboard desktop.

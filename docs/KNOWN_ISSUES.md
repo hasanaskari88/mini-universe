@@ -5,7 +5,7 @@ Diperbarui: 23 Desember 2026.
 - Penyebab error: `racing-game` mengembalikan HTTP 409 karena pemain sudah memiliki attempt `qualification` berstatus `failed`; pengecekan lama tidak membedakan attempt gagal dan berhasil. Ini bukan error kapasitas atau kegagalan boot Edge Function.
 - [x] Tahap kualifikasi room dihapus dari alur aktif. Semua pemain cukup menekan SIAP; host mulai; server mengacak posisi start dan memulai lima soal balapan.
 - Riwayat attempt kualifikasi lama tetap disimpan; room waiting aktif dikonversi ke `random`; room baru default `random`.
-- [x] Migration Production 24/24; racing-game v12 dan racing-lobby v6 ACTIVE; Main CI #471, Functions CI #33, dan Code Archive #34 SUCCESS.
+- [x] Migration Production 24/24; racing-game v12 dan racing-lobby v6 ACTIVE; Main CI #471, Functions CI #33, dan Code Archive #35 SUCCESS.
 - [x] Vercel Production READY; `/lounge` dan `/racing` HTTP 200.
 - [ ] Verifikasi dua akun sampai finish. Room lama yang kedaluwarsa harus ditinggalkan; gunakan room baru.
 
@@ -17,7 +17,7 @@ Diperbarui: 23 Desember 2026.
 ## Status terbaru — 23 Desember 2026 (gameplay fairness + room exit dirilis)
 - Main `6dd70d4`; Supabase Production 24/24 migration, terakhir `20261223080807`.
 - Edge Functions aktif: admin-player-management v6, leaderboard v7, racing-game v12, racing-lobby v6; JWT verification aktif.
-- Main CI #471, Functions CI #33, Database Migration CI #7, Code Archive #34 SUCCESS; Vercel Production deployment `dpl_5wjKjfDN2u1JXvoMiFjrrAws5wdh` READY.
+- Main CI #472, Functions CI #33, Database Migration CI #8, Code Archive #35 SUCCESS; Vercel Production deployment `dpl_5wjKjfDN2u1JXvoMiFjrrAws5wdh` READY.
 - Vercel Production deployment `dpl_5wjKjfDN2u1JXvoMiFjrrAws5wdh` READY pada commit `9ed7f2e`.
 - [x] Senggolan rival AI tidak lagi mengurangi pelindung pemain.
 - [x] Rintangan mengurangi pelindung dengan cooldown, tetapi pelindung nol tidak mengakhiri race atau menandai attempt failed.
