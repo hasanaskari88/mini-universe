@@ -1,6 +1,22 @@
 # STATUS TERKINI — 23 Desember 2026
 
-Repository: `heins14/grisan-universe`. Main baseline yang dijaga tetap `a883cd6be100938ccd6450005dc7a308eb6add11`. Implementasi multiplayer terbaru berada di branch `audit/comprehensive-2026-12-22`; jangan samakan source audit dengan Production.
+Repository: `heins14/grisan-universe`. **Branch pengembangan utama: `main`**. Seluruh pekerjaan dari `audit/comprehensive-2026-12-22` telah digabung ke main melalui PR #3. Merge commit: `426e57d380097ebec8f82a88cb04b343ab9f74c1`. Jangan lanjutkan pengembangan di branch audit; semua perubahan berikutnya langsung ke main.
+
+### Integrasi dan status rilis
+- 375 commit yang sebelumnya hanya ada di branch audit telah masuk ke main.
+- PR: https://github.com/heins14/grisan-universe/pull/3
+- Source audit yang digabung: `90f73a4a374da62db888a2ecd0eb334f5e377d3c`.
+- Merge ini menyatukan UI/avatar, racing/lobby, room qualification/grid, admin PIN massal, migrations, Edge Functions, CI, dan dokumen.
+- **Kode sudah di main; Production belum otomatis diperbarui.** Database Production dan Edge Functions perlu sinkronisasi terkoordinasi sebelum deployment.
+- Belum ada klaim lulus untuk uji browser, dua akun/perangkat, atau room 15 pemain.
+
+### Aturan kerja mulai sekarang
+1. `main` adalah satu-satunya jalur pengembangan aktif.
+2. Jangan membuat branch audit/fitur baru atau menumpuk commit di branch lain.
+3. Implementasi, pengujian, dokumentasi, arsip kode, dan catatan perubahan dilakukan langsung pada main.
+4. Catat setiap commit penting, file yang berubah, hasil uji, dan status rilis di dokumen arsip.
+5. Jangan membuat preview deployment. Production deploy hanya saat perubahan benar-benar siap dan database/fungsi sudah selaras.
+
 
 ### Grisan Circuit room race
 - Source branch audit memiliki mode grid qualification, solo-best, dan random.
