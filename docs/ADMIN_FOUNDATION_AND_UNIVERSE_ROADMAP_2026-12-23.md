@@ -91,3 +91,25 @@ Status sinkronisasi: BELUM AKTIF. Butuh endpoint rekanan, secret lintas aplikasi
 - Tidak ada answer key di browser.
 - Klasemen hanya menghitung hasil yang sah dan tersimpan di server.
 - Tidak mengklaim uji browser/E2E lulus hanya berdasarkan CI/build/HTTP 200.
+
+
+## Tahap awal integrasi bank soal — 23 Desember 2026
+### Source Grisan
+- Menambahkan migration supabase/migrations/20261223130000_universe_question_sync_cache.sql untuk cache privat paket/soal dan log sinkronisasi.
+- Tabel universe_question_packages, universe_questions, universe_question_sync_runs mengaktifkan RLS, mencabut akses public/anon/authenticated, dan hanya memberi akses service_role.
+- RPC sync_universe_question_snapshot menerima snapshot lengkap, membatasi 100 paket/5.000 soal, menolak snapshot kosong, menyimpan semua paket/soal dalam satu transaksi, dan menandai entri lama nonaktif tanpa menghapus riwayat.
+- Edge Function admin-player-management memiliki action question-list dan question-sync di source; action sync membutuhkan TKA_QUESTION_SYNC_URL dan TKA_QUESTION_SYNC_TOKEN di secret server.
+- Halaman admin /admin/questions menampilkan status konfigurasi, paket, jumlah soal, dan riwayat sync; tidak menampilkan kunci jawaban.
+- Supabase Functions CI #35 SUCCESS untuk source Edge Function. Database Migration CI #11 sedang berjalan untuk clean reset migration. Main CI #499 sedang antre.
+
+### Source rekanan
+- Membuat branch feat/grisan-readonly-question-sync di hasanaskari88/tka-platform.
+- Branch berisi GET /api/integrations/grisan/questions yang hanya mengirim snapshot paket terbit, memanggil RPC service_role-only, dan gagal tertutup bila private answer-key mirror tidak lengkap.
+- Branch tidak digabung dan tidak dideploy. Belum ada secret lintas aplikasi yang dikonfigurasi.
+- Akses Supabase connector ke project rekanan masih ditolak; endpoint/schema belum diverifikasi live terhadap Production.
+
+### Status operasional
+- Sinkronisasi belum aktif di Production.
+- Jangan deploy Edge Function v8 sebelum migration lolos dan diterapkan.
+- Jangan aktifkan tombol sync sampai endpoint TKA digabung/deploy dan kedua secret server disetel.
+- Kunci jawaban hanya boleh berada di server/cache privat; jangan pernah dikirim ke browser.
