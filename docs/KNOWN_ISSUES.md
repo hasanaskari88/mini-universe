@@ -1,5 +1,9 @@
 # Masalah dan Pekerjaan Terbuka
-Diperbarui: 22 Desember 2026.
+Diperbarui: 23 Desember 2026.
+
+## Status terbaru — 23 Desember 2026
+Branch audit memuat pilihan mode grid, start room atomik, countdown, official race attempts, private Broadcast untuk kart remote, dan standings room dasar. Supabase Functions CI #21 serta Mini Universe CI #429 SUCCESS. Migration belum diuji di non-production/Production; browser, dua akun, 15 peserta, pengukuran Realtime, dan reconnect penuh masih terbuka. `main` dan Production tidak berubah.
+
 
 ## Selesai di sisi kode/server
 - [x] Room persisten, create/join/list/current/get/ready/leave.
@@ -25,7 +29,7 @@ Diperbarui: 22 Desember 2026.
 - [ ] Tinjau lockfile untuk reproducibility CI.
 - [ ] Leaked Password Protection Supabase Auth masih tercatat nonaktif pada advisor sebelumnya.
 - [ ] Chat belum memiliki moderasi/pelaporan; rate limit best-effort per instance.
-- [ ] Countdown, race session, kart sync dan multiplayer race belum tersedia.
+- [x] Source audit kini memuat countdown, race session, dan kart sync melalui private Broadcast; belum dirilis dan belum diuji browser.
 - [ ] Target 20–100 pemain belum diuji.
 - [ ] Integrasi bank soal CBT read-only belum aktif.
 
@@ -104,7 +108,7 @@ Detail bukti dan urutan batch: [PRODUCT_AUDIT_2026-12-22](PRODUCT_AUDIT_2026-12-
 
 ## Masukan tambahan pengguna — Lounge/room dan admin PIN (22 Desember 2026)
 - [ ] Kapasitas room saat ini ditampilkan/diatur maksimal 8; target kebutuhan menjadi 15. Audit seluruh jalur: schema/constraint, RPC, Edge Function `racing-lobby`, tipe data, UI, dan Realtime sebelum perubahan.
-- [ ] Tombol Siap belum memulai balapan; ini sesuai kode saat ini karena `is_ready` hanya status anggota. Room masih berstatus waiting dan Grisan Circuit dimulai sebagai balapan solo. Perlu desain start bersama dengan minimal 2 pemain, host start, countdown, aturan peserta belum siap, dan race session.
+- [x] Host start bersama dan countdown timestamp sudah ada pada source audit; [ ] uji dua akun/perangkat dan validasi pemain yang belum siap.
 - [ ] Starting grid: rancang satu free qualification run sebagai penentu urutan start; performa terbaik di posisi pertama dan berikutnya berurutan. Tetapkan skor kualifikasi, tie-break, dan alternatif random hanya bila hasil tidak tersedia/seri.
 - [ ] Lintasan perlu diperpanjang sekaligus diseimbangkan ulang dengan gate, obstacle, zona aman, dan durasi; jangan hanya memperpanjang mesh/angka jarak.
 - [ ] Admin: reset PIN satu per satu dan cetak kartu satu per satu terlalu berat untuk kelas besar. Butuh seleksi massal, reset banyak PIN sekaligus, cetak banyak kartu dalam satu batch/lembar, dan PIN custom yang ditetapkan admin.
@@ -209,14 +213,14 @@ Detail bukti dan urutan batch: [PRODUCT_AUDIT_2026-12-22](PRODUCT_AUDIT_2026-12-
 - [x] Tambahkan validasi server untuk anggota room, status waiting, kelas, dan satu kualifikasi per pemain-room melalui `racing_attempts` yang sama.
 - [x] Pertahankan latihan solo sebagai default; attempt lama tetap `practice`.
 - [ ] Tampilkan status kualifikasi pada daftar anggota dan jadikan syarat tombol siap.
-- [ ] Implementasikan host start, countdown bersama, grid 5×3, 14 kart remote, serta hasil race pada attempt yang sama.
+- [x] Host start, countdown, grid server-side, kart remote, dan standings room dasar sudah ada pada source audit.
 - [ ] Terapkan migration, deploy Edge Function/Vercel secara terkoordinasi, lalu uji dua akun dan 15 akun.
 - Detail: [ROOM_QUALIFICATION_IMPLEMENTATION_2026-12-23.md](ROOM_QUALIFICATION_IMPLEMENTATION_2026-12-23.md). Belum ada perubahan Production.
 
 
 ## Status 23 Desember 2026 — room
 - Hasil kualifikasi kini terlihat pada roster dan status siap dibatasi setelah finish.
-- Belum ada starting grid, host start, countdown, atau kart peserta remote.
+- Source audit sudah memiliki starting grid, host start, countdown, dan kart remote; SQL migration dan uji multi-akun masih pending.
 - Migration konteks attempt/durasi/kapasitas dan Edge Function versi terbaru belum diterapkan ke Supabase Production. Jangan menganggap kapasitas 15 aktif di DB.
 - Browser dan uji multi-akun belum dilakukan.
 
@@ -234,7 +238,7 @@ Detail bukti dan urutan batch: [PRODUCT_AUDIT_2026-12-22](PRODUCT_AUDIT_2026-12-
 - Production schema belum cocok dengan source branch audit: 18 migration, kapasitas room 8, dan belum ada `room_id`, `attempt_type`, `grid_position`, `elapsed_ms` pada `racing_attempts`.
 - Fungsi `create_racing_room` live masih menetapkan kapasitas 8; RPC `complete_racing_attempt` live belum menyimpan durasi.
 - Mode grid belum tersimpan di `racing_rooms`; UI/server masih mewajibkan qualification.
-- Host start, countdown, official race attempt, remote kart, dan reconnect race belum dibuat.
+- Host start, countdown, official race attempt, dan remote kart sudah dibuat pada source audit; pemulihan posisi penuh saat reconnect masih pending.
 - Room roster sudah event-driven melalui Broadcast, tetapi belum ada tombol refresh manual di room aktif.
 - `cleanupExpiredRooms` dipanggil hampir di semua aksi lobby; pindahkan dari read/refresh/ready ke create atau maintenance terjadwal.
 - RPC completion saat ini memberi poin pada setiap attempt yang selesai; setelah attempt_type tersedia, reward qualification harus dibedakan agar tidak memberi poin ganda.
@@ -249,7 +253,7 @@ Detail bukti dan urutan batch: [PRODUCT_AUDIT_2026-12-22](PRODUCT_AUDIT_2026-12-
 - [x] Kart remote lewat private Realtime Broadcast; gerak tidak menulis ke PostgreSQL.
 - [x] Refresh manual room; cleanup expired tidak lagi berjalan pada setiap pembacaan/ready.
 - [ ] Migration source belum diuji atau diterapkan di non-production/Production.
-- [ ] Mini Universe CI #429 SUCCESS (TypeScript check dan production build).
+- [x] Mini Universe CI #429 SUCCESS (TypeScript check dan production build).
 - [ ] Reconnect memulihkan attempt dan soal, tetapi posisi lintasan/state visual perlu uji dan penyempurnaan.
 - [x] Standings room dasar sudah ditampilkan dari ledger; [ ] uji browser dan sambungan ke leaderboard global masih terbuka.
 - [ ] Uji dua akun/perangkat, host disconnect/leave, mode fallback, dan klik start ganda belum dilakukan.
