@@ -114,3 +114,67 @@ Catat hasil uji per skenario; jangan menyebut sinkronisasi selesai hanya karena 
 - [ ] Implementasi helper invalidasi room pada aksi lobby.
 - [ ] Uji reconnect dan halaman room-list.
 - [ ] CI dan review sebelum rilis Production.
+
+
+---
+
+## Koreksi audit dan pemeriksaan Production — 23 Desember 2026
+
+Bagian awal audit ini memuat dugaan bahwa aksi lobby tidak mengirim event. **Dugaan itu tidak benar untuk Production dan dinyatakan superseded oleh pemeriksaan berikut.** Jangan mengimplementasikan helper Broadcast tambahan di `racing-lobby` berdasarkan dugaan awal tersebut.
+
+### Bukti database Production
+
+Pemeriksaan read-only terhadap katalog PostgreSQL Production menemukan:
+
+- Trigger `racing_room_players_broadcast_changes`: AFTER INSERT OR DELETE OR UPDATE pada `public.racing_room_players`.
+- Trigger `racing_rooms_broadcast_changes`: AFTER UPDATE OF `host_player_id, status` pada `public.racing_rooms`.
+- Keduanya menjalankan `public.broadcast_racing_room_changes()`.
+- Fungsi tersebut memanggil `realtime.send(..., 'room_changed', 'racing-room:' || room_id, true)`.
+- Policy private channel `realtime.messages` membatasi SELECT ke anggota room yang cocok dengan `auth.uid()`.
+- Jadi perubahan membership/ready/host/status sudah mempunyai jalur event database. Tidak boleh menambahkan event duplikat di Edge Function sebelum bukti baru menunjukkan trigger gagal.
+
+### Bukti log Realtime Production
+
+- Dalam jendela log 24 jam yang diperiksa, ditemukan dua log `Unauthorized` untuk topik room yang sama pada 23 Desember 2026 sekitar 07:39 UTC.
+- Pada pemeriksaan database, room terkait berstatus waiting dan memiliki dua membership. Namun, data saat pemeriksaan bukan snapshot historis persis pada waktu log.
+- Karena itu, temuan ini membuktikan pernah terjadi penolakan otorisasi channel, tetapi **belum membuktikan penyebab spesifiknya** (misalnya token, waktu subscription, policy evaluation, atau membership berubah saat reconnect).
+- Log Realtime juga menunjukkan broadcast HTTP diterima (HTTP 202) pada sesi yang diperiksa; ini menunjukkan jalur pengiriman event aktif, bukan bukti semua subscriber berhasil menerima.
+
+### Beban dan jalur data yang sebenarnya
+
+- Trigger mengirim satu event ringkas setelah mutasi database; payload hanya `roomId`. Tidak ada posisi kart/frame yang disimpan.
+- Broadcast dari database menggunakan Realtime dan ikut memakai kuota Realtime. Kuota Free yang dipublikasikan: 2 juta pesan/bulan dan 200 koneksi puncak; biaya pesan tambahan pada paket berbayar tercantum US$2.50 per 1 juta pesan.
+- Setiap event yang diterima frontend memanggil `refreshRoom`, yang memanggil Edge Function `racing-lobby?action=get`. Fungsi `getRoom` melakukan beberapa pembacaan terpisah: room, membership, race attempts, profiles, dan data mode tertentu. Event beruntun dapat menimbulkan pembacaan berulang/bersamaan walaupun mutasi awal hanya satu.
+- Dependency aplikasi mengunci `@supabase/supabase-js` versi `2.120.1`. Dokumentasi Supabase menyatakan `.send()` sebelum channel disubscribe menggunakan HTTP; `httpSend()` juga secara eksplisit memakai REST. Kode server mengirim dari channel yang tidak disubscribe, sehingga jangan mengasumsikan setiap pemanggilan itu membuka koneksi WebSocket server baru.
+- Tidak ada bukti saat ini bahwa Supabase perlu diganti. Mengganti ke penyedia lain akan menambah sistem auth/token, endpoint, konfigurasi, pemantauan, dan potensi biaya.
+
+### Rekomendasi yang menggantikan Tahap A sebelumnya
+
+1. **Jangan menambahkan helper Broadcast lobby.** Trigger Production sudah menangani event yang dibutuhkan.
+2. **Periksa dan perbaiki otorisasi channel terlebih dahulu.** Audit alur auth/session pada browser, urutan pemulihan session vs subscribe, private-channel policy, dan cleanup channel ketika membership/room berubah. Jangan mengubah policy menjadi public dan jangan melonggarkan akses ke semua authenticated users.
+3. **Kurangi beban refresh:** coalesce/debounce event `room_changed` agar beberapa event dalam satu rentang singkat menghasilkan paling banyak satu `get` aktif dan satu refresh susulan bila masih ada perubahan. Pertahankan snapshot terakhir ketika request gagal.
+4. **Jangan polling terus-menerus.** Realtime tetap menjadi invalidation signal; tombol manual menjadi fallback.
+5. **Daftar room:** tetap manual dahulu. Jangan menambah global broadcast topic atau provider baru hanya untuk daftar room.
+6. **Ukur sebelum optimasi lebih lanjut:** catat jumlah event, request `get`, waktu respons, dan error channel pada uji dua akun. Hindari menyimpan log per frame atau menambah tabel log baru.
+
+### Evaluasi alternatif penyedia
+
+- **Supabase Realtime (pilihan saat ini):** paling sederhana karena room, auth, membership, dan RLS sudah berada di satu sistem. Beban dapat dijaga dengan payload kecil dan refresh yang dikoaleskan.
+- **Ably:** menyediakan paket Free (500 MAU, 6 juta pesan/bulan, 500 koneksi bersamaan menurut halaman harga/dokumen yang diperiksa). Namun membutuhkan akun/vendor lain, token auth server-side, pengaturan channel, dan penanganan kegagalan lintas penyedia. Tidak direkomendasikan untuk perbaikan masalah ini.
+- **Pusher Channels:** paket Sandbox Free menyebut 200 ribu pesan/hari dan 100 koneksi bersamaan. Batas 100 koneksi kurang memberi ruang untuk pertumbuhan, dan tetap menambah vendor/auth.
+- **Cloudflare Durable Objects:** kuota Free mencakup 100 ribu requests/hari dan 13 ribu GB-s/hari, tetapi perlu Worker/DO, WebSocket lifecycle, otorisasi pemain, dan integrasi identitas baru. Lebih cocok bila kelak ada kebutuhan game real-time yang benar-benar intensif, bukan roster waiting room.
+- **Polling browser ke Edge Function:** tidak memakai Realtime, tetapi menghasilkan request dan query database berulang bahkan saat tidak ada perubahan. Ini dapat lebih membebani database/function daripada satu event invalidasi. Tidak dipilih.
+- **Tidak memakai sinkronisasi otomatis:** paling hemat, tetapi tidak memenuhi UX room bersama; cukup menjadi fallback manual saat Realtime gagal.
+
+**Keputusan:** pertahankan Supabase Realtime untuk saat ini. Jangan migrasi provider atau menambah biaya. Perbaiki otorisasi dan coalescing fetch lebih dahulu. Evaluasi ulang hanya jika pengukuran nyata menunjukkan kuota/latensi tidak memadai.
+
+### Status terbaru
+- [x] Periksa trigger dan fungsi broadcast di Production.
+- [x] Periksa policy private channel dan membership policy.
+- [x] Temukan dua log penolakan otorisasi pada topik room.
+- [x] Verifikasi jalur Broadcast database dan dokumentasi cara pengiriman HTTP.
+- [x] Koreksi dugaan awal tentang event lobby.
+- [ ] Telusuri mengapa subscriber mendapat Unauthorized.
+- [ ] Implementasikan coalescing refresh setelah penyebab auth dipastikan.
+- [ ] Uji dua akun/perangkat dan ukur jumlah event/request.
+- [ ] Tidak ada perubahan schema, deployment, atau provider baru.
