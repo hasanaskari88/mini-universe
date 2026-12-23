@@ -6,7 +6,9 @@
 - Navigasi Hub Game tersedia dari header Lounge, baik saat memilih room maupun berada di dalam room.
 - Game tambahan berjalan mandiri dan belum menyimpan skor ke profil/leaderboard/riwayat.
 - Audit dan batas integrasi: `docs/GAME_HUB_HTML_2026-12-23.md`.
-- CI, archive, Production deployment, dan uji desktop/HP menunggu hasil validasi.
+- Main CI #481 SUCCESS; Code Archive #60 SUCCESS.
+- Vercel Production `dpl_3B4fQH5Edr2VJN7BYBPvJdf5YeWx` READY.
+- HTTP 200 terverifikasi untuk `/games`, kedua HTML game, dan `/lounge`; uji visual/play-through desktop dan HP masih pending.
 
 
 Repository: `heins14/grisan-universe`. **Branch aktif satu-satunya: `main`**. PR #3 sudah menggabungkan pekerjaan branch audit; branch audit dibekukan.
