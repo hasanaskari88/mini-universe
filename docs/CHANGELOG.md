@@ -6,7 +6,10 @@
 - Touch tap sisi kiri/kanan lintasan kini memindahkan lajur; swipe tetap didukung; area tengah netral.
 - Tombol arah layar dihilangkan dari UI aktif; tombol jeda tetap tersedia.
 - Obstacle diatur ulang agar tidak berimpitan dengan lima gate yang berulang setiap 250 unit.
-- Source commit: `b75ebe87fd1f9d71a17c16ad1b580182891eae12`. Uji visual browser/HP dan E2E dua akun masih pending.
+- Source scene/HUD: `b75ebe87fd1f9d71a17c16ad1b580182891eae12`; petunjuk kontrol diperbarui pada `5a5041c0481c50fb89548db1b3c72335c287299c`.
+- Main CI #476 SUCCESS (TypeScript + Production build); Code Archive #46 SUCCESS.
+- Vercel Production `dpl_CPJZb8jbUWtRABa4GxeuK7zVheSh` READY; `/racing` HTTP 200 dan petunjuk sentuh terbaru ter-render.
+- Uji visual langsung browser/HP dan E2E dua akun masih pending.
 
 
 ## 23 Desember 2026 — Gameplay room disederhanakan
