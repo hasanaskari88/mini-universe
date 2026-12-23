@@ -9,6 +9,7 @@ import { useRaceAudio } from "./use-race-audio";
 
 type Question = { prompt: string; choices: number[]; round: number; total: number };
 type AnswerResult = { correct: boolean; gain: number; correctCount: number; boost: number; finished: boolean; points: number | null; hint: string; nextQuestion: Question | null };
+type RemoteKart = { playerId: string; lane: number; progress: number; gridPosition: number; boost: number };
 
 export default function RacingPage() {
   const supabase = useMemo(() => createClient(), []);
@@ -16,6 +17,11 @@ export default function RacingPage() {
   const [grade, setGrade] = useState(3);
   const [roomId, setRoomId] = useState("");
   const [raceMode, setRaceMode] = useState(false);
+  const [currentUserId, setCurrentUserId] = useState("");
+  const [gridPosition, setGridPosition] = useState(1);
+  const [raceProgress, setRaceProgress] = useState(0);
+  const [remotePlayers, setRemotePlayers] = useState<RemoteKart[]>([]);
+  const movementRef = useRef({ lane: 1, boost: 0, progress: 0, gridPosition: 1, paused: true });
   const [question, setQuestion] = useState<Question | null>(null);
   const [attemptId, setAttemptId] = useState("");
   const [correct, setCorrect] = useState(0);
@@ -60,6 +66,7 @@ export default function RacingPage() {
     setLoading(true); setError(""); setAuthRequired(false);
     const { data: userData, error: userError } = await supabase.auth.getUser();
     if (userError || !userData.user) { setAuthRequired(true); setLoading(false); return; }
+    setCurrentUserId(userData.user.id);
     const params = new URLSearchParams(window.location.search);
     const activeRoomId = params.get("roomId") || "";
     const roomGrade = Number(params.get("grade"));
@@ -75,9 +82,17 @@ export default function RacingPage() {
       if (waitMs > 0) await new Promise(resolve => window.setTimeout(resolve, waitMs));
     }
     setAttemptId(data.attemptId); setQuestion(data.question as Question);
+    if (officialRoomRace) {
+      const position = Number(data.gridPosition || 1);
+      setGridPosition(position);
+      setLane((position - 1) % 3);
+      setRemotePlayers([]);
+    }
+    setRaceProgress(0);
     setCorrect(Number(data.correctCount || 0)); setBoost(Number(data.boost || 0)); setBoostMs(0); setBoostUsed(false); setAnswered(null); setFeedback(""); setPendingQuestion(null);
     setFinished(false); setFinishRun(false); setEscaped(false); setPoints(null);
-    setLane(1); livesRef.current = 3; setLives(3); setCoins(0); setDistanceScore(0); setGameOver(false);
+    if (!officialRoomRace) setLane(1);
+    livesRef.current = 3; setLives(3); setCoins(0); setDistanceScore(0); setGameOver(false);
     setQuizOpen(false); setPaused(false); setStarted(true); audio.play("start"); failedRef.current = false; setLoading(false);
   }, [audio, grade, supabase]);
 
@@ -110,6 +125,43 @@ export default function RacingPage() {
     else audio.stopMusic();
     return () => audio.stopMusic();
   }, [started, paused, gameOver, escaped, audio.musicEnabled, audio.startMusic, audio.stopMusic]);
+
+  useEffect(() => {
+    movementRef.current = { lane, boost, progress: raceProgress, gridPosition, paused };
+  }, [lane, boost, raceProgress, gridPosition, paused]);
+
+  useEffect(() => {
+    if (!started || paused || gameOver || escaped) return;
+    const timer = window.setInterval(() => setRaceProgress(value => value + 0.25), 250);
+    return () => window.clearInterval(timer);
+  }, [started, paused, gameOver, escaped]);
+
+  useEffect(() => {
+    if (!started || !raceMode || !roomId || !currentUserId) return;
+    let subscribed = false;
+    const channel = supabase.channel("racing-room:" + roomId, { config: { private: true, broadcast: { self: false } } });
+    channel.on("broadcast", { event: "kart_position" }, ({ payload }) => {
+      if (!payload || typeof payload.playerId !== "string" || payload.playerId === currentUserId) return;
+      const remote: RemoteKart = {
+        playerId: payload.playerId,
+        lane: Math.max(0, Math.min(2, Number(payload.lane) || 0)),
+        progress: Math.max(0, Number(payload.progress) || 0),
+        gridPosition: Math.max(1, Math.min(15, Number(payload.gridPosition) || 1)),
+        boost: Math.max(0, Math.min(100, Number(payload.boost) || 0)),
+      };
+      setRemotePlayers(current => [...current.filter(item => item.playerId !== remote.playerId), remote]);
+    });
+    channel.subscribe(status => { subscribed = status === "SUBSCRIBED"; });
+    const timer = window.setInterval(() => {
+      const current = movementRef.current;
+      if (!subscribed || current.paused) return;
+      void channel.send({ type: "broadcast", event: "kart_position", payload: {
+        playerId: currentUserId, lane: current.lane, progress: current.progress,
+        gridPosition: current.gridPosition, boost: current.boost,
+      } });
+    }, 250);
+    return () => { window.clearInterval(timer); void supabase.removeChannel(channel); setRemotePlayers([]); };
+  }, [started, raceMode, roomId, currentUserId, supabase]);
 
   useEffect(() => {
     if (!boostActive || paused || !started) return;
@@ -203,7 +255,7 @@ export default function RacingPage() {
           onTouchStart={event => { touchStart.current = event.touches[0].clientX; touchStartY.current = event.touches[0].clientY; }}
           onTouchEnd={handleTouchEnd}
           onTouchCancel={() => { touchStart.current = null; touchStartY.current = null; }}>
-          <ThreeRacingScene key={attemptId} lane={lane} boost={boostActive ? 100 : 0} paused={paused} stopped={gameOver || escaped} finishGate={finishRun}
+          <ThreeRacingScene key={attemptId} lane={lane} boost={boostActive ? 100 : 0} paused={paused} stopped={gameOver || escaped} finishGate={finishRun} roomRace={raceMode} remotePlayers={remotePlayers} localGridPosition={gridPosition}
             onHit={loseLife} onCoin={() => { setCoins(value => value + 1); audio.play("coin"); }} onQuizGate={openQuizGate} onFinish={finishRace} />
           <div className="race-audio-controls" aria-label="Pengaturan audio balapan">
             <button type="button" className="race-audio-toggle" onClick={audio.toggleEffects} aria-pressed={audio.effectsEnabled} title="Nyalakan atau matikan efek suara">
