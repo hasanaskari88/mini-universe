@@ -265,7 +265,7 @@ export default function ThreeRacingScene({
           const gridOffset = (remote.gridPosition - (values.current.localGridPosition || 1)) * 2.35;
           const progressOffset = (elapsed - remote.progress) * 18;
           kart.position.x = THREE.MathUtils.lerp(kart.position.x, targetX, Math.min(1, dt * 9));
-          kart.position.z = THREE.MathUtils.lerp(kart.position.z, THREE.MathUtils.clamp(gridOffset - progressOffset, -70, 70), Math.min(1, dt * 5));
+          kart.position.z = THREE.MathUtils.lerp(kart.position.z, THREE.MathUtils.clamp(gridOffset + progressOffset, -70, 70), Math.min(1, dt * 5));
           kart.position.y = .02 + Math.sin(elapsed * 9 + remote.gridPosition) * .02;
           kart.visible = true;
         }
