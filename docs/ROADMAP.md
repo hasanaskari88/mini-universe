@@ -211,3 +211,19 @@ Audit terpadu menggantikan urutan tambal-sulam fitur. Implementasi berikutnya ha
 - [ ] CI dan regression, dua akun, lalu 15 akun; ukur Realtime sebelum menimbang layanan eksternal.
 - [ ] Migration dan Edge Function deploy terkoordinasi; Vercel deploy setelah seluruh alur selesai.
 Detail utama: [ROOM_ARCHITECTURE_RECONCILIATION_2026-12-23.md](ROOM_ARCHITECTURE_RECONCILIATION_2026-12-23.md).
+
+
+## Status implementasi multiplayer terpadu — 23 Desember 2026
+- [x] Mode starting grid qualification / solo-best / random pada source branch audit.
+- [x] RPC atomik untuk perubahan mode + reset ready, dan start room + grid + seluruh race attempts.
+- [x] Countdown memakai `racing_rooms.started_at`; tidak ada polling DB setiap detik.
+- [x] Satu `racing_attempts` untuk practice/qualification/race; qualification tidak memberi poin tambahan.
+- [x] Kart remote ditampilkan pada satu Three.js scene melalui private Realtime Broadcast terbatas sekitar 4 Hz/pemain; tanpa write posisi ke PostgreSQL.
+- [x] Cleanup expired room dipindah dari operasi baca/ready ke create room.
+- [ ] Review dan uji SQL migration pada database non-production.
+- [ ] CI TypeScript + production build terbaru selesai.
+- [ ] Uji dua akun/perangkat untuk ketiga mode, countdown, answer/fail, host disconnect, active practice conflict, dan reconnect.
+- [ ] Uji 15 peserta dan ukur Realtime messages/latency/reconnect.
+- [ ] Lengkapi tampilan hasil akhir room/leaderboard bersama.
+
+Status ini hanya berlaku pada branch `audit/comprehensive-2026-12-22`. Production dan `main` belum berubah. Detail: [ROOM_MULTIPLAYER_IMPLEMENTATION_2026-12-23](ROOM_MULTIPLAYER_IMPLEMENTATION_2026-12-23.md).
