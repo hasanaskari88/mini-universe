@@ -6,13 +6,15 @@ Tanggal pembaruan: 24 Desember 2026.
 
 ## Belum selesai
 
-- [ ] Hasil dua game HTML mandiri belum masuk ke profil, ledger poin, riwayat, atau leaderboard; kontrak penerimaan hasil yang aman belum dibuat.
-- [x] Mini Universe CI dan Supabase Functions CI batch terbaru sukses untuk attempt selesai saat reload, redirect ke Lounge, dan comparator ranking room/global.
-- [x] Code Archive final dokumentasi sukses (run 51461594157) setelah pembaruan status dan arsip.
-- [ ] Satu rilis terkoordinasi masih diperlukan karena Production masih menggunakan RPC start dan Edge Functions versi lama. Jangan deploy database/function/UI secara parsial.
+- [ ] Paginasi profil/kelas belum seragam pada admin activity, daftar peserta, reset PIN massal, dan leaderboard; dampak saat ini rendah pada skala awal, tetapi dapat memotong data saat jumlah akun melewati batas respons.
+- [ ] Assignment paket soal di panel belum digunakan runtime; Grisan Circuit masih memakai generator server yang ada dan game HTML memakai soal statis.
+- [ ] Dua game HTML belum mengirim hasil ke profil, ledger poin, riwayat, atau leaderboard; kontrak sesi dan validasi server belum dibuat.
+- [ ] Satu rilis terkoordinasi masih diperlukan karena Production belum selaras dengan source terbaru. Jangan deploy database/function/UI secara parsial.
 - [ ] E2E dua akun/perangkat: create/join, SIAP, countdown bersama, lima soal, BOOST, finish, hasil, leaderboard, leave, dan host transfer.
 - [ ] Reconnect dan regresi visual HP/desktop belum diuji di browser.
 - [ ] Uji kapasitas 20–100 pemain belum dilakukan.
+
+Status audit pendukung: [Audit Terpadu Admin, Lounge, Hub Game, dan Hasil](UNIVERSE_SUPPORT_FLOW_AUDIT_2026-12-24.md). Tidak ada perubahan runtime pada audit tersebut.
 
 ## Sudah diperbaiki di source
 
