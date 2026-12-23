@@ -1,3 +1,11 @@
+## 24 Desember 2026 — audit hasil game HTML dan keputusan integrasi
+- Memeriksa seluruh alur hasil pada `public/games/dikejar-macan.html` dan `public/games/sirkus-3d.html`, serta keterangan Hub `/games`.
+- Kedua game menghitung QUIZ_DATA, jawaban benar, skor/koin, dan status menang/kalah secara lokal; tidak ditemukan submit hasil ke server, Supabase client, atau sesi server.
+- Angka dari browser tidak aman dijadikan poin resmi karena belum terikat identitas pemain, soal, dan validasi server. Tidak membuat insert client-only ke ledger.
+- Keputusan: game tetap mandiri dan dapat dimainkan; bila integrasi hasil dibutuhkan, gunakan sesi/validator server dengan reuse infrastruktur yang ada dan kirim satu ringkasan akhir saja.
+- Tidak ada perubahan runtime, migration/schema, Production DB, Edge Function, Vercel Production, atau Preview.
+- Detail: [UNIVERSE_SUPPORT_FLOW_AUDIT_2026-12-24](UNIVERSE_SUPPORT_FLOW_AUDIT_2026-12-24.md).
+
 ## 24 Desember 2026 — audit ketergantungan bank soal CBT
 - Menelusuri migration cache privat, assignment per game, aksi admin question-sync, dan pemanggilan runtime Grisan Circuit.
 - Memeriksa recursive tree branch main hasanaskari88/tka-platform; endpoint GET /api/integrations/grisan/questions yang dirujuk Grisan belum ditemukan.
