@@ -18,7 +18,7 @@ create or replace function public.set_racing_room_grid_mode(
 returns boolean
 language plpgsql
 security definer
-set search_path = public, pg_temp
+set search_path = ''
 as $$
 declare target_room public.racing_rooms%rowtype;
 begin
@@ -59,7 +59,7 @@ create or replace function public.complete_racing_attempt(
 returns boolean
 language plpgsql
 security definer
-set search_path = public, pg_temp
+set search_path = ''
 as $$
 declare
   target public.racing_attempts%rowtype;
@@ -130,7 +130,7 @@ create or replace function public.fail_racing_attempt(
 returns boolean
 language plpgsql
 security definer
-set search_path = public, pg_temp
+set search_path = ''
 as $$
 declare
   target public.racing_attempts%rowtype;
@@ -171,7 +171,7 @@ create or replace function public.leave_racing_room(
 returns text
 language plpgsql
 security definer
-set search_path = public, pg_temp
+set search_path = ''
 as $
 declare
   target_room public.racing_rooms%rowtype;
@@ -260,7 +260,7 @@ create or replace function public.start_racing_room(
 returns jsonb
 language plpgsql
 security definer
-set search_path = public, pg_temp
+set search_path = ''
 as $$
 declare
   target_room public.racing_rooms%rowtype;
@@ -329,7 +329,10 @@ begin
   -- Active solo practice is never touched and still blocks the start.
   if target_room.grid_mode <> 'qualification' then
     update public.racing_attempts
-    set status = 'failed', completed_at = now(), updated_at = now()
+    set status = 'failed',
+        completed_at = now(),
+        updated_at = now(),
+        elapsed_ms = greatest(0, floor(extract(epoch from (now() - created_at)) * 1000)::bigint)
     where room_id = p_room_id
       and attempt_type = 'qualification'
       and status = 'active';
