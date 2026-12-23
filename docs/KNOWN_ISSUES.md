@@ -7,16 +7,16 @@ Tanggal pembaruan: 24 Desember 2026.
 ## Belum selesai
 
 - [ ] Hasil dua game HTML mandiri belum masuk ke profil, ledger poin, riwayat, atau leaderboard; kontrak penerimaan hasil yang aman belum dibuat.
-- [x] Mini Universe CI `51461359260`, Supabase Functions CI `51461353094`, dan Code Archive `51461499895` sukses untuk batch ledger poin; E2E browser tetap menunggu perangkat.
-
 - [x] Mini Universe CI dan Supabase Functions CI batch terbaru sukses untuk attempt selesai saat reload, redirect ke Lounge, dan comparator ranking room/global.
-- [x] Code Archive final dokumentasi sukses (run 51455538275).
+- [x] Code Archive final dokumentasi sukses (run 51461499895); arsip setelah pembaruan status akhir masih diproses.
 - [ ] Satu rilis terkoordinasi masih diperlukan karena Production masih menggunakan RPC start dan Edge Functions versi lama. Jangan deploy database/function/UI secara parsial.
 - [ ] E2E dua akun/perangkat: create/join, SIAP, countdown bersama, lima soal, BOOST, finish, hasil, leaderboard, leave, dan host transfer.
 - [ ] Reconnect dan regresi visual HP/desktop belum diuji di browser.
 - [ ] Uji kapasitas 20–100 pemain belum dilakukan.
 
 ## Sudah diperbaiki di source
+
+- Mini Universe CI `51461359260` dan Supabase Functions CI `51461353094` sukses untuk batch konsistensi ledger poin.
 
 - Ledger poin pada daftar peserta dan profil dibaca bertahap; rekap aktivitas tidak lagi berhenti pada 20.000 ledger / 5.000 attempt. Detail: [Audit Ledger Poin](POINT_LEDGER_AUDIT_2026-12-24.md).
 
@@ -35,5 +35,5 @@ Tanggal pembaruan: 24 Desember 2026.
 ## Batas rilis
 
 - Migration clean reset CI #16 dan CI sebelumnya sudah sukses untuk migration yang ada pada saat itu.
-- CI batch terbaru sukses; Code Archive dokumentasi final masih menunggu workflow terakhir.
+- CI batch kode sukses; Code Archive dokumentasi final run 51461499895 sukses dan arsip perubahan dokumen terakhir sedang diproses.
 - Tidak ada perubahan Production DB, Edge Function Production, Vercel Production, atau Preview deployment.
