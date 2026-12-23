@@ -166,8 +166,8 @@ Supabase merekomendasikan Broadcast untuk kebutuhan realtime yang lebih scalable
 - Tidak ada per-frame write ke PostgreSQL dan tidak ada polling berkala.
 - Uji dan deployment terdokumentasi.
 
-## 10. Status saat audit
-- Source branch audit: kualifikasi room/roster/rank sudah ada; mode solo-best/random, host start, countdown, race attempt, remote kart, dan manual refresh room belum ada.
+## 10. Status saat audit (snapshot historis sebelum implementasi terpadu)
+- Source branch audit pada titik audit awal: kualifikasi room/roster/rank sudah ada; mode solo-best/random, host start, countdown, race attempt, remote kart, dan manual refresh room belum ada. Status ini telah digantikan oleh addendum implementasi di bawah.
 - Production: 18 migration; room capacity 8; kolom room attempt context belum ada; Edge Functions live: lobby v4, game v10; belum menerapkan migration batch audit.
 - CI source terbaru yang diketahui pada audit sebelumnya: Supabase Functions CI #11 dan Mini Universe CI #397 berhasil.
 - Pada audit ini tidak ada perubahan database, deployment, atau gameplay code. Dokumen ini menyatukan keputusan sebelum batch implementasi berikutnya.
@@ -183,7 +183,7 @@ Rancangan di atas kini sudah mulai diimplementasikan pada branch audit:
 - Qualification tetap tidak memberi reward poin; solo practice aktif tidak ditutup otomatis.
 - Cleanup room kedaluwarsa tidak lagi dipanggil pada list/current/get/join/ready/leave.
 
-Verifikasi saat update: Supabase Functions CI #28 SUCCESS; Mini Universe CI #443 SUCCESS (TypeScript check dan production build). Migration belum diuji pada database non-production. Belum ada browser test, dua akun, 15 peserta, atau pengukuran Realtime. Production schema/Edge Functions belum diperbarui; main dan Vercel Production tidak berubah.
+Verifikasi pada snapshot implementasi awal: Supabase Functions CI #28 SUCCESS; Mini Universe CI #443 SUCCESS (TypeScript check dan production build). Saat snapshot tersebut ditulis, migration belum diuji. Hasil pengujian lokal yang lebih baru tercatat pada bagian pengujian gratis di bawah. Belum ada browser test, dua akun, 15 peserta, atau pengukuran Realtime. Production schema/Edge Functions belum diperbarui; main dan Vercel Production tidak berubah.
 
 Status gap: pemulihan penuh posisi lintasan saat reconnect, pengujian 2/15 peserta, dan review SQL migration masih terbuka. UI standings room dasar sudah tersedia dari ledger. Rincian: [ROOM_MULTIPLAYER_IMPLEMENTATION_2026-12-23](ROOM_MULTIPLAYER_IMPLEMENTATION_2026-12-23.md).
 
@@ -194,14 +194,14 @@ Bagian status awal pada dokumen ini adalah snapshot sebelum batch implementasi. 
 - Leave saat starting/racing menandai attempt pemain yang keluar sebagai failed dengan elapsed dari started_at; attempt tetap ada untuk standings. Profil pemain yang keluar tetap dimuat dari ledger.
 - RPC yang dibuat/diubah dalam migration terpadu memakai search_path kosong, relasi public-qualified, dan EXECUTE hanya untuk service_role.
 - Supabase Functions CI #29 SUCCESS; Mini Universe CI #447 SUCCESS.
-- Production masih 18 migration; empat migration room baru (20261223010000, 20261223023000, 20261223030000, 20261223040000) belum diterapkan dan belum diuji non-production. Jangan deploy.
+- Production masih 18 migration; empat migration room baru (20261223010000, 20261223023000, 20261223030000, 20261223040000) belum diterapkan ke Production. Migration lokal ephemeral telah lulus; jalur upgrade Production tetap perlu review. Jangan deploy sebelum rilis disetujui.
 - Satu-satunya project Supabase yang terhubung adalah Production. Tidak perlu membuat Development Branch untuk pengujian. Pengujian schema/RPC menggunakan PostgreSQL ephemeral gratis di GitHub Actions (repo public); tidak ada database cloud persisten atau biaya Supabase.
 - Belum ada uji browser dua akun, 15 peserta, reconnect visual penuh, atau host disconnect tanpa aksi leave.
 
 
 ## 10. Strategi pengujian gratis dan terisolasi (keputusan 23 Desember 2026)
 - Dilarang menjadikan Supabase Development Branch berbayar sebagai prasyarat testing.
-- Repo public dapat menjalankan GitHub Actions pada runner sementara. Gunakan PostgreSQL ephemeral untuk validasi migration/RPC; semua data test hilang setelah job selesai.
+- Repo public dapat menjalankan GitHub Actions pada runner sementara. Workflow saat ini menjalankan Supabase local stack ephemeral (termasuk PostgreSQL) dan menerapkan semua migration dari database kosong; seluruh stack dibuang setelah job selesai.
 - Jalankan pemeriksaan source (Deno/TypeScript/build) dan database secara terpisah agar kegagalan mudah dilacak.
 - Untuk uji dua akun, gunakan lingkungan lokal yang menjalankan backend dan frontend yang sama; jangan membuat backend tiruan yang mengganti aturan server. Bila membutuhkan layanan auth/realtime lokal, gunakan stack lokal open-source dan data fixture, bukan project Production.
 - Production hanya menjadi target rilis setelah CI database lulus dan alur dua akun tervalidasi. Tidak ada migration/deploy Production otomatis dari workflow pengujian.
