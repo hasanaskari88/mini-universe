@@ -139,8 +139,13 @@ Deno.serve(async(req:Request)=>{
   const attemptId=typeof body.attemptId==="string"?body.attemptId:"";
   if(!/^[0-9a-f-]{36}$/i.test(attemptId))return reply({error:"Petualangan tidak valid."},400);
   const now=new Date().toISOString();
-  const {data:failed,error:failError}=await admin.from("racing_attempts").update({status:"failed",completed_at:now,updated_at:now}).eq("id",attemptId).eq("player_id",userData.user.id).eq("status","active").select("id,room_id,attempt_type").maybeSingle();
+  const {data:failed,error:failError}=await admin.from("racing_attempts").update({status:"failed",completed_at:now,updated_at:now}).eq("id",attemptId).eq("player_id",userData.user.id).eq("status","active").select("id,room_id,attempt_type,created_at").maybeSingle();
   if(failError)return reply({error:"Status petualangan belum dapat disimpan."},500);
+  if(failed?.created_at){
+   const elapsedMs=Math.max(0,Date.now()-Date.parse(failed.created_at));
+   const {error:elapsedError}=await admin.from("racing_attempts").update({elapsed_ms:elapsedMs}).eq("id",attemptId).eq("player_id",userData.user.id);
+   if(elapsedError)return reply({error:"Durasi petualangan belum dapat disimpan."},500);
+  }
   if(failed?.room_id){
    if(failed.attempt_type==="race")await syncRoomRaceStatus(admin,failed.room_id);
    else await notifyRoomChanged(admin,failed.room_id);
