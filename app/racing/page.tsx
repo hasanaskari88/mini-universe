@@ -75,7 +75,7 @@ export default function RacingPage() {
       if (waitMs > 0) await new Promise(resolve => window.setTimeout(resolve, waitMs));
     }
     setAttemptId(data.attemptId); setQuestion(data.question as Question);
-    setCorrect(0); setBoost(0); setBoostMs(0); setBoostUsed(false); setAnswered(null); setFeedback(""); setPendingQuestion(null);
+    setCorrect(Number(data.correctCount || 0)); setBoost(Number(data.boost || 0)); setBoostMs(0); setBoostUsed(false); setAnswered(null); setFeedback(""); setPendingQuestion(null);
     setFinished(false); setFinishRun(false); setEscaped(false); setPoints(null);
     setLane(1); livesRef.current = 3; setLives(3); setCoins(0); setDistanceScore(0); setGameOver(false);
     setQuizOpen(false); setPaused(false); setStarted(true); audio.play("start"); failedRef.current = false; setLoading(false);
