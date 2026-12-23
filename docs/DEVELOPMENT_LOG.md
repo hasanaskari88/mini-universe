@@ -205,3 +205,12 @@ Audit skema menunjukkan `racing_rooms.started_at` sudah tersedia, tetapi attempt
 Lounge menampilkan status, skor, dan durasi kualifikasi dari ledger `racing_attempts`. Tombol siap dikunci sampai pemain menyelesaikan kualifikasi; validasi dilakukan kembali oleh `racing-lobby`. `racing-game` mengirim broadcast perubahan room setelah attempt selesai/gagal. RPC penyelesaian attempt mencatat durasi ke `elapsed_ms` dalam transaksi yang sama dengan hasil/poin. Belum ada starting grid atau race bersama. Belum deploy. Detail di `ROOM_QUALIFICATION_IMPLEMENTATION_2026-12-23.md`.
 
 Peringkat kualifikasi juga diturunkan dari hasil tersimpan dengan urutan benar terbanyak, waktu tercepat, lalu ID pemain untuk hasil seri. Roster menampilkan peringkat tersebut sebagai dasar penyusunan grid nanti; belum ada posisi kart atau balapan multiplayer yang aktif.
+
+
+## 23 Desember 2026 — keputusan mode starting grid dan penghematan realtime
+- Menambahkan keputusan desain tiga mode starting grid: kualifikasi room, hasil solo/practice terbaik, atau undian server.
+- Mode hasil solo menggunakan riwayat `racing_attempts` yang sudah selesai; peserta tanpa hasil valid memakai fallback undian server, bukan dipaksa mengulang kualifikasi.
+- Mengonfirmasi arsitektur room menggunakan private Realtime Broadcast untuk sinyal perubahan dan Edge Function untuk snapshot. Daftar room memiliki refresh manual; tidak ditambahkan polling berkala.
+- Refresh manual room akan menjadi fallback ketika Realtime putus. Tidak menulis posisi kart per frame ke PostgreSQL.
+- Belum mengimplementasikan mode grid, host start, countdown, atau kart remote; belum ada migration/deploy dan uji browser/multi-akun.
+- Lihat `ROOM_STARTING_GRID_AND_REALTIME_DECISIONS_2026-12-23.md`.
