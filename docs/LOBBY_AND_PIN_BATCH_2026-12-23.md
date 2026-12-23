@@ -47,3 +47,10 @@ PIN custom sebaiknya berbeda per anak. Hindari memakai satu PIN bersama untuk sa
 - Migration belum diterapkan dan Edge Function admin belum dideploy. Production tetap tidak berubah.
 
 - Perbaikan tambahan: API menolak payload reset massal yang format daftar pemainnya bukan array; ini mencegah permintaan malformed ditafsirkan sebagai reset seluruh peserta.
+
+
+## Status verifikasi terakhir
+- GitHub Actions #374 **SUCCESS** pada commit kode `e261febe388162360c72de1aee37b67e6a5b4824`: TypeScript check dan Next.js production build berhasil. UI commit `6cd7cda` dan perubahan Edge Function admin `f58b020` + `e261febe` termasuk dalam tree yang diuji; commit setelahnya hanya memperbarui arsip.
+- Branch audit terakhir saat pembaruan catatan: `0951fbe0283ef35c191b78950263ca09a7f89158` (dokumen).
+- CI tersebut tidak menjalankan Deno check untuk Supabase Edge Functions. Fungsi admin belum dideploy; validasi runtime autentikasi dan reset PIN tetap menunggu pengujian staging/terkontrol.
+- Audit skema race: `racing_rooms.started_at` tersedia, tetapi `racing_attempts` belum memiliki `room_id`, jenis attempt, atau durasi finish. Artinya sesi room dan hasil kualifikasi belum dapat dihubungkan secara aman; desain sesi berikutnya perlu mengikat attempt pada room, menyimpan waktu hasil dari server, dan membatasi satu kualifikasi per pemain per room.
