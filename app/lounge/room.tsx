@@ -256,7 +256,7 @@ export default function LoungeRoom() {
         <aside className="lounge-room-sidebar">
         <div className="lounge-sidebar-heading"><strong>PEMAIN ROOM</strong><span>{room.players.length}/{room.maxPlayers}</span></div>
         <button className="room-refresh-button" disabled={roomBusy} onClick={() => void refreshRoom(room.id)}>↻ SEGARKAN ROOM</button>
-        <small>POSISI START ACAK OTOMATIS</small>}
+        <small>POSISI START ACAK OTOMATIS</small>
         <ul>{room.players.map((member) => <li key={member.playerId}><AvatarThumbnail config={member.avatarConfig} avatarKey={member.avatarKey} name={member.displayName}/><span><b>{member.displayName}</b><small>{member.isHost ? "HOST · " : ""}{room.gridMode === "solo_best" ? member.soloBestStatus === "available" ? `HASIL LATIHAN · ${member.soloBestCorrect ?? 0}/5` : "POSISI UNDIAN" : room.gridMode === "random" ? "POSISI ACAK" : member.qualificationStatus === "qualified" ? `#${member.qualificationRank ?? "–"} · ${member.qualificationCorrect ?? 0}/5${member.qualificationElapsedMs != null ? ` · ${(member.qualificationElapsedMs / 1000).toFixed(1)} dtk` : ""}` : member.qualificationStatus === "failed" ? "KUALIFIKASI GAGAL" : member.qualificationStatus === "in_progress" ? "SEDANG KUALIFIKASI" : "BELUM KUALIFIKASI"} · {member.isReady ? "SIAP" : "MENUNGGU"}</small></span>{member.isReady ? <i>✓</i> : null}</li>)}</ul>
         <div className="lounge-sidebar-code"><small>KODE ROOM</small><b>{room.roomCode}</b><button onClick={() => { void navigator.clipboard?.writeText(room.roomCode).then(() => setRoomError("Kode room berhasil disalin.")).catch(() => setRoomError("Tidak dapat menyalin otomatis.")); }}>SALIN</button></div>
         <Link href="/profile" className="lounge-edit-avatar">✦ UBAH AVATAR</Link>
