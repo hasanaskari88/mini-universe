@@ -49,3 +49,7 @@ Migration + RPC/Edge Function + UI room/kualifikasi/countdown/grid/hasil + scene
 
 ## Belum dilakukan
 Belum ada migration room-session yang diterapkan, multiplayer race session, grid 15 kart, countdown bersama, Broadcast progres, uji browser, atau uji dua/15 akun. Migration kapasitas 15 dan PIN massal juga masih menunggu rilis terkoordinasi; tidak ada perubahan Production dari batch ini.
+
+
+## Implementasi fondasi terbaru — 23 Desember 2026
+Tahap kualifikasi room mulai dihubungkan pada source audit: Lounge meneruskan `roomId` dan kelas ke halaman Grisan Circuit; `racing-game` memvalidasi membership/status/kelas; satu kualifikasi per pemain-room disimpan pada `racing_attempts` melalui kolom `room_id` dan `attempt_type`. Riwayat lama menjadi `practice`; solo tetap tidak berubah. Ini belum menjalankan race bersama atau menentukan grid. Detail perubahan dan pengujian wajib ada di [ROOM_QUALIFICATION_IMPLEMENTATION_2026-12-23.md](ROOM_QUALIFICATION_IMPLEMENTATION_2026-12-23.md).
