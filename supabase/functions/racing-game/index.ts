@@ -17,6 +17,13 @@ function makeQuestion(grade:number):StoredQuestion{
  return {prompt,answer,choices:shuffled([...candidates]),hint,grade};
 }
 function publicQuestion(q:StoredQuestion,round:number){return {prompt:q.prompt,choices:q.choices,round,total:TOTAL};}
+async function notifyRoomChanged(admin: ReturnType<typeof createClient>, roomId: string | null | undefined) {
+ if(!roomId)return;
+ const channel=admin.channel("racing-room:"+roomId,{config:{private:true,broadcast:{self:false}}});
+ try { await channel.send({type:"broadcast",event:"room_changed",payload:{roomId}}); }
+ catch { /* Room refresh is best-effort; the saved attempt remains authoritative. */ }
+ finally { await admin.removeChannel(channel); }
+}
 Deno.serve(async(req:Request)=>{
  if(req.method==="OPTIONS")return new Response("ok",{headers:cors});
  if(req.method!=="POST")return reply({error:"Metode tidak diizinkan."},405);
@@ -72,14 +79,15 @@ Deno.serve(async(req:Request)=>{
   const attemptId=typeof body.attemptId==="string"?body.attemptId:"";
   if(!/^[0-9a-f-]{36}$/i.test(attemptId))return reply({error:"Petualangan tidak valid."},400);
   const now=new Date().toISOString();
-  const {data:failed,error:failError}=await admin.from("racing_attempts").update({status:"failed",completed_at:now,updated_at:now}).eq("id",attemptId).eq("player_id",userData.user.id).eq("status","active").select("id").maybeSingle();
+  const {data:failed,error:failError}=await admin.from("racing_attempts").update({status:"failed",completed_at:now,updated_at:now}).eq("id",attemptId).eq("player_id",userData.user.id).eq("status","active").select("id,room_id").maybeSingle();
   if(failError)return reply({error:"Status petualangan belum dapat disimpan."},500);
+  if(failed?.room_id)await notifyRoomChanged(admin,failed.room_id);
   return reply({failed:Boolean(failed)});
  }
  if(body.action==="answer"){
   const attemptId=typeof body.attemptId==="string"?body.attemptId:"",choice=Number(body.choice),expectedRound=Number(body.round);
   if(!/^[0-9a-f-]{36}$/i.test(attemptId)||!Number.isInteger(choice)||!Number.isInteger(expectedRound))return reply({error:"Jawaban tidak valid."},400);
-  const {data:attempt,error}=await admin.from("racing_attempts").select("id,player_id,current_round,correct_count,boost,question,status,updated_at,question_started_at").eq("id",attemptId).eq("player_id",userData.user.id).maybeSingle();
+  const {data:attempt,error}=await admin.from("racing_attempts").select("id,player_id,room_id,current_round,correct_count,boost,question,status,updated_at,question_started_at").eq("id",attemptId).eq("player_id",userData.user.id).maybeSingle();
   if(error||!attempt||attempt.status!=="active")return reply({error:"Petualangan tidak ditemukan atau sudah selesai."},404);
   if(attempt.current_round!==expectedRound)return reply({error:"Jawaban ronde ini sudah dikirim. Lanjutkan ke soal berikutnya."},409);
   const q=attempt.question as StoredQuestion;
@@ -96,6 +104,7 @@ Deno.serve(async(req:Request)=>{
    });
    if(completeError)return reply({error:"Hasil balapan belum dapat disimpan. Coba lagi."},500);
    if(!completed)return reply({error:"Jawaban sudah diproses atau permainan berubah. Muat ulang permainan."},409);
+   if(attempt.room_id)await notifyRoomChanged(admin,attempt.room_id);
   }else{
    const update={current_round:attempt.current_round+1,correct_count:correctCount,boost,question:nextQuestion,updated_at:now,question_started_at:now};
    const {data:changed,error:updateError}=await admin.from("racing_attempts").update(update).eq("id",attempt.id).eq("player_id",userData.user.id).eq("current_round",expectedRound).eq("status","active").select("id").maybeSingle();
