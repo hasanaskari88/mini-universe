@@ -271,3 +271,11 @@ Isu yang benar-benar masih terbuka:
 - [ ] Reconnect mengembalikan attempt/soal, tetapi posisi lintasan visual tidak disimpan sebagai state authoritative dan perlu evaluasi saat uji.
 - [ ] Host disconnect tanpa menekan tombol keluar belum otomatis terdeteksi; jangan mengklaim auto-host-transfer pada disconnect jaringan.
 - [ ] Development branch Supabase berbiaya US$0.01344/jam menurut quotation; belum dibuat tanpa persetujuan eksplisit.
+
+
+## Pembaruan 23 Desember 2026
+- [x] Validasi instalasi database bersih secara gratis: seluruh migration berhasil diterapkan pada Supabase lokal ephemeral melalui GitHub Actions.
+- [x] TypeScript check dan production build lulus pada branch audit.
+- [ ] Belum ada browser E2E atau uji dua akun/perangkat; multiplayer belum boleh dinyatakan tervalidasi end-to-end.
+- [ ] Belum mengukur kapasitas Realtime 15 pemain.
+- [ ] Migration belum diterapkan ke Supabase Production dan belum dilakukan uji upgrade terhadap snapshot Production.
