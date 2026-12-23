@@ -55,3 +55,6 @@ Belum. Supabase Realtime yang sudah terpasang cukup untuk roster, ready, dan eve
 
 ## 7. Batas status saat ini
 Dokumen ini adalah keputusan desain dan persiapan, bukan klaim fitur sudah diimplementasikan. Source saat ini masih menampilkan alur kualifikasi khusus dan belum memiliki mode solo-best/acak, host start, countdown bersama, grid 5×3 aktif, atau kart remote penuh. Belum ada migration/deploy untuk batch ini dan belum ada uji browser/multi-akun.
+
+
+> **Catatan sinkronisasi 23 Desember 2026:** Dokumen ini menjadi arsip keputusan/implementasi tahap sebelumnya. Untuk kontrak final yang menyatukan mode qualification, solo-best, random, host start atomik, countdown, attempt race, scene remote, dan optimasi beban DB, ikuti [ROOM_ARCHITECTURE_RECONCILIATION_2026-12-23.md](ROOM_ARCHITECTURE_RECONCILIATION_2026-12-23.md). Audit terpadu tersebut mengungguli bagian dokumen ini jika ada perbedaan. Status Production tetap belum menerapkan batch audit.
