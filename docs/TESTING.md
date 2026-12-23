@@ -190,3 +190,17 @@ Catatan: CI/build saja tidak membuktikan sinkronisasi browser dua akun. Jangan m
 - [ ] Uji keluar room, pergantian host, reconnect, dan pemulihan subscription tanpa channel ganda.
 - [ ] Setelah rilis yang disetujui, pastikan log baru tidak lagi memakai issuer API key untuk subscription anggota room.
 - [ ] Jangan tandai sinkronisasi selesai dan jangan deploy Production sebelum tes runtime dua akun/reconnect lulus.
+
+
+## Lounge controls regression — 23 Desember 2026
+
+- [x] Source CSS mengonfirmasi parent overlay memakai pointer-events:none sehingga tombol bottom actions sebelumnya tidak menerima klik.
+- [x] Patch pointer-events:auto untuk action group dan tombol.
+- [x] Tombol DAFTAR ROOM di topbar ditambahkan untuk jalur keluar yang mudah ditemukan; memakai server action leave yang sama.
+- [x] Badge status topbar diubah dari gaya putih lama menjadi badge gelap transparan; titik hijau tetap indikator pemain/status.
+- [ ] Main CI #512 TypeScript + production build.
+- [ ] Code Archive #146.
+- [ ] Browser test: tekan SAYA SIAP, pastikan roster berubah; tekan BATAL SIAP, pastikan status kembali.
+- [ ] Keluar melalui tombol topbar dan tombol bawah; pastikan kembali ke daftar room, kemudian bergabung ke room berbeda.
+- [ ] Uji host keluar dan transfer host; tidak ada room/member tertinggal.
+- Tidak ada Production deployment sebelum browser verification.

@@ -229,3 +229,23 @@ Dependency Realtime memiliki callback token bawaan dari Supabase client; pemangg
 - [ ] Uji browser dua akun/perangkat: join, ready/unready, leave, reconnect, dan channel cleanup.
 - [ ] Setelah patch benar-benar dirilis melalui prosedur yang disetujui, periksa log baru untuk memastikan issuer pemain digunakan dan Unauthorized tidak berulang.
 - [ ] Jangan deploy Production sebelum validasi kode dan uji dua akun selesai.
+
+
+## Regresi kontrol Lounge dan perbaikan — 23 Desember 2026
+
+Masukan pengguna melaporkan tidak bisa keluar room/kembali ke daftar room dan tombol SAYA SIAP tidak merespons. Audit CSS menemukan penyebab langsung:
+- .lounge-bottom.lounge-game-controls memiliki pointer-events: none agar overlay kontrol gerak tidak menghalangi scene.
+- .lounge-control-pad sudah diberi pointer-events: auto, tetapi .lounge-room-bottom-actions (wadah tombol SAYA SIAP, MULAI BALAPAN, dan KELUAR) tidak.
+- Akibatnya tombol tampak aktif tetapi klik tidak pernah mencapai tombol. Ini adalah regresi UI, bukan pembatasan membership di server.
+
+Perbaikan:
+- .lounge-room-bottom-actions dan tombol di dalamnya kini menerima pointer events.
+- Menambahkan tombol navigasi eksplisit "← DAFTAR ROOM" pada topbar; tombol menjalankan action leave server yang sama, lalu kembali ke browser room.
+- Indikator pemain di topbar tetap menampilkan jumlah pemain, tetapi gaya badge putih lama dihilangkan; kini berupa badge gelap transparan yang menyatu dengan scene 3D. Titik hijau adalah indikator status/jumlah pemain, bukan mekanik game.
+- Fungsi server leave_racing_room diperiksa langsung secara read-only: menghapus membership pemain, mengalihkan host bila host keluar, dan menghapus room jika host terakhir keluar. Tidak ditemukan aturan yang melarang pemain meninggalkan room waiting.
+
+Commit UI: 87c5728f89665c646d599bc11b5c9719002d757b dan d631b723820b9e3a1836edf474f1e7c2fbc0eaa4.
+- Main CI #512 dan Code Archive #146 terdeteksi berjalan; hasil perlu dikonfirmasi.
+- Tidak ada perubahan database, RPC, RLS, Edge Function, atau deployment Production.
+
+Checklist: CI/build dan Code Archive harus lulus; setelah itu uji browser klik SAYA SIAP (status roster harus berubah), klik DAFTAR ROOM/KELUAR (room browser harus tampil), lalu gabung room lain. E2E browser belum dilakukan dari lingkungan pengembangan ini.

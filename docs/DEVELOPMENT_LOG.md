@@ -347,3 +347,14 @@ Peringkat kualifikasi juga diturunkan dari hasil tersimpan dengan urutan benar t
 - Tidak ada perubahan policy, database, trigger, Edge Function, schema, polling, provider, atau deploy Production.
 - Main CI #510 dan Code Archive #143 berjalan setelah push; hasil akhir harus dicatat setelah selesai.
 - Uji dua akun/perangkat, reconnect, dan verifikasi log pasca-rilis belum dilakukan.
+
+
+## 23 Desember 2026 — pemulihan kontrol Lounge
+
+- Audit regresi menemukan .lounge-bottom.lounge-game-controls { pointer-events:none } tanpa pengecualian untuk .lounge-room-bottom-actions. Ini membuat tombol SAYA SIAP dan KELUAR terlihat aktif namun tidak bisa menerima klik.
+- CSS diperbaiki agar group action bawah dan tombol-tombolnya memiliki pointer-events:auto.
+- Menambahkan tombol DAFTAR ROOM pada topbar yang menjalankan leave RPC yang sudah ada, sehingga alur kembali ke browser room jelas dan mudah dijangkau.
+- Badge putih topbar diubah menjadi badge gelap transparan; titik hijau merupakan indikator status/jumlah pemain.
+- Commit UI 87c5728 dan d631b72 pada main.
+- CI #512 dan Code Archive #146 berjalan; hasil perlu dicatat setelah selesai.
+- Fungsi RPC leave Production dibaca read-only; tidak ada perubahan database atau server logic. Belum ada deployment Production dan browser E2E masih diperlukan.

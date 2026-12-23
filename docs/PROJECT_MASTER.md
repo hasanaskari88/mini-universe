@@ -773,3 +773,12 @@ Yang masih menjadi gate rilis: migration 20261223010000–20261223040000 belum d
 - Patch 4d292e2 memastikan sesi pemain dan realtime.setAuth(access_token) selesai sebelum private channel dibuat/disubscribe.
 - Policy private dan seluruh arsitektur room tetap dipertahankan; tidak ada perubahan database, trigger, Edge Function, atau provider.
 - Main CI #510 dan Code Archive #143 masih perlu dikonfirmasi. E2E dua akun/reconnect belum dilakukan. Tidak ada deploy Production.
+
+
+### Regresi kontrol Lounge dipulihkan — 23 Desember 2026
+
+- Tombol SAYA SIAP dan KELUAR sebelumnya tidak menerima klik karena pointer-events:none pada parent overlay tanpa pengecualian pada action group.
+- Perbaikan mengaktifkan pointer events pada action group, dan menambah tombol DAFTAR ROOM di topbar yang memakai leave RPC yang sama.
+- Badge putih dan titik hijau kini tampil sebagai indikator room gelap transparan; titik hijau bukan fitur gameplay.
+- Commit 87c5728 dan d631b72. CI #512 dan Code Archive #146 sedang berjalan saat catatan ditulis.
+- Tidak ada perubahan server/database/RLS atau deploy Production. Uji browser untuk SIAP, keluar, dan bergabung ke room lain tetap menjadi gerbang rilis.

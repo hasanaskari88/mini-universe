@@ -365,3 +365,15 @@ Isu yang benar-benar masih terbuka:
 - Main CI #510 dan Code Archive #143 masih berjalan saat catatan ini dibuat. Browser E2E dua akun/reconnect dan pemeriksaan log pasca-rilis tetap menjadi gerbang terbuka.
 - Policy private tetap berbasis membership; tidak ada perubahan database, RLS, trigger, Edge Function, polling, provider, atau deployment.
 - Rincian teknis: [LOUNGE_WAITING_ROOM_SYNC_AUDIT_2026-12-23.md](LOUNGE_WAITING_ROOM_SYNC_AUDIT_2026-12-23.md).
+
+
+## Regresi Lounge controls — 23 Desember 2026
+
+- [x] Ditemukan penyebab tombol SAYA SIAP dan KELUAR tidak dapat diklik: parent .lounge-bottom.lounge-game-controls menggunakan pointer-events:none, sementara .lounge-room-bottom-actions belum dikecualikan.
+- [x] Memulihkan klik untuk seluruh tombol action bawah melalui pointer-events:auto.
+- [x] Menambahkan tombol eksplisit DAFTAR ROOM di topbar; tombol menjalankan leave server sebelum kembali ke browser room.
+- [x] Mengubah badge putih dan titik hijau topbar menjadi badge gelap transparan yang sesuai dengan scene. Titik tetap indikator status/jumlah pemain, bukan fitur permainan.
+- [x] Source RPC leave_racing_room Production diperiksa read-only; mekanisme leave dan transfer host masih tersedia.
+- [ ] Main CI #512 dan Code Archive #146 harus dikonfirmasi sukses.
+- [ ] Uji browser: SIAP, batal siap, keluar, kembali ke daftar, gabung room lain, dan pergantian host.
+- Tidak ada perubahan database/RPC/RLS/Edge Function dan tidak ada deploy Production.
