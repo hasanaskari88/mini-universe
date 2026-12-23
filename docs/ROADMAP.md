@@ -6,7 +6,7 @@
 - [x] Hapus qualification dari status lobby, ready guard, UI aktif, dan routing room.
 - [x] Bersihkan pemulihan room waiting yang kedaluwarsa pada jalur current/get.
 - [x] Pertahankan attempt qualification lama sebagai histori; tidak menghapus catatan.
-- [x] Hapus cabang scoring qualification yang tersisa pada runtime aktif (commit 1dca88b).
+- [x] Selaraskan guard reward legacy di Edge Function dengan RPC database; qualification historis tetap nol poin, practice/race aktif memakai formula normal (commit 0b1959f).
 - [ ] Konfirmasi CI untuk commit scoring/leaderboard dan arsip kode terbaru.
 - [ ] Siapkan satu rilis terkoordinasi setelah source stabil: migration penyatuan room + Edge Functions + aplikasi. Production saat ini masih 26 migration dan RPC start lama; jangan deploy parsial.
 - [x] Audit jalur hasil source: complete attempt → player_point_events → overall leaderboard/admin activity.
