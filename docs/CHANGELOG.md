@@ -1,5 +1,14 @@
 # Catatan Perubahan
 
+## 23 Desember 2026 — HUD, kontrol touch, dan jarak obstacle
+- Audit membandingkan dua HTML referensi dengan scene aktif Grisan Circuit.
+- Memperbaiki kontras HUD: panel hijau gelap, border emas, label terang, nilai putih, dan meter BOOST kontras.
+- Touch tap sisi kiri/kanan lintasan kini memindahkan lajur; swipe tetap didukung; area tengah netral.
+- Tombol arah layar dihilangkan dari UI aktif; tombol jeda tetap tersedia.
+- Obstacle diatur ulang agar tidak berimpitan dengan lima gate yang berulang setiap 250 unit.
+- Source commit: `b75ebe87fd1f9d71a17c16ad1b580182891eae12`. Uji visual browser/HP dan E2E dua akun masih pending.
+
+
 ## 23 Desember 2026 — Gameplay room disederhanakan
 - Menghapus tahap kualifikasi room terpisah. Alur menjadi: gabung room → semua pemain siap → host mulai → posisi start acak → lima soal balapan.
 - Room baru dan room waiting aktif memakai mode acak otomatis; pilihan susunan start tidak lagi ditampilkan.
