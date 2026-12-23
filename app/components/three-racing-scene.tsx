@@ -8,6 +8,7 @@ type Props = {
   lane: number;
   roomRace?: boolean;
   remotePlayers?: RemoteKart[];
+  localGridPosition?: number;
   boost: number;
   paused: boolean;
   stopped: boolean;
@@ -19,14 +20,14 @@ type Props = {
 };
 
 export default function ThreeRacingScene({
-  lane, boost, paused, stopped, finishGate, roomRace = false, remotePlayers = [], onHit, onCoin, onQuizGate, onFinish,
+  lane, boost, paused, stopped, finishGate, roomRace = false, remotePlayers = [], localGridPosition = 1, onHit, onCoin, onQuizGate, onFinish,
 }: Props) {
   const host = useRef<HTMLDivElement>(null);
   const [supported, setSupported] = useState(true);
-  const values = useRef({ lane, boost, paused, stopped, finishGate, roomRace, remotePlayers, localGridPosition: 1, onHit, onCoin, onQuizGate, onFinish });
+  const values = useRef({ lane, boost, paused, stopped, finishGate, roomRace, remotePlayers, localGridPosition, onHit, onCoin, onQuizGate, onFinish });
   useEffect(() => {
-    values.current = { ...values.current, lane, boost, paused, stopped, finishGate, roomRace, remotePlayers, onHit, onCoin, onQuizGate, onFinish };
-  }, [lane, boost, paused, stopped, finishGate, roomRace, remotePlayers, onHit, onCoin, onQuizGate, onFinish]);
+    values.current = { ...values.current, lane, boost, paused, stopped, finishGate, roomRace, remotePlayers, localGridPosition, onHit, onCoin, onQuizGate, onFinish };
+  }, [lane, boost, paused, stopped, finishGate, roomRace, remotePlayers, localGridPosition, onHit, onCoin, onQuizGate, onFinish]);
 
   useEffect(() => {
     const mount = host.current;
