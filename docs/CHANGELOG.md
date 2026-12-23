@@ -220,3 +220,10 @@
 - Leaderboard membaca `elapsed_ms` server agar countdown room tidak ikut dihitung.
 - Commit: `f0e26191319e6ad47764fcf396fef77f0a33b703`, `e8b7b59e9afc27d75d07ae6a5b24bc382f4608d0`.
 - Belum dideploy ke Production.
+
+
+## 24 Desember 2026 — pemain finish lebih awal dapat menunggu di Lounge
+- Memperbaiki redirect loop ketika attempt pemain sudah completed tetapi pemain lain masih balapan.
+- Lounge kini menampilkan hasil sementara dan menunggu hasil room lengkap; pemain active tetap diarahkan ke Grisan Circuit.
+- Tombol siap/mulai hanya tampil saat room waiting.
+- Commit: `6c3c208efea98cd512b502639724a9572f112f93`.
