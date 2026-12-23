@@ -228,3 +228,13 @@ Detail utama: [ROOM_ARCHITECTURE_RECONCILIATION_2026-12-23.md](ROOM_ARCHITECTURE
 - [x] Tampilan standings room dasar dari `racing_attempts` (peringkat, benar, durasi, BOOST).
 
 Status ini hanya berlaku pada branch `audit/comprehensive-2026-12-22`. Production dan `main` belum berubah. Detail: [ROOM_MULTIPLAYER_IMPLEMENTATION_2026-12-23](ROOM_MULTIPLAYER_IMPLEMENTATION_2026-12-23.md).
+
+## Status terbaru 23 Desember 2026 — urutan berikutnya
+Source audit untuk tiga mode grid, atomic start, countdown, kart remote, standings, refresh manual, roster lock, dan leave/fail saat race sudah selesai; CI #447 dan Supabase Functions CI #29 SUCCESS. Checklist implementasi awal pada bagian historis di atas dianggap selesai pada level source.
+
+Urutan yang tersisa:
+1. Dapatkan persetujuan biaya development branch Supabase (quotation US$0.01344/jam), atau pilih lingkungan PostgreSQL non-production lain tanpa biaya.
+2. Terapkan migration secara berurutan dan uji RPC/constraint/grants di lingkungan non-production.
+3. Uji browser dengan dua akun pada tiga mode, start ganda, countdown, answer/fail, leave, dan reconnect.
+4. Uji 5 → 10 → 15 pemain dan ukur Realtime/latency.
+5. Baru siapkan release terkoordinasi ke Production dan Vercel; main tetap tidak berubah sebelum semua gate lulus.
