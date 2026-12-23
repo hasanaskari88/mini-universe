@@ -25,10 +25,10 @@ jobs:
         with:
           deno-version: v2.x
       - name: Type-check admin player management
-        run: deno check supabase/functions/admin-player-management/index.ts
+        run: deno check --node-modules-dir=auto supabase/functions/admin-player-management/index.ts
       - name: Type-check racing lobby
-        run: deno check supabase/functions/racing-lobby/index.ts
+        run: deno check --node-modules-dir=auto supabase/functions/racing-lobby/index.ts
       - name: Type-check racing game
-        run: deno check supabase/functions/racing-game/index.ts
+        run: deno check --node-modules-dir=auto supabase/functions/racing-game/index.ts
       - name: Type-check leaderboard
-        run: deno check supabase/functions/leaderboard/index.ts
+        run: deno check --node-modules-dir=auto supabase/functions/leaderboard/index.ts
