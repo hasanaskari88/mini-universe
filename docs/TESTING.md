@@ -39,7 +39,8 @@ Tidak ada deploy Production atau Preview untuk batch ini.
 - [x] Supabase Functions CI `51461353094` sukses (Deno check seluruh Edge Functions).
 - [x] Code Archive `51461499895` sukses setelah arsip diperbarui.
 - [ ] Browser E2E, HP/desktop, dan beban belum diuji.
-- [ ] Dua game HTML belum mengirim hasil ke ledger/riwayat/leaderboard.
+- [x] Audit source Dikejar Macan dan Charlie Sirkus 3D: skor/hasil lokal di browser; tidak ditemukan submit ke server/Supabase.
+- [ ] Game HTML belum mengirim hasil ke ledger/riwayat/leaderboard; tidak ada sesi/validator server, sehingga jangan menerima skor browser sebagai poin.
 
 
 ## Audit alur pendukung — 24 Desember 2026
@@ -49,7 +50,8 @@ Tidak ada deploy Production atau Preview untuk batch ini.
 - [x] Identifikasi query profil/kelas yang belum dipaginasi pada admin activity, daftar peserta, reset massal, dan leaderboard.
 - [ ] Perbaiki paginasi profil/kelas secara kolektif pada satu batch kode.
 - [ ] Sambungkan assignment paket ke runtime server dengan kunci jawaban tetap privat.
-- [ ] Tetapkan kontrak hasil game HTML sebelum menerima skor atau memberi poin.
+- [x] Tetapkan keputusan sementara: game HTML tetap standalone; tidak ada patch client-only untuk menulis skor.
+- [ ] Jika integrasi dilanjutkan, audit reuse endpoint/RPC yang ada untuk membuat sesi dan validasi server sebelum menerima satu ringkasan hasil.
 - [ ] E2E browser dua akun/perangkat, reconnect, visual HP/desktop, dan beban 20–100 pemain.
 
 Detail: [Audit Terpadu Admin, Lounge, Hub Game, dan Hasil](UNIVERSE_SUPPORT_FLOW_AUDIT_2026-12-24.md). Audit statis bukan bukti E2E. Tidak ada deploy Production/Preview pada audit ini.
@@ -66,6 +68,18 @@ Detail: [Audit Terpadu Admin, Lounge, Hub Game, dan Hasil](UNIVERSE_SUPPORT_FLOW
 - [ ] Browser E2E dua akun/perangkat, reconnect, HP/desktop, dan beban 20–100 pemain.
 
 Detail: [UNIVERSE_SUPPORT_FLOW_AUDIT_2026-12-24](UNIVERSE_SUPPORT_FLOW_AUDIT_2026-12-24.md). Tidak ada migration atau deployment Production/Preview.
+
+
+## Audit hasil game HTML — 24 Desember 2026
+
+- [x] Periksa `public/games/dikejar-macan.html`: QUIZ_DATA, evaluasi jawaban, skor, koin, dan layar hasil berjalan lokal.
+- [x] Periksa `public/games/sirkus-3d.html`: QUIZ_DATA, evaluasi jawaban, skor, koin, dan layar hasil berjalan lokal.
+- [x] Periksa Hub `/games`: kedua game dinyatakan belum masuk ke riwayat/leaderboard.
+- [x] Tidak ditemukan submit hasil ke server, Supabase client, atau kontrak sesi server pada kedua HTML.
+- [x] Keputusan: tidak membuat insert client-only ke ledger dan tidak memberi poin dari payload browser.
+- [ ] Jika dibutuhkan, rancang sesi/validasi server dengan reuse infrastruktur yang sudah ada; kirim ringkasan akhir saja.
+
+Tidak ada perubahan runtime, schema, database, Edge Function, atau deployment pada audit ini.
 
 
 ## Ketergantungan integrasi bank soal — 24 Desember 2026
