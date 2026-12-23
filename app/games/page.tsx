@@ -1,11 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { universeGames } from "./catalog";
 
-const games = [
-  { href: "/games/dikejar-macan.html", title: "Dikejar Macan", subtitle: "3D Runner & Kuis", description: "Lari, hindari rintangan, dan selesaikan tantangan kuis sambil dikejar macan.", emoji: "🐯", theme: "jungle", tag: "PETUALANGAN" },
-  { href: "/games/sirkus-3d.html", title: "Charlie Sirkus 3D", subtitle: "Perkalian Dasar", description: "Masuk ke arena sirkus, lewati rintangan, dan latih perkalian dasar.", emoji: "🎪", theme: "circus", tag: "MATEMATIKA" },
-];
+const games = universeGames.filter((game) => game.enabled);
 
 export default function GamesHubPage() {
   return (
@@ -21,7 +19,7 @@ export default function GamesHubPage() {
         </div>
         <div className="games-hub-grid">
           {games.map((game) => (
-            <article className={`games-hub-card games-hub-${game.theme}`} key={game.href}>
+            <article className={`games-hub-card games-hub-${game.theme}`} key={game.id}>
               <div className="games-hub-art" aria-hidden="true"><span>{game.emoji}</span></div>
               <div className="games-hub-card-body">
                 <span className="games-hub-tag">{game.tag}</span><h2>{game.title}</h2>
