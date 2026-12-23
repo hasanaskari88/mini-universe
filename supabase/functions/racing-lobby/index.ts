@@ -210,7 +210,7 @@ Deno.serve(async (req: Request) => {
 
   if (action === "create") {
     const grade = Number(body.grade ?? 3);
-    const gridMode = String(body.gridMode ?? "qualification");
+    const gridMode = "random";
     if (![3, 4, 5, 6].includes(grade)) return reply({ error: "Kelas room tidak valid." }, 400);
     if (!["qualification", "solo_best", "random"].includes(gridMode)) return reply({ error: "Mode starting grid tidak valid." }, 400);
 

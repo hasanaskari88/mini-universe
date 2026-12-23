@@ -1,6 +1,13 @@
 # Strategi Pengujian
 Diperbarui: 23 Desember 2026.
 
+## Alur room sederhana — 23 Desember 2026
+- [ ] Buat room baru: posisi start acak otomatis dan tidak ada pemilih kualifikasi.
+- [ ] Dua pemain bergabung, keduanya tekan SIAP; host mulai; kedua pemain diarahkan otomatis ke balapan.
+- [ ] Pastikan lima soal, BOOST, finish, hasil, leaderboard, dan riwayat tetap berfungsi.
+- [ ] URL kualifikasi room lama memberi pesan untuk kembali ke Lounge, tanpa membuat attempt baru.
+- [ ] Attempt kualifikasi lama tetap ada dan tidak dihapus.
+
 ## Status rilis Lounge — 23 Desember 2026
 - Main CI #468 SUCCESS (TypeScript + production build): [run](https://github.com/heins14/grisan-universe/actions/runs/51279122878).
 - Code Archive #30 SUCCESS dan mencakup source Lounge: [run](https://github.com/heins14/grisan-universe/actions/runs/51279122853).

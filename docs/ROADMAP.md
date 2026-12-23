@@ -1,6 +1,8 @@
 # Roadmap Grisan Universe
 
 ## Status pelaksanaan terbaru — 23 Desember 2026
+- [x] Keputusan simplifikasi: hapus kualifikasi room terpisah; room baru memakai posisi start acak otomatis. Alur cukup siap → host mulai → lima soal balapan.
+- [ ] Sinkronisasi migration, Edge Functions, CI, dan Production untuk alur room sederhana.
 Bagian ini menjadi acuan aktif. Checklist dan snapshot lebih lama tetap disimpan sebagai riwayat; bila berbeda, ikuti bagian ini.
 
 - [x] Lounge room-first, avatar 3D, room membership, room code, ready/unready dan host transfer.

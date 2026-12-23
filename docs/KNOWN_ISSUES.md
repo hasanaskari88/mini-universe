@@ -1,6 +1,12 @@
 # Masalah dan Pekerjaan Terbuka
 Diperbarui: 23 Desember 2026.
 
+## Diagnosis dan perbaikan alur kualifikasi — 23 Desember 2026
+- Penyebab error: `racing-game` mengembalikan HTTP 409 karena pemain sudah memiliki attempt `qualification` berstatus `failed`; pengecekan lama tidak membedakan attempt gagal dan berhasil. Ini bukan error kapasitas atau kegagalan boot Edge Function.
+- Penyederhanaan: hapus tahap kualifikasi room. Semua pemain cukup menekan SIAP; host mulai; server mengacak posisi start dan memulai lima soal balapan.
+- Riwayat attempt kualifikasi lama tetap disimpan; room waiting aktif dikonversi ke `random`; room baru default `random`.
+- [ ] Verifikasi dua akun sampai finish setelah migration dan Edge Functions dirilis.
+
 ## Pembaruan Lounge — 23 Desember 2026
 - [x] Daftar pemain room dan chat kini berupa dropdown; chat tertutup secara default agar area 3D tidak tertutup panel.
 - [x] D-pad mendukung sentuh tahan dan pointer release/cancel; kontrol keyboard tetap tersedia.

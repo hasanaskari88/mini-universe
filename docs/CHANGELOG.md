@@ -1,5 +1,13 @@
 # Catatan Perubahan
 
+## 23 Desember 2026 — Gameplay room disederhanakan
+- Menghapus tahap kualifikasi room terpisah. Alur menjadi: gabung room → semua pemain siap → host mulai → posisi start acak → lima soal balapan.
+- Room baru dan room waiting aktif memakai mode acak otomatis; pilihan susunan start tidak lagi ditampilkan.
+- URL kualifikasi room lama ditolak dengan pesan yang jelas dan tidak membuat attempt baru.
+- Riwayat kualifikasi yang sudah ada tetap dipertahankan. Jumlah soal balapan, perhitungan BOOST, reward, dan leaderboard tidak diubah.
+- Saat host memulai, fungsi mengirim `room_changed` agar pemain lain ikut berpindah ke layar balapan.
+- Diagnosis log: HTTP 409 dipicu riwayat kualifikasi gagal yang memblokir percobaan berikutnya.
+
 ## 23 Desember 2026 — Lounge lebih ringkas dan ramah touchscreen
 - Daftar pemain room dan chat dipindahkan ke dropdown agar area dunia 3D lebih lapang; chat tertutup secara default dan jumlah pesan terlihat pada pemicunya.
 - Tombol gerak avatar kini mendukung sentuh tahan untuk berjalan terus, dengan pelepasan aman saat pointer diangkat/dibatalkan; keyboard desktop tetap memakai kontrol yang sama.

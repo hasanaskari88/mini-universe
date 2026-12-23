@@ -1,4 +1,4 @@
-# STATUS TERKINI — 23 Desember 2026 (Lounge touchscreen dirilis ke Production)
+# STATUS TERKINI — 23 Desember 2026 (alur room disederhanakan: tanpa kualifikasi)
 
 Repository: `heins14/grisan-universe`. **Branch aktif satu-satunya: `main`**. PR #3 sudah menggabungkan pekerjaan branch audit; branch audit dibekukan.
 
@@ -6,9 +6,9 @@ Repository: `heins14/grisan-universe`. **Branch aktif satu-satunya: `main`**. PR
 Grisan Universe adalah dunia permainan edukatif 3D yang game-first, bukan dashboard sekolah. Alur tetap: **Login → Lounge/Room → Grisan Circuit → lima soal dari server → BOOST/kecepatan berdasarkan jawaban → finish/hasil → leaderboard dan riwayat**. CBT sumber tetap terpisah dan read-only.
 
 ### Status source, backend, dan rilis
-- Commit rilis aplikasi: `6dd70d446683551530480815718fb9f1cc6484d8` (Lounge dropdown + kontrol sentuh).
-- Supabase Production project `zkafqrtlobkelyaprncx`: **23/23 migration**, terakhir `20261223050000`.
-- Edge Functions aktif dengan JWT verification: admin-player-management v6, leaderboard v7, racing-game v11, racing-lobby v5.
+- Commit rilis aplikasi sebelumnya: `6dd70d446683551530480815718fb9f1cc6484d8` (Lounge touchscreen); simplifikasi room sedang disiapkan.
+- Supabase Production project `zkafqrtlobkelyaprncx`: 23 migration sebelumnya; migration simplifikasi room menunggu CI dan sinkronisasi Production.
+- Edge Functions aktif dengan JWT verification: admin-player-management v6, leaderboard v7, racing-game v11, racing-lobby v5; Edge Functions room akan dinaikkan setelah source diuji.
 - Migration terbaru memperbaiki `leave_racing_room`: attempt qualification/race aktif ditutup sebagai failed saat pemain keluar; membership dihapus; host dipindahkan ke anggota tertua; room dihapus saat kosong.
 - Main CI #468 SUCCESS (TypeScript + production build): [run](https://github.com/heins14/grisan-universe/actions/runs/51279122878).
 - Database Migration CI #6 SUCCESS (seluruh migration dari database kosong): [run](https://github.com/heins14/grisan-universe/actions/runs/51274984463).
