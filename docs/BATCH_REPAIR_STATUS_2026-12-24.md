@@ -58,3 +58,16 @@ Batch Room/Race baru boleh dinyatakan siap rilis setelah:
 5. Seluruh catatan utama merujuk dokumen ini dan tidak menyisakan checklist lama yang menyatakan pekerjaan yang sama masih terbuka.
 
 E2E tetap dicatat sebagai verifikasi lapangan tertunda. Ia akan ditanyakan kembali saat perangkat/akun tersedia, tetapi tidak menghalangi pekerjaan statis dan dokumentasi lain.
+
+
+
+## Temuan baru — pemulihan room dan kendali pengelola (24 Desember 2026)
+
+- Laporan pemain: pesan koneksi room terputus, tidak berhasil keluar/ganti akun; akun aktif adalah role admin.
+- Audit source membuktikan Realtime `CHANNEL_ERROR/TIMED_OUT` hanya menandai koneksi dan mempertahankan snapshot terakhir; tidak otomatis menghapus membership. Tombol leave tersedia, tetapi `leaveRoom()` hanya membersihkan UI setelah server sukses.
+- `racing-lobby?action=leave` memuat room lalu mensyaratkan pemain masih ada di snapshot membership sebelum memanggil RPC. Jika snapshot client stale / membership sudah hilang, leave dapat ditolak sebelum RPC. Error RPC/network juga membuat UI tetap di room. Penyebab kasus aktual belum pasti tanpa hasil request dan status membership saat kejadian.
+- Lounge room tidak punya logout/ganti akun langsung. Logout di /profile atau /admin tidak otomatis menghapus membership akun lama.
+- Halaman admin activity belum punya sort/filter/select/delete history atau room console. Recent history dibatasi 40; lobby list hanya 12 room waiting aktif; tidak ada aksi admin force-close.
+- Ini **masuk prioritas batch berikutnya**. Rencana lengkap, temuan source, akar masalah sementara, rancangan dan tes: [ROOM_RECOVERY_ADMIN_CONTROL_AUDIT_2026-12-24](ROOM_RECOVERY_ADMIN_CONTROL_AUDIT_2026-12-24.md).
+- Urutan: (1) leave idempotent + force-exit/reconnect + ganti akun; (2) room console + force close server-side atomik dengan histori tetap; (3) sort/filter/select/pagination dan kebijakan retensi riwayat. Audit schema/RPC/constraints dahulu; jangan menghapus ledger/hasil atau menambah tabel/layanan tanpa kebutuhan terbukti.
+- Status: audit source selesai, implementasi belum dimulai. Tidak ada perubahan runtime, database, Edge Function, atau deployment.
