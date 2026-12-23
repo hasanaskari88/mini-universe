@@ -240,3 +240,18 @@ Detail bukti dan urutan batch: [PRODUCT_AUDIT_2026-12-22](PRODUCT_AUDIT_2026-12-
 - RPC completion saat ini memberi poin pada setiap attempt yang selesai; setelah attempt_type tersedia, reward qualification harus dibedakan agar tidak memberi poin ganda.
 - Jangan deploy branch audit sebelum migration dan Edge Function terkoordinasi. Tidak ada production change pada audit ini.
 - Acuan menyeluruh: `ROOM_ARCHITECTURE_RECONCILIATION_2026-12-23.md`.
+
+
+## Multiplayer room — status source 23 Desember 2026
+- [x] Pilihan grid qualification/solo-best/random di branch audit.
+- [x] Start atomik dan attempt race per pemain pada ledger `racing_attempts` yang sama.
+- [x] Countdown bersama dan status room starting/racing/finished di server.
+- [x] Kart remote lewat private Realtime Broadcast; gerak tidak menulis ke PostgreSQL.
+- [x] Refresh manual room; cleanup expired tidak lagi berjalan pada setiap pembacaan/ready.
+- [ ] Migration source belum diuji atau diterapkan di non-production/Production.
+- [ ] Mini Universe CI #424 masih berjalan saat pembaruan ini dibuat.
+- [ ] Reconnect memulihkan attempt dan soal, tetapi posisi lintasan/state visual perlu uji dan penyempurnaan.
+- [ ] Hasil akhir room/leaderboard bersama belum ditampilkan tuntas.
+- [ ] Uji dua akun/perangkat, host disconnect/leave, mode fallback, dan klik start ganda belum dilakukan.
+- [ ] Uji 15 peserta dan pengukuran Realtime belum dilakukan.
+- [ ] Tidak ada deploy Production; branch audit saja.
