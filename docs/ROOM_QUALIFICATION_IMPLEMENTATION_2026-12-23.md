@@ -12,14 +12,18 @@ Menghubungkan portal Lounge ke halaman Grisan Circuit yang sama untuk menjalanka
 - Tanpa `roomId`, perilaku latihan solo tetap seperti sebelumnya.
 - Portal dan tombol Lounge membawa `roomId` serta kelas room ke halaman `/racing`; tidak dibuat halaman atau engine kedua.
 - Halaman balap menampilkan mode kualifikasi dan kembali ke Lounge setelah hasil/attempt gagal.
+- `racing-lobby` membaca hasil kualifikasi dari `racing_attempts` yang sama dan menampilkannya pada roster: status, jumlah benar, dan waktu selesai.
+- Tombol `SAYA SIAP` hanya aktif setelah kualifikasi selesai; Edge Function `racing-lobby` memvalidasi syarat yang sama di server.
+- `racing-game` mengirim broadcast `room_changed` setelah kualifikasi selesai/gagal agar roster pemain lain ikut diperbarui tanpa polling cepat.
+- Migration `20261223030000_record_racing_attempt_elapsed_time.sql` menyimpan durasi resmi pada `racing_attempts.elapsed_ms` ketika attempt selesai, untuk dasar pemeringkatan kualifikasi.
 
 ## Batas yang belum boleh dianggap selesai
-- Tombol siap masih hanya status lobby; belum memulai race bersama.
-- Kualifikasi belum dipakai untuk menyusun starting grid.
+- Status siap kini terkunci sampai kualifikasi selesai; belum ada host start yang memulai race bersama.
+- Kualifikasi sudah menyimpan skor dan waktu; belum dipakai untuk menyusun starting grid 5×3.
 - Belum ada host start, countdown bersama, status room `starting/racing/finished`, remote kart, atau hasil race bersama.
 - Scene masih memvisualisasikan kart lokal dan dua rival AI; belum menampilkan 14 peserta room.
 - Migration kapasitas 15 yang sudah ada di source belum diterapkan ke database aktif.
-- Migration kualifikasi baru dan Edge Function source belum diterapkan/deploy ke Supabase.
+- Migration konteks attempt, durasi, dan kapasitas 15 serta Edge Function source belum diterapkan/deploy ke Supabase.
 - Belum ada deploy Vercel, browser test, dua akun, atau uji 15 akun.
 
 ## Validasi wajib sebelum rilis
@@ -31,8 +35,9 @@ Menghubungkan portal Lounge ke halaman Grisan Circuit yang sama untuk menjalanka
 6. Baru setelah seluruh sesi room, grid, dan remote karts selesai, jalankan migration dan deploy terkoordinasi.
 
 ## CI source check
-- Supabase Functions CI run #7: **SUCCESS** — seluruh empat Edge Function lolos Deno check, termasuk `racing-game`.
-- Mini Universe CI run #389: **SUCCESS** — TypeScript check dan Next.js production build lulus.
+- Supabase Functions CI run #7: **SUCCESS** — seluruh empat Edge Function lolos Deno check sebelum batch ini.
+- CI untuk batch roster/kualifikasi berikutnya harus dijalankan; hasil belum boleh diklaim sampai run terbaru selesai.
+- Mini Universe CI run #389: **SUCCESS** — TypeScript check dan Next.js production build lulus untuk batch sebelumnya.
 
 ## Prinsip yang dipertahankan
 Satu `racing_attempts`, satu `racing-game`, satu scene balap, room lama tetap sumber membership, dan `racing_rooms.started_at` tetap disiapkan sebagai satu-satunya timestamp countdown. Tidak ada koordinat kart per frame yang ditulis ke database.
