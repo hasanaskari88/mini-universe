@@ -299,3 +299,13 @@ Peringkat kualifikasi juga diturunkan dari hasil tersimpan dengan urutan benar t
 - Source lanjutan: klasemen Lounge tiga lingkup dan registry katalog HTML; Main CI #491 berjalan.
 - Audit TKA rekanan menemukan private answer-key RPC hanya untuk service_role dan endpoint latihan saat ini membutuhkan sesi pengguna. Supabase connector untuk project rekanan menolak akses read-only; tidak ada perubahan pada repo/database rekanan.
 - Rincian arsitektur, batas keamanan, dan urutan kerja dicatat pada ADMIN_FOUNDATION_AND_UNIVERSE_ROADMAP_2026-12-23.md.
+
+
+## 23 Desember 2026 — pengaturan paket soal per game
+- Menambahkan tabel universe_game_question_assignments dengan RLS dan akses service_role saja.
+- Halaman /admin/questions sekarang menyediakan pengaturan paket untuk Grisan Circuit dan seluruh game yang terdaftar pada registry.
+- Edge Function admin-player-management v9 menyediakan list paket, sinkronisasi, dan penyimpanan assignment per game.
+- Edge Function leaderboard v8 mengecualikan akun admin dari peringkat peserta.
+- Database Migration CI #13 SUCCESS; migration diterapkan ke Production. Main CI #506 SUCCESS; Supabase Functions CI #36/#37 SUCCESS.
+- Vercel Production dpl_DL9tKZNg8pxhS5hBRmye57YHPVuH READY pada commit f11ee66b7e27202c3f64bb970a6e7502f0c7be33.
+- Batas: paket yang dipilih belum dipakai runtime game; question-provider dan validator server masih harus dibuat. Sinkronisasi TKA belum aktif karena endpoint rekanan belum merge/deploy dan secret belum diatur.
