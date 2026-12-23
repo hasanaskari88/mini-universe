@@ -180,3 +180,13 @@
 - Dashboard admin masuk Vercel Production deployment dpl_GCUyD9cvHThkien7sm1g9gZcnmPw READY.
 - Source berikutnya menambahkan komponen klasemen Lounge dengan lingkup Universe/sekolah/kelas dan registry game HTML; menunggu Main CI #491 sebelum Production.
 - Menambahkan dokumentasi keputusan sinkronisasi soal rekanan; belum ada endpoint integrasi atau perubahan pada repo/database CBT.
+
+
+## 23 Desember 2026 — pengaturan paket soal per game
+- Menambahkan tabel universe_game_question_assignments dengan RLS dan akses service_role saja.
+- Halaman /admin/questions sekarang menyediakan pengaturan paket untuk Grisan Circuit dan seluruh game yang terdaftar pada registry.
+- Edge Function admin-player-management v9 menyediakan list paket, sinkronisasi, dan penyimpanan assignment per game.
+- Edge Function leaderboard v8 mengecualikan akun admin dari peringkat peserta.
+- Database Migration CI #13 SUCCESS; migration diterapkan ke Production. Main CI #506 SUCCESS; Supabase Functions CI #36/#37 SUCCESS.
+- Vercel Production dpl_DL9tKZNg8pxhS5hBRmye57YHPVuH READY pada commit f11ee66b7e27202c3f64bb970a6e7502f0c7be33.
+- Batas: paket yang dipilih belum dipakai runtime game; question-provider dan validator server masih harus dibuat. Sinkronisasi TKA belum aktif karena endpoint rekanan belum merge/deploy dan secret belum diatur.
