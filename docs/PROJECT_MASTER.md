@@ -12,6 +12,10 @@ Alur aktif Grisan Universe: **Login → Lounge/Room → semua pemain SIAP → ho
 
 **Pekerjaan aktif berikutnya:** lanjut audit leave/host transfer/reconnect dan konsistensi halaman hasil dari source + migration. Jangan menambah fitur atau memperluas scope sebelum jalur inti rapi.
 
+### Perlindungan histori attempt lama — 24 Desember 2026
+- Migration source menutup qualification attempt aktif milik anggota room baru walaupun room_id historisnya sudah NULL setelah cleanup expired room.
+- Practice aktif tidak diubah; histori attempt tetap disimpan. Commit edba3762498b950d7726d8191eab876034512d49; menunggu clean migration CI.
+
 ### Pengurangan broadcast ganda — 24 Desember 2026
 - Start room kini mengandalkan trigger database yang sudah ada untuk room_changed; broadcast manual duplikat di Edge Function dihapus.
 - Commit 9900238b15a18dcd683e4b2a7117c43e0a15fcea; CI menunggu.
