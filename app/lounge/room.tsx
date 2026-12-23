@@ -201,7 +201,7 @@ export default function LoungeRoom() {
       setRoomError(error instanceof Error ? error.message : "Pesan belum terkirim. Coba lagi.");
     }
   }
-  function startMove(event: ReactPointerEvent<HTMLButtonElement>, key: string) {
+  // Keep the same held-key movement path as desktop; pointer capture guarantees release outside the button.\n  function startMove(event: ReactPointerEvent<HTMLButtonElement>, key: string) {
     event.preventDefault();
     event.currentTarget.setPointerCapture(event.pointerId);
     window.dispatchEvent(new KeyboardEvent("keydown", { key }));
