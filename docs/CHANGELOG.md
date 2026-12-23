@@ -227,3 +227,10 @@
 - Lounge kini menampilkan hasil sementara dan menunggu hasil room lengkap; pemain active tetap diarahkan ke Grisan Circuit.
 - Tombol siap/mulai hanya tampil saat room waiting.
 - Commit: `6c3c208efea98cd512b502639724a9572f112f93`.
+
+
+## 24 Desember 2026 — menghapus broadcast start room duplikat
+- Start room mengandalkan trigger racing_rooms yang sudah mengirim room_changed.
+- Menghapus broadcast manual kedua dari Edge Function untuk mengurangi refresh snapshot yang tidak perlu.
+- Commit: 9900238b15a18dcd683e4b2a7117c43e0a15fcea.
+- Tidak ada perubahan Production atau deployment.
