@@ -16,6 +16,8 @@ Diperbarui: 23 Desember 2026.
 - [ ] Integrasi CBT read-only masih belum aktif dan tetap backlog.
 
 ## Selesai di sisi kode/server
+
+Catatan: daftar ini berisi implementasi yang telah dibuat. Untuk status deployment terbaru, ikuti bagian **Status terbaru** di atas; bagian bertanggal di bawah adalah snapshot historis dan tidak boleh dibaca sebagai kondisi Production saat ini.
 - [x] Room persisten, create/join/list/current/get/ready/leave.
 - [x] Host transfer atomik dan room kosong dihapus.
 - [x] Satu membership per pemain.
@@ -24,7 +26,7 @@ Diperbarui: 23 Desember 2026.
 - [x] Attempt completed dan reward ledger atomik lewat RPC.
 - [x] Constraint attempt disamakan dengan lima ronde.
 - [x] Query inti room/member/profile mengembalikan error eksplisit jika gagal.
-- [x] Edge Function racing-game v9, leaderboard v6 dan racing-lobby v4 aktif.
+- [x] Edge Functions Production aktif: admin-player-management v6, leaderboard v7, racing-game v11, racing-lobby v5 (JWT verification aktif).
 
 ## Menunggu uji manual
 - [ ] Dua akun: create/join/roster/ready/leave/host transfer.
