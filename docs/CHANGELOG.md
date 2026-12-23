@@ -268,3 +268,11 @@
 - Code Archive #220 SUCCESS untuk source kart Realtime; Code Archive #227 SUCCESS setelah pembaruan arsip/dokumentasi.
 - Browser E2E dua akun/perangkat masih belum dilakukan; tetap menunggu perangkat dan tidak diklaim lulus.
 - Production DB/Edge Functions/Vercel tidak diubah; tidak ada Preview deployment.
+
+
+## 24 Desember 2026 — konsolidasi batch perbaikan Room/Race
+- Menambahkan satu sumber status batch agar temuan selesai tidak dibuka ulang dan semua status CI/E2E/rilis konsisten.
+- Memperbaiki reload halaman race untuk attempt completed/failed agar kembali ke Lounge.
+- Menyamakan tie-break hasil room dengan leaderboard global hingga nama pemain.
+- Commit: `f6d0dd2c6084ff159d1076e859005c5315bb78a7`, `631ef21b817b442c295a610262f80b21e81c1a21`, `94f3b5f54992615de88e13b74cc548a42259f6b2`.
+- CI batch terbaru menunggu; tidak ada deploy Production/Preview.
