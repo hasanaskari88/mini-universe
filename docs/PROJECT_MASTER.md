@@ -3,11 +3,16 @@
 Repository: `heins14/grisan-universe`. **Branch pengembangan utama: `main`**. Seluruh pekerjaan dari `audit/comprehensive-2026-12-22` telah digabung ke main melalui PR #3. Merge commit: `426e57d380097ebec8f82a88cb04b343ab9f74c1`. Jangan lanjutkan pengembangan di branch audit; semua perubahan berikutnya langsung ke main.
 
 ### Integrasi dan status rilis
+- Main HEAD saat pemeriksaan sinkronisasi: `1a558253a3851a8ec0fdfa69d3462c6f17a74303`.
+- Migration CI #4 SUCCESS dari database kosong; Main CI #457 dan Supabase Functions CI #32 SUCCESS.
+- Production Vercel READY pada source SHA main tersebut. Git-triggered deploy main kini dijeda; Production deploy berikutnya dilakukan sekali setelah backend sinkron.
+- Production DB masih pada 18 migration (terakhir `20261222125801`); empat migration room/grid masih pending. Kapasitas live 8, bukan 15. Satu room waiting dengan satu anggota dan 15 attempt lama tetap dipertahankan.
+- Edge Functions live: admin v5, lobby v4, racing-game v10, leaderboard v6. Belum seluruhnya sama dengan source main.
 - 375 commit yang sebelumnya hanya ada di branch audit telah masuk ke main.
 - PR: https://github.com/heins14/grisan-universe/pull/3
 - Source audit yang digabung: `90f73a4a374da62db888a2ecd0eb334f5e377d3c`.
 - Merge ini menyatukan UI/avatar, racing/lobby, room qualification/grid, admin PIN massal, migrations, Edge Functions, CI, dan dokumen.
-- **Kode sudah di main; Production belum otomatis diperbarui.** Database Production dan Edge Functions perlu sinkronisasi terkoordinasi sebelum deployment.
+- **Source sudah di main; sinkronisasi backend Production belum selesai.** Rincian perbedaan schema, fungsi, dan langkah rilis ada di [Rekonsiliasi Production](PRODUCTION_SYNC_2026-12-23.md).
 - Belum ada klaim lulus untuk uji browser, dua akun/perangkat, atau room 15 pemain.
 
 ### Aturan kerja mulai sekarang
@@ -37,13 +42,13 @@ Repository: `heins14/grisan-universe`. **Branch pengembangan utama: `main`**. Se
 - UI standings room dasar sudah membaca ledger; pemulihan penuh posisi lintasan saat reconnect dan pengujian browser masih perlu diselesaikan.
 
 ### Fokus berikutnya
-1. Pastikan Database Migration CI dari main lulus setelah trigger push dipusatkan ke main.
-2. Review urutan migration terhadap migration history dan schema Production tanpa mengubah database.
-3. Siapkan satu rilis terkoordinasi: migration, Edge Functions, dan Vercel Production setelah prasyarat aman.
-4. Uji browser alur solo dan dua akun room; setelah stabil, uji kapasitas bertahap hingga 15 pemain.
-5. Perbarui arsip kode HTML dan dokumen pada setiap batch main.
+1. Rekonsiliasi empat migration pending dengan 18 versi yang sudah ada di Production.
+2. Terapkan migration melalui jalur yang mempertahankan version timestamp dan verifikasi data lama.
+3. Deploy Edge Functions main dengan JWT verification; verifikasi room dua akun.
+4. Lakukan satu Production deployment Vercel setelah backend selaras.
+5. Uji alur solo, room dua akun, reconnect, lalu kapasitas bertahap sampai 15 pemain; arsipkan hasilnya.
 
-Detail: [Implementasi Multiplayer](ROOM_MULTIPLAYER_IMPLEMENTATION_2026-12-23.md) · [Rekonsiliasi Arsitektur](ROOM_ARCHITECTURE_RECONCILIATION_2026-12-23.md) · [Roadmap](ROADMAP.md) · [Known Issues](KNOWN_ISSUES.md).
+Detail: [Rekonsiliasi Production](PRODUCTION_SYNC_2026-12-23.md) · [Implementasi Multiplayer](ROOM_MULTIPLAYER_IMPLEMENTATION_2026-12-23.md) · [Rekonsiliasi Arsitektur](ROOM_ARCHITECTURE_RECONCILIATION_2026-12-23.md) · [Roadmap](ROADMAP.md) · [Known Issues](KNOWN_ISSUES.md).
 
 
 ---

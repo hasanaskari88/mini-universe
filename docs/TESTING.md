@@ -11,7 +11,8 @@ Diperbarui: 23 Desember 2026.
 - [x] Main CI run #453 pada merge commit: TypeScript check dan production build SUCCESS. [Run](https://github.com/heins14/grisan-universe/actions/runs/51259026142).
 - [x] Supabase Functions CI #31 pada merge commit: seluruh empat Edge Function lolos Deno type-check. [Run](https://github.com/heins14/grisan-universe/actions/runs/51259026160).
 - [x] Code Archive workflow #5 berhasil membuat artefak HTML dari main. [Run](https://github.com/heins14/grisan-universe/actions/runs/51259259718).
-- [ ] Database Migration CI dari push `main` setelah workflow trigger diperbaiki: menunggu hasil run.
+- [x] Database Migration CI #4 pada push main: stack Supabase lokal berhasil dimulai, seluruh migration diterapkan dari database kosong, lalu stack dihentikan/dibuang. [Run](https://github.com/heins14/grisan-universe/actions/runs/51259719742).
+- [ ] Upgrade test terhadap salinan schema Production belum dijalankan; clean reset tidak membuktikan upgrade dari schema live.
 - [x] Mini Universe CI run #451, commit sama: TypeScript check dan production build SUCCESS. [Run](https://github.com/heins14/grisan-universe/actions/runs/51255474484).
 - [x] Kesalahan delimiter PL/pgSQL `leave_racing_room` diperbaiki sebelum migration CI sukses.
 - [x] Supabase Functions CI #29: Deno type-check seluruh Edge Functions berhasil setelah perubahan server room. Catatan: ini pemeriksaan tipe, bukan uji runtime Edge Function.

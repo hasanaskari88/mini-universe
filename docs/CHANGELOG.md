@@ -1,5 +1,13 @@
 # Catatan Perubahan
 
+## 23 Desember 2026 — CI main dan rekonsiliasi Production
+- Workflow Database Migration sekarang berjalan pada push main; run #4 SUCCESS untuk reset bersih seluruh migration.
+- Main CI #457 dan Supabase Functions CI #32 SUCCESS.
+- Code Archive #6 berhasil menghasilkan HTML dari source main.
+- Mencatat perbedaan Production: 18 migration live, empat migration room/grid pending; kapasitas room live 8; Edge Functions live belum sama dengan source main.
+- Menjeda Git auto-deploy main agar commit dokumentasi/CI tidak memicu Production deploy berulang. Rilis berikutnya dilakukan satu kali setelah database dan Edge Functions selaras.
+- Detail: [Rekonsiliasi Production](PRODUCTION_SYNC_2026-12-23.md).
+
 ## 23 Desember 2026 — CI dan arsip dipusatkan pada main
 - Memperbaiki trigger workflow TypeScript/build, Supabase Functions, dan Database Migration agar push hanya berjalan pada `main`; menghapus branch audit dari jalur CI push.
 - Database Migration CI tetap berjalan pada pull request ke main dan dapat dijalankan manual; push migration di main kini menjalankan Supabase lokal disposable dari database kosong.

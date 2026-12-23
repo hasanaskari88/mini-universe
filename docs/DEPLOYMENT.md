@@ -3,6 +3,12 @@
 Diperbarui: 23 Desember 2026.
 
 ## Status integrasi terbaru — main
+- Main HEAD: `1a558253a3851a8ec0fdfa69d3462c6f17a74303`.
+- Production Vercel READY: `dpl_7akac8EcZhE8BmzagyELomDmDnS5`, source SHA cocok dengan main.
+- Main CI #457, Supabase Functions CI #32, Database Migration CI #4, dan Code Archive #6 SUCCESS.
+- Production DB belum sinkron: 18 migration live, empat migration baru pending, kapasitas room masih 8, Edge Functions belum pada source terbaru.
+- Git auto-deploy main dijeda melalui `vercel.json`; setelah backend siap, buat satu Production deployment eksplisit dari main.
+- Detail: [PRODUCTION_SYNC_2026-12-23](PRODUCTION_SYNC_2026-12-23.md).
 - PR #3 sudah digabung; merge commit `426e57d380097ebec8f82a88cb04b343ab9f74c1`.
 - Main CI #453 SUCCESS untuk typecheck dan production build; Supabase Functions CI #31 SUCCESS untuk Deno type-check.
 - Code Archive HTML berhasil dibuat dari main pada workflow run #5.
@@ -39,12 +45,14 @@ Diperbarui: 23 Desember 2026.
 - Run #339 menguji source commit sebelum commit docs terakhir; tidak ada workflow push terpisah untuk commit docs terakhir. Docs-only change tidak mengubah source TypeScript, tetapi jangan menyebut commit terakhir punya CI run sendiri.
 
 ## Prosedur rilis
-1. Siapkan kode, migration, Edge Function, types, dan dokumentasi dalam satu batch.
-2. Terapkan migration additive dan verifikasi tabel, RLS, grants, RPC, dan advisor.
-3. Deploy Edge Function dengan JWT verification.
-4. Commit sekali ke `main`; push memicu satu Vercel Production deployment.
-5. Periksa GitHub Actions sampai selesai dan cocokkan source SHA Vercel dengan commit.
-6. Catat hasil serta tes yang belum dilakukan pada Issue #2.
+1. Semua perubahan dikembangkan dan diarsipkan langsung di `main`.
+2. Jalankan CI aplikasi, Edge Functions, dan seluruh migration lokal.
+3. Cocokkan migration history Production; terapkan migration melalui jalur yang mempertahankan timestamp versi.
+4. Verifikasi schema, data lama, RLS/grants, RPC, dan index.
+5. Deploy Edge Functions dari main dengan JWT verification aktif.
+6. Lakukan satu Production deployment eksplisit dari main setelah backend selaras.
+7. Cocokkan source SHA dan jalankan uji browser; catat hasil serta tes yang belum dilakukan.
+
 
 ## Kuota
 Project berada pada Vercel Hobby. Hindari commit kecil, preview, atau deployment manual. Rilis berikutnya harus satu deployment yang memang diperlukan.

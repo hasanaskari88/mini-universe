@@ -1,5 +1,14 @@
 # Log Pengembangan — 23 Desember 2026
 
+## 23 Desember 2026 — validasi migration di jalur main dan pemeriksaan Production
+- Memperbaiki workflow Database Migration agar berjalan pada push main; run #4 SUCCESS untuk clean reset seluruh migration di Supabase lokal disposable.
+- Main CI #457 SUCCESS dan Supabase Functions CI #32 SUCCESS.
+- Memeriksa project Supabase live tanpa menulis data: migration history 18 versi sampai 20261222125801; empat migration terbaru belum diterapkan.
+- Schema live masih membatasi room 2–8 dan belum memiliki room_id/attempt_type/grid_position/elapsed_ms/grid_mode. Edge Functions live admin v5, lobby v4, racing-game v10, leaderboard v6.
+- Snapshot data: satu room waiting dengan satu anggota; 15 attempt (13 failed, 2 completed). Tidak ada data yang diubah.
+- Menjeda auto-deploy Git main agar deployment Production dilakukan satu kali setelah migration dan fungsi backend selaras.
+- Detail sinkronisasi: [PRODUCTION_SYNC_2026-12-23](PRODUCTION_SYNC_2026-12-23.md).
+
 ## 23 Desember 2026 — menutup jalur CI branch audit
 - Menetapkan `main` sebagai satu-satunya branch aktif pada workflow typecheck/build, Supabase Functions, dan Database Migration.
 - Menghapus trigger push branch `audit/comprehensive-2026-12-22`; branch tersebut hanya disimpan sebagai referensi riwayat dan tidak menerima pengembangan.

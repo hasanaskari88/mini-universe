@@ -5,8 +5,8 @@ Diperbarui: 23 Desember 2026.
 - Semua implementasi yang tertahan sudah digabung ke `main` melalui PR #3; merge commit `426e57d380097ebec8f82a88cb04b343ab9f74c1`.
 - Mini Universe CI #453 lulus (TypeScript check + production build); Supabase Functions CI #31 lulus (Deno type-check).
 - Code Archive HTML berhasil dibuat dari `main` melalui workflow run #5: [artefak arsip](https://github.com/heins14/grisan-universe/actions/runs/51259259718).
-- Database Migration CI sebelumnya lulus pada branch audit, tetapi workflow push belum diarahkan ke `main`; perbaikan workflow sekarang membuat push migration ke `main` menjalankan reset lokal bersih. Tunggu hasil run main sebelum menyatakan migrasi tervalidasi di main.
-- Production belum diselaraskan dengan migration/Edge Functions terbaru. Jangan deploy schema atau fungsi sebelum verifikasi migrasi dan kondisi live.
+- Database Migration CI #4 SUCCESS dari push main: seluruh migration berhasil diterapkan pada Supabase lokal disposable dari database kosong. Ini belum berarti migration Production sudah diterapkan.
+- Production belum selaras: 18 migration live sampai `20261222125801`, empat migration room/grid pending; kapasitas live masih 8; Edge Functions live admin v5/lobby v4/racing-game v10/leaderboard v6. Satu room waiting dan 15 attempt historis dipertahankan. Lihat [Rekonsiliasi Production](PRODUCTION_SYNC_2026-12-23.md).
 - Uji browser, dua akun/perangkat, 15 peserta, pengukuran Realtime, dan reconnect penuh masih terbuka.
 - `main` adalah satu-satunya jalur pengembangan aktif; branch audit dibekukan sebagai referensi historis.
 
