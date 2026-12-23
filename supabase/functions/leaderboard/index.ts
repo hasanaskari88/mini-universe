@@ -5,7 +5,7 @@ const cors = {"Access-Control-Allow-Origin":"*","Access-Control-Allow-Headers":"
 const reply=(body:Record<string,unknown>,status=200)=>new Response(JSON.stringify(body),{status,headers:{...cors,"Content-Type":"application/json"}});
 type RacingResult={player_id:string;points:number;correctCount:number;totalQuestions:number;elapsedSeconds:number;completedAt:number};
 function isBetter(candidate:RacingResult,current:RacingResult):boolean{return candidate.correctCount>current.correctCount||(candidate.correctCount===current.correctCount&&candidate.points>current.points)||(candidate.correctCount===current.correctCount&&candidate.points===current.points&&candidate.elapsedSeconds<current.elapsedSeconds)||(candidate.correctCount===current.correctCount&&candidate.points===current.points&&candidate.elapsedSeconds===current.elapsedSeconds&&candidate.completedAt<current.completedAt);}
-async function readAllPages<T>(queryPage:(from:number,to:number)=>Promise<{data:T[]|null;error:any}>):Promise<{data:T[]|null;error:any}>{
+async function readAllPages<T>(queryPage:(from:number,to:number)=>PromiseLike<{data:T[]|null;error:any}>):Promise<{data:T[]|null;error:any}>{
  const rows:T[]=[];
  for(let from=0;;from+=1000){const {data,error}=await queryPage(from,from+999);if(error)return{data:null,error};rows.push(...(data??[]));if(!data||data.length<1000)break;}
  return{data:rows,error:null};
