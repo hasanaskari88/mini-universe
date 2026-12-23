@@ -208,3 +208,10 @@
 - Histori attempt qualification lama tetap disimpan; tidak ada penghapusan data.
 - Commit: `1dca88b642ac0b3aab416f3e5556f9563ea29469`.
 - CI/arsip untuk commit ini menunggu konfirmasi workflow; tidak ada deploy Production/Preview.
+
+
+## 24 Desember 2026 — leaderboard mengabaikan histori qualification
+- Mode leaderboard racing kini hanya menghitung attempt completed bertipe `practice` dan `race`.
+- Attempt qualification lama tetap ada di riwayat aktivitas admin, tetapi tidak ikut peringkat balapan aktif.
+- Commit: `68e1758f860bad3d8ea12e937d70db89c2ad22c4`.
+- Belum dideploy ke Production; CI/arsip setelah patch perlu dikonfirmasi.
