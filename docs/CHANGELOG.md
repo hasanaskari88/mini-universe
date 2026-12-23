@@ -1,3 +1,10 @@
+## 24 Desember 2026 — konsistensi total poin dan rekap aktivitas
+- Memperbaiki paginasi ledger poin pada daftar peserta dan profil agar total tidak terpotong batas respons.
+- Profil menampilkan tanda belum tersedia jika ledger gagal dimuat, bukan total parsial.
+- Rekap aktivitas membaca seluruh halaman ledger poin dan riwayat balapan.
+- Game HTML tetap standalone dan belum menyimpan hasil ke Grisan; status ini dicatat eksplisit.
+- Rincian: [Audit Ledger Poin](POINT_LEDGER_AUDIT_2026-12-24.md). CI menunggu konfirmasi untuk source terbaru.
+
 # Catatan Perubahan
 
 ## 23 Desember 2026 — Hub Game HTML mandiri

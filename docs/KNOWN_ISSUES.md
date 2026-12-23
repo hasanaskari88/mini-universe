@@ -6,6 +6,9 @@ Tanggal pembaruan: 24 Desember 2026.
 
 ## Belum selesai
 
+- [ ] Hasil dua game HTML mandiri belum masuk ke profil, ledger poin, riwayat, atau leaderboard; kontrak penerimaan hasil yang aman belum dibuat.
+- [ ] CI untuk batch konsistensi ledger poin (commit `e6e0bb3`) perlu dikonfirmasi setelah workflow selesai; E2E browser tetap menunggu perangkat.
+
 - [x] Mini Universe CI dan Supabase Functions CI batch terbaru sukses untuk attempt selesai saat reload, redirect ke Lounge, dan comparator ranking room/global.
 - [x] Code Archive final dokumentasi sukses (run 51455538275).
 - [ ] Satu rilis terkoordinasi masih diperlukan karena Production masih menggunakan RPC start dan Edge Functions versi lama. Jangan deploy database/function/UI secara parsial.
@@ -14,6 +17,8 @@ Tanggal pembaruan: 24 Desember 2026.
 - [ ] Uji kapasitas 20–100 pemain belum dilakukan.
 
 ## Sudah diperbaiki di source
+
+- Ledger poin pada daftar peserta dan profil dibaca bertahap; rekap aktivitas tidak lagi berhenti pada 20.000 ledger / 5.000 attempt. Detail: [Audit Ledger Poin](POINT_LEDGER_AUDIT_2026-12-24.md).
 
 - Alur room baru tidak lagi menggunakan qualification/solo-best.
 - Private Realtime Lounge dan kart menunggu JWT pemain siap sebelum subscribe.

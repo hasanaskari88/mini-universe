@@ -28,3 +28,13 @@ Status rinci dan satu sumber kebenaran: [BATCH_REPAIR_STATUS_2026-12-24.md](BATC
 CI/build/migration reset memvalidasi kode dan skema, bukan gameplay browser. E2E yang belum dilakukan harus tetap berstatus menunggu, tetapi tidak menghentikan audit source, konsolidasi temuan, perbaikan, atau pembaruan arsip. Jangan menyatakan fitur E2E lulus tanpa hasil uji nyata.
 
 Tidak ada deploy Production atau Preview untuk batch ini.
+
+
+## Audit konsistensi ledger poin — 24 Desember 2026
+
+- [x] Daftar peserta: ledger dibaca per 1.000 baris sampai habis.
+- [x] Profil: seluruh ledger dibaca bertahap; riwayat tampilan dibatasi pada 12 item terbaru.
+- [x] Rekap aktivitas: ledger dan riwayat balapan dibaca bertahap tanpa batas buatan 20.000/5.000 baris.
+- [ ] Mini Universe CI dan Supabase Functions CI untuk commit terbaru masih harus dikonfirmasi; lihat [audit ledger](POINT_LEDGER_AUDIT_2026-12-24.md).
+- [ ] Browser E2E, HP/desktop, dan beban belum diuji.
+- [ ] Dua game HTML belum mengirim hasil ke ledger/riwayat/leaderboard.

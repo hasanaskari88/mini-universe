@@ -1,3 +1,12 @@
+## 24 Desember 2026 — audit konsistensi ledger poin dan rekap aktivitas
+- Audit lintas pengelola peserta, profil, rekap aktivitas, dan leaderboard menemukan pembacaan ledger satu halaman pada daftar peserta/profil serta batas 20.000 ledger dan 5.000 attempt pada rekap.
+- Memperbaiki paginasi ledger daftar peserta dan profil; profil tidak lagi menampilkan total parsial ketika pembacaan gagal.
+- Rekap aktivitas kini membaca ledger dan attempt secara bertahap tanpa batas buatan.
+- Commit source: `a9c1e512`, `ec161080`, `b7b1d3c7`, `e6e0bb36`. CI menunggu hasil akhir pada commit dokumentasi berikutnya.
+- Dua game HTML masih standalone; hasil belum masuk ledger/profil/leaderboard. Dicatat sebagai pekerjaan integrasi terpisah, bukan dianggap selesai.
+- Tidak ada migration, perubahan Production, atau deployment.
+- Detail: [Audit Ledger Poin](POINT_LEDGER_AUDIT_2026-12-24.md).
+
 # Log Pengembangan — 23 Desember 2026
 
 ## 23 Desember 2026 — validasi migration di jalur main dan pemeriksaan Production

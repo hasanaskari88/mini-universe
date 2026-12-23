@@ -1,3 +1,5 @@
+> **Audit ledger poin 24 Desember 2026:** daftar peserta, profil, dan rekap aktivitas kini membaca ledger/riwayat secara bertahap agar total tidak terpotong batas respons. Rincian source dan status CI: [POINT_LEDGER_AUDIT_2026-12-24.md](POINT_LEDGER_AUDIT_2026-12-24.md). Game HTML masih belum terhubung ke penyimpanan hasil; lihat batas integrasi pada dokumen tersebut.
+
 > **Status terkini batch Room/Race (24 Desember 2026):** gunakan [BATCH_REPAIR_STATUS_2026-12-24.md](BATCH_REPAIR_STATUS_2026-12-24.md) sebagai satu sumber status. Mini Universe CI terbaru dan Supabase Functions CI terbaru sudah SUCCESS; clean migration CI #16 juga SUCCESS. Code Archive final dokumentasi sukses (run 51455538275). Temuan selesai tidak dibuka ulang tanpa bukti regresi baru. E2E dua akun menunggu perangkat. Production belum diubah dan tidak ada Preview deployment.
 
 # STATUS TERKINI — 24 Desember 2026
