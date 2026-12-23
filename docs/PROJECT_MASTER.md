@@ -1,5 +1,14 @@
 # STATUS TERKINI — 23 Desember 2026 (HUD dan kontrol sentuh Grisan Circuit diperbaiki)
 
+## Hub Game HTML mandiri — 23 Desember 2026
+- Route baru `/games` berisi Dikejar Macan dan Charlie Sirkus 3D.
+- HTML asli ditempatkan di `public/games/`; tombol kembali ke Hub Game ditambahkan.
+- Navigasi Hub Game tersedia dari header Lounge, baik saat memilih room maupun berada di dalam room.
+- Game tambahan berjalan mandiri dan belum menyimpan skor ke profil/leaderboard/riwayat.
+- Audit dan batas integrasi: `docs/GAME_HUB_HTML_2026-12-23.md`.
+- CI, archive, Production deployment, dan uji desktop/HP menunggu hasil validasi.
+
+
 Repository: `heins14/grisan-universe`. **Branch aktif satu-satunya: `main`**. PR #3 sudah menggabungkan pekerjaan branch audit; branch audit dibekukan.
 
 ### Pembaruan gameplay terbaru — 23 Desember 2026
