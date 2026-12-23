@@ -16,6 +16,11 @@ Alur aktif Grisan Universe: **Login → Lounge/Room → semua pemain SIAP → ho
 - Migration source menutup qualification attempt aktif milik anggota room baru walaupun room_id historisnya sudah NULL setelah cleanup expired room.
 - Practice aktif tidak diubah; histori attempt tetap disimpan. Commit edba3762498b950d7726d8191eab876034512d49; menunggu clean migration CI.
 
+### Sinkronisasi kart private Realtime — 24 Desember 2026
+- Halaman Racing kini menunggu sesi pemain dan setAuth sebelum subscribe ke private kart channel, menyamakan urutan bootstrap dengan Lounge.
+- Broadcast posisi tetap 4 Hz dan hanya dikirim setelah channel SUBSCRIBED; tidak ada write posisi ke PostgreSQL.
+- Commit 22fb2fa0266c7024b067c150afe6bb336afcdd11; CI menunggu.
+
 ### Pengurangan broadcast ganda — 24 Desember 2026
 - Start room kini mengandalkan trigger database yang sudah ada untuk room_changed; broadcast manual duplikat di Edge Function dihapus.
 - Commit 9900238b15a18dcd683e4b2a7117c43e0a15fcea; CI menunggu.
