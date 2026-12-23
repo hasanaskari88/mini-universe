@@ -5,7 +5,8 @@
 - [x] TypeScript check + production build pada Mini Universe CI #513 untuk commit penyatuan alur room.
 - [x] Deno check Edge Functions pada Supabase Functions CI #38 untuk commit penyatuan alur room.
 - [x] Code Archive #155 SUCCESS sebelum patch scoring terbaru.
-- [ ] CI baru untuk commit scoring/leaderboard dan arsip sesudah patch harus diperiksa; jangan mengasumsikan sukses sebelum run muncul.
+- [ ] CI baru untuk commit scoring/leaderboard/tie-break dan arsip sesudah patch harus diperiksa; jangan mengasumsikan sukses sebelum run muncul.
+- [x] Review source memastikan hasil room dan leaderboard global memakai urutan tie-break sama, dengan elapsed_ms server.
 - [x] Pemeriksaan read-only Production: 26 migration; Edge Functions `racing-lobby v6`, `racing-game v12`, `leaderboard v8`, `admin-player-management v9` ACTIVE/JWT true.
 - [x] Pemeriksaan definisi RPC Production menunjukkan start room masih memakai qualification/solo-best; source migration penyatuan room belum diterapkan ke live.
 - [ ] Sebelum rilis, validasi parity satu paket: clean migration reset, Deno check, TypeScript/build, review RPC + Edge Functions + UI source. Jangan deploy hanya sebagian.
