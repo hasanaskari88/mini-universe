@@ -212,3 +212,10 @@ Detail bukti dan urutan batch: [PRODUCT_AUDIT_2026-12-22](PRODUCT_AUDIT_2026-12-
 - [ ] Implementasikan host start, countdown bersama, grid 5×3, 14 kart remote, serta hasil race pada attempt yang sama.
 - [ ] Terapkan migration, deploy Edge Function/Vercel secara terkoordinasi, lalu uji dua akun dan 15 akun.
 - Detail: [ROOM_QUALIFICATION_IMPLEMENTATION_2026-12-23.md](ROOM_QUALIFICATION_IMPLEMENTATION_2026-12-23.md). Belum ada perubahan Production.
+
+
+## Status 23 Desember 2026 — room
+- Hasil kualifikasi kini terlihat pada roster dan status siap dibatasi setelah finish.
+- Belum ada starting grid, host start, countdown, atau kart peserta remote.
+- Migration konteks attempt/durasi/kapasitas dan Edge Function versi terbaru belum diterapkan ke Supabase Production. Jangan menganggap kapasitas 15 aktif di DB.
+- Browser dan uji multi-akun belum dilakukan.
