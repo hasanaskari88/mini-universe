@@ -1,6 +1,11 @@
 # Masalah dan Pekerjaan Terbuka
 Diperbarui: 23 Desember 2026.
 
+## Pembaruan Lounge — 23 Desember 2026
+- [x] Daftar pemain room dan chat kini berupa dropdown; chat tertutup secara default agar area 3D tidak tertutup panel.
+- [x] D-pad mendukung sentuh tahan dan pointer release/cancel; kontrol keyboard tetap tersedia.
+- [ ] Validasi browser nyata di HP, termasuk portrait/landscape, safe-area, chat dropdown, dan penghentian gerak setelah jari dilepas.
+
 ## Status terbaru — 23 Desember 2026 (gameplay fairness + room exit dirilis)
 - Main `02eb52a`; Supabase Production 23/23 migration, terakhir `20261223050000`.
 - Edge Functions aktif: admin-player-management v6, leaderboard v7, racing-game v11, racing-lobby v5; JWT verification aktif.
