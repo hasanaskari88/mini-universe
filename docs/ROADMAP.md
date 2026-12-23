@@ -138,3 +138,10 @@ Detail: [Batch Lounge dan PIN 23 Desember 2026](LOBBY_AND_PIN_BATCH_2026-12-23.m
 - Supabase Functions CI #5 **SUCCESS**: Deno type-check untuk `admin-player-management`, `racing-lobby`, `racing-game`, dan `leaderboard`.
 - CI Deno sempat menemukan ketidakcocokan tipe join kelas pada Edge Function admin serta tipe client/query pada lobby. Keduanya diperbaiki; empat Edge Function kini lolos Deno check.
 - Ini hanya validasi source. Belum ada uji autentikasi langsung, reset PIN akun nyata, atau room 15 pemain. Migration dan Edge Function admin tetap belum diterapkan/deploy.
+
+
+## Desain sesi race room — 23 Desember 2026
+- [x] Tetapkan rancangan hemat untuk satu room = satu event race, kualifikasi gratis satu kali per pemain, starting grid dari hasil server, countdown bersama, lima checkpoint/soal, hasil final per room.
+- [x] Pilih Broadcast per checkpoint yang sudah tervalidasi; tidak ada penulisan posisi kart setiap frame.
+- [ ] Implementasikan sebagai satu batch migration + RPC/Edge Function + UI, lalu uji 2 dan 15 akun. Belum ada tombol start bersama sampai seluruh alur siap.
+- Detail: [RACE_SESSION_AND_QUALIFICATION_DESIGN_2026-12-23](RACE_SESSION_AND_QUALIFICATION_DESIGN_2026-12-23.md).
