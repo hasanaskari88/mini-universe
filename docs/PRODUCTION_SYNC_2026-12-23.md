@@ -52,4 +52,4 @@ Pemeriksaan SQL read-only pada Production mengonfirmasi:
 
 - Branch kerja tunggal adalah `main`; branch audit tidak dilanjutkan.
 - Git-triggered Vercel deployment tetap dinonaktifkan melalui `vercel.json` agar commit dokumentasi/arsip tidak menghabiskan kuota.
-- Code Archive #17 SUCCESS dari source commit `02eb52aab1bc0d4cbe258ef6e3407b82764b879f`: [artefak arsip](https://github.com/heins14/grisan-universe/actions/runs/51274984494). Perubahan dokumentasi berikutnya akan menghasilkan arsip berikutnya.
+- Code Archive #18 SUCCESS dari commit dokumentasi `a0f2a073ab957f70071defb847d3067d545b3eaa`: [artefak arsip](https://github.com/heins14/grisan-universe/actions/runs/51275555540).

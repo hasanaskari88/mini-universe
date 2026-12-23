@@ -4,7 +4,7 @@ Diperbarui: 23 Desember 2026.
 ## Status terbaru — 23 Desember 2026 (gameplay fairness + room exit dirilis)
 - Main `02eb52a`; Supabase Production 23/23 migration, terakhir `20261223050000`.
 - Edge Functions aktif: admin-player-management v6, leaderboard v7, racing-game v11, racing-lobby v5; JWT verification aktif.
-- Main CI #464, Database Migration CI #6, Code Archive #17 SUCCESS.
+- Main CI #464, Database Migration CI #6, Code Archive #18 SUCCESS.
 - Vercel Production deployment `dpl_4bJA5kZqGuiRAUpC3EcGcRTAPU1S` READY pada commit `02eb52a`.
 - [x] Senggolan rival AI tidak lagi mengurangi pelindung pemain.
 - [x] Rintangan mengurangi pelindung dengan cooldown, tetapi pelindung nol tidak mengakhiri race atau menandai attempt failed.

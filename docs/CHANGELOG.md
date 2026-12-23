@@ -5,7 +5,7 @@
 - BOOST lima detik kini menambah speed dari baseline 18 menjadi 28 unit/detik dan menampilkan api knalpot, underglow, speed streaks, serta zoom FOV kamera.
 - Tombol **KELUAR ROOM** tersedia pada layar balapan room aktif. Tombol Lounge diperjelas menjadi **KELUAR & GANTI ROOM**.
 - Migration `20261223050000_allow_safe_room_exit_during_any_phase` diterapkan ke Production: attempt qualification/race aktif ditutup sebagai failed saat pemain keluar; membership dihapus; host berpindah ke anggota tertua; room dihapus saat kosong.
-- Main CI #464, Database Migration CI #6, Code Archive #17 SUCCESS.
+- Main CI #464, Database Migration CI #6, Code Archive #18 SUCCESS.
 - Vercel Production READY pada deployment `dpl_4bJA5kZqGuiRAUpC3EcGcRTAPU1S` dari commit `02eb52a`.
 - Uji browser dua akun dan regresi visual masih pending; tidak mengklaim gameplay runtime lulus sebelum diuji.
 

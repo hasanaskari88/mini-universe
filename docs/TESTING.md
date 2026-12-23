@@ -5,7 +5,7 @@ Diperbarui: 23 Desember 2026.
 - Supabase Production 23/23 migration; migration terbaru `20261223050000` memperbaiki penutupan attempt saat leave room.
 - Main CI #464 SUCCESS: [run](https://github.com/heins14/grisan-universe/actions/runs/51274984401).
 - Database Migration CI #6 SUCCESS: seluruh migration berhasil diterapkan pada Supabase lokal disposable dari database kosong: [run](https://github.com/heins14/grisan-universe/actions/runs/51274984463).
-- Code Archive #17 SUCCESS: [run dan artefak](https://github.com/heins14/grisan-universe/actions/runs/51274984494).
+- Code Archive #18 SUCCESS: [run dan artefak](https://github.com/heins14/grisan-universe/actions/runs/51275555540).
 - Vercel Production READY pada commit `02eb52a`: [deployment](https://grisan-universe-heins14-6684.vercel.app).
 - Browser E2E dua akun, uji visual BOOST, collision, leave/host transfer, dan regresi perangkat **belum dilakukan**. CI dan deployment tidak membuktikan gameplay runtime.
 
