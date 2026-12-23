@@ -8,7 +8,8 @@ Masukan kapasitas 15, grid, dan lebar lintasan harus menjadi pelengkap kode Gris
 - `supabase/functions/racing-game/index.ts`: satu endpoint untuk `start`, `answer`, dan `fail`; memvalidasi soal, timer jawaban, BOOST, dan penyelesaian.
 - `racing_attempts`: sumber attempt, current round, correct count, boost, status, dan riwayat.
 - `racing_rooms` + `racing_room_players`: sumber room/lobby, anggota, ready, dan lifecycle.
-- `app/lounge/room.tsx`: UI Lounge/room.
+- `app/lounge/room.tsx`: UI Lounge/room; tombol masuk lintasan saat ini hanya menuju `/racing` tanpa membawa room ID.
+- `app/racing/page.tsx`: halaman balap solo; action start hanya mengirim `{ action: start, grade }`, sehingga attempt saat ini tidak terikat room.
 - `app/admin/players/page.tsx` + `supabase/functions/admin-player-management`: administrasi peserta dan PIN.
 
 ## Perubahan yang benar-benar dilakukan
@@ -19,6 +20,7 @@ Masukan kapasitas 15, grid, dan lebar lintasan harus menjadi pelengkap kode Gris
 - Source kapasitas room 15 dan pengelolaan PIN massal tetap merupakan fitur lobby/admin terpisah, bukan duplikasi gameplay.
 
 ## Yang belum diimplementasikan
+- Penghubung dari Lounge ke balapan room (route saat ini masih membuka mode solo).
 - Room race session dan attempt yang terikat room.
 - Kualifikasi gratis satu kali per peserta per room.
 - Grid 15 kart dan visual remote participants.
