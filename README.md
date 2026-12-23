@@ -72,7 +72,5 @@ Rancangan batch balapan bersama, kualifikasi gratis, dan starting grid tersedia 
 - [Riset lebar lintasan dan starting grid 15 peserta](docs/TRACK_WIDTH_AND_GRID_RESEARCH_2026-12-23.md)
 - [Desain sesi balapan room dan kualifikasi](docs/RACE_SESSION_AND_QUALIFICATION_DESIGN_2026-12-23.md)
 
-
-## Arsip desain lintasan
-- [Riset lebar lintasan dan starting grid 15 peserta](docs/TRACK_WIDTH_AND_GRID_RESEARCH_2026-12-23.md)
-- [Desain sesi balapan room dan kualifikasi](docs/RACE_SESSION_AND_QUALIFICATION_DESIGN_2026-12-23.md)
+## Arsip integrasi gameplay
+- [Audit integrasi dan sumber data tunggal](docs/INTEGRATION_AUDIT_2026-12-23.md)
