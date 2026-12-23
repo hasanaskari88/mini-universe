@@ -265,6 +265,9 @@ begin
     end if;
   end loop;
 
+  -- Start timestamp is shared by the countdown and first-question timer.
+  scheduled_start := now() + interval '5 seconds';
+
   -- Qualification / solo-best ranking is computed here, never in the browser.
   for member in
     with room_members as (
@@ -326,15 +329,14 @@ begin
 
     insert into public.racing_attempts(
       player_id, room_id, attempt_type, grid_position,
-      question, current_round, correct_count, boost, status
+      question, current_round, correct_count, boost, status, question_started_at
     )
     values (
       member.player_id, p_room_id, 'race', next_position,
-      question_data, 1, 0, 0, 'active'
+      question_data, 1, 0, 0, 'active', scheduled_start
     );
   end loop;
 
-  scheduled_start := now() + interval '5 seconds';
   update public.racing_rooms
   set status = 'starting',
       started_at = scheduled_start,
