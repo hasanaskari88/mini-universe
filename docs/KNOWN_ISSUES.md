@@ -12,7 +12,7 @@
 - [x] Pemain yang sudah finish tidak lagi diarahkan balik ke race saat anggota lain masih bermain; Lounge menampilkan hasil sementara dan menunggu room selesai.
 - [x] Broadcast manual ganda setelah start room dihapus; trigger racing_rooms tetap mengirim invalidasi status.
 - [ ] CI dan E2E untuk bootstrap JWT channel kart baru; source sudah diselaraskan dengan Lounge.
-- [ ] Clean migration CI untuk patch penutupan qualification yatim harus lulus sebelum source migration dianggap tervalidasi.
+- [x] Clean migration CI #16 SUCCESS; seluruh migration lolos reset bersih setelah patch penutupan qualification yatim.
 - [ ] Audit leave/host transfer/reconnect masih dikerjakan secara statis.
 - [ ] Browser E2E dua akun, reconnect, visual HP/desktop, dan kapasitas tetap menunggu perangkat. Ini bukan alasan menghentikan pekerjaan statis.
 - Tidak ada perubahan Production DB, Edge Function Production, atau deployment pada batch audit ini.
