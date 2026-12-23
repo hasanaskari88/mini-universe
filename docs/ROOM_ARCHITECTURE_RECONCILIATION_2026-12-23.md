@@ -171,3 +171,18 @@ Supabase merekomendasikan Broadcast untuk kebutuhan realtime yang lebih scalable
 - Production: 18 migration; room capacity 8; kolom room attempt context belum ada; Edge Functions live: lobby v4, game v10; belum menerapkan migration batch audit.
 - CI source terbaru yang diketahui pada audit sebelumnya: Supabase Functions CI #11 dan Mini Universe CI #397 berhasil.
 - Pada audit ini tidak ada perubahan database, deployment, atau gameplay code. Dokumen ini menyatukan keputusan sebelum batch implementasi berikutnya.
+
+
+## 11. Update implementasi source — 23 Desember 2026
+Rancangan di atas kini sudah mulai diimplementasikan pada branch audit:
+- Migration source `20261223040000_unify_room_grid_and_atomic_start.sql` menambah `grid_mode`, RPC set mode + reset ready atomik, reward gating qualification, dan RPC start room atomik.
+- `racing-lobby` memuat grid mode, mode eligibility untuk ready, solo-best availability/fallback pada roster, refresh manual, serta cleanup expired hanya pada create.
+- `racing-game` memuat action `start_room` dan `activate_room`, membuat race attempts seluruh anggota melalui RPC, memulihkan attempt yang ada saat reconnect, dan mengubah status room menjadi racing/finished.
+- Lounge menyediakan pilihan mode saat create, host dapat mengubah mode saat waiting, dan host dapat start jika minimal dua pemain serta seluruh roster siap.
+- `ThreeRacingScene` tetap satu engine; room race menyembunyikan rival AI dan menampilkan kart remote dari private Broadcast sekitar 4 Hz/pemain.
+- Qualification tetap tidak memberi reward poin; solo practice aktif tidak ditutup otomatis.
+- Cleanup room kedaluwarsa tidak lagi dipanggil pada list/current/get/join/ready/leave.
+
+Verifikasi saat update: Supabase Functions CI #20 SUCCESS; Mini Universe CI #424 masih berjalan. Migration belum diuji pada database non-production. Belum ada browser test, dua akun, 15 peserta, atau pengukuran Realtime. Production schema/Edge Functions belum diperbarui; main dan Vercel Production tidak berubah.
+
+Status gap: pemulihan penuh posisi lintasan saat reconnect, hasil akhir room/leaderboard UI, pengujian 2/15 peserta, dan review SQL migration masih terbuka. Rincian: [ROOM_MULTIPLAYER_IMPLEMENTATION_2026-12-23](ROOM_MULTIPLAYER_IMPLEMENTATION_2026-12-23.md).
