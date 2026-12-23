@@ -9,7 +9,7 @@ import { useRaceAudio } from "./use-race-audio";
 
 type Question = { prompt: string; choices: number[]; round: number; total: number };
 type AnswerResult = { correct: boolean; gain: number; correctCount: number; boost: number; finished: boolean; points: number | null; hint: string; nextQuestion: Question | null };
-type RemoteKart = { playerId: string; lane: number; progress: number; gridPosition: number; boost: number };
+type RemoteKart = { playerId: string; lane: number; progress: number; gridPosition: number; boost: number; updatedAt: number };
 
 export default function RacingPage() {
   const supabase = useMemo(() => createClient(), []);
@@ -157,6 +157,7 @@ export default function RacingPage() {
         progress: Math.max(0, Number(payload.progress) || 0),
         gridPosition: Math.max(1, Math.min(15, Number(payload.gridPosition) || 1)),
         boost: Math.max(0, Math.min(100, Number(payload.boost) || 0)),
+        updatedAt: Date.now(),
       };
       setRemotePlayers(current => [...current.filter(item => item.playerId !== remote.playerId), remote]);
     });
@@ -171,6 +172,14 @@ export default function RacingPage() {
     }, 250);
     return () => { window.clearInterval(timer); void supabase.removeChannel(channel); setRemotePlayers([]); };
   }, [started, raceMode, roomId, currentUserId, supabase]);
+
+  useEffect(() => {
+    if (!started || !raceMode) return;
+    const timer = window.setInterval(() => {
+      setRemotePlayers(current => current.filter(player => Date.now() - player.updatedAt < 3000));
+    }, 1500);
+    return () => window.clearInterval(timer);
+  }, [started, raceMode]);
 
   useEffect(() => {
     if (!boostActive || paused || !started) return;
