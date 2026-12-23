@@ -638,3 +638,12 @@ Desain sesi balapan bersama dan kualifikasi gratis telah diarsipkan. Satu room a
 
 ## Room qualification update
 Kualifikasi kini terhubung dengan roster Lounge: status, skor, dan waktu disimpan/dibaca dari `racing_attempts`; pemain hanya dapat menyatakan siap setelah kualifikasi selesai. Durasi dicatat melalui RPC penyelesaian yang sama. Fitur sesi balapan bersama dan grid 15 kart masih pekerjaan berikutnya. Source belum di-deploy. Arsip teknis: `ROOM_QUALIFICATION_IMPLEMENTATION_2026-12-23.md`.
+
+
+## Keputusan tambahan room dan starting grid — 23 Desember 2026
+- Tiga mode grid yang direncanakan: kualifikasi khusus, hasil solo/practice terbaik, atau acak server-side.
+- Mode hasil solo tidak memaksa pemain mengulang kualifikasi; bila hasil valid tidak tersedia, fallback adalah undian server yang ditampilkan di roster.
+- Private Supabase Realtime Broadcast tetap menjadi sinyal perubahan roster; snapshot Edge Function adalah sumber kebenaran. Tambahkan tombol refresh manual sebagai cadangan, bukan polling berkala.
+- Tidak menggunakan PostgreSQL untuk posisi kart per frame. Layanan realtime eksternal belum diperlukan sampai pengukuran menunjukkan Realtime tidak cukup.
+- Tetap satu `racing_attempts`, satu `racing_rooms`, satu `racing_room_players`, dan `started_at` untuk countdown.
+- Keputusan dan urutan implementasi: [ROOM_STARTING_GRID_AND_REALTIME_DECISIONS_2026-12-23.md](ROOM_STARTING_GRID_AND_REALTIME_DECISIONS_2026-12-23.md). Ini masih desain; belum diimplementasikan/deploy.
