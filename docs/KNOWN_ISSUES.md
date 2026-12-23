@@ -415,3 +415,8 @@ Isu yang benar-benar masih terbuka:
 - Browser E2E dua akun/perangkat tetap belum dilakukan. Belum ada deployment Production.
 
 Jadi validasi kode dan Edge Function sudah lulus, tetapi validasi migration reset dan gameplay end-to-end belum boleh dinyatakan selesai.
+
+
+## Pembaruan Database Migration CI — 23 Desember 2026
+
+Percobaan ulang Database Migration CI #14 juga gagal pada langkah `Start disposable local Supabase stack`; langkah penerapan migrasi tidak dijalankan. Jadi belum ada hasil yang menyatakan SQL migration lulus atau gagal. Jangan deploy migration ke Production sampai ada lingkungan disposable yang berhasil menjalankan seluruh `supabase db reset`. TypeScript/build, Deno check, dan Code Archive tetap sukses. Browser E2E belum dilakukan.
