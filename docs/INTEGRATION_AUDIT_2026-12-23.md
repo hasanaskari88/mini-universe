@@ -47,3 +47,11 @@ Branch audit saja. Belum ada migration atau Edge Function baru untuk session, be
 - Implementasi ini hanya tahap kualifikasi. Belum ada status siap berbasis hasil kualifikasi, start host, countdown, grid, kart remote, atau race bersama.
 - Migration source belum diterapkan ke DB aktif; DB aktif masih membatasi room 8. Tidak ada Supabase/Vercel deployment dan browser test.
 - Arsip: [ROOM_QUALIFICATION_IMPLEMENTATION_2026-12-23.md](ROOM_QUALIFICATION_IMPLEMENTATION_2026-12-23.md).
+
+
+## Update lanjutan — status kualifikasi dan kesiapan
+- Roster room mengambil attempt kualifikasi dari `racing_attempts` dan menampilkan status, jumlah benar, serta durasi.
+- Status `SAYA SIAP` ditolak di UI dan server sebelum kualifikasi selesai.
+- Edge Function balap menyiarkan `room_changed` setelah attempt kualifikasi selesai/gagal; tidak menambah polling cepat.
+- `complete_racing_attempt` menyimpan `elapsed_ms` dalam transaksi yang sama dengan hasil/poin.
+- Starting grid, host start, countdown, dan kart remote belum diimplementasikan. Belum deploy/migrate Production.
