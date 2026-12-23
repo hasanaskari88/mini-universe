@@ -496,3 +496,12 @@ Catatan ini **menggantikan status migration yang masih tertulis pending/gagal pa
 - Database Migration CI #15 sebelumnya SUCCESS untuk clean reset seluruh migration pada source main.
 - Browser E2E dua akun/perangkat belum dilakukan. Status ini tetap menunggu perangkat; tidak menghentikan audit source dan arsip.
 - Tidak ada perubahan Production DB, deploy Edge Function Production, Vercel Production, maupun Preview deployment.
+
+
+## 24 Desember 2026 — hardening attempt qualification yatim
+
+- Pemeriksaan FK Production memastikan penghapusan room menghapus membership melalui ON DELETE CASCADE, tetapi mempertahankan attempt dengan room_id NULL melalui ON DELETE SET NULL.
+- Untuk mencegah attempt qualification lama yang terlepas dari room menghalangi start berikutnya, migration source kini menutup semua qualification attempt active milik anggota room yang akan dimulai.
+- Attempt practice aktif tetap tidak disentuh; histori tidak dihapus.
+- Production saat diperiksa tidak memiliki attempt active; patch ini perlindungan kompatibilitas untuk data lama.
+- Commit: edba3762498b950d7726d8191eab876034512d49. Menunggu Database Migration CI; tidak ada penerapan Production.
