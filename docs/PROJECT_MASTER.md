@@ -1,3 +1,5 @@
+> **Status terkini batch Room/Race (24 Desember 2026):** gunakan [BATCH_REPAIR_STATUS_2026-12-24.md](BATCH_REPAIR_STATUS_2026-12-24.md) sebagai satu sumber status. Temuan yang sudah ditandai selesai di sana tidak boleh dicatat ulang sebagai pekerjaan terbuka tanpa bukti regresi baru. E2E dua akun masih menunggu perangkat, tetapi audit source dan CI tetap berjalan. Production belum diubah dan tidak ada Preview deployment.
+
 # STATUS TERKINI — 24 Desember 2026
 
 Alur aktif Grisan Universe: **Login → Lounge/Room → semua pemain SIAP → host mulai → grid acak server → countdown bersama → lima soal/BOOST → finish → hasil, riwayat dan leaderboard.**
