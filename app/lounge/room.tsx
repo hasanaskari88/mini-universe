@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useMemo, useState, type FormEvent, type PointerEvent as ReactPointerEvent } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import ThreeWorldScene from "../components/three-world-scene";
@@ -201,9 +201,14 @@ export default function LoungeRoom() {
       setRoomError(error instanceof Error ? error.message : "Pesan belum terkirim. Coba lagi.");
     }
   }
-  function nudge(key: string) {
+  function startMove(event: ReactPointerEvent<HTMLButtonElement>, key: string) {
+    event.preventDefault();
+    event.currentTarget.setPointerCapture(event.pointerId);
     window.dispatchEvent(new KeyboardEvent("keydown", { key }));
-    window.setTimeout(() => window.dispatchEvent(new KeyboardEvent("keyup", { key })), 160);
+  }
+  function stopMove(event: ReactPointerEvent<HTMLButtonElement>, key: string) {
+    window.dispatchEvent(new KeyboardEvent("keyup", { key }));
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId);
   }
 
   if (signedOut) return <main className="lounge-gate"><div><h1>Masuk ke Grisan Universe</h1><p>Gunakan akun pemain untuk bergabung dengan teman-teman.</p><Link href="/login">Masuk</Link></div></main>;
@@ -259,14 +264,19 @@ export default function LoungeRoom() {
         </li>)}</ol>
       </section> : null}
 
-      <aside className="lounge-room-sidebar">
+      <details className="lounge-room-dropdown">
+        <summary className="lounge-dropdown-trigger">👥 PEMAIN · {room.players.length}/{room.maxPlayers}</summary>
+        <aside className="lounge-room-sidebar">
         <div className="lounge-sidebar-heading"><strong>PEMAIN ROOM</strong><span>{room.players.length}/{room.maxPlayers}</span></div>
         <button className="room-refresh-button" disabled={roomBusy} onClick={() => void refreshRoom(room.id)}>↻ SEGARKAN ROOM</button>
         {myRoomPlayer?.isHost ? <label className="room-grid-mode-picker">SUSUNAN START <select disabled={roomBusy || room.status !== "waiting"} value={room.gridMode} onChange={(event) => void changeGridMode(event.target.value as LobbyRoom["gridMode"])}><option value="qualification">Kualifikasi room</option><option value="solo_best">Hasil latihan terbaik</option><option value="random">Acak</option></select></label> : <small>Mode start: {room.gridMode === "qualification" ? "Kualifikasi room" : room.gridMode === "solo_best" ? "Hasil latihan terbaik" : "Acak"}</small>}
         <ul>{room.players.map((member) => <li key={member.playerId}><AvatarThumbnail config={member.avatarConfig} avatarKey={member.avatarKey} name={member.displayName}/><span><b>{member.displayName}</b><small>{member.isHost ? "HOST · " : ""}{room.gridMode === "solo_best" ? member.soloBestStatus === "available" ? `HASIL LATIHAN · ${member.soloBestCorrect ?? 0}/5` : "POSISI UNDIAN" : room.gridMode === "random" ? "POSISI ACAK" : member.qualificationStatus === "qualified" ? `#${member.qualificationRank ?? "–"} · ${member.qualificationCorrect ?? 0}/5${member.qualificationElapsedMs != null ? ` · ${(member.qualificationElapsedMs / 1000).toFixed(1)} dtk` : ""}` : member.qualificationStatus === "failed" ? "KUALIFIKASI GAGAL" : member.qualificationStatus === "in_progress" ? "SEDANG KUALIFIKASI" : "BELUM KUALIFIKASI"} · {member.isReady ? "SIAP" : "MENUNGGU"}</small></span>{member.isReady ? <i>✓</i> : null}</li>)}</ul>
         <div className="lounge-sidebar-code"><small>KODE ROOM</small><b>{room.roomCode}</b><button onClick={() => { void navigator.clipboard?.writeText(room.roomCode).then(() => setRoomError("Kode room berhasil disalin.")).catch(() => setRoomError("Tidak dapat menyalin otomatis.")); }}>SALIN</button></div>
         <Link href="/profile" className="lounge-edit-avatar">✦ UBAH AVATAR</Link>
-      </aside>
+        </aside>
+      </details>
+      <details className="lounge-chat-dropdown">
+        <summary className="lounge-dropdown-trigger">💬 CHAT ROOM · {chatMessages.length}</summary>
       <section className="lounge-chat-panel" aria-label="Chat room">
         <div className="lounge-chat-heading"><strong>CHAT ROOM</strong><span>Hanya anggota room</span></div>
         <div className="lounge-chat-messages" aria-live="polite">
@@ -279,8 +289,9 @@ export default function LoungeRoom() {
         </form>
         <small className="lounge-chat-note">{roomChannelReady ? "Pesan sementara · tanpa pesan pribadi atau tautan" : "Menghubungkan chat room..."}</small>
       </section>
+      </details>
       <div className="lounge-bottom lounge-game-controls">
-        <div className="lounge-control-pad" aria-label="Kontrol gerak avatar"><button onClick={() => nudge("ArrowLeft")} aria-label="Bergerak kiri">←</button><button onClick={() => nudge("ArrowUp")} aria-label="Bergerak maju">↑</button><button onClick={() => nudge("ArrowDown")} aria-label="Bergerak mundur">↓</button><button onClick={() => nudge("ArrowRight")} aria-label="Bergerak kanan">→</button></div>
+        <div className="lounge-control-pad" aria-label="Kontrol gerak avatar"><button onPointerDown={(event) => startMove(event, "ArrowLeft")} onPointerUp={(event) => stopMove(event, "ArrowLeft")} onPointerCancel={(event) => stopMove(event, "ArrowLeft")} onLostPointerCapture={() => window.dispatchEvent(new KeyboardEvent("keyup", { key: "ArrowLeft" }))} aria-label="Bergerak kiri">←</button><button onPointerDown={(event) => startMove(event, "ArrowUp")} onPointerUp={(event) => stopMove(event, "ArrowUp")} onPointerCancel={(event) => stopMove(event, "ArrowUp")} onLostPointerCapture={() => window.dispatchEvent(new KeyboardEvent("keyup", { key: "ArrowUp" }))} aria-label="Bergerak maju">↑</button><button onPointerDown={(event) => startMove(event, "ArrowDown")} onPointerUp={(event) => stopMove(event, "ArrowDown")} onPointerCancel={(event) => stopMove(event, "ArrowDown")} onLostPointerCapture={() => window.dispatchEvent(new KeyboardEvent("keyup", { key: "ArrowDown" }))} aria-label="Bergerak mundur">↓</button><button onPointerDown={(event) => startMove(event, "ArrowRight")} onPointerUp={(event) => stopMove(event, "ArrowRight")} onPointerCancel={(event) => stopMove(event, "ArrowRight")} onLostPointerCapture={() => window.dispatchEvent(new KeyboardEvent("keyup", { key: "ArrowRight" }))} aria-label="Bergerak kanan">→</button></div>
         <span className="lounge-hint">GERAKKAN AVATAR · DEKATI PORTAL BIRU · TEKAN E</span>
         <div className="lounge-room-bottom-actions">
           <button className="lounge-ready-button" disabled={roomBusy || (room.gridMode === "qualification" && !myRoomPlayer?.isReady && myRoomPlayer?.qualificationStatus !== "qualified")} onClick={() => void toggleReady()}>{myRoomPlayer?.isReady ? "BATAL SIAP" : room.gridMode === "qualification" && myRoomPlayer?.qualificationStatus !== "qualified" ? "KUALIFIKASI DULU" : "SAYA SIAP"}</button>
