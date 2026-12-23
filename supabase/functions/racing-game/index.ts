@@ -34,11 +34,9 @@ async function syncRoomRaceStatus(admin: any, roomId: string) {
    .eq("id",roomId).eq("status","starting").select("id").maybeSingle();
   changed=Boolean(data);
  }
- const {count:memberCount}=await admin.from("racing_room_players")
-  .select("player_id",{count:"exact",head:true}).eq("room_id",roomId);
  const {data:attempts}=await admin.from("racing_attempts")
   .select("status").eq("room_id",roomId).eq("attempt_type","race");
- if((memberCount||0)>=2&&attempts?.length===memberCount&&attempts.every((item:{status:string})=>["completed","failed"].includes(item.status))){
+ if(attempts?.length>=2&&attempts.every((item:{status:string})=>["completed","failed"].includes(item.status))){
   const {data}=await admin.from("racing_rooms").update({status:"finished",updated_at:new Date().toISOString()})
    .eq("id",roomId).in("status",["starting","racing"]).select("id").maybeSingle();
   changed=changed||Boolean(data);
