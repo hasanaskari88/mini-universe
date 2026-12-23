@@ -57,7 +57,7 @@ Deno.serve(async(req:Request)=>{
   const ownAttempt=(session.attempts||[]).find((entry:{playerId:string})=>entry.playerId===userData.user.id);
   if(!ownAttempt)return reply({error:"Attempt balapan belum tersedia. Muat ulang room."},500);
   await notifyRoomChanged(admin,roomId);
-  return reply({roomId,attemptId:ownAttempt.attemptId,gridPosition:ownAttempt.gridPosition,startedAt:session.startedAt,status:session.status,grade:room.grade,attemptType:"race",question:publicQuestion(questions[userData.user.id],1)});
+  return reply({roomId,attemptId:ownAttempt.attemptId,gridPosition:ownAttempt.gridPosition,startedAt:session.startedAt,status:session.status,grade:room.grade,attemptType:"race",question:publicQuestion(ownAttempt.question as StoredQuestion,Number(ownAttempt.currentRound||1)),correctCount:Number(ownAttempt.correctCount||0),boost:Number(ownAttempt.boost||0)});
  }
  if(body.action==="start"){
   const grade=Number(body.grade);if(![3,4,5,6].includes(grade))return reply({error:"Pilih kelas 3, 4, 5, atau 6."},400);
