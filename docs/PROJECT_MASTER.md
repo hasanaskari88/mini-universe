@@ -1,6 +1,13 @@
-# STATUS TERKINI — 23 Desember 2026 (alur room disederhanakan: tanpa kualifikasi)
+# STATUS TERKINI — 23 Desember 2026 (HUD dan kontrol sentuh Grisan Circuit diperbaiki)
 
 Repository: `heins14/grisan-universe`. **Branch aktif satu-satunya: `main`**. PR #3 sudah menggabungkan pekerjaan branch audit; branch audit dibekukan.
+
+### Pembaruan gameplay terbaru — 23 Desember 2026
+- Audit membandingkan `game dikejar macan.html` dan `game sirkus .html` dengan scene aktif.
+- HUD diperbaiki agar teks tidak putih di atas kartu putih; tap sisi kiri/kanan lintasan dan swipe mendukung steering; tombol arah layar dihapus, tombol jeda dipertahankan; obstacle dijauhkan dari gate.
+- Source terbaru `5a5041c0481c50fb89548db1b3c72335c287299c`; Main CI #476 SUCCESS; Code Archive #46 SUCCESS.
+- Vercel Production `dpl_CPJZb8jbUWtRABa4GxeuK7zVheSh` READY; `/racing` HTTP 200 dan petunjuk kontrol baru ter-render.
+- Uji visual langsung HP/desktop dan E2E dua akun masih harus dilakukan.
 
 ### Tujuan produk
 Grisan Universe adalah dunia permainan edukatif 3D yang game-first, bukan dashboard sekolah. Alur aktif: **Login → Lounge/Room → semua pemain SIAP → host mulai → posisi start acak otomatis → Grisan Circuit lima soal dari server → BOOST/kecepatan berdasarkan jawaban → finish/hasil → leaderboard dan riwayat**. Kualifikasi room terpisah dihapus. CBT sumber tetap terpisah dan read-only.
