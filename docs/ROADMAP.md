@@ -1,9 +1,9 @@
 ## Prioritas aktif — 24 Desember 2026
 
-**Fokus: tutup celah konsistensi data dan sambungkan alur belajar tanpa mengganggu Grisan Circuit.**
+**Fokus: sambungkan alur belajar tanpa mengganggu Grisan Circuit. Paginasi profil/kelas sudah diperbaiki dan tervalidasi.**
 
 - [x] Audit terpadu admin, Lounge, Hub Game, bank soal, hasil, dan leaderboard.
-- [ ] Satu batch paginasi profil/kelas pada admin activity, daftar peserta, reset PIN massal, dan leaderboard.
+- [x] Satu batch paginasi profil/kelas pada admin activity, daftar peserta/kelas, reset PIN massal, dan leaderboard; Mini Universe CI 51462469809 + Supabase Functions CI 51462469871 SUCCESS.
 - [ ] Hubungkan assignment paket soal aktif ke runtime server; kunci jawaban dan validasi tetap privat.
 - [ ] Tetapkan kontrak sesi/hasil HTML sebelum menyimpan hasil atau memberi poin.
 - [ ] E2E dua akun/perangkat, reconnect, visual HP/desktop, dan beban tetap menunggu perangkat; bukan alasan menghentikan audit statis.
