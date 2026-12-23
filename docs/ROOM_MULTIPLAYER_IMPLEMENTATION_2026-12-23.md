@@ -1,0 +1,55 @@
+# Implementasi Multiplayer Grisan Circuit — 23 Desember 2026
+
+## Ringkasan
+Implementasi awal terpadu untuk pilihan starting grid, start room atomik, countdown bersama, attempt race, dan kart remote sudah ditulis pada branch `audit/comprehensive-2026-12-22`. Perubahan ini belum menjadi rilis Production.
+
+Dokumen arsitektur induk tetap [ROOM_ARCHITECTURE_RECONCILIATION_2026-12-23.md](ROOM_ARCHITECTURE_RECONCILIATION_2026-12-23.md). Dokumen ini mencatat status implementasi aktual dan pekerjaan yang masih tertinggal.
+
+## Kode yang berubah
+
+### Database / migration
+File baru: `supabase/migrations/20261223040000_unify_room_grid_and_atomic_start.sql`.
+
+- Menambahkan `racing_rooms.grid_mode`: `qualification`, `solo_best`, `random`.
+- Menambahkan RPC `set_racing_room_grid_mode`: validasi host/status, ubah mode dan reset semua ready dalam satu transaksi.
+- Memperbarui `complete_racing_attempt`: qualification tidak memberi reward poin; practice dan race tetap memakai ledger poin yang sama; elapsed time dicatat.
+- Menambahkan RPC `start_racing_room`: lock room, validasi host/minimum 2/semua ready/mode/attempt aktif, hitung grid server-side, buat seluruh attempt race di `racing_attempts`, simpan posisi grid, dan jadwalkan `started_at` lima detik ke depan.
+- Klik ganda/reconnect pada room berstatus starting/racing mengembalikan attempt yang sudah ada, bukan membuat attempt baru.
+- Mode solo-best memakai hasil practice selesai sesuai kelas; pemain tanpa hasil sah mendapat slot fallback acak. Mode random diacak sekali dan posisi disimpan.
+- Jika host memilih mode non-kualifikasi, kualifikasi room yang masih aktif ditutup sebagai failed dalam transaksi start; attempt practice aktif tidak disentuh dan tetap memblokir start.
+
+Migration belum diterapkan ke database mana pun. SQL perlu direview dan diuji pada lingkungan non-production sebelum rilis.
+
+### Edge Functions
+- `racing-lobby`: menyertakan grid mode/timestamp pada snapshot; pilihan mode hanya untuk host saat room waiting; reset ready atomik; ready tidak mewajibkan qualification untuk mode solo-best/random.
+- Pembersihan room kedaluwarsa kini hanya berjalan saat create, bukan setiap get/refresh/ready/list.
+- `racing-game`: menambah action `start_room` dan `activate_room`; tetap satu pipeline soal/attempt untuk practice, qualification, dan race.
+- Start room menghasilkan pertanyaan di server, lalu RPC membuat attempt semua peserta sekaligus.
+- Penyelesaian/fail attempt mengubah status room menjadi racing/finished bila waktunya terpenuhi dan seluruh attempt telah terminal.
+- Perubahan status/qualification disiarkan melalui private Broadcast; snapshot server tetap sumber kebenaran.
+
+### UI dan scene
+- Lounge menyediakan pilihan mode saat membuat room dan perubahan mode oleh host sebelum start.
+- Perubahan mode mengatur ulang status siap; UI roster menjelaskan hasil solo atau fallback undian.
+- Tombol refresh manual tersedia di room aktif.
+- Host dapat memulai balapan saat minimal dua pemain dan seluruh anggota siap.
+- Semua anggota diarahkan ke route Grisan Circuit yang sama dan menunggu timestamp start terjadwal.
+- Satu `ThreeRacingScene` dipakai untuk solo dan room. Dalam room, AI rival disembunyikan dan kart remote dirender di scene yang sama.
+- Posisi kart dikirim melalui private Supabase Realtime Broadcast, target 4 pesan/detik/pemain; data gerak tidak ditulis ke PostgreSQL. Kart remote yang tidak mengirim pembaruan dihapus dari tampilan setelah 3 detik.
+
+## Verifikasi
+- Supabase Functions CI #20 SUCCESS pada commit `da2c631`: Deno type-check untuk seluruh Edge Functions.
+- Mini Universe CI #424 masih berjalan saat dokumen ini ditulis; hasil TypeScript check/production build harus dicatat setelah selesai.
+- Belum ada uji browser, dua akun/perangkat, uji room 15 peserta, pengukuran Realtime, atau uji reconnect langsung.
+- Tidak ada migration Production, deploy Edge Function Production, deploy Vercel, atau perubahan `main`.
+
+## Batas yang masih terbuka
+1. SQL migration belum diuji/dijalankan di database non-production. Pastikan RPC, constraint, JSONB question validation, dan grants benar sebelum apply.
+2. Reconnect mengembalikan attempt/soal/score/BOOST tersimpan, tetapi pemulihan penuh posisi lintasan dan state visual balapan yang sedang berjalan masih perlu diuji dan disempurnakan.
+3. UI hasil akhir room/leaderboard bersama belum selesai; status room finished sudah disiapkan server-side.
+4. Perlu uji 2 akun untuk tiga mode, klik start ganda, host leave/disconnect, qualification gagal/ditinggalkan, active practice conflict, countdown, answer/fail, dan reconnect.
+5. Baru setelah 2 akun stabil, uji 15 akun serta ukur pesan/latency/reconnect dan kuota Realtime.
+6. Jangan menganggap target 15 pemain atau 20–100 pemain sudah terbukti hanya karena kapasitas database/UI tersedia.
+
+## Aturan rilis
+Branch audit tetap menjadi tempat integrasi. `main`, Supabase Production, dan Vercel Production tidak diubah. Rilis hanya setelah migration dan source lengkap ditinjau bersama, CI lulus, lalu pengujian dua akun dan 15 peserta dilakukan bertahap.
