@@ -168,3 +168,7 @@ Audit langsung pada database memastikan batas room aktif masih 2–8/default 8 d
 - Supabase Functions CI #5 **SUCCESS**: Deno type-check untuk `admin-player-management`, `racing-lobby`, `racing-game`, dan `leaderboard`.
 - CI Deno sempat menemukan ketidakcocokan tipe join kelas pada Edge Function admin serta tipe client/query pada lobby. Keduanya diperbaiki; empat Edge Function kini lolos Deno check.
 - Ini hanya validasi source. Belum ada uji autentikasi langsung, reset PIN akun nyata, atau room 15 pemain. Migration dan Edge Function admin tetap belum diterapkan/deploy.
+
+
+### 23 Desember 2026 — desain race session
+Audit skema menunjukkan `racing_rooms.started_at` sudah tersedia, tetapi attempt belum terikat room. Disusun rancangan satu room sebagai satu event, satu kualifikasi gratis per pemain/room, grid dari skor server, countdown bersama, lima checkpoint, dan Broadcast per jawaban tervalidasi tanpa penulisan koordinat per frame. Rancangan ini menjadi dasar implementasi batch berikutnya; belum ada migration atau kode multiplayer session yang diterapkan. Lihat [RACE_SESSION_AND_QUALIFICATION_DESIGN_2026-12-23](RACE_SESSION_AND_QUALIFICATION_DESIGN_2026-12-23.md).
