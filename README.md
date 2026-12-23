@@ -74,3 +74,10 @@ Rancangan batch balapan bersama, kualifikasi gratis, dan starting grid tersedia 
 
 ## Arsip integrasi gameplay
 - [Audit integrasi dan sumber data tunggal](docs/INTEGRATION_AUDIT_2026-12-23.md)
+
+
+## Implementasi kualifikasi room — 23 Desember 2026
+- Portal Lounge kini membuka halaman Grisan Circuit yang sama dengan konteks room dan kelas.
+- Kualifikasi satu kali per pemain per room memakai `racing_attempts` dan `racing-game` yang sudah ada; solo tetap default jika tidak ada `roomId`.
+- Migration konteks attempt dan perubahan Edge Function masih di branch audit, belum diterapkan ke Supabase. Kapasitas DB aktif masih 8; migration kapasitas 15 belum diterapkan.
+- Balapan bersama, grid 15 kart, countdown, remote kart, browser test, dan deploy belum selesai. Detail: [ROOM_QUALIFICATION_IMPLEMENTATION_2026-12-23](docs/ROOM_QUALIFICATION_IMPLEMENTATION_2026-12-23.md).
