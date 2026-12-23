@@ -1,12 +1,19 @@
 # Strategi Pengujian
 Diperbarui: 23 Desember 2026.
 
-## Alur room sederhana — 23 Desember 2026
-- [ ] Buat room baru: posisi start acak otomatis dan tidak ada pemilih kualifikasi.
-- [ ] Dua pemain bergabung, keduanya tekan SIAP; host mulai; kedua pemain diarahkan otomatis ke balapan.
-- [ ] Pastikan lima soal, BOOST, finish, hasil, leaderboard, dan riwayat tetap berfungsi.
-- [ ] URL kualifikasi room lama memberi pesan untuk kembali ke Lounge, tanpa membuat attempt baru.
-- [ ] Attempt kualifikasi lama tetap ada dan tidak dihapus.
+## Alur room sederhana — rilis 23 Desember 2026
+- [x] Room baru otomatis memakai posisi start acak; pemilih kualifikasi dihapus dari UI.
+- [x] Semua pemain dapat menekan SIAP tanpa menjalani kualifikasi.
+- [x] Host memulai melalui `racing-game`; event `room_changed` dikirim agar anggota lain ikut masuk ke race.
+- [x] URL kualifikasi room lama ditolak dengan pesan untuk kembali ke Lounge; tidak membuat attempt baru.
+- [x] Riwayat kualifikasi lama tetap dipertahankan.
+- [ ] Uji dua akun hingga finish, lalu verifikasi hasil/leaderboard/riwayat.
+
+## Status rilis room sederhana — 23 Desember 2026
+- Main CI #471 SUCCESS; Functions CI #33 SUCCESS; Database Migration CI #7 SUCCESS; Code Archive #34 SUCCESS.
+- Supabase Production 24/24 migration; racing-game v12 dan racing-lobby v6 ACTIVE.
+- Vercel Production deployment `dpl_5wjKjfDN2u1JXvoMiFjrrAws5wdh` READY pada commit `9ed7f2e`; `/lounge` dan `/racing` HTTP 200.
+- CI #8 sedang memeriksa nama file migration yang disejajarkan dengan versi Production.
 
 ## Status rilis Lounge — 23 Desember 2026
 - Main CI #468 SUCCESS (TypeScript + production build): [run](https://github.com/heins14/grisan-universe/actions/runs/51279122878).

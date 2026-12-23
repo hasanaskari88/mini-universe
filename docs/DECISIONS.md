@@ -208,3 +208,14 @@ Start dilakukan melalui satu RPC transaksi: validasi host/minimum 2/semua ready/
 - Collision detection vs response dan forgiving hitboxes: https://oxford.edu.eu/training/prototyping-2d-games/3/?lang=en
 
 **Konsekuensi dan batas:** tidak ada dependency/layanan baru; tetap satu scene, satu room lifecycle RPC, satu `racing_attempts`. Browser E2E dua akun dan visual/performance test masih wajib.
+
+
+## ADR-027 — Room start tanpa tahap kualifikasi
+
+**Status:** Diterapkan, 23 Desember 2026.
+
+**Keputusan:** Hapus kualifikasi room sebagai tahap terpisah. Semua pemain cukup bergabung dan menekan SIAP; host memulai; server mengacak posisi start dan memulai lima soal resmi.
+
+**Alasan:** Log Production menunjukkan permintaan kualifikasi berulang ditolak HTTP 409 ketika pemain memiliki attempt kualifikasi lama berstatus `failed`. Gerbang kualifikasi menambah alur dan dapat mengunci pemain sebelum balapan dimulai.
+
+**Dampak:** Room baru dan room waiting aktif memakai `random`; UI tidak lagi menampilkan pilihan mode atau tombol kualifikasi. Attempt kualifikasi lama tetap tersimpan; URL lama ditolak tanpa membuat attempt baru. Jumlah soal, BOOST, reward, race ledger, dan leaderboard tetap sama. Multiplayer E2E dua akun masih wajib.

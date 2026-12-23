@@ -2,20 +2,23 @@
 
 ## Status pelaksanaan terbaru — 23 Desember 2026
 - [x] Keputusan simplifikasi: hapus kualifikasi room terpisah; room baru memakai posisi start acak otomatis. Alur cukup siap → host mulai → lima soal balapan.
-- [ ] Sinkronisasi migration, Edge Functions, CI, dan Production untuk alur room sederhana.
+- [x] Migration Production 24/24; `grid_mode` default `random`, waiting room aktif dikonversi ke random.
+- [x] Edge Functions Production: racing-game v12 dan racing-lobby v6 ACTIVE; JWT verification tetap aktif.
+- [x] Main CI #471, Functions CI #33, Database Migration CI #7, Code Archive #34 SUCCESS.
+- [x] Vercel Production READY pada commit `9ed7f2e`; `/lounge` dan `/racing` merespons HTTP 200.
 Bagian ini menjadi acuan aktif. Checklist dan snapshot lebih lama tetap disimpan sebagai riwayat; bila berbeda, ikuti bagian ini.
 
 - [x] Lounge room-first, avatar 3D, room membership, room code, ready/unready dan host transfer.
 - [x] Grisan Circuit: lima soal server, BOOST, finish, AI, audio, dan reward ledger.
-- [x] Multiplayer source: tiga mode grid, atomic start, shared countdown, per-player race attempts, kart remote Broadcast dan standings.
-- [x] Supabase Production 23/23 migration; Edge Functions aktif admin v6, leaderboard v7, racing-game v11, racing-lobby v5.
+- [x] Multiplayer source: semua pemain siap → host start atomik → posisi acak server → shared countdown → per-player race attempts, kart remote Broadcast dan standings.
+- [x] Supabase Production 24/24 migration; Edge Functions aktif admin v6, leaderboard v7, racing-game v12, racing-lobby v6.
 - [x] Perbaikan fairness collision: rival contact tidak mengurangi nyawa; pelindung habis tidak mengakhiri attempt.
 - [x] BOOST visual: api knalpot, underglow, speed streaks, FOV kamera dan kenaikan speed selama lima detik.
 - [x] Keluar room dari Lounge dan layar race; attempt aktif ditutup, host ditransfer, pemain dapat pindah room.
 - [x] Lounge: roster dan chat dalam dropdown agar scene 3D lebih lega; chat tertutup secara default.
 - [x] Lounge: tombol gerak mendukung sentuh tahan di HP, tanpa menghapus kontrol keyboard desktop.
-- [x] Main CI #468 dan Code Archive #30 SUCCESS untuk perubahan Lounge; Production deployment `dpl_Gqx3uhtUwT2DwJrGf7kNZN9NEPtx` READY.
-- [x] Vercel Production READY pada commit `6dd70d4`.
+- [x] Main CI #471, Functions CI #33, Database Migration CI #7, Code Archive #34 SUCCESS; Vercel Production deployment `dpl_5wjKjfDN2u1JXvoMiFjrrAws5wdh` READY.
+- [x] Vercel Production READY pada commit `9ed7f2e`.
 - [ ] Browser E2E dua akun/perangkat untuk collision, BOOST, leave/host transfer/join room teman dan hasil.
 - [ ] Uji fisik HP: dropdown roster/chat, safe-area, sentuh tahan, pelepasan tombol, dan regresi keyboard desktop.
 - [ ] Regresi visual desktop/ponsel; setelah dua pemain stabil, uji 5 → 10 → 15 pemain dan ukur Realtime/latency.

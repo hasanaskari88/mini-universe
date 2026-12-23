@@ -3,17 +3,17 @@
 Repository: `heins14/grisan-universe`. **Branch aktif satu-satunya: `main`**. PR #3 sudah menggabungkan pekerjaan branch audit; branch audit dibekukan.
 
 ### Tujuan produk
-Grisan Universe adalah dunia permainan edukatif 3D yang game-first, bukan dashboard sekolah. Alur tetap: **Login → Lounge/Room → Grisan Circuit → lima soal dari server → BOOST/kecepatan berdasarkan jawaban → finish/hasil → leaderboard dan riwayat**. CBT sumber tetap terpisah dan read-only.
+Grisan Universe adalah dunia permainan edukatif 3D yang game-first, bukan dashboard sekolah. Alur aktif: **Login → Lounge/Room → semua pemain SIAP → host mulai → posisi start acak otomatis → Grisan Circuit lima soal dari server → BOOST/kecepatan berdasarkan jawaban → finish/hasil → leaderboard dan riwayat**. Kualifikasi room terpisah dihapus. CBT sumber tetap terpisah dan read-only.
 
 ### Status source, backend, dan rilis
-- Commit rilis aplikasi sebelumnya: `6dd70d446683551530480815718fb9f1cc6484d8` (Lounge touchscreen); simplifikasi room sedang disiapkan.
-- Supabase Production project `zkafqrtlobkelyaprncx`: 23 migration sebelumnya; migration simplifikasi room menunggu CI dan sinkronisasi Production.
-- Edge Functions aktif dengan JWT verification: admin-player-management v6, leaderboard v7, racing-game v11, racing-lobby v5; Edge Functions room akan dinaikkan setelah source diuji.
+- Commit rilis aplikasi: `9ed7f2e79ec41fa9626fe186b4f3756a19764a06` (Lounge touchscreen + alur room tanpa kualifikasi). Commit terbaru `4ef0b64` hanya menyamakan nama file migration dengan versi Production.
+- Supabase Production project `zkafqrtlobkelyaprncx`: **24/24 migration**; terbaru `20261223080807_simplify_room_start_without_qualification`.
+- Edge Functions aktif dengan JWT verification: admin-player-management v6, leaderboard v7, **racing-game v12, racing-lobby v6**; semua ACTIVE dengan `verify_jwt=true`.
 - Migration terbaru memperbaiki `leave_racing_room`: attempt qualification/race aktif ditutup sebagai failed saat pemain keluar; membership dihapus; host dipindahkan ke anggota tertua; room dihapus saat kosong.
-- Main CI #468 SUCCESS (TypeScript + production build): [run](https://github.com/heins14/grisan-universe/actions/runs/51279122878).
-- Database Migration CI #6 SUCCESS (seluruh migration dari database kosong): [run](https://github.com/heins14/grisan-universe/actions/runs/51274984463).
-- Code Archive #30 SUCCESS, artefak mencakup perubahan Lounge: [run dan artefak](https://github.com/heins14/grisan-universe/actions/runs/51279122853).
-- Vercel Production READY: deployment `dpl_Gqx3uhtUwT2DwJrGf7kNZN9NEPtx`, commit `6dd70d4`; alias [grisan-universe](https://grisan-universe-heins14-6684.vercel.app). Tidak ada preview deployment.
+- Main CI #471 SUCCESS (TypeScript + production build): [run](https://github.com/heins14/grisan-universe/actions/runs/51282890181).
+- Database Migration CI #7 SUCCESS (seluruh migration dari database kosong): [run](https://github.com/heins14/grisan-universe/actions/runs/51282755331). CI #8 sedang memvalidasi nama migration yang disamakan dengan versi Production.
+- Code Archive #34 SUCCESS, artefak mencakup source room sederhana: [run dan artefak](https://github.com/heins14/grisan-universe/actions/runs/51283405871).
+- Vercel Production READY: deployment `dpl_5wjKjfDN2u1JXvoMiFjrrAws5wdh`, commit `9ed7f2e`; alias [grisan-universe](https://grisan-universe-heins14-6684.vercel.app). Tidak ada preview deployment.
 - Git-triggered Vercel deploy tetap dinonaktifkan di `vercel.json`; perubahan docs/archive tidak membuat deployment.
 
 ### Perubahan gameplay yang dirilis
@@ -22,12 +22,13 @@ Grisan Universe adalah dunia permainan edukatif 3D yang game-first, bukan dashbo
 - BOOST penuh aktif lima detik dengan kenaikan kecepatan yang lebih terasa, api knalpot, underglow, garis kecepatan, dan perubahan FOV kamera.
 - Tombol **KELUAR ROOM** tersedia di layar balapan room aktif, bukan hanya Lounge. Keluar saat balapan menutup attempt sebagai belum selesai; riwayat tetap ada dan pemain dapat langsung mencari room teman.
 - Tombol di Lounge diperjelas menjadi **KELUAR & GANTI ROOM**. Host yang keluar memindahkan kepemilikan ke anggota tertua; room kosong dihapus.
-- Lounge diperbarui: roster dan chat menjadi dropdown (chat tertutup secara default); tombol gerak avatar mendukung sentuh tahan dengan pelepasan aman di HP, sementara keyboard desktop tetap tersedia. Uji browser HP masih pending.
+- Lounge diperbarui: roster dan chat menjadi dropdown (chat tertutup secara default); tombol gerak avatar mendukung sentuh tahan dengan pelepasan aman di HP, sementara keyboard desktop tetap tersedia.
+- Kualifikasi room terpisah dihapus. Room baru dan room waiting aktif memakai posisi start acak; pemain cukup siap, host mulai, lalu seluruh anggota menerima event `room_changed` dan masuk ke balapan.
 - Detail keputusan dan inspirasi desain: [GRISAN_CIRCUIT](GRISAN_CIRCUIT.md), [ADR](DECISIONS.md).
 
 ### Validasi yang masih terbuka
-- CI, build, migration lokal, sinkronisasi Production, dan deployment sudah berhasil.
-- **Belum ada klaim lulus untuk uji browser dua pemain/perangkat maupun uji langsung dropdown dan kontrol sentuh pada HP.** Perlu verifikasi langsung: senggolan rival tidak mengurangi pelindung, pelindung nol tidak menghentikan race, BOOST terlihat/terasa, leave dari waiting/qualification/race, host transfer, join room teman, dan riwayat attempt.
+- Main CI #471, Supabase Functions CI #33, migration CI #7, migration Production 24/24, deployment Production, serta pemeriksaan HTTP 200 pada `/lounge` dan `/racing` berhasil.
+- **Belum ada klaim lulus untuk uji browser dua pemain/perangkat maupun uji langsung dropdown dan kontrol sentuh pada HP.** Perlu verifikasi langsung: dua pemain siap dan host mulai, countdown bersama, lima soal/BOOST/finish, leave/host transfer/join room teman, dan riwayat attempt. Room lama yang sudah kedaluwarsa perlu ditinggalkan; buat room baru untuk mencoba alur terbaru.
 - Uji desktop/ponsel dan kapasitas 5/10/15 pemain dilakukan setelah uji dua pemain stabil.
 - CBT read-only tetap backlog; jangan mengalihkan fokus atau mengubah database CBT.
 

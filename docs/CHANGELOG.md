@@ -7,6 +7,9 @@
 - Riwayat kualifikasi yang sudah ada tetap dipertahankan. Jumlah soal balapan, perhitungan BOOST, reward, dan leaderboard tidak diubah.
 - Saat host memulai, fungsi mengirim `room_changed` agar pemain lain ikut berpindah ke layar balapan.
 - Diagnosis log: HTTP 409 dipicu riwayat kualifikasi gagal yang memblokir percobaan berikutnya.
+- Main CI #471, Functions CI #33, Database Migration CI #7, dan Code Archive #34 SUCCESS.
+- Supabase Production 24/24 migration; Edge Functions racing-game v12 dan racing-lobby v6 ACTIVE.
+- Vercel Production deployment `dpl_5wjKjfDN2u1JXvoMiFjrrAws5wdh` READY; halaman `/lounge` dan `/racing` merespons HTTP 200.
 
 ## 23 Desember 2026 — Lounge lebih ringkas dan ramah touchscreen
 - Daftar pemain room dan chat dipindahkan ke dropdown agar area dunia 3D lebih lapang; chat tertutup secara default dan jumlah pesan terlihat pada pemicunya.

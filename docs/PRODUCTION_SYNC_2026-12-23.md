@@ -53,3 +53,10 @@ Pemeriksaan SQL read-only pada Production mengonfirmasi:
 - Branch kerja tunggal adalah `main`; branch audit tidak dilanjutkan.
 - Git-triggered Vercel deployment tetap dinonaktifkan melalui `vercel.json` agar commit dokumentasi/arsip tidak menghabiskan kuota.
 - Code Archive #18 SUCCESS dari commit dokumentasi `a0f2a073ab957f70071defb847d3067d545b3eaa`: [artefak arsip](https://github.com/heins14/grisan-universe/actions/runs/51275555540).
+
+
+## Sinkronisasi Production — simplifikasi room, 23 Desember 2026
+- Migration Production terbaru `20261223080807_simplify_room_start_without_qualification`; total 24/24 migration. Default `racing_rooms.grid_mode` menjadi `random`; room waiting yang belum kedaluwarsa dikonversi ke random. Attempt kualifikasi lama tidak dihapus.
+- Edge Functions `racing-game` v12 dan `racing-lobby` v6 ACTIVE, `verify_jwt=true`.
+- Vercel Production deployment `dpl_5wjKjfDN2u1JXvoMiFjrrAws5wdh` READY pada commit `9ed7f2e79ec41fa9626fe186b4f3756a19764a06`.
+- Route `/lounge` dan `/racing` terverifikasi HTTP 200. Pengujian browser dua pemain tetap pending.
