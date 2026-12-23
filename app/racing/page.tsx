@@ -273,13 +273,22 @@ export default function RacingPage() {
 
   function handleTouchEnd(event: TouchEvent<HTMLDivElement>) {
     const start = touchStart.current; touchStart.current = null;
+    const startY = touchStartY.current; touchStartY.current = null;
     if (start === null || paused || gameOver || quizOpen) return;
     const touch = event.changedTouches[0];
     const dx = touch.clientX - start;
-    const dy = touch.clientY - (touchStartY.current ?? touch.clientY);
-    touchStartY.current = null;
-    if (Math.abs(dx) < 18 || Math.abs(dx) < Math.abs(dy) * 1.15) return;
-    setLane(value => Math.max(0, Math.min(2, value + (dx > 0 ? 1 : -1))));
+    const dy = touch.clientY - (startY ?? touch.clientY);
+    if (Math.abs(dx) > 18 && Math.abs(dx) > Math.abs(dy) * 1.15) {
+      setLane(value => Math.max(0, Math.min(2, value + (dx > 0 ? 1 : -1))));
+      return;
+    }
+    // Tap the left or right side of the track to steer; the center stays neutral.
+    if (Math.abs(dx) <= 18 && Math.abs(dy) <= 22) {
+      const bounds = event.currentTarget.getBoundingClientRect();
+      const side = (start - bounds.left) / Math.max(1, bounds.width);
+      if (side <= 0.42) setLane(value => Math.max(0, value - 1));
+      else if (side >= 0.58) setLane(value => Math.min(2, value + 1));
+    }
   }
 
   const panelVisible = !started || loading || authRequired || quizOpen || gameOver || escaped || (finished && !finishRun) || (paused && started);
@@ -305,7 +314,11 @@ export default function RacingPage() {
           <p>{raceMode ? "Balapan bersama teman! Semua pemain memulai dari countdown yang sama." : roomId ? "Selesaikan satu kali kualifikasi untuk menentukan posisi awal balapan room." : "Balapan, hindari rintangan, kumpulkan koin, dan jawab soal untuk mengisi BOOST!"}</p>
         </div>
         <div className="buto-scene-touch"
-          onTouchStart={event => { touchStart.current = event.touches[0].clientX; touchStartY.current = event.touches[0].clientY; }}
+          onTouchStart={event => {
+            if ((event.target as HTMLElement).closest("button")) return;
+            touchStart.current = event.touches[0].clientX;
+            touchStartY.current = event.touches[0].clientY;
+          }}
           onTouchEnd={handleTouchEnd}
           onTouchCancel={() => { touchStart.current = null; touchStartY.current = null; }}>
           <ThreeRacingScene key={attemptId} lane={lane} boost={boostActive ? 100 : 0} paused={paused} stopped={gameOver || escaped} finishGate={finishRun} roomRace={raceMode} remotePlayers={remotePlayers} localGridPosition={gridPosition}
@@ -325,9 +338,7 @@ export default function RacingPage() {
               ⚡ BOOST <small>JAWAB SOAL</small>
             </button>
             <div className="runner-controls buto-controls">
-              <button className="steer-left" onClick={() => setLane(value => Math.max(0, value - 1))} aria-label="Pindah ke lajur kiri">◀</button>
-              <button className="steer-right" onClick={() => setLane(value => Math.min(2, value + 1))} aria-label="Pindah ke lajur kanan">▶</button>
-              <button onClick={() => setPaused(true)} aria-label="Jeda balapan">Ⅱ</button>
+              <button onClick={() => setPaused(true)} aria-label="Jeda balapan" title="Jeda balapan">Ⅱ</button>
             </div>
           </>
         ) : null}
