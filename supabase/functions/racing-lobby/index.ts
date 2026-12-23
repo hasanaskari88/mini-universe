@@ -12,6 +12,7 @@ const reply = (body: Record<string, unknown>, status = 200) =>
 type RoomRow = {
   id: string; room_code: string; host_player_id: string; grade: number;
   max_players: number; status: string; created_at: string; expires_at: string;
+  grid_mode: "qualification" | "solo_best" | "random"; started_at: string | null;
 };
 type MemberRow = { room_id: string; player_id: string; is_ready: boolean; joined_at: string };
 type ProfileRow = { id: string; display_name: string; avatar_key: string; avatar_config: Record<string,string> };
@@ -32,6 +33,8 @@ function roomView(room: RoomRow, members: MemberRow[], profiles: ProfileRow[], q
     grade: room.grade,
     maxPlayers: room.max_players,
     status: room.status,
+    gridMode: room.grid_mode,
+    startedAt: room.started_at,
     createdAt: room.created_at,
     expiresAt: room.expires_at,
     players: members.map((member) => {
@@ -61,7 +64,7 @@ function roomView(room: RoomRow, members: MemberRow[], profiles: ProfileRow[], q
 
 async function getRoom(admin: any, roomId: string) {
   const { data: room, error } = await admin.from("racing_rooms")
-    .select("id,room_code,host_player_id,grade,max_players,status,created_at,expires_at")
+    .select("id,room_code,host_player_id,grade,max_players,status,grid_mode,started_at,created_at,expires_at")
     .eq("id", roomId).maybeSingle();
   if (error) throw new Error("room_read_failed");
   if (!room) return null;
@@ -83,7 +86,7 @@ async function getRoom(admin: any, roomId: string) {
 async function listRooms(admin: any) {
   const now = new Date().toISOString();
   const { data: rooms, error } = await admin.from("racing_rooms")
-    .select("id,room_code,host_player_id,grade,max_players,status,created_at,expires_at")
+    .select("id,room_code,host_player_id,grade,max_players,status,grid_mode,started_at,created_at,expires_at")
     .eq("status", "waiting").gt("expires_at", now).order("created_at", { ascending: false }).limit(12);
   if (error) throw new Error("room_list_failed");
   if (!rooms?.length) return [];
@@ -161,14 +164,7 @@ Deno.serve(async (req: Request) => {
   const action = body.action;
 
   try {
-    if (["list", "current", "create", "join", "get", "ready", "leave"].includes(String(action))) {
-      await cleanupExpiredRooms(admin);
-    }
-  } catch {
-    return reply({ error: "Daftar room belum dapat diperbarui." }, 500);
-  }
-
-  try {
+  if (action === "create") await cleanupExpiredRooms(admin);
   if (action === "list") return reply({ rooms: await listRooms(admin) });
 
   if (action === "current") {
@@ -182,7 +178,9 @@ Deno.serve(async (req: Request) => {
 
   if (action === "create") {
     const grade = Number(body.grade ?? 3);
+    const gridMode = String(body.gridMode ?? "qualification");
     if (![3, 4, 5, 6].includes(grade)) return reply({ error: "Kelas room tidak valid." }, 400);
+    if (!["qualification", "solo_best", "random"].includes(gridMode)) return reply({ error: "Mode starting grid tidak valid." }, 400);
 
     for (let attempt = 0; attempt < 5; attempt++) {
       const { data: roomId, error } = await admin.rpc("create_racing_room", {
@@ -195,6 +193,8 @@ Deno.serve(async (req: Request) => {
         return reply({ error: "Room belum dapat dibuat. Coba lagi." }, 500);
       }
       if (!roomId) continue;
+      const { error: modeError } = await admin.from("racing_rooms").update({ grid_mode: gridMode }).eq("id", roomId);
+      if (modeError) return reply({ error: "Mode starting grid belum dapat disimpan." }, 500);
       const room = await getRoom(admin, roomId as string);
       if (!room) return reply({ error: "Room dibuat, tetapi datanya belum dapat dimuat." }, 500);
       return reply({ room });
@@ -254,7 +254,7 @@ Deno.serve(async (req: Request) => {
     return reply({ message });
   }
 
-  if (action === "get" || action === "ready" || action === "leave") {
+  if (["get", "ready", "grid_mode", "leave"].includes(String(action))) {
     const roomId = typeof body.roomId === "string" ? body.roomId : "";
     if (!/^[0-9a-f-]{36}$/i.test(roomId)) return reply({ error: "Room tidak valid." }, 400);
     const room = await getRoom(admin, roomId);
@@ -263,11 +263,23 @@ Deno.serve(async (req: Request) => {
     }
     if (action === "get") return reply({ room });
 
+    if (action === "grid_mode") {
+      if (room.status !== "waiting") return reply({ error: "Mode hanya dapat diubah sebelum balapan dimulai." }, 409);
+      if (room.hostPlayerId !== userId) return reply({ error: "Hanya host yang dapat mengubah mode starting grid." }, 403);
+      const gridMode = String(body.gridMode ?? "");
+      if (!["qualification", "solo_best", "random"].includes(gridMode)) return reply({ error: "Mode starting grid tidak valid." }, 400);
+      const { error: modeError } = await admin.from("racing_rooms").update({ grid_mode: gridMode, updated_at: new Date().toISOString() }).eq("id", roomId).eq("status", "waiting");
+      if (modeError) return reply({ error: "Mode starting grid belum dapat disimpan." }, 500);
+      const { error: resetError } = await admin.from("racing_room_players").update({ is_ready: false }).eq("room_id", roomId);
+      if (resetError) return reply({ error: "Mode berubah, tetapi status siap belum dapat direset. Muat ulang room." }, 500);
+      return reply({ room: await getRoom(admin, roomId) });
+    }
+
     if (action === "ready") {
       if (room.status !== "waiting") return reply({ error: "Room sudah tidak dalam status menunggu." }, 409);
       if (typeof body.isReady !== "boolean") return reply({ error: "Status siap tidak valid." }, 400);
       const myMember = room.players.find((member: { playerId: string }) => member.playerId === userId);
-      if (body.isReady && myMember?.qualificationStatus !== "qualified") {
+      if (body.isReady && room.gridMode === "qualification" && myMember?.qualificationStatus !== "qualified") {
         return reply({ error: "Selesaikan kualifikasi room sampai finish sebelum menyatakan siap." }, 409);
       }
       const { data, error } = await admin.from("racing_room_players")
