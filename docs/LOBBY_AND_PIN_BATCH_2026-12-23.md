@@ -54,3 +54,10 @@ PIN custom sebaiknya berbeda per anak. Hindari memakai satu PIN bersama untuk sa
 - Branch audit terakhir saat pembaruan catatan: `0951fbe0283ef35c191b78950263ca09a7f89158` (dokumen).
 - CI tersebut tidak menjalankan Deno check untuk Supabase Edge Functions. Fungsi admin belum dideploy; validasi runtime autentikasi dan reset PIN tetap menunggu pengujian staging/terkontrol.
 - Audit skema race: `racing_rooms.started_at` tersedia, tetapi `racing_attempts` belum memiliki `room_id`, jenis attempt, atau durasi finish. Artinya sesi room dan hasil kualifikasi belum dapat dihubungkan secara aman; desain sesi berikutnya perlu mengikat attempt pada room, menyimpan waktu hasil dari server, dan membatasi satu kualifikasi per pemain per room.
+
+
+## Verifikasi final source — 23 Desember 2026
+- GitHub Actions #379 **SUCCESS**: TypeScript check dan Next.js production build.
+- Supabase Functions CI #5 **SUCCESS**: Deno type-check untuk `admin-player-management`, `racing-lobby`, `racing-game`, dan `leaderboard`.
+- CI Deno sempat menemukan ketidakcocokan tipe join kelas pada Edge Function admin serta tipe client/query pada lobby. Keduanya diperbaiki; empat Edge Function kini lolos Deno check.
+- Ini hanya validasi source. Belum ada uji autentikasi langsung, reset PIN akun nyata, atau room 15 pemain. Migration dan Edge Function admin tetap belum diterapkan/deploy.
