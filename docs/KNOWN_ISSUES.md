@@ -260,3 +260,14 @@ Detail bukti dan urutan batch: [PRODUCT_AUDIT_2026-12-22](PRODUCT_AUDIT_2026-12-
 - [ ] Uji dua akun/perangkat, host disconnect/leave, mode fallback, dan klik start ganda belum dilakukan.
 - [ ] Uji 15 peserta dan pengukuran Realtime belum dilakukan.
 - [ ] Tidak ada deploy Production; branch audit saja.
+
+## Rekonsiliasi status 23 Desember 2026
+Beberapa checklist lama di atas adalah snapshot sebelum batch multiplayer dan tidak lagi menggambarkan source terbaru. Source audit sekarang sudah memuat tiga grid mode, atomic start/countdown, remote kart, standings, refresh manual, roster lock, dan penanganan leave saat race. CI #447 dan Supabase Functions CI #29 SUCCESS.
+
+Isu yang benar-benar masih terbuka:
+- [ ] Migration room capacity/context/grid/atomic start belum diuji di non-production atau diterapkan ke Production.
+- [ ] Browser test dua akun/perangkat untuk tiga mode, start bersamaan, answer/fail, leave, dan reconnect belum dilakukan.
+- [ ] Uji kapasitas 15 peserta dan pengukuran Realtime belum dilakukan.
+- [ ] Reconnect mengembalikan attempt/soal, tetapi posisi lintasan visual tidak disimpan sebagai state authoritative dan perlu evaluasi saat uji.
+- [ ] Host disconnect tanpa menekan tombol keluar belum otomatis terdeteksi; jangan mengklaim auto-host-transfer pada disconnect jaringan.
+- [ ] Development branch Supabase berbiaya US$0.01344/jam menurut quotation; belum dibuat tanpa persetujuan eksplisit.
