@@ -375,7 +375,7 @@ export default function RacingPage() {
               {error ? <p className="race-instruction" role="alert">{error}</p> : null}
             </> : null}
         </section>
-        <p className="race-demo-note">Kontrol: panah kiri/kanan atau A/D, tombol layar, dan swipe ke samping. Tekan P atau Esc untuk jeda.</p>
+        <p className="race-demo-note">Kontrol: sentuh sisi kiri/kanan lintasan atau swipe ke samping; keyboard panah/A-D juga berfungsi. Jeda lewat tombol II, P, atau Esc.</p>
       </section>
     </main>
   );
