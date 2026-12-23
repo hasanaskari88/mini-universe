@@ -7,7 +7,7 @@ Pemeriksaan ini adalah inspeksi source pada branch `main`, bukan hasil uji brows
 
 ## Ringkasan temuan
 
-**Akar masalah paling kuat:** frontend room sudah mendengarkan event Supabase Realtime `room_changed`, tetapi sebagian besar aksi yang mengubah roster/status room di Edge Function `racing-lobby` tidak mengirim event tersebut. Akibatnya, browser yang melakukan aksi mendapat snapshot baru dari respons request, sementara browser pemain lain tidak mendapat sinyal untuk mengambil snapshot baru.
+**Status setelah verifikasi Production:** trigger database sudah mengirim event `room_changed`; dugaan awal bahwa aksi lobby tidak mengirim event telah dikoreksi. Temuan yang terbukti adalah dua penolakan otorisasi private channel dan potensi refresh snapshot berulang ketika event datang beruntun. Penyebab runtime lengkap belum dipastikan melalui uji dua akun.
 
 ### 1. Lounge room aktif
 
@@ -63,26 +63,22 @@ Gejala ini konsisten dengan source yang diperiksa, tetapi belum dikonfirmasi mel
 
 ## Saran perbaikan paling sederhana
 
-### Tahap A — tutup celah event room (prioritas pertama)
-- Tambahkan satu helper kecil di `racing-lobby` untuk mengirim `room_changed` ke channel room yang sama.
-- Panggil helper **setelah** perubahan database berhasil pada `join`, `ready`, `grid_mode`, dan `leave`. Untuk `create`, sinyal room-list dibahas terpisah.
-- Jangan kirim event jika validasi atau mutasi database gagal.
-- Payload cukup berisi `roomId` dan jenis perubahan; jangan sertakan data profil sensitif atau jawaban.
-- Broadcast bersifat best-effort. Jika pengiriman gagal, perubahan database tetap sah dan tombol refresh manual tetap menjadi fallback.
-- Jangan mengirim event untuk setiap frame/gerakan kart.
+### Tahap A — otorisasi private channel (prioritas pertama)
+- Telusuri mengapa dua subscriber ditolak `Unauthorized` meski room yang sama tercatat memiliki dua membership saat pemeriksaan database.
+- Pastikan browser memulihkan sesi pengguna sebelum subscribe, dan Realtime menerima access token pemain yang valid, bukan hanya API key.
+- Periksa urutan membership, pergantian room, expiry sesi, serta cleanup channel lama.
+- Jangan mengubah private channel menjadi public dan jangan melonggarkan policy anggota room.
 
-### Tahap B — konsistensi halaman daftar room
-- Pertahankan tombol segarkan manual.
-- Setelah sinkronisasi room aktif stabil, evaluasi satu sinyal invalidasi daftar room untuk create/join/leave. Jangan menambahkan polling timer.
-- Sebelum memakai channel global, periksa kebijakan private-channel authorization dan batasi payload hanya sebagai sinyal, bukan daftar pemain atau data room.
-- Jika channel global memerlukan perubahan kebijakan yang tidak sebanding, daftar room boleh tetap memakai refresh manual pada tahap pertama. Jangan membuka channel privat room secara publik.
+### Tahap B — kurangi request snapshot
+- Pertahankan trigger database yang sudah ada; jangan kirim event duplikat dari `racing-lobby`.
+- Coalesce event beruntun: maksimal satu `get` aktif dan satu refresh susulan bila ada perubahan baru saat request berjalan.
+- Snapshot server tetap sumber kebenaran. Jika refresh gagal, pertahankan snapshot terakhir dan sediakan refresh manual.
+- Jangan polling berkala. Daftar room tetap memakai tombol segarkan manual.
 
-### Tahap C — lifecycle dan pemulihan koneksi
-- Tampilkan status koneksi Realtime dengan jelas: tersambung, menyambungkan, atau terputus.
-- Ketika channel tersambung kembali, ambil satu snapshot terbaru agar browser mengejar perubahan yang terjadi saat offline.
-- Saat event diterima beruntun, batasi refresh yang tumpang tindih (coalesce satu refresh aktif + satu refresh lanjutan bila ada event baru). Hindari request paralel yang saling menimpa.
-- Jika refresh gagal, pertahankan snapshot terakhir dan sediakan tombol refresh manual; jangan mengosongkan room atau menganggap anggota keluar.
-- Ketika pindah room/unmount, bersihkan channel lama agar tidak menerima event ganda.
+### Tahap C — verifikasi dan ukur
+- Uji dua akun/perangkat untuk join, ready/unready, leave, reconnect, dan expiry sesi.
+- Catat jumlah event, jumlah request `get`, latency, dan error channel; jangan menambah tabel logging atau mencatat setiap frame.
+- Pertimbangkan provider eksternal hanya bila metrik menunjukkan batas/latency Supabase tidak memadai.
 
 ## Urutan verifikasi sebelum rilis
 
@@ -101,8 +97,8 @@ Catat hasil uji per skenario; jangan menyebut sinkronisasi selesai hanya karena 
 
 - Tidak perlu tabel baru, Edge Function baru, database kedua, layanan realtime eksternal, atau polling berkala.
 - Tidak perlu mengubah skema room atau ledger attempt untuk memperbaiki celah event ini.
-- Perubahan pertama sebaiknya hanya pada `racing-lobby`, dengan helper event kecil, lalu uji dua akun.
-- Setelah hasil uji stabil, baru perbaiki indikator koneksi/reconnect dan daftar room bila memang diperlukan.
+- Perubahan pertama sebaiknya hanya pada alur otorisasi subscription dan coalescing refresh di frontend, setelah akar Unauthorized dikonfirmasi.
+- Tidak menambah event duplikat, polling, tabel, Edge Function, provider, atau migration.
 - Jangan deploy Production sebelum source, fungsi, dan uji dua akun selesai serta perubahan sesuai keputusan kerja pada branch `main`.
 
 ## Status
@@ -111,8 +107,8 @@ Catat hasil uji per skenario; jangan menyebut sinkronisasi selesai hanya karena 
 - [x] Inspeksi pemanggilan `notifyRoomChanged` pada `racing-game`.
 - [x] Temuan dan urutan saran dicatat.
 - [ ] Uji browser dua akun/perangkat.
-- [ ] Implementasi helper invalidasi room pada aksi lobby.
-- [ ] Uji reconnect dan halaman room-list.
+- [ ] Telusuri penyebab private-channel Unauthorized.
+- [ ] Coalesce refresh snapshot dan uji reconnect.
 - [ ] CI dan review sebelum rilis Production.
 
 
