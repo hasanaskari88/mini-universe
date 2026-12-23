@@ -1,22 +1,34 @@
-## Status koreksi alur room — 24 Desember 2026
+# Known Issues — status terkini
 
-- [x] Qualification tidak lagi menjadi status/gerbang pada lobby, UI, ready, atau routing room aktif.
-- [x] Room waiting kedaluwarsa dibersihkan pada pemulihan current; get mengembalikan room:null untuk UI.
-- [x] Start server memeriksa minimal dua anggota dan semua siap, lalu menetapkan grid acak dan countdown bersama.
-- [x] Guard reward nol untuk attempt qualification historis dipertahankan di `racing-game` agar sama dengan RPC database; practice/race aktif memakai formula normal. Koreksi sinkronisasi pada commit `0b1959f6906ef4f89657b814f969040148284819`.
-- [x] Histori qualification lama tetap disimpan; migration hanya menutup attempt legacy yang masih aktif saat start room.
-- [ ] CI baru untuk commit scoring/leaderboard dan Code Archive setelah patch terbaru perlu dikonfirmasi.
-- [x] Leaderboard racing source difilter hanya ke attempt practice/race; attempt qualification lama tidak lagi ikut peringkat aktif.
-- [x] Urutan hasil room dan leaderboard global disamakan: benar → skor/BOOST → waktu server; race room memakai elapsed_ms agar countdown tidak masuk waktu tempuh.
-- [ ] Source `main` belum sama dengan Production: database live 26 migration dan RPC start masih memiliki qualification/solo-best; Edge Functions live racing-lobby v6, racing-game v12, leaderboard v8, admin-player-management v9. Perlu satu rilis terkoordinasi setelah validasi, bukan deploy parsial.
-- [x] Pemain yang sudah finish tidak lagi diarahkan balik ke race saat anggota lain masih bermain; Lounge menampilkan hasil sementara dan menunggu room selesai.
-- [x] Broadcast manual ganda setelah start room dihapus; trigger racing_rooms tetap mengirim invalidasi status.
-- [ ] CI dan E2E untuk bootstrap JWT channel kart baru; source sudah diselaraskan dengan Lounge.
-- [x] Clean migration CI #16 SUCCESS; seluruh migration lolos reset bersih setelah patch penutupan qualification yatim.
-- [ ] Audit leave/host transfer/reconnect masih dikerjakan secara statis.
-- [ ] Browser E2E dua akun, reconnect, visual HP/desktop, dan kapasitas tetap menunggu perangkat. Ini bukan alasan menghentikan pekerjaan statis.
-- Tidak ada perubahan Production DB, Edge Function Production, atau deployment pada batch audit ini.
+Tanggal pembaruan: 24 Desember 2026.
 
-Lihat [Audit Statis Room → Race 24 Desember](ROOM_FLOW_STATIC_AUDIT_2026-12-24.md). Bagian diagnosis dan checklist lama di bawah merupakan catatan historis; ikuti status terbaru ini jika isinya berbeda.
+**Sumber status tunggal:** [BATCH_REPAIR_STATUS_2026-12-24.md](BATCH_REPAIR_STATUS_2026-12-24.md). Daftar di bawah hanya memuat hal yang memang belum selesai. Jangan menghidupkan kembali temuan selesai tanpa bukti regresi baru.
 
-# Masalah dan Pekerjaan Terbuka
+## Belum selesai
+
+- [ ] Menunggu Mini Universe CI dan Supabase Functions CI untuk batch kode terbaru: attempt selesai saat reload, redirect ke Lounge, dan comparator ranking room/global.
+- [ ] Code Archive final perlu dijalankan setelah CI dan pembaruan dokumen batch selesai.
+- [ ] Satu rilis terkoordinasi masih diperlukan karena Production masih menggunakan RPC start dan Edge Functions versi lama. Jangan deploy database/function/UI secara parsial.
+- [ ] E2E dua akun/perangkat: create/join, SIAP, countdown bersama, lima soal, BOOST, finish, hasil, leaderboard, leave, dan host transfer.
+- [ ] Reconnect dan regresi visual HP/desktop belum diuji di browser.
+- [ ] Uji kapasitas 20–100 pemain belum dilakukan.
+
+## Sudah diperbaiki di source
+
+- Alur room baru tidak lagi menggunakan qualification/solo-best.
+- Private Realtime Lounge dan kart menunggu JWT pemain siap sebelum subscribe.
+- Refresh room dikoaleskan agar burst event tidak membuat banyak snapshot request.
+- Tombol SIAP, MULAI, dan KELUAR dapat menerima klik.
+- Pemain yang finish lebih awal dapat menunggu hasil sementara di Lounge.
+- Hasil room dan leaderboard global diselaraskan pada skor dan tie-break.
+- Countdown tidak dihitung sebagai waktu balapan jika elapsed_ms server tersedia.
+- Broadcast room_changed duplikat setelah start dihapus.
+- Room waiting kedaluwarsa dibersihkan; attempt lama tetap menjadi histori.
+- Attempt qualification yatim ditutup saat room dimulai; practice aktif tidak disentuh.
+- Leave room dan transfer host ditangani RPC tanpa menghapus histori attempt.
+
+## Batas rilis
+
+- Migration clean reset CI #16 dan CI sebelumnya sudah sukses untuk migration yang ada pada saat itu.
+- CI batch terbaru menunggu hasil; jangan menyebutnya sukses sebelum workflow selesai.
+- Tidak ada perubahan Production DB, Edge Function Production, Vercel Production, atau Preview deployment.
