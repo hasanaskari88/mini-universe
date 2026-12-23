@@ -462,3 +462,10 @@ Catatan ini **menggantikan status migration yang masih tertulis pending/gagal pa
 - Query leaderboard tetap mengecualikan attempt qualification lama; practice dan race tetap masuk peringkat.
 - Perubahan source: `f0e26191319e6ad47764fcf396fef77f0a33b703`, `e8b7b59e9afc27d75d07ae6a5b24bc382f4608d0`.
 - CI/Code Archive untuk patch terbaru menunggu hasil workflow; Production tidak diubah.
+
+
+## Koreksi catatan scoring legacy — 24 Desember 2026
+
+- Catatan sebelumnya menyatakan cabang qualification khusus pada Edge Function telah dihapus. Review RPC Production menunjukkan database sengaja tetap memberi nol poin pada attempt qualification historis.
+- Untuk menghindari respons UI yang berbeda dari ledger, guard tersebut dipulihkan pada commit `0b1959f6906ef4f89657b814f969040148284819`.
+- Ini bukan pengaktifan kembali alur qualification. Room aktif tetap hanya practice/race; attempt lama tetap historis dan tidak memperoleh reward retroaktif.
