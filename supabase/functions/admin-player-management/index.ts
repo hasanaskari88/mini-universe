@@ -6,7 +6,7 @@ const makePassword=()=>String(crypto.getRandomValues(new Uint32Array(1))[0]%1000
 const makeUniquePassword=(used:Set<string>)=>{let pin="";do{pin=makePassword()}while(used.has(pin));used.add(pin);return pin};
 const validCode=(v:unknown)=>typeof v==="string"&&/^[a-z0-9_]{3,20}$/.test(v.trim().toLowerCase());
 const validId=(v:unknown)=>typeof v==="string"&&/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(v);
-async function readAllPages<T>(queryPage:(from:number,to:number)=>Promise<{data:T[]|null;error:any}>):Promise<{data:T[]|null;error:any}>{
+async function readAllPages<T>(queryPage:(from:number,to:number)=>PromiseLike<{data:T[]|null;error:any}>):Promise<{data:T[]|null;error:any}>{
  const rows:T[]=[];
  for(let from=0;;from+=1000){const {data,error}=await queryPage(from,from+999);if(error)return{data:null,error};rows.push(...(data??[]));if(!data||data.length<1000)break;}
  return{data:rows,error:null};
