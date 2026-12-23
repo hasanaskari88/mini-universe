@@ -75,3 +75,10 @@ Migration baru `20261223040000_unify_room_grid_and_atomic_start.sql` menambahkan
 - `complete_racing_attempt` reward gating: qualification hanya placement dan tidak memberi poin tambahan; practice/race tetap melalui `player_point_events`.
 
 Tidak ada tabel qualification/results baru. `racing_attempts` tetap menjadi sumber practice, qualification, race, durasi, grid, dan hasil. Migration belum diuji atau diterapkan di Production; tinjau dan uji pada database non-production sebelum rilis.
+
+
+### Validasi concurrency dan leave — 23 Desember 2026
+- `start_racing_room` mengunci seluruh row `racing_room_players` sebelum menghitung ready count, sehingga ready/leave tidak dapat berubah di tengah start transaction.
+- `leave_racing_room` pada status starting/racing menandai attempt race aktif milik pemain yang keluar sebagai failed, mencatat elapsed dari `started_at`, dan menandai room finished bila seluruh attempt sudah terminal. Baris attempt dipertahankan untuk riwayat/standings.
+- Fungsi RPC yang dibuat/diubah dalam migration ini menggunakan `search_path = ''`, relasi schema-qualified, dan execute hanya untuk `service_role`.
+- Migration belum diuji di database non-production. Satu-satunya project yang tersedia adalah Production; development branch berbiaya US$0.01344/jam dan belum dibuat.
