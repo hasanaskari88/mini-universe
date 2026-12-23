@@ -4,6 +4,7 @@
 Menghubungkan portal Lounge ke halaman Grisan Circuit yang sama untuk menjalankan satu kali kualifikasi per pemain per room. Ini adalah tahap fondasi sesi bersama, bukan klaim bahwa balapan multiplayer sudah selesai.
 
 ## Perubahan source pada branch audit
+- `src/types/database.ts` diselaraskan dengan kolom dan relasi attempt room yang baru.
 - Migration `20261223023000_add_room_context_to_racing_attempts.sql` menambahkan `room_id`, `attempt_type`, `grid_position`, dan `elapsed_ms` ke `racing_attempts` yang sudah ada.
 - Riwayat lama tetap dipertahankan dan otomatis bertipe `practice`.
 - Unique partial index mencegah lebih dari satu attempt `qualification` atau `race` untuk pemain yang sama pada room yang sama. Attempt gagal tetap menghabiskan kesempatan kualifikasi satu kali.
