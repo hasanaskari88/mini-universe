@@ -204,3 +204,9 @@ Catatan: CI/build saja tidak membuktikan sinkronisasi browser dua akun. Jangan m
 - [ ] Keluar melalui tombol topbar dan tombol bawah; pastikan kembali ke daftar room, kemudian bergabung ke room berbeda.
 - [ ] Uji host keluar dan transfer host; tidak ada room/member tertinggal.
 - Tidak ada Production deployment sebelum browser verification.
+
+### Hasil validasi regresi kontrol Lounge — 23 Desember 2026
+- Main CI #512 SUCCESS pada commit kode d631b723820b9e3a1836edf474f1e7c2fbc0eaa4: TypeScript check dan production build.
+- Code Archive #146 SUCCESS pada commit kode yang sama.
+- Code Archive #147 SUCCESS pada commit arsip cc23ca3c75c06591412cd66b4598269c4cdb9939.
+- Browser E2E tetap belum dijalankan dari lingkungan ini; verifikasi interaktif SIAP/keluar/gabung ulang masih perlu dilakukan sebelum deployment Production.

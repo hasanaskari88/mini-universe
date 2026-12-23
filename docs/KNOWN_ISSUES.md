@@ -377,3 +377,9 @@ Isu yang benar-benar masih terbuka:
 - [ ] Main CI #512 dan Code Archive #146 harus dikonfirmasi sukses.
 - [ ] Uji browser: SIAP, batal siap, keluar, kembali ke daftar, gabung room lain, dan pergantian host.
 - Tidak ada perubahan database/RPC/RLS/Edge Function dan tidak ada deploy Production.
+
+### Hasil validasi regresi kontrol Lounge — 23 Desember 2026
+- Main CI #512 SUCCESS pada commit kode d631b723820b9e3a1836edf474f1e7c2fbc0eaa4: TypeScript check dan production build.
+- Code Archive #146 SUCCESS pada commit kode yang sama.
+- Code Archive #147 SUCCESS pada commit arsip cc23ca3c75c06591412cd66b4598269c4cdb9939.
+- Browser E2E tetap belum dijalankan dari lingkungan ini; verifikasi interaktif SIAP/keluar/gabung ulang masih perlu dilakukan sebelum deployment Production.

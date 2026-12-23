@@ -249,3 +249,9 @@ Commit UI: 87c5728f89665c646d599bc11b5c9719002d757b dan d631b723820b9e3a1836edf4
 - Tidak ada perubahan database, RPC, RLS, Edge Function, atau deployment Production.
 
 Checklist: CI/build dan Code Archive harus lulus; setelah itu uji browser klik SAYA SIAP (status roster harus berubah), klik DAFTAR ROOM/KELUAR (room browser harus tampil), lalu gabung room lain. E2E browser belum dilakukan dari lingkungan pengembangan ini.
+
+### Hasil validasi regresi kontrol Lounge — 23 Desember 2026
+- Main CI #512 SUCCESS pada commit kode d631b723820b9e3a1836edf474f1e7c2fbc0eaa4: TypeScript check dan production build.
+- Code Archive #146 SUCCESS pada commit kode yang sama.
+- Code Archive #147 SUCCESS pada commit arsip cc23ca3c75c06591412cd66b4598269c4cdb9939.
+- Browser E2E tetap belum dijalankan dari lingkungan ini; verifikasi interaktif SIAP/keluar/gabung ulang masih perlu dilakukan sebelum deployment Production.
