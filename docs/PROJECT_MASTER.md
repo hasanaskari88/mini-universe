@@ -593,3 +593,6 @@ Isi SQL keenam migration yang timestamp-nya berbeda telah dibandingkan dengan st
 ## Status pengembangan 23 Desember 2026 — Lounge dan Admin
 
 Branch audit menambahkan persiapan kapasitas room 15 pemain, tampilan roster untuk 15 anggota, informasi kesiapan, serta pengelolaan PIN massal/custom dan cetak kartu. Migration kapasitas dan Edge Function admin belum diterapkan/deploy; Production tetap tidak berubah. Balapan dari Lounge masih Grisan Circuit solo. Starting grid berdasarkan satu free qualification run dan race session bersama ditunda sampai tersedia race-session ID, countdown server, dan metrik hasil kualifikasi yang valid. Rincian: [LOBBY_AND_PIN_BATCH_2026-12-23](LOBBY_AND_PIN_BATCH_2026-12-23.md).
+
+
+Pembaruan verifikasi 23 Desember 2026: CI #374 berhasil (TypeScript + production build). Source PIN massal sudah diperkuat dan migration room 15 telah dicocokkan dengan constraint database live. Belum ada migration/Edge Function/Vercel production deploy. Audit kebutuhan race session dan kualifikasi dicatat pada [LOBBY_AND_PIN_BATCH_2026-12-23](docs/LOBBY_AND_PIN_BATCH_2026-12-23.md).
