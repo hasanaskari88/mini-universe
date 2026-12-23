@@ -38,14 +38,14 @@ Migration telah lulus pengujian instalasi bersih pada Supabase lokal sementara m
 - Satu `ThreeRacingScene` dipakai untuk solo dan room. Dalam room, AI rival disembunyikan dan kart remote dirender di scene yang sama.
 - Posisi kart dikirim melalui private Supabase Realtime Broadcast, target 4 pesan/detik/pemain; data gerak tidak ditulis ke PostgreSQL. Kart remote yang tidak mengirim pembaruan dihapus dari tampilan setelah 3 detik.
 
-## Verifikasi
+## Verifikasi implementasi awal (snapshot historis)
 - Supabase Functions CI #28 SUCCESS pada commit `3b467de8a0c129b36fae1a7de7ead23adc9bbf18`: Deno type-check untuk seluruh Edge Functions.
 - Mini Universe CI #443 SUCCESS (TypeScript check dan production build).
 - Belum ada uji browser, dua akun/perangkat, uji room 15 peserta, pengukuran Realtime, atau uji reconnect langsung.
 - Tidak ada migration Production, deploy Edge Function Production, deploy Vercel, atau perubahan `main`.
 
 ## Batas yang masih terbuka
-1. SQL migration belum diuji/dijalankan di database non-production. Pastikan RPC, constraint, JSONB question validation, dan grants benar sebelum apply.
+1. Migration sudah lulus instalasi bersih pada Supabase lokal ephemeral. Sebelum rilis, tetap review RPC, constraint, JSONB question validation, grants, dan jalur upgrade dari schema Production.
 2. Reconnect mengembalikan attempt/soal/score/BOOST tersimpan, tetapi pemulihan penuh posisi lintasan dan state visual balapan yang sedang berjalan masih perlu diuji dan disempurnakan.
 3. UI standings room dasar sudah menampilkan peringkat, jawaban benar, durasi, dan BOOST dari ledger; uji visual dan integrasi hasil ke leaderboard global masih terbuka.
 4. Perlu uji 2 akun untuk tiga mode, klik start ganda, host leave/disconnect, qualification gagal/ditinggalkan, active practice conflict, countdown, answer/fail, dan reconnect.
