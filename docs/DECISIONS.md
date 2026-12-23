@@ -294,3 +294,14 @@ Start dilakukan melalui satu RPC transaksi: validasi host/minimum 2/semua ready/
 **Alasan:** Database Production sudah memiliki trigger broadcast. Masalah yang teramati mencakup dua log Unauthorized, sementara setiap event di frontend memicu snapshot yang melakukan beberapa query. Menambah provider tidak menghilangkan kebutuhan auth/membership dan justru menambah integrasi serta kemungkinan titik gagal. Polling dapat menghasilkan query berulang saat tidak ada perubahan.
 
 **Konsekuensi dan gerbang verifikasi:** Audit sesi/token dan private-channel policy terlebih dahulu, kemudian coalescing refresh. Uji dua akun/perangkat untuk join, ready, leave, reconnect, dan ukur event/request/latency. Supabase tetap menjadi sumber kebenaran; sinkronisasi bukan bagian inti gameplay dan harus tetap ringan.
+
+
+
+## 24 Desember 2026 — keputusan pemulihan room dan kendali admin
+
+- Realtime disconnect bukan bukti membership room masih aktif; jangan membuat UI bergantung pada keberhasilan Realtime untuk dapat leave.
+- Leave harus idempotent: server mengonfirmasi left/already_left; client baru membersihkan snapshot setelah konfirmasi, dan memiliki jalur recovery ketika request gagal.
+- Logout/ganti akun harus dapat dijangkau dari room, tetapi tidak dianggap membersihkan membership server.
+- Force close room hanya boleh dilakukan oleh aksi server yang memverifikasi role admin dan mengubah room/attempt/membership secara atomik; jangan menghapus attempt atau ledger historis.
+- Penghapusan riwayat harus dibedakan dari pembersihan data operasional; default pertahankan histori poin/hasil.
+- Detail: [ROOM_RECOVERY_ADMIN_CONTROL_AUDIT_2026-12-24](ROOM_RECOVERY_ADMIN_CONTROL_AUDIT_2026-12-24.md).
