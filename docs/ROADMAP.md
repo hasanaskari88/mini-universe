@@ -328,3 +328,17 @@ Fokus berikutnya disusun ulang agar tidak menambah kompleksitas backend:
 6. Bank soal rekanan dan fitur admin lanjutan ditunda sampai alur utama game, akun, dan rekap hasil sederhana serta stabil.
 
 **Tidak menjadi prioritas:** anti-cheat kompleks untuk game hobi, penambahan Edge Function hanya untuk game HTML, database terpisah per game, sinkronisasi gerakan per frame, dan deployment berulang untuk perubahan kecil.
+
+
+## Stabilisasi Lounge/Waiting Room dengan beban minimal — 23 Desember 2026
+- [x] Verifikasi Production: trigger database sudah mengirim private `room_changed`; tidak perlu helper event duplikat pada Edge Function lobby.
+- [x] Pemeriksaan log: dua penolakan `Unauthorized` pada private topic room perlu ditelusuri.
+- [x] Pengukuran 24 jam: 11 event `room_changed` tersimpan untuk 3 topik room; ini bukan total billing message karena penerima ikut dihitung.
+- [x] Keputusan arsitektur: tetap gunakan Supabase Realtime; jangan menambah Ably/Pusher/Cloudflare Worker, polling, tabel, migration, atau Edge Function baru untuk fitur waiting room.
+- [ ] Telusuri mengapa channel subscriber ditolak oleh policy private room; pastikan session/access token tersedia sebelum subscribe dan tetap valid.
+- [ ] Coalesce event beruntun menjadi maksimal satu request snapshot aktif + satu request susulan; hindari query `getRoom` berulang.
+- [ ] Uji dua akun/perangkat untuk join, ready/unready, leave, reconnect, dan pergantian sesi.
+- [ ] Ukur event, request snapshot, latency, serta error setelah perbaikan.
+- [ ] Jangan deploy Production sampai auth dan coalescing diuji; dokumentasi-only commit tidak memicu Vercel deploy.
+
+Detail: [LOUNGE_WAITING_ROOM_SYNC_AUDIT_2026-12-23.md](LOUNGE_WAITING_ROOM_SYNC_AUDIT_2026-12-23.md).
