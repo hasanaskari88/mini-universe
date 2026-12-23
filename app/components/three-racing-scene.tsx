@@ -208,14 +208,16 @@ export default function ThreeRacingScene({
     }
 
     const obstacles: { mesh: THREE.Group; lane: number; hit: boolean; rivalHits: Set<number> }[] = [];
-    for (let i = 0; i < 9; i++) {
+    // Keep a clear approach/departure zone around each quiz gate (-82 every 250 units).
+    const obstacleStartZ = [-30, -55, -115, -140, -165, -190, -215, -240, -265];
+    for (let i = 0; i < obstacleStartZ.length; i++) {
       const group = new THREE.Group();
       const block = new THREE.Mesh(new THREE.DodecahedronGeometry(.72, 0), material(i % 2 ? "#e77b52" : "#8994a1"));
       block.position.y = .45; group.add(block);
       const glow = new THREE.Mesh(new THREE.TorusGeometry(.85, .07, 6, 16), yellow);
       glow.rotation.x = Math.PI / 2; glow.position.y = .12; group.add(glow);
       const laneIndex = (i * 2 + 1) % 3;
-      group.position.set(laneX(laneIndex), -.12, -35 - i * 25);
+      group.position.set(laneX(laneIndex), -.12, obstacleStartZ[i]);
       scene.add(group); obstacles.push({ mesh: group, lane: laneIndex, hit: false, rivalHits: new Set<number>() });
     }
 
