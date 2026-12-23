@@ -7,14 +7,14 @@ Tanggal pembaruan: 24 Desember 2026.
 ## Belum selesai
 
 - [x] Paginasi profil/kelas pada admin activity, daftar peserta/kelas, reset PIN massal, dan leaderboard sudah diseragamkan. Mini Universe CI 51462469809 dan Supabase Functions CI 51462469871 SUCCESS.
-- [ ] Assignment paket soal di panel belum digunakan runtime; Grisan Circuit masih memakai generator server yang ada dan game HTML memakai soal statis.
+- [ ] Assignment paket soal belum dapat digunakan runtime: endpoint GET /api/integrations/grisan/questions belum ditemukan pada branch main CBT rekanan. Grisan Circuit tetap memakai generator server; game HTML memakai soal statis.
 - [ ] Dua game HTML belum mengirim hasil ke profil, ledger poin, riwayat, atau leaderboard; kontrak sesi dan validasi server belum dibuat.
 - [ ] Satu rilis terkoordinasi masih diperlukan karena Production belum selaras dengan source terbaru. Jangan deploy database/function/UI secara parsial.
 - [ ] E2E dua akun/perangkat: create/join, SIAP, countdown bersama, lima soal, BOOST, finish, hasil, leaderboard, leave, dan host transfer.
 - [ ] Reconnect dan regresi visual HP/desktop belum diuji di browser.
 - [ ] Uji kapasitas 20–100 pemain belum dilakukan.
 
-Status audit pendukung: [Audit Terpadu Admin, Lounge, Hub Game, dan Hasil](UNIVERSE_SUPPORT_FLOW_AUDIT_2026-12-24.md). Paginasi sudah diperbaiki; integrasi assignment paket dan hasil HTML tetap terbuka.
+Status audit pendukung: [Audit Terpadu Admin, Lounge, Hub Game, dan Hasil](UNIVERSE_SUPPORT_FLOW_AUDIT_2026-12-24.md). Paginasi sudah diperbaiki; integrasi assignment menunggu endpoint CBT rekanan, hasil HTML menunggu kontrak sesi/validator server.
 
 ## Sudah diperbaiki di source
 
