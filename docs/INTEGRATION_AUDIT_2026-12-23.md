@@ -63,3 +63,15 @@ Audit ini diselaraskan dengan keputusan mode qualification/solo-best/random dan 
 Pemeriksaan Production read-only menunjukkan DB masih 18 migration, kapasitas 8, `racing_attempts` belum memiliki konteks room/type/grid/duration, `create_racing_room` masih menetapkan 8, dan RPC completion belum mencatat elapsed time. Trigger room broadcast dan `started_at` sudah tersedia. Jangan deploy source terbaru sebelum migration diterapkan secara terkoordinasi.
 
 Satu temuan optimasi tambahan: `cleanupExpiredRooms` berjalan pada hampir semua aksi lobby termasuk get/ready/refresh; pindahkan agar operasi tulis tidak terjadi pada pembacaan room. Rancangan final dan urutan implementasi berada di `ROOM_ARCHITECTURE_RECONCILIATION_2026-12-23.md`.
+
+
+## Implementasi terpadu setelah re-audit — 23 Desember 2026
+Catatan status sebelumnya di atas kini diperbarui oleh source branch audit:
+- Migration source `20261223040000_unify_room_grid_and_atomic_start.sql` menambahkan grid_mode, RPC mode/ready atomik, reward gating, dan start room atomik.
+- `racing-lobby` menyediakan mode grid, reset ready, roster dasar solo-best/fallback, refresh manual, dan cleanup hanya saat create.
+- `racing-game` menyediakan `start_room`/`activate_room`, attempt race pada ledger yang sama, countdown bersama, dan status finished.
+- Lounge menyediakan pilihan mode, status dasar grid, dan tombol start host.
+- Satu Three.js scene merender kart remote melalui private Realtime Broadcast terbatas; tidak ada write gerak ke PostgreSQL.
+- Supabase Functions CI #20 SUCCESS. Mini Universe CI #424 masih berjalan saat pembaruan dibuat.
+
+Belum ada uji SQL non-production, browser, dua akun, 15 peserta, atau pengukuran Realtime. Production masih pada schema lama; tidak ada migration/deploy Production/Vercel dan main tetap tidak berubah. Lihat [ROOM_MULTIPLAYER_IMPLEMENTATION_2026-12-23](ROOM_MULTIPLAYER_IMPLEMENTATION_2026-12-23.md) untuk detail dan daftar gap.
