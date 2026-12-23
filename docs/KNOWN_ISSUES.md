@@ -39,3 +39,10 @@ Status audit pendukung: [Audit Terpadu Admin, Lounge, Hub Game, dan Hasil](UNIVE
 - Migration clean reset CI #16 dan CI sebelumnya sudah sukses untuk migration yang ada pada saat itu.
 - CI batch kode sukses; Code Archive dokumentasi final run 51461499895 sukses dan arsip perubahan dokumen terakhir sedang diproses.
 - Tidak ada perubahan Production DB, Edge Function Production, Vercel Production, atau Preview deployment.
+
+
+
+- [ ] Pemulihan room: Realtime error mempertahankan snapshot lama; jalur leave mensyaratkan membership masih ada sebelum RPC. Saat membership stale/hilang atau leave request gagal, UI dapat tetap menampilkan room lama. Penyebab kejadian akun aktual belum dibuktikan.
+- [ ] Tidak ada logout/ganti akun langsung dari room; logout tidak otomatis membersihkan membership.
+- [ ] Admin activity belum menyediakan sort/filter/select/delete; riwayat yang ditampilkan hanya 40 terbaru. Belum ada konsol semua room atau force close admin.
+- [ ] Rencana batch berikutnya: leave idempotent/recovery UI, ganti akun, room console + force close aman, lalu kontrol riwayat. Detail: [ROOM_RECOVERY_ADMIN_CONTROL_AUDIT_2026-12-24](ROOM_RECOVERY_ADMIN_CONTROL_AUDIT_2026-12-24.md).
