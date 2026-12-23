@@ -64,6 +64,7 @@ as $$
 declare
   target public.racing_attempts%rowtype;
   reward_points integer := 0;
+  race_started_at timestamptz;
 begin
   select * into target
   from public.racing_attempts
@@ -82,6 +83,11 @@ begin
     reward_points := p_correct_count * 10 + floor(p_boost::numeric / 10)::integer;
   end if;
 
+  if target.attempt_type = 'race' and target.room_id is not null then
+    select started_at into race_started_at
+    from public.racing_rooms where id = target.room_id;
+  end if;
+
   update public.racing_attempts
   set correct_count = p_correct_count,
       boost = p_boost,
@@ -90,7 +96,7 @@ begin
       updated_at = p_completed_at,
       elapsed_ms = greatest(
         0,
-        floor(extract(epoch from (p_completed_at - target.created_at)) * 1000)::bigint
+        floor(extract(epoch from (p_completed_at - coalesce(race_started_at, target.created_at))) * 1000)::bigint
       )
   where id = p_attempt_id;
 
@@ -126,7 +132,9 @@ language plpgsql
 security definer
 set search_path = public, pg_temp
 as $$
-declare target public.racing_attempts%rowtype;
+declare
+  target public.racing_attempts%rowtype;
+  race_started_at timestamptz;
 begin
   select * into target
   from public.racing_attempts
@@ -135,11 +143,16 @@ begin
 
   if not found or target.status <> 'active' then return false; end if;
 
+  if target.attempt_type = 'race' and target.room_id is not null then
+    select started_at into race_started_at
+    from public.racing_rooms where id = target.room_id;
+  end if;
+
   update public.racing_attempts
   set status = 'failed',
       completed_at = p_failed_at,
       updated_at = p_failed_at,
-      elapsed_ms = greatest(0, floor(extract(epoch from (p_failed_at - target.created_at)) * 1000)::bigint)
+      elapsed_ms = greatest(0, floor(extract(epoch from (p_failed_at - coalesce(race_started_at, target.created_at))) * 1000)::bigint)
   where id = p_attempt_id;
 
   return true;
