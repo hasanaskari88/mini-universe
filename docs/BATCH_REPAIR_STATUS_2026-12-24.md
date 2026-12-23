@@ -38,7 +38,7 @@ Dokumen ini adalah **sumber status terkini** untuk batch Room/Race. Jika checkli
 - `631ef21b817b442c295a610262f80b21e81c1a21` — halaman race mengembalikan pemain selesai ke Lounge.
 - `94f3b5f54992615de88e13b74cc548a42259f6b2` — comparator hasil room disamakan dengan leaderboard global.
 
-**Validasi kode batch terbaru: LULUS.** Mini Universe CI run `51455286889` sukses (TypeScript check + production build), dan Supabase Functions CI run `51455286799` sukses (Deno check racing-lobby/racing-game/leaderboard/admin-player-management). Code Archive dijalankan ulang setelah pembaruan dokumen final; status run terakhir diperiksa terpisah. Migration CI #16 tetap sukses untuk seluruh migration source.
+**Validasi kode batch terbaru: LULUS.** Mini Universe CI run `51455286889` sukses (TypeScript check + production build), dan Supabase Functions CI run `51455286799` sukses (Deno check racing-lobby/racing-game/leaderboard/admin-player-management). Code Archive final sukses: run `51455524347` dan `51455538275` menyelesaikan generate serta upload standalone HTML archive. Migration CI #16 tetap sukses untuk seluruh migration source.
 
 ## Batas verifikasi
 
