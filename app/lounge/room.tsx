@@ -7,7 +7,7 @@ import ThreeWorldScene from "../components/three-world-scene";
 import AvatarThumbnail from "../components/avatar-thumbnail";
 
 type RoomPlayer = { display_name: string; avatar_key: string; avatar_config?: import("../components/three-world-scene").AvatarConfig };
-type LobbyPlayer = { playerId: string; displayName: string; avatarKey: string; avatarConfig?: import("../components/three-world-scene").AvatarConfig; isReady: boolean; isHost: boolean };
+type LobbyPlayer = { playerId: string; displayName: string; avatarKey: string; avatarConfig?: import("../components/three-world-scene").AvatarConfig; isReady: boolean; isHost: boolean; qualificationStatus: "not_started" | "in_progress" | "failed" | "qualified"; qualificationCorrect: number | null; qualificationBoost: number | null; qualificationElapsedMs: number | null };
 type LobbyRoom = { id: string; roomCode: string; hostPlayerId: string; grade: number; maxPlayers: number; status: string; createdAt: string; expiresAt: string; players: LobbyPlayer[] };
 type ChatMessage = { id: string; playerId: string; displayName: string; text: string; announcement: boolean };
 
@@ -123,6 +123,10 @@ export default function LoungeRoom() {
   async function toggleReady() {
     if (!room) return;
     const mine = room.players.find((member) => member.playerId === currentUserId);
+    if (!mine?.isReady && mine?.qualificationStatus !== "qualified") {
+      setRoomError("Selesaikan kualifikasi sampai finish sebelum menyatakan siap.");
+      return;
+    }
     setRoomBusy(true); setRoomError("");
     try {
       const data = await lobbyAction("ready", { roomId: room.id, isReady: !mine?.isReady });
@@ -211,10 +215,10 @@ export default function LoungeRoom() {
     {announcement ? <div className="lounge-announcement" role="status"><span>📢</span><div><b>PENGUMUMAN ROOM</b><strong>{announcement}</strong></div></div> : null}
     <section className="lounge-room">
       <ThreeWorldScene players={room.players.filter((member) => member.playerId !== currentUserId).map((member) => ({ display_name: member.displayName, avatar_key: member.avatarKey, avatar_config: member.avatarConfig }))} localAvatarKey={player?.avatar_key || "explorer-01"} localAvatarConfig={player?.avatar_config} onEnter={() => router.push(`/racing?roomId=${room.id}&grade=${room.grade}`)}/>
-      <div className="lounge-room-title"><span>WAITING LOUNGE</span><strong>Tempat berkumpul sebelum balapan</strong><small>{readyCount}/{room.players.length} pemain siap · Minimal 2 pemain untuk sesi bersama. Kualifikasi satu kali melalui portal; balapan bersama dan starting grid masih tahap berikutnya.</small></div>
+      <div className="lounge-room-title"><span>WAITING LOUNGE</span><strong>Tempat berkumpul sebelum balapan</strong><small>{readyCount}/{room.players.length} pemain siap · Minimal 2 pemain. Semua pemain harus menyelesaikan kualifikasi satu kali sebelum siap dan masuk starting grid.</small></div>
       <aside className="lounge-room-sidebar">
         <div className="lounge-sidebar-heading"><strong>PEMAIN ROOM</strong><span>{room.players.length}/{room.maxPlayers}</span></div>
-        <ul>{room.players.map((member) => <li key={member.playerId}><AvatarThumbnail config={member.avatarConfig} avatarKey={member.avatarKey} name={member.displayName}/><span><b>{member.displayName}</b><small>{member.isHost ? "HOST" : member.isReady ? "SIAP" : "MENUNGGU"}</small></span>{member.isReady ? <i>✓</i> : null}</li>)}</ul>
+        <ul>{room.players.map((member) => <li key={member.playerId}><AvatarThumbnail config={member.avatarConfig} avatarKey={member.avatarKey} name={member.displayName}/><span><b>{member.displayName}</b><small>{member.isHost ? "HOST · " : ""}{member.qualificationStatus === "qualified" ? `KUALIFIKASI ${member.qualificationCorrect ?? 0}/5` : member.qualificationStatus === "failed" ? "KUALIFIKASI GAGAL" : member.qualificationStatus === "in_progress" ? "SEDANG KUALIFIKASI" : "BELUM KUALIFIKASI"} · {member.isReady ? "SIAP" : "MENUNGGU"}</small></span>{member.isReady ? <i>✓</i> : null}</li>)}</ul>
         <div className="lounge-sidebar-code"><small>KODE ROOM</small><b>{room.roomCode}</b><button onClick={() => { void navigator.clipboard?.writeText(room.roomCode).then(() => setRoomError("Kode room berhasil disalin.")).catch(() => setRoomError("Tidak dapat menyalin otomatis.")); }}>SALIN</button></div>
         <Link href="/profile" className="lounge-edit-avatar">✦ UBAH AVATAR</Link>
       </aside>
@@ -234,7 +238,7 @@ export default function LoungeRoom() {
         <div className="lounge-control-pad" aria-label="Kontrol gerak avatar"><button onClick={() => nudge("ArrowLeft")} aria-label="Bergerak kiri">←</button><button onClick={() => nudge("ArrowUp")} aria-label="Bergerak maju">↑</button><button onClick={() => nudge("ArrowDown")} aria-label="Bergerak mundur">↓</button><button onClick={() => nudge("ArrowRight")} aria-label="Bergerak kanan">→</button></div>
         <span className="lounge-hint">GERAKKAN AVATAR · DEKATI PORTAL BIRU · TEKAN E</span>
         <div className="lounge-room-bottom-actions">
-          <button className="lounge-ready-button" disabled={roomBusy} onClick={() => void toggleReady()}>{myRoomPlayer?.isReady ? "BATAL SIAP" : "SAYA SIAP"}</button>
+          <button className="lounge-ready-button" disabled={roomBusy || (!myRoomPlayer?.isReady && myRoomPlayer?.qualificationStatus !== "qualified")} onClick={() => void toggleReady()}>{myRoomPlayer?.isReady ? "BATAL SIAP" : myRoomPlayer?.qualificationStatus === "qualified" ? "SAYA SIAP" : "KUALIFIKASI DULU"}</button>
           <button className="lounge-enter" onClick={() => router.push(`/racing?roomId=${room.id}&grade=${room.grade}`)}>KUALIFIKASI ROOM →</button>
           <button className="lounge-leave-button" disabled={roomBusy} onClick={() => void leaveRoom()}>KELUAR ROOM</button>
         </div>
