@@ -592,3 +592,14 @@ Catatan ini **menggantikan status migration yang masih tertulis pending/gagal pa
 - Code Archive untuk pembaruan dokumentasi final sedang berjalan; tidak ada deployment Production/Preview.
 
 - Code Archive run `51455524347` dan `51455538275` SUCCESS; keduanya menyelesaikan generate dan upload arsip HTML mandiri.
+
+
+
+## 24 Desember 2026 — audit pemulihan room dan kendali admin
+
+- Mengikuti laporan “Koneksi room terputus. Coba muat ulang room” dan pemain gagal keluar/ganti akun dengan akun admin.
+- Source: Realtime channel error hanya mengubah indikator/pesan dan mempertahankan snapshot. Tombol leave tersedia, tetapi UI dibersihkan hanya setelah API sukses. Edge Function memeriksa membership sebelum RPC leave; membership yang sudah hilang/stale dapat ditolak sebelum RPC. Kegagalan RPC/network juga membiarkan UI room lama.
+- Tidak dapat memastikan penyebab kasus akun secara spesifik tanpa status membership dan hasil request leave saat kejadian.
+- /lounge tidak menyediakan logout langsung. /profile dan /admin menyediakan logout, tetapi logout tidak menghapus membership akun lama.
+- Admin activity menampilkan riwayat 40 terbaru tanpa sort/filter/select/delete. Belum ada room console/force close; list lobby hanya 12 room waiting aktif.
+- Membuat audit dan rancangan batch lanjutan: `docs/ROOM_RECOVERY_ADMIN_CONTROL_AUDIT_2026-12-24.md`. Tidak ada perubahan runtime/schema/Production/deployment.
