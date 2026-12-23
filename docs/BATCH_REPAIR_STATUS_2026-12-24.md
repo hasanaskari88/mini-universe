@@ -1,0 +1,60 @@
+# Batch Repair Status — Grisan Universe
+Tanggal: 24 Desember 2026
+Branch kerja: `main`
+Ruang lingkup batch: alur inti Lounge → Room → Grisan Circuit → hasil → leaderboard.
+
+Dokumen ini adalah **sumber status terkini** untuk batch Room/Race. Jika checklist atau catatan historis di dokumen lain berbeda, ikuti tabel dan status di dokumen ini. Temuan tidak boleh dibuka ulang tanpa bukti regresi atau temuan baru yang spesifik.
+
+## Prinsip kerja batch
+
+1. Kumpulkan temuan yang saling terkait dalam satu audit alur sebelum mengubah kode.
+2. Kelompokkan akar masalah, lalu lakukan perubahan yang kompatibel dalam satu batch kode.
+3. Jalankan CI/build/migration validation untuk batch; jangan menganggap commit pertama sebagai rilis final ketika commit terkait masih berjalan.
+4. Setelah hasil validasi diketahui, perbarui seluruh arsip sekali dengan status final yang sama.
+5. E2E yang belum dapat dilakukan dicatat sebagai pending, bukan alasan menghentikan audit source.
+6. Tidak deploy Production/Preview secara parsial. Release dilakukan terkoordinasi setelah seluruh batch siap.
+
+## Temuan dan status
+
+| Area | Temuan / akar masalah | Perbaikan di source | Status |
+|---|---|---|---|
+| Alur room | Runtime masih memiliki jalur qualification/solo-best yang membuat status pemain membingungkan | Room aktif disederhanakan menjadi ready → shared start → random grid → race; data lama dipertahankan sebagai histori | Selesai di source; migration CI #15/#16 sukses |
+| Room realtime | Subscribe private channel bisa terjadi sebelum JWT pemain dipasang | Lounge dan Racing menunggu getSession + realtime.setAuth sebelum subscribe | Selesai di source; kart CI #523 sukses |
+| Refresh room | Burst event Realtime dapat memicu snapshot get berulang | Debounce 120ms, satu request aktif, satu trailing refresh, abaikan response room lama | Selesai di source |
+| Tombol lounge | Parent overlay memakai pointer-events none tanpa mengaktifkan pointer pada action bar | Action bar dan tombolnya pointer-events auto; tombol keluar tersedia di topbar dan bawah | Selesai di source; CI sebelumnya sukses |
+| Pemain finish lebih awal | Redirect Lounge → Racing tetap berjalan ketika attempt pemain sudah selesai | Pemain selesai melihat hasil sementara dan menunggu pemain lain di Lounge | Selesai di source; CI sebelumnya sukses |
+| Resume race | Reload halaman saat attempt sudah completed/failed dapat membuka layar balapan yang tidak bisa menjawab lagi | Endpoint mengembalikan attemptFinished; halaman mengarahkan pemain kembali ke Lounge | **Baru diperbaiki pada batch ini; CI menunggu** |
+| Hasil dan klasemen | Comparator room dan global tidak identik | Keduanya memakai jumlah benar → skor/BOOST → elapsed → nama pemain | **Baru diselaraskan pada batch ini; CI menunggu** |
+| Waktu balapan | Countdown dapat tercampur dalam durasi | Ranking memakai elapsed_ms yang dihitung server; fallback historis memakai created_at secara konsisten | Selesai di source |
+| Broadcast status | Start room mengirim room_changed manual sekaligus trigger DB mengirim event yang sama | Broadcast manual duplikat dihapus; trigger tetap sumber invalidasi | Selesai di source; CI #521/#44 sebelumnya sukses |
+| Expired room | Room waiting kedaluwarsa dapat tersisa sebagai keanggotaan aktif | Cleanup dijalankan pada current/create dan get mengembalikan room null untuk room kedaluwarsa | Selesai di source |
+| Attempt lama yatim | Qualification lama dengan room_id NULL dapat menghalangi room baru | Start room menutup attempt qualification aktif milik anggota; practice aktif tidak disentuh | Selesai di source; Migration CI #16 sukses |
+| Leave dan host transfer | Pemain perlu bisa keluar di semua fase; host yang keluar harus digantikan | RPC leave menutup attempt race pemain sebagai failed, menghapus membership, transfer host atau menghapus room terakhir, dan menutup room bila semua attempt selesai | Review SQL source selesai; perlu verifikasi skenario E2E |
+| Riwayat | Pembersihan room tidak boleh menghapus attempt | FK attempt.room_id ON DELETE SET NULL; riwayat tetap tersimpan | Diperiksa; tidak ada penghapusan histori |
+
+## Batch kode terbaru
+
+- `f6d0dd2c6084ff159d1076e859005c5315bb78a7` — respons aman untuk attempt race yang sudah selesai saat halaman dimuat ulang.
+- `631ef21b817b442c295a610262f80b21e81c1a21` — halaman race mengembalikan pemain selesai ke Lounge.
+- `94f3b5f54992615de88e13b74cc548a42259f6b2` — comparator hasil room disamakan dengan leaderboard global.
+
+Validasi batch terbaru masih berjalan/menunggu pada saat dokumen ini dibuat. Jangan menyebut batch terbaru lulus sebelum Mini Universe CI dan Supabase Functions CI selesai. Code Archive juga harus dijalankan ulang setelah dokumentasi final.
+
+## Batas verifikasi
+
+- CI/build memvalidasi source, bukan interaksi browser dua akun.
+- E2E dua akun/perangkat belum tersedia dan tidak diklaim lulus.
+- Belum dilakukan pengujian reconnect, visual HP/desktop, dan beban 20–100 pemain.
+- Production masih menggunakan RPC/Edge Functions versi lama. Migration dan Edge Functions source terbaru belum diterapkan ke Production.
+- Tidak ada Production DB change, Edge Function deploy, Vercel Production deploy, maupun Preview deploy pada batch ini.
+
+## Gerbang penutupan batch
+
+Batch Room/Race baru boleh dinyatakan siap rilis setelah:
+1. Mini Universe CI (TypeScript + production build) sukses untuk source batch terbaru.
+2. Supabase Functions CI sukses untuk source batch terbaru.
+3. Database Migration CI clean reset sukses untuk migration terbaru.
+4. Code Archive sukses setelah semua catatan batch diperbarui.
+5. Seluruh catatan utama merujuk dokumen ini dan tidak menyisakan checklist lama yang menyatakan pekerjaan yang sama masih terbuka.
+
+E2E tetap dicatat sebagai verifikasi lapangan tertunda. Ia akan ditanyakan kembali saat perangkat/akun tersedia, tetapi tidak menghalangi pekerjaan statis dan dokumentasi lain.
