@@ -22,7 +22,7 @@ set search_path = public, pg_temp
 as $$
 declare target_room public.racing_rooms%rowtype;
 begin
-  if p_grid_mode not in ('qualification', 'solo_best', 'random') then
+  if p_grid_mode is null or p_grid_mode not in ('qualification', 'solo_best', 'random') then
     raise exception 'invalid_grid_mode';
   end if;
 
@@ -221,6 +221,12 @@ begin
     raise exception 'room_not_waiting';
   end if;
   if target_room.host_player_id <> p_host_player_id then raise exception 'host_only'; end if;
+
+  -- Lock the complete roster so readiness/membership cannot change mid-start.
+  perform 1
+  from public.racing_room_players
+  where room_id = p_room_id
+  for update;
 
   select count(*), count(*) filter (where is_ready)
   into member_count, ready_count
