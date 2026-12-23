@@ -7,17 +7,17 @@ Diperbarui: 23 Desember 2026.
 - [ ] Validasi browser nyata di HP, termasuk portrait/landscape, safe-area, chat dropdown, dan penghentian gerak setelah jari dilepas.
 
 ## Status terbaru — 23 Desember 2026 (gameplay fairness + room exit dirilis)
-- Main `02eb52a`; Supabase Production 23/23 migration, terakhir `20261223050000`.
+- Main `6dd70d4`; Supabase Production 23/23 migration, terakhir `20261223050000`.
 - Edge Functions aktif: admin-player-management v6, leaderboard v7, racing-game v11, racing-lobby v5; JWT verification aktif.
-- Main CI #464, Database Migration CI #6, Code Archive #18 SUCCESS.
-- Vercel Production deployment `dpl_4bJA5kZqGuiRAUpC3EcGcRTAPU1S` READY pada commit `02eb52a`.
+- Main CI #468 dan Code Archive #30 SUCCESS; Vercel Production deployment `dpl_Gqx3uhtUwT2DwJrGf7kNZN9NEPtx` READY.
+- Vercel Production deployment `dpl_Gqx3uhtUwT2DwJrGf7kNZN9NEPtx` READY pada commit `6dd70d4`.
 - [x] Senggolan rival AI tidak lagi mengurangi pelindung pemain.
 - [x] Rintangan mengurangi pelindung dengan cooldown, tetapi pelindung nol tidak mengakhiri race atau menandai attempt failed.
 - [x] BOOST lima detik kini mengubah speed lebih nyata dan menampilkan api knalpot, underglow, speed streaks, serta FOV kamera.
 - [x] Tombol keluar room tersedia pada layar race aktif; leave RPC menutup attempt qualification/race yang masih aktif, menghapus membership, memindahkan host, dan menghapus room kosong.
 - [x] Lounge menampilkan aksi **KELUAR & GANTI ROOM** agar pemain dapat keluar lalu join room teman.
 - [ ] Browser E2E dua akun/perangkat untuk memastikan perilaku collision, BOOST, leave, host transfer, join room teman, dan standings.
-- [ ] Regresi visual/performa desktop dan ponsel; uji kapasitas 5/10/15 setelah dua pemain stabil.
+- [ ] Regresi visual/performa desktop dan ponsel, termasuk dropdown Lounge dan kontrol gerak sentuh; uji kapasitas 5/10/15 setelah dua pemain stabil.
 - [ ] CBT read-only belum aktif dan tetap backlog.
 
 Catatan: status di atas membedakan implementasi/CI/deployment dari uji browser. Jangan mengklaim gameplay lulus sebelum E2E nyata.

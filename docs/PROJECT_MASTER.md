@@ -1,4 +1,4 @@
-# STATUS TERKINI — 23 Desember 2026 (Lounge dropdown dan kontrol touchscreen)
+# STATUS TERKINI — 23 Desember 2026 (Lounge touchscreen dirilis ke Production)
 
 Repository: `heins14/grisan-universe`. **Branch aktif satu-satunya: `main`**. PR #3 sudah menggabungkan pekerjaan branch audit; branch audit dibekukan.
 
@@ -6,14 +6,14 @@ Repository: `heins14/grisan-universe`. **Branch aktif satu-satunya: `main`**. PR
 Grisan Universe adalah dunia permainan edukatif 3D yang game-first, bukan dashboard sekolah. Alur tetap: **Login → Lounge/Room → Grisan Circuit → lima soal dari server → BOOST/kecepatan berdasarkan jawaban → finish/hasil → leaderboard dan riwayat**. CBT sumber tetap terpisah dan read-only.
 
 ### Status source, backend, dan rilis
-- Commit rilis aplikasi: `02eb52aab1bc0d4cbe258ef6e3407b82764b879f`; commit sesudahnya hanya menyelaraskan dokumentasi/arsip.
+- Commit rilis aplikasi: `6dd70d446683551530480815718fb9f1cc6484d8` (Lounge dropdown + kontrol sentuh).
 - Supabase Production project `zkafqrtlobkelyaprncx`: **23/23 migration**, terakhir `20261223050000`.
 - Edge Functions aktif dengan JWT verification: admin-player-management v6, leaderboard v7, racing-game v11, racing-lobby v5.
 - Migration terbaru memperbaiki `leave_racing_room`: attempt qualification/race aktif ditutup sebagai failed saat pemain keluar; membership dihapus; host dipindahkan ke anggota tertua; room dihapus saat kosong.
-- Main CI #464 SUCCESS (TypeScript + production build): [run](https://github.com/heins14/grisan-universe/actions/runs/51274984401).
+- Main CI #468 SUCCESS (TypeScript + production build): [run](https://github.com/heins14/grisan-universe/actions/runs/51279122878).
 - Database Migration CI #6 SUCCESS (seluruh migration dari database kosong): [run](https://github.com/heins14/grisan-universe/actions/runs/51274984463).
-- Code Archive #20 SUCCESS sebelum batch Lounge: [run](https://github.com/heins14/grisan-universe/actions/runs/51275707380). Arsip baru untuk batch Lounge menunggu workflow setelah commit dokumentasi terakhir.
-- Vercel Production READY: deployment `dpl_4bJA5kZqGuiRAUpC3EcGcRTAPU1S`, commit `02eb52a`; alias [grisan-universe](https://grisan-universe-heins14-6684.vercel.app). Tidak ada preview deployment.
+- Code Archive #30 SUCCESS, artefak mencakup perubahan Lounge: [run dan artefak](https://github.com/heins14/grisan-universe/actions/runs/51279122853).
+- Vercel Production READY: deployment `dpl_Gqx3uhtUwT2DwJrGf7kNZN9NEPtx`, commit `6dd70d4`; alias [grisan-universe](https://grisan-universe-heins14-6684.vercel.app). Tidak ada preview deployment.
 - Git-triggered Vercel deploy tetap dinonaktifkan di `vercel.json`; perubahan docs/archive tidak membuat deployment.
 
 ### Perubahan gameplay yang dirilis
@@ -27,7 +27,7 @@ Grisan Universe adalah dunia permainan edukatif 3D yang game-first, bukan dashbo
 
 ### Validasi yang masih terbuka
 - CI, build, migration lokal, sinkronisasi Production, dan deployment sudah berhasil.
-- **Belum ada klaim lulus untuk uji browser dua pemain/perangkat.** Perlu verifikasi langsung: senggolan rival tidak mengurangi pelindung, pelindung nol tidak menghentikan race, BOOST terlihat/terasa, leave dari waiting/qualification/race, host transfer, join room teman, dan riwayat attempt.
+- **Belum ada klaim lulus untuk uji browser dua pemain/perangkat maupun uji langsung dropdown dan kontrol sentuh pada HP.** Perlu verifikasi langsung: senggolan rival tidak mengurangi pelindung, pelindung nol tidak menghentikan race, BOOST terlihat/terasa, leave dari waiting/qualification/race, host transfer, join room teman, dan riwayat attempt.
 - Uji desktop/ponsel dan kapasitas 5/10/15 pemain dilakukan setelah uji dua pemain stabil.
 - CBT read-only tetap backlog; jangan mengalihkan fokus atau mengubah database CBT.
 

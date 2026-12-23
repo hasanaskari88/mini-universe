@@ -5,7 +5,9 @@
 - Tombol gerak avatar kini mendukung sentuh tahan untuk berjalan terus, dengan pelepasan aman saat pointer diangkat/dibatalkan; keyboard desktop tetap memakai kontrol yang sama.
 - Tombol sentuh diperbesar, memakai `touch-action: none`, dan memperhitungkan safe-area layar ponsel.
 - Tidak mengubah alur room, chat server, Realtime, database, Edge Functions, atau gameplay balapan.
-- CI dan inspeksi browser ponsel masih menunggu; belum ada klaim uji runtime lulus.
+- Main CI #468 (TypeScript + production build) SUCCESS; Code Archive #30 SUCCESS.
+- Vercel Production READY pada deployment `dpl_Gqx3uhtUwT2DwJrGf7kNZN9NEPtx` dari commit `6dd70d4`.
+- Inspeksi browser ponsel masih menunggu; belum ada klaim uji runtime lulus.
 
 
 ## 23 Desember 2026 — collision fair, BOOST terlihat, dan room exit diperbaiki

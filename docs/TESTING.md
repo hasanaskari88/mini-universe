@@ -1,6 +1,12 @@
 # Strategi Pengujian
 Diperbarui: 23 Desember 2026.
 
+## Status rilis Lounge — 23 Desember 2026
+- Main CI #468 SUCCESS (TypeScript + production build): [run](https://github.com/heins14/grisan-universe/actions/runs/51279122878).
+- Code Archive #30 SUCCESS dan mencakup source Lounge: [run](https://github.com/heins14/grisan-universe/actions/runs/51279122853).
+- Vercel Production deployment `dpl_Gqx3uhtUwT2DwJrGf7kNZN9NEPtx` READY pada commit `6dd70d4`.
+- Uji browser HP untuk dropdown, sentuh tahan, pelepasan pointer, dan keyboard desktop masih pending.
+
 ## Status terbaru setelah gameplay fix — 23 Desember 2026
 - Supabase Production 23/23 migration; migration terbaru `20261223050000` memperbaiki penutupan attempt saat leave room.
 - Main CI #464 SUCCESS: [run](https://github.com/heins14/grisan-universe/actions/runs/51274984401).

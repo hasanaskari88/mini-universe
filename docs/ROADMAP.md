@@ -12,9 +12,10 @@ Bagian ini menjadi acuan aktif. Checklist dan snapshot lebih lama tetap disimpan
 - [x] Keluar room dari Lounge dan layar race; attempt aktif ditutup, host ditransfer, pemain dapat pindah room.
 - [x] Lounge: roster dan chat dalam dropdown agar scene 3D lebih lega; chat tertutup secara default.
 - [x] Lounge: tombol gerak mendukung sentuh tahan di HP, tanpa menghapus kontrol keyboard desktop.
-- [x] Main CI #464, Database Migration CI #6, Code Archive #18 SUCCESS.
-- [x] Vercel Production READY pada commit `02eb52a`.
+- [x] Main CI #468 dan Code Archive #30 SUCCESS untuk perubahan Lounge; Production deployment `dpl_Gqx3uhtUwT2DwJrGf7kNZN9NEPtx` READY.
+- [x] Vercel Production READY pada commit `6dd70d4`.
 - [ ] Browser E2E dua akun/perangkat untuk collision, BOOST, leave/host transfer/join room teman dan hasil.
+- [ ] Uji fisik HP: dropdown roster/chat, safe-area, sentuh tahan, pelepasan tombol, dan regresi keyboard desktop.
 - [ ] Regresi visual desktop/ponsel; setelah dua pemain stabil, uji 5 → 10 → 15 pemain dan ukur Realtime/latency.
 - [ ] Integrasi CBT read-only tetap backlog terpisah.
 
