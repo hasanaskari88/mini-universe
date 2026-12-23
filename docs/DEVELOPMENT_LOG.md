@@ -541,3 +541,5 @@ Catatan ini **menggantikan status migration yang masih tertulis pending/gagal pa
 - Supabase Functions CI run `51455286799` SUCCESS: racing-lobby, racing-game, leaderboard, dan admin-player-management lolos Deno check.
 - Migration CI #16 sebelumnya SUCCESS untuk clean reset seluruh migration source.
 - Code Archive untuk pembaruan dokumentasi final sedang berjalan; tidak ada deployment Production/Preview.
+
+- Code Archive run `51455524347` dan `51455538275` SUCCESS; keduanya menyelesaikan generate dan upload arsip HTML mandiri.
