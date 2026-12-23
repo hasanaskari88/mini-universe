@@ -90,6 +90,7 @@ Deno.serve(async(req:Request)=>{
   return reply({ok:credentials.length>0,message:credentials.length+" akun berhasil dibuat"+(failed.length?"; "+failed.length+" baris perlu diperiksa.":"."),credentials,failed});
  }
  if(body.action==="reset-passwords"){
+  if(body.players!==undefined&&!Array.isArray(body.players))return reply({error:"Daftar pemain untuk reset tidak valid."},400);
   const requested=Array.isArray(body.players)?body.players:null;
   if(requested&&(!requested.length||requested.length>100))return reply({error:"Pilih 1–100 pemain untuk reset massal."},400);
   const normalized=requested?.map((row)=>({
