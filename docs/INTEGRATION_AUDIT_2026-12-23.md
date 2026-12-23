@@ -38,3 +38,12 @@ Masukan kapasitas 15, grid, dan lebar lintasan harus menjadi pelengkap kode Gris
 
 ## Status rilis
 Branch audit saja. Belum ada migration atau Edge Function baru untuk session, belum ada deployment Vercel, dan Production tidak berubah.
+
+
+## Update source audit — kualifikasi room
+- Portal Lounge sekarang meneruskan `roomId` dan kelas ke `/racing`; halaman yang sama membedakan solo dan kualifikasi.
+- `racing-game` tetap satu endpoint dan menerima `roomId` opsional. Server memeriksa room menunggu, kelas, membership, serta menolak kualifikasi kedua.
+- Migration menambah konteks ke `racing_attempts` yang sama; tidak ada tabel attempt/hasil paralel. Riwayat lama tetap sebagai `practice`.
+- Implementasi ini hanya tahap kualifikasi. Belum ada status siap berbasis hasil kualifikasi, start host, countdown, grid, kart remote, atau race bersama.
+- Migration source belum diterapkan ke DB aktif; DB aktif masih membatasi room 8. Tidak ada Supabase/Vercel deployment dan browser test.
+- Arsip: [ROOM_QUALIFICATION_IMPLEMENTATION_2026-12-23.md](ROOM_QUALIFICATION_IMPLEMENTATION_2026-12-23.md).
