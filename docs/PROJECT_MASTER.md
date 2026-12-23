@@ -1,3 +1,14 @@
+## Status sinkronisasi Lounge/Waiting Room — 23 Desember 2026
+
+Audit ini menjadi bagian dari status utama Grisan Universe dan harus dibaca bersama [Roadmap](ROADMAP.md), [Keputusan Arsitektur ADR-031](DECISIONS.md), [Known Issues](KNOWN_ISSUES.md), [Testing](TESTING.md), [Development Log](DEVELOPMENT_LOG.md), dan [audit rinci](LOUNGE_WAITING_ROOM_SYNC_AUDIT_2026-12-23.md).
+
+- **Yang sudah terbukti:** trigger Production pada `racing_room_players` dan `racing_rooms` mengirim private `room_changed`; snapshot resmi tetap berasal dari `racing-lobby?action=get`. Tidak boleh menambahkan broadcast duplikat.
+- **Temuan yang masih diselidiki:** dua penolakan `Unauthorized` pada private room topic; penyebabnya belum dibuktikan. Event beruntun berpotensi memicu beberapa request snapshot `getRoom`.
+- **Pengukuran awal:** 11 event `room_changed` tersimpan pada 3 topik selama jendela 24 jam yang diperiksa. Angka ini bukan jumlah pesan billing karena jumlah penerima ikut dihitung; tidak ada bukti overload.
+- **Keputusan:** pertahankan Supabase Realtime, private policy dan snapshot server. Tidak menambah vendor, polling berkala, tabel, migration, Edge Function, atau log per frame.
+- **Pekerjaan berikutnya:** telusuri lifecycle session/token dan cleanup channel; setelah penyebab otorisasi jelas, coalesce refresh menjadi maksimal satu request aktif + satu susulan; pertahankan snapshot terakhir saat error; uji dua akun/perangkat dan ukur event/request/latency.
+- **Gerbang rilis:** belum ada perubahan kode atau deploy Production untuk pekerjaan ini. Jangan menyatakan selesai sebelum uji dua akun, reconnect, dan regresi alur room → race → hasil lulus.
+
 # STATUS TERKINI — 23 Desember 2026 (fondasi pengelola, klasemen Lounge, katalog game)
 
 ## Pengelola dan data Universe
