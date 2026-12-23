@@ -6,6 +6,11 @@ const makePassword=()=>String(crypto.getRandomValues(new Uint32Array(1))[0]%1000
 const makeUniquePassword=(used:Set<string>)=>{let pin="";do{pin=makePassword()}while(used.has(pin));used.add(pin);return pin};
 const validCode=(v:unknown)=>typeof v==="string"&&/^[a-z0-9_]{3,20}$/.test(v.trim().toLowerCase());
 const validId=(v:unknown)=>typeof v==="string"&&/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(v);
+async function readAllPages<T>(queryPage:(from:number,to:number)=>Promise<{data:T[]|null;error:any}>):Promise<{data:T[]|null;error:any}>{
+ const rows:T[]=[];
+ for(let from=0;;from+=1000){const {data,error}=await queryPage(from,from+999);if(error)return{data:null,error};rows.push(...(data??[]));if(!data||data.length<1000)break;}
+ return{data:rows,error:null};
+}
 Deno.serve(async(req:Request)=>{
  if(req.method==="OPTIONS")return new Response("ok",{headers:cors});
  if(req.method!=="POST")return reply({error:"Metode tidak diizinkan."},405);
@@ -22,11 +27,12 @@ Deno.serve(async(req:Request)=>{
  let body:Record<string,unknown>;try{body=await req.json()}catch{return reply({error:"Data permintaan tidak valid."},400)}
 
  if(body.action==="activity-summary"){
-  const [{data:profiles,error:pe},{data:classes,error:ce}]=await Promise.all([
-   admin.from("game_profiles").select("id,username,display_name,class_id,created_at").eq("role","player").order("display_name"),
-   admin.from("game_classes").select("id,name,school_name").order("school_name").order("name")
+  const [profileResult,classResult]=await Promise.all([
+   readAllPages((from,to)=>admin.from("game_profiles").select("id,username,display_name,class_id,created_at").eq("role","player").order("display_name").order("id").range(from,to)),
+   readAllPages((from,to)=>admin.from("game_classes").select("id,name,school_name").order("school_name").order("name").order("id").range(from,to))
   ]);
-  if(pe||ce)return reply({error:"Rekap aktivitas belum dapat dimuat."},500);
+  if(profileResult.error||classResult.error)return reply({error:"Rekap aktivitas belum dapat dimuat."},500);
+  const profiles=profileResult.data??[],classes=classResult.data??[];
   const attempts: {id:string;player_id:string;attempt_type:string;status:string;correct_count:number;boost:number;elapsed_ms:number|null;created_at:string;completed_at:string|null}[]=[];
   for(let from=0;;from+=1000){const {data:page,error}=await admin.from("racing_attempts").select("id,player_id,attempt_type,status,correct_count,boost,elapsed_ms,created_at,completed_at").order("created_at",{ascending:false}).order("id",{ascending:false}).range(from,from+999);if(error)return reply({error:"Riwayat permainan belum dapat dimuat."},500);attempts.push(...(page??[]));if(!page||page.length<1000)break;}
   const events:{player_id:string;points_delta:number}[]=[];
@@ -94,14 +100,14 @@ Deno.serve(async(req:Request)=>{
   return reply({ok:true,sync:syncResult,message:"Bank soal berhasil disinkronkan ke cache privat Grisan."});
  }
  if(body.action==="list"){
-  const {data:players,error}=await admin.from("game_profiles").select("id,username,display_name,avatar_key,created_at,class_id,class:game_classes(name,school_name)").eq("role","player").order("created_at",{ascending:false});
+  const {data:players,error}=await readAllPages((from,to)=>admin.from("game_profiles").select("id,username,display_name,avatar_key,created_at,class_id,class:game_classes(name,school_name)").eq("role","player").order("created_at",{ascending:false}).order("id").range(from,to));
   if(error)return reply({error:"Daftar pemain gagal dimuat. Silakan muat ulang."},500);
   const totals=new Map<string,number>();
   for(let from=0;;from+=1000){const {data:events,error:eventError}=await admin.from("player_point_events").select("player_id,points_delta").order("created_at",{ascending:true}).order("id",{ascending:true}).range(from,from+999);if(eventError)return reply({error:"Total poin pemain belum dapat dimuat."},500);for(const event of events??[])totals.set(event.player_id,(totals.get(event.player_id)??0)+event.points_delta);if(!events||events.length<1000)break;}
   return reply({players:(players??[]).map(({id,...p})=>({...p,points_total:totals.get(id)??0}))});
  }
  if(body.action==="list-classes"){
-  const {data,error}=await admin.from("game_classes").select("id,school_name,name,created_at").order("school_name").order("name");
+  const {data,error}=await readAllPages((from,to)=>admin.from("game_classes").select("id,school_name,name,created_at").order("school_name").order("name").order("id").range(from,to));
   if(error)return reply({error:"Daftar kelas belum dapat dimuat."},500);
   return reply({classes:data??[]});
  }
@@ -173,7 +179,7 @@ Deno.serve(async(req:Request)=>{
   if(normalized&&normalized.some((row)=>row.pin&&!/^\d{6,8}$/.test(row.pin)))return reply({error:"PIN khusus harus 6–8 angka."},400);
   const customPins=new Set((normalized??[]).map((row)=>row.pin).filter(Boolean));
   if(normalized&&customPins.size!==normalized.filter((row)=>row.pin).length)return reply({error:"Setiap pemain harus memiliki PIN khusus yang berbeda."},400);
-  const {data:allPlayers,error:listError}=await admin.from("game_profiles").select("id,username,display_name,class_id").eq("role","player").order("username");
+  const {data:allPlayers,error:listError}=await readAllPages((from,to)=>admin.from("game_profiles").select("id,username,display_name,class_id").eq("role","player").order("username").order("id").range(from,to));
   if(listError)return reply({error:"Daftar pemain belum dapat dimuat."},500);
   const selected=normalized?new Set(normalized.map((row)=>row.username)):null;
   const players=(allPlayers??[]).filter((player)=>!selected||selected.has(player.username));
