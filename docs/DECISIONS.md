@@ -1,3 +1,11 @@
+## 24 Desember 2026 — keputusan hasil game HTML
+
+- Dikejar Macan dan Charlie Sirkus 3D tetap permainan mandiri; skor, jawaban, koin, dan status akhir saat ini dihitung di browser.
+- Jangan menerima skor/hasil dari browser sebagai poin resmi atau menulis langsung ke ledger.
+- Integrasi hasil hanya boleh dilakukan setelah sesi server mengikat pemain, soal, dan hasil serta validator server tersedia. Prioritaskan reuse endpoint/RPC yang sudah ada; hindari tabel/layanan baru.
+- Saat kontrak aman tersedia, kirim satu ringkasan saat game selesai, bukan frame, posisi, gerakan, atau timer.
+- Referensi: [UNIVERSE_SUPPORT_FLOW_AUDIT_2026-12-24](UNIVERSE_SUPPORT_FLOW_AUDIT_2026-12-24.md).
+
 ## 24 Desember 2026 — keputusan integrasi paket soal
 
 - Endpoint read-only GET /api/integrations/grisan/questions harus tersedia dari CBT rekanan sebelum assignment paket soal di Grisan dapat diaktifkan.
