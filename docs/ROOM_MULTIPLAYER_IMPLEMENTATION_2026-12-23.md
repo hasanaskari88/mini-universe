@@ -39,7 +39,7 @@ Migration belum diterapkan ke database mana pun. SQL perlu direview dan diuji pa
 
 ## Verifikasi
 - Supabase Functions CI #20 SUCCESS pada commit `da2c631`: Deno type-check untuk seluruh Edge Functions.
-- Mini Universe CI #424 masih berjalan saat dokumen ini ditulis; hasil TypeScript check/production build harus dicatat setelah selesai.
+- Mini Universe CI #424 SUCCESS (TypeScript check dan production build).
 - Belum ada uji browser, dua akun/perangkat, uji room 15 peserta, pengukuran Realtime, atau uji reconnect langsung.
 - Tidak ada migration Production, deploy Edge Function Production, deploy Vercel, atau perubahan `main`.
 
