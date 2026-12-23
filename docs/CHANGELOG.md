@@ -171,3 +171,12 @@
 
 ## 22 Desember 2026 — status BOOST lebih jelas
 - Meter menunjukkan charge, durasi aktif, dan status terpakai. Nilai BOOST server tetap utuh untuk perhitungan reward.
+
+
+## 23 Desember 2026 — fondasi Pengelola Universe
+- Menambahkan route admin /admin/activity dengan ringkasan peserta, kelas, sesi, hasil, aktivitas tujuh hari, klasemen kelas/sekolah, dan riwayat Grisan Circuit.
+- Menambahkan action activity-summary pada Edge Function admin-player-management; JWT dan pemeriksaan role admin tetap wajib.
+- Deploy Edge Function admin-player-management v7 ACTIVE; Supabase Functions CI #34 SUCCESS.
+- Dashboard admin masuk Vercel Production deployment dpl_GCUyD9cvHThkien7sm1g9gZcnmPw READY.
+- Source berikutnya menambahkan komponen klasemen Lounge dengan lingkup Universe/sekolah/kelas dan registry game HTML; menunggu Main CI #491 sebelum Production.
+- Menambahkan dokumentasi keputusan sinkronisasi soal rekanan; belum ada endpoint integrasi atau perubahan pada repo/database CBT.
