@@ -70,8 +70,11 @@ export default function LoungeRoom() {
             setRoomError("");
           }
         } catch {
-          // Keep the last confirmed room snapshot during transient network/function errors.
-          setRoomError("Koneksi room sementara terganggu. Data terakhir tetap ditampilkan; coba segarkan kembali.");
+          // Ignore errors from a room that is no longer active.
+          if (activeRoomIdRef.current === roomId) {
+            // Keep the last confirmed room snapshot during transient network/function errors.
+            setRoomError("Koneksi room sementara terganggu. Data terakhir tetap ditampilkan; coba segarkan kembali.");
+          }
         } finally {
           state.inFlight = false;
           if (state.pending) {
