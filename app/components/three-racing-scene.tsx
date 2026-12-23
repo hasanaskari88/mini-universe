@@ -348,7 +348,7 @@ export default function ThreeRacingScene({
   }, []);
 
   return (
-    <div ref={host} className="three-scene-host three-racing-scene buto-three-scene" role="img" aria-label="Balapan kart tiga lajur dengan dua rival, rintangan, koin, dan gerbang kuis">
+    <div ref={host} className="three-scene-host three-racing-scene buto-three-scene" role="img" aria-label={roomRace ? "Balapan kart bersama pemain room, rintangan, koin, dan gerbang kuis" : "Balapan kart tiga lajur dengan dua rival, rintangan, koin, dan gerbang kuis"}>
       {!supported && <div className="three-fallback">Tampilan 3D tidak tersedia di perangkat ini.</div>}
       <div className="three-scene-caption"><span>GRISAN CIRCUIT · WORLD 01</span><b>LET'S RACE!</b><span className="three-boost-label">BOOST {boost}%</span></div>
     </div>
