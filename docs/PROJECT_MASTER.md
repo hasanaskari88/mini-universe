@@ -17,7 +17,7 @@ Repository: `heins14/grisan-universe`. Main baseline yang dijaga tetap `a883cd6b
 - Migration source belum diuji pada database non-production atau diterapkan ke Production.
 - Belum ada uji browser, dua akun/perangkat, 15 peserta, atau pengukuran Realtime.
 - Tidak ada deploy Edge Functions/Supabase/Vercel Production. `main` tetap tidak berubah.
-- Hasil akhir room/leaderboard bersama dan pemulihan penuh posisi lintasan saat reconnect masih perlu diselesaikan.
+- UI standings room dasar sudah membaca ledger; pemulihan penuh posisi lintasan saat reconnect dan pengujian browser masih perlu diselesaikan.
 
 ### Fokus berikutnya
 1. Mini Universe CI #424 SUCCESS; lanjut review SQL migration pada database non-production.
