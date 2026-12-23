@@ -1,3 +1,5 @@
+> **Status game HTML (audit 24 Desember 2026):** Dikejar Macan dan Charlie Sirkus 3D tetap standalone; hasil dihitung lokal dan belum dikirim ke server. Jangan memberi poin resmi dari angka browser sebelum ada sesi/validator server. Detail: [UNIVERSE_SUPPORT_FLOW_AUDIT_2026-12-24](UNIVERSE_SUPPORT_FLOW_AUDIT_2026-12-24.md).
+
 > **Ketergantungan integrasi bank soal:** endpoint GET /api/integrations/grisan/questions yang dipanggil Grisan belum ditemukan pada branch main CBT rekanan. Generator soal Grisan tetap fallback; assignment belum aktif di runtime. Detail dan keputusan: [UNIVERSE_SUPPORT_FLOW_AUDIT_2026-12-24](UNIVERSE_SUPPORT_FLOW_AUDIT_2026-12-24.md).
 
 > **Batch konsistensi profil/kelas 24 Desember 2026:** paginasi admin activity, daftar pemain/kelas, reset PIN massal, dan leaderboard sudah diseragamkan. Mini Universe CI 51462469809, Supabase Functions CI 51462469871, dan Code Archive 51462469892 SUCCESS. Detail: [UNIVERSE_SUPPORT_FLOW_AUDIT_2026-12-24](UNIVERSE_SUPPORT_FLOW_AUDIT_2026-12-24.md). Assignment paket soal dan hasil HTML tetap belum aktif di runtime.
@@ -27,11 +29,11 @@ Grisan Universe tetap berfokus pada dunia bermain dan belajar: **Login → Loung
 - Detail: [POINT_LEDGER_AUDIT_2026-12-24.md](POINT_LEDGER_AUDIT_2026-12-24.md).
 
 ## Batas integrasi dan rilis
-- Dua game HTML di `public/games/` masih standalone; hasil belum masuk ke profil, ledger poin, riwayat, atau leaderboard. Integrasi harus mengirim ringkasan saat game berakhir saja dan tidak mengirim frame/gerakan/timer terus-menerus. Kontrak penerimaan dan aturan poin aman belum ditetapkan.
+- Dua game HTML di `public/games/` masih standalone; source menghitung skor dan hasil lokal tanpa submit server. Tidak ada sesi/validator yang mengikat pemain, soal, dan hasil. Jangan menerima skor browser sebagai poin. Integrasi hanya dilanjutkan bila dapat memakai infrastruktur yang ada untuk sesi/validasi server; kirim satu ringkasan saat selesai, tanpa frame/gerakan/timer.
 - Production Supabase masih menggunakan RPC/Edge Functions versi lama dibanding source `main`. Rilis harus terkoordinasi; jangan menerapkan database, Edge Functions, dan UI secara parsial.
 - Belum ada perubahan Production DB, deploy Edge Function Production, Vercel Production, atau Preview pada batch ini.
 - E2E dua akun/perangkat, reconnect, visual HP/desktop, dan beban 20–100 pemain belum dilakukan. CI bukan pengganti uji browser.
-- Pekerjaan lanjutan: audit kontrak hasil game HTML dan jalur riwayat/leaderboard sebelum integrasi; tetap gunakan infrastruktur yang ada dan hindari tabel/layanan baru jika tidak diperlukan.
+- Pekerjaan lanjutan: pertahankan game HTML standalone sambil audit reuse endpoint/RPC yang sudah ada untuk sesi dan validasi server. Jangan menambah tabel/layanan atau memberi poin dari browser.
 
 ### Perlindungan histori attempt lama — 24 Desember 2026
 - Migration source menutup qualification attempt aktif milik anggota room baru walaupun room_id historisnya sudah NULL setelah cleanup expired room.
