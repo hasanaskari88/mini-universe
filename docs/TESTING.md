@@ -127,3 +127,17 @@ Tidak ada checklist browser/multi-akun/kapasitas yang boleh dinyatakan lulus han
 - [x] HTTP 200: `/games`, `/games/dikejar-macan.html`, `/games/sirkus-3d.html`, `/lounge`.
 - [x] HTML Lounge memuat tautan `/games`.
 - [ ] Uji visual dan main sampai selesai pada desktop/HP.
+
+
+## Fondasi Pengelola dan Klasemen Lounge — 23 Desember 2026
+- [x] Supabase Functions CI #34 SUCCESS untuk action activity-summary.
+- [x] Main CI #486 SUCCESS untuk route dashboard admin dan komponen rekap.
+- [x] Vercel Production READY pada commit e41bfba56d69fc5a79dd970e4959b17eaacc7bc6; admin dashboard sudah termasuk.
+- [ ] Main CI #491 untuk klasemen Lounge dan registry game.
+- [ ] Login sebagai admin dan buka /admin/activity; validasi semua angka dengan query read-only.
+- [ ] Login sebagai non-admin dan pastikan akses /admin/activity diarahkan keluar.
+- [ ] Uji scope Universe, sekolah, kelas dengan peserta yang sudah ditempatkan.
+- [ ] Uji pemain tanpa kelas/sekolah; pesan fallback harus jelas.
+- [ ] Uji refresh, empty state, mobile overflow tabel, dan room aktif.
+- [ ] Verifikasi Production setelah commit terbaru berhasil deploy.
+- Catatan: tidak ada E2E browser atau pengujian dua akun yang dinyatakan lulus pada batch ini hanya berdasarkan CI.
