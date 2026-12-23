@@ -91,3 +91,7 @@ Peringkat kualifikasi pada roster ditentukan oleh jawaban benar terbanyak, lalu 
 
 ## Keputusan room terbaru — 23 Desember 2026
 Mode starting grid dirancang fleksibel: kualifikasi khusus, hasil solo terbaik, atau undian server. Pembaruan roster memakai Realtime event-driven dan refresh manual sebagai cadangan; tidak ada polling agresif. Lihat [Keputusan Starting Grid dan Realtime Room](docs/ROOM_STARTING_GRID_AND_REALTIME_DECISIONS_2026-12-23.md).
+
+
+## Audit arsitektur room terpadu — 23 Desember 2026
+Rancangan room, tiga mode starting grid, attempt tunggal, countdown, Realtime, sinkronisasi kart, dan rilis telah disatukan dalam satu audit arsitektur. Audit read-only Production menemukan schema masih pada 18 migration, kapasitas room 8, dan belum memiliki konteks attempt room. Jangan deploy source audit sebelum migration dan Edge Function dirilis terkoordinasi. Lihat [ROOM_ARCHITECTURE_RECONCILIATION_2026-12-23.md](docs/ROOM_ARCHITECTURE_RECONCILIATION_2026-12-23.md).
