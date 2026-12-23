@@ -1,3 +1,7 @@
+## Status audit alur Room/Gameplay — 23 Desember 2026
+
+**Audit full belum selesai.** Audit terarah menemukan sumber status `KUALIFIKASI GAGAL · MENUNGGU`: room waiting lama yang sudah kedaluwarsa masih dikembalikan oleh aksi `current`, sementara status kualifikasi historis masih dibaca Edge Function dan ditampilkan UI. Detail bukti Production (SELECT-only), dependensi source, model alur tunggal, dan gerbang verifikasi tercatat di [Audit Akar Masalah Room/Gameplay](ROOM_FLOW_ROOT_CAUSE_AUDIT_2026-12-23.md). Jangan menyebut gameplay stabil sebelum kontrak room disederhanakan secara kolektif dan browser E2E dua akun lulus.
+
 ## Status sinkronisasi Lounge/Waiting Room — 23 Desember 2026
 
 Audit ini menjadi bagian dari status utama Grisan Universe dan harus dibaca bersama [Roadmap](ROADMAP.md), [Keputusan Arsitektur ADR-031](DECISIONS.md), [Known Issues](KNOWN_ISSUES.md), [Testing](TESTING.md), [Development Log](DEVELOPMENT_LOG.md), dan [audit rinci](LOUNGE_WAITING_ROOM_SYNC_AUDIT_2026-12-23.md).

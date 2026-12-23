@@ -364,3 +364,14 @@ Peringkat kualifikasi juga diturunkan dari hasil tersimpan dengan urutan benar t
 - Code Archive #146 SUCCESS pada commit kode yang sama.
 - Code Archive #147 SUCCESS pada commit arsip cc23ca3c75c06591412cd66b4598269c4cdb9939.
 - Browser E2E tetap belum dijalankan dari lingkungan ini; verifikasi interaktif SIAP/keluar/gabung ulang masih perlu dilakukan sebelum deployment Production.
+
+
+## 23 Desember 2026 — Audit akar masalah status qualification pada room
+
+- Pengguna melaporkan label `KUALIFIKASI GAGAL · MENUNGGU` masih muncul setelah alur disederhanakan.
+- Audit source menemukan qualification masih dipakai pada kontrak `racing-lobby`, UI Lounge, halaman Racing, dan RPC `start_racing_room`.
+- Pemeriksaan SELECT-only Production menemukan room waiting yang telah expired; migration penyederhanaan hanya mengubah waiting room yang belum expired. `action=current` tidak menjalankan cleanup, sehingga room dan membership lama masih dipulihkan.
+- Diagnosis: status UI adalah refleksi data qualification lama yang tersisa, bukan sekadar masalah CSS/label.
+- Tidak ada kode aplikasi, Edge Function, SQL, atau Production yang diubah pada tahap audit ini. Audit full belum selesai; browser E2E dan audit regresi fitur lain masih pending.
+- Kontrak target: waiting → starting → racing → finished; kesiapan hanya `is_ready`; starting grid acak; satu attempt race; qualification hanya histori.
+- Detail: [ROOM_FLOW_ROOT_CAUSE_AUDIT_2026-12-23](ROOM_FLOW_ROOT_CAUSE_AUDIT_2026-12-23.md).

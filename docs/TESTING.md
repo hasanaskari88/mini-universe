@@ -1,3 +1,15 @@
+## Audit ulang room/gameplay — 23 Desember 2026
+
+- [x] Source menunjukkan dependensi qualification masih ada di lobby response, ready guard, UI room, halaman Racing, dan RPC start.
+- [x] Production read-only menunjukkan satu room waiting lama telah expired tetapi masih dikembalikan oleh `action=current`; histori attempt qualification failed/completed masih dipakai untuk label pemain.
+- [ ] Verifikasi cleanup room expired menghapus membership melalui FK cascade dan current mengarahkan pemain kembali ke browser room.
+- [ ] Verifikasi ready/unready tidak membaca histori qualification.
+- [ ] Verifikasi start room acak hanya dengan minimal dua pemain dan semua siap; satu countdown dan satu race attempt per anggota.
+- [ ] Verifikasi lima soal, BOOST, finish, hasil, leaderboard, leave, host transfer, reconnect.
+- [ ] Jalankan migration CI, Deno check, TypeScript/build, Code Archive, lalu browser E2E dua akun. CI/build tidak menggantikan browser E2E.
+
+Audit full seluruh Universe belum selesai. Lihat [audit akar masalah Room/Gameplay](ROOM_FLOW_ROOT_CAUSE_AUDIT_2026-12-23.md).
+
 # Strategi Pengujian
 Diperbarui: 23 Desember 2026.
 

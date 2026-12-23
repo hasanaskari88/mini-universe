@@ -1,3 +1,15 @@
+## Prioritas stabilisasi berikutnya — 23 Desember 2026
+
+**Fokus: satukan alur Room → Ready → Start → Race → Finish/Leave sebelum menambah fitur.**
+
+1. Hapus seluruh dependensi runtime kualifikasi secara kolektif; pertahankan attempt lama hanya sebagai histori.
+2. Perbaiki pemulihan room kedaluwarsa pada aksi current/get supaya pengguna tidak terjebak di room lama.
+3. Jadikan status room, kesiapan anggota, RPC start/leave, dan attempt race sebagai satu kontrak sumber kebenaran.
+4. Jalankan CI + migration + Deno check + Code Archive dan browser E2E dua akun.
+5. Setelah alur inti lulus, lanjutkan audit regresi fitur Universe lain. Jangan menambah fitur baru atau deploy Production sebelum gerbang ini lulus.
+
+Rincian bukti dan matriks: [ROOM_FLOW_ROOT_CAUSE_AUDIT_2026-12-23](ROOM_FLOW_ROOT_CAUSE_AUDIT_2026-12-23.md).
+
 # Roadmap Grisan Universe
 
 ## Hub Game — 23 Desember 2026

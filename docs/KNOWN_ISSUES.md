@@ -1,3 +1,14 @@
+## Temuan audit akar masalah Room/Gameplay — 23 Desember 2026
+
+- [x] Penyebab gejala `KUALIFIKASI GAGAL · MENUNGGU` teridentifikasi: room lama waiting sudah kedaluwarsa masih dipulihkan lewat aksi `current`; histori attempt qualification dipetakan menjadi status pemain oleh `racing-lobby` dan UI masih menampilkannya.
+- [x] Pemeriksaan Production dilakukan SELECT-only: room yang diperiksa sudah kedaluwarsa sebelum migration penyederhanaan, sehingga tidak termasuk kondisi `expires_at > now()` pada migration.
+- [ ] Hapus dependensi runtime qualification secara kolektif dari lobby response, UI, racing-game, dan RPC start. Pertahankan histori attempt lama.
+- [ ] Bersihkan room waiting kedaluwarsa pada jalur `current`/pembacaan room menggunakan cleanup dan FK cascade yang sudah ada.
+- [ ] Uji dua akun sampai finish, leave/host transfer, reconnect, dan room expired. Belum ada browser E2E.
+- [ ] Audit full semua fitur Universe, visual/performa perangkat, kapasitas, admin, leaderboard, game HTML, dan CBT read-only belum selesai.
+
+Detail bukti dan urutan kerja: [ROOM_FLOW_ROOT_CAUSE_AUDIT_2026-12-23](ROOM_FLOW_ROOT_CAUSE_AUDIT_2026-12-23.md).
+
 # Masalah dan Pekerjaan Terbuka
 Diperbarui: 23 Desember 2026.
 
