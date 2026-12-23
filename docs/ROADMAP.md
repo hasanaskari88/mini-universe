@@ -172,3 +172,13 @@ Detail: [Batch Lounge dan PIN 23 Desember 2026](LOBBY_AND_PIN_BATCH_2026-12-23.m
 - [ ] Implementasikan host start, countdown bersama, grid 5×3, 14 kart remote, serta hasil race pada attempt yang sama.
 - [ ] Terapkan migration, deploy Edge Function/Vercel secara terkoordinasi, lalu uji dua akun dan 15 akun.
 - Detail: [ROOM_QUALIFICATION_IMPLEMENTATION_2026-12-23.md](ROOM_QUALIFICATION_IMPLEMENTATION_2026-12-23.md). Belum ada perubahan Production.
+
+
+## Room qualification follow-up
+- [x] Roster menampilkan hasil/status kualifikasi dan waktu tempuh.
+- [x] Syarat siap diperiksa di UI dan server setelah kualifikasi selesai.
+- [x] Broadcast pembaruan roster tanpa polling agresif.
+- [ ] Susun grid 5×3 berdasarkan benar terbanyak, waktu tercepat, lalu posisi stabil.
+- [ ] Host start, countdown bersama, dan satu official race attempt per pemain pada sesi room.
+- [ ] Render seluruh 15 kart dan validasi 2 akun lalu 15 akun.
+- Arsip: [ROOM_QUALIFICATION_IMPLEMENTATION_2026-12-23.md](ROOM_QUALIFICATION_IMPLEMENTATION_2026-12-23.md).
