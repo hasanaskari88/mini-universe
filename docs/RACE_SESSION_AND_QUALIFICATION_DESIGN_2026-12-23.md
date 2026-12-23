@@ -1,42 +1,46 @@
-# Desain Sesi Balapan Room dan Kualifikasi — 23 Desember 2026
+# Desain Sesi Balapan Room dan Kualifikasi — Revisi Integrasi 23 Desember 2026
 
-## Tujuan
-Memungkinkan 2–15 pemain dari satu Lounge mengikuti kualifikasi gratis, memperoleh posisi starting grid dari hasil kualifikasi, lalu menjalani satu sesi Grisan Circuit bersama. Alur utama tetap Login → Lounge → Kualifikasi/Grisan Circuit → lima soal → BOOST → finish/hasil → leaderboard.
+## Prinsip integrasi
+Rancangan ini melengkapi game yang sudah ada. Tidak membuat racing engine kedua, tabel skor paralel, atau sistem attempt yang terpisah. Solo practice tetap berjalan dengan alur, soal, BOOST, lima gate, dan penyelesaian yang sekarang.
 
-## Pilihan arsitektur paling ringan
-Gunakan satu room sebagai satu event balapan. Jangan membuat server game terpisah dan jangan menulis posisi kart ke database setiap frame.
+## Sumber data tunggal
+Gunakan tabel yang sudah ada:
+- `racing_rooms`: lifecycle room (`waiting/starting/racing/finished/cancelled`) dan `started_at` sebagai waktu countdown bersama.
+- `racing_room_players`: membership dan status siap.
+- `racing_attempts`: satu-satunya sumber attempt, jawaban, skor, BOOST, status, dan hasil race. Tambahkan konteks opsional ke baris yang sama: `room_id` nullable, `attempt_type` (`practice/qualification/race`), `grid_position` nullable, dan `elapsed_ms` nullable.
+- `game_profiles`: identitas pemain stabil; nama tampilan bukan primary identity.
 
-- `racing_rooms` sudah memiliki status `waiting/starting/racing/finished/cancelled` dan kolom `started_at`; gunakan lifecycle ini sebagai sumber waktu sesi.
-- Tambahkan identitas room dan jenis attempt pada `racing_attempts`: `room_id`, `attempt_type` (`practice/qualification/race`), `grid_position`, dan `elapsed_ms`.
-- Tambahkan tabel `racing_room_qualifications` dengan unique `(room_id, player_id)`. Satu pemain hanya memperoleh satu kualifikasi gratis dalam satu room. Catat attempt, skor, jawaban benar, BOOST, durasi server, dan waktu selesai.
-- Tambahkan tabel `racing_room_results` dengan unique `(room_id, player_id)` untuk hasil race final dan waktu finish dari server.
-- Solo practice yang sudah berjalan tetap memakai endpoint dan alur sekarang; perubahan hanya aktif jika request terikat ke room.
+Jangan membuat `racing_room_qualifications` atau `racing_room_results` sebagai tabel baru. Hasil kualifikasi dan race diturunkan dari `racing_attempts` yang sudah ada. Leaderboard dan riwayat tetap membaca sumber data yang sama.
 
-## Urutan permainan
-1. Pemain bergabung ke room berkapasitas maksimum 15.
-2. Setiap pemain menjalani satu kualifikasi gratis. Server menolak kualifikasi kedua untuk pemain yang sama di room itu.
-3. Starting grid disusun server dari hasil kualifikasi: skor tertinggi lebih depan; jika sama, jumlah jawaban benar lebih tinggi; berikutnya durasi lebih singkat; terakhir player ID sebagai tie-break stabil.
-4. Host hanya dapat memulai jika minimal dua anggota ada di room dan seluruh anggota yang ikut sudah siap serta memiliki hasil kualifikasi. Tidak ada peserta yang diam-diam tertinggal dari sesi.
-5. Server mengubah room ke `starting` dan menetapkan `started_at` beberapa detik ke depan. Semua klien memakai timestamp yang sama untuk countdown.
-6. Setelah countdown, peserta menjalankan lima soal yang sama tingkat kesulitannya; setiap attempt terikat ke room dan posisi grid. Server memvalidasi jawaban, BOOST, dan finish.
-7. Server menyimpan hasil akhir dan memperbarui room menjadi `finished` setelah peserta race menyelesaikan sesi atau aturan batas waktu berakhir.
+## Batasan untuk mencegah bentrok
+1. Attempt lama tanpa `room_id` diperlakukan sebagai `practice`; histori yang ada tidak diubah.
+2. Solo practice tetap memakai action `start/answer/fail` yang sekarang. Parameter room hanya opsional dan divalidasi di server.
+3. Kualifikasi dan race memakai fungsi/aturan soal, timer jawaban, BOOST, serta penyelesaian attempt yang sama. Jangan menduplikasi rumus skor atau membuat endpoint answer kedua.
+4. Unique partial index pada `(room_id, player_id, attempt_type)` hanya untuk attempt room agar satu kualifikasi dan satu race per pemain per room. Pertahankan unique active attempt per player yang sudah ada.
+5. Validasi membership, host, room status, dan urutan ronde dilakukan di server. Client tidak boleh menentukan skor, durasi resmi, grid position, atau hasil final.
+6. Gunakan `racing_rooms.started_at` untuk countdown; jangan menambah timer room kedua.
+7. Tidak ada penulisan koordinat kart per frame ke database. Data room dikirim hanya setelah event soal/checkpoint tervalidasi. Hindari loop polling rapat.
 
-## Sinkronisasi ringan, bukan frame-by-frame
-- Posisi kart lokal dihitung oleh browser seperti sekarang.
-- Server mengirim Broadcast hanya setelah jawaban/checkpoint tervalidasi: player ID, round/progress, BOOST, dan status finish. Jangan kirim jawaban benar atau data rahasia soal.
-- Klien menginterpolasi posisi avatar/kart lain di antara checkpoint. Tidak ada penulisan koordinat per frame ke database.
-- Database menulis attempt ketika dimulai, setiap jawaban (maksimal lima), dan hasil akhir. Ini menjaga beban tetap kecil dan hasil tetap server-authoritative.
-- Jika Broadcast terputus, klien memuat ulang snapshot room/results melalui Edge Function; jangan mengandalkan pesan realtime sebagai satu-satunya sumber kebenaran.
+## Alur lengkap yang menyatu
+1. Login → Lounge/room (maksimum 15 anggota).
+2. Setiap anggota menjalani satu attempt kualifikasi gratis melalui scene Grisan Circuit yang sama.
+3. Server mengurutkan attempt kualifikasi dari poin, jumlah benar, durasi server, lalu ID pemain sebagai tie-break stabil.
+4. Host dapat memulai bila minimal dua anggota siap dan sudah memenuhi syarat kualifikasi. Server menetapkan posisi grid serta `started_at`.
+5. Semua peserta memakai countdown server yang sama.
+6. Setiap peserta menjalani lima gate/soal pada engine yang sama. BOOST dan jawaban tetap diproses oleh `racing-game`.
+7. Hasil akhir tersimpan sebagai attempt bertipe `race` di `racing_attempts`; leaderboard/riwayat mengambilnya dari sana.
 
-## Aturan hasil dan ketahanan
-- Skor kualifikasi memakai rumus poin game yang sudah berlaku (`correct_count * 10 + floor(boost / 10)`); durasi server menjadi tie-break, bukan angka yang dikirim browser.
-- Satu unique qualification per pemain/room menjadi pengaman dari refresh atau klik berulang.
-- Satu unique race attempt dan satu unique result per pemain/room mencegah hasil ganda.
-- Semua perubahan status, penentuan peserta, start timestamp, dan final result dijalankan melalui Edge Function/RPC dengan validasi host, membership, status, dan waktu server.
-- Keluar room setelah status `starting` atau `racing` tidak boleh menghapus hasil; tetapkan status disconnect/timeout dan lanjutkan sesi peserta lain.
+## Rancangan grid dan scene
+- Kapasitas 15 adalah kapasitas room/lobby, bukan bukti bahwa 15 kart sudah tampil di lintasan.
+- Geometri jalan yang diperlebar dan tiga lane adalah perubahan visual yang sudah masuk source audit.
+- Grid 5 baris × 3 kolom adalah rancangan awal. Koordinat, jarak antarbaris, kamera, dan visual 15 kart harus diuji sebelum dianggap final.
+- Scene saat ini masih menampilkan kart lokal dan dua rival AI; belum menampilkan 14 pemain room. Jangan menambahkan 15 kart sampai data session/grid tersedia.
 
-## Batas implementasi
-Belum dibuat atau diterapkan. Ini adalah desain sebelum perubahan database dan Edge Functions. Implementasi harus dilakukan sebagai satu batch: migration, RPC/Edge Function, UI kualifikasi + countdown + grid + hasil room, lalu CI dan uji dua akun/15 akun. Jangan menampilkan tombol mulai bersama sebelum seluruh alur ini tersedia.
+## Sinkronisasi gerak hemat
+Broadcast hanya untuk perubahan progres yang sudah tervalidasi (misalnya ronde selesai, BOOST, finish). Interpolasi visual terjadi di klien. Broadcast bukan sumber skor. Jika pesan hilang, server snapshot dari room dan attempts adalah sumber kebenaran.
 
-## Mengapa ini dipilih
-Lebih sederhana dan hemat dibanding sinkronisasi posisi kart setiap frame atau server game khusus. Tetap mempertahankan tujuan balapan bersama, starting grid berdasarkan kualifikasi, lima soal, BOOST, dan hasil yang dapat dipercaya. Gerakan kart lain diperhalus dari checkpoint tervalidasi, bukan disimpan terus-menerus.
+## Implementasi sebagai satu batch
+Migration + RPC/Edge Function + UI room/kualifikasi/countdown/grid/hasil + scene remote karts harus dikembangkan sebagai satu rangkaian terintegrasi. CI TypeScript dan Deno wajib lulus. Setelah itu lakukan uji dua akun terlebih dahulu, baru uji kapasitas 15 akun. Jangan tampilkan tombol start bersama sebelum seluruh alur siap.
+
+## Belum dilakukan
+Belum ada migration room-session yang diterapkan, multiplayer race session, grid 15 kart, countdown bersama, Broadcast progres, uji browser, atau uji dua/15 akun. Migration kapasitas 15 dan PIN massal juga masih menunggu rilis terkoordinasi; tidak ada perubahan Production dari batch ini.
