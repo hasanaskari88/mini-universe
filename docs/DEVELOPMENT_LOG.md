@@ -1,5 +1,15 @@
 # Log Pengembangan — 22 Desember 2026
 
+## 23 Desember 2026 — integrasi penuh ke main
+- Pull Request [#3](https://github.com/heins14/grisan-universe/pull/3) berhasil digabungkan ke `main`.
+- Merge commit: `426e57d380097ebec8f82a88cb04b343ab9f74c1`; source yang digabung: `90f73a4a374da62db888a2ecd0eb334f5e377d3c`.
+- Seluruh 375 commit tertahan dari `audit/comprehensive-2026-12-22` kini menjadi bagian dari riwayat `main`; setelah merge, branch audit tertinggal satu merge commit dan tidak memiliki perubahan unik yang belum masuk.
+- Cakupan: UI/avatar/racing/lobby, room qualification dan starting grid, admin PIN massal, migrasi Supabase, Edge Functions, CI, serta dokumentasi.
+- Pengembangan selanjutnya wajib berangkat dari `main`; branch audit tidak dipakai lagi untuk pekerjaan baru.
+- Merge kode tidak sama dengan rilis Production. Skema Supabase dan Edge Functions Production masih perlu diselaraskan secara terkoordinasi sebelum aplikasi live dianggap selesai.
+- Uji browser, dua akun/perangkat, dan 15 pemain belum dinyatakan lulus.
+
+
 ## Penyelesaian temuan audit kode
 - Leaderboard racing disamakan menjadi lima soal.
 - RPC complete_racing_attempt mengunci attempt, memvalidasi status/pemilik/ronde, memperbarui attempt dan menulis reward dalam satu transaksi.
