@@ -165,12 +165,14 @@ Tidak ada checklist browser/multi-akun/kapasitas yang boleh dinyatakan lulus han
 - [x] Baseline log: dua penolakan `Unauthorized` pada private topic; penyebab belum diketahui.
 - [x] Baseline volume 24 jam: 11 event tersimpan pada 3 room topic; bukan hitungan billing messages.
 - [ ] Telusuri lifecycle auth/session dan token sebelum subscribe; uji expiry/refresh token, urutan join-subscribe, pergantian room, dan cleanup channel lama.
-- [ ] Implementasikan coalescing setelah penyebab auth dipahami: paling banyak satu request snapshot aktif dan satu susulan jika event baru masuk saat fetch berlangsung.
+- [x] Implementasi coalescing frontend: debounce 120 ms, satu request aktif dan satu refresh susulan; timer dibersihkan saat room berubah/unmount.
+- [x] Respons/error dari room lama tidak boleh mengganti snapshot atau pesan error room aktif.
 - [ ] Pastikan snapshot terakhir tetap terlihat saat refresh gagal dan tombol refresh manual tetap berfungsi.
 - [ ] Dua akun: join, ready/unready, perubahan mode, leave/host transfer; semua layar harus menampilkan roster/status yang sama.
 - [ ] Reconnect dan pergantian sesi: tidak ada channel ganda, membership ganda, atau request refresh bertumpuk.
 - [ ] Ukur event, jumlah `get`, latency, error channel dan penggunaan Realtime setelah patch.
 - [ ] Regresi Grisan Circuit, hasil, reward ledger dan leaderboard.
-- [ ] Baru setelah semua langkah lulus, tandai Roadmap/Known Issues selesai dan pertimbangkan deploy Production.
+- [ ] Pastikan Main CI/TypeScript + production build lulus pada commit kode terakhir `106436a` (CI #507 tercatat berjalan pada commit coalescing awal).
+- [ ] Baru setelah seluruh uji browser dua akun, reconnect, dan pengukuran lulus, tandai Roadmap/Known Issues selesai dan pertimbangkan deploy Production.
 
 Catatan: CI/build saja tidak membuktikan sinkronisasi browser dua akun. Jangan mengaktifkan polling, channel public, broadcast duplikat, atau provider baru sebagai jalan pintas.
