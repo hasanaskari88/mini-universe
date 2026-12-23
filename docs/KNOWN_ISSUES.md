@@ -249,7 +249,7 @@ Detail bukti dan urutan batch: [PRODUCT_AUDIT_2026-12-22](PRODUCT_AUDIT_2026-12-
 - [x] Kart remote lewat private Realtime Broadcast; gerak tidak menulis ke PostgreSQL.
 - [x] Refresh manual room; cleanup expired tidak lagi berjalan pada setiap pembacaan/ready.
 - [ ] Migration source belum diuji atau diterapkan di non-production/Production.
-- [ ] Mini Universe CI #424 masih berjalan saat pembaruan ini dibuat.
+- [ ] Mini Universe CI #424 SUCCESS (TypeScript check dan production build).
 - [ ] Reconnect memulihkan attempt dan soal, tetapi posisi lintasan/state visual perlu uji dan penyempurnaan.
 - [ ] Hasil akhir room/leaderboard bersama belum ditampilkan tuntas.
 - [ ] Uji dua akun/perangkat, host disconnect/leave, mode fallback, dan klik start ganda belum dilakukan.
