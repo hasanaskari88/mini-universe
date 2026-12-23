@@ -4,7 +4,7 @@ Alur aktif Grisan Universe: **Login → Lounge/Room → semua pemain SIAP → ho
 
 - Implementasi penyatuan room/gameplay telah masuk `main`; kualifikasi tidak lagi menjadi gerbang atau status runtime.
 - Attempt qualification lama tetap menjadi histori. Tidak dihapus.
-- Sisa cabang scoring qualification di Edge Function aktif source dihapus pada commit `1dca88b642ac0b3aab416f3e5556f9563ea29469`; formula poin sekarang satu.
+- Edge Function source mempertahankan guard reward nol untuk attempt qualification historis agar konsisten dengan RPC database; practice/race aktif tetap memakai formula poin normal. Guard ini bukan gerbang room baru.
 - Code Archive #155 SUCCESS untuk versi sebelum patch scoring. Arsip berikutnya dan CI patch scoring harus dikonfirmasi.
 - Migration CI #15, Mini Universe CI #513, dan Supabase Functions CI #38 sebelumnya SUCCESS untuk commit penyatuan alur room.
 - Pengujian browser dua akun/perangkat, HP, reconnect dan kapasitas belum dilakukan karena perangkat belum tersedia. Status ini dicatat sebagai menunggu verifikasi, bukan blocker untuk audit statis dan pembaruan arsip.
