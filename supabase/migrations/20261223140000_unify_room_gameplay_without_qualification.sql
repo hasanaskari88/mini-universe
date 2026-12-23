@@ -74,11 +74,16 @@ begin
   if member_count > target_room.max_players then raise exception 'room_capacity_exceeded'; end if;
   if ready_count <> member_count then raise exception 'all_players_must_be_ready'; end if;
 
-  -- Close legacy active qualification attempts; they remain history, not a room gate.
+  -- Close legacy active qualification attempts for current members, including
+  -- attempts detached when an expired room was cleaned up. Keep history, not a room gate.
   update public.racing_attempts
   set status = 'failed', completed_at = now(), updated_at = now(),
       elapsed_ms = greatest(0, floor(extract(epoch from (now() - created_at)) * 1000)::bigint)
-  where room_id = p_room_id and attempt_type = 'qualification' and status = 'active';
+  where player_id in (
+    select player_id from public.racing_room_players where room_id = p_room_id
+  )
+    and attempt_type = 'qualification'
+    and status = 'active';
 
   select count(*) into active_count
   from public.racing_attempts a
