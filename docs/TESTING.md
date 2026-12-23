@@ -176,3 +176,28 @@ Diperbarui: 22 Desember 2026.
 - [x] GitHub Actions #363 pada commit 86c5b0947b80ab925fde64b6d53980c997a1f6b3: npm install, TypeScript check, production build SUCCESS.
 - [x] Vercel branch audit tetap 0 deployment setelah perubahan UI/scene.
 - [ ] Browser E2E dan inspeksi visual belum dilakukan.
+
+
+## Checklist room race terpadu — 23 Desember 2026
+
+### Uji dua akun/perangkat sebelum uji kapasitas
+- [ ] Create room dengan mode qualification; join akun kedua; pastikan mode dan roster sama.
+- [ ] Qualification: satu attempt per pemain, hasil benar/durasi muncul, gagal/selesai tersiar tanpa polling.
+- [ ] Ready ditolak sebelum qualification selesai; host ganti mode ke solo-best/random dan semua ready direset.
+- [ ] Solo-best: hasil practice sesuai kelas menentukan grid; akun tanpa hasil diberi fallback acak yang tersimpan.
+- [ ] Random: grid ditetapkan satu kali dan tidak berubah saat refresh/reconnect.
+- [ ] Minimal 2 pemain dan semua anggota siap; start ditolak jika ada anggota belum siap.
+- [ ] Klik start ganda/retry menghasilkan satu sesi dan satu race attempt per pemain.
+- [ ] Semua pemain melihat countdown timestamp yang sama dan kart remote bergerak melalui Broadcast.
+- [ ] Jawaban, BOOST, fail, reward, dan hasil tetap konsisten di server; qualification tidak memberi reward.
+- [ ] Active practice tidak ditutup otomatis dan memblokir start sampai selesai.
+- [ ] Uji reconnect saat waiting, countdown, dan balapan; catat posisi lintasan yang belum pulih penuh.
+- [ ] Semua attempt terminal membuat room finished dan standings room tampil.
+- [ ] Host leave/disconnect dan pemain leave selama race ditangani tanpa room/session menggantung.
+
+### Uji 15 peserta
+- [ ] Uji bertahap 2 → 5 → 10 → 15 akun/perangkat.
+- [ ] Ukur pesan Broadcast, latency, kart stale, reconnect, penggunaan Realtime dan PostgreSQL.
+- [ ] Pastikan tidak ada polling cepat atau write gerak ke database.
+
+Belum satu pun checklist di atas dinyatakan lulus hanya berdasarkan CI; browser/multi-akun harus diuji terpisah.
