@@ -122,3 +122,7 @@ Room lifecycle tetap di `racing_rooms` dan membership di `racing_room_players`. 
 Satu `ThreeRacingScene` menangani solo dan room. Dalam room, rival AI disembunyikan dan kart anggota lain dirender dari private Realtime Broadcast. Broadcast sekitar 4 Hz/pemain hanya untuk gerak visual; jawaban, BOOST, durasi, hasil, reward, dan status room tetap divalidasi server. Tidak ada posisi per-frame ke PostgreSQL dan tidak ada polling DB untuk gerak/countdown.
 
 Transport belum dinilai pada beban 15 peserta. Pertahankan Supabase Realtime sampai hasil uji menunjukkan perlu alternatif khusus.
+
+
+### Lounge snapshot refresh — implementasi frontend 23 Desember 2026
+Invalidasi private `room_changed` kini melewati debounce 120 ms. Frontend menjaga satu snapshot request aktif dan satu trailing refresh jika ada invalidasi saat request berjalan. Snapshot terakhir dipertahankan pada error; response/error dari room yang sudah tidak aktif diabaikan. Timer dibersihkan saat room berubah/unmount. Ini hanya optimasi konsumsi snapshot; jalur trigger, private topic, membership policy, dan server snapshot tidak berubah. Akar dua log Unauthorized tetap belum diketahui dan harus ditelusuri terpisah.
