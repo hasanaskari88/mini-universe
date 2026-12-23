@@ -81,3 +81,13 @@ Memastikan kode aktif konsisten dengan alur tunggal Grisan Universe: room waitin
 Saat perangkat/akun tersedia, jalankan satu skenario dua pemain: buat room → pemain kedua join → keduanya SIAP → host mulai → countdown serempak → lima soal/BOOST → finish → periksa hasil, riwayat dan leaderboard → salah satu keluar dan host transfer. Catat hasil nyata, jangan tandai lulus hanya berdasarkan CI.
 
 ---
+
+
+## Validasi source dan arsip — 24 Desember 2026
+
+- Mini Universe CI #521 SUCCESS pada commit 9900238b15a18dcd683e4b2a7117c43e0a15fcea: TypeScript check dan production build.
+- Supabase Functions CI #44 SUCCESS pada commit yang sama: seluruh Edge Functions lolos Deno check.
+- Code Archive #197 SUCCESS untuk source commit tersebut; Code Archive #204 SUCCESS setelah pembaruan dokumentasi.
+- Database Migration CI #15 sebelumnya SUCCESS untuk clean reset seluruh migration pada source main.
+- Browser E2E dua akun/perangkat belum dilakukan. Status ini tetap menunggu perangkat; tidak menghentikan audit source dan arsip.
+- Tidak ada perubahan Production DB, deploy Edge Function Production, Vercel Production, maupun Preview deployment.
