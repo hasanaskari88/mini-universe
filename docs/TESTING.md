@@ -172,7 +172,8 @@ Tidak ada checklist browser/multi-akun/kapasitas yang boleh dinyatakan lulus han
 - [ ] Reconnect dan pergantian sesi: tidak ada channel ganda, membership ganda, atau request refresh bertumpuk.
 - [ ] Ukur event, jumlah `get`, latency, error channel dan penggunaan Realtime setelah patch.
 - [ ] Regresi Grisan Circuit, hasil, reward ledger dan leaderboard.
-- [ ] Pastikan Main CI/TypeScript + production build lulus pada commit kode terakhir `106436a` (CI #507 tercatat berjalan pada commit coalescing awal).
+- [x] Main CI #509 SUCCESS pada commit kode terakhir `106436a` (TypeScript check + production build).
+- [x] Code Archive #129 SUCCESS pada commit kode terakhir.
 - [ ] Baru setelah seluruh uji browser dua akun, reconnect, dan pengukuran lulus, tandai Roadmap/Known Issues selesai dan pertimbangkan deploy Production.
 
 Catatan: CI/build saja tidak membuktikan sinkronisasi browser dua akun. Jangan mengaktifkan polling, channel public, broadcast duplikat, atau provider baru sebagai jalan pintas.
