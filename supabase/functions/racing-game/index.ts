@@ -28,18 +28,15 @@ async function syncRoomRaceStatus(admin: any, roomId: string) {
  const {data:room,error:roomError}=await admin.from("racing_rooms")
   .select("id,status,started_at").eq("id",roomId).maybeSingle();
  if(roomError||!room)return;
- let changed=false;
  if(room.status==="starting"&&room.started_at&&Date.parse(room.started_at)<=Date.now()){
-  const {data}=await admin.from("racing_rooms").update({status:"racing",updated_at:new Date().toISOString()})
-   .eq("id",roomId).eq("status","starting").select("id").maybeSingle();
-  changed=Boolean(data);
+  await admin.from("racing_rooms").update({status:"racing",updated_at:new Date().toISOString()})
+   .eq("id",roomId).eq("status","starting");
  }
  const {data:attempts}=await admin.from("racing_attempts")
   .select("status").eq("room_id",roomId).eq("attempt_type","race");
  if(attempts?.length>=2&&attempts.every((item:{status:string})=>["completed","failed"].includes(item.status))){
-  const {data}=await admin.from("racing_rooms").update({status:"finished",updated_at:new Date().toISOString()})
-   .eq("id",roomId).in("status",["starting","racing"]).select("id").maybeSingle();
-  changed=changed||Boolean(data);
+  await admin.from("racing_rooms").update({status:"finished",updated_at:new Date().toISOString()})
+   .eq("id",roomId).in("status",["starting","racing"]);
  }
 }
 Deno.serve(async(req:Request)=>{
