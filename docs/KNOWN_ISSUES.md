@@ -172,3 +172,9 @@ Detail bukti dan urutan batch: [PRODUCT_AUDIT_2026-12-22](PRODUCT_AUDIT_2026-12-
 - Belum CI/build/Deno/browser test untuk batch ini.
 - Belum uji 15 pemain, dua akun/perangkat, reset massal 30 peserta, PIN custom, dan cetak kartu.
 - Room ready tetap bukan start. Multiplayer session/countdown/qualification/grid belum ada; game saat ini masih solo.
+
+
+### Status pemeriksaan 23 Desember 2026
+- Migration kapasitas 15 cocok dengan constraint live `racing_rooms_max_players_check` (2–8) dan default live 8; perubahan masih source-only.
+- RPC join sudah membandingkan jumlah anggota dengan `target_room.max_players`, jadi tidak ada angka kapasitas kedua yang perlu diubah.
+- Perbaikan validasi PIN batch menunggu CI #373; fungsi admin live tetap versi 5 sampai release.
