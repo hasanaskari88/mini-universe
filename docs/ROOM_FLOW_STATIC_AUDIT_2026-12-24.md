@@ -46,6 +46,14 @@ Memastikan kode aktif konsisten dengan alur tunggal Grisan Universe: room waitin
 - SQL RPC Production `complete_racing_attempt` memakai `started_at` room untuk mengisi `elapsed_ms`; untuk attempt practice, fallback memakai `created_at`. Pemeriksaan definisi dilakukan read-only.
 - Pengecualian legacy qualification di SQL reward tetap dipertahankan agar attempt historis tidak diberi poin secara retroaktif. Runtime aktif hanya practice/race.
 
+## Perbaikan alur pemain yang finish lebih awal
+
+- Review route Lounge → Racing menemukan pemain yang sudah menyelesaikan lima soal tetap diarahkan kembali ke `/racing` selama anggota lain masih berstatus racing. Ini dapat membuat pemain selesai tidak bisa menunggu hasil teman di Lounge.
+- `app/lounge/room.tsx` kini memeriksa status attempt pemain sendiri. Pemain dengan attempt `completed/failed` tidak diarahkan kembali; mereka melihat hasil sementara dan pesan menunggu pemain lain. Pemain yang masih active tetap masuk ke race.
+- Tombol SIAP/MULAI hanya tampil saat room masih `waiting`; portal tidak dapat memulai ulang room yang sudah `starting/racing/finished`. Tombol keluar tetap tersedia.
+- Commit: `6c3c208efea98cd512b502639724a9572f112f93`.
+- Ini hasil review source; browser E2E belum dilakukan.
+
 ## Batas hasil audit
 
 - Pemeriksaan ini adalah review source dan migration, bukan pengujian interaktif.
