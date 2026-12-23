@@ -13,3 +13,13 @@
 Detail temuan dan urutan batch: [Audit Terpadu Admin, Lounge, Hub Game, dan Hasil](UNIVERSE_SUPPORT_FLOW_AUDIT_2026-12-24.md). Status Room/Race: [BATCH_REPAIR_STATUS_2026-12-24](BATCH_REPAIR_STATUS_2026-12-24.md). Status ledger: [POINT_LEDGER_AUDIT_2026-12-24](POINT_LEDGER_AUDIT_2026-12-24.md).
 
 # Roadmap Grisan Universe
+
+
+## Prioritas berikutnya — pemulihan room dan alat kendali pengelola
+
+- [x] Audit source pesan Realtime terputus, jalur leave, logout/ganti akun, dan halaman admin activity.
+- [ ] Batch prioritas: leave idempotent + pemulihan tampilan room stale + tombol keluar paksa yang tetap berfungsi saat Realtime putus.
+- [ ] Tambahkan aksi ganti akun/logout yang mudah dijangkau dari room; logout tidak boleh dianggap menghapus membership server.
+- [ ] Konsol room admin: daftar semua status, sort/filter, detail anggota/attempt, force close server-side atomik; histori hasil dan ledger tetap dipertahankan.
+- [ ] Admin activity: sort/filter, pilih baris, paginasi, dan bulk action dengan kebijakan retensi/hapus yang eksplisit; jangan menghapus histori poin secara tidak sengaja.
+- Detail audit dan urutan implementasi: [ROOM_RECOVERY_ADMIN_CONTROL_AUDIT_2026-12-24](ROOM_RECOVERY_ADMIN_CONTROL_AUDIT_2026-12-24.md).
