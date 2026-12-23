@@ -186,3 +186,14 @@ Rancangan di atas kini sudah mulai diimplementasikan pada branch audit:
 Verifikasi saat update: Supabase Functions CI #28 SUCCESS; Mini Universe CI #443 SUCCESS (TypeScript check dan production build). Migration belum diuji pada database non-production. Belum ada browser test, dua akun, 15 peserta, atau pengukuran Realtime. Production schema/Edge Functions belum diperbarui; main dan Vercel Production tidak berubah.
 
 Status gap: pemulihan penuh posisi lintasan saat reconnect, pengujian 2/15 peserta, dan review SQL migration masih terbuka. UI standings room dasar sudah tersedia dari ledger. Rincian: [ROOM_MULTIPLAYER_IMPLEMENTATION_2026-12-23](ROOM_MULTIPLAYER_IMPLEMENTATION_2026-12-23.md).
+
+## Addendum implementasi dan verifikasi — 23 Desember 2026
+Bagian status awal pada dokumen ini adalah snapshot sebelum batch implementasi. Status terbaru:
+- Tiga mode grid (qualification/solo-best/random), mode change yang reset ready, atomic host start, countdown timestamp bersama, race attempt pada ledger yang sama, remote kart Broadcast, standings, dan manual refresh sudah ada pada source audit.
+- Atomic start mengunci semua row roster sebelum membaca ready count.
+- Leave saat starting/racing menandai attempt pemain yang keluar sebagai failed dengan elapsed dari started_at; attempt tetap ada untuk standings. Profil pemain yang keluar tetap dimuat dari ledger.
+- RPC yang dibuat/diubah dalam migration terpadu memakai search_path kosong, relasi public-qualified, dan EXECUTE hanya untuk service_role.
+- Supabase Functions CI #29 SUCCESS; Mini Universe CI #447 SUCCESS.
+- Production masih 18 migration; empat migration room baru (20261223010000, 20261223023000, 20261223030000, 20261223040000) belum diterapkan dan belum diuji non-production. Jangan deploy.
+- Satu-satunya project Supabase yang terhubung adalah Production. Quotation development branch US$0.01344/jam; belum dibuat karena menunggu persetujuan biaya.
+- Belum ada uji browser dua akun, 15 peserta, reconnect visual penuh, atau host disconnect tanpa aksi leave.
