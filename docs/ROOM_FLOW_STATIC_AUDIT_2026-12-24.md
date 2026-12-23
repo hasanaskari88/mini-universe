@@ -14,6 +14,22 @@ Memastikan kode aktif konsisten dengan alur tunggal Grisan Universe: room waitin
 - Kolom `grid_mode` dipertahankan sebagai kompatibilitas skema, bukan sebagai pilihan runtime.
 - Cleanup room waiting yang kedaluwarsa dipanggil pada pemulihan `current/create`; `get` mengembalikan room kosong kepada UI agar daftar room dimuat ulang.
 
+## Audit jalur hasil dan peringkat
+
+- `racing-lobby` membangun hasil per room hanya dari attempt bertipe `race`; histori qualification tidak masuk ke hasil room.
+- `leaderboard` sebelumnya mengambil seluruh attempt completed tanpa memfilter `attempt_type`. Akibatnya attempt qualification lama dapat ikut dihitung ulang dengan formula poin race.
+- Source `leaderboard` diperbaiki pada commit `68e1758f860bad3d8ea12e937d70db89c2ad22c4`: mode racing hanya mengambil attempt `practice` dan `race`. Mode overall tetap memakai agregasi `player_point_events`.
+- RPC `complete_racing_attempt` Production tetap sengaja tidak memberi reward pada attempt legacy `qualification`; behavior ini dipertahankan agar histori lama tidak mendapat poin secara retroaktif. Attempt aktif `practice/race` tetap memakai formula poin normal.
+- Dashboard admin `activity-summary` menghitung total poin dari `player_point_events` dan menampilkan attempt terbaru termasuk histori lama; ini sesuai fungsi arsip aktivitas, bukan sumber leaderboard racing.
+
+## Perbedaan source main dan Production (read-only)
+
+- Production project `zkafqrtlobkelyaprncx` memiliki **26 migration** pada saat pemeriksaan.
+- Edge Functions Production: `racing-lobby v6`, `racing-game v12`, `leaderboard v8`, `admin-player-management v9`; seluruhnya ACTIVE dan `verify_jwt=true`.
+- Definisi RPC `start_racing_room` di Production masih membaca `grid_mode`, mode qualification/solo-best, dan guard qualification. Source migration penyatuan room yang ada di `main` belum diterapkan ke Production.
+- Dengan demikian, perubahan source penyatuan flow, pembersihan scoring, dan filter leaderboard **belum otomatis aktif di website Production**. Tidak ada deploy atau perubahan Production pada sesi ini.
+- Jangan melakukan deploy parsial: perubahan aplikasi, migration, dan Edge Functions perlu diselaraskan sebagai satu rilis setelah CI/source review memadai. Preview deployment juga tidak dibuat.
+
 ## Batas hasil audit
 
 - Pemeriksaan ini adalah review source dan migration, bukan pengujian interaktif.
