@@ -1,5 +1,13 @@
 # Roadmap Grisan Universe
 
+## Fokus aktif — 23 Desember 2026 (HUD dan kontrol lintasan)
+- [x] Perbaiki keterbacaan HUD dan meter BOOST.
+- [x] Tambahkan tap kiri/kanan lintasan, tetap mendukung swipe.
+- [x] Sederhanakan kontrol layar menjadi tombol jeda saja.
+- [x] Jauhkan obstacle dari gate kuis tanpa mengubah lima checkpoint.
+- [ ] CI, deploy Production, uji visual HP/desktop, dan E2E dua akun.
+
+
 ## Status pelaksanaan terbaru — 23 Desember 2026
 - [x] Keputusan simplifikasi: hapus kualifikasi room terpisah; room baru memakai posisi start acak otomatis. Alur cukup siap → host mulai → lima soal balapan.
 - [x] Migration Production 24/24; `grid_mode` default `random`, waiting room aktif dikonversi ke random.
