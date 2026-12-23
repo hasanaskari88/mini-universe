@@ -1,3 +1,5 @@
+> **Status implementasi terbaru — 23 Desember 2026:** Branch audit kini memuat pilihan starting grid qualification/solo-best/random, start room atomik, countdown bersama, attempt race pada ledger yang sama, dan kart remote melalui private Realtime Broadcast. Detail: [Implementasi Multiplayer](docs/ROOM_MULTIPLAYER_IMPLEMENTATION_2026-12-23.md) dan [Rekonsiliasi Arsitektur](docs/ROOM_ARCHITECTURE_RECONCILIATION_2026-12-23.md). Ini belum dirilis: `main`, Supabase Production, dan Vercel Production tetap tidak berubah. Uji browser, dua akun, 15 peserta, SQL migration non-production, dan hasil akhir room masih terbuka.
+
 # Grisan Universe
 
 **Grisan Universe** adalah dunia permainan edukatif untuk anak. Lounge menjadi ruang tunggu/dunia 3D; **Grisan Circuit** adalah balapan kart edukatif.
