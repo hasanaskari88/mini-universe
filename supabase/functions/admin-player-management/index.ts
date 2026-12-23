@@ -75,7 +75,10 @@ Deno.serve(async(req:Request)=>{
    if(!validCode(username)){failed.push({username:username||"(kosong)",reason:"Kode harus 3–20 karakter (huruf kecil, angka, garis bawah)."});continue}
    if(displayName.length<1||displayName.length>40){failed.push({username,reason:"Nama tampilan harus 1–40 karakter."});continue}
    if(seen.has(username)){failed.push({username,reason:"Kode muncul lebih dari sekali pada daftar ini."});continue}seen.add(username);
-   const password=makePassword();
+   const customPin=typeof row?.pin==="string"?row.pin.trim():"";
+   if(customPin&&!/^\d{6,8}$/.test(customPin)){failed.push({username,reason:"PIN khusus harus 6–8 angka."});continue}
+   if(customPin&&credentials.some((item)=>item.password===customPin)){failed.push({username,reason:"PIN khusus sudah dipakai pada daftar ini."});continue}
+   const password=customPin||makePassword();
    const {data:created,error:createError}=await admin.auth.admin.createUser({email:username+"@players.grisan.invalid",password,email_confirm:true,user_metadata:{player_code:username}});
    if(createError||!created.user){failed.push({username,reason:createError?.message?.includes("already")?"Kode pemain sudah digunakan.":"Akun tidak berhasil dibuat."});continue}
    const {error:insertError}=await admin.from("game_profiles").insert({id:created.user.id,username,display_name:displayName,role:"player",class_id:classId});
@@ -84,12 +87,40 @@ Deno.serve(async(req:Request)=>{
   }
   return reply({ok:credentials.length>0,message:credentials.length+" akun berhasil dibuat"+(failed.length?"; "+failed.length+" baris perlu diperiksa.":"."),credentials,failed});
  }
+ if(body.action==="reset-passwords"){
+  const requested=Array.isArray(body.players)?body.players:null;
+  if(requested&&(!requested.length||requested.length>100))return reply({error:"Pilih 1–100 pemain untuk reset massal."},400);
+  const {data:allPlayers,error:listError}=await admin.from("game_profiles").select("id,username,display_name,class:game_classes(name)").eq("role","player").order("username");
+  if(listError)return reply({error:"Daftar pemain belum dapat dimuat."},500);
+  const selected=requested?new Set(requested.map((row)=>typeof row?.username==="string"?row.username.trim().toLowerCase():"")):null;
+  const players=(allPlayers??[]).filter((player)=>!selected||selected.has(player.username));
+  if(requested&&players.length!==selected!.size)return reply({error:"Ada kode pemain yang tidak ditemukan atau berulang."},400);
+  if(!players.length)return reply({error:"Belum ada pemain untuk direset."},404);
+  const customPins=new Set<string>();
+  for(const row of requested??[]){
+   const pin=typeof row?.pin==="string"?row.pin.trim():"";
+   if(pin&&!/^\d{6,8}$/.test(pin))return reply({error:"PIN khusus harus 6–8 angka."},400);
+   if(pin&&customPins.has(pin))return reply({error:"Setiap pemain harus memiliki PIN khusus yang berbeda."},400);
+   if(pin)customPins.add(pin);
+  }
+  const credentials:{username:string;displayName:string;password:string;className:string}[]=[],failed:{username:string;reason:string}[]=[];
+  for(const player of players){
+   const row=requested?.find((item)=>item.username?.trim().toLowerCase()===player.username);
+   const password=typeof row?.pin==="string"&&row.pin.trim()?row.pin.trim():makePassword();
+   const {error}=await admin.auth.admin.updateUserById(player.id,{password});
+   if(error){failed.push({username:player.username,reason:"PIN gagal diperbarui; coba ulangi peserta ini."});continue}
+   credentials.push({username:player.username,displayName:player.display_name,password,className:player.class?.name??"Belum ditentukan"});
+  }
+  return reply({ok:credentials.length>0,message:credentials.length+" PIN berhasil diperbarui"+(failed.length?"; "+failed.length+" peserta gagal.": "."),credentials,failed});
+ }
  if(body.action==="reset-password"){
   const username=typeof body.username==="string"?body.username.trim().toLowerCase():"";
   if(!validCode(username))return reply({error:"Kode pemain tidak sesuai."},400);
   const {data:player,error:findError}=await admin.from("game_profiles").select("id,username,display_name,class:game_classes(name)").eq("username",username).eq("role","player").maybeSingle();
   if(findError||!player)return reply({error:"Pemain tidak ditemukan."},404);
-  const password=makePassword(),{error}=await admin.auth.admin.updateUserById(player.id,{password});
+  const customPin=typeof body.pin==="string"?body.pin.trim():"";
+  if(customPin&&!/^\d{6,8}$/.test(customPin))return reply({error:"PIN khusus harus 6–8 angka."},400);
+  const password=customPin||makePassword(),{error}=await admin.auth.admin.updateUserById(player.id,{password});
   if(error)return reply({error:"PIN belum berhasil diperbarui."},400);
   return reply({ok:true,message:"PIN login diatur ulang. Kartu lama tidak berlaku; cetak kartu baru.",credentials:[{username:player.username,displayName:player.display_name,password,className:player.class?.name??"Belum ditentukan"}]});
  }
