@@ -1,5 +1,12 @@
 # Catatan Perubahan
 
+## 23 Desember 2026 — Hub Game HTML mandiri
+- Menambahkan halaman `/games` dengan Dikejar Macan dan Charlie Sirkus 3D.
+- Menempatkan HTML asli di `public/games/` agar berjalan mandiri; menambahkan tombol kembali ke Hub Game.
+- Menambahkan navigasi Hub Game pada header Lounge.
+- Kedua game belum terhubung ke skor, profil, leaderboard, atau riwayat Grisan Circuit.
+
+
 ## 23 Desember 2026 — HUD, kontrol touch, dan jarak obstacle
 - Audit membandingkan dua HTML referensi dengan scene aktif Grisan Circuit.
 - Memperbaiki kontras HUD: panel hijau gelap, border emas, label terang, nilai putih, dan meter BOOST kontras.
