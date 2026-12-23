@@ -261,3 +261,20 @@ Start dilakukan melalui satu RPC transaksi: validasi host/minimum 2/semua ready/
 **Alasan:** Kedua website saat ini menggunakan proyek Supabase Auth berbeda dan identifier internal berbeda. Menyamakan format username/email internal saja tidak menyatukan sesi autentikasi.
 
 **Konsekuensi:** SSO belum aktif. Perubahan pada aplikasi CBT memerlukan akses dan persetujuan pengelola repository rekanan.
+
+
+## ADR-031 — Sinkronisasi waiting room hemat beban dan tanpa provider tambahan
+**Status:** Disetujui sebagai arah perbaikan, 23 Desember 2026.
+
+**Keputusan:**
+- Pertahankan Supabase Realtime Broadcast yang sudah terintegrasi dengan Supabase Auth, membership room, dan RLS. Jangan menambah Ably, Pusher, Cloudflare Worker/Durable Object, atau layanan realtime lain hanya untuk roster/ready.
+- Trigger Production `broadcast_racing_room_changes()` yang memanggil `realtime.send` tetap menjadi jalur invalidasi room. Jangan mengirim event kedua dari `racing-lobby` untuk mutasi yang sama.
+- Broadcast hanya payload kecil `roomId`; snapshot resmi tetap dibaca melalui `racing-lobby`.
+- Frontend harus menggabungkan event beruntun menjadi maksimal satu refresh aktif dan satu refresh susulan; tidak ada polling terus-menerus.
+- Perbaiki penyebab private-channel `Unauthorized` tanpa membuka channel menjadi public dan tanpa melonggarkan policy anggota room.
+- Daftar room tetap menggunakan refresh manual sampai ada kebutuhan dan desain invalidasi yang terbukti ringan.
+- Tidak ada migration/tabel/Edge Function baru, biaya provider baru, atau perubahan ledger hasil untuk pekerjaan sinkronisasi ini.
+
+**Alasan:** Database Production sudah memiliki trigger broadcast. Masalah yang teramati mencakup dua log Unauthorized, sementara setiap event di frontend memicu snapshot yang melakukan beberapa query. Menambah provider tidak menghilangkan kebutuhan auth/membership dan justru menambah integrasi serta kemungkinan titik gagal. Polling dapat menghasilkan query berulang saat tidak ada perubahan.
+
+**Konsekuensi dan gerbang verifikasi:** Audit sesi/token dan private-channel policy terlebih dahulu, kemudian coalescing refresh. Uji dua akun/perangkat untuk join, ready, leave, reconnect, dan ukur event/request/latency. Supabase tetap menjadi sumber kebenaran; sinkronisasi bukan bagian inti gameplay dan harus tetap ringan.
