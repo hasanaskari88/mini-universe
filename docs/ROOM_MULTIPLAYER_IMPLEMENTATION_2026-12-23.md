@@ -34,7 +34,7 @@ Migration belum diterapkan ke database mana pun. SQL perlu direview dan diuji pa
 - Perubahan mode mengatur ulang status siap; UI roster menjelaskan hasil solo atau fallback undian.
 - Tombol refresh manual tersedia di room aktif.
 - Host dapat memulai balapan saat minimal dua pemain dan seluruh anggota siap.
-- Semua anggota diarahkan ke route Grisan Circuit yang sama dan menunggu timestamp start terjadwal.
+- Semua anggota diarahkan ke route Grisan Circuit yang sama, menampilkan hitung mundur lokal dari timestamp server yang sama, lalu mengaktifkan balapan tepat setelah waktu start.
 - Satu `ThreeRacingScene` dipakai untuk solo dan room. Dalam room, AI rival disembunyikan dan kart remote dirender di scene yang sama.
 - Posisi kart dikirim melalui private Supabase Realtime Broadcast, target 4 pesan/detik/pemain; data gerak tidak ditulis ke PostgreSQL. Kart remote yang tidak mengirim pembaruan dihapus dari tampilan setelah 3 detik.
 
