@@ -113,3 +113,40 @@ Status sinkronisasi: BELUM AKTIF. Butuh endpoint rekanan, secret lintas aplikasi
 - Jangan deploy Edge Function v8 sebelum migration lolos dan diterapkan.
 - Jangan aktifkan tombol sync sampai endpoint TKA digabung/deploy dan kedua secret server disetel.
 - Kunci jawaban hanya boleh berada di server/cache privat; jangan pernah dikirim ke browser.
+
+
+## Status terbaru setelah pemeriksaan dan rilis — 23 Desember 2026
+
+### Pengaturan paket soal per game
+- Menambahkan tabel privat universe_game_question_assignments; RLS aktif dan hanya service_role mendapat grant.
+- Halaman /admin/questions kini menyediakan pemilihan paket soal per game: Grisan Circuit, Dikejar Macan, Charlie Sirkus 3D, serta game yang nanti ditambahkan ke registry.
+- Action set-game-package menyimpan pemetaan game_id ke package_id melalui Edge Function admin-player-management.
+- Catatan batas penting: pemetaan paket sudah bisa disimpan, tetapi game runtime belum mengambil soal dari cache ini. Adapter server untuk menyajikan soal dan memvalidasi jawaban masih tahap berikutnya.
+
+### Validasi dan Production
+- Database Migration CI #11 SUCCESS untuk cache bank soal.
+- Database Migration CI #13 SUCCESS untuk pemetaan paket per game.
+- Kedua migration sudah diterapkan di Supabase Production; total 26 migration.
+- Verifikasi SQL: seluruh tabel cache dan assignment memiliki RLS aktif; privilege tabel hanya postgres dan service_role; RPC snapshot hanya executable oleh service_role.
+- Supabase Functions CI #35 SUCCESS untuk sync action, #36 SUCCESS untuk assignment action, #37 SUCCESS untuk leaderboard.
+- Edge Function admin-player-management v9 ACTIVE (verify_jwt=true).
+- Edge Function leaderboard v8 ACTIVE (verify_jwt=true); akun admin dikecualikan dari ranking peserta.
+- Main CI #506 SUCCESS setelah memperbaiki null guard pada halaman bank soal.
+- Code Archive #98 SUCCESS.
+- Vercel Production deployment dpl_DL9tKZNg8pxhS5hBRmye57YHPVuH READY pada commit f11ee66b7e27202c3f64bb970a6e7502f0c7be33.
+- Build route list memuat /admin, /admin/activity, /admin/questions, /games, /lounge, dan /racing.
+- Pengujian browser dengan sesi admin/peserta dan perangkat HP belum dilakukan; build/route presence bukan pengganti E2E.
+
+### Status koneksi TKA rekanan
+- Branch feat/grisan-readonly-question-sync berisi endpoint read-only, belum merge/deploy.
+- TKA_QUESTION_SYNC_URL dan TKA_QUESTION_SYNC_TOKEN belum disetel pada secret server.
+- Karena itu tombol sinkronisasi masih nonaktif dan belum ada paket/soal rekanan yang masuk cache Production.
+- Jangan menyebut sinkronisasi sudah berhasil sebelum authorized smoke test menunjukkan jumlah paket/soal sesuai dan checksum tersimpan.
+
+### Langkah teknis berikutnya
+1. Review dan merge endpoint read-only TKA setelah build/schema diperiksa; deploy endpoint.
+2. Set secret URL dan token pada Edge Function Grisan dan secret token pada server TKA. Jangan menaruh token pada source, dokumentasi publik, atau browser.
+3. Jalankan satu sinkronisasi manual, cocokkan jumlah paket/soal dengan sumber, dan verifikasi answer key hanya ada di server.
+4. Buat adapter server question-provider agar Grisan Circuit dan game HTML mengambil paket terpilih berdasarkan game_id.
+5. Catat jawaban/hasil game secara server-side dan idempotent ke ledger poin serta riwayat pemain.
+6. Uji akun admin dan dua akun pemain, klasemen tiga lingkup, serta semua game di desktop/HP.
