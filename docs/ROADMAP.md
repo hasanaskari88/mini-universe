@@ -117,3 +117,10 @@ Nickname cepat/random boleh menjadi tampilan atau alias, tetapi jangan membuat a
 - [ ] Multiplayer start/countdown/session/qualification/grid belum dibuat: solo race belum memiliki session ID bersama dan metrik finish kualifikasi. Jangan menampilkan tombol mulai bersama sebelum kontrak itu tersedia.
 
 Detail: [Batch Lounge dan PIN 23 Desember 2026](LOBBY_AND_PIN_BATCH_2026-12-23.md).
+
+
+### Perbaikan lanjutan 23 Desember 2026
+- [x] Audit RPC join: kapasitas dihitung dari `racing_rooms.max_players`, sehingga mendukung 15 setelah migration.
+- [x] PIN massal: validasi kode dan PIN duplikat serta PIN otomatis unik per batch.
+- [x] Pintasan Reset PIN dari daftar peserta menuju tab Kartu PIN.
+- [ ] Tunggu CI #373, lalu lakukan pemeriksaan final source/migration sebelum jadwal rilis.
