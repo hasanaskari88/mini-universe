@@ -279,3 +279,16 @@ Urutan yang tersisa:
 3. Uji browser dengan dua akun pada tiga mode, start ganda, countdown, answer/fail, leave, dan reconnect.
 4. Uji 5 → 10 → 15 pemain dan ukur Realtime/latency.
 5. Baru siapkan release terkoordinasi ke Production dan Vercel; main tetap tidak berubah sebelum semua gate lulus.
+
+
+## Fondasi Pengelola dan Universe — 23 Desember 2026
+- [x] Dashboard dinamis /admin/activity dari server Grisan.
+- [x] Rekap peserta, poin, jumlah sesi, kelas/sekolah, aktivitas terakhir, dan riwayat Grisan Circuit.
+- [x] Source klasemen Lounge: Universe/global, sekolah, dan kelas.
+- [x] Source registry game HTML agar game baru cukup ditambahkan sebagai file + satu entri katalog.
+- [ ] Main CI #491 dan deploy Production untuk klasemen Lounge + registry game.
+- [ ] Uji browser admin, lounge, klasemen tiga scope, dan perangkat HP.
+- [ ] Integrasi bank soal rekanan: API read-only khusus, sinkronisasi terkontrol, cache privat, sync log, dan validator tipe soal.
+- [ ] Adapter hasil untuk game HTML agar skor server tercatat pada identitas pemain yang sama.
+
+Rincian dan keputusan keamanan: [ADMIN_FOUNDATION_AND_UNIVERSE_ROADMAP_2026-12-23](ADMIN_FOUNDATION_AND_UNIVERSE_ROADMAP_2026-12-23.md).
