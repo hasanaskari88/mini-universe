@@ -1,14 +1,18 @@
 "use client";
 import {useCallback,useEffect,useState} from "react";
 import {createClient} from "@/lib/supabase/client";
+import {universeGames} from "../../games/catalog";
 type Package={id:string;source_package_id:string;title:string;subtest:string|null;activity_type:string|null;target_mode:string|null;show_results:boolean|null;question_count:number;is_active:boolean;synced_at:string;content_hash:string};
 type Run={id:string;status:string;package_count:number;question_count:number;message:string|null;finished_at:string;content_hash:string|null};
-type Payload={error?:string;packages?:Package[];runs?:Run[];configured?:boolean};
+type Assignment={game_id:string;package_id:string;updated_at:string};
+type Payload={error?:string;packages?:Package[];runs?:Run[];assignments?:Assignment[];configured?:boolean};
+const gameOptions=[{id:"grisan-circuit",title:"Grisan Circuit"},...universeGames.map(game=>({id:game.id,title:game.title}))];
 const dateLabel=(v:string|null|undefined)=>v?new Date(v).toLocaleString("id-ID",{dateStyle:"medium",timeStyle:"short"}):"Belum pernah";
 export default function AdminQuestionBank(){
- const [data,setData]=useState<Payload|null>(null),[busy,setBusy]=useState(true),[syncing,setSyncing]=useState(false),[error,setError]=useState(""),[message,setMessage]=useState("");
- const load=useCallback(async()=>{setBusy(true);setError("");const {data:result,error:invokeError}=await createClient().functions.invoke<Payload>("admin-player-management",{body:{action:"question-list"}});if(invokeError||result?.error){setError(result?.error??"Bank soal belum dapat dimuat.");setBusy(false);return;}setData(result);setBusy(false);},[]);
+ const [data,setData]=useState<Payload|null>(null),[busy,setBusy]=useState(true),[syncing,setSyncing]=useState(false),[savingGame,setSavingGame]=useState(""),[selectedPackages,setSelectedPackages]=useState<Record<string,string>>({}),[error,setError]=useState(""),[message,setMessage]=useState("");
+ const load=useCallback(async()=>{setBusy(true);setError("");const {data:result,error:invokeError}=await createClient().functions.invoke<Payload>("admin-player-management",{body:{action:"question-list"}});if(invokeError||result?.error){setError(result?.error??"Bank soal belum dapat dimuat.");setBusy(false);return;}setData(result);setSelectedPackages(Object.fromEntries((result.assignments??[]).map(item=>[item.game_id,item.package_id])));setBusy(false);},[]);
  useEffect(()=>{void load();},[load]);
+ const saveGamePackage=async(gameId:string)=>{const packageId=selectedPackages[gameId];if(!packageId){setError("Pilih paket soal terlebih dahulu.");return;}setSavingGame(gameId);setError("");setMessage("");const {data:result,error:invokeError}=await createClient().functions.invoke<{error?:string;message?:string}>("admin-player-management",{body:{action:"set-game-package",gameId,packageId}});if(invokeError||result?.error){setError(result?.error??"Pengaturan paket soal gagal disimpan.");setSavingGame("");return;}setMessage(result?.message??"Paket soal tersimpan.");await load();setSavingGame("");};
  const sync=async()=>{setSyncing(true);setError("");setMessage("");const {data:result,error:invokeError}=await createClient().functions.invoke<{error?:string;message?:string;sync?:{package_count:number;question_count:number}}>("admin-player-management",{body:{action:"question-sync"}});if(invokeError||result?.error){setError(result?.error??"Sinkronisasi belum berhasil.");setSyncing(false);return;}setMessage(result?.message??"Sinkronisasi selesai.");await load();setSyncing(false);};
  const latest=data?.runs?.[0];
  return <section className="admin-question-bank">
@@ -19,6 +23,9 @@ export default function AdminQuestionBank(){
   <div className="admin-question-stats"><article><strong>{data?.packages?.length??0}</strong><span>Paket tersimpan</span></article><article><strong>{data?.packages?.reduce((sum,p)=>sum+p.question_count,0)??0}</strong><span>Soal aktif di cache</span></article><article><strong>{latest?.question_count??0}</strong><span>Soal sinkron terakhir</span></article></div>
   <h2>Paket soal tersinkron</h2>
   {busy?<p className="player-empty">Mengambil daftar paket...</p>:data?.packages?.length?<div className="admin-question-list">{data.packages.map(p=><article key={p.id}><div><strong>{p.title}</strong><span>{p.subtest||"Tanpa submateri"} · {p.activity_type||"KUIS"} · {p.target_mode||"Semua mode"}</span></div><b>{p.question_count} soal</b><small>{p.is_active?"AKTIF":"ARSIP"} · {dateLabel(p.synced_at)}</small></article>)}</div>:<p className="player-empty">Belum ada paket. Jalankan sinkronisasi setelah koneksi dikonfigurasi.</p>}
+  <h2>Atur paket soal per permainan</h2>
+  <p className="admin-question-hint">Pilih paket yang akan menjadi sumber materi untuk setiap permainan. ID game mengikuti katalog sehingga game HTML baru otomatis muncul di sini setelah didaftarkan.</p>
+  <div className="admin-question-assignments">{gameOptions.map(game=><article key={game.id}><div><strong>{game.title}</strong><small>{game.id}</small></div><select aria-label={"Paket soal untuk "+game.title} value={selectedPackages[game.id]??""} onChange={event=>setSelectedPackages(current=>({...current,[game.id]:event.target.value}))}><option value="">Pilih paket soal</option>{(data?.packages??[]).filter(p=>p.is_active).map(p=><option key={p.id} value={p.id}>{p.title} · {p.question_count} soal</option>)}</select><button type="button" disabled={!selectedPackages[game.id]||savingGame===game.id} onClick={()=>void saveGamePackage(game.id)}>{savingGame===game.id?"MENYIMPAN...":"SIMPAN"}</button></article>)}</div>
   <h2>Riwayat sinkronisasi</h2>
   {data?.runs?.length?<div className="admin-question-runs">{data.runs.map(run=><article key={run.id}><b className={run.status==="success"?"is-complete":"is-other"}>{run.status==="success"?"BERHASIL":"GAGAL"}</b><span>{run.package_count} paket · {run.question_count} soal</span><small>{dateLabel(run.finished_at)}</small></article>)}</div>:<p className="player-empty">Belum ada catatan sinkronisasi.</p>}
   <p className="admin-question-warning">Bank ini masih berupa cache privat. Pemilihan paket aktif untuk tiap game dan pengiriman hasil permainan akan diaktifkan pada tahap berikutnya setelah format soal dan validator server diuji.</p>
