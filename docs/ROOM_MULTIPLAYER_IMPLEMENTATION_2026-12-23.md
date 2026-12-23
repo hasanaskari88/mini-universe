@@ -88,4 +88,4 @@ Branch audit tetap menjadi tempat integrasi. `main`, Supabase Production, dan Ve
 - Run build: https://github.com/heins14/grisan-universe/actions/runs/51255474484
 - Kedua hasil ini menggantikan catatan historis sebelumnya yang menyatakan migration belum dapat diuji. Pengujian tersebut berjalan di runner GitHub Actions dengan stack Supabase lokal ephemeral, bukan pada Production atau Development Branch cloud.
 - Tidak ada Supabase cloud development project, secret Production, perubahan DB Production, atau deployment.
-- Dua akun/browser, Deno check dan kapasitas 15 pemain tetap pending; CI migration/build bukan pengganti tes tersebut.
+- Deno type-check Edge Functions sudah lulus pada Supabase Functions CI #29. Dua akun/browser dan kapasitas 15 pemain tetap pending; CI migration/build bukan pengganti tes tersebut.
