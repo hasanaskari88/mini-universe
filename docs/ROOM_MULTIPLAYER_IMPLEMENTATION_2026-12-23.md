@@ -14,7 +14,7 @@ File baru: `supabase/migrations/20261223040000_unify_room_grid_and_atomic_start.
 - Menambahkan RPC `set_racing_room_grid_mode`: validasi host/status, ubah mode dan reset semua ready dalam satu transaksi.
 - Menambahkan RPC `fail_racing_attempt`: status failed dan elapsed time ditulis atomik pada attempt yang sama.
 - Memperbarui `complete_racing_attempt`: qualification tidak memberi reward poin; practice dan race tetap memakai ledger poin yang sama; elapsed time dicatat.
-- Menambahkan RPC `start_racing_room`: lock room, validasi host/minimum 2/semua ready/mode/attempt aktif, hitung grid server-side, buat seluruh attempt race di `racing_attempts`, simpan posisi grid, dan jadwalkan `started_at` lima detik ke depan.
+- Menambahkan RPC `start_racing_room`: lock room, validasi host/minimum 2/semua ready/mode/attempt aktif, hitung grid server-side, buat seluruh attempt race di `racing_attempts`, simpan posisi grid, dan jadwalkan `started_at` lima detik ke depan dan mengatur `question_started_at` semua pemain pada timestamp yang sama.
 - Klik ganda/reconnect pada room berstatus starting/racing mengembalikan attempt yang sudah ada, bukan membuat attempt baru.
 - Mode solo-best memakai hasil practice selesai sesuai kelas; pemain tanpa hasil sah mendapat slot fallback acak. Mode random diacak sekali dan posisi disimpan.
 - Jika host memilih mode non-kualifikasi, kualifikasi room yang masih aktif ditutup sebagai failed dalam transaksi start; attempt practice aktif tidak disentuh dan tetap memblokir start.
