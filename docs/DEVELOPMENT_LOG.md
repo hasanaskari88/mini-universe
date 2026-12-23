@@ -336,3 +336,14 @@ Peringkat kualifikasi juga diturunkan dari hasil tersimpan dengan urutan benar t
 - Code Archive #129 SUCCESS pada commit yang sama; arsip HTML kode terbaru berhasil dibuat.
 - CI #507 pada commit awal dibatalkan oleh workflow commit berikutnya; #509 adalah hasil validasi final yang relevan.
 - Tidak ada deploy Vercel Production. Uji browser dua akun, reconnect, dan diagnosis Unauthorized tetap menjadi gerbang berikutnya.
+
+
+## 23 Desember 2026 — bootstrap token private Realtime
+
+- Penelusuran source dependency tepat @supabase/supabase-js 2.120.1 menemukan bahwa RealtimeChannel.subscribe() membentuk join payload dari accessTokenValue setelah connect() dipanggil, sedangkan bootstrap token dapat berlangsung asynchronous.
+- Dua log Production Unauthorized pada room yang sama mencatat issuer JWT API key, konsisten dengan join private channel yang belum membawa access token pemain.
+- app/lounge/room.tsx diperbarui agar mengambil sesi, menunggu supabase.realtime.setAuth(session.access_token), lalu membuat dan subscribe private channel.
+- Commit kode: 4d292e234c2446b6954720326896b7c29c675e4f.
+- Tidak ada perubahan policy, database, trigger, Edge Function, schema, polling, provider, atau deploy Production.
+- Main CI #510 dan Code Archive #143 berjalan setelah push; hasil akhir harus dicatat setelah selesai.
+- Uji dua akun/perangkat, reconnect, dan verifikasi log pasca-rilis belum dilakukan.

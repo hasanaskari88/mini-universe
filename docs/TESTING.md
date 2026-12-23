@@ -177,3 +177,16 @@ Tidak ada checklist browser/multi-akun/kapasitas yang boleh dinyatakan lulus han
 - [ ] Baru setelah seluruh uji browser dua akun, reconnect, dan pengukuran lulus, tandai Roadmap/Known Issues selesai dan pertimbangkan deploy Production.
 
 Catatan: CI/build saja tidak membuktikan sinkronisasi browser dua akun. Jangan mengaktifkan polling, channel public, broadcast duplikat, atau provider baru sebagai jalan pintas.
+
+
+## Private room token bootstrap — patch 23 Desember 2026
+
+- [x] Source @supabase/supabase-js 2.120.1 diperiksa: private-channel join payload menggunakan accessTokenValue; subscribe() tidak menunggu bootstrap token asynchronous yang dimulai oleh connect().
+- [x] Log Production dua penolakan Unauthorized menunjukkan issuer API key, bukan issuer sesi pemain.
+- [x] Patch 4d292e2 menunggu getSession() dan realtime.setAuth(access_token) sebelum channel dibuat dan subscribe() dijalankan.
+- [ ] Main CI #510: menunggu hasil TypeScript check + production build.
+- [ ] Code Archive #143: menunggu hasil.
+- [ ] Uji dua browser/account pada room yang sama; verifikasi roster dan SIAP/tidak SIAP sama pada kedua layar.
+- [ ] Uji keluar room, pergantian host, reconnect, dan pemulihan subscription tanpa channel ganda.
+- [ ] Setelah rilis yang disetujui, pastikan log baru tidak lagi memakai issuer API key untuk subscription anggota room.
+- [ ] Jangan tandai sinkronisasi selesai dan jangan deploy Production sebelum tes runtime dua akun/reconnect lulus.

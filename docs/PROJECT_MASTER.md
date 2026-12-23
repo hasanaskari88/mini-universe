@@ -764,3 +764,12 @@ Yang masih menjadi gate rilis: migration 20261223010000–20261223040000 belum d
 - [x] Code Archive #129 SUCCESS pada commit kode terakhir; arsip kode berhasil diperbarui.
 - [ ] Akar Unauthorized dan browser E2E dua akun/reconnect masih terbuka.
 - Tidak ada deploy Production; perubahan tetap menunggu validasi runtime nyata.
+
+
+### Update private Realtime token bootstrap — 23 Desember 2026
+
+- Diagnosis dua log Unauthorized dipersempit: issuer yang tercatat adalah JWT API key, bukan JWT sesi pemain.
+- Source @supabase/supabase-js 2.120.1 menunjukkan channel join dapat dibentuk sebelum bootstrap token asynchronous selesai.
+- Patch 4d292e2 memastikan sesi pemain dan realtime.setAuth(access_token) selesai sebelum private channel dibuat/disubscribe.
+- Policy private dan seluruh arsitektur room tetap dipertahankan; tidak ada perubahan database, trigger, Edge Function, atau provider.
+- Main CI #510 dan Code Archive #143 masih perlu dikonfirmasi. E2E dua akun/reconnect belum dilakukan. Tidak ada deploy Production.

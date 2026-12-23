@@ -354,3 +354,14 @@ Isu yang benar-benar masih terbuka:
 - Detail bukti dan evaluasi provider: [LOUNGE_WAITING_ROOM_SYNC_AUDIT_2026-12-23.md](LOUNGE_WAITING_ROOM_SYNC_AUDIT_2026-12-23.md).
 
 - [x] Query agregat read-only `realtime.messages` Production (24 jam saat audit): 11 `room_changed` untuk 3 topik room. Ini jumlah event tersimpan, bukan jumlah penerima/billing messages; volume saat ini sangat kecil dibanding kuota Free 2 juta/bulan.
+
+
+## Update diagnosis private Realtime auth — 23 Desember 2026
+
+- Log Production untuk dua penolakan Unauthorized pada topik room mencatat issuer JWT API key (api-keys-jwt-issuer), bukan issuer sesi pemain.
+- Source dependency @supabase/supabase-js 2.120.1 menunjukkan join payload private channel dibentuk dari accessTokenValue setelah connect() dimulai; proses pemuatan token dapat berlangsung asynchronous. Jika belum siap, join payload tidak membawa access token pemain dan server menggunakan API key.
+- Patch 4d292e2 di app/lounge/room.tsx kini menunggu auth.getSession() dan realtime.setAuth(session.access_token) sebelum channel dibuat dan disubscribe.
+- Ini mempersempit akar masalah dan menutup celah urutan token yang terlihat pada source; keberhasilan runtime belum boleh diklaim sebelum uji dua akun.
+- Main CI #510 dan Code Archive #143 masih berjalan saat catatan ini dibuat. Browser E2E dua akun/reconnect dan pemeriksaan log pasca-rilis tetap menjadi gerbang terbuka.
+- Policy private tetap berbasis membership; tidak ada perubahan database, RLS, trigger, Edge Function, polling, provider, atau deployment.
+- Rincian teknis: [LOUNGE_WAITING_ROOM_SYNC_AUDIT_2026-12-23.md](LOUNGE_WAITING_ROOM_SYNC_AUDIT_2026-12-23.md).

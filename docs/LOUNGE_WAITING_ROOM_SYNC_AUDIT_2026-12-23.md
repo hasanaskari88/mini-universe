@@ -195,3 +195,37 @@ Audit ini diperbarui setelah patch coalescing diterapkan pada `app/lounge/room.t
 - Commit kode: `36c44589750afc7d0e1b34f5a453bb7a0999275f`, `e3233fe6416d6206698e9d4ceae1d386a91a77d7`, `106436a569f479c77df7d6736a1d3cdc3035bb6e`.
 - Main CI #509 SUCCESS (TypeScript + production build); Code Archive #129 SUCCESS.
 - Belum ada browser E2E dua akun atau pengukuran runtime setelah patch. Dua log Unauthorized masih belum memiliki akar penyebab terbukti. Tidak ada perubahan Supabase atau deploy Production.
+
+
+## Penelusuran token private-channel dan patch — 23 Desember 2026
+
+Pemeriksaan lanjutan mempersempit penyebab dua log Unauthorized:
+
+- Log Production pada 2026-12-23 07:39:18.579 UTC dan 07:39:49.401 UTC untuk topik room yang sama mencatat issuer https://api.supabase.co/v1/projects/zkafqrtlobkelyaprncx/api-keys-jwt-issuer. Itu adalah issuer JWT API key, bukan issuer sesi Auth pemain. Dengan demikian, saat dua pemeriksaan otorisasi itu berlangsung, Realtime tidak menerima identitas pemain pada join private channel.
+- Source dependency aplikasi yang tepat, @supabase/supabase-js 2.120.1, telah diperiksa. RealtimeChannel.subscribe() memanggil connect() lalu membentuk join payload dari socket.accessTokenValue. Jalur connect() dapat memulai pemuatan token secara asynchronous; pemanggilan subscribe() tidak menunggu proses tersebut selesai sebelum payload join dibentuk. Bila token pemain belum terpasang, payload join tidak menyertakan access_token dan Realtime memakai API key.
+- Ini adalah penjelasan source-supported yang konsisten dengan issuer di log. Namun, dua log historis itu tidak membuktikan semua penolakan sebelumnya berasal dari race yang sama.
+
+### Perbaikan frontend
+
+Pada app/lounge/room.tsx, sebelum channel dibuat dan subscribe() dipanggil, frontend sekarang:
+1. Mengambil sesi browser melalui supabase.auth.getSession().
+2. Memastikan access token sesi pemain tersedia.
+3. Menunggu await supabase.realtime.setAuth(session.access_token).
+4. Baru membuat private channel racing-room:<roomId> dan memasang listener yang sudah ada.
+
+Dependency Realtime memiliki callback token bawaan dari Supabase client; pemanggilan ini menjadi bootstrap yang ditunggu sebelum join. Callback token tetap menjadi sumber pembaruan sesi berikutnya. Private channel, policy keanggotaan, chat, trigger, snapshot, dan coalescing tidak diubah.
+
+- Commit patch: 4d292e234c2446b6954720326896b7c29c675e4f.
+- Main CI #510 dan Code Archive #143 terdeteksi berjalan setelah push; hasil akhir perlu dikonfirmasi.
+- Tidak ada perubahan database, RLS, trigger, Edge Function, schema, atau provider. Tidak ada deploy Production.
+
+### Status gerbang berikutnya
+
+- [x] Periksa implementasi subscribe() dan connect() pada dependency versi aplikasi.
+- [x] Cocokkan issuer pada dua log Production dengan jalur fallback API key.
+- [x] Pasang dan tunggu JWT pemain sebelum private-channel subscription.
+- [ ] Pastikan Main CI #510 sukses.
+- [ ] Pastikan Code Archive #143 sukses.
+- [ ] Uji browser dua akun/perangkat: join, ready/unready, leave, reconnect, dan channel cleanup.
+- [ ] Setelah patch benar-benar dirilis melalui prosedur yang disetujui, periksa log baru untuk memastikan issuer pemain digunakan dan Unauthorized tidak berulang.
+- [ ] Jangan deploy Production sebelum validasi kode dan uji dua akun selesai.
