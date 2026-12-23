@@ -268,10 +268,10 @@ Deno.serve(async (req: Request) => {
       if (room.hostPlayerId !== userId) return reply({ error: "Hanya host yang dapat mengubah mode starting grid." }, 403);
       const gridMode = String(body.gridMode ?? "");
       if (!["qualification", "solo_best", "random"].includes(gridMode)) return reply({ error: "Mode starting grid tidak valid." }, 400);
-      const { error: modeError } = await admin.from("racing_rooms").update({ grid_mode: gridMode, updated_at: new Date().toISOString() }).eq("id", roomId).eq("status", "waiting");
-      if (modeError) return reply({ error: "Mode starting grid belum dapat disimpan." }, 500);
-      const { error: resetError } = await admin.from("racing_room_players").update({ is_ready: false }).eq("room_id", roomId);
-      if (resetError) return reply({ error: "Mode berubah, tetapi status siap belum dapat direset. Muat ulang room." }, 500);
+      const { data: modeChanged, error: modeError } = await admin.rpc("set_racing_room_grid_mode", {
+        p_room_id: roomId, p_host_player_id: userId, p_grid_mode: gridMode,
+      });
+      if (modeError || !modeChanged) return reply({ error: "Mode starting grid belum dapat disimpan. Pastikan room masih menunggu." }, 409);
       return reply({ room: await getRoom(admin, roomId) });
     }
 
