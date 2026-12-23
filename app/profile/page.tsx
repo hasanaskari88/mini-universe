@@ -11,12 +11,17 @@ const avatars=[{key:"explorer-01",label:"Petualang",style:"adventurer"},{key:"co
 export default async function PlayerProfilePage({searchParams}:ProfilePageProps){
  const {saved,error:formError}=await searchParams,supabase=await createClient(),{data}=await supabase.auth.getClaims(),userId=data?.claims?.sub;
  if(typeof userId!=="string")redirect("/login");
- const [{data:profile,error},{data:pointEvents}]=await Promise.all([
-  supabase.from("game_profiles").select("username,display_name,avatar_key,avatar_config,role,class_id,class:game_classes(name,school_name)").eq("id",userId).maybeSingle(),
-  supabase.from("player_point_events").select("points_delta,activity_type,reason,created_at").eq("player_id",userId).order("created_at",{ascending:false})
- ]);
+ const {data:profile,error}=await supabase.from("game_profiles").select("username,display_name,avatar_key,avatar_config,role,class_id,class:game_classes(name,school_name)").eq("id",userId).maybeSingle();
+ const pointEvents:{points_delta:number;activity_type:string;reason:string;created_at:string}[]=[];
+ let pointHistoryError=false;
+ for(let from=0;;from+=1000){
+  const {data:page,error:pageError}=await supabase.from("player_point_events").select("points_delta,activity_type,reason,created_at,id").eq("player_id",userId).order("created_at",{ascending:false}).order("id",{ascending:false}).range(from,from+999);
+  if(pageError){pointHistoryError=true;break;}
+  pointEvents.push(...(page??[]).map(({points_delta,activity_type,reason,created_at})=>({points_delta,activity_type,reason,created_at})));
+  if(!page||page.length<1000)break;
+ }
  if(error||!profile)return <main className="auth-shell"><section className="auth-card"><span className="eyebrow">AKUN BELUM SIAP</span><h1>Profil pemain belum tersedia</h1><p className="auth-description">Hubungi pengelola untuk menyelesaikan penyiapan akun Grisan Universe.</p><form action={logoutPlayer}><button className="auth-submit" type="submit">Keluar dari akun</button></form></section></main>;
- const currentAvatar=avatars.find(a=>a.key===profile.avatar_key)??avatars[0],events=pointEvents??[],totalPoints=events.reduce((sum,event)=>sum+event.points_delta,0);
+ const currentAvatar=avatars.find(a=>a.key===profile.avatar_key)??avatars[0],events=pointEvents,totalPoints=events.reduce((sum,event)=>sum+event.points_delta,0);
  const avatarConfig=(profile.avatar_config??{genderStyle:"masculine",skinColor:"#f5c49e",hairStyle:"short",hairColor:"#49352e",eyeColor:"#3b5273",shirtColor:"#ff875f",pantsColor:"#344b70",shoeColor:"#f7f8ff",outfitStyle:"tee",accessory:"cap",accessoryColor:"#ffd45c"}) as AvatarConfig;
 
  return <main className="auth-shell"><section className="auth-card profile-card profile-edit-card">
@@ -32,7 +37,7 @@ export default async function PlayerProfilePage({searchParams}:ProfilePageProps)
    <div className="profile-details"><div><dt>Kode pemain</dt><dd>{profile.username}</dd></div><div><dt>Peran</dt><dd>{profile.role==="admin"?"Pengelola":"Pemain"}</dd></div></div>
    <button className="auth-submit" type="submit">Simpan profil <span aria-hidden="true">➜</span></button>
   </form>
-  <section className="player-history"><h2>Riwayat poin</h2>{events.length===0?<p>Belum ada aktivitas yang menghasilkan poin. Riwayat akan tercatat saat misi dan permainan mulai memberikan poin.</p>:<ol>{events.slice(0,12).map((event,index)=><li key={event.created_at+event.activity_type+index}><span><strong>{event.reason}</strong><small>{event.activity_type} · {new Date(event.created_at).toLocaleDateString("id-ID")}</small></span><b>{event.points_delta>0?"+":""}{event.points_delta} poin</b></li>)}</ol>}</section>
+  <section className="player-history"><h2>Riwayat poin</h2>{pointHistoryError?<p>Riwayat poin belum dapat dimuat. Muat ulang halaman untuk mencoba kembali.</p>:events.length===0?<p>Belum ada aktivitas yang menghasilkan poin. Riwayat akan tercatat saat misi dan permainan mulai memberikan poin.</p>:<ol>{events.slice(0,12).map((event,index)=><li key={event.created_at+event.activity_type+index}><span><strong>{event.reason}</strong><small>{event.activity_type} · {new Date(event.created_at).toLocaleDateString("id-ID")}</small></span><b>{event.points_delta>0?"+":""}{event.points_delta} poin</b></li>)}</ol>}</section>
   {profile.role==="admin"?<Link className="admin-action-link" href="/admin">Buka Panel Pengelola →</Link>:null}<form action={logoutPlayer}><button className="auth-back profile-logout" type="submit">Keluar dari akun</button></form>
  </section></main>
 }
