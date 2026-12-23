@@ -22,7 +22,7 @@ Rekap aktivitas pengelola juga memiliki dua batas buatan: pembacaan ledger berhe
 ## Commit source
 
 - `a9c1e512717324ebf522048c3d983c7903ff24d2` — paginasi ledger pada daftar peserta.
-- `ec161080f2031bc7d66d8c3d983c7903ff24d2` — pembacaan riwayat poin bertahap pada profil.
+- `ec161080f2031bc7d66c7535787f48cd7678f4e2` — pembacaan riwayat poin bertahap pada profil.
 - `b7b1d3c7f4475ed488ce663dbc7b7475d0521660` — paginasi riwayat balapan dan ledger pada rekap aktivitas.
 - `e6e0bb360c37ec16a60d464830703760f0b039a2` — cegah total poin parsial ditampilkan saat riwayat gagal dimuat.
 
