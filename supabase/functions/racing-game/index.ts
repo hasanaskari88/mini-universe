@@ -138,19 +138,19 @@ Deno.serve(async(req:Request)=>{
  if(body.action==="fail"){
   const attemptId=typeof body.attemptId==="string"?body.attemptId:"";
   if(!/^[0-9a-f-]{36}$/i.test(attemptId))return reply({error:"Petualangan tidak valid."},400);
-  const now=new Date().toISOString();
-  const {data:failed,error:failError}=await admin.from("racing_attempts").update({status:"failed",completed_at:now,updated_at:now}).eq("id",attemptId).eq("player_id",userData.user.id).eq("status","active").select("id,room_id,attempt_type,created_at").maybeSingle();
+  const {data:failed,error:failError}=await admin.rpc("fail_racing_attempt",{
+   p_attempt_id:attemptId,p_player_id:userData.user.id,p_failed_at:new Date().toISOString(),
+  });
   if(failError)return reply({error:"Status petualangan belum dapat disimpan."},500);
-  if(failed?.created_at){
-   const elapsedMs=Math.max(0,Date.now()-Date.parse(failed.created_at));
-   const {error:elapsedError}=await admin.from("racing_attempts").update({elapsed_ms:elapsedMs}).eq("id",attemptId).eq("player_id",userData.user.id);
-   if(elapsedError)return reply({error:"Durasi petualangan belum dapat disimpan."},500);
+  if(!failed)return reply({failed:false});
+  const {data:failedAttempt,error:failedAttemptError}=await admin.from("racing_attempts")
+   .select("room_id,attempt_type").eq("id",attemptId).eq("player_id",userData.user.id).maybeSingle();
+  if(failedAttemptError)return reply({error:"Data room petualangan belum dapat dimuat."},500);
+  if(failedAttempt?.room_id){
+   if(failedAttempt.attempt_type==="race")await syncRoomRaceStatus(admin,failedAttempt.room_id);
+   else await notifyRoomChanged(admin,failedAttempt.room_id);
   }
-  if(failed?.room_id){
-   if(failed.attempt_type==="race")await syncRoomRaceStatus(admin,failed.room_id);
-   else await notifyRoomChanged(admin,failed.room_id);
-  }
-  return reply({failed:Boolean(failed)});
+  return reply({failed:true});
  }
  if(body.action==="answer"){
   const attemptId=typeof body.attemptId==="string"?body.attemptId:"",choice=Number(body.choice),expectedRound=Number(body.round);
