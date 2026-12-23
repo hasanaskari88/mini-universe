@@ -18,8 +18,9 @@ type MemberRow = { room_id: string; player_id: string; is_ready: boolean; joined
 type ProfileRow = { id: string; display_name: string; avatar_key: string; avatar_config: Record<string,string> };
 
 type QualificationRow = { player_id: string; status: string; correct_count: number; boost: number; elapsed_ms: number | null; created_at: string; completed_at: string | null };
+type RaceAttemptRow = QualificationRow & { grid_position: number | null };
 
-function roomView(room: RoomRow, members: MemberRow[], profiles: ProfileRow[], qualifications: QualificationRow[] = [], soloBests: QualificationRow[] = []) {
+function roomView(room: RoomRow, members: MemberRow[], profiles: ProfileRow[], qualifications: QualificationRow[] = [], soloBests: QualificationRow[] = [], raceAttempts: RaceAttemptRow[] = []) {
   const qualificationByPlayer = new Map(qualifications.map((attempt) => [attempt.player_id, attempt]));
   const soloBestByPlayer = new Map(soloBests.map((attempt) => [attempt.player_id, attempt]));
   const byId = new Map(profiles.map((profile) => [profile.id, profile]));
@@ -27,6 +28,8 @@ function roomView(room: RoomRow, members: MemberRow[], profiles: ProfileRow[], q
   const ranked = qualifications.filter((attempt) => attempt.status === "completed")
     .sort((a, b) => b.correct_count - a.correct_count || elapsed(a) - elapsed(b) || a.player_id.localeCompare(b.player_id));
   const rankByPlayer = new Map(ranked.map((attempt, index) => [attempt.player_id, index + 1]));
+  const raceRanked = raceAttempts.filter((attempt) => attempt.status === "completed").sort((a, b) => b.correct_count - a.correct_count || elapsed(a) - elapsed(b) || b.boost - a.boost || (a.grid_position || 99) - (b.grid_position || 99));
+  const raceRankByPlayer = new Map(raceRanked.map((attempt, index) => [attempt.player_id, index + 1]));
   return {
     id: room.id,
     roomCode: room.room_code,
@@ -38,6 +41,10 @@ function roomView(room: RoomRow, members: MemberRow[], profiles: ProfileRow[], q
     startedAt: room.started_at,
     createdAt: room.created_at,
     expiresAt: room.expires_at,
+    raceResults: raceAttempts.map((attempt) => {
+      const profile = byId.get(attempt.player_id);
+      return { playerId: attempt.player_id, displayName: profile?.display_name || "Pemain", gridPosition: attempt.grid_position, status: attempt.status, rank: raceRankByPlayer.get(attempt.player_id) ?? null, correctCount: attempt.correct_count, boost: attempt.boost, elapsedMs: attempt.elapsed_ms ?? (attempt.completed_at ? Math.max(0, Date.parse(attempt.completed_at) - Date.parse(attempt.created_at)) : null) };
+    }).sort((a, b) => (a.rank ?? 99) - (b.rank ?? 99) || (a.gridPosition ?? 99) - (b.gridPosition ?? 99)),
     players: members.map((member) => {
       const profile = byId.get(member.player_id);
       return {
@@ -90,6 +97,10 @@ async function getRoom(admin: any, roomId: string) {
       .eq("question->>grade", String(room.grade)).order("correct_count", { ascending: false }).order("elapsed_ms", { ascending: true })
     : { data: [] as QualificationRow[], error: null };
   if (soloBestError) throw new Error("solo_best_read_failed");
+  const { data: raceAttempts, error: raceAttemptsError } = await admin.from("racing_attempts")
+    .select("player_id,status,correct_count,boost,elapsed_ms,created_at,completed_at,grid_position")
+    .eq("room_id", roomId).eq("attempt_type", "race");
+  if (raceAttemptsError) throw new Error("race_results_read_failed");
   const bestByPlayer = new Map<string, QualificationRow>();
   const soloBestRows = ((soloBests || []) as QualificationRow[]).sort((a, b) => {
     const duration = (item: QualificationRow) => item.elapsed_ms ?? (item.completed_at ? Math.max(0, Date.parse(item.completed_at) - Date.parse(item.created_at)) : Number.MAX_SAFE_INTEGER);
@@ -99,7 +110,7 @@ async function getRoom(admin: any, roomId: string) {
   for (const attempt of soloBestRows) {
     if (!bestByPlayer.has(attempt.player_id)) bestByPlayer.set(attempt.player_id, attempt);
   }
-  return roomView(room as RoomRow, (members || []) as MemberRow[], (profiles || []) as ProfileRow[], (qualifications || []) as QualificationRow[], [...bestByPlayer.values()]);
+  return roomView(room as RoomRow, (members || []) as MemberRow[], (profiles || []) as ProfileRow[], (qualifications || []) as QualificationRow[], [...bestByPlayer.values()], (raceAttempts || []) as RaceAttemptRow[]);
 }
 
 async function listRooms(admin: any) {
