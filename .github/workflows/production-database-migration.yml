@@ -8,6 +8,11 @@ on:
         required: true
         type: boolean
         default: false
+  push:
+    branches:
+      - main
+    paths:
+      - "supabase/migrations/**"
 
 permissions:
   contents: read
@@ -18,7 +23,7 @@ concurrency:
 
 jobs:
   migration:
-    name: Review and optionally apply pending migrations
+    name: Review and apply pending Production migrations
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
@@ -39,13 +44,13 @@ jobs:
       - name: Set up Supabase CLI
         uses: supabase/setup-cli@v3
 
-      - name: Show pending Production migrations (dry run only)
+      - name: Show pending Production migrations (dry run)
         run: supabase db push --dry-run --remote=zkafqrtlobkelyaprncx
 
       - name: Apply pending Production migrations
-        if: ${{ inputs.apply_migrations }}
+        if: ${{ github.event_name == 'push' || inputs.apply_migrations }}
         run: supabase db push --remote=zkafqrtlobkelyaprncx --yes
 
-      - name: Confirm no schema changes were applied
-        if: ${{ !inputs.apply_migrations }}
+      - name: Confirm dry-run only
+        if: ${{ github.event_name == 'workflow_dispatch' && !inputs.apply_migrations }}
         run: echo "Dry run only. Production database was not changed."
