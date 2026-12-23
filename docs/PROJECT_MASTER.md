@@ -665,3 +665,8 @@ Kualifikasi kini terhubung dengan roster Lounge: status, skor, dan waktu disimpa
 Rancangan mode qualification/solo-best/random, validasi ready, host start atomik, countdown, official race attempt, remote kart, realtime hemat, dan release disatukan dalam [ROOM_ARCHITECTURE_RECONCILIATION_2026-12-23.md](ROOM_ARCHITECTURE_RECONCILIATION_2026-12-23.md). Dokumen tersebut menjadi acuan utama dan mengungguli catatan rancangan sebelumnya jika ada perbedaan.
 
 Temuan penting Production: DB aktif masih 18 migration, room capacity 8, belum memiliki `room_id`, `attempt_type`, `grid_position`, `elapsed_ms`; Edge Functions aktif lobby v4/game v10. Source branch audit belum siap di-deploy. `started_at` dan trigger Realtime room sudah tersedia. Tidak ada migration/deploy dilakukan pada audit ini.
+
+## Status terkini room multiplayer — 23 Desember 2026
+Catatan historis yang menyebut host start/countdown/remote kart belum dibuat sudah superseded oleh source audit terbaru. Implementasi source kini mencakup tiga grid mode, RPC start atomik, roster row locking, countdown timestamp bersama, race attempt pada ledger yang sama, kart remote melalui Broadcast, standings, dan leave/fail untuk pemain yang keluar saat race. CI #447 dan Supabase Functions CI #29 SUCCESS.
+
+Yang masih menjadi gate rilis: migration 20261223010000–20261223040000 belum diuji pada database non-production; browser test dua akun dan 15 peserta belum dilakukan; reconnect visual penuh dan host disconnect tanpa aksi leave belum dibuktikan. Production dan main tetap tidak berubah. Supabase branch development dikutip US$0.01344/jam dan belum dibuat menunggu persetujuan biaya.
