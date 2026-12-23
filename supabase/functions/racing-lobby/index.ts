@@ -87,11 +87,12 @@ async function getRoom(admin: any, roomId: string) {
     ? await admin.from("game_profiles").select("id,display_name,avatar_key,avatar_config").in("id", ids)
     : { data: [] as ProfileRow[], error: null };
   if (profileError) throw new Error("profile_read_failed");
-  const { data: qualifications, error: qualificationError } = await admin.from("racing_attempts")
-    .select("player_id,status,correct_count,boost,elapsed_ms,created_at,completed_at")
-    .eq("room_id", roomId).eq("attempt_type", "qualification");
+  const { data: qualifications, error: qualificationError } = room.grid_mode === "qualification"
+    ? await admin.from("racing_attempts").select("player_id,status,correct_count,boost,elapsed_ms,created_at,completed_at")
+      .eq("room_id", roomId).eq("attempt_type", "qualification")
+    : { data: [] as QualificationRow[], error: null };
   if (qualificationError) throw new Error("qualification_read_failed");
-  const { data: soloBests, error: soloBestError } = ids.length
+  const { data: soloBests, error: soloBestError } = room.grid_mode === "solo_best" && ids.length
     ? await admin.from("racing_attempts").select("player_id,status,correct_count,boost,elapsed_ms,created_at,completed_at")
       .in("player_id", ids).is("room_id", null).eq("attempt_type", "practice").eq("status", "completed")
       .eq("question->>grade", String(room.grade)).order("correct_count", { ascending: false }).order("elapsed_ms", { ascending: true })
