@@ -12,7 +12,7 @@ Grisan Universe adalah dunia permainan edukatif 3D yang game-first, bukan dashbo
 - Migration terbaru memperbaiki `leave_racing_room`: attempt qualification/race aktif ditutup sebagai failed saat pemain keluar; membership dihapus; host dipindahkan ke anggota tertua; room dihapus saat kosong.
 - Main CI #464 SUCCESS (TypeScript + production build): [run](https://github.com/heins14/grisan-universe/actions/runs/51274984401).
 - Database Migration CI #6 SUCCESS (seluruh migration dari database kosong): [run](https://github.com/heins14/grisan-universe/actions/runs/51274984463).
-- Code Archive #18 SUCCESS, artefak HTML mencakup pembaruan dokumentasi terakhir: [run dan artefak](https://github.com/heins14/grisan-universe/actions/runs/51275555540).
+- Code Archive #20 SUCCESS sebelum batch Lounge: [run](https://github.com/heins14/grisan-universe/actions/runs/51275707380). Arsip baru untuk batch Lounge menunggu workflow setelah commit dokumentasi terakhir.
 - Vercel Production READY: deployment `dpl_4bJA5kZqGuiRAUpC3EcGcRTAPU1S`, commit `02eb52a`; alias [grisan-universe](https://grisan-universe-heins14-6684.vercel.app). Tidak ada preview deployment.
 - Git-triggered Vercel deploy tetap dinonaktifkan di `vercel.json`; perubahan docs/archive tidak membuat deployment.
 
@@ -22,6 +22,7 @@ Grisan Universe adalah dunia permainan edukatif 3D yang game-first, bukan dashbo
 - BOOST penuh aktif lima detik dengan kenaikan kecepatan yang lebih terasa, api knalpot, underglow, garis kecepatan, dan perubahan FOV kamera.
 - Tombol **KELUAR ROOM** tersedia di layar balapan room aktif, bukan hanya Lounge. Keluar saat balapan menutup attempt sebagai belum selesai; riwayat tetap ada dan pemain dapat langsung mencari room teman.
 - Tombol di Lounge diperjelas menjadi **KELUAR & GANTI ROOM**. Host yang keluar memindahkan kepemilikan ke anggota tertua; room kosong dihapus.
+- Lounge diperbarui: roster dan chat menjadi dropdown (chat tertutup secara default); tombol gerak avatar mendukung sentuh tahan dengan pelepasan aman di HP, sementara keyboard desktop tetap tersedia. Uji browser HP masih pending.
 - Detail keputusan dan inspirasi desain: [GRISAN_CIRCUIT](GRISAN_CIRCUIT.md), [ADR](DECISIONS.md).
 
 ### Validasi yang masih terbuka
