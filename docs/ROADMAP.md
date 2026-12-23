@@ -10,6 +10,8 @@ Bagian ini menjadi acuan aktif. Checklist dan snapshot lebih lama tetap disimpan
 - [x] Perbaikan fairness collision: rival contact tidak mengurangi nyawa; pelindung habis tidak mengakhiri attempt.
 - [x] BOOST visual: api knalpot, underglow, speed streaks, FOV kamera dan kenaikan speed selama lima detik.
 - [x] Keluar room dari Lounge dan layar race; attempt aktif ditutup, host ditransfer, pemain dapat pindah room.
+- [x] Lounge: roster dan chat dalam dropdown agar scene 3D lebih lega; chat tertutup secara default.
+- [x] Lounge: tombol gerak mendukung sentuh tahan di HP, tanpa menghapus kontrol keyboard desktop.
 - [x] Main CI #464, Database Migration CI #6, Code Archive #18 SUCCESS.
 - [x] Vercel Production READY pada commit `02eb52a`.
 - [ ] Browser E2E dua akun/perangkat untuk collision, BOOST, leave/host transfer/join room teman dan hasil.
