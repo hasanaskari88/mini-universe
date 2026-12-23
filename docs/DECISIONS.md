@@ -219,3 +219,45 @@ Start dilakukan melalui satu RPC transaksi: validasi host/minimum 2/semua ready/
 **Alasan:** Log Production menunjukkan permintaan kualifikasi berulang ditolak HTTP 409 ketika pemain memiliki attempt kualifikasi lama berstatus `failed`. Gerbang kualifikasi menambah alur dan dapat mengunci pemain sebelum balapan dimulai.
 
 **Dampak:** Room baru dan room waiting aktif memakai `random`; UI tidak lagi menampilkan pilihan mode atau tombol kualifikasi. Attempt kualifikasi lama tetap tersimpan; URL lama ditolak tanpa membuat attempt baru. Jumlah soal, BOOST, reward, race ledger, dan leaderboard tetap sama. Multiplayer E2E dua akun masih wajib.
+
+
+## ADR-028 — Mode sederhana untuk game HTML dan multiplayer
+**Status:** Disetujui pengguna, 23 Desember 2026.
+
+**Keputusan:**
+- Game HTML di `public/games/` berjalan mandiri di browser. Gerakan, animasi, timer, efek, dan state sementara disimpan lokal selama sesi.
+- Untuk kebutuhan hobi/pembelajaran, skor akhir dari HTML boleh dikirim ke profil Grisan tanpa validasi anti-cheat yang kompleks. Data yang dikirim cukup satu ringkasan saat permainan selesai atau pemain memilih simpan.
+- Tidak menulis setiap frame, gerakan, atau jawaban kecil ke PostgreSQL.
+- Game yang punya versi multiplayer lebih menarik diprioritaskan. Multiplayer ditambahkan dengan memanfaatkan room/lounge dan kemampuan realtime yang sudah ada jika cocok; tidak membuat server game, tabel baru, Edge Function baru, atau layanan realtime berbayar sebagai langkah awal.
+- Sinkronisasi multiplayer dibatasi pada event penting (mulai ronde, jawaban/kemajuan, selesai, skor), bukan posisi/animasi setiap frame. Jika game HTML belum bisa diadaptasi dengan ringan, versi solo tetap tersedia.
+- Katalog game tetap satu daftar di `app/games/catalog.ts`; penambahan game HTML cukup menaruh file di `public/games/` dan mendaftarkan metadata di katalog.
+
+**Alasan:** Tujuan utama adalah belajar sambil bermain dan bersenang-senang. Risiko manipulasi skor bukan alasan untuk membangun sistem validasi kompleks yang membebani proyek. Aktivitas visual lokal tidak membutuhkan penyimpanan server.
+
+**Konsekuensi:** Skor game HTML bersifat rekreasi dan tidak dijanjikan sebagai bukti penilaian akademik resmi. Hasil akhir tetap dapat ditampilkan di riwayat Grisan.
+
+## ADR-029 — Satu jalur kerja, tanpa branch fitur rutin
+**Status:** Disetujui pengguna, 23 Desember 2026.
+
+**Keputusan:**
+- Repository Grisan Universe menggunakan `main` sebagai satu-satunya jalur kerja dan rilis.
+- Jangan membuat branch fitur/audit baru untuk pekerjaan rutin. Perubahan langsung dilakukan pada `main`, dikelompokkan dalam commit yang jelas, lalu diuji melalui CI.
+- Tidak membuat Preview deployment. Deployment Production hanya untuk perubahan aplikasi yang memang siap dan sudah lulus pemeriksaan.
+- Dokumentasi-only commit tidak boleh memicu deployment Vercel; pertahankan pengaturan repo yang mengecualikan perubahan docs dari deployment.
+- Assistant/automation bertanggung jawab atas branch yang dibuatnya. Jangan menyatakan pengguna yang membuat atau bertanggung jawab atas branch otomatis tersebut.
+
+**Alasan:** Menghindari pekerjaan berulang, kebingungan source of truth, branch yatim, dan pemborosan kuota deployment.
+
+## ADR-030 — Login satu kali: pilih integrasi paling sederhana yang didukung
+**Status:** Keputusan arah, 23 Desember 2026.
+
+**Keputusan:**
+- Tujuan UX adalah satu login untuk CBT rekanan dan Grisan Universe, tanpa meminta pemain membuat password kedua.
+- Jangan menyalin password CBT ke database Grisan dan jangan meminta pemain mengulang password CBT di endpoint integrasi.
+- Langkah pertama adalah memeriksa apakah CBT dapat menerbitkan sesi/tiket login sementara yang dapat diverifikasi Grisan. Jika tersedia, gunakan alur redirect/tiket singkat dan buat sesi Grisan tanpa meminta password lagi.
+- Jika CBT tidak mendukung mekanisme tersebut, evaluasi penggunaan penyedia identitas bersama. Jangan membangun sistem token/SSO khusus yang kompleks sebelum dukungan nyata dari aplikasi rekanan dipastikan.
+- Selama integrasi belum tersedia, login Grisan yang sekarang tetap menjadi fallback; status ini harus dinyatakan sebagai sementara, bukan SSO aktif.
+
+**Alasan:** Kedua website saat ini menggunakan proyek Supabase Auth berbeda dan identifier internal berbeda. Menyamakan format username/email internal saja tidak menyatukan sesi autentikasi.
+
+**Konsekuensi:** SSO belum aktif. Perubahan pada aplikasi CBT memerlukan akses dan persetujuan pengelola repository rekanan.
