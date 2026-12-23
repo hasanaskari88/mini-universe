@@ -13,7 +13,7 @@ Repository: `heins14/grisan-universe`. Main baseline yang dijaga tetap `a883cd6b
 
 ### Verifikasi dan rilis
 - Supabase Functions CI #20 SUCCESS (Deno type-check).
-- Mini Universe CI #424 masih berjalan saat ringkasan ini disusun.
+- Mini Universe CI #424 SUCCESS (TypeScript check dan production build).
 - Migration source belum diuji pada database non-production atau diterapkan ke Production.
 - Belum ada uji browser, dua akun/perangkat, 15 peserta, atau pengukuran Realtime.
 - Tidak ada deploy Edge Functions/Supabase/Vercel Production. `main` tetap tidak berubah.
