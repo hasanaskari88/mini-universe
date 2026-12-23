@@ -246,3 +246,12 @@ Peringkat kualifikasi juga diturunkan dari hasil tersimpan dengan urutan benar t
 
 - Status verifikasi akhir batch: Supabase Functions CI #29 SUCCESS dan Mini Universe CI #447 SUCCESS (TypeScript + production build).
 - Catatan biaya pengujian: development branch Supabase dikutip US$0.01344/jam; belum dibuat dan tidak ada biaya yang berjalan.
+
+
+## 23 Desember 2026 — Pengujian lokal gratis
+- Menambahkan `.github/workflows/database-migrations.yml` dan `supabase/config.toml` untuk menjalankan Supabase lokal sementara pada GitHub Actions.
+- Migration CI #2 sukses: semua migration dari database kosong diterapkan, kemudian stack dihentikan/dibuang. [Run](https://github.com/heins14/grisan-universe/actions/runs/51255474510).
+- Mini Universe CI #451 sukses: TypeScript check dan production build. [Run](https://github.com/heins14/grisan-universe/actions/runs/51255474484).
+- Memperbaiki delimiter SQL `leave_racing_room` yang sebelumnya membuat migration tidak valid.
+- Tidak membuat Supabase Development Branch/project cloud kedua; tidak ada perubahan Production atau deployment.
+- Browser E2E, uji dua akun/perangkat, Deno check, dan uji kapasitas tetap belum dilakukan.
