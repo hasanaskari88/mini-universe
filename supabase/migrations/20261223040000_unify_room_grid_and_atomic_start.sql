@@ -184,6 +184,17 @@ begin
   if member_count > target_room.max_players then raise exception 'room_capacity_exceeded'; end if;
   if ready_count <> member_count then raise exception 'all_players_must_be_ready'; end if;
 
+  -- If the host chooses a non-qualification grid, any unfinished room
+  -- qualification is closed as failed in this same start transaction.
+  -- Active solo practice is never touched and still blocks the start.
+  if target_room.grid_mode <> 'qualification' then
+    update public.racing_attempts
+    set status = 'failed', completed_at = now(), updated_at = now()
+    where room_id = p_room_id
+      and attempt_type = 'qualification'
+      and status = 'active';
+  end if;
+
   select count(*) into active_count
   from public.racing_attempts a
   join public.racing_room_players rp on rp.player_id = a.player_id
