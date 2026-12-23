@@ -158,3 +158,17 @@ Keputusan:
 - Countdown memakai `racing_rooms.started_at`; attempt dan hasil tetap di `racing_attempts`.
 Alasan: Memberi fleksibilitas kepada pemain, menghindari kualifikasi berulang, dan menekan beban database tanpa menambah kompleksitas operasional.
 Batas: Keputusan ini belum diimplementasikan. Layanan realtime terpisah hanya dievaluasi bila pengukuran membuktikan Supabase Realtime tidak cukup. Lihat [Keputusan Starting Grid dan Realtime Room](ROOM_STARTING_GRID_AND_REALTIME_DECISIONS_2026-12-23.md).
+
+
+## ADR-024 — Satu kontrak terpadu untuk room multiplayer
+Status: Arah arsitektur disetujui untuk implementasi bertahap, 23 Desember 2026.
+- Starting grid memiliki tiga mode: qualification, solo-best, random. Mode disimpan di `racing_rooms` dan dikunci saat start.
+- Mode solo-best mengambil hasil practice selesai milik pemain yang sama; peserta tanpa hasil valid mendapat fallback undian server.
+- Qualification menentukan grid saja; reward harus dikontrol eksplisit berdasarkan `attempt_type` agar tidak terjadi poin ganda.
+- Host start harus atomik/idempotent untuk semua anggota; satu sesi menyiapkan attempt race pada `racing_attempts` yang sama.
+- `started_at` menjadi timestamp countdown bersama. Semua klien menghitung mundur lokal, bukan membaca DB per detik.
+- Roster memakai private Realtime Broadcast → snapshot Edge Function; refresh manual menjadi fallback. Tidak ada polling berkala.
+- Pembersihan room kedaluwarsa tidak dijalankan pada setiap aksi lobby; cukup saat create atau maintenance terjadwal.
+- Posisi kart hanya melalui transport realtime terbatas, tidak ditulis per frame ke Postgres. Layanan eksternal hanya dipertimbangkan setelah uji beban/latency.
+- Tetap satu scene Three.js, satu `racing-game`, satu `racing_attempts`, satu `racing_rooms`, dan satu `racing_room_players`.
+Detail dan status Production: [ROOM_ARCHITECTURE_RECONCILIATION_2026-12-23.md](ROOM_ARCHITECTURE_RECONCILIATION_2026-12-23.md). Dokumen ini menggantikan asumsi implementasi parsial yang hanya mewajibkan qualification.
