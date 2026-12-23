@@ -236,3 +236,14 @@ Catatan: CI/build saja tidak membuktikan sinkronisasi browser dua akun. Jangan m
 - [ ] Uji desktop dan HP.
 
 CI/build bukan pengganti E2E. Belum ada klaim stabil atau deployment Production.
+
+
+## Catatan validasi CI — 23 Desember 2026
+
+- Mini Universe CI #513: **SUCCESS** (TypeScript check dan production build).
+- Supabase Functions CI #38: **SUCCESS** (Deno check untuk Edge Functions, termasuk racing-lobby dan racing-game).
+- Code Archive #150 (commit kode) dan #151 (commit dokumentasi): **SUCCESS**.
+- Database Migration CI #14: percobaan pertama gagal pada langkah **Start disposable local Supabase stack**; langkah `supabase db reset` tidak berjalan. Ini kegagalan infrastruktur sebelum migrasi diuji, bukan laporan SQL migration gagal. Percobaan ulang job sedang berjalan saat catatan ini dibuat.
+- Browser E2E dua akun/perangkat tetap belum dilakukan. Belum ada deployment Production.
+
+Jadi validasi kode dan Edge Function sudah lulus, tetapi validasi migration reset dan gameplay end-to-end belum boleh dinyatakan selesai.

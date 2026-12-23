@@ -404,3 +404,14 @@ Isu yang benar-benar masih terbuka:
 - [ ] Migration reset, Deno check, TypeScript/build, Code Archive harus lulus.
 - [ ] Browser E2E dua akun: create/join/ready/start/countdown/5 soal/BOOST/finish/leave/host transfer/reconnect/expired room.
 - [ ] Audit full fitur Universe selain room/gameplay masih belum selesai.
+
+
+## Catatan validasi CI — 23 Desember 2026
+
+- Mini Universe CI #513: **SUCCESS** (TypeScript check dan production build).
+- Supabase Functions CI #38: **SUCCESS** (Deno check untuk Edge Functions, termasuk racing-lobby dan racing-game).
+- Code Archive #150 (commit kode) dan #151 (commit dokumentasi): **SUCCESS**.
+- Database Migration CI #14: percobaan pertama gagal pada langkah **Start disposable local Supabase stack**; langkah `supabase db reset` tidak berjalan. Ini kegagalan infrastruktur sebelum migrasi diuji, bukan laporan SQL migration gagal. Percobaan ulang job sedang berjalan saat catatan ini dibuat.
+- Browser E2E dua akun/perangkat tetap belum dilakukan. Belum ada deployment Production.
+
+Jadi validasi kode dan Edge Function sudah lulus, tetapi validasi migration reset dan gameplay end-to-end belum boleh dinyatakan selesai.

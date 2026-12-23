@@ -365,3 +365,14 @@ Detail: [LOUNGE_WAITING_ROOM_SYNC_AUDIT_2026-12-23.md](LOUNGE_WAITING_ROOM_SYNC_
 - Luluskan CI migration reset, Deno check, TypeScript/build, dan Code Archive.
 - Uji browser dua akun/perangkat sampai hasil dan klasemen.
 - Setelah alur inti lulus, lanjut audit regresi fitur Universe lainnya. Tidak menambah fitur baru selama stabilisasi.
+
+
+## Catatan validasi CI — 23 Desember 2026
+
+- Mini Universe CI #513: **SUCCESS** (TypeScript check dan production build).
+- Supabase Functions CI #38: **SUCCESS** (Deno check untuk Edge Functions, termasuk racing-lobby dan racing-game).
+- Code Archive #150 (commit kode) dan #151 (commit dokumentasi): **SUCCESS**.
+- Database Migration CI #14: percobaan pertama gagal pada langkah **Start disposable local Supabase stack**; langkah `supabase db reset` tidak berjalan. Ini kegagalan infrastruktur sebelum migrasi diuji, bukan laporan SQL migration gagal. Percobaan ulang job sedang berjalan saat catatan ini dibuat.
+- Browser E2E dua akun/perangkat tetap belum dilakukan. Belum ada deployment Production.
+
+Jadi validasi kode dan Edge Function sudah lulus, tetapi validasi migration reset dan gameplay end-to-end belum boleh dinyatakan selesai.
