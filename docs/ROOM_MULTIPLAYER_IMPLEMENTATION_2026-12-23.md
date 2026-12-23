@@ -46,7 +46,7 @@ Migration belum diterapkan ke database mana pun. SQL perlu direview dan diuji pa
 ## Batas yang masih terbuka
 1. SQL migration belum diuji/dijalankan di database non-production. Pastikan RPC, constraint, JSONB question validation, dan grants benar sebelum apply.
 2. Reconnect mengembalikan attempt/soal/score/BOOST tersimpan, tetapi pemulihan penuh posisi lintasan dan state visual balapan yang sedang berjalan masih perlu diuji dan disempurnakan.
-3. UI hasil akhir room/leaderboard bersama belum selesai; status room finished sudah disiapkan server-side.
+3. UI standings room dasar sudah menampilkan peringkat, jawaban benar, durasi, dan BOOST dari ledger; uji visual dan integrasi hasil ke leaderboard global masih terbuka.
 4. Perlu uji 2 akun untuk tiga mode, klik start ganda, host leave/disconnect, qualification gagal/ditinggalkan, active practice conflict, countdown, answer/fail, dan reconnect.
 5. Baru setelah 2 akun stabil, uji 15 akun serta ukur pesan/latency/reconnect dan kuota Realtime.
 6. Jangan menganggap target 15 pemain atau 20–100 pemain sudah terbukti hanya karena kapasitas database/UI tersedia.
