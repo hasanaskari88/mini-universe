@@ -428,3 +428,16 @@ Catatan ini **menggantikan status migration yang masih tertulis pending/gagal pa
 - Tidak ada perubahan database Production, Edge Function Production, atau deployment Production/Preview.
 
 **Gerbang berikutnya:** lakukan browser E2E dua akun pada environment aman sebelum rilis. Jika browser automation tetap tidak tersedia, gunakan uji manual dua perangkat dan catat hasil nyata; jangan menggantinya dengan klaim berdasarkan CI/build.
+
+
+## 24 Desember 2026 — audit statis lanjutan dan pembersihan scoring
+
+- Menindaklanjuti arahan agar pekerjaan tidak berhenti saat pengujian dua perangkat belum tersedia.
+- Code Archive #155 dikonfirmasi SUCCESS; arsip HTML berhasil dibuat dan diunggah.
+- Review source menemukan sisa cabang scoring legacy: attempt bertipe qualification masih mendapat nol poin pada penyelesaian. Cabang itu dihapus pada commit `1dca88b642ac0b3aab416f3e5556f9563ea29469`; formula runtime menjadi satu.
+- Histori qualification lama tidak dihapus. Migration tetap menutup attempt qualification yang masih aktif sebagai pembersihan kompatibilitas saat room dimulai.
+- Menyegarkan prioritas Roadmap, Known Issues, Testing, dan Arsip Induk. Checklist qualification lama ditandai historis, bukan instruksi uji yang masih berlaku.
+- Audit berikutnya: telusuri penyimpanan hasil/poin, leaderboard Lounge, riwayat pemain dan admin, serta leave/host transfer dari source + migration.
+- CI dan Code Archive yang dipicu commit scoring/dokumentasi harus diperiksa setelah workflow selesai; tidak menganggap sukses sebelum ada hasil.
+- Pengujian dua akun/perangkat, HP dan reconnect tetap menunggu ketersediaan perangkat, tetapi tidak menghentikan audit statis.
+- Tidak ada perubahan Production database, Edge Function Production, Vercel Production, atau Preview deployment.
