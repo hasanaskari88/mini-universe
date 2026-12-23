@@ -63,3 +63,10 @@ Branch audit tetap menjadi tempat integrasi. `main`, Supabase Production, dan Ve
 - RPC baru/diubah memakai `search_path = ''` dan seluruh tabel dirujuk dengan schema `public`; akses execute dibatasi ke `service_role`.
 - Supabase Functions CI #29 SUCCESS setelah perubahan Edge Function. Migration SQL masih belum dapat diuji: akun hanya memiliki project Production aktif dan belum ada development branch.
 - Quotation Supabase untuk development branch: **US$0.01344 per jam**. Branch belum dibuat dan tidak ada biaya yang dimulai; perlu persetujuan eksplisit sebelum membuatnya.
+
+
+### Kebijakan pengujian tanpa biaya — 23 Desember 2026
+- Tidak menggunakan Supabase Development Branch, project cloud kedua, atau layanan eksternal berbayar untuk testing.
+- Validasi schema/RPC dijalankan pada PostgreSQL ephemeral di GitHub Actions; setelah selesai, container dibuang.
+- Uji UI dan dua akun memakai browser/dev server lokal dengan backend test lokal/ephemeral; tidak mengubah data Production.
+- Hanya pengujian kapasitas/latensi yang benar-benar membutuhkan layanan realtime remote yang boleh dipertimbangkan kemudian, dan tidak dibuat sebelum ada bukti kebutuhan serta persetujuan biaya.
