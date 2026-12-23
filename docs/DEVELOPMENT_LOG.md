@@ -523,3 +523,13 @@ Catatan ini **menggantikan status migration yang masih tertulis pending/gagal pa
 - Code Archive #220 SUCCESS untuk source kart Realtime; Code Archive #227 SUCCESS setelah pembaruan arsip/dokumentasi.
 - Browser E2E dua akun/perangkat masih belum dilakukan; tetap menunggu perangkat dan tidak diklaim lulus.
 - Production DB/Edge Functions/Vercel tidak diubah; tidak ada Preview deployment.
+
+
+## 24 Desember 2026 — konsolidasi batch Room/Race
+
+- Pengguna mengingatkan bahwa temuan harus dikumpulkan dan diselesaikan sebagai satu batch, serta status dokumen harus konsisten agar pekerjaan selesai tidak dibuka kembali.
+- Dibuat satu sumber status: `docs/BATCH_REPAIR_STATUS_2026-12-24.md`, berisi akar masalah, perubahan, status validasi, batas rilis, dan gerbang penutupan batch.
+- Batch kode tambahan: attempt yang sudah selesai saat reload diarahkan kembali ke Lounge; ranking room menggunakan tie-break nama pemain yang sama dengan leaderboard global.
+- Commit source: `f6d0dd2c6084ff159d1076e859005c5315bb78a7`, `631ef21b817b442c295a610262f80b21e81c1a21`, `94f3b5f54992615de88e13b74cc548a42259f6b2`.
+- Mini Universe CI dan Supabase Functions CI untuk batch terbaru sedang berjalan saat pencatatan; belum dinyatakan lulus.
+- Tidak ada perubahan Production atau deployment. E2E tetap menunggu perangkat dan bukan blocker audit source.
