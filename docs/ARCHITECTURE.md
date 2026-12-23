@@ -97,3 +97,11 @@ Saat ini `three-world-scene.tsx` hanya menampilkan `current.slice(0, 12)` avatar
 - Gate dan obstacle menggunakan period 250 unit yang sama. Obstacle pertama setelah gate diposisikan sekitar 28 unit di depan agar pemain punya waktu pulih setelah menjawab.
 - HUD membedakan nilai lokal sementara (KOIN SESI, SKOR SESI) dari poin akun yang dicatat setelah lima soal selesai.
 - Edge Function `racing-game` v10 live; `verify_jwt=true`.
+
+
+## Multiplayer room race — source audit 23 Desember 2026
+Room lifecycle tetap di `racing_rooms` dan membership di `racing_room_players`. Grid mode disimpan pada room. Start host menggunakan satu RPC transaksi untuk membuat semua race attempts di ledger `racing_attempts` dan menetapkan timestamp countdown bersama. Client tidak membuat attempt per pemain secara independen.
+
+Satu `ThreeRacingScene` menangani solo dan room. Dalam room, rival AI disembunyikan dan kart anggota lain dirender dari private Realtime Broadcast. Broadcast sekitar 4 Hz/pemain hanya untuk gerak visual; jawaban, BOOST, durasi, hasil, reward, dan status room tetap divalidasi server. Tidak ada posisi per-frame ke PostgreSQL dan tidak ada polling DB untuk gerak/countdown.
+
+Transport belum dinilai pada beban 15 peserta. Pertahankan Supabase Realtime sampai hasil uji menunjukkan perlu alternatif khusus.
