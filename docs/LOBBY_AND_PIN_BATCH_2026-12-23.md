@@ -45,3 +45,5 @@ PIN custom sebaiknya berbeda per anak. Hindari memakai satu PIN bersama untuk sa
 - Tombol Reset PIN dari daftar peserta sekarang langsung membuka tab Kartu PIN dengan kode pemain terisi.
 - GitHub Actions #371 lulus pada kode sebelumnya. Perbaikan terbaru berada pada commit `6cd7cda`; CI #373 sedang berjalan saat catatan ini diperbarui.
 - Migration belum diterapkan dan Edge Function admin belum dideploy. Production tetap tidak berubah.
+
+- Perbaikan tambahan: API menolak payload reset massal yang format daftar pemainnya bukan array; ini mencegah permintaan malformed ditafsirkan sebagai reset seluruh peserta.
