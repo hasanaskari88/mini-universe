@@ -710,3 +710,11 @@ Temuan penting Production: DB aktif masih 18 migration, room capacity 8, belum m
 Catatan historis yang menyebut host start/countdown/remote kart belum dibuat sudah superseded oleh source audit terbaru. Implementasi source kini mencakup tiga grid mode, RPC start atomik, roster row locking, countdown timestamp bersama, race attempt pada ledger yang sama, kart remote melalui Broadcast, standings, dan leave/fail untuk pemain yang keluar saat race. CI #447 dan Supabase Functions CI #29 SUCCESS.
 
 Yang masih menjadi gate rilis: migration 20261223010000–20261223040000 belum diuji pada database non-production; browser test dua akun dan 15 peserta belum dilakukan; reconnect visual penuh dan host disconnect tanpa aksi leave belum dibuktikan. Production dan main tetap tidak berubah. Supabase branch development dikutip US$0.01344/jam dan belum dibuat menunggu persetujuan biaya.
+
+
+## Status bank soal rekanan — 23 Desember 2026
+- Source Grisan memiliki migration cache privat, RPC atomik, Edge Function actions question-list/question-sync, dan halaman /admin/questions.
+- Source endpoint read-only TKA berada di branch rekanan feat/grisan-readonly-question-sync; belum merge/deploy.
+- Migration CI #11 sedang berjalan; Main CI #499 antre; Functions CI #35 SUCCESS.
+- Sinkronisasi Production belum aktif: perlu migration lulus + apply, deploy Edge Function v8, endpoint TKA deploy, serta dua secret server.
+- Detail: [ADMIN_FOUNDATION_AND_UNIVERSE_ROADMAP_2026-12-23](ADMIN_FOUNDATION_AND_UNIVERSE_ROADMAP_2026-12-23.md).
