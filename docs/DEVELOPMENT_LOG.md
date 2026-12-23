@@ -255,3 +255,11 @@ Peringkat kualifikasi juga diturunkan dari hasil tersimpan dengan urutan benar t
 - Memperbaiki delimiter SQL `leave_racing_room` yang sebelumnya membuat migration tidak valid.
 - Tidak membuat Supabase Development Branch/project cloud kedua; tidak ada perubahan Production atau deployment.
 - Browser E2E, uji dua akun/perangkat, Deno check, dan uji kapasitas tetap belum dilakukan.
+
+## 23 Desember 2026 — sinkronisasi arsip dan review multiplayer
+- Meninjau ulang dokumen implementasi multiplayer, rekonsiliasi arsitektur, strategi testing, dan known issues terhadap hasil CI terbaru.
+- Memperbaiki catatan historis yang sebelumnya masih menyebut migration belum pernah diuji: seluruh migration sudah lulus instalasi bersih pada Supabase lokal ephemeral melalui GitHub Actions; Production tetap belum disentuh.
+- Memperjelas bahwa uji instalasi bersih tidak sama dengan uji upgrade dari schema Production, dan tidak menggantikan browser/two-account/15-player E2E.
+- Meninjau alur lounge → start room → route race: host memulai lewat Edge Function, perubahan status room memicu navigasi anggota, countdown memakai timestamp server, dan kart remote memakai Broadcast 4 Hz. Ini review source, bukan bukti uji runtime.
+- Tidak membuat Supabase Development Branch, tidak menjalankan deployment, dan tidak mengubah `main` atau database Production.
+- Langkah verifikasi berikutnya tetap uji browser dua akun pada backend Supabase lokal yang sama; jika autentikasi/realtime lokal belum dapat dijalankan stabil, dokumentasikan blocker sebelum mempertimbangkan layanan cloud.
