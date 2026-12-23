@@ -64,3 +64,13 @@ Migration 20261222041658_harden_room_lifecycle_and_server_broadcasts:
 - Migration yang sama mencabut privilege tabel anon/authenticated dan memberikan kembali hanya SELECT serta UPDATE kolom aman bagi authenticated.
 - Verifikasi live: constraint avatar tervalidasi; 3/3 profil tetap lengkap; authenticated dapat SELECT tetapi tidak dapat INSERT, table UPDATE, DELETE, TRUNCATE, TRIGGER, atau REFERENCES. UPDATE kolom hanya display_name, avatar_key, avatar_config, updated_at.
 - Belum dilakukan provisioning akun baru melalui Edge Function atau browser; itu menjadi uji penerimaan berikutnya.
+
+
+## Room grid dan race attempts — migration source 23 Desember 2026
+Migration baru `20261223040000_unify_room_grid_and_atomic_start.sql` menambahkan:
+- `racing_rooms.grid_mode`: `qualification | solo_best | random`.
+- RPC `set_racing_room_grid_mode(room, host, mode)`: lock room, cek host/status, update mode dan reset seluruh `is_ready=false` dalam satu transaksi.
+- RPC `start_racing_room(room, host, questions)`: idempotent; validasi roster, minimum 2, semua ready, eligibility mode, dan konflik attempt aktif; hitung/persist grid; buat attempt race seluruh pemain; atur `started_at` bersama.
+- `complete_racing_attempt` reward gating: qualification hanya placement dan tidak memberi poin tambahan; practice/race tetap melalui `player_point_events`.
+
+Tidak ada tabel qualification/results baru. `racing_attempts` tetap menjadi sumber practice, qualification, race, durasi, grid, dan hasil. Migration belum diuji atau diterapkan di Production; tinjau dan uji pada database non-production sebelum rilis.
