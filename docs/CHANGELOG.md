@@ -1,3 +1,8 @@
+## 24 Desember 2026 — integrasi bank soal menunggu endpoint CBT
+- Memastikan endpoint snapshot read-only yang dipanggil Grisan belum ada pada branch main repositori CBT rekanan.
+- Mempertahankan generator soal Grisan sebagai fallback; tidak mengubah database atau membocorkan kunci jawaban.
+- Rincian: [Audit Terpadu Alur Pendukung](UNIVERSE_SUPPORT_FLOW_AUDIT_2026-12-24.md).
+
 ## 24 Desember 2026 — paginasi profil/kelas diseragamkan
 - Admin activity, daftar pemain/kelas, reset PIN massal, dan leaderboard kini membaca semua halaman secara stabil.
 - Mini Universe CI 51462469809, Supabase Functions CI 51462469871, dan Code Archive 51462469892 SUCCESS.
