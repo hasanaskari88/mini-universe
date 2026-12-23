@@ -292,3 +292,16 @@ Urutan yang tersisa:
 - [ ] Adapter hasil untuk game HTML agar skor server tercatat pada identitas pemain yang sama.
 
 Rincian dan keputusan keamanan: [ADMIN_FOUNDATION_AND_UNIVERSE_ROADMAP_2026-12-23](ADMIN_FOUNDATION_AND_UNIVERSE_ROADMAP_2026-12-23.md).
+
+
+## Sinkronisasi soal rekanan — 23 Desember 2026
+- [x] Source cache privat paket/soal dan sync log.
+- [x] RPC server-only untuk menyimpan snapshot atomik, batas 100 paket/5.000 soal.
+- [x] Source Edge Function action question-list dan question-sync.
+- [x] Halaman pengelola /admin/questions.
+- [x] Endpoint read-only rekanan disiapkan pada branch feat/grisan-readonly-question-sync.
+- [ ] Database Migration CI #11 SUCCESS dan apply migration Production.
+- [ ] Deploy Edge Function v8 setelah migration aktif.
+- [ ] Merge/deploy endpoint rekanan setelah build dan schema diverifikasi.
+- [ ] Set TKA_QUESTION_SYNC_URL dan TKA_QUESTION_SYNC_TOKEN sebagai secret server.
+- [ ] Uji sync read-only, cek jumlah paket/soal, checksum, serta kunci tetap privat.
