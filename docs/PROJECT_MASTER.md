@@ -936,3 +936,11 @@ Catatan ini **menggantikan status migration yang masih tertulis pending/gagal pa
 - Code Archive #220 SUCCESS untuk source kart Realtime; Code Archive #227 SUCCESS setelah pembaruan arsip/dokumentasi.
 - Browser E2E dua akun/perangkat masih belum dilakukan; tetap menunggu perangkat dan tidak diklaim lulus.
 - Production DB/Edge Functions/Vercel tidak diubah; tidak ada Preview deployment.
+
+
+
+## Prioritas produk berikutnya — pemulihan room dan kendali admin (24 Desember 2026)
+
+Laporan koneksi room terputus dan kesulitan keluar/ganti akun telah diaudit pada source. Realtime error tidak otomatis menghapus membership; leave server mensyaratkan membership masih ada sebelum RPC, sedangkan UI hanya melepas snapshot setelah respons sukses. Ini membuka kemungkinan tampilan room stale saat membership sudah berubah atau request leave gagal. Penyebab kasus aktual belum pasti.
+
+Halaman admin activity saat ini belum memiliki sort/filter/select/delete history; riwayat yang ditampilkan dibatasi 40 terbaru. Belum ada room console seluruh status maupun force close. Batch berikutnya memprioritaskan leave idempotent/recovery UI + ganti akun, lalu room console/force close atomik, lalu pengelolaan riwayat yang menjaga ledger. Detail: [ROOM_RECOVERY_ADMIN_CONTROL_AUDIT_2026-12-24](ROOM_RECOVERY_ADMIN_CONTROL_AUDIT_2026-12-24.md).
