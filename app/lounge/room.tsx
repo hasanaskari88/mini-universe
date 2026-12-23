@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import ThreeWorldScene from "../components/three-world-scene";
 import AvatarThumbnail from "../components/avatar-thumbnail";
+import LoungeLeaderboard from "./leaderboard";
 
 type RoomPlayer = { display_name: string; avatar_key: string; avatar_config?: import("../components/three-world-scene").AvatarConfig };
 type LobbyPlayer = { playerId: string; displayName: string; avatarKey: string; avatarConfig?: import("../components/three-world-scene").AvatarConfig; isReady: boolean; isHost: boolean; qualificationStatus: "not_started" | "in_progress" | "failed" | "qualified"; qualificationRank: number | null; qualificationCorrect: number | null; qualificationBoost: number | null; qualificationElapsedMs: number | null; soloBestStatus: "available" | "random_fallback"; soloBestCorrect: number | null; soloBestBoost: number | null };
@@ -229,6 +230,7 @@ export default function LoungeRoom() {
       </div> : <div className="room-empty-state"><strong>Belum ada room terbuka.</strong><span>Buat room pertama dan undang teman menggunakan kode room.</span></div>}
       {roomError ? <p className="room-browser-error" role="alert">{roomError}</p> : null}
       <Link className="room-browser-profile-link" href="/profile">Atur avatar dan profil →</Link>
+      <LoungeLeaderboard/>
     </section>
   </main>;
 
@@ -279,6 +281,7 @@ export default function LoungeRoom() {
         <small className="lounge-chat-note">{roomChannelReady ? "Pesan sementara · tanpa pesan pribadi atau tautan" : "Menghubungkan chat room..."}</small>
       </section>
       </details>
+      <details className="lounge-leaderboard-dropdown"><summary className="lounge-dropdown-trigger">🏆 KLASEMEN UNIVERSE</summary><LoungeLeaderboard/></details>
       <div className="lounge-bottom lounge-game-controls">
         <div className="lounge-control-pad" aria-label="Kontrol gerak avatar"><button onPointerDown={(event) => startMove(event, "ArrowLeft")} onPointerUp={(event) => stopMove(event, "ArrowLeft")} onPointerCancel={(event) => stopMove(event, "ArrowLeft")} onLostPointerCapture={() => window.dispatchEvent(new KeyboardEvent("keyup", { key: "ArrowLeft" }))} aria-label="Bergerak kiri">←</button><button onPointerDown={(event) => startMove(event, "ArrowUp")} onPointerUp={(event) => stopMove(event, "ArrowUp")} onPointerCancel={(event) => stopMove(event, "ArrowUp")} onLostPointerCapture={() => window.dispatchEvent(new KeyboardEvent("keyup", { key: "ArrowUp" }))} aria-label="Bergerak maju">↑</button><button onPointerDown={(event) => startMove(event, "ArrowDown")} onPointerUp={(event) => stopMove(event, "ArrowDown")} onPointerCancel={(event) => stopMove(event, "ArrowDown")} onLostPointerCapture={() => window.dispatchEvent(new KeyboardEvent("keyup", { key: "ArrowDown" }))} aria-label="Bergerak mundur">↓</button><button onPointerDown={(event) => startMove(event, "ArrowRight")} onPointerUp={(event) => stopMove(event, "ArrowRight")} onPointerCancel={(event) => stopMove(event, "ArrowRight")} onLostPointerCapture={() => window.dispatchEvent(new KeyboardEvent("keyup", { key: "ArrowRight" }))} aria-label="Bergerak kanan">→</button></div>
         <span className="lounge-hint">GERAKKAN AVATAR · DEKATI PORTAL BIRU · TEKAN E</span>
