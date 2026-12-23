@@ -214,3 +214,11 @@ Peringkat kualifikasi juga diturunkan dari hasil tersimpan dengan urutan benar t
 - Refresh manual room akan menjadi fallback ketika Realtime putus. Tidak menulis posisi kart per frame ke PostgreSQL.
 - Belum mengimplementasikan mode grid, host start, countdown, atau kart remote; belum ada migration/deploy dan uji browser/multi-akun.
 - Lihat `ROOM_STARTING_GRID_AND_REALTIME_DECISIONS_2026-12-23.md`.
+
+
+## 23 Desember 2026 — audit ulang menyeluruh room dan multiplayer
+- Audit ulang source branch dan schema Supabase Production secara read-only agar mode grid opsional tidak menjadi tambalan di atas sistem kualifikasi wajib.
+- Temuan: Production masih 18 migration, capacity 8, belum memiliki room_id/attempt_type/grid_position/elapsed_ms; fungsi live racing-lobby v4 dan racing-game v10. `started_at` dan trigger Broadcast sudah ada.
+- Source room belum punya grid_mode/host start/countdown/official race/remote kart. Realtime roster sudah event-driven; tidak ada polling interval. Namun cleanupExpiredRooms masih dijalankan pada hampir semua aksi lobby dan perlu dipindah agar tidak menambah operasi tulis saat refresh.
+- Menetapkan satu kontrak untuk qualification, solo-best, random, fallback undian, host start atomik, countdown lokal dari timestamp server, satu ledger attempt, dan gerak kart Broadcast terbatas.
+- Tidak ada perubahan kode gameplay, migration, database, atau deployment dalam batch audit ini. Dokumen acuan: `ROOM_ARCHITECTURE_RECONCILIATION_2026-12-23.md`.
