@@ -313,3 +313,11 @@
 - Menyamakan tie-break hasil room dengan leaderboard global hingga nama pemain.
 - Commit: `f6d0dd2c6084ff159d1076e859005c5315bb78a7`, `631ef21b817b442c295a610262f80b21e81c1a21`, `94f3b5f54992615de88e13b74cc548a42259f6b2`.
 - CI batch terbaru menunggu; tidak ada deploy Production/Preview.
+
+
+
+## 24 Desember 2026 — audit pemulihan room dan fitur pengelola
+
+- Menambahkan audit source untuk pemulihan leave saat Realtime putus, ganti akun, room console/force close, serta pengelolaan riwayat.
+- Temuan dicatat sebagai pekerjaan batch berikutnya; belum ada perubahan runtime atau database.
+- Detail: [ROOM_RECOVERY_ADMIN_CONTROL_AUDIT_2026-12-24](ROOM_RECOVERY_ADMIN_CONTROL_AUDIT_2026-12-24.md).
