@@ -78,6 +78,11 @@ export default function RacingPage() {
     const activeGrade = activeRoomId && [3, 4, 5, 6].includes(roomGrade) ? roomGrade : grade;
     const officialRoomRace = Boolean(activeRoomId);
     const { data, error: invokeError } = await supabase.functions.invoke("racing-game", { body: officialRoomRace ? { action: "start_room", roomId: activeRoomId } : { action: "start", grade: activeGrade, ...(activeRoomId ? { roomId: activeRoomId } : {}) } });
+    if (!invokeError && data?.attemptFinished && officialRoomRace) {
+      router.replace("/lounge");
+      setLoading(false);
+      return;
+    }
     if (invokeError || !data?.attemptId || !data?.question) {
       setError(data?.error || invokeError?.message || "Belum dapat memulai balapan.");
       setLoading(false); return;
