@@ -937,3 +937,13 @@ html:has(.buto-playing),body:has(.buto-playing){height:100%;overflow:hidden}
 .admin-question-runs .is-complete{color:#16805b}.admin-question-runs .is-other{color:#a16b18}
 .admin-question-warning{padding:12px 14px;border-radius:12px;background:#fff7e6;color:#775a24;font-size:11px;line-height:1.6}
 @media(max-width:700px){.admin-question-sync-card{align-items:stretch;flex-direction:column}.admin-question-sync-card button{width:100%}.admin-question-stats{grid-template-columns:1fr 1fr}.admin-question-list article{grid-template-columns:1fr auto}.admin-question-list small{grid-column:1/-1}}
+
+.admin-question-hint{margin:-8px 0 0;color:#718694;font-size:11px;line-height:1.55}
+.admin-question-assignments{display:grid;gap:8px}
+.admin-question-assignments article{display:grid;grid-template-columns:minmax(150px,1fr) minmax(200px,1.2fr) auto;align-items:center;gap:10px;padding:12px;border:1px solid #dfe9ef;border-radius:13px;background:#fbfdff}
+.admin-question-assignments article div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.admin-question-assignments strong{color:#244357;font-size:12px}.admin-question-assignments small{color:#82929c;font-size:10px}
+.admin-question-assignments select{width:100%;min-width:0;padding:10px;border:1px solid #d5e2e8;border-radius:10px;background:#fff;color:#345267;font-size:11px}
+.admin-question-assignments button{padding:10px 13px;border-radius:10px;background:#174e4c;color:#fff;font-size:10px;font-weight:1000;white-space:nowrap}
+.admin-question-assignments button:disabled{opacity:.4;cursor:not-allowed}
+@media(max-width:700px){.admin-question-assignments article{grid-template-columns:1fr}.admin-question-assignments button{width:100%}}
