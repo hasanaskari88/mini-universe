@@ -13,13 +13,14 @@ Menghubungkan portal Lounge ke halaman Grisan Circuit yang sama untuk menjalanka
 - Portal dan tombol Lounge membawa `roomId` serta kelas room ke halaman `/racing`; tidak dibuat halaman atau engine kedua.
 - Halaman balap menampilkan mode kualifikasi dan kembali ke Lounge setelah hasil/attempt gagal.
 - `racing-lobby` membaca hasil kualifikasi dari `racing_attempts` yang sama dan menampilkannya pada roster: status, jumlah benar, dan waktu selesai.
+- Roster mengurutkan hasil kualifikasi secara deterministik: jumlah jawaban benar terbanyak, waktu tercepat, lalu ID pemain sebagai pemutus seri; peringkat ditampilkan sebagai dasar starting grid, bukan grid balap yang sudah aktif.
 - Tombol `SAYA SIAP` hanya aktif setelah kualifikasi selesai; Edge Function `racing-lobby` memvalidasi syarat yang sama di server.
 - `racing-game` mengirim broadcast `room_changed` setelah kualifikasi selesai/gagal agar roster pemain lain ikut diperbarui tanpa polling cepat.
 - Migration `20261223030000_record_racing_attempt_elapsed_time.sql` menyimpan durasi resmi pada `racing_attempts.elapsed_ms` ketika attempt selesai, untuk dasar pemeringkatan kualifikasi.
 
 ## Batas yang belum boleh dianggap selesai
 - Status siap kini terkunci sampai kualifikasi selesai; belum ada host start yang memulai race bersama.
-- Kualifikasi sudah menyimpan skor dan waktu; belum dipakai untuk menyusun starting grid 5×3.
+- Peringkat kualifikasi sudah dihitung dan ditampilkan; belum dipetakan ke starting grid 5×3 atau posisi kart dalam scene.
 - Belum ada host start, countdown bersama, status room `starting/racing/finished`, remote kart, atau hasil race bersama.
 - Scene masih memvisualisasikan kart lokal dan dua rival AI; belum menampilkan 14 peserta room.
 - Migration kapasitas 15 yang sudah ada di source belum diterapkan ke database aktif.
