@@ -309,3 +309,13 @@ Peringkat kualifikasi juga diturunkan dari hasil tersimpan dengan urutan benar t
 - Database Migration CI #13 SUCCESS; migration diterapkan ke Production. Main CI #506 SUCCESS; Supabase Functions CI #36/#37 SUCCESS.
 - Vercel Production dpl_DL9tKZNg8pxhS5hBRmye57YHPVuH READY pada commit f11ee66b7e27202c3f64bb970a6e7502f0c7be33.
 - Batas: paket yang dipilih belum dipakai runtime game; question-provider dan validator server masih harus dibuat. Sinkronisasi TKA belum aktif karena endpoint rekanan belum merge/deploy dan secret belum diatur.
+
+
+## 23 Desember 2026 — integrasi audit sinkronisasi Lounge ke arsip utama
+- Menggabungkan hasil audit waiting room ke Arsip Induk dan menyelaraskan README, arsitektur, roadmap, known issues, testing, serta keputusan ADR-031.
+- Konfirmasi Production: trigger database sudah mengirim private `room_changed`; dugaan awal tentang tidak adanya broadcast lobby telah dinyatakan tidak berlaku. Tidak menambahkan event duplikat.
+- Pengukuran read-only: 11 event tersimpan pada 3 topik room selama 24 jam; angka ini bukan total billing messages. Tidak ada indikasi volume berlebih dari pengukuran tersebut.
+- Dua log `Unauthorized` pada private topic tetap menjadi temuan terbuka; penyebab spesifik belum dipastikan dan perlu ditelusuri dari lifecycle session/token, subscription, membership, serta cleanup channel.
+- Keputusan sistemik: pertahankan Supabase Realtime, snapshot server, private policy, dan refresh manual room-list. Tidak menambah provider, polling, schema, migration, tabel, Edge Function, atau logging per frame.
+- Pekerjaan berikutnya ditetapkan di Roadmap: telusuri auth, coalesce refresh snapshot, uji dua akun/reconnect, ukur request/latency, lalu perbarui seluruh arsip sebelum gerbang rilis.
+- Tidak ada perubahan kode, database, atau deployment Production pada batch dokumentasi ini.
