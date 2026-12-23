@@ -64,20 +64,22 @@ export default function ThreeRacingScene({
     const material = (color: string, roughness = .78) => new THREE.MeshStandardMaterial({ color, roughness });
     const grass = material("#64c879"), asphalt = material("#343e55"), line = material("#f7e8b1");
     const green = material("#45b86b"), yellow = material("#ffd34e"), red = material("#f16c65");
+    // Three wide racing lanes; 15-player grid is arranged as five rows of three.
+    const laneX = (index: number) => (index - 1) * 5.5;
     const blue = material("#3c9ee8"), dark = material("#26364b"), tire = material("#202a35");
     const ground = new THREE.Mesh(new THREE.PlaneGeometry(180, 1200), grass);
     ground.rotation.x = -Math.PI / 2; ground.position.set(0, -.42, -570); scene.add(ground);
-    const road = new THREE.Mesh(new THREE.BoxGeometry(15, .22, 1200), asphalt);
+    const road = new THREE.Mesh(new THREE.BoxGeometry(20, .22, 1200), asphalt);
     road.position.set(0, -.27, -570); scene.add(road);
-    for (const x of [-5, 5]) {
+    for (const x of [-9.5, 9.5]) {
       const stripe = new THREE.Mesh(new THREE.BoxGeometry(.12, .035, 1200), line);
       stripe.position.set(x, -.13, -570); scene.add(stripe);
     }
     const marks: THREE.Mesh[] = [];
     for (let i = 0; i < 42; i++) {
       const m = new THREE.Mesh(new THREE.BoxGeometry(.12, .04, 1.5), line);
-      m.position.set(-2.5, -.12, 4 - i * 4); scene.add(m); marks.push(m);
-      const other = m.clone(); other.position.x = 2.5; scene.add(other); marks.push(other);
+      m.position.set(-2.75, -.12, 4 - i * 4); scene.add(m); marks.push(m);
+      const other = m.clone(); other.position.x = 2.75; scene.add(other); marks.push(other);
     }
 
     const makeKart = (bodyColor: THREE.Material, accent: THREE.Material) => {
@@ -159,14 +161,14 @@ export default function ThreeRacingScene({
       const glow = new THREE.Mesh(new THREE.TorusGeometry(.85, .07, 6, 16), yellow);
       glow.rotation.x = Math.PI / 2; glow.position.y = .12; group.add(glow);
       const laneIndex = (i * 2 + 1) % 3;
-      group.position.set((laneIndex - 1) * 4.5, -.12, -35 - i * 25);
+      group.position.set(laneX(laneIndex), -.12, -35 - i * 25);
       scene.add(group); obstacles.push({ mesh: group, lane: laneIndex, hit: false, rivalHits: new Set<number>() });
     }
 
     const coins: THREE.Mesh[] = [];
     for (let i = 0; i < 24; i++) {
       const coin = new THREE.Mesh(new THREE.TorusGeometry(.32, .12, 8, 14), yellow);
-      coin.position.set(((i % 3) - 1) * 4.5, .95, -13 - i * 8.5);
+      coin.position.set(laneX(i % 3), .95, -13 - i * 8.5);
       scene.add(coin); coins.push(coin);
     }
 
@@ -174,20 +176,20 @@ export default function ThreeRacingScene({
     for (let round = 1; round <= 5; round++) {
       const gate = new THREE.Group();
       const postMaterial = material("#6b5bd2");
-      for (const x of [-6.6, 6.6]) {
+      for (const x of [-9.2, 9.2]) {
         const post = new THREE.Mesh(new THREE.BoxGeometry(.7, 5, .7), postMaterial);
         post.position.set(x, 2.5, 0); gate.add(post);
       }
-      const beam = new THREE.Mesh(new THREE.BoxGeometry(14, .85, .85), yellow);
+      const beam = new THREE.Mesh(new THREE.BoxGeometry(19, .85, .85), yellow);
       beam.position.y = 4.7; gate.add(beam);
-      const hoop = new THREE.Mesh(new THREE.TorusGeometry(4.9, .12, 8, 32), material("#65e4ff", .35));
+      const hoop = new THREE.Mesh(new THREE.TorusGeometry(6.2, .12, 8, 32), material("#65e4ff", .35));
       hoop.position.y = 2.35; gate.add(hoop);
       gate.position.set(0, -.1, -82 - (round - 1) * 250);
       scene.add(gate); gates.push({ group: gate, round, fired: false });
     }
 
     const finish = new THREE.Group();
-    for (const x of [-6.7, 6.7]) {
+    for (const x of [-9.3, 9.3]) {
       const post = new THREE.Mesh(new THREE.BoxGeometry(.8, 6, .8), yellow);
       post.position.set(x, 3, 0); finish.add(post);
     }
@@ -199,13 +201,12 @@ export default function ThreeRacingScene({
       ctx.fillStyle = "#26364b"; ctx.font = "bold 48px sans-serif"; ctx.textAlign = "center";
       ctx.textBaseline = "middle"; ctx.fillText("GRISAN CIRCUIT", 256, 64);
     }
-    const banner = new THREE.Mesh(new THREE.BoxGeometry(13.5, 1.7, .35), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(bannerCanvas) }));
+    const banner = new THREE.Mesh(new THREE.BoxGeometry(18.5, 1.7, .35), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(bannerCanvas) }));
     banner.position.y = 5; finish.add(banner);
     finish.position.set(0, -.1, -85); finish.visible = false; scene.add(finish);
 
     const clock = new THREE.Clock();
     let raf = 0, elapsed = 0, playerX = 0, finishStarted = false, finishDone = false, playerHitUntil = 0;
-    const laneX = (index: number) => (index - 1) * 4.5;
     const animate = () => {
       raf = requestAnimationFrame(animate);
       const dt = Math.min(clock.getDelta(), .04);
