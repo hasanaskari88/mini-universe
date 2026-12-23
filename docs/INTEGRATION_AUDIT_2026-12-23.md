@@ -72,6 +72,6 @@ Catatan status sebelumnya di atas kini diperbarui oleh source branch audit:
 - `racing-game` menyediakan `start_room`/`activate_room`, attempt race pada ledger yang sama, countdown bersama, dan status finished.
 - Lounge menyediakan pilihan mode, status dasar grid, dan tombol start host.
 - Satu Three.js scene merender kart remote melalui private Realtime Broadcast terbatas; tidak ada write gerak ke PostgreSQL.
-- Supabase Functions CI #27 SUCCESS. Mini Universe CI #439 SUCCESS (TypeScript check dan production build).
+- Supabase Functions CI #28 SUCCESS. Mini Universe CI #443 SUCCESS (TypeScript check dan production build).
 
 Belum ada uji SQL non-production, browser, dua akun, 15 peserta, atau pengukuran Realtime. Production masih pada schema lama; tidak ada migration/deploy Production/Vercel dan main tetap tidak berubah. Lihat [ROOM_MULTIPLAYER_IMPLEMENTATION_2026-12-23](ROOM_MULTIPLAYER_IMPLEMENTATION_2026-12-23.md) untuk detail dan daftar gap.
