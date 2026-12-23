@@ -53,3 +53,16 @@ Tidak ada deploy Production atau Preview untuk batch ini.
 - [ ] E2E browser dua akun/perangkat, reconnect, visual HP/desktop, dan beban 20–100 pemain.
 
 Detail: [Audit Terpadu Admin, Lounge, Hub Game, dan Hasil](UNIVERSE_SUPPORT_FLOW_AUDIT_2026-12-24.md). Audit statis bukan bukti E2E. Tidak ada deploy Production/Preview pada audit ini.
+
+
+## Validasi batch paginasi profil/kelas — 24 Desember 2026
+
+- [x] Paginasi profil/kelas di admin activity, daftar pemain/kelas, reset PIN massal, dan leaderboard memakai halaman 1.000 baris serta urutan stabil.
+- [x] Mini Universe CI run 51462469809 SUCCESS (TypeScript check + production build).
+- [x] Supabase Functions CI run 51462469871 SUCCESS (Deno check seluruh Edge Functions).
+- [x] Code Archive run 51462469892 SUCCESS; artifact ID 17716734281.
+- [ ] Integrasi assignment paket soal ke runtime server.
+- [ ] Kontrak sesi dan validasi hasil game HTML.
+- [ ] Browser E2E dua akun/perangkat, reconnect, HP/desktop, dan beban 20–100 pemain.
+
+Detail: [UNIVERSE_SUPPORT_FLOW_AUDIT_2026-12-24](UNIVERSE_SUPPORT_FLOW_AUDIT_2026-12-24.md). Tidak ada migration atau deployment Production/Preview.
