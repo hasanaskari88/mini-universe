@@ -110,3 +110,12 @@ Tidak ada checklist browser/multi-akun/kapasitas yang boleh dinyatakan lulus han
 - [x] `/racing` HTTP 200; HTML production memuat petunjuk sentuh sisi kiri/kanan dan tidak lagi menyebut tombol arah layar.
 - [ ] Uji visual langsung di HP dan desktop.
 - [ ] Uji dua akun sampai finish dan cek hasil, leaderboard, serta riwayat.
+
+
+## Hub Game HTML — 23 Desember 2026
+- [ ] Buka `/games` dari header Lounge.
+- [ ] Jalankan Dikejar Macan pada desktop dan HP.
+- [ ] Jalankan Charlie Sirkus 3D pada desktop dan HP.
+- [ ] Gunakan tombol kembali ke Hub Game dari masing-masing permainan.
+- [ ] Pastikan Grisan Circuit, room, dan leaderboard tidak berubah.
+- Catatan: game HTML mandiri belum menyimpan skor ke profil/leaderboard.
