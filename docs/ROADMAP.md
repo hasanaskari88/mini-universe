@@ -5,7 +5,8 @@
 - [x] Audit terpadu admin, Lounge, Hub Game, bank soal, hasil, dan leaderboard.
 - [x] Satu batch paginasi profil/kelas pada admin activity, daftar peserta/kelas, reset PIN massal, dan leaderboard; Mini Universe CI 51462469809 + Supabase Functions CI 51462469871 SUCCESS.
 - [ ] Endpoint integrasi CBT rekanan belum tersedia pada branch main; assignment belum dapat diaktifkan dengan aman.
-- [ ] Tetapkan kontrak sesi/hasil HTML sebelum menyimpan hasil atau memberi poin.
+- [x] Audit statis kedua game HTML: hasil hanya dihitung/ditampilkan di browser, tanpa submit ke server atau Supabase.
+- [ ] Game HTML tetap standalone sampai tersedia kontrak sesi dan validasi server yang dapat memakai infrastruktur yang ada; jangan memberi poin dari payload browser.
 - [ ] E2E dua akun/perangkat, reconnect, visual HP/desktop, dan beban tetap menunggu perangkat; bukan alasan menghentikan audit statis.
 - [ ] Rilis Production hanya setelah gerbang rilis terkoordinasi. Tidak ada Preview deployment.
 
