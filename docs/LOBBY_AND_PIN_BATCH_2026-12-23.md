@@ -36,3 +36,12 @@ Langkah berikutnya sebelum fitur itu: tetapkan satu race-session ID, aturan angg
 
 ## Catatan operasional
 PIN custom sebaiknya berbeda per anak. Hindari memakai satu PIN bersama untuk satu kelas. Simpan/cetak kartu baru segera setelah reset; PIN yang baru dibuat hanya tersedia pada respons proses itu dan tidak dapat dipulihkan dari database.
+
+
+## Pemeriksaan lanjutan dan perbaikan — 23 Desember 2026
+- Audit langsung memastikan `join_racing_room` menghitung anggota terhadap `target_room.max_players`, bukan angka 8 yang ditanam di fungsi. Karena itu perubahan batas kapasitas tetap konsisten antara create dan join.
+- Constraint live saat audit memang membatasi `max_players` pada 2–8 dan default 8; migration baru mengubahnya ke 2–15 dan default 15. Tidak ada room aktif yang perlu dimigrasikan saat pemeriksaan (tabel room kosong).
+- Reset PIN massal kini memvalidasi kode pemain, menolak kode berulang dan PIN custom duplikat, serta menghindari PIN otomatis yang berulang di dalam satu batch.
+- Tombol Reset PIN dari daftar peserta sekarang langsung membuka tab Kartu PIN dengan kode pemain terisi.
+- GitHub Actions #371 lulus pada kode sebelumnya. Perbaikan terbaru berada pada commit `6cd7cda`; CI #373 sedang berjalan saat catatan ini diperbarui.
+- Migration belum diterapkan dan Edge Function admin belum dideploy. Production tetap tidak berubah.
