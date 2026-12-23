@@ -55,3 +55,11 @@ Branch audit saja. Belum ada migration atau Edge Function baru untuk session, be
 - Edge Function balap menyiarkan `room_changed` setelah attempt kualifikasi selesai/gagal; tidak menambah polling cepat.
 - `complete_racing_attempt` menyimpan `elapsed_ms` dalam transaksi yang sama dengan hasil/poin.
 - Starting grid, host start, countdown, dan kart remote belum diimplementasikan. Belum deploy/migrate Production.
+
+
+## Re-audit terpadu — 23 Desember 2026
+Audit ini diselaraskan dengan keputusan mode qualification/solo-best/random dan mekanisme realtime hemat. Catatan ini memperbarui status lama: route Lounge sudah meneruskan `roomId` dan grade, kualifikasi sudah terhubung ke roster, dan Realtime room sudah event-driven. Namun belum ada mode solo-best/random, host start, countdown, official race attempts, kart remote, atau uji multi-akun.
+
+Pemeriksaan Production read-only menunjukkan DB masih 18 migration, kapasitas 8, `racing_attempts` belum memiliki konteks room/type/grid/duration, `create_racing_room` masih menetapkan 8, dan RPC completion belum mencatat elapsed time. Trigger room broadcast dan `started_at` sudah tersedia. Jangan deploy source terbaru sebelum migration diterapkan secara terkoordinasi.
+
+Satu temuan optimasi tambahan: `cleanupExpiredRooms` berjalan pada hampir semua aksi lobby termasuk get/ready/refresh; pindahkan agar operasi tulis tidak terjadi pada pembacaan room. Rancangan final dan urutan implementasi berada di `ROOM_ARCHITECTURE_RECONCILIATION_2026-12-23.md`.
