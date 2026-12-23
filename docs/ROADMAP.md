@@ -7,7 +7,7 @@
 - [x] Bersihkan pemulihan room waiting yang kedaluwarsa pada jalur current/get.
 - [x] Pertahankan attempt qualification lama sebagai histori; tidak menghapus catatan.
 - [x] Selaraskan guard reward legacy di Edge Function dengan RPC database; qualification historis tetap nol poin, practice/race aktif memakai formula normal (commit 0b1959f).
-- [ ] Konfirmasi CI untuk commit scoring/leaderboard dan arsip kode terbaru.
+- [x] Mini Universe CI #521, Supabase Functions CI #44, Code Archive #197 dan #204 SUCCESS untuk source serta arsip terbaru.
 - [ ] Siapkan satu rilis terkoordinasi setelah source stabil: migration penyatuan room + Edge Functions + aplikasi. Production saat ini masih 26 migration dan RPC start lama; jangan deploy parsial.
 - [x] Audit jalur hasil source: complete attempt → player_point_events → overall leaderboard/admin activity.
 - [x] Selaraskan filter attempt aktif dan tie-break leaderboard racing dengan hasil room; gunakan elapsed_ms server agar countdown tidak dihitung.
