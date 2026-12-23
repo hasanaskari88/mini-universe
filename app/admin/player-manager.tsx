@@ -63,11 +63,11 @@ export default function PlayerManager(){
   </form>
   </>:null}
   {tab==="peserta"?<><form className="player-manager-form" onSubmit={createBulk}>
-   <h3>2. Tambah pemain sekaligus</h3><p className="player-help">Satu baris untuk satu pemain. Pisahkan kode dan nama dengan tanda |.</p>
-   <div className="player-example"><strong>Contoh:</strong><br/>andi01 | Andi Saputra<br/>budi02 | Budi Santoso<br/>citra03 | Citra Lestari</div>
+   <h3>2. Tambah pemain sekaligus</h3><p className="player-help">Satu baris: kode | nama | PIN pilihan (opsional). Kosongkan PIN agar dibuat otomatis.</p>
+   <div className="player-example"><strong>Contoh:</strong><br/>andi01 | Andi Saputra | 123456<br/>budi02 | Budi Santoso<br/>citra03 | Citra Lestari</div>
    <label htmlFor="bulk-class">Masukkan ke kelas</label><select id="bulk-class" value={classId} onChange={e=>setClassId(e.target.value)} required disabled={classes.length===0}><option value="">Pilih kelas</option>{classes.map(c=><option key={c.id} value={c.id}>{c.name} — {c.school_name}</option>)}</select>
-   <label htmlFor="bulk-players">Daftar pemain</label><textarea id="bulk-players" value={bulkText} onChange={e=>setBulkText(e.target.value)} rows={6} placeholder={"kode_pemain | Nama Lengkap\ncontoh01 | Nama Siswa"} spellCheck={false}/>
-   <small>{rows.length} baris terdeteksi. Maksimal 100 pemain sekali proses. PIN login dibuat otomatis berupa 8 angka.</small>
+   <label htmlFor="bulk-players">Daftar pemain</label><textarea id="bulk-players" value={bulkText} onChange={e=>setBulkText(e.target.value)} rows={6} placeholder={"kode_pemain | Nama Lengkap | PIN opsional\ncontoh01 | Nama Siswa | 123456"} spellCheck={false}/>
+   <small>{rows.length} baris terdeteksi. Maksimal 100 pemain sekali proses. PIN otomatis 8 angka; PIN pilihan 6–8 angka dan harus unik.</small>
    <button className="auth-submit" type="submit" disabled={busy||rows.length===0||!classId}>{busy?"Sedang membuat akun...":"Buat semua akun"}</button>
   </form>
   
