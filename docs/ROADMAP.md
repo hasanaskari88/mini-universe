@@ -7,7 +7,8 @@
 - [x] Bersihkan pemulihan room waiting yang kedaluwarsa pada jalur current/get.
 - [x] Pertahankan attempt qualification lama sebagai histori; tidak menghapus catatan.
 - [x] Hapus cabang scoring qualification yang tersisa pada runtime aktif (commit 1dca88b).
-- [ ] Konfirmasi CI untuk commit scoring dan arsip kode terbaru.
+- [ ] Konfirmasi CI untuk commit scoring/leaderboard dan arsip kode terbaru.
+- [ ] Siapkan satu rilis terkoordinasi setelah source stabil: migration penyatuan room + Edge Functions + aplikasi. Production saat ini masih 26 migration dan RPC start lama; jangan deploy parsial.
 - [ ] Audit jalur hasil: complete attempt → poin/ledger → leaderboard → riwayat/admin.
 - [ ] Audit leave/host transfer/reconnect secara statis dari source + migration.
 - [ ] Pengujian browser dua akun/perangkat tetap menunggu ketersediaan perangkat; bukan blocker pekerjaan audit dan dokumentasi.
