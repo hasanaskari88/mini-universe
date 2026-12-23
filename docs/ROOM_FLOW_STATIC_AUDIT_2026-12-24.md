@@ -30,6 +30,16 @@ Memastikan kode aktif konsisten dengan alur tunggal Grisan Universe: room waitin
 - Dengan demikian, perubahan source penyatuan flow, pembersihan scoring, dan filter leaderboard **belum otomatis aktif di website Production**. Tidak ada deploy atau perubahan Production pada sesi ini.
 - Jangan melakukan deploy parsial: perubahan aplikasi, migration, dan Edge Functions perlu diselaraskan sebagai satu rilis setelah CI/source review memadai. Preview deployment juga tidak dibuat.
 
+## Penyelarasan hasil dan tie-break
+
+- Audit lanjutan menemukan urutan peringkat room dan leaderboard global belum identik: room mendahulukan waktu, sedangkan global mendahulukan skor/BOOST.
+- `racing-lobby` kini menyusun hasil room dengan urutan: jumlah benar → skor (jumlah benar × 10 + bonus BOOST) → waktu server → posisi grid.
+- `leaderboard` kini membaca `elapsed_ms` yang dihitung server dari timestamp start race, bukan selalu menghitung dari `created_at`. Ini mencegah countdown lima detik ikut menjadi penalti waktu pada race room.
+- Urutan tie-break global dan room kini sama: jumlah benar → skor → waktu → pemutus seri.
+- Commit perubahan: `f0e26191319e6ad47764fcf396fef77f0a33b703` dan `e8b7b59e9afc27d75d07ae6a5b24bc382f4608d0`.
+- SQL RPC Production `complete_racing_attempt` memakai `started_at` room untuk mengisi `elapsed_ms`; untuk attempt practice, fallback memakai `created_at`. Pemeriksaan definisi dilakukan read-only.
+- Pengecualian legacy qualification di SQL reward tetap dipertahankan agar attempt historis tidak diberi poin secara retroaktif. Runtime aktif hanya practice/race.
+
 ## Batas hasil audit
 
 - Pemeriksaan ini adalah review source dan migration, bukan pengujian interaktif.
