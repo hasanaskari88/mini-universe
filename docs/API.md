@@ -36,3 +36,8 @@ Topic Realtime privat: `racing-room:<room-uuid>`. Trigger database mengirim `roo
 - Kart movement menggunakan private Supabase Realtime Broadcast event `kart_position` (lane/progress/gridPosition/boost), bukan REST/DB write per frame.
 
 Source audit only. Production belum memiliki migration yang diperlukan dan belum menerima deploy Edge Function.
+
+
+### Room departure behavior — 23 Desember 2026
+- `racing-lobby` action `leave` tetap memakai RPC `leave_racing_room` yang sama. Saat sesi starting/racing, attempt race pemain yang keluar ditandai failed dengan elapsed dari start room bersama; standings tetap menyimpan pemain tersebut.
+- Jika seluruh race attempts sudah completed/failed, room berubah menjadi finished, termasuk ketika attempt terakhir menjadi failed karena pemain keluar.
