@@ -336,9 +336,11 @@ Fokus berikutnya disusun ulang agar tidak menambah kompleksitas backend:
 - [x] Pengukuran 24 jam: 11 event `room_changed` tersimpan untuk 3 topik room; ini bukan total billing message karena penerima ikut dihitung.
 - [x] Keputusan arsitektur: tetap gunakan Supabase Realtime; jangan menambah Ably/Pusher/Cloudflare Worker, polling, tabel, migration, atau Edge Function baru untuk fitur waiting room.
 - [ ] Telusuri mengapa channel subscriber ditolak oleh policy private room; pastikan session/access token tersedia sebelum subscribe dan tetap valid.
-- [ ] Coalesce event beruntun menjadi maksimal satu request snapshot aktif + satu request susulan; hindari query `getRoom` berulang.
+- [x] Implementasi frontend coalescing: debounce 120 ms, satu request snapshot aktif, satu refresh susulan bila event datang saat fetch; snapshot terakhir dipertahankan saat error. Source commit `36c4458`.
 - [ ] Uji dua akun/perangkat untuk join, ready/unready, leave, reconnect, dan pergantian sesi.
 - [ ] Ukur event, request snapshot, latency, serta error setelah perbaikan.
-- [ ] Jangan deploy Production sampai auth dan coalescing diuji; dokumentasi-only commit tidak memicu Vercel deploy.
+- [ ] Telusuri penyebab `Unauthorized` dan validasi lifecycle session/token; belum ada bukti akar masalah.
+- [ ] Jalankan CI pada commit kode terbaru dan uji dua akun/perangkat, reconnect, serta ukur request snapshot/latency.
+- [ ] Jangan deploy Production sampai auth dan coalescing lulus uji browser; dokumentasi-only commit tidak memicu Vercel deploy.
 
 Detail: [LOUNGE_WAITING_ROOM_SYNC_AUDIT_2026-12-23.md](LOUNGE_WAITING_ROOM_SYNC_AUDIT_2026-12-23.md). Rekap utama dan peta sistem: [PROJECT_MASTER.md](PROJECT_MASTER.md); keputusan, testing, dan riwayat: [DECISIONS.md](DECISIONS.md), [TESTING.md](TESTING.md), [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md).
