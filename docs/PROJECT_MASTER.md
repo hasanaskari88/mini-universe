@@ -647,3 +647,9 @@ Kualifikasi kini terhubung dengan roster Lounge: status, skor, dan waktu disimpa
 - Tidak menggunakan PostgreSQL untuk posisi kart per frame. Layanan realtime eksternal belum diperlukan sampai pengukuran menunjukkan Realtime tidak cukup.
 - Tetap satu `racing_attempts`, satu `racing_rooms`, satu `racing_room_players`, dan `started_at` untuk countdown.
 - Keputusan dan urutan implementasi: [ROOM_STARTING_GRID_AND_REALTIME_DECISIONS_2026-12-23.md](ROOM_STARTING_GRID_AND_REALTIME_DECISIONS_2026-12-23.md). Ini masih desain; belum diimplementasikan/deploy.
+
+
+## Audit terpadu room dan balapan multiplayer — 23 Desember 2026
+Rancangan mode qualification/solo-best/random, validasi ready, host start atomik, countdown, official race attempt, remote kart, realtime hemat, dan release disatukan dalam [ROOM_ARCHITECTURE_RECONCILIATION_2026-12-23.md](ROOM_ARCHITECTURE_RECONCILIATION_2026-12-23.md). Dokumen tersebut menjadi acuan utama dan mengungguli catatan rancangan sebelumnya jika ada perbedaan.
+
+Temuan penting Production: DB aktif masih 18 migration, room capacity 8, belum memiliki `room_id`, `attempt_type`, `grid_position`, `elapsed_ms`; Edge Functions aktif lobby v4/game v10. Source branch audit belum siap di-deploy. `started_at` dan trigger Realtime room sudah tersedia. Tidak ada migration/deploy dilakukan pada audit ini.
