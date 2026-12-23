@@ -190,3 +190,13 @@
 - Database Migration CI #13 SUCCESS; migration diterapkan ke Production. Main CI #506 SUCCESS; Supabase Functions CI #36/#37 SUCCESS.
 - Vercel Production dpl_DL9tKZNg8pxhS5hBRmye57YHPVuH READY pada commit f11ee66b7e27202c3f64bb970a6e7502f0c7be33.
 - Batas: paket yang dipilih belum dipakai runtime game; question-provider dan validator server masih harus dibuat. Sinkronisasi TKA belum aktif karena endpoint rekanan belum merge/deploy dan secret belum diatur.
+
+
+## 23 Desember 2026 — Penyederhanaan arah proyek
+- Pengguna menegaskan bahwa Grisan Universe adalah proyek hobi dan pembelajaran; manipulasi skor game HTML bukan alasan membangun validasi anti-cheat kompleks.
+- Arah game HTML: permainan berjalan lokal di browser dan hanya mengirim ringkasan hasil akhir. Tidak menyimpan gerakan/frame/timer ke Supabase.
+- Multiplayer HTML menjadi prioritas bila dapat memanfaatkan room/lounge dan realtime yang sudah ada tanpa menambah layanan, tabel, atau Edge Function baru. Jika adaptasi tidak sederhana, versi solo tetap dipertahankan.
+- Satu jalur kerja `main`; tidak membuat branch fitur/audit baru. Docs-only commit harus tetap tidak memicu Vercel deployment.
+- Login satu kali CBT → Grisan menjadi sasaran. Password CBT tidak disalin; opsi paling sederhana adalah tiket/sesi login sementara dari CBT bila didukung. SSO belum aktif dan login Grisan tetap fallback sementara.
+- Branch `feat/grisan-readonly-question-sync` di repository rekanan dibuat oleh assistant/automation pada pekerjaan sebelumnya, bukan oleh pengguna. Branch tersebut tidak menjadi jalur kerja aktif dan tidak akan digunakan untuk melanjutkan pengembangan rutin.
+- Keputusan rinci: ADR-028, ADR-029, ADR-030.
