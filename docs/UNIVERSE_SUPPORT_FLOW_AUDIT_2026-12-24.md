@@ -2,7 +2,7 @@
 
 Tanggal: 24 Desember 2026  
 Branch: `main`  
-Status: audit source selesai; temuan paginasi profil/kelas sudah diperbaiki dan lolos CI. Integrasi paket soal dan hasil HTML tetap menjadi pekerjaan lanjutan.
+Status: audit source selesai; paginasi profil/kelas sudah diperbaiki dan lolos CI. Integrasi paket CBT terhambat karena endpoint sinkronisasi yang dirujuk Grisan belum ada pada branch main repositori rekanan.
 
 ## Tujuan dan batas
 
@@ -44,13 +44,13 @@ Dampak sekarang kemungkinan rendah untuk skala awal satu sekolah dan 20–100 pe
 
 ### B. Konfigurasi paket soal belum menjadi sumber runtime
 
-Panel Bank Soal menyediakan sinkronisasi read-only dan penyimpanan assignment per ID game. Namun, kode runtime yang diperiksa belum membaca assignment tersebut:
+Panel Bank Soal menyediakan cache privat dan penyimpanan assignment per ID game. Namun, pemeriksaan recursive tree branch main repositori rekanan tidak menemukan app/api/integrations/grisan/questions/route.ts maupun endpoint alternatif yang memenuhi kontrak yang dipanggil Grisan. Kode runtime Grisan juga belum membaca assignment tersebut:
 
 - Grisan Circuit membuat soal di Edge Function `racing-game` melalui generator soal server.
 - Kedua game HTML memiliki bank soal statis di file masing-masing.
 - Pesan di panel sendiri menyatakan pemakaian paket aktif dan pengiriman hasil masih tahap berikutnya.
 
-**Keputusan:** jangan mengubah UI assignment seolah-olah konfigurasi sudah aktif. Tahap integrasi harus menyambungkan satu kontrak runtime yang jelas: ID game → assignment aktif → soal aman untuk browser. Kunci jawaban dan validasi tetap di server. Pertahankan Grisan Circuit yang sudah berjalan; jangan mengganti alur balapannya.
+**Hambatan dan keputusan:** endpoint GET /api/integrations/grisan/questions yang dipanggil question-sync belum ada pada branch main CBT rekanan. Karena koneksi repositori rekanan saat ini read-only, endpoint tidak dapat dibuat dari repo itu melalui koneksi yang tersedia. Jangan mengubah UI seolah-olah sinkronisasi aktif, jangan menebak payload, dan jangan membaca DB rekanan dengan service-role key lintas proyek. Generator Grisan Circuit tetap menjadi fallback. Tahap integrasi berikutnya memerlukan endpoint read-only yang resmi di CBT atau kontrak snapshot yang disepakati. Kunci jawaban dan validasi tetap di server.
 
 ### C. Hasil HTML belum memiliki kontrak penyimpanan yang aman
 
@@ -67,7 +67,7 @@ Panel saat ini menyediakan tambah, edit nama, pindah kelas, dan reset PIN. Tidak
 ## Urutan kerja paling sederhana
 
 1. **Batch teknis kecil — selesai:** paginasi profil/kelas pada admin activity, daftar peserta, daftar kelas, reset PIN massal, dan leaderboard sudah diseragamkan; tidak mengubah tampilan atau skema.
-2. **Batch integrasi belajar:** hubungkan assignment paket soal ke runtime server untuk Grisan Circuit terlebih dahulu; pertahankan generator sebagai fallback yang jelas sampai sinkronisasi benar-benar aktif.
+2. **Batch integrasi belajar — menunggu sumber:** implementasikan endpoint read-only GET /api/integrations/grisan/questions di CBT rekanan (atau sepakati format snapshot yang tersedia), lalu validasi payload dan hubungkan assignment ke runtime server. Sampai itu tersedia, generator Grisan tetap aktif sebagai fallback.
 3. **Batch game HTML:** setelah kontrak sesi/validator tersedia, kirim satu ringkasan hasil saat permainan selesai. Jangan mengirim frame, posisi, gerakan, atau timer terus-menerus.
 4. **Verifikasi lapangan:** uji dua akun/perangkat, hasil dan leaderboard, kemudian HP/desktop dan beban sesuai kapasitas yang ditargetkan.
 
@@ -79,6 +79,8 @@ Urutan ini menjaga alur awal dan mencegah pekerjaan visual atau integrasi skor y
 - Mini Universe CI run `51462469809` SUCCESS (TypeScript check + production build).
 - Supabase Functions CI run `51462469871` SUCCESS (Deno check seluruh Edge Functions, termasuk admin-player-management dan leaderboard).
 - Code Archive run `51462469892` SUCCESS; artifact `grisan-universe-code-archive-e2c3ed72749c28e3c83f507110afa8414de9fc79` tersedia (ID `17716734281`).
+- Recursive tree branch main CBT rekanan diperiksa; endpoint sinkronisasi Grisan yang dirujuk belum ditemukan. Pemeriksaan source tidak membuktikan keadaan branch lain atau deployment aktif.
+- Koneksi GitHub rekanan yang tersedia bersifat read-only; tidak ada perubahan pada repo rekanan.
 - Tidak ada perubahan migration/schema, Production DB, Edge Function deploy, Vercel Production deploy, atau Preview deploy pada batch ini.
 - E2E dua akun/perangkat, reconnect, visual HP/desktop, dan beban 20–100 pemain tetap pending.
 
