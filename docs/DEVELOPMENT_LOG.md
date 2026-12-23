@@ -241,5 +241,8 @@ Peringkat kualifikasi juga diturunkan dari hasil tersimpan dengan urutan benar t
 - Mengunci seluruh roster row pada atomic start untuk mencegah race condition antara perubahan ready/leave dan start.
 - Mengubah RPC leave agar attempt pemain yang keluar saat race menjadi failed dengan durasi resmi, menjaga riwayat dan standings; profil pemain yang keluar tetap diambil untuk hasil room.
 - Mengubah RPC pada migration terpadu ke `search_path = ''` dan schema-qualified relation.
-- Supabase Functions CI #29 SUCCESS. Mini Universe CI #447 menunggu hasil saat catatan ini ditulis.
+- Supabase Functions CI #29 SUCCESS. Mini Universe CI #447 SUCCESS (TypeScript check dan production build).
 - Tidak ada perubahan Production. Migration belum diuji karena belum tersedia development database; quotation Supabase branch US$0.01344/jam, belum dibuat menunggu persetujuan biaya.
+
+- Status verifikasi akhir batch: Supabase Functions CI #29 SUCCESS dan Mini Universe CI #447 SUCCESS (TypeScript + production build).
+- Catatan biaya pengujian: development branch Supabase dikutip US$0.01344/jam; belum dibuat dan tidak ada biaya yang berjalan.
