@@ -6,8 +6,8 @@ Tanggal pembaruan: 24 Desember 2026.
 
 ## Belum selesai
 
-- [ ] Menunggu Mini Universe CI dan Supabase Functions CI untuk batch kode terbaru: attempt selesai saat reload, redirect ke Lounge, dan comparator ranking room/global.
-- [ ] Code Archive final perlu dijalankan setelah CI dan pembaruan dokumen batch selesai.
+- [x] Mini Universe CI dan Supabase Functions CI batch terbaru sukses untuk attempt selesai saat reload, redirect ke Lounge, dan comparator ranking room/global.
+- [ ] Code Archive untuk dokumentasi final menunggu workflow terakhir selesai.
 - [ ] Satu rilis terkoordinasi masih diperlukan karena Production masih menggunakan RPC start dan Edge Functions versi lama. Jangan deploy database/function/UI secara parsial.
 - [ ] E2E dua akun/perangkat: create/join, SIAP, countdown bersama, lima soal, BOOST, finish, hasil, leaderboard, leave, dan host transfer.
 - [ ] Reconnect dan regresi visual HP/desktop belum diuji di browser.
@@ -30,5 +30,5 @@ Tanggal pembaruan: 24 Desember 2026.
 ## Batas rilis
 
 - Migration clean reset CI #16 dan CI sebelumnya sudah sukses untuk migration yang ada pada saat itu.
-- CI batch terbaru menunggu hasil; jangan menyebutnya sukses sebelum workflow selesai.
+- CI batch terbaru sukses; Code Archive dokumentasi final masih menunggu workflow terakhir.
 - Tidak ada perubahan Production DB, Edge Function Production, Vercel Production, atau Preview deployment.
