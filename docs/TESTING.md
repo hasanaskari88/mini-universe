@@ -396,7 +396,15 @@ Catatan: validasi source/CI bukan bukti E2E. Tidak ada deployment Production/Pre
 - [x] Supabase Functions CI #63 (`51496910497`) SUCCESS setelah pembaruan statistik Season; Edge Function admin v15 aktif.
 - [x] Code Archive #600 artifact `17732271195` dan #601 artifact `17731058214` SUCCESS.
 - [ ] Browser E2E game → RPC → ledger → Hall of Fame belum diuji. Tidak ada deploy Vercel pada batch ini.
-\n\n## Rekap game santai dan Hall of Fame — 24 Desember 2026\n- [x] Pemeriksaan source memastikan mode Poin Universe menjumlahkan `player_point_events` pada season aktif, termasuk `activity_type=universe_game`.\n- [x] Pemeriksaan source memastikan rekap admin menggabungkan event game santai ke total sesi, aktivitas terbaru, dan riwayat game; poin game dibaca dari ledger.\n- [ ] Browser E2E terautentikasi untuk Dikejar Macan dan Charlie Sirkus 3D belum dilakukan.\n- [ ] Tampilan langsung Hall of Fame dan riwayat admin belum diverifikasi di browser.\n- Catatan: hasil game santai bersifat trust-based; ini bukan validasi jawaban akademik.\n
+
+
+## Rekap game santai dan Hall of Fame — 24 Desember 2026
+- [x] Pemeriksaan source memastikan mode Poin Universe menjumlahkan `player_point_events` pada season aktif, termasuk `activity_type=universe_game`.
+- [x] Pemeriksaan source memastikan rekap admin menggabungkan event game santai ke total sesi, aktivitas terbaru, dan riwayat game; poin game dibaca dari ledger.
+- [ ] Browser E2E terautentikasi untuk Dikejar Macan dan Charlie Sirkus 3D belum dilakukan.
+- [ ] Tampilan langsung Hall of Fame dan riwayat admin belum diverifikasi di browser.
+- Catatan: hasil game santai bersifat trust-based; ini bukan validasi jawaban akademik.
+
 
 ## Kriteria pengujian game Fun First dan beban Supabase — 24 Desember 2026
 
@@ -419,4 +427,13 @@ Catatan: validasi source/CI bukan bukti E2E. Tidak ada deployment Production/Pre
 - [ ] Setelah SUBSCRIBED, kirim aksi bergiliran langsung lewat WebSocket tanpa Edge Function/query database per aksi.
 - [ ] Reconnect membuat satu proses authorization/join baru; tidak membuat channel ganda.
 - Referensi perilaku: dokumentasi Supabase Broadcast dan Realtime Authorization.
-\n\n## ContentPack validator — 24 Desember 2026\n- [x] Tes Node bawaan menerima paket valid.\n- [x] Tes menolak metadata wajib yang hilang dan timestamp tidak valid.\n- [x] Tes menolak ID item duplikat dan ID yang tidak sesuai format.\n- [x] Tes menolak source tidak didukung dan `items` bukan array.\n- [x] CI menjalankan `npm run test:content-packs` dan `npm run validate:content-packs`.\n- [ ] Tambahkan tes referensi aset/struktur Map Pack setelah format paket konkret tersedia.\n- [ ] Belum ada browser E2E atau paket konten produksi pada batch ini.\n
+
+
+## ContentPack validator — 24 Desember 2026
+- [x] Tes Node bawaan menerima paket valid.
+- [x] Tes menolak metadata wajib yang hilang dan timestamp tidak valid.
+- [x] Tes menolak ID item duplikat dan ID yang tidak sesuai format.
+- [x] Tes menolak source tidak didukung dan `items` bukan array.
+- [x] CI menjalankan `npm run test:content-packs` dan `npm run validate:content-packs`.
+- [ ] Tambahkan tes referensi aset/struktur Map Pack setelah format paket konkret tersedia.
+- [ ] Belum ada browser E2E atau paket konten produksi pada batch ini.
