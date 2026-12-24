@@ -30,8 +30,8 @@ test("keyboard navigation is routed through the existing validated mission actio
   assert.match(world, /arrowup: "up"/);
   assert.match(world, /arrowdown: "down"/);
   assert.match(world, /moveRef\.current\(direction\)/);
-  assert.match(room, /onMove=\{\(direction\) => void submitAction\(\{ type: "move", direction \}\)\}/);
-  assert.match(solo, /onMove=\{\(direction\) => void submitAction\(\{ type: "move", direction \}\)\}/);
+  assert.match(room, /onMove=\{direction\s*=>\s*void submitAction\(\{\s*type:\s*"move",\s*direction\s*\}\)\}/);
+  assert.match(solo, /onMove=\{direction\s*=>\s*void submitAction\(\{\s*type:\s*"move",\s*direction\s*\}\)\}/);
 });
 
 test("room and solo modes both use the 3D world instead of the old 2D tile board", () => {
