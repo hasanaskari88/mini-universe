@@ -1,3 +1,11 @@
+## Batch berjalan — optimasi daftar pemain dan ringkasan season — 24 Desember 2026
+- Branch: perf/admin-player-season-ledger.
+- Daftar pemain memakai pagination server-side 50 akun, pencarian nama/kode server-side, dan agregasi poin hanya untuk peserta pada halaman aktif.
+- Ringkasan season hanya membaca point events dan racing attempts untuk 30 season terbaru yang ditampilkan.
+- Ringkasan total peserta dan peserta tanpa kelas tetap akurat melalui exact count; reset PIN massal tetap menjangkau seluruh peserta.
+- Regression test helper ditambahkan ke test:games; CI, Production, dan Code Archive belum dinyatakan sampai diverifikasi.
+- Tidak ada perubahan database/schema/migration/RPC/RLS/Auth/dependency. Misi Pulau tetap beku.
+
 ## Batch terbaru — optimasi riwayat aktivitas admin — 24 Desember 2026
 - PR #20 merged ke `main`; commit `6bf6ac4beb49394c6b2be322e20ca74d3eca0b5e`.
 - Pemuatan ringkasan dan riwayat halaman/filter dipisah; bug parsing jawaban benar game santai diperbaiki.
