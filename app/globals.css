@@ -1188,3 +1188,79 @@ html:has(.buto-playing),body:has(.buto-playing){height:100%;overflow:hidden}
 
 .room-browser .room-game-picker { color:#d7e8f4; }
 .room-game-picker select:disabled { cursor:not-allowed; opacity:.75; }
+
+
+/* Misi Pulau — cooperative room game */
+.misi-pulau-page { min-height:100vh; padding:0 18px 42px; color:#253454; background:radial-gradient(circle at 12% 5%,#fff6c9 0,transparent 26%),radial-gradient(circle at 92% 15%,#d8f7ff 0,transparent 28%),linear-gradient(145deg,#eaf9f1,#eaf1ff 58%,#fff1df); }
+.misi-pulau-topbar { max-width:1120px; height:64px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.misi-pulau-topbar a { color:#536789; font-size:.76rem; font-weight:1000; text-decoration:none; }
+.misi-pulau-topbar strong { color:#234e78; font-size:1rem; letter-spacing:.08em; }
+.misi-pulau-topbar span { color:#6583a5; font-size:.68rem; font-weight:1000; }
+.misi-pulau-shell { max-width:1120px; margin:18px auto 0; }
+.misi-pulau-heading { text-align:center; margin:0 auto 22px; }
+.misi-pulau-heading>span { color:#319879; font-size:.72rem; font-weight:1000; letter-spacing:.14em; }
+.misi-pulau-heading h1 { margin:7px 0; color:#263f69; font-size:clamp(1.8rem,4vw,3rem); font-weight:1000; letter-spacing:-.04em; }
+.misi-pulau-heading p { max-width:620px; margin:0 auto; color:#6b7c99; font-size:.94rem; line-height:1.55; }
+.misi-pulau-status { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:0 0 16px; }
+.misi-pulau-status span { padding:8px 12px; border:1px solid #d9e5f1; border-radius:999px; background:#ffffffb8; color:#687c9b; font-size:.68rem; font-weight:1000; }
+.misi-pulau-status .is-online { color:#17865f; background:#e5fff3; }
+.misi-pulau-status .is-paused { color:#a36a28; background:#fff6df; }
+.misi-pulau-panel,.misi-pulau-error { max-width:720px; margin:12px auto; padding:13px 16px; border-radius:14px; text-align:center; font-weight:800; }
+.misi-pulau-panel { background:#ffffffb8; color:#6b7c99; }
+.misi-pulau-error { background:#fff0e8; color:#a34b31; }
+.misi-pulau-players { display:flex; flex-wrap:wrap; justify-content:center; gap:9px; margin:0 auto 16px; }
+.misi-player { display:flex; align-items:center; gap:7px; padding:8px 11px; border:1px solid #dce7f3; border-radius:14px; background:#ffffffc9; color:#526887; font-size:.78rem; }
+.misi-player>span { font-size:1.1rem; }
+.misi-player small { color:#8a9ab1; font-size:.57rem; font-weight:1000; }
+.misi-player.is-turn { border-color:#f1c85b; background:#fff7d8; color:#76531a; box-shadow:0 5px 15px #dfba4a22; }
+.misi-pulau-game-layout { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(260px,.75fr); gap:16px; align-items:stretch; }
+.misi-pulau-board { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:7px; padding:12px; border:1px solid #d6e5ee; border-radius:22px; background:linear-gradient(145deg,#bde9d8,#b7d9e9); box-shadow:0 14px 34px #466e8b18; }
+.misi-tile { display:grid; place-items:center; aspect-ratio:1; min-width:0; border:1px solid #dce9e7; border-radius:12px; background:linear-gradient(145deg,#f7fff9,#e4f5e9); color:#355b6b; font-size:clamp(1.05rem,3vw,1.8rem); box-shadow:inset 0 -3px 0 #b9d9cc; }
+.misi-tile.is-wall { border-color:#7fb28e; background:linear-gradient(145deg,#b4d9a8,#79b58c); }
+.misi-tile.is-gate { border-color:#edc66c; background:linear-gradient(145deg,#fff3c6,#f7d987); }
+.misi-tile.has-artifact { border-color:#a9a3e8; background:linear-gradient(145deg,#f4eaff,#dddafa); }
+.misi-tile.has-pawn { border:2px solid #4c9bd7; background:linear-gradient(145deg,#e1f4ff,#bde3ff); box-shadow:0 0 0 3px #4c9bd733; }
+.misi-tile.is-exit { border-color:#e5a66e; background:linear-gradient(145deg,#ffead6,#ffd1a4); }
+.misi-pulau-side { display:flex; flex-direction:column; gap:12px; }
+.misi-pulau-turn,.misi-pulau-artifacts,.misi-pulau-challenge,.misi-pulau-controls,.misi-pulau-legend { padding:15px; border:1px solid #dce7f1; border-radius:18px; background:#ffffffd9; box-shadow:0 8px 20px #587c9910; }
+.misi-pulau-turn { display:grid; gap:5px; }
+.misi-pulau-turn small,.misi-pulau-artifacts small,.misi-pulau-challenge small,.misi-pulau-controls small { color:#8192a9; font-size:.65rem; font-weight:1000; letter-spacing:.08em; }
+.misi-pulau-turn strong { color:#31557c; font-size:1.15rem; }
+.misi-pulau-turn span { color:#7385a0; font-size:.78rem; }
+.misi-pulau-artifacts strong { display:block; margin-top:4px; color:#31557c; font-size:1.45rem; }
+.misi-pulau-artifacts>div { display:flex; gap:9px; margin-top:8px; }
+.misi-pulau-artifacts>div span { display:grid; place-items:center; width:36px; height:36px; border-radius:11px; background:#f0f2f8; filter:grayscale(1); opacity:.45; font-size:1.25rem; }
+.misi-pulau-artifacts>div span.is-collected { background:#fff2c7; filter:none; opacity:1; }
+.misi-pulau-challenge { display:grid; gap:9px; background:linear-gradient(145deg,#fff9e5,#fff0d4); }
+.misi-pulau-challenge strong { color:#78521d; font-size:1.5rem; text-align:center; }
+.misi-pulau-challenge input { min-height:44px; padding:8px 12px; border:1px solid #e8d3a2; border-radius:12px; background:#fff; color:#4f432c; font:inherit; font-weight:900; text-align:center; }
+.misi-pulau-challenge button,.misi-pulau-victory button { min-height:42px; padding:9px 14px; border:0; border-radius:12px; background:#e9a83f; color:#fff; font-weight:1000; cursor:pointer; }
+.misi-pulau-challenge button:disabled,.misi-direction-grid button:disabled { cursor:not-allowed; opacity:.42; }
+.misi-pulau-challenge>span,.misi-pulau-controls>span { color:#8a7c65; font-size:.72rem; text-align:center; }
+.misi-direction-grid { display:grid; grid-template-columns:repeat(3,48px); grid-template-rows:repeat(2,44px); justify-content:center; gap:6px; margin:12px 0; }
+.misi-direction-grid button { border:1px solid #cbdcf0; border-radius:12px; background:#eaf4ff; color:#3f6c9c; font-size:1.35rem; font-weight:1000; cursor:pointer; }
+.misi-direction-grid button:first-child { grid-column:2; }
+.misi-direction-grid button:nth-child(2) { grid-column:1; grid-row:2; }
+.misi-direction-grid button:nth-child(3) { grid-column:2; grid-row:2; }
+.misi-direction-grid button:nth-child(4) { grid-column:3; grid-row:2; }
+.misi-pulau-legend { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; color:#7b8ba2; font-size:.68rem; }
+.misi-pulau-victory { margin-top:18px; padding:24px; border:1px solid #f0d88e; border-radius:22px; background:linear-gradient(145deg,#fff9df,#f0fff0); text-align:center; box-shadow:0 12px 30px #b9913520; }
+.misi-pulau-victory>span { font-size:2.4rem; }
+.misi-pulau-victory h2 { margin:8px 0; color:#3d684e; font-size:1.7rem; }
+.misi-pulau-victory p,.misi-pulau-victory small,.misi-pulau-victory strong { color:#6c806e; }
+.misi-pulau-victory a { display:inline-block; margin:12px 8px 0; padding:10px 14px; border-radius:12px; background:#319879; color:#fff; font-weight:1000; text-decoration:none; }
+.misi-pulau-victory p button { margin-left:8px; }
+.misi-pulau-footer { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; margin-top:14px; color:#72859e; font-size:.73rem; }
+.misi-pulau-footer span { font-size:.62rem; font-weight:1000; letter-spacing:.06em; }
+@media(max-width:760px) {
+  .misi-pulau-page { padding:0 10px 28px; }
+  .misi-pulau-topbar { height:56px; }
+  .misi-pulau-topbar a,.misi-pulau-topbar span { font-size:.58rem; }
+  .misi-pulau-topbar strong { font-size:.78rem; }
+  .misi-pulau-game-layout { grid-template-columns:1fr; }
+  .misi-pulau-board { gap:5px; padding:8px; border-radius:16px; }
+  .misi-tile { border-radius:8px; }
+  .misi-pulau-side { display:grid; grid-template-columns:1fr 1fr; }
+  .misi-pulau-challenge,.misi-pulau-controls,.misi-pulau-legend { grid-column:1 / -1; }
+  .misi-pulau-footer { flex-direction:column; text-align:center; }
+}
