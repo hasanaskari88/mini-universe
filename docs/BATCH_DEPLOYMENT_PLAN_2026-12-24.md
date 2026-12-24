@@ -391,3 +391,19 @@ Gerbang:
 - Code Archive #1298: artifact `17758464093`, 562,990 bytes, SHA-256 `cbc8c03f4b2c87f3779e69bbc7385e5d00ef6268cbf627d3c555c126fd779717`.
 - Supabase untouched: zero schema/RPC/Edge/Realtime changes and zero additional backend writes.
 - Visual desktop/mobile and full 20-checkpoint E2E remain pending.
+
+## Batch koreksi kiri-kanan + kamera manual — 24 Desember 2026
+
+Scope runtime:
+- Balik tanda sumbu lateral pada helper gerak berbasis kamera; pertahankan pemetaan maju/mundur dan normalisasi diagonal.
+- Tambahkan tombol kamera putar kiri/kanan dengan langkah 45°, transisi halus yang dibatasi kecepatan, dan reset sudut awal.
+- Pastikan basis gerak membaca arah kamera yang sedang tampil, termasuk saat kamera sedang berputar.
+- Pertahankan D-pad, checkpoint re-arm, 20 soal, scoring, finish, room, dan beban backend.
+
+Gerbang verifikasi:
+1. Uji unit arah kiri/kanan dan maju/mundur pada heading dasar dan heading berputar.
+2. Uji kontrak UI kamera: dua arah putar, reset, easing, dan tidak mengubah input/rotasi avatar.
+3. Jalankan seluruh game/protocol tests, Content Pack, validator, TypeScript, dan Production build.
+4. Arsipkan source commit yang diuji dan cocokkan SHA/artefak.
+5. Production deploy hanya setelah CI dan arsip sukses. Uji visual WebGL desktop/HP dan E2E perangkat dicatat terpisah, tidak dianggap lulus dari CI.
+

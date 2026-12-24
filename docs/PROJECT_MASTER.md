@@ -1512,3 +1512,11 @@ Lounge browser memakai warna ceria, header identitas ringkas, dropdown Jelajahi 
 - Production READY `dpl_FBYTvmhEu1PTKLBXuSqfn6C2UBuN` on commit `8dc39609e9b67135f541d3982d5e4c38ec1a835a`.
 - Archive #1298 artifact `17758464093`, SHA-256 `cbc8c03f4b2c87f3779e69bbc7385e5d00ef6268cbf627d3c555c126fd779717`.
 - Supabase untouched; real browser/device E2E remains pending.
+
+## Misi Pulau — koreksi lateral dan kamera manual (batch berikutnya)
+- Branch `fix/misi-pulau-lateral-camera-orbit` membalik sumbu input lateral setelah laporan pengguna bahwa kiri/kanan masih tertukar; maju/mundur dipertahankan.
+- Kamera mendapat tombol putar kiri/kanan 45° dengan easing terbatas dan tombol reset. Pergerakan avatar tetap relatif terhadap arah pandang kamera aktual.
+- D-pad, checkpoint yang sudah normal, 20 soal, skor, finish, dan room flow tidak diubah.
+- Tidak ada perubahan backend/Supabase atau dependency baru.
+- Verifikasi CI/arsip/deploy belum dinyatakan sampai workflow selesai; visual WebGL desktop/HP dan E2E perangkat tetap pending.
+
