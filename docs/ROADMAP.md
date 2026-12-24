@@ -1,9 +1,18 @@
 # PRIORITAS AKTIF — 24 Desember 2026
 
+## Baseline platform multi-game
+- [x] Inventaris game Fun First dan fondasi HTML-first.
+- [x] Kontrak katalog: mode bermain, peluncuran, dan kebijakan hasil.
+- [x] Kontrak Map Pack modular untuk ekspansi peta/area.
+- [ ] Implementasi adapter room game tambahan dan policy Broadcast send yang dibatasi membership.
+- [ ] Misi Pulau sebagai game multiplayer pertama; berikutnya satu game lokal ringan seperti Tantangan Ingatan atau Puzzle Kata.
+- Detail: [Baseline Platform Game](GAME_PLATFORM_BASELINE_2026-12-24.md) dan [Inventaris Game](GAME_INVENTORY_FUN_FIRST_2026-12-24.md).
+
+
 **Production aktif; pengembangan tetap berjalan tanpa menunggu E2E.** Prinsip tetap: Fun First, sederhana, stabil, dan konsisten. Jaga alur Login → Lounge/Room → SIAP opsional → host mulai → countdown → lima soal/BOOST → finish → hasil/leaderboard.
 
 1. **Game tambahan:** Dikejar Macan dan Charlie Sirkus 3D tetap tersedia sebagai pengalaman mandiri dengan pencatatan hasil satu kali di akhir.
-2. **Game multiplayer tambahan:** game pertama yang diprioritaskan adalah Misi Pulau, petualangan labirin/puzzle co-op bergiliran. Reuse room Lounge dan private Realtime Broadcast; tanpa tabel/migration/Edge Function/vendor baru, tanpa stream gerakan, dan tanpa request per soal. Grisan Circuit tetap tidak diubah. Detail: [Arah Multiplayer Game Tambahan](MULTIPLAYER_GAME_DIRECTION_2026-12-24.md).
+2. **Game multiplayer tambahan:** game pertama yang diprioritaskan adalah Misi Pulau, petualangan labirin/puzzle co-op bergiliran. Reuse room Lounge dan private Realtime Broadcast; tanpa tabel state/log, Edge Function per aksi, atau vendor baru; policy otorisasi Broadcast mungkin memerlukan migration sempit, tanpa stream gerakan, dan tanpa request per soal. Grisan Circuit tetap tidak diubah. Detail: [Arah Multiplayer Game Tambahan](MULTIPLAYER_GAME_DIRECTION_2026-12-24.md).
 3. **Bank soal CBT:** endpoint resmi `GET /api/integrations/grisan/questions` belum ditemukan pada branch main repo rekanan. Pertahankan generator soal server Grisan Circuit sebagai fallback.
 4. **Verifikasi lapangan:** E2E dua akun/perangkat, reconnect, visual HP/desktop, hasil game santai → ledger → Hall of Fame, serta beban 20–100 pemain menunggu uji lapangan. Ini bukan alasan menghentikan audit source, CI, dokumentasi, atau arsip.
 5. **Setiap batch:** periksa arsip lebih dahulu, lakukan perubahan sekecil mungkin, jalankan CI terkait, perbarui dokumen status, dan pastikan Code Archive terbaru SUCCESS. Deploy Production hanya melalui gerbang rilis yang disepakati.
