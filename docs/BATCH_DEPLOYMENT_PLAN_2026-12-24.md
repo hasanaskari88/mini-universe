@@ -424,3 +424,10 @@ Scope:
 
 Gerbang: regression score parity + boundary, exit bearing, UI visibility condition, seluruh game tests, Content Pack tests/validator, TypeScript, Production build, source archive; deploy Production hanya setelah seluruh pemeriksaan otomatis sukses. Visual WebGL desktop/HP dan E2E perangkat tetap dicatat terpisah.
 
+## Rilis Production — HUD poin sementara dan panduan gerbang Misi Pulau — 24 Desember 2026
+- PR #12 merged ke `main`; runtime source commit `02d607ff90df750861c8bbcd47bad4b7ad3ff7f2`.
+- Main CI #888 (run `51570600442`) SUCCESS: 97/97 game/protocol/regression tests, 4/4 Content Pack tests, Content Pack validator, TypeScript, dan Production build lulus.
+- Vercel Production READY: `dpl_VkwWVHyYZXjHP8QoncAy8cSFL8U4`; alias `https://mini-universe.vercel.app`, `https://grisan-universe-heins14-6684.vercel.app`, dan git-main alias aktif.
+- Code Archive #1310 SUCCESS: artifact `17760763150`, 569,534 bytes, SHA-256 `ab6383b8a23744a1f56273a4e41d047ee8721cbd18b95ea6e89427082d409c7d`; source SHA sama dengan commit Production; retensi sampai 24 Maret 2027.
+- Tidak ada perubahan Supabase: fitur poin sementara dan panduan gerbang dihitung/dioperasikan di client; tanpa migration, schema, RPC, Edge Function, Realtime, query/write baru, atau dependency.
+- Verifikasi browser WebGL nyata, layout desktop/HP, arah kamera ke gerbang pada posisi berbeda, dan siklus finish lengkap masih menunggu uji perangkat; tidak diklaim lulus dari CI.
