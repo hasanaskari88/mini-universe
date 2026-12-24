@@ -1,23 +1,32 @@
 name: Code Archive
 
-# Keep a downloadable source snapshot for every main-branch commit.
-
+# Keep a downloadable source snapshot for main commits and successful CI revisions.
 on:
   push:
     branches: [main]
   workflow_dispatch:
+  workflow_run:
+    workflows:
+      - Mini Universe CI
+      - Supabase Functions CI
+    types:
+      - completed
+    branches:
+      - main
 
 permissions:
   contents: read
 
 jobs:
   archive:
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout main
+      - name: Checkout source revision
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          ref: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}
       - name: Generate standalone HTML code archive
         run: node scripts/generate-code-archive.mjs
       - name: Upload code archive
