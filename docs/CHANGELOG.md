@@ -895,3 +895,13 @@
 - CI #838 SUCCESS: 77/77 game/protocol/regression tests; 4/4 Content Pack tests; validator, TypeScript, dan Production build lulus.
 - Runtime archive #1255 SUCCESS: artifact `17752643966` (536,445 bytes; 188 file). Arsip HEAD dokumentasi sebelum catatan rilis #1260 SUCCESS, artifact `17754085238`.
 - Verifikasi visual browser desktop/HP dan E2E dua akun/perangkat masih belum dilakukan; tidak diklaim lulus.
+
+
+## Batch kendali arah, jeda, dan audio Misi Pulau — 24 Desember 2026
+
+- **Arah gerak:** WASD/panah dihitung relatif terhadap heading kamera yang dikunci pada orientasi pandang awal. Kamera hanya mengikuti posisi dengan dead zone dan batas kecepatan; rotasinya tidak lagi mengejar rotasi avatar. Avatar tetap berputar menghadap arah gerak. Ini menghilangkan feedback loop kamera-avatar yang dapat membuat input terasa berbalik atau berputar liar.
+- **Jeda + simpan manual:** tombol jeda menghentikan gerakan dan timer. Saat ditekan, elapsed time dipertahankan dengan menggeser startedAt; solo menyimpan checkpoint melalui RPC yang sudah ada, sedangkan room menyimpan snapshot ke sessionStorage. Resume melanjutkan dari waktu yang sama.
+- **Audio:** musik latar ringan dan efek suara jawaban/checkpoint dibuat secara sintetis di Web Audio API, tanpa file musik eksternal, request jaringan, atau Supabase. Musik berhenti ketika permainan dijeda atau selesai; pengguna dapat mematikannya.
+- **Beban backend:** tidak ada tabel, migration, Edge Function, Realtime event baru, atau dependency. Jeda solo menambah paling banyak satu pemanggilan checkpoint saat pemain menekan tombol simpan; room tetap lokal.
+- **Tes regresi:** gerak cardinal pada yaw 0/90 derajat, input netral, heading kamera terkunci, resume timestamp, callback penyimpanan solo/room, serta kontrak audio lokal.
+- **Batas verifikasi:** CI/TypeScript/build dan tes kode wajib lulus sebelum Production. Pengujian visual WebGL, audio browser, dan dua perangkat tetap dicatat sebagai E2E yang menunggu verifikasi nyata.
