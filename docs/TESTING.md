@@ -386,3 +386,14 @@ Catatan: validasi source/CI bukan bukti E2E. Tidak ada deployment Production/Pre
 - [ ] Uji reconnect dan host disconnect; kondisi gagal harus jeda/kembali ke Lounge tanpa mengunci akun/room.
 - [ ] Catat jumlah event Realtime pada sesi uji; jangan mengklaim bebas kuota hanya karena tidak menulis row database.
 - Inventaris dan target biaya: [GAME_INVENTORY_FUN_FIRST_2026-12-24.md](GAME_INVENTORY_FUN_FIRST_2026-12-24.md).
+
+
+## Verifikasi private Broadcast client — 24 Desember 2026
+
+- [ ] Migration policy hanya mengizinkan `extension='broadcast'` untuk anggota topic `racing-room:<roomId>`.
+- [ ] Pastikan tidak ada policy INSERT untuk extension `persistence`; client tidak mengirim opsi `persist`.
+- [ ] Dua akun anggota room berhasil subscribe dan saling menerima Broadcast; akun non-anggota ditolak saat join/send sesuai policy.
+- [ ] Pesan tidak menjadi row permanen; tidak ada penggunaan Broadcast from Database untuk aksi game.
+- [ ] Setelah SUBSCRIBED, kirim aksi bergiliran langsung lewat WebSocket tanpa Edge Function/query database per aksi.
+- [ ] Reconnect membuat satu proses authorization/join baru; tidak membuat channel ganda.
+- Referensi perilaku: dokumentasi Supabase Broadcast dan Realtime Authorization.
