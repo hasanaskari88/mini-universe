@@ -37,7 +37,7 @@ test("Misi Pulau room start accepts one player and caps at fifteen",()=>{
  const roomUi=read("../app/lounge/room.tsx"),client=read("../app/games/misi-pulau/client.tsx");
  assert.ok(lobby.includes("room.players.length < 1 || room.players.length > 15"));
  assert.ok(roomUi.includes("MULAI MISI (1–15 PEMAIN)"));
- assert.ok(client.includes("currentRoom.players.length < 1 || currentRoom.players.length > 15"));
+ assert.ok(client.includes("currentRoom.players.length<1||currentRoom.players.length>15"));
 });
 test("final result uses a unique per-player, per-run key",()=>{
  const result=read("../supabase/migrations/20261224030119_fix_universe_game_result_idempotency.sql");
