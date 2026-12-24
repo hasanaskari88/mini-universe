@@ -100,3 +100,9 @@ Dokumentasi resmi Supabase mengonfirmasi pendekatan yang lebih sederhana daripad
 Audit source menemukan migration lama secara eksplisit menghapus policy `room members can send room broadcasts`; migration Presence yang aktif hanya mengizinkan extension `presence`. Maka implementasi Misi Pulau memerlukan satu migration policy yang sempit untuk Broadcast send anggota room. Ini bukan tabel baru dan bukan log game. Uji clean migration dan dua akun harus lulus sebelum dipakai.
 
 Referensi resmi: https://supabase.com/docs/guides/realtime/broadcast dan https://supabase.com/docs/guides/realtime/authorization.
+
+## Status fondasi channel setelah audit Chat/Broadcast — 24 Desember 2026
+- Chat Lounge yang berjalan saat ini tetap melalui Edge Function untuk memverifikasi keanggotaan room dan mengirim pesan ephemeral; bukan jalur aksi Misi Pulau.
+- Untuk Misi Pulau, client tetap dapat memakai private room Broadcast INSERT policy yang dibatasi membership. Gunakan payload kecil, event diskret, dan sequence guard; jangan menulis tiap aksi ke database.
+- Global announcement berada pada topic terpisah dan tidak boleh digunakan untuk sinkronisasi state game.
+- Tes unit validasi teks dan Deno check telah lulus; E2E authorization/channel dua akun masih pending.
