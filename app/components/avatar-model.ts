@@ -12,13 +12,14 @@ export type AvatarConfig = {
   outfitStyle: "tee" | "hoodie" | "jacket" | "overalls" | "varsity" | "dress" | "spacesuit" | "robe";
   accessory: "none" | "cap" | "beanie" | "headphones" | "glasses" | "bow" | "crown" | "comet" | "leaf" | "star";
   accessoryColor: string;
+  wearable?: "none" | "scarf" | "backpack" | "wings" | "necklace" | "armband" | "utility-belt";
 };
 
 export const DEFAULT_AVATAR_CONFIG: AvatarConfig = {
   genderStyle: "masculine", skinColor: "#f5c49e", hairStyle: "short",
   hairColor: "#49352e", eyeColor: "#3b5273", shirtColor: "#ff875f",
   pantsColor: "#344b70", shoeColor: "#f7f8ff", outfitStyle: "tee",
-  accessory: "cap", accessoryColor: "#ffd45c",
+  accessory: "cap", accessoryColor: "#ffd45c", wearable: "none",
 };
 
 // Low-poly voxel character: shared by the editor preview and Lounge scene.
@@ -153,6 +154,36 @@ export function buildAvatarModel(c: AvatarConfig, index = 0) {
     arm.add(hand);
     root.add(arm);
     arms.push(arm);
+  }
+
+  // Optional second slot: wearable accessories can combine with head/face accessories.
+  const wearable = c.wearable ?? "none";
+  if (wearable === "backpack") {
+    block(0.48, 0.55, 0.2, accent, 0, 1.13, -0.31);
+    block(0.12, 0.62, 0.12, dark, -0.29, 1.13, -0.19);
+    block(0.12, 0.62, 0.12, dark, 0.29, 1.13, -0.19);
+  }
+  if (wearable === "wings") {
+    for (const side of [-1, 1]) {
+      const wing = block(0.42, 0.56, 0.1, accent, side * 0.48, 1.4, -0.29);
+      wing.rotation.z = side * -0.28;
+      block(0.22, 0.22, 0.1, accent, side * 0.62, 1.67, -0.28);
+    }
+  }
+  if (wearable === "scarf") {
+    block(0.5, 0.13, 0.48, accent, 0, 1.58, 0.02);
+    block(0.13, 0.42, 0.08, accent, 0.18, 1.34, 0.25);
+  }
+  if (wearable === "necklace") {
+    block(0.36, 0.06, 0.06, accent, 0, 1.55, 0.25);
+    block(0.1, 0.13, 0.06, accent, 0, 1.43, 0.27);
+  }
+  if (wearable === "armband") {
+    for (const side of [-1, 1]) block(0.27, 0.09, 0.36, accent, side * 0.43, 1.26, 0);
+  }
+  if (wearable === "utility-belt") {
+    block(0.76, 0.12, 0.48, accent, 0, 0.78, 0);
+    block(0.13, 0.16, 0.08, dark, 0.25, 0.78, 0.27);
   }
 
   // Accessories sit on the block head and stay inside its silhouette.
