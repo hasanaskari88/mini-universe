@@ -615,3 +615,11 @@
 - Code Archive #743 (run 51510033503) **SUCCESS**, artifact ID `17736522418`, 158 file, 451.888 byte. Log checkout dan generator mengonfirmasi isi arsip dibuat dari commit `74ef07863c38aace5c3384e5c7b3e3777c1c05ee`.
 - Perbandingan GitHub mengonfirmasi commit tersebut identik dengan `main` saat verifikasi. Tidak ada deployment dan tidak ada E2E.
 - Perubahan dokumentasi verifikasi ini sendiri akan memicu Code Archive baru; arsip baru harus diverifikasi kembali terhadap HEAD setelah commit ini.
+
+
+## 24 Desember 2026 — kontrak protokol room Misi Pulau
+- Menambahkan `lib/games/misi-pulau-room-protocol.mjs` untuk validasi payload aksi dan snapshot yang akan dipakai adapter Realtime.
+- Menambahkan tes untuk binding room, match, host, roster, sequence, batas ukuran, dan struktur snapshot.
+- Memasukkan tes protokol ke perintah CI `npm run test:games`.
+- Belum ada UI, adapter Realtime, migration, perubahan Supabase Production, deployment, atau E2E.
+- CI dan Code Archive untuk HEAD akhir menunggu verifikasi.
