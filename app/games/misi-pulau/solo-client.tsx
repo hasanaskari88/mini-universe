@@ -9,7 +9,7 @@ type Checkpoint={version:2;matchId:string;position:{x:number;z:number;rotation:n
 function restore(saved:unknown,playerId:string):MissionRun|null{
  if(!saved||typeof saved!=="object")return null;const c=saved as Partial<Checkpoint>;
  if(c.version!==2||typeof c.matchId!=="string"||!UUID.test(c.matchId)||!Number.isFinite(c.startedAt)||!c.position||![c.position.x,c.position.z,c.position.rotation].every(Number.isFinite)||Math.hypot(c.position.x!,c.position.z!)>30||!Array.isArray(c.completedQuestionIds)||c.completedQuestionIds.length>20||c.completedQuestionIds.some(id=>typeof id!=="string"||!/^soal-(0[1-9]|1[0-9]|20)$/.test(id))||new Set(c.completedQuestionIds).size!==c.completedQuestionIds.length||!Number.isInteger(c.wrongAnswers)||c.wrongAnswers!<0||c.wrongAnswers!>1000)return null;
- const run=createMissionRun(c.matchId,playerId,c.startedAt);run.position={...c.position};run.completedQuestionIds=[...c.completedQuestionIds];run.wrongAnswers=c.wrongAnswers;return run;
+ const run=createMissionRun(c.matchId,playerId,c.startedAt!);run.position={...c.position};run.completedQuestionIds=[...c.completedQuestionIds];run.wrongAnswers=c.wrongAnswers;return run;
 }
 export default function MisiPulauSoloClient(){
  const supabase=useMemo(()=>createClient(),[]);const [playerId,setPlayerId]=useState("");const [playerName,setPlayerName]=useState("Penjelajah");const [avatarKey,setAvatarKey]=useState("explorer-01");const [avatarConfig,setAvatarConfig]=useState<AvatarConfig|undefined>();
