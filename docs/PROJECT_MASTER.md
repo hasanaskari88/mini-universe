@@ -1,3 +1,16 @@
+## Batch Misi Pulau Free-Roam & Speed Run — 24 Desember 2026
+- PR #5 merged to `main`; runtime merge commit `f86b756d65c96973446e5aeb47b070e02cac8244`.
+- Replaced turn-by-turn movement with continuous Lounge-style avatar controls: held WASD/arrow keys, touch D-pad press-and-hold, animated arms/legs, character-facing rotation, and third-person follow camera.
+- Island expanded to 60×60 units with 20 unique multiplication/division checkpoints (factors 1–10, answers ≤100) and an exit portal. Shared HUD includes timer, 12×12 minimap popup, progress, errors, and instructions.
+- Multiplayer is no longer serialized by one shared turn/position. Each player has independent movement, question progress, timer, and completion; other avatars are synchronized with ephemeral Realtime Broadcast (~6–7 updates/second). Local movement remains available during reconnect; latest position is resent when the channel subscribes.
+- Broadcast RLS allows only a room member to publish their own `player_move` and `player_finished` events for an active Misi Pulau room. No DB write occurs per frame or per movement.
+- Solo checkpoint v2 stores resume-critical data at run start and every 3 correct questions; not per movement.
+- Scoring: 200 base points + speed bonus `max(0, 200 - floor(elapsed_ms / 5000))` − 5 points per wrong answer. Server computes the award.
+- Every completed 20/20 run is stored in `misi_pulau_records` (idempotent per player/run) and contributes to `player_point_events`; Hall of Fame's Misi Pulau tab ranks each player's fastest time. The visible list shows top 7, but completed records and personal rank are retained even outside the top 7.
+- Production migration `20261224094247_misi_pulau_free_roam_records` applied successfully. Production `leaderboard` Edge Function deployed ACTIVE v11 with JWT verification.
+- CI: Mini Universe CI #865 SUCCESS (79/79 game/protocol/regression tests, content checks, TypeScript, Production build); Supabase Functions CI #118 SUCCESS; Database Migration CI #82 SUCCESS on the same SQL migration before the final migration-file version alignment. The final main-branch CI after migration filename alignment is pending.
+- Vercel Production deployment for the merged runtime is being prepared. Browser/WebGL visual verification on desktop/HP and two-account/two-device E2E remain pending; CI/build success is not presented as real-device E2E.
+
 ## Status Production Misi Pulau full-screen — 24 Desember 2026
 - Vercel Production READY: `dpl_DG1LigUW5okcEDtAQM461MCbwNfo`, source commit `f80ed4ba9936550e29b82656943c75a5708e28ec`.
 - Alias Production aktif: https://mini-universe.vercel.app dan https://grisan-universe-heins14-6684.vercel.app.

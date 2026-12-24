@@ -1,3 +1,14 @@
+## Misi Pulau Free-Roam — status verifikasi 24 Desember 2026
+- [x] Gerak continuous dengan animasi avatar, kamera mengikuti, keyboard, dan touch D-pad press-and-hold.
+- [x] Pulau 60×60 dengan 20 soal unik dan portal akhir.
+- [x] Multiplayer independent movement/progress/timer; tidak ada giliran tunggal.
+- [x] RLS untuk Broadcast posisi/selesai; tidak ada write DB per frame.
+- [x] Hasil selesai disimpan idempotent dan masuk Poin Universe; rekor waktu tercepat memiliki tab Hall of Fame sendiri.
+- [x] Migration Production applied; leaderboard Edge Function v11 ACTIVE.
+- [x] Mini Universe CI #865 dan Supabase Functions CI #118 SUCCESS. Database Migration CI #82 SUCCESS untuk SQL yang sama; validasi ulang main setelah rename file migration masih berjalan.
+- [ ] Vercel Production deploy batch ini.
+- [ ] Uji visual WebGL desktop/HP dan E2E dua akun/perangkat; belum dilakukan, jangan klaim lulus.
+
 ## Status rilis Misi Pulau full-screen — 24 Desember 2026
 - [x] Source PR #4 merged; CI #841 dan CI main lulus.
 - [x] Vercel Production READY `dpl_DG1LigUW5okcEDtAQM461MCbwNfo` dari commit `f80ed4ba9936550e29b82656943c75a5708e28ec`.
