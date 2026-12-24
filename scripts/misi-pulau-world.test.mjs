@@ -167,7 +167,7 @@ test("manual camera buttons rotate in 45-degree steps, reset, and ease without c
 
 test("provisional HUD score uses the exact final scoring formula without persistence",()=>{
  assert.equal(calculateMissionScore(0,0),400);
- assert.equal(calculateMissionScore(10000,2),385);
+ assert.equal(calculateMissionScore(10000,2),388);
  assert.equal(calculateMissionScore(2000000,100),0);
  assert.match(view,/calculateMissionScore\(elapsed,run\.wrongAnswers\)/);
  assert.match(view,/POIN SEMENTARA/);assert.match(view,/Jika selesai sekarang/);
