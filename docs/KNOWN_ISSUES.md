@@ -1,52 +1,36 @@
-# Known Issues — status terkini
+# Known Issues — status aktual
 
 Tanggal pembaruan: 24 Desember 2026.
 
-**Sumber status tunggal:** [BATCH_REPAIR_STATUS_2026-12-24.md](BATCH_REPAIR_STATUS_2026-12-24.md). Daftar di bawah hanya memuat hal yang memang belum selesai. Jangan menghidupkan kembali temuan selesai tanpa bukti regresi baru.
+**Status Production sudah dirilis.** Daftar ini hanya memuat pekerjaan yang memang belum terbukti selesai; catatan bertanggal setelah bagian ini dipertahankan sebagai riwayat audit dan implementasi.
 
 ## Belum selesai
 
-- [x] Paginasi profil/kelas pada admin activity, daftar peserta/kelas, reset PIN massal, dan leaderboard sudah diseragamkan. Mini Universe CI 51462469809 dan Supabase Functions CI 51462469871 SUCCESS.
-- [ ] Assignment paket soal belum dapat digunakan runtime: endpoint GET /api/integrations/grisan/questions belum ditemukan pada branch main CBT rekanan. Grisan Circuit tetap memakai generator server; game HTML memakai soal statis.
-- [ ] Dua game HTML masih standalone: skor/hasil dihitung lokal, tidak ada submit server. Tidak ada sesi/validator yang mengikat pemain, soal, dan hasil; jangan beri poin dari payload browser. Lanjutkan hanya setelah reuse jalur server yang ada terbukti aman.
-- [ ] Satu rilis terkoordinasi masih diperlukan karena Production belum selaras dengan source terbaru. Jangan deploy database/function/UI secara parsial.
-- [ ] E2E dua akun/perangkat: create/join, SIAP, countdown bersama, lima soal, BOOST, finish, hasil, leaderboard, leave, dan host transfer.
-- [ ] Reconnect dan regresi visual HP/desktop belum diuji di browser.
-- [ ] Uji kapasitas 20–100 pemain belum dilakukan.
+- [ ] Integrasi assignment paket soal ke runtime: endpoint resmi `GET /api/integrations/grisan/questions` belum ditemukan pada branch main CBT rekanan. Grisan Circuit tetap memakai generator soal server sebagai fallback.
+- [ ] Dua game HTML masih standalone. Skor/hasil dihitung lokal di browser dan belum memiliki sesi/validator server; jangan mengirim skor browser ke ledger atau leaderboard.
+- [ ] E2E dua akun/perangkat: create/join, SIAP opsional, countdown, lima soal, BOOST, finish, hasil, leaderboard, leave, host transfer, dan force-close admin.
+- [ ] Reconnect Realtime dan pemeriksaan visual desktop/mobile.
+- [ ] Uji kapasitas bertahap sampai target awal 20–100 pemain; jangan menganggap kapasitas terbukti dari CI.
+- [ ] Integrasi hasil game HTML hanya dilanjutkan setelah ditemukan jalur sesi dan validasi server yang dapat digunakan tanpa menambah layanan/tabel yang tidak perlu.
 
-Status audit pendukung: [Audit Terpadu Admin, Lounge, Hub Game, dan Hasil](UNIVERSE_SUPPORT_FLOW_AUDIT_2026-12-24.md). Paginasi sudah diperbaiki; integrasi assignment menunggu endpoint CBT rekanan; game HTML tetap standalone sampai kontrak sesi/validator server aman tersedia.
+## Sudah diperbaiki dan dirilis
 
-## Sudah diperbaiki di source
+- [x] Production Vercel READY pada deployment `dpl_7qq5i4gD6HWXR8QYhNvPBxa6JsXh`.
+- [x] Empat migration room/gameplay/admin/Presence sudah diterapkan; ledger Production dan file source sinkron 30/30.
+- [x] Edge Functions racing-lobby v7, racing-game v13, leaderboard v9, admin-player-management v10 ACTIVE dan source cocok persis.
+- [x] Room baru tidak lagi memakai qualification/solo-best sebagai gerbang; SIAP opsional dan minimal dua pemain tetap dijaga server.
+- [x] Private Realtime bootstrap, Presence, refresh snapshot, leave/recovery, transfer host, dan force-close room tersedia di source/Production.
+- [x] Admin activity, daftar pemain/kelas, reset PIN massal, dan leaderboard membaca profil/kelas/ledger secara bertahap.
+- [x] Riwayat attempt dan ledger poin dipertahankan; tidak ada hard-delete hasil evaluasi.
+- [x] Mini Universe CI, Database Migration CI, Supabase Functions CI, dan Code Archive final untuk main terbaru SUCCESS.
 
-- Mini Universe CI `51461359260` dan Supabase Functions CI `51461353094` sukses untuk batch konsistensi ledger poin.
+## Batas klaim pengujian
 
-- Ledger poin pada daftar peserta dan profil dibaca bertahap; rekap aktivitas tidak lagi berhenti pada 20.000 ledger / 5.000 attempt. Detail: [Audit Ledger Poin](POINT_LEDGER_AUDIT_2026-12-24.md).
+- HTTP/SSR smoke test dan auth guard sudah diperiksa; itu bukan login valid atau uji interaksi dashboard.
+- E2E dua akun/perangkat, reconnect, visual HP/desktop, dan beban belum diklaim lulus.
+- Detail bukti dan langkah verifikasi: [Audit Rilis Production](PRODUCTION_RELEASE_GAP_AUDIT_2026-12-24.md), [Audit Terpadu](UNIVERSE_SUPPORT_FLOW_AUDIT_2026-12-24.md), dan [Strategi Pengujian](TESTING.md).
 
-- Alur room baru tidak lagi menggunakan qualification/solo-best.
-- Private Realtime Lounge dan kart menunggu JWT pemain siap sebelum subscribe.
-- Refresh room dikoaleskan agar burst event tidak membuat banyak snapshot request.
-- Tombol SIAP, MULAI, dan KELUAR dapat menerima klik.
-- Pemain yang finish lebih awal dapat menunggu hasil sementara di Lounge.
-- Hasil room dan leaderboard global diselaraskan pada skor dan tie-break.
-- Countdown tidak dihitung sebagai waktu balapan jika elapsed_ms server tersedia.
-- Broadcast room_changed duplikat setelah start dihapus.
-- Room waiting kedaluwarsa dibersihkan; attempt lama tetap menjadi histori.
-- Attempt qualification yatim ditutup saat room dimulai; practice aktif tidak disentuh.
-- Leave room dan transfer host ditangani RPC tanpa menghapus histori attempt.
-
-## Batas rilis
-
-- Migration clean reset CI #16 dan CI sebelumnya sudah sukses untuk migration yang ada pada saat itu.
-- CI batch kode sukses; Code Archive dokumentasi final run 51461499895 sukses dan arsip perubahan dokumen terakhir sedang diproses.
-- Tidak ada perubahan Production DB, Edge Function Production, Vercel Production, atau Preview deployment.
-
-
-
-- [x] Leave room memanggil RPC idempotent tanpa bergantung pada snapshot membership; kegagalan jaringan tetap ditampilkan dan UI tidak mengaku berhasil.
-- [x] GANTI AKUN tersedia dari daftar room dan room aktif. Jika leave gagal saat outage, membership dapat tertinggal sampai expiry atau dipulihkan admin.
-- [x] Konsol `/admin/rooms` menyediakan daftar room, filter, pencarian, pagination, dan force-close server-side dengan audit event.
-- [x] Admin activity menyediakan pencarian, filter, sort, dan pagination. Penghapusan attempt/ledger tetap tidak tersedia untuk menjaga rekam evaluasi.
-- [ ] Verifikasi browser dua akun/perangkat untuk leave/recovery, ganti akun, force close, reconnect, dan visual HP/desktop.
+---
 
 ## 2026-12-24 — Room exit recovery and shortcut order
 - Source audit confirmed the SQL RPC `leave_racing_room` already handles live-attempt closure, host transfer, and room deletion, but the Edge Function previously fetched and validated the room snapshot before invoking the RPC. A stale/missing membership or unavailable room snapshot could therefore block the exit path before its idempotent SQL handling ran.
