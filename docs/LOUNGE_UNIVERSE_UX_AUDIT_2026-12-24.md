@@ -34,3 +34,14 @@
 - Vercel Production `dpl_H9cRpPWdu64ZHKskGG81q3mheMsp` READY dari source main runtime commit `fb6c262b9aa6febed529aa215a5c5497e3e60d4b`.
 - HTTP smoke test `/lounge`, `/games`, `/leaderboard` memberi 200 OK. SSR Lounge memuat markup akun aktif, placeholder status memuat yang jujur, dan portal katalog game.
 - Login nyata, akun kedua, interaksi dua pemain, dan tampilan perangkat fisik tetap menunggu verifikasi lapangan. Audit source/CI bukan E2E.
+
+
+## Permintaan UX lanjutan — 24 Desember 2026
+
+- Lounge browser diperbarui dengan palet cerah (peach, kuning, aqua, lavender), header lebih ringkas, dan identitas pemain hanya menampilkan nama tampilan (username menjadi fallback/tooltip kode).
+- Portal Jelajahi Universe dipindahkan ke dropdown agar tidak tercampur dengan tindakan room balapan. Kartu game dibuat ringkas dan daftar dirender per 4 kartu dengan navigasi halaman.
+- Catatan arsitektur: katalog saat ini adalah konstanta lokal app/games/catalog.ts, bukan query Supabase. Pagination ini membatasi elemen UI yang dirender; ia tidak mengurangi query database karena tidak ada query katalog. Jika katalog kelak dipindah ke database, gunakan server-side pagination/cursor dan jangan membaca semua game sekaligus.
+- Hall of Fame dipindahkan ke kolom sorotan di sisi kanan pada layar desktop; pada layar kecil kembali ke alur satu kolom.
+- Integrasi hasil Hub Game belum boleh dianggap selesai. Pemeriksaan Production read-only pada 24 Desember 2026 menemukan 0 paket soal aktif, 0 soal aktif, dan 0 assignment universe_game_question_assignments. Ledger saat ini berisi 2 event poin, keduanya activity_type=grisan_racing; tidak ada event dari dua game HTML Hub yang aktif. Karena game HTML masih menilai skor di browser, skor tersebut belum aman ditulis ke player_point_events.
+- Langkah integrasi yang benar: pulihkan/sinkronkan paket soal dari sumber CBT, tetapkan assignment per game_id, lalu buat sesi game server dan validasi jawaban di server sebelum satu ringkasan hasil ditulis ke ledger. Jangan menambah query polling atau menerima skor mentah dari browser.
+- Tidak ada migration atau perubahan data Production dalam batch UI ini.
