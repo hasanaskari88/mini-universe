@@ -99,12 +99,18 @@ test("wrong answer keeps the challenge and correct answer opens gate and passes 
   assert.equal(wrong.ok, false);
   assert.equal(wrong.reason, "invalid_action");
   const answer = getMissionChallenge(current.matchId, current.challenge.gateId);
-  const incorrect = applyMissionEvent(current, event(current, players[1], { type: "answer", value: answer ? answer.answer : 0 }));
+  const wrongValue = (answer?.answer ?? 0) + 1;
+  const incorrect = applyMissionEvent(current, event(current, players[1], { type: "answer", value: wrongValue }));
   assert.equal(incorrect.ok, true);
-  assert.equal(incorrect.event, "challenge_correct");
-  assert.equal(incorrect.state.openedGates.length, 1);
-  assert.equal(incorrect.state.challenge, null);
-  assert.equal(incorrect.state.playerIds[incorrect.state.turnIndex], "pemain-a");
+  assert.equal(incorrect.event, "challenge_wrong");
+  assert.equal(incorrect.state.challenge.gateId, current.challenge.gateId);
+  assert.equal(incorrect.state.playerIds[incorrect.state.turnIndex], "pemain-b");
+  const correct = applyMissionEvent(incorrect.state, event(incorrect.state, players[1], { type: "answer", value: answer.answer }));
+  assert.equal(correct.ok, true);
+  assert.equal(correct.event, "challenge_correct");
+  assert.equal(correct.state.openedGates.length, 1);
+  assert.equal(correct.state.challenge, null);
+  assert.equal(correct.state.playerIds[correct.state.turnIndex], "pemain-a");
 });
 
 test("challenge questions use multiplication or exact division with integer answers", () => {
