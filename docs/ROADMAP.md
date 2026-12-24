@@ -213,3 +213,15 @@ Dua migration question-cache/assignment terbukti cocok byte-for-byte dengan SQL 
 - [ ] Bridge sesi/validasi/penyelesaian untuk game HTML.
 - [ ] UI admin pengelolaan katalog dan bank soal.
 - [ ] E2E autentikasi dan verifikasi poin → Hall of Fame.
+
+
+## Jalur ringan Fun First — 24 Desember 2026
+- [x] Tetapkan gameplay browser sebagai default; tanpa request per soal, session row, polling, atau validasi server per jawaban.
+- [x] Tambahkan RPC satu kali `record_universe_game_result` untuk ledger hasil akhir; identitas dari `auth.uid()` dan retry idempoten via runId.
+- [x] Tambahkan wrapper `/games/play/[slug]` dengan komunikasi same-origin dan retry penyimpanan tanpa mengulang permainan.
+- [x] Hub Game meluncurkan game melalui wrapper.
+- [x] Dikejar Macan dan Charlie Sirkus 3D mengirim skor lokal saat game over/finish.
+- [x] Statistik Season menghitung event game dari ledger.
+- [ ] Jalankan Mini Universe CI, Supabase Functions CI, Database Migration CI, dan Code Archive pada commit akhir.
+- [ ] E2E browser: hasil satu kali terlihat di Poin Universe/Hall of Fame; retry tidak menggandakan event.
+- [ ] Deploy Production setelah seluruh CI lulus; jangan menunggu E2E sebagai alasan untuk berhenti mengerjakan audit statis.
