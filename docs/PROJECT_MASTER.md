@@ -1162,3 +1162,12 @@ Lounge browser memakai warna ceria, header identitas ringkas, dropdown Jelajahi 
 - CI menjalankan tes dan pemindaian seluruh JSON di `content-packs/`; tidak ada dependency tambahan, koneksi database, atau perubahan Supabase.
 - Hub aktif memakai registry `universe_games` melalui Edge Function; GitHub menyimpan konten statis dan Map Pack. `app/games/catalog.ts` tidak otomatis menjadi sumber aktif Hub.
 - Belum ada paket JSON aktual, loader runtime, atau Map Pack Misi Pulau. E2E dan deployment tidak berubah status.
+
+
+## Chat Room dan Broadcast Universe — 24 Desember 2026
+- Chat dropdown room yang sudah ada tetap menjadi kanal strategi privat anggota room.
+- Policy Production Realtime ditambahkan: anggota room dapat mengirim Broadcast hanya pada topic room sendiri; authenticated users dapat menerima pengumuman pada topic global khusus.
+- Listener global dipasang di root layout untuk semua route dan menampilkan panel ketika pengumuman baru diterima.
+- Admin dapat memicu pengumuman dari Panel Pengelola; Edge Function memverifikasi role admin, membatasi pesan 160 karakter/tanpa tautan, dan tidak menyimpan pesan ke tabel.
+- Migration Production: `20261224041659_authorize_room_broadcast_and_universe_announcements`, sudah diterapkan dan diverifikasi melalui `pg_policies`.
+- Source Edge Function dan migration tersimpan di repo; deployment Edge Function/frontend belum dilakukan. E2E dua akun/perangkat masih pending.
