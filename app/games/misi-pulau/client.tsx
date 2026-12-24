@@ -161,8 +161,8 @@ export default function MisiPulauPage() {
           throw new Error("Misi belum dimulai oleh host. Kembali ke Lounge.");
         }
         const ids = room.players.map((member) => member.playerId);
-        if (ids.length < 2 || ids.length > 15 || new Set(ids).size !== ids.length) {
-          throw new Error("Daftar pemain room tidak valid.");
+        if (ids.length < 1 || ids.length > 15 || new Set(ids).size !== ids.length) {
+          throw new Error("Misi Pulau mendukung 1–15 pemain dengan ID unik.");
         }
         if (!aliveRef.current) return;
         setPlayers(room.players);
