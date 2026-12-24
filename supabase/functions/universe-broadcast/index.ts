@@ -1,5 +1,6 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
+import { normalizeMessageText } from "../_shared/message-validation.js";
 
 const cors = {
   "Access-Control-Allow-Origin": "*",
@@ -26,7 +27,7 @@ Deno.serve(async (req: Request) => {
   const url = Deno.env.get("SUPABASE_URL");
   const anon = Deno.env.get("SUPABASE_ANON_KEY");
   const service = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
-  const token = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "").trim();
+  const token = (req.headers.get("Authorization") || "").replace(/^Bearer\\s+/i, "").trim();
   if (!url || !anon || !service || !token) return reply({ error: "Sesi atau konfigurasi layanan belum tersedia." }, 401);
 
   const auth = createClient(url, anon, { auth: { persistSession: false, autoRefreshToken: false } });
@@ -40,17 +41,20 @@ Deno.serve(async (req: Request) => {
 
   let body: Record<string, unknown>;
   try { body = await req.json(); } catch { return reply({ error: "Permintaan tidak valid." }, 400); }
-  const rawText = typeof body.text === "string" ? body.text : "";
-  const text = rawText.replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim();
-  if (!text || text.length > 160) return reply({ error: "Pengumuman harus 1–160 karakter." }, 400);
-  if (/https?:\/\/|www\./i.test(text)) return reply({ error: "Tautan tidak diperbolehkan dalam broadcast." }, 400);
+  const validation = normalizeMessageText(body.text, 160);
+  if (!validation.ok) {
+    const message = validation.reason === "too_long" ? "Pengumuman maksimal 160 karakter."
+      : validation.reason === "link" ? "Tautan tidak diperbolehkan dalam broadcast."
+      : "Pengumuman harus diisi.";
+    return reply({ error: message }, 400);
+  }
   if (!takeSendSlot(userData.user.id)) return reply({ error: "Tunggu sebentar sebelum mengirim pengumuman berikutnya." }, 429);
 
   const message = {
     id: crypto.randomUUID(),
     senderId: userData.user.id,
     displayName: String(profile.display_name || "Administrator").slice(0, 40),
-    text,
+    text: validation.text,
     createdAt: new Date().toISOString(),
   };
   const channel = admin.channel("universe:announcements", {
