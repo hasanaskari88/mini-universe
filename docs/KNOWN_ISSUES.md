@@ -77,6 +77,6 @@ Status audit pendukung: [Audit Terpadu Admin, Lounge, Hub Game, dan Hasil](UNIVE
 
 ## 24 Desember 2026 — Akses ganti akun Lounge
 - [x] Source menyediakan tombol GANTI AKUN dari daftar room dan room aktif; leave dicoba lebih dahulu, tetapi sign-out tidak diblokir jika lobby offline.
-- [ ] Konfirmasi Mini Universe CI dan Code Archive untuk commit 4a95921 (masih queued pada pembaruan terakhir).
+- [x] Mini Universe CI run 51471999159 dan Code Archive run 51471999039 SUCCESS; artifact 17721975337 mencakup source commit 4a95921.
 - [ ] Uji manual: ganti akun saat daftar room, room waiting, room finished, serta saat leave gagal karena koneksi.
 - Catatan: jika leave gagal saat outage, membership room dapat tertinggal sampai expiry atau ditangani admin. Tidak ada penghapusan attempt/ledger.
