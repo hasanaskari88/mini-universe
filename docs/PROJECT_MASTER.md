@@ -1184,3 +1184,10 @@ Lounge browser memakai warna ceria, header identitas ringkas, dropdown Jelajahi 
 - Mekanik minimum: satu pion tim, peta 6×6 deterministik, tiga artefak, tiga gerbang perkalian/pembagian, dan titik pulang. Dua layout diperiksa agar seluruh target tetap terjangkau.
 - Event reducer memakai sequence number dan validasi aktor/giliran untuk menolak duplikasi, event out-of-order, dan aksi yang tidak sah. Ini merupakan validasi logika client, bukan otorisasi server.
 - Lihat [Arah Multiplayer Game Tambahan](MULTIPLAYER_GAME_DIRECTION_2026-12-24.md). Implementasi berikutnya adalah adapter room Broadcast dan UI; jangan aktifkan katalog sampai alur peluncuran, sinkronisasi, hasil, dan CI lengkap.
+
+
+## Kontrak pesan Misi Pulau — 24 Desember 2026
+- Menambahkan validator protokol pesan room untuk event `turn_action` dan `state_sync`, tanpa dependency atau backend baru.
+- Pesan dibatasi ukuran dan divalidasi terhadap room/match/host/roster/sequence serta struktur state dasar sebelum diterapkan oleh adapter.
+- Tes protokol ditambahkan ke `npm run test:games` agar selalu berjalan di Mini Universe CI.
+- Belum mengubah katalog aktif, Grisan Circuit, Supabase schema/Production, Edge Function, dan deployment.
