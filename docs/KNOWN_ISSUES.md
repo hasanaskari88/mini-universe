@@ -425,3 +425,12 @@ Tanggal pembaruan: 24 Desember 2026. Backend Production sudah tersinkron dengan 
 - Rotasi kamera mengejar arah avatar secara bertahap, dengan batas 1,6 radian/detik dan interpolasi posisi kamera lebih lembut. Gerakan avatar, kecepatan, kontrol keyboard/sentuh, checkpoint, dan alur 20 soal tidak diubah.
 - Implementasi memakai helper murni tanpa dependency/layanan baru. Tes mencakup dead zone, batas kecepatan, lintasan sudut terpendek, delta waktu ekstrem, dan integrasi kamera 3D.
 - Pengujian visual WebGL desktop/HP dan E2E dua perangkat tetap perlu verifikasi nyata setelah rilis.
+
+
+## Rilis kamera nyaman Misi Pulau — Production — 24 Desember 2026
+- PR #7 merged ke main; merge commit `e4dd1a5a3139215ec02a59e2921a2ee090f5d415`.
+- Mini Universe CI #873 pada PR dan CI #874 setelah merge: SUCCESS. Content Pack tests, game/protocol/regression tests, validator, TypeScript, dan Production build seluruhnya lulus.
+- Vercel Production `dpl_8Xb5tE5x3gj7GAEzagBJKa4XYAW6` READY dari commit yang sama; alias utama `https://mini-universe.vercel.app` sudah terpasang.
+- Code Archive #1285 SUCCESS, artifact ID `17756444764`, ukuran 556.419 byte, SHA-256 `0a5aeb2d8100c394b1366ed44705b61087ce230ad6ed3170632b34f78d2b39b2`, retensi sampai 24 Maret 2027. Arsip ini memuat kode hasil merge; pembaruan dokumentasi rilis ini akan memicu arsip dokumentasi terbaru berikutnya.
+- Tidak ada perubahan Supabase, migration, tabel, RPC, Edge Function, atau dependency baru pada batch kamera ini.
+- Uji visual WebGL desktop/HP dan E2E dua akun/perangkat tetap belum dilakukan; jangan disamakan dengan CI/build yang lulus.
