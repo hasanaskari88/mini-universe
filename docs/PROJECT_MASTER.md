@@ -1032,4 +1032,11 @@ Dua migration question-cache/assignment telah dicocokkan byte-for-byte dengan SQ
 
 
 ## Status rilis Production — 24 Desember 2026
-Grisan Universe sudah dirilis ke Production. Empat migration room/gameplay/admin/Presence diterapkan dan diverifikasi; ledger 30/30 cocok dengan nama file migration source. Edge Functions aktif pada versi racing-lobby v7, racing-game v13, leaderboard v9, dan admin-player-management v10; isi terpasang cocok persis dengan source. Vercel deployment dpl_Dp59CgQcpe9hyG53GxjuRtKvGib2 berstatus READY. HTTP 200 diperoleh pada homepage, login, games, leaderboard, admin rooms, dan lounge. E2E dua akun/perangkat serta visual desktop/mobile masih menjadi verifikasi lanjutan, bukan alasan menunda rilis. Rincian: [PRODUCTION_RELEASE_GAP_AUDIT_2026-12-24.md](PRODUCTION_RELEASE_GAP_AUDIT_2026-12-24.md).
+Grisan Universe sudah dirilis ke Production. Empat migration room/gameplay/admin/Presence diterapkan dan diverifikasi; ledger 30/30 cocok dengan nama file migration source. Edge Functions aktif pada versi racing-lobby v7, racing-game v13, leaderboard v9, dan admin-player-management v10; isi terpasang cocok persis dengan source. Vercel deployment dpl_7qq5i4gD6HWXR8QYhNvPBxa6JsXh berstatus READY. HTTP 200 diperoleh pada homepage, login, games, leaderboard, admin rooms, dan lounge. E2E dua akun/perangkat serta visual desktop/mobile masih menjadi verifikasi lanjutan, bukan alasan menunda rilis. Rincian: [PRODUCTION_RELEASE_GAP_AUDIT_2026-12-24.md](PRODUCTION_RELEASE_GAP_AUDIT_2026-12-24.md).
+
+
+### Pembaruan final sinkronisasi rilis — 24 Desember 2026
+- HEAD main untuk rilis: 8a8cde8a9042dcabde5e4951afdec2bdb0b79c0e.
+- Vercel Production deployment dpl_7qq5i4gD6HWXR8QYhNvPBxa6JsXh berstatus READY dan menggunakan alias grisan-universe-heins14-6684.vercel.app.
+- Code Archive run 51480406250 SUCCESS, artifact 17723879395 (371,277 byte), berlaku sampai 24 Maret 2027.
+- Database Migration CI 51480235129 SUCCESS; Mini Universe CI 51480235141 SUCCESS.
