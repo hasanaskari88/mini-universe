@@ -372,3 +372,8 @@
 - Mini Universe CI 51473683161 SUCCESS (TypeScript + production build).
 - Database Migration CI 51473441190 SUCCESS; Supabase Functions CI 51473501497 SUCCESS.
 - Code Archive 51473683224 SUCCESS, artifact 17722171230. E2E browser masih pending.
+
+
+### Koreksi private Realtime auth — 24 Desember 2026
+- Tambahkan bootstrap JWT pemain dan validasi identitas sebelum subscribe private room channel. Token refresh berikutnya tetap ditangani Supabase Auth SDK.
+- Bedakan keberhasilan WebSocket HTTP 101 dari keberhasilan otorisasi private channel; E2E tetap diperlukan.
