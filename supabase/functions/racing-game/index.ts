@@ -26,7 +26,7 @@ async function notifyRoomChanged(admin: any, roomId: string | null | undefined) 
 }
 async function syncRoomRaceStatus(admin: any, roomId: string) {
  const {data:room,error:roomError}=await admin.from("racing_rooms")
-  .select("id,status,started_at").eq("id",roomId).maybeSingle();
+  .select("id,game_slug,status,started_at").eq("id",roomId).maybeSingle();
  if(roomError||!room)return;
  if(room.status==="starting"&&room.started_at&&Date.parse(room.started_at)<=Date.now()){
   await admin.from("racing_rooms").update({status:"racing",updated_at:new Date().toISOString()})
@@ -57,6 +57,7 @@ Deno.serve(async(req:Request)=>{
   if(!/^[0-9a-f-]{36}$/i.test(roomId))return reply({error:"Room tidak valid."},400);
   const {data:room,error:roomError}=await admin.from("racing_rooms").select("id,status,started_at").eq("id",roomId).maybeSingle();
   if(roomError||!room)return reply({error:"Room tidak ditemukan."},404);
+  if(room.game_slug!=="grisan-circuit")return reply({error:"Room ini bukan room Grisan Circuit."},409);
   const {data:member,error:memberError}=await admin.from("racing_room_players").select("player_id").eq("room_id",roomId).eq("player_id",userData.user.id).maybeSingle();
   if(memberError||!member)return reply({error:"Kamu bukan anggota room ini."},403);
   if(room.status==="racing")return reply({activated:true});
