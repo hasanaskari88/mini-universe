@@ -1,12 +1,12 @@
-export function countActivePlayers7d(attempts, events, cutoffMs) {
+export function countActivePlayers7d(attempts, events, cutoffMs, allowedPlayerIds) {
   const active = new Set();
   for (const attempt of attempts ?? []) {
     const timestamp = Date.parse(attempt.completed_at ?? attempt.created_at);
-    if (attempt.player_id && Number.isFinite(timestamp) && timestamp >= cutoffMs) active.add(attempt.player_id);
+    if (attempt.player_id && (!allowedPlayerIds || allowedPlayerIds.has(attempt.player_id)) && Number.isFinite(timestamp) && timestamp >= cutoffMs) active.add(attempt.player_id);
   }
   for (const event of events ?? []) {
     const timestamp = Date.parse(event.created_at);
-    if (event.player_id && Number.isFinite(timestamp) && timestamp >= cutoffMs) active.add(event.player_id);
+    if (event.player_id && (!allowedPlayerIds || allowedPlayerIds.has(event.player_id)) && Number.isFinite(timestamp) && timestamp >= cutoffMs) active.add(event.player_id);
   }
   return active.size;
 }
