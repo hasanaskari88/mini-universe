@@ -362,3 +362,16 @@ Dua migration question-cache/assignment terbukti cocok byte-for-byte dengan SQL 
 - [ ] Mini Universe CI, Database Migration CI, dan Code Archive untuk batch solo: verifikasi final HEAD.
 - [ ] Production migration/deploy: menunggu approval terpisah.
 - [ ] E2E solo save/resume dan multiplayer dua perangkat tetap pending.
+
+
+## Pembaruan status Misi Pulau — 24 Desember 2026
+- [x] Mode JELAJAH SENDIRI dengan satu checkpoint per akun; tidak memakai Realtime, polling, atau write per gerakan.
+- [x] Mode room dapat dimulai dengan 1–15 anggota; satu pawn tim dan giliran bersama tetap memakai room Lounge yang sama.
+- [x] Grisan Circuit solo memakai dua rival AI lokal; race room tetap memakai peserta sebenarnya.
+- [x] Perbaikan konteks pemanggilan Supabase RPC pada halaman solo dan multiplayer serta regression test.
+- [x] Mini Universe CI #765 SUCCESS: 45 tes game/protokol/regresi, 4 tes Content Pack, TypeScript, production build.
+- [x] Code Archive #1027 SUCCESS pada commit 4419df90eb3ea0c20df6cf71f4266c56dbbf1ccd.
+- [ ] Terapkan migration yang diperlukan ke Production dan rilis frontend/Edge Function setelah gerbang serta persetujuan rilis.
+- [ ] E2E dua perangkat, reconnect, dan uji kapasitas nyata tetap pending; pekerjaan kode tidak dihentikan menunggunya.
+
+Catatan ini menjadi status terbaru dan mengoreksi checklist historis yang masih menyebut room Misi Pulau minimal dua pemain.
