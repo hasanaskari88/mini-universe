@@ -638,3 +638,11 @@
 - Lobby memvalidasi slug di server; racing-game memeriksa game room sebelum start/activate untuk mencegah room game lain salah masuk ke balapan.
 - Menambahkan tes katalog dan memasukkannya ke `npm run test:games`; CI Supabase Functions ikut memantau katalog bersama.
 - Migration belum diterapkan di Production; belum ada deployment atau E2E. Status CI dan arsip menunggu hasil workflow.
+
+## 24 Desember 2026 — Verifikasi room multi-game
+- Mini Universe CI #688 SUCCESS pada commit `ecb3fc587952f828355a4b0cd8ceec731ead3539`: 26 tes, Content Pack tests/validation, TypeScript, production build.
+- Supabase Functions CI #84 SUCCESS; seluruh Deno checks lulus.
+- Database Migration CI #33 SUCCESS dari database lokal kosong.
+- Code Archive #842 SUCCESS, artifact `17738949107`, 459.486 byte, SHA cocok dengan `main` saat verifikasi.
+- CI menemukan dua masalah integrasi yang telah diperbaiki: lookup game pada activate race dan path import katalog JSON di Lounge. Build akhir lulus setelah perbaikan.
+- Tidak ada migration Production, deployment, atau E2E dua akun/perangkat pada batch ini.
