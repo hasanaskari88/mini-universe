@@ -127,3 +127,11 @@ Status audit pendukung: [Audit Terpadu Admin, Lounge, Hub Game, dan Hasil](UNIVE
 - [ ] Terapkan migration Presence ke Production pada gerbang rilis.
 - [ ] Deploy UI terbaru ke Production pada gerbang rilis.
 - [ ] E2E dua akun/perangkat dan pemeriksaan visual desktop/mobile.
+
+
+## Gap Production terverifikasi — 24 Desember 2026
+- [x] Audit baca-saja memastikan `start_racing_room` Production masih memakai gate SIAP dan qualification/solo-best lama.
+- [x] Objek question cache/assignment sudah ada, tetapi nomor migration ledger berbeda dari nomor file source. Jangan jalankan migration up sebelum rekonsiliasi.
+- [x] `racing_room_admin_events`, `force_close_racing_room`, dan policy INSERT Presence belum ada di Production.
+- [ ] Rekonsiliasi migration history, lalu rilis database → Edge Functions → Vercel sebagai satu rangkaian setelah persetujuan.
+- Detail: [PRODUCTION_RELEASE_GAP_AUDIT_2026-12-24](PRODUCTION_RELEASE_GAP_AUDIT_2026-12-24.md).
