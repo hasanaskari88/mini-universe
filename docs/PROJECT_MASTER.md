@@ -972,3 +972,10 @@ Halaman admin activity saat ini belum memiliki sort/filter/select/delete history
 - Pemuatan awal data /admin/activity telah diperbaiki agar otomatis menjalankan permintaan ringkasan/riwayat saat halaman dibuka. Commit 6ee3331. Validasi CI dan browser masih pending.
 
 - Validasi source koreksi: Mini Universe CI dan Code Archive sukses (run 51471428749 dan 51471428678; artifact 17721830406). Uji browser belum dilakukan.
+
+
+## Status akses Lounge — 24 Desember 2026
+- Header daftar room dan room aktif menyediakan tombol GANTI AKUN.
+- Leave room dicoba lebih dahulu; jika lobby offline, sign-out tetap bisa dilakukan agar pemain tidak terkunci. Membership yang belum terhapus mengikuti expiry room atau tindakan admin.
+- Commit: 4a95921d24c6b2069f6a3f1dc5ad7ac3e23be5b3. Mini Universe CI dan Code Archive masih antre saat pembaruan ini dibuat; E2E belum dilakukan.
+- Tidak ada perubahan database atau deployment. Room force-close migration/Edge Function masih belum diterapkan ke Production.
