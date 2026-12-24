@@ -42,6 +42,7 @@ export default function MisiPulauPage() {
   const [roomStatus, setRoomStatus] = useState("starting");
   const [channelReady, setChannelReady] = useState(false);
   const [hostOnline, setHostOnline] = useState(false);
+  const [onlinePlayerIds, setOnlinePlayerIds] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
   const [answer, setAnswer] = useState("");
   const [error, setError] = useState("");
@@ -63,7 +64,8 @@ export default function MisiPulauPage() {
   const currentTurnId = gameState?.playerIds[gameState.turnIndex] ?? "";
   const currentTurnName = playerNames.get(currentTurnId) ?? "Pemain";
   const myTurn = Boolean(playerId && currentTurnId === playerId);
-  const canPlay = Boolean(gameState?.status === "playing" && channelReady && hostOnline && myTurn);
+  const offlineTurnAssist = Boolean(isHost && currentTurnId && !onlinePlayerIds.includes(currentTurnId));
+  const canPlay = Boolean(gameState?.status === "playing" && channelReady && hostOnline && (myTurn || offlineTurnAssist));
   const layout = useMemo(() => matchId && UUID.test(matchId) ? getMissionLayout(matchId) : null, [matchId]);
 
   const commitState = useCallback((next: MissionState, currentHostId: string, currentRoomId: string) => {
@@ -246,7 +248,9 @@ export default function MisiPulauPage() {
         });
         channel.on("presence", { event: "sync" }, () => {
           if (!aliveRef.current || !channel) return;
-          setHostOnline(Object.prototype.hasOwnProperty.call(channel.presenceState(), room.hostPlayerId));
+          const onlineIds = Object.keys(channel.presenceState());
+          setOnlinePlayerIds(onlineIds);
+          setHostOnline(onlineIds.includes(room.hostPlayerId));
         });
         channel.on("broadcast", { event: "room_changed" }, () => {
           if (!aliveRef.current) return;
@@ -258,7 +262,11 @@ export default function MisiPulauPage() {
           if (status === "SUBSCRIBED") {
             setChannelReady(true);
             const tracked = await channel.track({ playerId: userId });
-            if (tracked !== "ok" && aliveRef.current) setError("Status online belum tersedia. Permainan menunggu host.");
+            if (tracked === "ok" && aliveRef.current) {
+              const onlineIds = Object.keys(channel.presenceState());
+              setOnlinePlayerIds(onlineIds);
+              setHostOnline(onlineIds.includes(room.hostPlayerId));
+            } else if (aliveRef.current) setError("Status online belum tersedia. Permainan menunggu host.");
             if (userId === room.hostPlayerId) {
               const current = stateRef.current;
               if (current) await publishSnapshot(current);
@@ -305,7 +313,7 @@ export default function MisiPulauPage() {
     const event: MissionEvent = {
       matchId,
       seq: current.seq + 1,
-      actorId: playerId,
+      actorId: myTurn ? playerId : currentTurnId,
       actionId: crypto.randomUUID(),
       action,
     };
@@ -381,7 +389,7 @@ export default function MisiPulauPage() {
                 <div className="misi-pulau-turn">
                   <small>GILIRAN SEKARANG</small>
                   <strong>{currentTurnName}</strong>
-                  <span>{myTurn ? "Sekarang giliranmu!" : "Bantu tim menyusun langkah."}</span>
+                  <span>{myTurn ? "Sekarang giliranmu!" : offlineTurnAssist ? "Pemain sedang offline. Host dapat membantu giliran ini." : "Bantu tim menyusun langkah."}</span>
                 </div>
                 <div className="misi-pulau-artifacts">
                   <small>ARTEFAK TERKUMPUL</small>
@@ -401,7 +409,7 @@ export default function MisiPulauPage() {
                     <strong>{gameState.challenge.question}</strong>
                     <input value={answer} onChange={(event) => setAnswer(event.target.value.replace(/[^0-9]/g, "").slice(0, 4))} inputMode="numeric" placeholder="Jawabanmu" aria-label="Jawaban matematika" disabled={!canPlay}/>
                     <button type="submit" disabled={!canPlay || answer === ""}>JAWAB</button>
-                    {!myTurn ? <span>Menunggu giliran {currentTurnName}.</span> : null}
+                    {!myTurn && !offlineTurnAssist ? <span>Menunggu giliran {currentTurnName}.</span> : offlineTurnAssist ? <span>Host membantu giliran pemain yang offline.</span> : null}
                   </form>
                 ) : (
                   <div className="misi-pulau-controls">
@@ -412,7 +420,7 @@ export default function MisiPulauPage() {
                       <button type="button" disabled={disabledControls} onClick={() => void submitAction({ type: "move", direction: "down" })}>↓</button>
                       <button type="button" disabled={disabledControls} onClick={() => void submitAction({ type: "move", direction: "right" })}>→</button>
                     </div>
-                    {!myTurn ? <span>Giliran {currentTurnName}. Semua pemain bekerja sama!</span> : null}
+                    {!myTurn && !offlineTurnAssist ? <span>Giliran {currentTurnName}. Semua pemain bekerja sama!</span> : offlineTurnAssist ? <span>Host dapat membantu karena pemain sedang offline.</span> : null}
                   </div>
                 )}
                 <div className="misi-pulau-legend"><span>🌳 Rintangan</span><span>🔒 Gerbang</span><span>🚪 Pintu keluar</span></div>
