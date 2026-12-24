@@ -1,34 +1,35 @@
-# Strategi Pengujian — status batch Room/Race
+# Strategi Pengujian — status Production dan verifikasi lanjutan
 
-Status rinci dan satu sumber kebenaran: [BATCH_REPAIR_STATUS_2026-12-24.md](BATCH_REPAIR_STATUS_2026-12-24.md).
+Sumber status: [Batch Room/Race](BATCH_REPAIR_STATUS_2026-12-24.md) dan [Audit Rilis Production](PRODUCTION_RELEASE_GAP_AUDIT_2026-12-24.md).
 
-## Validasi otomatis
+## Validasi yang sudah lulus
 
-- [x] Clean migration reset CI #16 sukses untuk migration source saat itu.
-- [x] Mini Universe CI #523 sukses untuk perubahan bootstrap JWT kart sebelumnya.
-- [x] Supabase Functions CI #44 sukses untuk source Edge Function sebelumnya.
-- [x] Mini Universe CI run 51461359260 sukses: TypeScript check dan production build untuk batch ledger poin.
-- [x] Supabase Functions CI run 51461353094 sukses: Deno check seluruh Edge Functions untuk batch ledger poin.
-- [x] Code Archive run 51461499895 sukses setelah audit ledger dan arsip diperbarui; arsip setelah pembaruan status akhir sedang diproses.
+- [x] Mini Universe CI: TypeScript check dan production build SUCCESS.
+- [x] Database Migration CI: seluruh migration berhasil diterapkan pada disposable local Supabase database kosong.
+- [x] Supabase Functions CI: Deno check Edge Functions SUCCESS.
+- [x] Supabase Production: 30/30 migration source cocok dengan ledger; objek room/admin/Presence terverifikasi.
+- [x] Edge Functions Production: racing-lobby v7, racing-game v13, leaderboard v9, admin-player-management v10 ACTIVE dan source cocok persis.
+- [x] Vercel Production deployment `dpl_7qq5i4gD6HWXR8QYhNvPBxa6JsXh` READY; route utama yang diperiksa memberi HTTP 200.
+- [x] Auth guard smoke test: GET `/admin/rooms` tanpa sesi menampilkan login, bukan dashboard admin. Ini bukan login valid.
+- [x] Code Archive terbaru: run `51480824164`, artifact `17723978517`, source main `a921282ff7a2f5b17ade4a51b258cd08569b8827`.
 
-## Verifikasi browser yang menunggu perangkat
+## Verifikasi browser yang masih menunggu
 
-- [ ] Dua akun: create/join → SIAP opsional → host mulai dengan minimal dua pemain → countdown bersama.
+- [ ] Dua akun: create/join → SIAP opsional → host mulai → countdown bersama.
 - [ ] Lima soal → BOOST → finish → hasil room, poin, leaderboard dan riwayat.
 - [ ] Pemain yang selesai lebih awal tetap dapat menunggu hasil pemain lain di Lounge.
-- [ ] Reload saat race aktif dapat melanjutkan attempt aktif.
-- [ ] Reload setelah attempt selesai kembali ke Lounge, bukan membuka race yang tidak bisa dijawab.
-- [ ] Leave saat waiting/race, host transfer, room terakhir terhapus, dan pemain dapat join room lain.
-- [ ] Reconnect Realtime kart dan pembaruan room.
+- [ ] Reload saat race aktif dapat melanjutkan attempt aktif; reload setelah attempt selesai kembali ke Lounge.
+- [ ] Leave pada fase waiting/racing, host transfer, room terakhir terhapus, dan pemain dapat join room lain.
+- [ ] Reconnect Realtime room dan kart; status online mengikuti Presence.
+- [ ] Admin force-close waiting/starting/racing; attempt aktif ditutup, histori/ledger tetap utuh, dan aksi berulang aman.
 - [ ] Regresi visual dan kontrol sentuh HP/desktop.
-- [ ] Uji kapasitas 20–100 pemain.
+- [ ] Uji kapasitas bertahap sampai target awal 20–100 pemain.
 
 ## Aturan hasil uji
 
-CI/build/migration reset memvalidasi kode dan skema, bukan gameplay browser. E2E yang belum dilakukan harus tetap berstatus menunggu, tetapi tidak menghentikan audit source, konsolidasi temuan, perbaikan, atau pembaruan arsip. Jangan menyatakan fitur E2E lulus tanpa hasil uji nyata.
+CI/build/migration reset memvalidasi source dan skema, bukan gameplay browser. Jangan menyatakan E2E lulus tanpa hasil nyata. Selama menunggu perangkat/akun, lanjutkan audit statis, perbaikan terbukti, CI, dokumentasi, dan arsip. Tidak perlu membuat Preview deployment untuk pemeriksaan ini.
 
-Tidak ada deploy Production atau Preview untuk batch ini.
-
+---
 
 ## Audit konsistensi ledger poin — 24 Desember 2026
 
