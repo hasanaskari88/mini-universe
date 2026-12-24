@@ -12,6 +12,6 @@ test("season list is loaded once per dashboard mount and can still be refreshed 
 });
 
 test("creating a season does not reload unrelated activity summary and history", () => {
-  assert.match(source, /setSeasonName\("\);setSeasonConfirm\(false\);await loadSeasons\(\);setSeasonBusy\(false\)/);
+  assert.match(source, /setSeasonName\\("\\");setSeasonConfirm\(false\);await loadSeasons\(\);setSeasonBusy\(false\)/);
   assert.doesNotMatch(source, /await loadSeasons\(\);await refreshAll\(0\)/);
 });
