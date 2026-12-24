@@ -1417,3 +1417,11 @@ Lounge browser memakai warna ceria, header identitas ringkas, dropdown Jelajahi 
 
 - Aksi host untuk membantu giliran pemain offline memakai `actorId` milik host dan `turnPlayerId` sebagai pemilik giliran. Protocol hanya menerima delegasi jika `actorId === hostPlayerId`; ini tetap cocok dengan RLS yang mengikat actor ke `auth.uid()` dan mencegah guest menyamar sebagai pemain lain.
 - Presence hanya dipakai untuk status online dan mendeteksi giliran offline, bukan syarat utama semua pemain boleh bergerak. Guest menyimpan satu aksi tertunda dan mengirim ulang hingga sequence dikonfirmasi snapshot host.
+
+
+## Misi Pulau 3D — batch rilis Production
+- Runtime source: `61e6f3a92dfe1fac2a653710e27582fe14d436a4`.
+- Mini Universe CI #838 SUCCESS: 77/77 game/protocol/regression tests, 4/4 Content Pack tests, validator, TypeScript, dan Production build lulus.
+- Production deployment `dpl_5dzV8o8V2DktBcYFPEPJBEoJz1xF` READY; alias `https://mini-universe.vercel.app` dan `https://grisan-universe-heins14-6684.vercel.app`.
+- Runtime Code Archive #1255 SUCCESS: artifact `17752643966`, 536,445 bytes, 188 file. Arsip terbaru branch docs sebelum catatan rilis: Code Archive #1260, artifact `17754085238`, 536,860 bytes.
+- Tidak ada migration atau Edge Function baru. Visual WebGL di desktop/HP dan E2E dua akun masih menunggu pemeriksaan nyata.
