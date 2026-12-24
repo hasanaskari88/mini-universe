@@ -1,3 +1,12 @@
+## Optimasi permintaan season admin — 25 Desember 2026
+- PR #29 merged; runtime commit `05220b2a207f4a84586aeab0389f9f923bb06cb9`.
+- Daftar season tidak lagi dimuat ulang setiap berpindah tab; tombol Segarkan tetap tersedia untuk fetch manual.
+- Setelah season baru dibuat, hanya daftar season yang dimuat ulang; permintaan ringkasan dan riwayat aktivitas yang tidak relevan dihilangkan.
+- Regression test baru masuk ke suite `test:games`. PR CI #926 dan Main CI #927 SUCCESS: Content Pack, game/protocol/regression, validator, TypeScript, Production build.
+- Vercel Production READY `dpl_CaPNeakxfwJ4t4aGoW7kaSXmB52z`, source SHA cocok, alias `https://mini-universe.vercel.app` aktif. Smoke check login/root/admin activity HTTP 200; bukan uji admin terautentikasi.
+- Code Archive #1400 SUCCESS: run `51688771127`, artifact `17810177441`, 604,011 bytes, SHA-256 `d7aed362fa0f0987869bb70996e5ebd89dbbd7ff7040b2ded0dbb05c8bda183b`, source commit runtime cocok; retensi sampai 24 Maret 2027.
+- Tidak ada perubahan Supabase, database, schema, migration, RPC, RLS, Auth, dependency, atau write baru. Misi Pulau tetap beku. Browser visual dan E2E admin dengan sesi nyata masih pending.
+
 ## Optimasi pembacaan reset PIN peserta terpilih — 25 Desember 2026
 - PR #27 merged; runtime commit `e30bf5aabdba11c3eba705d7a2ea43cf1e73beaf`.
 - Reset PIN peserta terpilih kini membaca profil langsung berdasarkan username pilihan (maksimal 100), bukan membaca seluruh tabel profil lalu memfilter di Edge Function. Reset seluruh peserta tetap memakai pembacaan paginasi penuh.
