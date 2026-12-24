@@ -999,3 +999,11 @@ Halaman admin activity saat ini belum memiliki sort/filter/select/delete history
 - Source commit 606825a melakukan bootstrap sesi pemain dengan getSession() + pemeriksaan user id + realtime.setAuth() sebelum private channel subscribe. Supabase JS tetap memperbarui token Realtime pada event Auth berikutnya.
 - Log Unauthorized terakhir yang ditemukan bertanggal 23 Desember 2026 23:35 UTC. WebSocket HTTP 101 pada 24 Desember 2026 00:16 UTC hanya membuktikan handshake transport, bukan otorisasi channel.
 - Production migration ledger masih sampai 20261223125137; tidak ada migration/deploy Production. Verifikasi private channel tetap memerlukan E2E browser.
+
+
+### Audit indikator online dan layout Lounge — 24 Desember 2026
+- Akar masalah Production UI lama: deployment aktif masih commit f11ee66b7e27202c3f64bb970a6e7502f0c7be33, sementara source main sudah lebih baru.
+- Angka sebelumnya adalah jumlah membership, bukan pemain online; titik hijau statis. RLS Presence INSERT belum ada.
+- Batch main menambahkan Presence private-channel, policy INSERT khusus extension presence, dan header normal-flow agar badge tidak menutupi scene/teks.
+- Audit detail: docs/LOUNGE_ONLINE_INDICATOR_AND_LAYOUT_AUDIT_2026-12-24.md.
+- Source dan migration ada di main; migration belum diterapkan dan Production belum dideploy. E2E dua akun/perangkat masih pending.
