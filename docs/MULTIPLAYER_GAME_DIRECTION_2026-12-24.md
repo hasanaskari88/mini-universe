@@ -114,3 +114,11 @@ Referensi resmi: https://supabase.com/docs/guides/realtime/broadcast dan https:/
 - Tantangan menghasilkan soal deterministik dari matchId dan gerbang. Jawaban salah mempertahankan giliran dan tantangan; jawaban benar membuka gerbang lalu meneruskan giliran.
 - Tes Node mencakup validasi jumlah/keunikan pemain, layout deterministik, ukuran dan urutan event, giliran, batas peta, tembok, tantangan benar/salah, immutability, kondisi menang, dan keterjangkauan semua artefak/titik pulang pada kedua layout.
 - Ini baru core lokal yang dapat diuji. Belum ada peluncuran dari Lounge, adapter Broadcast, UI permainan, pemulihan snapshot, atau RPC hasil. Jangan aktifkan di katalog/Production sebelum integrasi dan CI selesai.
+
+
+## Kontrak pesan room Misi Pulau — 24 Desember 2026
+- Menambahkan helper murni `lib/games/misi-pulau-room-protocol.mjs` untuk membatasi pesan aksi turn dan snapshot state sebelum adapter WebSocket dipasang.
+- Pesan aksi diikat ke room dan melewati validator event core yang sama: match, sequence, aktor giliran, bentuk aksi, dan ukuran payload.
+- Snapshot hanya diterima jika room, host, match, roster berurutan, sequence, ukuran, peta, artefak, gerbang, tantangan, dan status sesuai kontrak versi 1.
+- Helper ini adalah validasi sisi browser untuk protokol permainan santai, bukan pengganti RLS atau autentikasi pengirim. Broadcast masih memerlukan private channel dan otorisasi anggota room.
+- Belum ada UI, adapter Realtime, launch event, result RPC, deployment, atau E2E. Tahap berikutnya menghubungkan helper ke satu channel room yang sudah ada.
