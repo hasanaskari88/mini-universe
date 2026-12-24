@@ -2,7 +2,7 @@
 
 **Production sudah aktif. Pekerjaan pengembangan tetap berjalan tanpa menunggu E2E.** Pertahankan alur inti Login → Lounge/Room → countdown → lima soal/BOOST → finish → hasil dan leaderboard.
 
-1. **Konsistensi dan pemulihan operasional:** audit statis halaman admin, room console, leave/host transfer, Lounge, dan leaderboard. Perbaiki hanya temuan yang terbukti; jangan menambah polling atau layanan baru.
+1. **UX Lounge (batch aktif 24 Desember):** tampilkan akun aktif, portal dari katalog game, jelaskan sumber Hall of Fame dan bedakan poin Universe dari hasil balapan; hilangkan nested scroll browser room. Setelah CI, deploy Production. Detail: [Audit UX Lounge Universe](LOUNGE_UNIVERSE_UX_AUDIT_2026-12-24.md).
 2. **Bank soal CBT:** endpoint resmi `GET /api/integrations/grisan/questions` belum ditemukan pada branch main repo rekanan. Pertahankan generator soal server sebagai fallback. Setelah endpoint/kontrak snapshot tersedia, validasi payload dan aktifkan assignment untuk tipe soal yang didukung; kunci jawaban tetap privat di server.
 3. **Game HTML:** Dikejar Macan dan Charlie Sirkus 3D tetap standalone. Audit reuse sudah membuktikan kontrak attempt/RPC sekarang khusus Grisan Circuit; jika hasil mini-game harus masuk riwayat, gunakan mode `mini_game` dengan sesi server, kunci privat, dan satu submit pilihan akhir. Jangan memakai tipe `practice/race` atau menerima skor browser. Detail: [Audit Reuse Sesi Server Game HTML](HTML_GAME_SERVER_SESSION_REUSE_AUDIT_2026-12-24.md).
 4. **Verifikasi lapangan:** E2E dua akun/perangkat, reconnect, visual HP/desktop, dan beban 20–100 pemain dilakukan saat perangkat/akun uji tersedia. Status ini menunggu, bukan blocker audit source, CI, dokumentasi, atau arsip.
