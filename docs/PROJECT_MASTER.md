@@ -1,3 +1,9 @@
+## Status kerja terbaru — Misi Pulau kamera — 24 Desember 2026
+- Production terakhir sebelum batch ini: runtime commit `2c325b737e5d45838f9cb0cd6494442bf6b482ea`; deployment `dpl_2k2iNjYo4SYbLFV24T8Gaf9pq23S` READY.
+- Arsip dokumentasi paling baru sebelum batch ini: Code Archive #1325, artifact `17762691854`, source docs commit `faeab321cd7d978ab972d2b6ea8ea60f5105098b`, SHA-256 `68cc3c34feb1e1669e4d74e2b86ead2c9609ca239cc51db71a6963daa566661b`.
+- Audit lanjutan menemukan interpolasi kamera 3D masih `3.8`; batch baru menurunkannya ke `2.8` dan menyinkronkan regression test pada branch `fix/misi-pulau-camera-interpolation-sync`.
+- Batch baru belum di-merge atau dirilis; CI, archive, dan Production harus dicatat setelah gerbang berhasil. E2E WebGL desktop/HP tetap pending.
+
 ## Status Production terbaru — kamera Misi Pulau — 24 Desember 2026
 - Runtime `main`: `2c325b737e5d45838f9cb0cd6494442bf6b482ea`; PR #13 merged.
 - Kamera kini memiliki dead zone 3,5 unit, damping lebih lembut, batas follow 4,5 unit/detik, dan interpolasi posisi yang lebih pelan.

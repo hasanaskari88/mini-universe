@@ -1,3 +1,10 @@
+## Batch aktif — sinkronisasi interpolasi kamera Misi Pulau — 24 Desember 2026
+- Menurunkan interpolasi posisi kamera 3D dari `3.8` menjadi `2.8` agar follow lebih lembut; dead zone 3,5 unit dan speed cap 4,5 unit/detik tidak berubah.
+- Menyelaraskan judul dan assertion regression test agar sesuai konfigurasi aktual.
+- Tidak ada perubahan kontrol/avatar, gameplay, backend, Supabase, atau dependency.
+- Branch `fix/misi-pulau-camera-interpolation-sync`; gerbang: CI game tests, Content Pack tests/validator, TypeScript, Production build; lalu archive, Production deploy, dan dokumentasi final.
+- Uji visual WebGL desktop/HP dan E2E dua perangkat tetap dicatat pending, bukan alasan menghentikan audit/perbaikan otomatis.
+
 ## Status batch kamera lebih tenang — selesai Production — 24 Desember 2026
 - PR #13 merged; source runtime `2c325b737e5d45838f9cb0cd6494442bf6b482ea`.
 - Main CI #890 run `51572738099` SUCCESS: 98/98 game tests, 4/4 Content Pack tests, validator, TypeScript, Production build.

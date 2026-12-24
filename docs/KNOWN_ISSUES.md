@@ -1,31 +1,14 @@
 # Known Issues — pembaruan 24 Desember 2026
 
-## Rilis Production — kamera Misi Pulau lebih tenang — 24 Desember 2026
-- PR #13 merged ke `main`; runtime source commit `2c325b737e5d45838f9cb0cd6494442bf6b482ea`.
-- Dead zone kamera diperlebar dari 2,2 menjadi 3,5 unit; damping follow diperlambat, batas follow menjadi 4,5 unit/detik, dan interpolasi posisi kamera 3D diturunkan agar gerak lebih lembut.
-- CI PR #889 dan Main CI #890 (run `51572738099`) SUCCESS: 98/98 game/protocol/regression tests, 4/4 Content Pack tests, Content Pack validator, TypeScript, dan Production build lulus.
-- Vercel Production READY: `dpl_2k2iNjYo4SYbLFV24T8Gaf9pq23S`, source SHA sama dengan commit runtime; alias `https://mini-universe.vercel.app` dan `https://grisan-universe-heins14-6684.vercel.app` aktif.
-- Code Archive #1316 SUCCESS: run `51572738094`, artifact `17761614235`, 571,899 bytes, SHA-256 `59a7ac4544ccfdc5c05cc4a09217de9f3d3dcc60d8d5a1c2264287a897bda29e`; source SHA sama dengan Production; retensi sampai 24 Maret 2027.
-- Arsip dokumentasi pascarilis #1321 SUCCESS: run `51573040534`, artifact `17761669224`, 573,174 bytes, SHA-256 `0578cdf491b837845160e9e4a0cad553abb22fbc511ba0a6bebcb370d43483a1`, source docs commit `2c393bb000793ad73cd90b4bc992ebf47f7f2368` (retensi sampai 24 Maret 2027).
-- Supabase tidak berubah: tanpa migration, schema, RPC, Edge Function, Realtime, query/write, atau dependency baru.
-- E2E WebGL desktop/HP, rasa kamera setelah tuning, kontrol sentuh, dan siklus misi penuh tetap menunggu verifikasi nyata; CI/build bukan bukti E2E.
+## Penyesuaian lanjutan kamera Misi Pulau — 24 Desember 2026
+- Audit source setelah PR #13 menemukan faktor interpolasi posisi kamera 3D masih `3.8`, walau rencana batch menyebut kamera diperlambat. Faktor diturunkan menjadi `2.8` agar kamera mengejar lebih bertahap; dead zone 3,5 unit dan batas follow 4,5 unit/detik tetap.
+- Nama regression test dead zone diperbarui agar menyebut nilai aktual 3,5 unit; assertion interpolasi disinkronkan dengan `2.8`.
+- Tidak mengubah kecepatan/avatar controls, orbit manual, checkpoint, soal, multiplayer, skor, finish, Supabase, atau dependency.
+- Status: branch `fix/misi-pulau-camera-interpolation-sync`; menunggu CI, merge, deployment Production, dan arsip final. Uji WebGL desktop/HP tetap pending.
 
 ## Belum selesai
 
-- [ ] Verifikasi visual rasa kamera WebGL pada desktop/HP setelah tuning 3,5 unit; E2E dua akun/perangkat dan siklus 20 soal tetap pending.
-
-# Known Issues — pembaruan 24 Desember 2026
-
-## Batch kamera lebih tenang Misi Pulau — 24 Desember 2026
-- Memperlebar dead zone kamera dari 2,2 menjadi 3,5 unit agar avatar dapat bergerak lebih jauh sebelum kamera mulai mengejar.
-- Memperlambat damping dan batas kecepatan follow (maksimum 4,5 unit/detik), serta memperhalus interpolasi posisi kamera 3D. Kecepatan avatar dan kontrol gerak tidak diubah.
-- Tetap memakai kamera third-person, kontrol orbit manual 45 derajat, dan arah gerak berbasis view kamera aktual.
-- Regression test mencakup dead zone 3,5 unit, batas kecepatan, delta waktu, dan interpolasi kamera. Tidak ada Supabase, migration, Edge Function, dependency, atau perubahan alur soal/finish.
-- Status: implementasi di branch `fix/misi-pulau-camera-comfort`; CI, Code Archive, dan rilis Production menunggu gerbang. Uji visual WebGL desktop/HP tetap pending dan tidak diklaim lulus.
-
-## Belum selesai
-
-- [ ] Verifikasi rasa kamera WebGL pada desktop/HP setelah batch kamera lebih tenang; uji dua akun/perangkat dan alur misi penuh tetap terpisah dari CI.
+- [ ] Verifikasi visual rasa kamera WebGL desktop/HP setelah penyesuaian interpolasi 2,8; uji dua akun/perangkat dan siklus 20 soal tetap pending.
 
 ## Misi Pulau Free-Roam — status verifikasi 24 Desember 2026
 - [x] Gerak continuous dengan animasi avatar, kamera mengikuti, keyboard, dan touch D-pad press-and-hold.
