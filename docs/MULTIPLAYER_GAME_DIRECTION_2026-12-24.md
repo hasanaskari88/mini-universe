@@ -122,3 +122,8 @@ Referensi resmi: https://supabase.com/docs/guides/realtime/broadcast dan https:/
 - Snapshot hanya diterima jika room, host, match, roster berurutan, sequence, ukuran, peta, artefak, gerbang, tantangan, dan status sesuai kontrak versi 1.
 - Helper ini adalah validasi sisi browser untuk protokol permainan santai, bukan pengganti RLS atau autentikasi pengirim. Broadcast masih memerlukan private channel dan otorisasi anggota room.
 - Belum ada UI, adapter Realtime, launch event, result RPC, deployment, atau E2E. Tahap berikutnya menghubungkan helper ke satu channel room yang sudah ada.
+
+### Verifikasi tes protokol room
+- CI #663 SUCCESS pada commit `c9df036ba764753fe3d591d0d3135e959320df62`: 23 tes gabungan, ContentPack tests/validation, TypeScript, dan production build.
+- Snapshot sequence yang sama sengaja diterima agar client dapat meminta snapshot host setelah reconnect; sequence yang lebih lama tetap ditolak.
+- Adapter Realtime dan UI belum diintegrasikan. Status E2E, deploy, dan hasil ledger tetap pending.
