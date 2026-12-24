@@ -1110,3 +1110,14 @@ Lounge browser memakai warna ceria, header identitas ringkas, dropdown Jelajahi 
 - Database Migration CI run `51495176534` (run #29) SUCCESS: seluruh migrasi diterapkan pada Supabase lokal kosong. Duplikat migration season sudah dihapus; tidak perlu perubahan pada Production.
 - Code Archive run `51495317764` (run #573) SUCCESS untuk commit `4c01d286591c389168d8edc67292da7391f29404`; artifact `17730658372` (400,449 byte), kedaluwarsa 24 Maret 2027.
 - Hub Game kini membaca katalog dari registry server. Sesi dan scoring game HTML tetap belum diintegrasikan; belum ada E2E terautentikasi atau deploy Vercel untuk batch ini.
+
+
+## Perubahan prinsip integrasi game — Fun First (24 Desember 2026)
+- Jalur standar game tambahan diubah menjadi client-side: gameplay, soal, feedback, skor, dan animasi berjalan di browser; tidak ada request Supabase selama permainan.
+- Saat selesai, wrapper `/games/play/[slug]` menerima pesan same-origin dari HTML dan memanggil satu RPC `record_universe_game_result` untuk menyimpan ringkasan ke `player_point_events`.
+- RPC memakai `auth.uid()` untuk identitas pemain, membatasi nilai ekstrem, memakai runId unik untuk retry idempoten, tetapi tidak memvalidasi ulang kunci jawaban. Skor bersifat gamifikasi/trust-based, bukan nilai ujian resmi.
+- Dikejar Macan dan Charlie Sirkus 3D kini mengirim hasil lokal saat game over/finish. Hall of Fame memakai ledger yang sama.
+- Statistik Season v15 menghitung event `universe_game` sebagai satu permainan selesai; tidak bergantung pada row sesi.
+- Tabel `universe_game_sessions` dan RPC validasi lama tetap ada sebagai opsi khusus/legacy, tidak dipakai jalur default. Grisan Circuit tidak berubah.
+- Beban target: 0 request selama bermain; 1 RPC saat hasil selesai; 1 request katalog ketika Hub dibuka.
+- Uji SQL RPC berhasil dalam transaksi rollback; pengujian browser dua akun dan deploy frontend belum dilakukan.
