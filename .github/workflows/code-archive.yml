@@ -32,7 +32,7 @@ jobs:
       - name: Upload code archive
         uses: actions/upload-artifact@v4
         with:
-          name: grisan-universe-code-archive-${{ github.sha }}
+          name: grisan-universe-code-archive-${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}
           path: artifacts/grisan-universe-code-archive.html
           if-no-files-found: error
           retention-days: 90
