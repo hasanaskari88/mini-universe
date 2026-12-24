@@ -368,3 +368,11 @@ Tanggal pembaruan: 24 Desember 2026. Backend Production sudah tersinkron dengan 
 
 - [x] Host membantu giliran pemain offline menggunakan identitas host sendiri; protocol membatasi delegasi hanya untuk host room.
 - [ ] Uji E2E nyata host/guest offline dan reconnect masih menunggu.
+
+
+## Status rilis Misi Pulau 3D
+- [x] CI #838 lulus: 77/77 game/protocol/regression tests dan 4/4 Content Pack tests; TypeScript dan Production build lulus.
+- [x] Production deployment `dpl_5dzV8o8V2DktBcYFPEPJBEoJz1xF` READY.
+- [x] Code Archive runtime #1255 sukses untuk source yang dirilis.
+- [ ] Visual WebGL desktop/HP masih menunggu pemeriksaan nyata.
+- [ ] E2E dua akun/perangkat (giliran, soal gerbang, host/guest reconnect, finish) masih menunggu.
