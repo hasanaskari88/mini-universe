@@ -1,3 +1,14 @@
+## 24 Desember 2026 — riwayat hasil game selaras dengan Fun First
+- Rekap admin kini menghitung hasil game Universe sebagai satu sesi selesai dari ledger; total peserta, sesi, poin, dan aktivitas terakhir ikut diperbarui.
+- Tab riwayat permainan menggabungkan attempt Grisan Circuit dan hasil game santai, menampilkan nama game, jumlah benar, poin, dan waktu.
+- Hall of Fame Poin Universe sudah membaca seluruh ledger pada season aktif, termasuk `universe_game`; mode Hasil Balapan tetap terpisah.
+- Tidak ada request Supabase per soal/gerakan, tabel baru, atau migration baru.
+- Supabase Edge Function `admin-player-management` v16 ACTIVE dengan JWT wajib.
+- Mini Universe CI #608 (`51498284610`) SUCCESS; Supabase Functions CI (`51498284536`) SUCCESS; Code Archive (`51498284594`) SUCCESS.
+- Source commit: `09b33d105940693159672651e857d0e2a8df1488`; archive artifact `17732896816` (411,216 bytes).
+- Browser E2E game → ledger → Hall of Fame/riwayat admin masih belum diverifikasi. Frontend Production belum dideploy pada batch ini.
+- Skor game santai tetap trust-based untuk gamifikasi, bukan nilai akademik resmi.
+
 ## 24 Desember 2026 — UX Lounge dan portal dunia game
 - Menampilkan akun aktif (nama tampilan dan kode pemain) berdampingan dengan tombol Ganti Akun.
 - Menambahkan portal game Lounge otomatis dari katalog aktif: Dikejar Macan dan Charlie Sirkus 3D.
