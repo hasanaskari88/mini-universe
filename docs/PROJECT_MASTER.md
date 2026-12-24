@@ -1025,3 +1025,7 @@ Halaman admin activity saat ini belum memiliki sort/filter/select/delete history
 
 ## Audit rekonsiliasi Supabase Production — 24 Desember 2026
 Source `main` dan Production belum sinkron. Production masih memakai fungsi start room lama; migration admin-room dan policy Presence belum ada. Objek question cache/assignment sudah ada, tetapi versi migration ledger berbeda dari nama versi source, sehingga migration runner tidak boleh dijalankan tanpa rekonsiliasi. Ikuti [Audit Rekonsiliasi Supabase Production](PRODUCTION_RELEASE_GAP_AUDIT_2026-12-24.md). Tidak ada perubahan Production pada audit ini.
+
+
+## Koreksi migration ledger Production — 24 Desember 2026
+Dua migration question-cache/assignment telah dicocokkan byte-for-byte dengan SQL pada ledger Production dan nama file source diselaraskan ke versi Production tanpa mengubah SQL. Empat migration room/admin/Presence masih menjadi gap rilis. Lihat [audit rilis](PRODUCTION_RELEASE_GAP_AUDIT_2026-12-24.md). Tidak ada perubahan database Production.

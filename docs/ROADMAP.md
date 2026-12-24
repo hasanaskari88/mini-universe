@@ -112,3 +112,7 @@ Detail temuan dan urutan batch: [Audit Terpadu Admin, Lounge, Hub Game, dan Hasi
 - [x] Tabel/event admin room, fungsi force-close, dan policy INSERT Presence belum ada di Production.
 - [ ] Rekonsiliasi ledger dan definisi objek, lalu rilis DB → Edge Functions → Vercel secara terkoordinasi setelah gerbang disetujui.
 - Detail bukti dan urutan aman: [Audit Rekonsiliasi Supabase Production](PRODUCTION_RELEASE_GAP_AUDIT_2026-12-24.md).
+
+
+### Koreksi migration ledger question-cache — 24 Desember 2026
+Dua migration question-cache/assignment terbukti cocok byte-for-byte dengan SQL yang tersimpan di Production. Nama file source sudah diselaraskan ke versi ledger `20261223124703` dan `20261223125137` tanpa mengubah SQL. Gap Production yang tersisa hanya empat migration room/admin/Presence yang tercantum pada [audit rilis](PRODUCTION_RELEASE_GAP_AUDIT_2026-12-24.md). CI penyelarasan masih berjalan; tidak ada perubahan Production.

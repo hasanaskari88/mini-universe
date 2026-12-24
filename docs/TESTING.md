@@ -219,3 +219,9 @@ Catatan: validasi source/CI bukan bukti E2E. Tidak ada deployment Production/Pre
 - [ ] Rekonsiliasi migration history sebelum apply; setelah persetujuan, apply database → deploy Edge Functions → deploy Vercel Production.
 - [ ] E2E dua akun/perangkat dan visual desktop/mobile.
 - Detail: [Audit Rekonsiliasi Supabase Production](PRODUCTION_RELEASE_GAP_AUDIT_2026-12-24.md). Pemeriksaan ini baca-saja; tidak ada perubahan Production.
+
+
+### Koreksi migration ledger — 24 Desember 2026
+- [x] Dua migration question-cache/assignment cocok byte-for-byte dengan ledger Production; nama file source sudah diselaraskan tanpa perubahan SQL.
+- [ ] Empat migration room/admin/Presence tetap menunggu gerbang rilis.
+- [ ] Migration CI untuk rename dan clean reset masih berjalan pada run `51476736155`.

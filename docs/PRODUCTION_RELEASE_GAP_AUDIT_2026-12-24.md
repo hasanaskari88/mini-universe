@@ -78,3 +78,10 @@ Versi aktif ini belum membuktikan bahwa seluruh perilaku source terbaru sudah te
 - [ ] E2E dua akun/perangkat dan visual desktop/mobile.
 
 Audit ini menjadi dasar persiapan rilis berikutnya; tidak mengubah alur produk atau menambah layanan baru.
+
+
+## Koreksi rekonsiliasi migration question-cache — 24 Desember 2026
+- Pemeriksaan membandingkan `statements` yang tersimpan pada `supabase_migrations.schema_migrations` Production dengan isi file source. Kedua migration cocok byte-for-byte (`exactMatch=true`), termasuk seluruh SQL dan privilege.
+- Karena itu, ketidaksamaan sebelumnya hanya pada timestamp/nama file, bukan isi migration. Dua file source telah diganti nama tanpa mengubah SQL agar cocok dengan ledger Production: `20261223124703_universe_question_sync_cache.sql` dan `20261223125137_universe_game_question_assignments.sql`.
+- Kedua migration tersebut bukan gap dan tidak perlu dijalankan ulang. Setelah penyelarasan nama, gap migration aktual yang tersisa adalah `20261223140000_unify_room_gameplay_without_qualification.sql`, `20261224100000_add_admin_room_management.sql`, `20261224120000_make_room_ready_optional.sql`, dan `20261224130000_add_room_presence_tracking_policy.sql`.
+- Production tidak diubah. Database Migration CI `51476736155`, Mini Universe CI `51476736211`, dan Code Archive `51476736057` dipicu untuk commit penyelarasan; hasil masih menunggu.

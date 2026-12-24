@@ -136,3 +136,10 @@ Status audit pendukung: [Audit Terpadu Admin, Lounge, Hub Game, dan Hasil](UNIVE
 - [x] `racing_room_admin_events`, `force_close_racing_room`, dan policy INSERT Presence belum ada di Production.
 - [ ] Rekonsiliasi migration history, lalu rilis database → Edge Functions → Vercel sebagai satu rangkaian setelah persetujuan.
 - Detail: [PRODUCTION_RELEASE_GAP_AUDIT_2026-12-24](PRODUCTION_RELEASE_GAP_AUDIT_2026-12-24.md).
+
+
+## Koreksi migration ledger — 24 Desember 2026
+- [x] Isi SQL dua migration question-cache/assignment cocok byte-for-byte dengan SQL tersimpan di Production.
+- [x] Nama file source diselaraskan dengan versi ledger `20261223124703` dan `20261223125137`; tidak ada SQL yang diubah dan tidak ada migration yang dijalankan ulang.
+- [ ] Empat migration room/admin/Presence yang benar-benar belum ada masih menunggu gerbang rilis terkoordinasi.
+- Detail: [PRODUCTION_RELEASE_GAP_AUDIT_2026-12-24](PRODUCTION_RELEASE_GAP_AUDIT_2026-12-24.md).
