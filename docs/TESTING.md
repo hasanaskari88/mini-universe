@@ -313,3 +313,11 @@ Catatan: validasi source/CI bukan bukti E2E. Tidak ada deployment Production/Pre
 - Commit source: Dikejar Macan `325b2cc761d9324bd290ffbe00990dc0b76eeb4a`; Charlie Sirkus 3D `4d5052ed71ebe763a9f03e2b12077331c0a10f08`.
 - Batasan tetap: skor dua game masih lokal di browser dan belum menjadi poin resmi/riwayat Hall of Fame. Jangan mengirim skor browser ke ledger; integrasi menunggu sesi soal dan validasi server.
 - Verifikasi browser gameplay belum dilakukan. Perubahan konten soal tidak membuktikan E2E, visual, atau integrasi poin.
+
+
+## Verifikasi rilis mini-game — 24 Desember 2026
+- Vercel Production deployment `dpl_42PopDHvaVKSBivgXWESyvRnJL53` READY, alias utama `https://grisan-universe-heins14-6684.vercel.app`, source commit `b66cb58f1051226e2cfa941573b5fa7fc501f43a`. Build Next.js selesai dalam 23 detik; kompilasi dan TypeScript berhasil.
+- Mini Universe CI run `51488755243` SUCCESS (TypeScript check + production build) pada source runtime `4d5052ed71ebe763a9f03e2b12077331c0a10f08`.
+- Code Archive run `51488810458` SUCCESS untuk commit `b66cb58f1051226e2cfa941573b5fa7fc501f43a`; artifact `17727982960` (391,067 bytes).
+- Pemeriksaan statis kedua bank soal: masing-masing 5 soal, 4 pilihan per soal, 5 indeks jawaban dalam rentang 0–3, 5 penjelasan; campuran perkalian/pembagian dasar dan seluruh hasil benar tidak melebihi 100.
+- Pengujian gameplay browser, kontrol, animasi, dan alur submit poin belum dilakukan. Skor HTML tetap bukan poin resmi Hall of Fame.
