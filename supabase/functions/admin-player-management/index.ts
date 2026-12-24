@@ -170,7 +170,8 @@ Deno.serve(async(req:Request)=>{
   const search=typeof body.historySearch==="string"?body.historySearch.trim().slice(0,80):"";
   let playerIds:string[]|null=null;
   if(search){
-   const pattern="%"+search.replace(/[%,_()]/g," ").replace(/\s+/g," ").trim()+"%";
+   const pattern="%"+search.replace(/[\\%_]/g,"\\const pattern="%"+search.replace(/[%,_()]/g," ").replace(/\s+/g," ").trim()+"%";
+")+"%";
    const [byCode,byName,matchingClasses]=await Promise.all([
     admin.from("game_profiles").select("id").eq("role","player").ilike("username",pattern),
     admin.from("game_profiles").select("id").eq("role","player").ilike("display_name",pattern),
