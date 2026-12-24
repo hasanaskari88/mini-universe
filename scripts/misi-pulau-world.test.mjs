@@ -86,11 +86,11 @@ test("WASD movement is camera-relative and cardinal directions remain stable",()
  const forward=cameraRelativeMovement({x:0,y:-1},0);
  const right=cameraRelativeMovement({x:1,y:0},0);
  assert.ok(Math.abs(forward.x)<1e-9);assert.ok(Math.abs(forward.z-1)<1e-9);
- assert.ok(Math.abs(right.x-1)<1e-9);assert.ok(Math.abs(right.z)<1e-9);
+ assert.ok(Math.abs(right.x+1)<1e-9);assert.ok(Math.abs(right.z)<1e-9);
  const turnedForward=cameraRelativeMovement({x:0,y:-1},Math.PI/2);
  const turnedRight=cameraRelativeMovement({x:1,y:0},Math.PI/2);
  assert.ok(Math.abs(turnedForward.x-1)<1e-9);assert.ok(Math.abs(turnedForward.z)<1e-9);
- assert.ok(Math.abs(turnedRight.x)<1e-9);assert.ok(Math.abs(turnedRight.z+1)<1e-9);
+ assert.ok(Math.abs(turnedRight.x)<1e-9);assert.ok(Math.abs(turnedRight.z-1)<1e-9);
  assert.deepEqual(cameraRelativeMovement({x:0,y:0},0),{x:0,z:0});
 });
 test("pause/resume preserves elapsed time by shifting the run start timestamp",()=>{
@@ -118,8 +118,8 @@ test("movement uses the actual camera view yaw and never reads avatar yaw",()=>{
  assert.ok(Math.abs(forward.x-0.6)<1e-9);
  assert.ok(Math.abs(forward.z-0.8)<1e-9);
  const right=cameraRelativeMovement({x:1,y:0},cameraViewYaw({x:0,y:0,z:1}));
- assert.equal(right.x,1);assert.ok(Math.abs(right.z)<1e-9);
- assert.match(world,/camera\.getWorldDirection\(viewDirection\);const direction=cameraRelativeMovement/);
+ assert.equal(right.x,-1);assert.ok(Math.abs(right.z)<1e-9);
+ assert.match(world,/camera\.getWorldDirection\(viewDirection\);const direction=cameraRelativeMovement/);\n assert.match(world,/const side = -x \/ magnitude/);
  assert.doesNotMatch(world,/cameraRelativeMovement\(\{x:mx,y:mz\},local\.rotation\.y\)/);
 });
 test("camera follow continues while movement is disabled by pause or question panel",()=>{
@@ -151,3 +151,4 @@ test("checkpoint trigger does not retrigger on wrong answer or completed station
  assert.equal(getMissionCheckpointTrigger(run,{x:first.x,z:first.z},first.id).resetTriggered,true);
  assert.equal(getMissionCheckpointTrigger(run,{x:first.x,z:first.z},null).questionId,null);
 });
+\n\ntest("manual camera buttons rotate in 45-degree steps, reset, and ease without changing avatar movement",()=>{\n assert.match(world,/cameraOrbitTarget\.current-Math\.PI\/4/);\n assert.match(world,/cameraOrbitTarget\.current\+Math\.PI\/4/);\n assert.match(world,/cameraOrbitTarget\.current=0/);\n assert.match(world,/cameraOrbit\+=clamp\(orbitDelta,-2\.2\*dt,2\.2\*dt\)/);\n assert.match(world,/const viewYaw=cameraFollow\.yaw\+cameraOrbit/);\n assert.match(world,/Putar kamera ke kiri/);assert.match(world,/Putar kamera ke kanan/);\n});\n
