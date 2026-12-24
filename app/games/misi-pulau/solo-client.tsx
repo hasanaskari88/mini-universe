@@ -27,7 +27,7 @@ export default function MisiPulauSoloClient() {
   const saveCheckpointRef = useRef<((state: MissionState) => Promise<void>) | null>(null);
   const resultBusyRef = useRef(false);
   const savedResultRunIdRef = useRef("");
-  // Result idempotency is per matchId; late responses must never update a later journey.
+  // Per-run result guard keeps retries safe and isolates late responses from newer journeys.
   const aliveRef = useRef(true);
   const [checkpointVersion, setCheckpointVersion] = useState(0);
   const layout = useMemo(() => gameState ? getMissionLayout(gameState.matchId) : null, [gameState?.matchId]);
