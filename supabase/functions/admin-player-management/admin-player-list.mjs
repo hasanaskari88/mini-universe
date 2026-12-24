@@ -12,6 +12,11 @@ export function sumPlayerPoints(events) {
   return totals;
 }
 
+export function resetPlayerUsernames(normalized) {
+  if (!Array.isArray(normalized)) return null;
+  return [...new Set(normalized.map((row) => row.username).filter((username) => typeof username === "string" && username.length > 0))];
+}
+
 export function buildSeasonStats(seasons, events, attempts) {
   const stats = new Map();
   for (const season of seasons ?? []) {

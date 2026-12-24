@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { buildSeasonStats, normalizePlayerListPage, sumPlayerPoints } from "../supabase/functions/admin-player-management/admin-player-list.mjs";
+import { buildSeasonStats, normalizePlayerListPage, resetPlayerUsernames, sumPlayerPoints } from "../supabase/functions/admin-player-management/admin-player-list.mjs";
 
 test("player list page is bounded and defaults invalid input to the first page", () => {
   assert.equal(normalizePlayerListPage(-1), 0);
@@ -18,6 +18,12 @@ test("point totals aggregate only the supplied player-event rows", () => {
   assert.equal(totals.get("a"), 6);
   assert.equal(totals.get("b"), 30);
   assert.equal(totals.has("not-on-page"), false);
+});
+
+test("targeted PIN resets produce a deduplicated username filter; full reset remains unscoped", () => {
+  assert.deepEqual(resetPlayerUsernames([{ username: "siswa_1" }, { username: "siswa_2" }, { username: "siswa_1" }]), ["siswa_1", "siswa_2"]);
+  assert.deepEqual(resetPlayerUsernames([]), []);
+  assert.equal(resetPlayerUsernames(null), null);
 });
 
 test("season statistics include only selected seasons and count unique players", () => {
