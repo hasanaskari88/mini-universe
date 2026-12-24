@@ -122,6 +122,13 @@ Dua migration question-cache/assignment terbukti cocok byte-for-byte dengan SQL 
 - [x] Empat migration room/gameplay/admin/Presence diterapkan dan diverifikasi pada Supabase Production.
 - [x] Ledger Production dan nama file source diselaraskan; 30/30 versi migration memiliki pasangan source.
 - [x] Edge Functions Production aktif: racing-lobby v7, racing-game v13, leaderboard v9, admin-player-management v10; file aktif cocok persis dengan source.
-- [x] Vercel Production deployment dpl_Dp59CgQcpe9hyG53GxjuRtKvGib2 READY pada commit 04717fefa5d1d2b4662cb342c0f8e5968f3802f5; route utama, login, games, leaderboard, admin rooms, dan lounge memberi HTTP 200.
+- [x] Vercel Production deployment dpl_7qq5i4gD6HWXR8QYhNvPBxa6JsXh READY pada commit 8a8cde8a9042dcabde5e4951afdec2bdb0b79c0e; route utama, login, games, leaderboard, admin rooms, dan lounge memberi HTTP 200.
 - [ ] E2E dua akun/perangkat dan pemeriksaan visual desktop/mobile. Rilis tidak lagi ditahan sambil menunggu E2E.
 - Detail bukti: [PRODUCTION_RELEASE_GAP_AUDIT_2026-12-24.md](PRODUCTION_RELEASE_GAP_AUDIT_2026-12-24.md).
+
+
+### Pembaruan final sinkronisasi rilis — 24 Desember 2026
+- HEAD main untuk rilis: 8a8cde8a9042dcabde5e4951afdec2bdb0b79c0e.
+- Vercel Production deployment dpl_7qq5i4gD6HWXR8QYhNvPBxa6JsXh berstatus READY dan menggunakan alias grisan-universe-heins14-6684.vercel.app.
+- Code Archive run 51480406250 SUCCESS, artifact 17723879395 (371,277 byte), berlaku sampai 24 Maret 2027.
+- Database Migration CI 51480235129 SUCCESS; Mini Universe CI 51480235141 SUCCESS.
