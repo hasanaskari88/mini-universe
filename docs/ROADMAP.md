@@ -350,3 +350,15 @@ Dua migration question-cache/assignment terbukti cocok byte-for-byte dengan SQL 
 - [ ] Database Migration CI #44 dan Code Archive HEAD final: verifikasi sebelum mengunci batch.
 - [ ] Terapkan migration/deploy hanya setelah gerbang persetujuan terpisah.
 - [ ] E2E dua akun/perangkat: start event, roster, giliran, snapshot sync, host assist, host reconnect, hasil idempoten.
+
+## Mode solo Misi Pulau dan AI Circuit (24 Desember 2026)
+- [x] Misi Pulau core mendukung roster 1–15 pemain.
+- [x] Hub memisahkan pilihan MAIN BERSAMA dan JELAJAH SENDIRI.
+- [x] Mode solo memakai core yang sama, tanpa room, Realtime, atau polling.
+- [x] Checkpoint per akun satu baris, payload ringkas posisi/status/artefak/gerbang.
+- [x] Simpan saat milestone atau setiap lima aksi; antrikan checkpoint terbaru jika RPC sebelumnya masih berjalan.
+- [x] Restore peta deterministic dan progres dari checkpoint.
+- [x] Pastikan Circuit solo menggunakan dua AI lokal yang sudah ada; tidak membuat akun dummy.
+- [ ] Mini Universe CI, Database Migration CI, dan Code Archive untuk batch solo: verifikasi final HEAD.
+- [ ] Production migration/deploy: menunggu approval terpisah.
+- [ ] E2E solo save/resume dan multiplayer dua perangkat tetap pending.
