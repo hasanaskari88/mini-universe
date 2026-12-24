@@ -511,3 +511,13 @@ Catatan: validasi source/CI bukan bukti E2E. Tidak ada deployment Production/Pre
 - [x] Clean local database migration reset lulus pada Database Migration CI #33, run `51514553421`.
 - [ ] E2E dua akun/perangkat: pilihan game tersimpan, daftar room menunjukkan game dan host, join code tetap bekerja, pemain dari room lain tidak dapat masuk, start mengarah ke game yang benar.
 - Catatan: unit/CI tidak membuktikan browser WebSocket, RLS Production, atau UX nyata. Migration dan deployment Production masih pending.
+
+## Misi Pulau — integrasi room (24 Desember 2026)
+- [x] Core deterministic map, artefak, gerbang matematika, giliran, win condition, roster maksimum 15.
+- [x] Protocol test untuk turn_action, snapshot host, roster, ukuran pesan, sequence, map, artefak, challenge, dan finish state.
+- [x] Security regression test memeriksa penghapusan izin Broadcast umum, turn action terikat auth.uid, sync_request anggota, state_sync host, dan akses room metadata read-only.
+- [x] Mini Universe CI #731 (run `51518069687`) SUCCESS: seluruh langkah test, TypeScript, dan production build.
+- [x] Supabase Functions CI #90 (run `51517556499`) SUCCESS: Deno check seluruh Edge Functions.
+- [ ] Database Migration CI #44 (run `51518069715`) masih menunggu clean reset seluruh migration; jangan tandai lulus sebelum job selesai.
+- [ ] E2E dua akun/perangkat: validasi event Broadcast dan RLS aktual, host disconnect/reconnect, anggota offline, dan pencatatan hasil idempoten.
+- Catatan: tidak ada migration Production atau deployment pada tahap ini.
