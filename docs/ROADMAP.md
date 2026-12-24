@@ -52,3 +52,10 @@ Detail temuan dan urutan batch: [Audit Terpadu Admin, Lounge, Hub Game, dan Hasi
 - [ ] Menunggu CI dan Code Archive untuk commit koreksi 6ee3331.
 
 - [x] CI koreksi pemuatan awal 6ee3331 lulus (run 51471428749); Code Archive source lulus (run 51471428678, artifact 17721830406).
+
+
+## Pembaruan 24 Desember 2026 — pemulihan akun Lounge
+- [x] Tombol GANTI AKUN tersedia dari daftar room dan room aktif; leave dicoba sebelum sign-out, tetapi gangguan lobby tidak mengunci pemain di akun lama.
+- [x] Mini Universe CI run 51471999159 SUCCESS; Code Archive run 51471999039 SUCCESS, artifact 17721975337 untuk source commit 4a95921.
+- [ ] Uji manual dua akun/perangkat untuk keluar room, ganti akun, dan kondisi lobby offline.
+- [ ] Setelah E2E dan sinkronisasi skema/Edge Function disetujui, baru pertimbangkan gerbang rilis. Tidak ada deploy Production/Preview pada batch ini.
