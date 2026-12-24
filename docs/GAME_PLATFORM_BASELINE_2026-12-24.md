@@ -9,6 +9,10 @@ Menjadikan Grisan Universe sebagai hub untuk banyak game belajar yang ringan, be
 
 Prinsip: Fun First, HTML-first, mobile-friendly, mulai cepat, aset ringan, gameplay berjalan di browser, dan Supabase hanya dipakai untuk identitas/room yang memang sudah ada serta pencatatan hasil akhir bila diperlukan.
 
+## Pemisahan domain data
+
+Data tidak dipusatkan seluruhnya pada Supabase. Akun/profil/room/season/ledger tetap memakai Supabase Production yang sudah ada sebagai sumber otoritatif. Katalog, definisi game, aset, soal kasual, dan Map Pack disimpan sebagai paket statis berversi di repository. State sesi tetap di browser; multiplayer hanya bertukar Broadcast sementara. Pengolahan konten dapat memakai tool lokal/offline yang mengimpor dan mengekspor JSON tervalidasi, tanpa koneksi database produksi. Rincian: [Arsitektur Data Terbagi](UNIVERSE_DATA_ARCHITECTURE_2026-12-24.md).
+
 ## Bentuk platform
 
 Satu game tidak harus memakai satu framework. Pilih bentuk paling sederhana sesuai kebutuhan:
@@ -117,6 +121,9 @@ Ini inventaris opsi, bukan janji semua dibuat. Game baru boleh ditambahkan bila 
 
 ## Anggaran layanan dan database
 
+Konten dan peta tidak perlu dibaca dari Supabase saat setiap sesi; gunakan paket statis lokal/cache. Jangan membuat database kedua atau microservice hanya untuk memindahkan beban tanpa kebutuhan nyata. Tool pengolah konten tahap awal cukup CLI/halaman offline yang menghasilkan JSON, bukan server baru.
+
+
 | Kegiatan | Target |
 |---|---|
 | Memuat game solo | Aset statis; tidak ada query tambahan |
@@ -144,11 +151,13 @@ Batas ini adalah target desain, bukan jaminan kapasitas. Ukur penggunaan Realtim
 
 1. [x] Inventaris jenis game dan prinsip hemat layanan.
 2. [x] Tetapkan kontrak katalog, HTML runtime, hasil, multiplayer, dan Map Pack.
-3. [ ] Selaraskan metadata katalog website dengan kontrak.
-4. [ ] Audit/siapkan policy Broadcast send anggota room.
-5. [ ] Implementasi Misi Pulau minimum: satu Map Pack, satu room, giliran, satu kondisi menang.
-6. [ ] Tambahkan game lokal kecil (Tantangan Ingatan atau Puzzle Kata) tanpa backend.
-7. [ ] CI, archive, dan E2E dua akun sebelum mengaktifkan multiplayer untuk pemain.
+3. [x] Selaraskan metadata katalog website dengan kontrak.
+4. [x] Tetapkan pemisahan domain data dan kontrak ContentPack JSON; tool pengolah offline menjadi opsi awal.
+5. [ ] Tambahkan validasi schema/paket dan satu Map Pack contoh saat konten pertama dibuat.
+6. [ ] Audit/siapkan policy Broadcast send anggota room.
+7. [ ] Implementasi Misi Pulau minimum: satu Map Pack, satu room, giliran, satu kondisi menang.
+8. [ ] Tambahkan game lokal kecil (Tantangan Ingatan atau Puzzle Kata) tanpa backend.
+9. [ ] CI, archive, dan E2E dua akun sebelum mengaktifkan multiplayer untuk pemain.
 
 ## Batas klaim
 
