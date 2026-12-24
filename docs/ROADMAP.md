@@ -42,6 +42,6 @@ Detail temuan dan urutan batch: [Audit Terpadu Admin, Lounge, Hub Game, dan Hasi
 
 ## Pembaruan 24 Desember 2026 — Admin activity
 - [x] Riwayat game admin: pencarian peserta, filter status/jenis, sort waktu/skor, pagination 20 baris.
-- [ ] Validasi CI dan Code Archive untuk batch ini.
+- [x] Mini Universe CI `51470890053`, Supabase Functions CI `51470829739`, dan Code Archive `51470890151` sukses.
 - [ ] E2E admin/player untuk room console dan kontrol riwayat.
 - [ ] Tetapkan kebijakan retensi sebelum merancang penghapusan data historis. Jangan menghapus attempt/ledger sebagai pembersihan operasional.
