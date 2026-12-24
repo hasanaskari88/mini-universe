@@ -1,5 +1,11 @@
 # STATUS TERKINI — 24 Desember 2026 (Production aktif)
 
+## Arah game multiplayer tambahan
+- Grisan Circuit adalah salah satu pilihan, bukan seluruh pengalaman bermain. Variasi game harus memakai mekanik berbeda agar anak tidak cepat bosan.
+- Game tambahan pertama yang diprioritaskan: Misi Pulau, petualangan labirin/puzzle co-op dengan giliran dan tujuan tim.
+- Reuse room Lounge dan private Realtime Broadcast yang sudah ada; tidak menambah tabel, migration, Edge Function, atau vendor multiplayer. Tidak ada stream posisi/frame atau request per soal.
+- Detail keputusan, referensi desain, dan kontrak teknis: [Arah Multiplayer Game Tambahan](MULTIPLAYER_GAME_DIRECTION_2026-12-24.md). Implementasi game ini belum dimulai.
+
 ## Prinsip pengembangan\n- **Fun First:** sederhana, cepat selesai, stabil, dan konsisten dengan tujuan bermain-belajar anak. Hindari scope creep dan fitur yang tidak menambah pengalaman inti.\n- Utamakan permainan bersama/multiplayer bila bisa dilakukan ringan dan stabil; gameplay tidak boleh bergantung pada request Supabase per soal/gerakan.\n- Game santai berjalan di browser dan hanya mengirim satu ringkasan hasil saat selesai. Skor bersifat gamifikasi/trust-based.\n- Setiap perubahan harus menjaga alur inti, memperbarui arsip/dokumentasi, dan menyebutkan status verifikasi secara jujur.\n\n## Alur produk
 Grisan Universe tetap berfokus pada dunia bermain dan belajar: **Login → Lounge/Room → SIAP opsional → host mulai → countdown → lima soal server/BOOST → finish → hasil, riwayat, dan leaderboard**. Hub Game berisi permainan tambahan dan tidak menggantikan Grisan Circuit.
 
