@@ -1,3 +1,12 @@
+## Status rilis terbaru — penyegaran dashboard admin sesuai tab aktif — 25 Desember 2026
+- PR #30 merged ke `main`; runtime commit `4a3f01b84772f125ac1ab5088ad5eb68545c38f7`.
+- Dashboard awal hanya meminta `activity-summary`; tombol Segarkan sekarang hanya meminta data tab aktif (ringkasan, peserta/klasemen, riwayat, atau season).
+- PR CI #928 dan Main CI #929 SUCCESS: Content Pack, game/protocol/regression, validator, TypeScript, dan Production build.
+- Vercel Production READY: `dpl_HjtZNKz35F73VbXDkMPXrD5txrNK`; source SHA cocok; alias `https://mini-universe.vercel.app` aktif, `aliasError:null`. Smoke check login/root/admin activity HTTP 200; admin tanpa sesi tetap meminta login.
+- Code Archive #1405: artifact `17810391297`, 605,369 bytes, SHA-256 `d55f59c45fd30f8b7e30c50256c8e3ad68eaa80d4ed585d1f36117c8fa80f11e`, source runtime commit cocok.
+- Tidak ada perubahan Supabase/DB/schema/migration/RPC/RLS/Auth/dependency atau write baru. Misi Pulau tidak disentuh. Uji visual browser dan admin E2E dengan sesi nyata tetap pending.
+- Rincian batch: `docs/ADMIN_DASHBOARD_ACTIVE_TAB_REFRESH_2026-12-25.md`.
+
 ## Status rilis terbaru — optimasi permintaan season admin — 25 Desember 2026
 - PR #29 merged ke `main`; runtime commit `05220b2a207f4a84586aeab0389f9f923bb06cb9`.
 - Daftar season dimuat sekali per mount dashboard; pindah tab tidak mengulang query. Tombol Segarkan tetap memuat ulang secara eksplisit.
