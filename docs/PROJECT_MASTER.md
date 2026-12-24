@@ -1,3 +1,10 @@
+## Status Production terbaru — kamera Misi Pulau — 24 Desember 2026
+- Runtime `main`: `2c325b737e5d45838f9cb0cd6494442bf6b482ea`; PR #13 merged.
+- Kamera kini memiliki dead zone 3,5 unit, damping lebih lembut, batas follow 4,5 unit/detik, dan interpolasi posisi yang lebih pelan.
+- Main CI #890 SUCCESS (98/98 game tests, 4/4 Content Pack, validator, TypeScript, Production build); Code Archive #1316 artifact `17761614235` cocok dengan source runtime.
+- Vercel Production `dpl_2k2iNjYo4SYbLFV24T8Gaf9pq23S` READY. Supabase tidak berubah.
+- Verifikasi WebGL desktop/HP dan E2E dua akun/perangkat tetap pending; tidak diklaim lulus.
+
 ## Status batch kamera Misi Pulau — 24 Desember 2026
 - Penyetelan kamera lebih tenang sedang dikerjakan pada branch `fix/misi-pulau-camera-comfort`: dead zone 3,5 unit, follow maksimum 4,5 unit/detik, damping lebih lembut, dan interpolasi kamera lebih pelan.
 - Tujuan: mengurangi kamera terasa menempel pada avatar tanpa mengubah kecepatan/kontrol avatar, checkpoint, soal, multiplayer, skor, atau gerbang finish.
