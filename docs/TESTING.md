@@ -502,3 +502,12 @@ Catatan: validasi source/CI bukan bukti E2E. Tidak ada deployment Production/Pre
 - [ ] Clean database migration reset dan Deno type-check untuk import katalog bersama.
 - [ ] E2E dua akun: pilihan game tersimpan, room list menunjukkan game dan host, join code tetap bekerja, room lain terisolasi.
 - Catatan: migration belum diterapkan di Production dan Edge Function/frontend belum dideploy.
+
+### Bukti CI Lounge room multi-game — 24 Desember 2026
+- [x] 26 tes Node lulus, termasuk tiga tes katalog room: hanya game dengan launch room aktif yang dapat dipilih; game mendatang tetap nonaktif; slug unik/stabil.
+- [x] Content Pack tests dan validation lulus.
+- [x] TypeScript check dan production build lulus pada Mini Universe CI #688, run `51515658862`.
+- [x] Deno check semua Edge Functions lulus pada Supabase Functions CI #84, run `51515210166`.
+- [x] Clean local database migration reset lulus pada Database Migration CI #33, run `51514553421`.
+- [ ] E2E dua akun/perangkat: pilihan game tersimpan, daftar room menunjukkan game dan host, join code tetap bekerja, pemain dari room lain tidak dapat masuk, start mengarah ke game yang benar.
+- Catatan: unit/CI tidak membuktikan browser WebSocket, RLS Production, atau UX nyata. Migration dan deployment Production masih pending.
