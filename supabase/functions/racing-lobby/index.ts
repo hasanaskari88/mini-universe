@@ -197,8 +197,8 @@ Deno.serve(async (req: Request) => {
     if (!/^[0-9a-f-]{36}$/i.test(roomId)) return reply({ error: "Room tidak valid." }, 400);
     const room = await getRoom(admin, roomId);
     if (!room || room.gameSlug !== "misi-pulau") return reply({ error: "Room Misi Pulau tidak ditemukan." }, 404);
-    if (room.hostPlayerId !== userId) return reply({ error: "Hanya host yang dapat memulai Misi Pulau." }, 403);
-    if (room.status !== "waiting") return reply({ error: "Room sudah dimulai atau ditutup." }, 409);
+    if (room.hostPlayerId !== userId || !room.players.some((member) => member.playerId === userId)) return reply({ error: "Hanya host room yang dapat memulai Misi Pulau." }, 403);
+    if (room.status !== "waiting" || Date.parse(room.expiresAt) <= Date.now()) return reply({ error: "Room sudah dimulai, kedaluwarsa, atau ditutup." }, 409);
     if (room.players.length < 2 || room.players.length > 15) return reply({ error: "Misi Pulau membutuhkan 2–15 pemain." }, 409);
 
     const matchId = crypto.randomUUID();
@@ -237,7 +237,7 @@ Deno.serve(async (req: Request) => {
     if (!/^[0-9a-f-]{36}$/i.test(roomId)) return reply({ error: "Room tidak valid." }, 400);
     const room = await getRoom(admin, roomId);
     if (!room || room.gameSlug !== "misi-pulau") return reply({ error: "Room Misi Pulau tidak ditemukan." }, 404);
-    if (room.hostPlayerId !== userId) return reply({ error: "Hanya host yang dapat menutup Misi Pulau." }, 403);
+    if (room.hostPlayerId !== userId || !room.players.some((member) => member.playerId === userId)) return reply({ error: "Hanya host room yang dapat menutup Misi Pulau." }, 403);
     if (room.status === "finished") return reply({ finished: true, duplicate: true });
     if (room.status !== "starting") return reply({ error: "Status permainan tidak sesuai." }, 409);
     const now = new Date().toISOString();
