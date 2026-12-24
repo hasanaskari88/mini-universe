@@ -1012,3 +1012,14 @@
 - Tidak mengubah Supabase, database, RLS, RPC, Edge Function, dependency, atau alur save. Tidak ada deploy Production pada batch ini.
 - Verifikasi browser/WebGL dan perangkat nyata tetap pending.
 
+## 24 Desember 2026 — Avatar Studio: putar pratinjau dan aksesori dua slot
+- PR #18 merged ke `main`; source commit `0a8a5de8c6c809e1269a295a9fd26c5fd12df93d`.
+- Pratinjau 3D dapat diputar dengan drag horizontal, tombol 45° kiri/kanan, dan reset tampak depan. Drag mendukung pointer/touch dan pointer capture/cancel.
+- Menambah slot aksesori tambahan: syal, ransel, sayap, kalung, gelang lengan, sabuk alat; dapat dipakai bersamaan dengan aksesori kepala/wajah yang sudah ada.
+- Model 3D preview/Lounge, editor, thumbnail SVG, dan allowlist server diselaraskan. Config lama tanpa `wearable` tetap fallback ke `none`; server menerima form lama tanpa field itu.
+- Regression test Avatar Studio baru masuk `npm run test:games` untuk sinkronisasi opsi lintas layer, kontrol putar, dan kompatibilitas data lama.
+- PR CI #901 dan Main CI #902 SUCCESS: Content Pack tests, game/protocol/regression, validator, TypeScript, Production build.
+- Vercel Production READY: `dpl_6ZyajMjJKNuDDWkuLst5wsx5kX4m`, source commit sama; alias utama aktif.
+- Code Archive #1355 SUCCESS: artifact `17772330571`, 581,226 bytes, SHA-256 `27d77a1b9f691880d082208e30678578ac07e9dbb7e514aa73946dcdd62dce4a`.
+- Tidak ada perubahan Supabase, schema, migration, RPC, Edge Function, dependency, atau frekuensi save.
+- Uji browser/WebGL, drag mouse/touch, save-reload, dan konsistensi Lounge desktop/HP tetap pending; tidak diklaim lulus.
