@@ -20,7 +20,7 @@ Grisan Circuit tetap memakai alur balapan dan sistem attempt-nya sendiri. Jalur 
 - `universe_game_sessions` dan `complete_universe_game_session`: jalur lama/opsional untuk game khusus yang benar-benar membutuhkan pemeriksaan server. Jangan gunakan untuk game santai secara default.
 
 ## Kontrak jalur ringan
-Game HTML di-embed melalui `/games/play/[slug]`. Saat game berakhir, game mengirim pesan same-origin:
+Game HTML memuat helper bersama `public/games/universe-result-bridge.js` dan di-embed melalui `/games/play/[slug]`. Saat game berakhir, game memanggil `window.GrisanUniverseResult.submit(...)`; helper mengirim pesan same-origin:
 `grisan-universe:game-complete` berisi slug, runId UUID, poin, skor visual, jumlah benar, dan total soal.
 
 Wrapper memverifikasi asal pesan dan kecocokan slug, lalu memanggil RPC satu kali:
