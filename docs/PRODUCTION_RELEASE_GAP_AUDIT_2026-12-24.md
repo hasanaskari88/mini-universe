@@ -102,3 +102,9 @@ Catatan di dokumen lama yang menyebut migration belum diterapkan atau website be
 - Vercel Production deployment dpl_7qq5i4gD6HWXR8QYhNvPBxa6JsXh berstatus READY dan menggunakan alias grisan-universe-heins14-6684.vercel.app.
 - Code Archive run 51480406250 SUCCESS, artifact 17723879395 (371,277 byte), berlaku sampai 24 Maret 2027.
 - Database Migration CI 51480235129 SUCCESS; Mini Universe CI 51480235141 SUCCESS.
+
+
+## Pemeriksaan auth guard setelah rilis
+- GET /admin/rooms tanpa sesi login menghasilkan halaman autentikasi, bukan dashboard admin. Form yang dirender meminta Kode pemain dan Password/PIN login; konten konsol admin tidak bocor ke pengunjung anonim.
+- GET /login merender form login dengan input playerCode dan password serta tombol Masuk dan mulai bermain.
+- Ini adalah smoke test HTTP/SSR dan pemeriksaan auth guard; bukan pengujian login dengan kredensial valid atau interaksi dashboard.
