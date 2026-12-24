@@ -151,8 +151,8 @@ Catatan: validasi source/CI bukan bukti E2E. Tidak ada deployment Production/Pre
 ## Ganti akun dari Lounge — 24 Desember 2026
 - [x] Tombol GANTI AKUN tersedia pada header daftar room dan room aktif.
 - [x] Leave server-side dicoba sebelum sign-out; gangguan lobby tidak memblokir perpindahan akun.
-- [ ] Mini Universe CI run 51471999159 — queued saat catatan dibuat.
-- [ ] Code Archive run 51471999039 — queued saat catatan dibuat.
+- [x] Mini Universe CI run 51471999159 SUCCESS: TypeScript check + production build.
+- [x] Code Archive run 51471999039 SUCCESS; artifact 17721975337 (source commit 4a95921).
 - [ ] Uji browser/manual ganti akun saat room normal dan saat koneksi lobby gagal.
 - [ ] Pastikan membership yang tertinggal saat outage dapat dipulihkan melalui expiry/admin room console.
 - Tidak ada deployment Preview/Production atau perubahan database.
