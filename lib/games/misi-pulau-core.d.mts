@@ -6,6 +6,7 @@ export type MissionEvent = {
   matchId: string;
   seq: number;
   actorId: string;
+  turnPlayerId?: string;
   actionId: string;
   action: MissionAction;
 };
