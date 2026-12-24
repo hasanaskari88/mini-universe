@@ -36,7 +36,7 @@ export default function MisiPulauSoloClient() {
       data: unknown;
       error: { message: string } | null;
     }>;
-  }).rpc;
+  }).rpc.bind(supabase);
 
   const setState = useCallback((next: MissionState) => {
     stateRef.current = next;
