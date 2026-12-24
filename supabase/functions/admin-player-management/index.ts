@@ -105,9 +105,20 @@ Deno.serve(async(req:Request)=>{
   const players=(profiles??[]).map(p=>{const c=p.class_id?classById.get(p.class_id):undefined,s=statsByPlayer.get(p.id)??{points:0,attempts:0,completed:0,lastActive:null};return{id:p.id,username:p.username,display_name:p.display_name,class_name:c?.name??"Belum masuk kelas",school_name:c?.school_name??"Belum ditentukan",points_total:s.points,attempts_total:s.attempts,completed_total:s.completed,last_active:s.lastActive,created_at:p.created_at};}).sort((a,b)=>b.points_total-a.points_total||b.completed_total-a.completed_total||a.display_name.localeCompare(b.display_name,"id"));
   const classTotals=new Map<string,{class_name:string;school_name:string;players:number;points:number}>(),schoolTotals=new Map<string,{school_name:string;players:number;points:number}>();
   for(const p of players){if(p.school_name!=="Belum ditentukan"){const s=schoolTotals.get(p.school_name)??{school_name:p.school_name,players:0,points:0};s.players++;s.points+=p.points_total;schoolTotals.set(p.school_name,s);}if(p.class_name!=="Belum masuk kelas"){const k=p.school_name+"::"+p.class_name,c=classTotals.get(k)??{class_name:p.class_name,school_name:p.school_name,players:0,points:0};c.players++;c.points+=p.points_total;classTotals.set(k,c);}}
-  const latest=(attempts??[]).slice(0,40).map(a=>{const p=(profiles??[]).find(x=>x.id===a.player_id),c=p?.class_id?classById.get(p.class_id):undefined;return{id:a.id,username:p?.username??"akun tidak ditemukan",display_name:p?.display_name??"Pemain",class_name:c?.name??"—",school_name:c?.school_name??"—",attempt_type:a.attempt_type,status:a.status,correct_count:a.correct_count,boost:a.boost,elapsed_ms:a.elapsed_ms,created_at:a.created_at,completed_at:a.completed_at};});
+  const profileById=new Map((profiles??[]).map(p=>[p.id,p]));
+  const allHistory=(attempts??[]).map(a=>{const p=profileById.get(a.player_id),c=p?.class_id?classById.get(p.class_id):undefined;return{id:a.id,username:p?.username??"akun tidak ditemukan",display_name:p?.display_name??"Pemain",class_name:c?.name??"—",school_name:c?.school_name??"—",attempt_type:a.attempt_type,status:a.status,correct_count:a.correct_count,boost:a.boost,elapsed_ms:a.elapsed_ms,created_at:a.created_at,completed_at:a.completed_at};});
+  const historySearch=typeof body.historySearch==="string"?body.historySearch.trim().toLocaleLowerCase("id"): "";
+  const historyStatus=typeof body.historyStatus==="string"?body.historyStatus:"all";
+  const historyType=typeof body.historyType==="string"?body.historyType:"all";
+  const historySort=typeof body.historySort==="string"?body.historySort:"newest";
+  const historyPage=Math.max(0,Math.min(100000,Number.isInteger(body.historyPage)?Number(body.historyPage):0));
+  const filteredHistory=allHistory.filter(a=>(historyStatus==="all"||a.status===historyStatus)&&(historyType==="all"||a.attempt_type===historyType)&&(!historySearch||[a.username,a.display_name,a.class_name].some(v=>v.toLocaleLowerCase("id").includes(historySearch))));
+  filteredHistory.sort((a,b)=>historySort==="oldest"?new Date(a.created_at).getTime()-new Date(b.created_at).getTime():historySort==="score"?b.correct_count-a.correct_count||new Date(b.created_at).getTime()-new Date(a.created_at).getTime():new Date(b.created_at).getTime()-new Date(a.created_at).getTime());
+  const historyTotal=filteredHistory.length,historyPageSize=20;
+  const historyAttempts=filteredHistory.slice(historyPage*historyPageSize,(historyPage+1)*historyPageSize);
+  const latest=allHistory.slice(0,40);
   const cutoff=Date.now()-7*24*60*60*1000,active=players.filter(p=>p.last_active&&new Date(p.last_active).getTime()>=cutoff).length;
-  return reply({stats:{players:players.length,classes:(classes??[]).length,attempts:(attempts??[]).length,completedAttempts:(attempts??[]).filter(a=>a.status==="completed").length,activePlayers7d:active},players,classStandings:[...classTotals.values()].sort((a,b)=>b.points-a.points),schoolStandings:[...schoolTotals.values()].sort((a,b)=>b.points-a.points),recentAttempts:latest});
+  return reply({stats:{players:players.length,classes:(classes??[]).length,attempts:(attempts??[]).length,completedAttempts:(attempts??[]).filter(a=>a.status==="completed").length,activePlayers7d:active},players,classStandings:[...classTotals.values()].sort((a,b)=>b.points-a.points),schoolStandings:[...schoolTotals.values()].sort((a,b)=>b.points-a.points),recentAttempts:latest,historyAttempts,historyTotal,historyPage,historyPageSize});
  }
 
  if(body.action==="question-list"){
