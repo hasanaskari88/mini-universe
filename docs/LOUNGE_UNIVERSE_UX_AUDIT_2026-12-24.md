@@ -1,0 +1,33 @@
+# Audit dan Perbaikan UX Lounge Universe — 24 Desember 2026
+
+## Temuan dari source sebelum perbaikan
+
+1. **Identitas akun aktif tidak terlihat.** Lounge sudah mengambil `display_name` dari `game_profiles`, tetapi hanya menampilkan avatar dan tombol Ganti Akun. Pemain tidak mendapat konfirmasi akun mana yang sedang aktif.
+2. **Hall of Fame tidak menjelaskan sumber poin.** Komponen sebelumnya hanya meminta mode `overall`, yang menjumlahkan `player_point_events`. Edge Function juga menyediakan mode `racing` dari `racing_attempts` selesai, tetapi UI Lounge tidak menyediakan pilihan tersebut.
+3. **Poin nol mudah disalahartikan.** Mode Poin Universe memetakan semua profil pemain, termasuk yang belum memiliki event poin, sehingga dapat terlihat sebagai daftar panjang 0. Ini bukan bukti data attempt tidak tersambung: hasil balapan disimpan di `racing_attempts`; event poin resmi ditulis oleh RPC completion bila reward > 0.
+4. **Scroll dan ruang kosong kanan.** `.online-lounge` sebelumnya fixed setinggi viewport dan `.room-browser-content` membuat area scroll internal. Ini menimbulkan scrollbar di dalam halaman dan pengalaman gulir yang tidak natural.
+5. **Room dan Hub Game tidak dibedakan secara jelas.** Room server `racing-lobby`/ `racing-game` saat ini hanya mengorkestrasi Grisan Circuit. Dua HTML game pada Hub Game masih standalone; mereka belum memiliki sesi multiplayer server.
+
+## Perubahan yang dibuat
+
+- Lounge mengambil `username` selain nama tampilan dan menampilkan panel **AKUN AKTIF** dengan nama dan kode pemain di browser room maupun room aktif.
+- Tombol Ganti Akun tetap menggunakan alur sign-out yang sudah ada.
+- Lounge menampilkan portal langsung untuk seluruh game aktif dari `app/games/catalog.ts`, sehingga penambahan game baru pada katalog otomatis muncul sebagai portal. Setiap portal menuju game tersebut.
+- Label ruang dibuat eksplisit menjadi **Room Balapan**; teks menjelaskan bahwa room multiplayer saat ini untuk Grisan Circuit, sedangkan Hub Game dimainkan langsung. Tidak ada klaim bahwa game HTML sudah mendukung room multiplayer.
+- Browser room dikembalikan ke natural page scroll; area konten tidak lagi memakai nested overflow scroll.
+- Hall of Fame sekarang memiliki dua mode:
+  - **Poin Universe**: agregasi `player_point_events` (riwayat poin resmi).
+  - **Hasil Balapan**: hasil terbaik tiap pemain dari attempt Grisan Circuit yang selesai di `racing_attempts`.
+- Ketika seluruh total poin nol, UI menjelaskan sumber data dan mengarahkan pemain melihat tab Hasil Balapan. Data tidak dimanipulasi untuk membuat angka terlihat aktif.
+
+## Batas fungsi yang tetap dipertahankan
+
+- Room multiplayer masih Grisan Circuit saja. Menjadikan Dikejar Macan/Charlie Sirkus 3D sebagai room bersama memerlukan kontrak sesi server dan validasi hasil untuk tiap game. Tidak aman hanya meneruskan skor browser atau menamai room balapan sebagai room universal.
+- Tidak ada migration, tabel, polling, atau layanan baru pada batch ini.
+- Hub Game tetap dapat dimainkan dari portal Lounge maupun halaman Hub Game.
+
+## Pengujian
+
+- Perubahan runtime terbatas pada `app/lounge/room.tsx`, `app/lounge/leaderboard.tsx`, dan `app/globals.css`.
+- CI TypeScript/build dan Code Archive harus diperiksa untuk commit batch ini.
+- Login nyata, akun kedua, interaksi dua pemain, dan tampilan perangkat fisik tetap menunggu verifikasi lapangan. Audit source/CI bukan E2E.
