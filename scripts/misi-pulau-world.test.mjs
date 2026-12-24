@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {fileURLToPath} from "node:url";
 const read=p=>readFileSync(fileURLToPath(new URL(p,import.meta.url)),"utf8");
-const world=read("../app/games/misi-pulau/world.tsx"),room=read("../app/games/misi-pulau/client.tsx"),solo=read("../app/games/misi-pulau/solo-client.tsx"),view=read("../app/games/misi-pulau/game-view.tsx"),sql=read("../supabase/migrations/20261224210000_misi_pulau_free_roam_records.sql");
+const world=read("../app/games/misi-pulau/world.tsx"),room=read("../app/games/misi-pulau/client.tsx"),solo=read("../app/games/misi-pulau/solo-client.tsx"),view=read("../app/games/misi-pulau/game-view.tsx"),sql=read("../supabase/migrations/20261224094247_misi_pulau_free_roam_records.sql");
 
 test("Misi Pulau uses continuous Lounge-style held-key movement and animated avatar limbs",()=>{
  assert.match(world,/held\.add\(key\)/);assert.match(world,/held\.delete\(key\)/);
