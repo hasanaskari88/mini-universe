@@ -1035,3 +1035,85 @@ html:has(.buto-playing),body:has(.buto-playing){height:100%;overflow:hidden}
  .lounge-world-copy{padding:10px}
  .lounge-world-copy>strong{font-size:13px}
 }
+
+
+/* Grisan Universe — playful Lounge refresh */
+.online-lounge.room-browser{
+  background:
+    radial-gradient(ellipse at 8% 4%,#fff3a8 0,transparent 26%),
+    radial-gradient(ellipse at 92% 10%,#a8f0ed 0,transparent 27%),
+    linear-gradient(145deg,#fff8dc 0%,#e5f8ff 48%,#f5eaff 100%);
+  color:#193b59;
+}
+.online-lounge.room-browser .lounge-topbar{
+  align-items:center;gap:9px 14px;padding:11px clamp(14px,3vw,30px);
+  background:linear-gradient(100deg,#ff8a58 0%,#ffb84d 45%,#57c9cf 100%);
+  box-shadow:0 5px 0 #e7a34b55;
+}
+.room-browser .lounge-brand{font-size:clamp(.82rem,1.2vw,1rem);letter-spacing:.06em;text-shadow:0 2px 0 #a84e4a55}
+.room-browser .lounge-browser-status{padding:7px 12px;border:1px solid #ffffff8a;border-radius:999px;background:#ffffff38;color:#633e42;font-size:.7rem}
+.room-browser .lounge-profile{width:40px;height:40px;border:2px solid #fff;background:#fff9;box-shadow:0 3px 0 #ad5c4860}
+.room-browser .lounge-back-rooms{padding:9px 13px;border:0;border-radius:999px;background:#fff;color:#9b4d38;font-size:10px;font-weight:1000;box-shadow:0 3px 0 #b55e47}
+.room-browser .lounge-account-chip{min-width:0;padding:8px 14px;border:2px solid #fff;border-radius:999px;background:#fff;color:#294d72;box-shadow:0 3px 0 #c8794866}
+.room-browser .lounge-account-chip>strong{max-width:180px;color:#294d72;font-size:13px;font-weight:1000;letter-spacing:.01em}
+.room-browser-content{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,370px);align-items:start;gap:clamp(18px,2.5vw,32px);width:min(100% - 40px,1500px);margin:0 auto;padding:clamp(20px,3vw,36px) 0 54px}
+.room-browser-main{min-width:0}
+.room-browser-heading{padding:8px 4px 14px}
+.room-browser-heading>span{display:inline-flex;padding:7px 12px;border-radius:999px;background:#fff1b8;color:#a15b26;font-size:10px;font-weight:1000;letter-spacing:.09em;box-shadow:0 3px 0 #f1ce78}
+.room-browser-heading h1{margin:12px 0 6px;color:#214e76;font-size:clamp(1.8rem,3vw,2.8rem);font-weight:1000;letter-spacing:-.05em;text-shadow:0 2px #fff}
+.room-browser-heading p{margin:0;color:#55738c;font-size:13px;line-height:1.55}
+.room-browser .room-browser-actions{padding:15px;border:2px solid #fff;border-radius:22px;background:linear-gradient(135deg,#fff 0%,#fff8df 100%);box-shadow:0 8px 0 #e4c56c70,0 14px 28px #397aa018}
+.room-browser .room-create-button{border-radius:15px;background:linear-gradient(135deg,#ff8d53,#ffbd45);color:#66351d;box-shadow:0 4px 0 #d96d43}
+.room-browser .room-refresh-button{border-radius:14px;background:#d9f5ff;color:#23617c}
+.room-browser .room-code-form input{border:2px solid #b8e5ef;border-radius:13px;background:#fff;color:#244c68}
+.room-browser .room-code-form button{border-radius:13px;background:#62c9c4;color:#164c54}
+.lounge-world-dropdown{margin:18px 0 22px}
+.lounge-world-summary{display:flex;align-items:center;gap:10px;padding:14px 17px;border:2px solid #fff;border-radius:18px;background:linear-gradient(100deg,#8d7bea,#55c8ce);color:#fff;font-size:13px;font-weight:1000;letter-spacing:.035em;cursor:pointer;list-style:none;box-shadow:0 5px 0 #4b73b4}
+.lounge-world-summary::-webkit-details-marker{display:none}
+.lounge-world-summary span{margin-left:auto;padding:5px 9px;border-radius:999px;background:#ffffff35;font-size:9px}
+.lounge-world-summary b{font-size:19px;transition:transform .2s}
+.lounge-world-dropdown[open] .lounge-world-summary b{transform:rotate(180deg)}
+.lounge-world-portals{margin:10px 0 0;padding:13px;border:2px solid #fff;border-radius:20px;background:#ffffffb8;box-shadow:0 8px 0 #a5d8e766}
+.lounge-world-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.lounge-world-card{grid-template-columns:76px minmax(0,1fr);min-height:104px;border:1px solid #ffffff;background:#fff;box-shadow:0 4px 0 #d9e7ef}
+.lounge-world-art{background:linear-gradient(145deg,#5bcf9a,#b8ed82)}
+.lounge-world-circus .lounge-world-art{background:linear-gradient(145deg,#ff9aab,#a58aff)}
+.lounge-world-copy{gap:2px;padding:9px}
+.lounge-world-copy>small{color:#8b64b2;font-size:8px}
+.lounge-world-copy>strong{color:#254b6b;font-size:12px;line-height:1.2}
+.lounge-world-copy>span{color:#6b8497;font-size:9px}
+.lounge-world-copy>a{margin-top:4px;padding:6px 8px;border-radius:9px;background:linear-gradient(90deg,#ffdb67,#ff9a5c);color:#714020;font-size:8px}
+.lounge-room-mode-note{margin:9px 2px 0;color:#6a8195;font-size:9px}
+.lounge-game-pagination{display:flex;align-items:center;justify-content:center;gap:14px;margin:12px 0 4px;color:#42617b;font-size:11px;font-weight:900}
+.lounge-game-pagination button{width:30px;height:30px;border-radius:10px;background:#e2f3ff;color:#28607a;font-weight:1000}
+.lounge-game-pagination button:disabled{opacity:.35;cursor:not-allowed}
+.lounge-world-all-games{display:inline-flex;margin:8px 0 0;color:#4267a3;font-size:9px;font-weight:1000;text-decoration:none}
+.room-browser .room-list-heading{color:#315c7b}
+.room-browser .room-list-card{border:2px solid #fff;border-radius:19px;background:#fff;box-shadow:0 5px 0 #b5dfe8}
+.room-browser .room-list-card h2{color:#285477}
+.room-browser-hall{position:sticky;top:16px;min-width:0}
+.room-browser-hall .lounge-leaderboard{width:100%;margin:0;padding:20px;border:3px solid #fff;border-radius:25px;background:linear-gradient(155deg,#fff9d8 0%,#fff 42%,#e5f8ff 100%);box-shadow:0 8px 0 #e8c55e,0 18px 38px #4e86a52b}
+.room-browser-hall .lounge-leaderboard>header span{color:#dc8a2b}
+.room-browser-hall .lounge-leaderboard>header h2{font-size:25px;color:#284d79}
+.room-browser-hall .lounge-leaderboard>nav button.active{background:#7869d8;border-color:#7869d8}
+.room-browser-hall .lounge-leaderboard>ol li{grid-template-columns:34px minmax(0,1fr) auto;padding:9px 8px;border-color:#e4edf4;box-shadow:0 2px 0 #eaf1f5}
+.room-browser-hall .lounge-leaderboard>ol li>b.top{background:#fff0b6;color:#bd7a1e}
+.room-browser-hall .lounge-leaderboard>ol li em{color:#278c82}
+.room-browser-hall .lounge-leaderboard>ol li:first-child{border-color:#f1d37d;background:#fff9df}
+.room-browser-hall .lounge-leaderboard-foot{line-height:1.5}
+@media(max-width:980px){
+ .room-browser-content{grid-template-columns:minmax(0,1fr);width:min(100% - 28px,760px)}
+ .room-browser-hall{position:static;grid-row:2}
+ .room-browser-hall .lounge-leaderboard{max-width:none}
+}
+@media(max-width:600px){
+ .room-browser .lounge-topbar{gap:7px;padding:9px 11px}
+ .room-browser .lounge-brand{font-size:.68rem}
+ .room-browser .lounge-account-chip{padding:7px 10px}
+ .room-browser .lounge-account-chip>strong{max-width:112px;font-size:11px}
+ .room-browser .lounge-back-rooms{padding:8px 10px;font-size:9px}
+ .room-browser-content{width:calc(100% - 22px);padding-top:18px}
+ .room-browser .room-browser-actions{padding:11px;border-radius:17px}
+ .lounge-world-grid{grid-template-columns:1fr}
+ .room-browser-hall .lounge-leaderboard{padding:14px}
+}
