@@ -358,3 +358,11 @@
 - Leave room dicoba lebih dahulu; bila lobby sedang offline, sign-out tetap dapat dilakukan agar pemain bisa masuk ke akun lain.
 - Jika leave gagal, membership room mungkin tertinggal hingga expiry atau tindakan admin. Riwayat attempt dan ledger tetap dipertahankan.
 - Commit: 4a95921d24c6b2069f6a3f1dc5ad7ac3e23be5b3. Mini Universe CI run 51471999159 dan Code Archive run 51471999039 SUCCESS; artifact 17721975337 mencakup source commit tersebut. E2E pending.
+
+
+## 24 Desember 2026 — room connection dan start gate
+- Realtime tidak lagi menerima token sesi satu kali secara manual; reconnect berhasil memicu satu snapshot server untuk sinkronisasi room.
+- Status koneksi ditampilkan di Lounge. Gangguan Realtime tidak memblokir aksi server SIAP/KELUAR/MULAI.
+- Request lobby dibatasi 12 detik dan sign-out 10 detik untuk mencegah tombol terkunci tanpa batas.
+- Tombol SIAP menjadi opsional; host dapat memulai dengan minimal dua pemain. Validasi host, kapasitas, attempt aktif, dan pembuatan soal/grid server-side tetap dipertahankan.
+- Migration: 20261224120000_make_room_ready_optional.sql. CI migration dan Supabase Functions lulus; Mini Universe TypeScript lulus, production build masih berjalan saat entri ini dibuat. E2E dan deploy Production tetap pending.
