@@ -1,9 +1,9 @@
 # STATUS TERKINI — 24 Desember 2026 (Production aktif)
 
-## Alur produk
+## Prinsip pengembangan\n- **Fun First:** sederhana, cepat selesai, stabil, dan konsisten dengan tujuan bermain-belajar anak. Hindari scope creep dan fitur yang tidak menambah pengalaman inti.\n- Utamakan permainan bersama/multiplayer bila bisa dilakukan ringan dan stabil; gameplay tidak boleh bergantung pada request Supabase per soal/gerakan.\n- Game santai berjalan di browser dan hanya mengirim satu ringkasan hasil saat selesai. Skor bersifat gamifikasi/trust-based.\n- Setiap perubahan harus menjaga alur inti, memperbarui arsip/dokumentasi, dan menyebutkan status verifikasi secara jujur.\n\n## Alur produk
 Grisan Universe tetap berfokus pada dunia bermain dan belajar: **Login → Lounge/Room → SIAP opsional → host mulai → countdown → lima soal server/BOOST → finish → hasil, riwayat, dan leaderboard**. Hub Game berisi permainan tambahan dan tidak menggantikan Grisan Circuit.
 
-## Status Production
+## Status integrasi game ringan — 24 Desember 2026\n- Game tambahan berjalan di browser; Dikejar Macan dan Charlie Sirkus 3D mengirim satu ringkasan akhir melalui RPC idempoten.\n- Hall of Fame Poin Universe menjumlahkan ledger season aktif, termasuk `universe_game`; mode Hasil Balapan tetap terpisah.\n- Rekap admin kini menggabungkan game santai dan attempt Grisan Circuit dalam total sesi serta riwayat permainan.\n- Skor game santai adalah gamifikasi trust-based, bukan nilai akademik resmi. Browser E2E dan verifikasi tampilan hasil tetap belum dilakukan.\n\n## Status Production
 - Vercel Production: https://grisan-universe-heins14-6684.vercel.app — deployment `dpl_7qq5i4gD6HWXR8QYhNvPBxa6JsXh`, READY.
 - Vercel Production terbaru: `dpl_H9cRpPWdu64ZHKskGG81q3mheMsp` READY, alias `https://grisan-universe-heins14-6684.vercel.app`, source runtime commit `fb6c262b9aa6febed529aa215a5c5497e3e60d4b`. Runtime UX Lounge dan identitas akun aktif tanpa placeholder sudah dirilis.
 - Supabase Production `zkafqrtlobkelyaprncx`: 30 migration di ledger dan 30/30 file source cocok versinya.
