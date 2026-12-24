@@ -88,7 +88,7 @@ Deno.serve(async(req:Request)=>{
   const {data:session,error:startError}=await admin.rpc("start_racing_room",{
    p_room_id:roomId,p_host_player_id:userData.user.id,p_questions:questions,
   });
-  if(startError||!session)return reply({error:startError?.message?.includes("minimum_two_players")?"Minimal dua pemain diperlukan.":startError?.message?.includes("all_players_must_be_ready")?"Semua pemain harus siap sebelum balapan dimulai.":startError?.message?.includes("player_has_active_attempt")?"Ada pemain yang masih memiliki balapan aktif. Selesaikan atau keluar dahulu.":startError?.message?.includes("host_only")?"Hanya host yang dapat memulai balapan.":"Balapan room belum dapat dimulai."},409);
+  if(startError||!session)return reply({error:startError?.message?.includes("minimum_two_players")?"Minimal dua pemain diperlukan.":startError?.message?.includes("player_has_active_attempt")?"Ada pemain yang masih memiliki balapan aktif. Selesaikan atau keluar dahulu.":startError?.message?.includes("host_only")?"Hanya host yang dapat memulai balapan.":"Balapan room belum dapat dimulai."},409);
   const ownAttempt=(session.attempts||[]).find((entry:{playerId:string})=>entry.playerId===userData.user.id);
   if(!ownAttempt)return reply({error:"Attempt balapan belum tersedia. Muat ulang room."},500);
   await syncRoomRaceStatus(admin,roomId);
