@@ -1,16 +1,26 @@
-## Prioritas aktif — 24 Desember 2026
+# PRIORITAS AKTIF — 24 Desember 2026
 
-**Fokus: sambungkan alur belajar tanpa mengganggu Grisan Circuit. Paginasi profil/kelas sudah diperbaiki dan tervalidasi.**
+**Production sudah aktif. Pekerjaan pengembangan tetap berjalan tanpa menunggu E2E.** Pertahankan alur inti Login → Lounge/Room → countdown → lima soal/BOOST → finish → hasil dan leaderboard.
 
-- [x] Audit terpadu admin, Lounge, Hub Game, bank soal, hasil, dan leaderboard.
-- [x] Satu batch paginasi profil/kelas pada admin activity, daftar peserta/kelas, reset PIN massal, dan leaderboard; Mini Universe CI 51462469809 + Supabase Functions CI 51462469871 SUCCESS.
-- [ ] Endpoint integrasi CBT rekanan belum tersedia pada branch main; assignment belum dapat diaktifkan dengan aman.
-- [x] Audit statis kedua game HTML: hasil hanya dihitung/ditampilkan di browser, tanpa submit ke server atau Supabase.
-- [ ] Game HTML tetap standalone sampai tersedia kontrak sesi dan validasi server yang dapat memakai infrastruktur yang ada; jangan memberi poin dari payload browser.
-- [ ] E2E dua akun/perangkat, reconnect, visual HP/desktop, dan beban tetap menunggu perangkat; bukan alasan menghentikan audit statis.
-- [ ] Rilis Production hanya setelah gerbang rilis terkoordinasi. Tidak ada Preview deployment.
+1. **Konsistensi dan pemulihan operasional:** audit statis halaman admin, room console, leave/host transfer, Lounge, dan leaderboard. Perbaiki hanya temuan yang terbukti; jangan menambah polling atau layanan baru.
+2. **Bank soal CBT:** endpoint resmi `GET /api/integrations/grisan/questions` belum ditemukan pada branch main repo rekanan. Pertahankan generator soal server sebagai fallback. Setelah endpoint/kontrak snapshot tersedia, validasi payload dan aktifkan assignment untuk tipe soal yang didukung; kunci jawaban tetap privat di server.
+3. **Game HTML:** Dikejar Macan dan Charlie Sirkus 3D tetap bisa dimainkan standalone. Audit reuse RPC/Edge Function yang ada untuk sesi dan validasi server sebelum mengirim satu ringkasan hasil; jangan menerima skor browser.
+4. **Verifikasi lapangan:** E2E dua akun/perangkat, reconnect, visual HP/desktop, dan beban 20–100 pemain dilakukan saat perangkat/akun uji tersedia. Status ini menunggu, bukan blocker audit source, CI, dokumentasi, atau arsip.
+5. **Setiap batch:** audit arsip lebih dahulu, lakukan perubahan sekecil mungkin, jalankan CI terkait, perbarui Project Master/Roadmap/Known Issues/Testing, lalu pastikan Code Archive terbaru SUCCESS. Deploy Production hanya bila runtime berubah; perubahan dokumentasi saja tidak perlu deploy.
 
-Detail temuan dan urutan batch: [Audit Terpadu Admin, Lounge, Hub Game, dan Hasil](UNIVERSE_SUPPORT_FLOW_AUDIT_2026-12-24.md). Status Room/Race: [BATCH_REPAIR_STATUS_2026-12-24](BATCH_REPAIR_STATUS_2026-12-24.md). Status ledger: [POINT_LEDGER_AUDIT_2026-12-24](POINT_LEDGER_AUDIT_2026-12-24.md).
+## Status rilis Production
+
+- [x] Supabase Production: 30/30 migration ledger cocok dengan file source.
+- [x] Edge Functions Production: racing-lobby v7, racing-game v13, leaderboard v9, admin-player-management v10 ACTIVE; source cocok persis.
+- [x] Vercel Production: `dpl_7qq5i4gD6HWXR8QYhNvPBxa6JsXh` READY pada source aplikasi commit `8a8cde8a9042dcabde5e4951afdec2bdb0b79c0e`.
+- [x] HTTP/SSR route smoke test dan auth guard anonim diperiksa.
+- [x] Code Archive terbaru untuk HEAD dokumentasi: run `51480824164`, artifact `17723978517`.
+- [ ] E2E dua akun/perangkat dan pemeriksaan visual desktop/mobile.
+- [ ] Uji kapasitas bertahap 20–100 pemain.
+
+Detail: [Audit Rilis Production](PRODUCTION_RELEASE_GAP_AUDIT_2026-12-24.md), [Audit Terpadu](UNIVERSE_SUPPORT_FLOW_AUDIT_2026-12-24.md), dan [Batch Room/Race](BATCH_REPAIR_STATUS_2026-12-24.md).
+
+---
 
 # Roadmap Grisan Universe
 
