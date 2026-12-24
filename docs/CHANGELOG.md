@@ -467,3 +467,10 @@
 - Edge Function `admin-player-management` v14 mendapat aksi admin `game-list` dan `game-save`; statistik Season juga menghitung sesi game Universe.
 - Database Production sudah memiliki 2 game terdaftar; belum ada sesi atau poin game karena halaman HTML belum dihubungkan ke API. Hub/Lounge masih memakai katalog frontend statis; UI pengelolaan game belum dibuat.
 - Grisan Circuit, tabel attempt balapan, dan rumus poin balapan tidak diubah. Integrasi penuh menunggu bridge HTML, katalog dinamis pada UI, dan E2E.
+
+
+## 2026-12-24 — Katalog Hub Game dari registry server
+- Halaman Hub Game mengambil metadata permainan aktif melalui Edge Function `universe-games` dari tabel `universe_games`.
+- Menambahkan state loading, error, dan katalog kosong; tautan launch dibatasi ke path lokal.
+- Mini Universe CI #591 dan Database Migration CI #29 SUCCESS; Code Archive #573 SUCCESS (artifact `17730658372`).
+- Belum ada integrasi sesi dan poin HTML. Tidak ada deploy Production pada perubahan ini.
