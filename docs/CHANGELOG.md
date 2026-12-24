@@ -1,3 +1,11 @@
+## 24 Desember 2026 — arah game multiplayer tambahan
+
+- Audit katalog, room Lounge, private Realtime, dan integrasi hasil game menunjukkan fondasi room dan channel dapat dipakai ulang tanpa membuat backend room kedua.
+- Referensi cooperative maze/team puzzle mengarah pada game co-op bergiliran: Misi Pulau. Ini memberi pengalaman berbeda dari Grisan Circuit dan mengurangi kebutuhan stream gerakan.
+- Keputusan: gunakan room Lounge dan private Realtime Broadcast untuk event diskret; tanpa tabel, migration, Edge Function, vendor, polling, atau request per soal/gerakan. Satu RPC hasil per pemain hanya di akhir.
+- Implementasi belum dimulai; tidak ada perubahan runtime/database/deployment dalam batch keputusan ini.
+- Detail: [MULTIPLAYER_GAME_DIRECTION_2026-12-24](MULTIPLAYER_GAME_DIRECTION_2026-12-24.md).
+
 ## 24 Desember 2026 — sinkronisasi prinsip dan status dokumentasi
 
 - Menyatukan `PROJECT_MASTER.md`, `ROADMAP.md`, `KNOWN_ISSUES.md`, dan kontrak integrasi agar konsisten dengan jalur Fun First: gameplay browser, satu pencatatan akhir, ledger idempoten, dan skor trust-based.
