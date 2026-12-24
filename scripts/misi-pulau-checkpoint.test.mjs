@@ -52,6 +52,17 @@ test("rejects malformed positions, unknown artifacts, duplicate gates, and inval
   ]) assert.throws(() => restoreMissionCheckpoint(invalid, "player", createMissionState), /Checkpoint/);
 });
 
+test("rejects checkpoints on walls or inconsistent victory positions", () => {
+  const base = {
+    matchId: "123e4567-e89b-42d3-a456-426614174000",
+    position: { x: 1, y: 1 }, collectedArtifacts: [], openedGates: [], status: "playing",
+  };
+  assert.throws(() => restoreMissionCheckpoint(base, "player", createMissionState), /rintangan/);
+  assert.throws(() => restoreMissionCheckpoint({
+    ...base, position: { x: 2, y: 2 }, collectedArtifacts: ["bintang"], status: "won",
+  }, "player", createMissionState), /kemenangan/);
+});
+
 test("database checkpoint is one row per player and only writable through authenticated RPC", () => {
   assert.match(migration, /player_id uuid primary key/);
   assert.match(migration, /alter table public\.misi_pulau_progress enable row level security/);
