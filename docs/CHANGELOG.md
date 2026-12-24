@@ -1,3 +1,14 @@
+## Batch penyegaran Lounge, Panel Pengelola, dan Profil — 25 Desember 2026
+- PR #24 merged ke `main`; runtime commit `a725fa0dfa0a2f6b3422fd82e1488ed24b87b61c`.
+- Lounge/halaman awal kini memakai area lebih lebar (maksimum 1.480 px), dengan portal dan Hall of Fame berdampingan pada desktop; kartu room/portal mendapat depth ringan.
+- Panel Pengelola dan Rekap/Klasemen memakai workspace maksimum 1.600 px; menu menyesuaikan 4/2/1 kolom untuk desktop/tablet/HP.
+- Profil memakai lebar maksimum 1.440 px; editor avatar 3D dan riwayat poin berdampingan pada desktop, ditumpuk pada layar kecil. Preview 3D dibuat lebih lega.
+- Regression test `scripts/ui-layout.test.mjs` ditambahkan ke suite standar `test:games`.
+- PR CI #917 dan Main CI #918 SUCCESS, termasuk Content Pack, game/protocol/regression, validator, TypeScript, dan Production build.
+- Vercel Production READY: `dpl_8vdnXtZQDajpr452UsvN7hTLcTQy`, source commit cocok dengan main, alias `https://mini-universe.vercel.app` aktif. Smoke check `/login` HTTP 200 dan root menampilkan Lounge; bukan E2E visual/akun terautentikasi.
+- Code Archive #1382 SUCCESS: run `51678618023`, artifact `17806495870`, 596,988 bytes, SHA-256 `051125eba310947edc828174ab460e9edcc128f6c9aeffa50abab6a5ec5124d2`, source commit runtime; retensi sampai 24 Maret 2027.
+- Tidak ada perubahan schema/migration/RPC/RLS/Auth/dependency/Edge Function atau gameplay. Misi Pulau tetap beku. Visual browser desktop/HP dan E2E akun nyata tetap pending.
+
 ## Batch dashboard aktivitas admin — 24 Desember 2026
 - PR #23 merged ke main; commit `a0e49691fbe42db7534190e18261eed07b2a2803`.
 - PR CI #914 SUCCESS: Content Pack tests, seluruh game/protocol/regression tests (termasuk dashboard activity tests), validator, TypeScript, dan Production build.
