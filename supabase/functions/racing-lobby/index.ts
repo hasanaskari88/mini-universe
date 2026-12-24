@@ -1,6 +1,7 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { normalizeMessageText } from "../_shared/message-validation.js";
+import { isSelectableRoomGame } from "../../../lib/games/room-catalog.mjs";
 
 const cors = {
   "Access-Control-Allow-Origin": "*",
@@ -11,7 +12,7 @@ const reply = (body: Record<string, unknown>, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { ...cors, "Content-Type": "application/json" } });
 
 type RoomRow = {
-  id: string; room_code: string; host_player_id: string; grade: number;
+  id: string; room_code: string; host_player_id: string; grade: number; game_slug: string;
   max_players: number; status: string; created_at: string; expires_at: string;
   started_at: string | null;
 };
@@ -27,14 +28,14 @@ function roomView(room: RoomRow, members: MemberRow[], profiles: ProfileRow[], r
  const displayName = (a: RaceAttemptRow) => byId.get(a.player_id)?.display_name || "Pemain";
  const ranked = raceAttempts.filter(a=>a.status==="completed").sort((a,b)=>b.correct_count-a.correct_count||score(b)-score(a)||elapsed(a)-elapsed(b)||displayName(a).localeCompare(displayName(b),"id"));
  const rank = new Map(ranked.map((a,i)=>[a.player_id,i+1]));
- return {id:room.id,roomCode:room.room_code,hostPlayerId:room.host_player_id,grade:room.grade,maxPlayers:room.max_players,status:room.status,startedAt:room.started_at,createdAt:room.created_at,expiresAt:room.expires_at,
+ return {id:room.id,roomCode:room.room_code,hostPlayerId:room.host_player_id,grade:room.grade,gameSlug:room.game_slug,maxPlayers:room.max_players,status:room.status,startedAt:room.started_at,createdAt:room.created_at,expiresAt:room.expires_at,
  raceResults:raceAttempts.map(a=>({playerId:a.player_id,displayName:byId.get(a.player_id)?.display_name||"Pemain",gridPosition:a.grid_position,status:a.status,rank:rank.get(a.player_id)??null,correctCount:a.correct_count,boost:a.boost,elapsedMs:a.elapsed_ms??(a.completed_at?Math.max(0,Date.parse(a.completed_at)-Date.parse(a.created_at)):null)})).sort((a,b)=>(a.rank??99)-(b.rank??99)||(a.gridPosition??99)-(b.gridPosition??99)),
  players:members.map(m=>{const p=byId.get(m.player_id);return {playerId:m.player_id,displayName:p?.display_name||"Pemain",avatarKey:p?.avatar_key||"explorer-01",avatarConfig:p?.avatar_config||null,isReady:m.is_ready,isHost:m.player_id===room.host_player_id};})};
 }
 
 async function getRoom(admin: any, roomId: string) {
   const { data: room, error } = await admin.from("racing_rooms")
-    .select("id,room_code,host_player_id,grade,max_players,status,started_at,created_at,expires_at")
+    .select("id,room_code,host_player_id,grade,game_slug,max_players,status,started_at,created_at,expires_at")
     .eq("id", roomId).maybeSingle();
   if (error) throw new Error("room_read_failed");
   if (!room) return null;
@@ -57,7 +58,7 @@ async function getRoom(admin: any, roomId: string) {
 async function listRooms(admin: any) {
   const now = new Date().toISOString();
   const { data: rooms, error } = await admin.from("racing_rooms")
-    .select("id,room_code,host_player_id,grade,max_players,status,started_at,created_at,expires_at")
+    .select("id,room_code,host_player_id,grade,game_slug,max_players,status,started_at,created_at,expires_at")
     .eq("status", "waiting").gt("expires_at", now).order("created_at", { ascending: false }).limit(12);
   if (error) throw new Error("room_list_failed");
   if (!rooms?.length) return [];
@@ -149,11 +150,13 @@ Deno.serve(async (req: Request) => {
 
   if (action === "create") {
     const grade = Number(body.grade ?? 3);
+    const gameSlug = typeof body.gameSlug === "string" ? body.gameSlug : "";
     if (![3, 4, 5, 6].includes(grade)) return reply({ error: "Kelas room tidak valid." }, 400);
+    if (!isSelectableRoomGame(gameSlug)) return reply({ error: "Game room belum tersedia untuk dimainkan." }, 400);
 
     for (let attempt = 0; attempt < 5; attempt++) {
       const { data: roomId, error } = await admin.rpc("create_racing_room", {
-        p_room_code: makeRoomCode(), p_host_player_id: userId, p_grade: grade,
+        p_room_code: makeRoomCode(), p_host_player_id: userId, p_grade: grade, p_game_slug: gameSlug,
       });
       if (error) {
         if (error.message?.includes("already_in_room")) {
