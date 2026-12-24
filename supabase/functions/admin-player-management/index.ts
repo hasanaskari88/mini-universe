@@ -368,6 +368,9 @@ Deno.serve(async(req:Request)=>{
  }")+"%";playerQuery=playerQuery.or("username.ilike."+pattern+",display_name.ilike."+pattern);}
   const {data:players,error,count}=await playerQuery;
   if(error)return reply({error:"Daftar pemain gagal dimuat. Silakan muat ulang."},500);
+  const {count:unassignedCount,error:unassignedError}=await admin.from("game_profiles")
+   .select("id",{count:"exact",head:true}).eq("role","player").is("class_id",null);
+  if(unassignedError)return reply({error:"Ringkasan penempatan kelas belum dapat dimuat."},500);
   const playerIds=(players??[]).map(player=>player.id);
   const totals=new Map<string,number>();
   if(playerIds.length){
@@ -380,7 +383,7 @@ Deno.serve(async(req:Request)=>{
     if(!events||events.length<1000)break;
    }
   }
-  return reply({players:(players??[]).map(({id,...player})=>({...player,points_total:totals.get(id)??0})),total:count??0,page,pageSize});
+  return reply({players:(players??[]).map(({id,...player})=>({...player,points_total:totals.get(id)??0})),total:count??0,unassignedTotal:unassignedCount??0,page,pageSize});
  }
  if(body.action==="list-classes"){
   const {data,error}=await readAllPages((from,to)=>admin.from("game_classes").select("id,school_name,name,created_at").order("school_name").order("name").order("id").range(from,to));
