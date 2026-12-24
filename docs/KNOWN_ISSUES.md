@@ -1,3 +1,9 @@
+## Status rilis Misi Pulau full-screen — 24 Desember 2026
+- [x] Source PR #4 merged; CI #841 dan CI main lulus.
+- [x] Vercel Production READY `dpl_DG1LigUW5okcEDtAQM461MCbwNfo` dari commit `f80ed4ba9936550e29b82656943c75a5708e28ec`.
+- [x] Code Archive #1267 SUCCESS, artifact `17753108250`.
+- [ ] Visual WebGL desktop/HP dan E2E dua akun/perangkat belum diverifikasi nyata.
+
 ## Pemeriksaan setelah batch Misi Pulau full-screen — 24 Desember 2026
 - [x] UI Misi Pulau solo/room diubah menjadi dunia 3D full-viewport dengan kamera mengikuti avatar; panel samping dipindah menjadi HUD dan popup.
 - [x] Peta mini dibuka dari ikon; roster tim dan petunjuk juga memakai popup.
