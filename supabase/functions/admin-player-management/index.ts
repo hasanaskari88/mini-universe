@@ -87,6 +87,31 @@ Deno.serve(async(req:Request)=>{
   return reply({ok:true,status,message:"Room berhasil ditutup. Attempt aktif ditandai gagal; riwayat dan poin tetap tersimpan."});
  }
 
+ if(body.action==="season-list"){
+  const [{data:seasons,error:seasonError},{data:events,error:eventError},{data:attempts,error:attemptError}]=await Promise.all([
+   admin.from("universe_seasons").select("id,name,status,starts_at,ends_at,created_at").order("starts_at",{ascending:false}).limit(30),
+   readAllPages((from,to)=>admin.from("player_point_events").select("season_id,player_id,points_delta").order("created_at",{ascending:true}).order("id",{ascending:true}).range(from,to)),
+   readAllPages((from,to)=>admin.from("racing_attempts").select("season_id,player_id,status").order("created_at",{ascending:true}).order("id",{ascending:true}).range(from,to))
+  ]);
+  if(seasonError||eventError||attemptError)return reply({error:"Riwayat season belum dapat dimuat."},500);
+  const stats=new Map<string,{points:number;pointEvents:number;players:Set<string>;games:number;completedGames:number}>();
+  for(const season of seasons??[])stats.set(season.id,{points:0,pointEvents:0,players:new Set(),games:0,completedGames:0});
+  for(const event of events??[]){if(!event.season_id)continue;const s=stats.get(event.season_id);if(!s)continue;s.points+=Number(event.points_delta)||0;s.pointEvents++;s.players.add(event.player_id);}
+  for(const attempt of attempts??[]){if(!attempt.season_id)continue;const s=stats.get(attempt.season_id);if(!s)continue;s.games++;if(attempt.status==="completed")s.completedGames++;s.players.add(attempt.player_id);}
+  return reply({seasons:(seasons??[]).map(season=>({...season,points:stats.get(season.id)?.points??0,pointEvents:stats.get(season.id)?.pointEvents??0,players:stats.get(season.id)?.players.size??0,games:stats.get(season.id)?.games??0,completedGames:stats.get(season.id)?.completedGames??0}))});
+ }
+ if(body.action==="season-create"){
+  const name=typeof body.name==="string"?body.name.trim():"";
+  if(name.length<2||name.length>60)return reply({error:"Nama season harus 2–60 karakter."},400);
+  const {data:season,error}=await admin.rpc("admin_start_universe_season",{p_name:name});
+  if(error){
+   const message=error.message??"";
+   if(message.includes("season_name_already_used"))return reply({error:"Nama season sudah pernah digunakan. Pilih nama yang berbeda."},409);
+   if(message.includes("invalid_season_name"))return reply({error:"Nama season harus 2–60 karakter."},400);
+   return reply({error:"Season baru belum berhasil dimulai."},500);
+  }
+  return reply({ok:true,season,message:"Season baru aktif. Season sebelumnya tersimpan sebagai arsip."});
+ }
  if(body.action==="activity-summary"){
   const [profileResult,classResult]=await Promise.all([
    readAllPages((from,to)=>admin.from("game_profiles").select("id,username,display_name,class_id,created_at").eq("role","player").order("display_name").order("id").range(from,to)),
