@@ -8,7 +8,8 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "test:content-packs": "node --test scripts/validate-content-packs.test.mjs",
-    "validate:content-packs": "node scripts/validate-content-packs.mjs"
+    "validate:content-packs": "node scripts/validate-content-packs.mjs",
+    "test:messages": "node --test scripts/message-validation.test.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "0.12.7",
