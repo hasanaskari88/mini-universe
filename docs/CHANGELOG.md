@@ -351,3 +351,10 @@
 
 ## 2026-12-24
 - Fixed automatic initial data loading on the admin activity page.
+
+
+## 24 Desember 2026 — ganti akun dari Lounge
+- Menambahkan tombol GANTI AKUN pada header daftar room dan room aktif.
+- Leave room dicoba lebih dahulu; bila lobby sedang offline, sign-out tetap dapat dilakukan agar pemain bisa masuk ke akun lain.
+- Jika leave gagal, membership room mungkin tertinggal hingga expiry atau tindakan admin. Riwayat attempt dan ledger tetap dipertahankan.
+- Commit: 4a95921d24c6b2069f6a3f1dc5ad7ac3e23be5b3. CI dan Code Archive masih queued saat pembaruan ini ditulis; E2E pending.
