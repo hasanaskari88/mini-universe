@@ -676,3 +676,10 @@
 - Room start server dan tombol Lounge diselaraskan ke kapasitas 1–15 pemain.
 - Mini Universe CI #765 SUCCESS (45 tes game/protokol/regresi, 4 Content Pack tests, TypeScript, production build). Code Archive #1027 SUCCESS pada commit 4419df90eb3ea0c20df6cf71f4266c56dbbf1ccd.
 - Migration Production, deployment, dan E2E tetap belum dilakukan.
+
+
+### Verifikasi koreksi roster satu pemain — 24 Desember 2026
+- Snapshot Realtime kini menerima roster 1–15 pemain; regression test baru memastikan room satu pemain dapat memulihkan snapshot host.
+- Mini Universe CI #770 (run 51523016788) SUCCESS pada commit c2627d7efcdf97417e1c0318d68e234592cb4a76: 46/46 game/protocol/regression tests, 4/4 Content Pack tests, validasi paket, TypeScript, dan production build lulus.
+- Code Archive #1040 (run 51523016830) SUCCESS, artifact 17741869121, 482.371 byte, source SHA c2627d7efcdf97417e1c0318d68e234592cb4a76.
+- Ini verifikasi kode dan build, bukan E2E. Migration Production, deployment, dan pengujian dua perangkat masih pending.
