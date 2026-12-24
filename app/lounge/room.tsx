@@ -151,18 +151,11 @@ export default function LoungeRoom() {
     let channel: ReturnType<typeof supabase.channel> | null = null;
     setRoomChannelReady(false);
 
-    const connectRoomChannel = async () => {
-      const { data: { session }, error } = await supabase.auth.getSession();
-      if (!alive) return;
-      if (error || !session?.access_token) {
-        setRoomError("Sesi pemain belum siap. Muat ulang room untuk menyambungkan kembali.");
-        return;
-      }
-
-      // Set the player JWT before subscribe builds the private-channel join payload.
-      await supabase.realtime.setAuth(session.access_token);
+    const connectRoomChannel = () => {
       if (!alive) return;
 
+      // Supabase Auth keeps Realtime's JWT in sync. Do not pin a one-time
+      // session token here; that can race a token refresh and stale the channel.
       channel = supabase.channel("racing-room:" + room.id, { config: { private: true, broadcast: { self: false } } });
       channel.on("broadcast", { event: "room_changed" }, () => { if (alive) void refreshRoom(room.id); });
       channel.on("broadcast", { event: "chat_message" }, ({ payload }) => {
@@ -180,19 +173,22 @@ export default function LoungeRoom() {
       });
       channel.subscribe((status) => {
         if (!alive) return;
-        if (status === "SUBSCRIBED") setRoomChannelReady(true);
-        else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") {
+        if (status === "SUBSCRIBED") {
+          setRoomChannelReady(true);
+          setRoomError("");
+          // Realtime is an invalidation signal, not the source of truth.
+          // Fetch one authoritative snapshot after every successful (re)join.
+          void refreshRoom(room.id);
+        } else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") {
           setRoomChannelReady(false);
-          setRoomError("Koneksi room terputus. Coba muat ulang room.");
+          setRoomError("Koneksi pembaruan room terganggu. Sistem sedang menyambungkan kembali; tombol SIAP dan KELUAR tetap bisa digunakan.");
+        } else if (status === "CLOSED") {
+          setRoomChannelReady(false);
         }
       });
     };
 
-    void connectRoomChannel().catch((error) => {
-      if (!alive) return;
-      setRoomChannelReady(false);
-      setRoomError(error instanceof Error ? error.message : "Koneksi room belum tersedia. Coba muat ulang room.");
-    });
+    connectRoomChannel();
 
     return () => {
       alive = false;
@@ -341,14 +337,14 @@ export default function LoungeRoom() {
   return <main className="online-lounge">
     <header className="lounge-topbar">
       <Link href="/" className="lounge-brand">✦ GRISAN UNIVERSE</Link>
-      <div className="lounge-online"><i/> {room.players.length} PEMAIN DI ROOM</div>
+      <div className="lounge-online"><i/> {room.players.length} PEMAIN DI ROOM · {roomChannelReady ? "TERHUBUNG" : "MENYAMBUNG"}</div>
       <div className="lounge-top-actions"><span className="lounge-room-toggle">ROOM {room.roomCode} · {room.players.length}/{room.maxPlayers}</span><button type="button" className="lounge-back-rooms" disabled={roomBusy} onClick={() => void leaveRoom()}>← DAFTAR ROOM</button><button type="button" className="lounge-back-rooms" disabled={roomBusy} onClick={() => void switchAccount()}>GANTI AKUN</button><Link className="lounge-game-hub" href="/games">🎮 HUB GAME</Link>
       <Link className="lounge-profile" href="/profile" aria-label="Ubah avatar">{player ? <AvatarThumbnail config={player.avatar_config} avatarKey={player.avatar_key} name={player.display_name}/> : "👤"}</Link></div>
     </header>
     {announcement ? <div className="lounge-announcement" role="status"><span>📢</span><div><b>PENGUMUMAN ROOM</b><strong>{announcement}</strong></div></div> : null}
     <section className="lounge-room">
       <ThreeWorldScene players={room.players.filter((member) => member.playerId !== currentUserId).map((member) => ({ display_name: member.displayName, avatar_key: member.avatarKey, avatar_config: member.avatarConfig }))} localAvatarKey={player?.avatar_key || "explorer-01"} localAvatarConfig={player?.avatar_config} onEnter={() => { if (room.status !== "waiting") setRoomError(room.status === "finished" ? "Balapan room sudah selesai." : "Balapan sudah dimulai. Selesaikan balapanmu atau tunggu hasil room."); else if (myRoomPlayer?.isHost) void startRoomRace(); else setRoomError("Tunggu host memulai balapan setelah semua pemain siap."); }}/>
-      <div className="lounge-room-title"><span>{room.status === "finished" ? "RACE FINISHED" : room.status === "racing" ? (ownRaceFinished ? "YOUR RACE FINISHED" : "RACE IN PROGRESS") : room.status === "starting" ? "COUNTDOWN" : "WAITING LOUNGE"}</span><strong>{room.status === "finished" ? "Balapan selesai!" : room.status === "racing" && ownRaceFinished ? "Kamu sudah finish!" : room.status === "racing" ? "Balapan sedang berlangsung" : room.status === "starting" ? "Balapan segera dimulai" : "Tempat berkumpul sebelum balapan"}</strong><small>{room.status === "finished" ? "Lihat hasil dan peringkat balapan room." : room.status === "racing" && ownRaceFinished ? "Menunggu pemain lain menyelesaikan balapan. Hasil room akan lengkap setelah semua attempt selesai." : room.status === "racing" ? "Selesaikan lima soal untuk mencapai finish." : room.status === "starting" ? "Countdown bersama sedang berjalan." : `${readyCount}/${room.players.length} pemain siap · Minimal 2 pemain. Semua pemain tekan SIAP, lalu host mulai. Posisi start diacak oleh server.`}</small></div>
+      <div className="lounge-room-title"><span>{room.status === "finished" ? "RACE FINISHED" : room.status === "racing" ? (ownRaceFinished ? "YOUR RACE FINISHED" : "RACE IN PROGRESS") : room.status === "starting" ? "COUNTDOWN" : "WAITING LOUNGE"}</span><strong>{room.status === "finished" ? "Balapan selesai!" : room.status === "racing" && ownRaceFinished ? "Kamu sudah finish!" : room.status === "racing" ? "Balapan sedang berlangsung" : room.status === "starting" ? "Balapan segera dimulai" : "Tempat berkumpul sebelum balapan"}</strong><small>{room.status === "finished" ? "Lihat hasil dan peringkat balapan room." : room.status === "racing" && ownRaceFinished ? "Menunggu pemain lain menyelesaikan balapan. Hasil room akan lengkap setelah semua attempt selesai." : room.status === "racing" ? "Selesaikan lima soal untuk mencapai finish." : room.status === "starting" ? "Countdown bersama sedang berjalan." : `${readyCount}/${room.players.length} pemain siap · Minimal 2 pemain. Host dapat mulai kapan saja; tombol SIAP hanya penanda. Posisi start diacak oleh server.`}</small></div>
       {room.status === "finished" || ownRaceFinished ? <section className="lounge-room-results" aria-label="Hasil balapan room">
         <header><strong>🏆 {room.status === "finished" ? "HASIL BALAPAN" : "HASIL SEMENTARA"}</strong><span>{room.raceResults.filter(result => result.status === "completed").length}/{room.raceResults.length} FINISH</span></header>
         <ol>{room.raceResults.map(result => <li key={result.playerId}>
@@ -389,7 +385,7 @@ export default function LoungeRoom() {
         <span className="lounge-hint">GERAKKAN AVATAR · DEKATI PORTAL BIRU · TEKAN E</span>
         <div className="lounge-room-bottom-actions">
           {room.status === "waiting" ? <button className="lounge-ready-button" disabled={roomBusy} onClick={() => void toggleReady()}>{myRoomPlayer?.isReady ? "BATAL SIAP" : "SAYA SIAP"}</button> : null}
-          {myRoomPlayer?.isHost && room.status === "waiting" ? <button className="lounge-enter" disabled={roomBusy || room.players.length < 2 || readyCount !== room.players.length} onClick={() => void startRoomRace()}>MULAI BALAPAN BERSAMA →</button> : null}
+          {myRoomPlayer?.isHost && room.status === "waiting" ? <button className="lounge-enter" disabled={roomBusy || room.players.length < 2} onClick={() => void startRoomRace()}>MULAI BALAPAN BERSAMA →</button> : null}
           <button className="lounge-leave-button" disabled={roomBusy} onClick={() => void leaveRoom()}>KELUAR & GANTI ROOM</button>
         </div>
       </div>
