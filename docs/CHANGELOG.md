@@ -595,3 +595,9 @@
 - Code Archive #704 (run 51508645288) **SUCCESS**, tetapi berjalan pada commit sebelum pembaruan arsip dokumentasi ini; artifact tersebut tidak dinyatakan sebagai arsip final.
 - Pembaruan dokumentasi terakhir setelah CI telah masuk ke `main`. Arsip final harus cocok dengan HEAD setelah commit catatan ini; statusnya pending sampai workflow Code Archive selesai dan checkout SHA diverifikasi.
 - Tidak ada deployment, perubahan schema, atau pengujian E2E nyata dalam batch ini.
+
+### Sinkronisasi otomatis Code Archive — 24 Desember 2026
+- Workflow Code Archive diperkuat agar membuat arsip untuk push ke `main`, pemanggilan manual, dan setiap keberhasilan Mini Universe CI atau Supabase Functions CI.
+- Pada pemicu `workflow_run`, checkout dan nama artifact memakai SHA commit workflow yang lulus, sehingga isi arsip dapat dicocokkan dengan revision yang diuji.
+- Arsip #704 tetap tercatat sebagai arsip source commit `0c16e197404e11b19ba0774ec50f99bf1a025828`, bukan sebagai arsip dokumentasi/workflow terbaru.
+- Arsip yang mencakup perubahan workflow dan catatan ini masih menunggu workflow berikutnya; jangan menyebut #704 sebagai arsip final HEAD terbaru.
