@@ -390,5 +390,12 @@
 - Apply four outstanding Supabase migrations: unified room gameplay, admin room force-close/audit, optional ready marker, and room Presence INSERT policy.
 - Align migration source filenames to the actual Supabase Production ledger versions.
 - Deploy and verify racing-lobby v7, racing-game v13, leaderboard v9, and admin-player-management v10.
-- Deploy Vercel Production from main commit 04717fefa5d1d2b4662cb342c0f8e5968f3802f5; state READY and core routes HTTP 200.
+- Deploy Vercel Production from main commit 8a8cde8a9042dcabde5e4951afdec2bdb0b79c0e; state READY and core routes HTTP 200.
 - E2E two-account and responsive visual checks remain follow-up verification.
+
+
+### Pembaruan final sinkronisasi rilis — 24 Desember 2026
+- HEAD main untuk rilis: 8a8cde8a9042dcabde5e4951afdec2bdb0b79c0e.
+- Vercel Production deployment dpl_7qq5i4gD6HWXR8QYhNvPBxa6JsXh berstatus READY dan menggunakan alias grisan-universe-heins14-6684.vercel.app.
+- Code Archive run 51480406250 SUCCESS, artifact 17723879395 (371,277 byte), berlaku sampai 24 Maret 2027.
+- Database Migration CI 51480235129 SUCCESS; Mini Universe CI 51480235141 SUCCESS.
