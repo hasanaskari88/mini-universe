@@ -93,3 +93,11 @@ test("saves sparsely every fifth action and immediately at artifact, gate, or wi
   assert.equal(shouldSaveMissionCheckpoint(previous, { ...one, status: "won" }), true);
   assert.equal(shouldSaveMissionCheckpoint(null, previous), true);
 });
+
+
+test("solo and multiplayer clients bind Supabase RPC to its client instance", () => {
+  const soloClient = readFileSync(fileURLToPath(new URL("../app/games/misi-pulau/solo-client.tsx", import.meta.url)), "utf8");
+  const roomClient = readFileSync(fileURLToPath(new URL("../app/games/misi-pulau/client.tsx", import.meta.url)), "utf8");
+  assert.match(soloClient, /\\)\\.rpc\\.bind\\(supabase\\)/);
+  assert.match(roomClient, /\\)\\.rpc\\.bind\\(supabase\\)/);
+});
