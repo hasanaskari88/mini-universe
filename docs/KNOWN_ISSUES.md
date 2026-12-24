@@ -281,3 +281,10 @@ Tanggal pembaruan: 24 Desember 2026.
 - Mini Universe CI #779 (run `51525720968`) SUCCESS pada commit `2ea401daf7a469816eedb3adb39e373bc8c4310c`: 47/47 game/protocol/checkpoint tests, 4/4 Content Pack tests, validasi paket, TypeScript, dan production build lulus.
 - Code Archive #1084 (run `51525720788`) SUCCESS, artifact `17742263978`, 490.192 byte, source SHA `2ea401daf7a469816eedb3adb39e373bc8c4310c`. Archive #1085 berasal dari workflow_run CI sebelumnya; gunakan #1084 sebagai arsip push untuk source commit ini.
 - Dengan demikian, kode terbaru dan seluruh migration telah lulus pemeriksaan otomatis di lingkungan lokal disposable. Ini bukan penerapan Production atau E2E dua perangkat.
+
+### Catatan audit terbaru — 24 Desember 2026
+- Diperbaiki celah kontrol room selesai: helper `canPlayMissionRoom` mensyaratkan room `starting`, channel tersambung, host online, dan giliran sah.
+- Migration checkpoint sebelumnya memiliki fragmen SQL yatim setelah grant. Source sudah dibersihkan dan test mengunci jumlah definisi fungsi/assignment.
+- Mini Universe CI run `51528990282` SUCCESS dan Code Archive run `51528990271` SUCCESS pada source `0e1fda3957bf6bc99b55e7cf1073981edc318673`.
+- Database Migration CI run `51528990320` masih pada startup stack disposable. Ini status pending, bukan lulus.
+- Tidak ada Production migration/deployment. Risiko tersisa: validasi migration terbaru setelah stack startup, private Realtime E2E, dan dua perangkat.

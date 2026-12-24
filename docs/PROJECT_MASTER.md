@@ -1286,3 +1286,9 @@ Lounge browser memakai warna ceria, header identitas ringkas, dropdown Jelajahi 
 - Mini Universe CI #779 (run `51525720968`) SUCCESS pada commit `2ea401daf7a469816eedb3adb39e373bc8c4310c`: 47/47 game/protocol/checkpoint tests, 4/4 Content Pack tests, validasi paket, TypeScript, dan production build lulus.
 - Code Archive #1084 (run `51525720788`) SUCCESS, artifact `17742263978`, 490.192 byte, source SHA `2ea401daf7a469816eedb3adb39e373bc8c4310c`. Archive #1085 berasal dari workflow_run CI sebelumnya; gunakan #1084 sebagai arsip push untuk source commit ini.
 - Dengan demikian, kode terbaru dan seluruh migration telah lulus pemeriksaan otomatis di lingkungan lokal disposable. Ini bukan penerapan Production atau E2E dua perangkat.
+
+### Status batch terbaru — 24 Desember 2026
+- Batch A room lifecycle: source guard dan regression test selesai; Mini Universe CI run `51528990282` SUCCESS.
+- Batch B checkpoint SQL: fragmen yatim dibuang, validasi UUID diperketat, dan regression test ditambah. Clean reset migration versi terbaru masih menunggu Database Migration CI run `51528990320` yang masih start disposable Supabase stack.
+- Code Archive run `51528990271`, artifact `17745051540`, 495.732 byte, cocok dengan source `0e1fda3957bf6bc99b55e7cf1073981edc318673`.
+- Tidak ada Production migration atau deployment; E2E dua perangkat dan private Broadcast tetap pending.

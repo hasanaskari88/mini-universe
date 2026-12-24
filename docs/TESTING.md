@@ -580,3 +580,11 @@ Catatan: validasi source/CI bukan bukti E2E. Tidak ada deployment Production/Pre
 - Mini Universe CI #779 (run `51525720968`) SUCCESS pada commit `2ea401daf7a469816eedb3adb39e373bc8c4310c`: 47/47 game/protocol/checkpoint tests, 4/4 Content Pack tests, validasi paket, TypeScript, dan production build lulus.
 - Code Archive #1084 (run `51525720788`) SUCCESS, artifact `17742263978`, 490.192 byte, source SHA `2ea401daf7a469816eedb3adb39e373bc8c4310c`. Archive #1085 berasal dari workflow_run CI sebelumnya; gunakan #1084 sebagai arsip push untuk source commit ini.
 - Dengan demikian, kode terbaru dan seluruh migration telah lulus pemeriksaan otomatis di lingkungan lokal disposable. Ini bukan penerapan Production atau E2E dua perangkat.
+
+### Pemeriksaan kode room lifecycle dan migration checkpoint — 24 Desember 2026
+- Mini Universe CI run `51528990282` SUCCESS pada source `0e1fda3957bf6bc99b55e7cf1073981edc318673`: game/protocol/security/checkpoint tests, Content Pack tests, validator, TypeScript, dan production build lulus.
+- Regression baru mengunci aksi setelah room selesai dan memastikan offline host/channel menghentikan aksi, tanpa menghapus fitur host assist untuk giliran pemain offline.
+- Migration checkpoint dibersihkan dari SQL fragment yatim. Test tambahan memastikan satu definisi fungsi dan satu assignment match UUID.
+- Code Archive run `51528990271` SUCCESS, artifact `17745051540`, 495.732 byte, SHA source sama dengan commit.
+- Database Migration CI run `51528990320` belum menyelesaikan start disposable Supabase stack. Jangan menganggap clean reset versi SQL terbaru sudah lulus sampai workflow melewati langkah apply migrations.
+- E2E dua perangkat, private Realtime runtime, dan Production migration/deploy tetap pending.

@@ -714,3 +714,11 @@
 - Mini Universe CI #779 (run `51525720968`) SUCCESS pada commit `2ea401daf7a469816eedb3adb39e373bc8c4310c`: 47/47 game/protocol/checkpoint tests, 4/4 Content Pack tests, validasi paket, TypeScript, dan production build lulus.
 - Code Archive #1084 (run `51525720788`) SUCCESS, artifact `17742263978`, 490.192 byte, source SHA `2ea401daf7a469816eedb3adb39e373bc8c4310c`. Archive #1085 berasal dari workflow_run CI sebelumnya; gunakan #1084 sebagai arsip push untuk source commit ini.
 - Dengan demikian, kode terbaru dan seluruh migration telah lulus pemeriksaan otomatis di lingkungan lokal disposable. Ini bukan penerapan Production atau E2E dua perangkat.
+
+### Penguncian room selesai + audit SQL checkpoint — 24 Desember 2026
+- Memperbaiki celah UI: aksi Misi Pulau room sekarang hanya aktif saat room berstatus `starting`, host online, channel tersambung, dan giliran pemain/host-assist valid.
+- Menambah regression test untuk status selesai/menunggu, host/koneksi offline, giliran pemain, dan host assist.
+- Audit migration menemukan fragmen SQL yatim setelah grant. Fragmen dibuang dan regression test kini memastikan hanya satu fungsi dan satu assignment UUID yang ada.
+- Validasi UUID checkpoint diperketat dengan panjang 36 karakter plus pola UUID. Tidak mengubah alur permainan maupun frekuensi penyimpanan.
+- Mini Universe CI run `51528990282` SUCCESS; Code Archive run `51528990271`, artifact `17745051540`, 495.732 byte; source `0e1fda3957bf6bc99b55e7cf1073981edc318673`.
+- Database Migration CI run `51528990320` masih di tahap start disposable Supabase; clean reset migration terbaru masih pending. Tidak ada perubahan Production.

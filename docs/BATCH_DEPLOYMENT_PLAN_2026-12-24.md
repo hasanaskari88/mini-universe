@@ -113,3 +113,19 @@ Tautan bukti:
 2. Periksa kebijakan RLS private Broadcast secara statis dan melalui migration tests; jangan menganggap policy send/receive sudah benar hanya karena channel dapat dibuat oleh service role.
 3. Setelah perubahan tersebut lulus CI, buat arsip baru dan verifikasi SHA terhadap main.
 4. Siapkan batch deployment DB → Edge Functions → Vercel yang sempit; jangan menggabungkan perubahan lain yang tidak terkait.
+
+## Pembaruan batch room lifecycle + checkpoint SQL — 24 Desember 2026
+
+Source saat audit: `0e1fda3957bf6bc99b55e7cf1073981edc318673`.
+
+- Room Misi Pulau kini mengunci aksi pemain ketika status room bukan `starting`; koneksi dan status host tetap menjadi syarat, giliran offline masih dapat dibantu host.
+- Aturan aksi dipindahkan ke helper murni yang diuji dan memiliki deklarasi TypeScript.
+- Regression tests memeriksa room `finished`, room `waiting`, koneksi/host offline, giliran pemain, dan host assist.
+- Audit menemukan fragmen SQL yatim setelah grant pada migration checkpoint. Fragmen dibuang; migration sekarang hanya satu fungsi utuh, satu assignment `match_value`, dan berakhir tepat pada grant authenticated.
+- UUID checkpoint diperiksa panjang 36 karakter serta pola UUID; payload tetap maksimal 512 byte dan hanya lima field yang diizinkan.
+- Mini Universe CI #? — run `51528990282`: SUCCESS pada source `0e1fda3957bf6bc99b55e7cf1073981edc318673`; Content Pack, game/protocol/security/checkpoint tests, validator, TypeScript, dan production build lulus.
+- Code Archive run `51528990271`: SUCCESS, artifact `17745051540`, 495.732 byte, source SHA sama dengan commit di atas.
+- Database Migration CI run `51528990320` masih berada pada langkah start disposable Supabase stack pada pemeriksaan terakhir; clean reset untuk versi migration yang sudah dibersihkan ini belum boleh diklaim lulus.
+- Tidak ada migration Production, Edge deployment, atau Vercel deployment.
+
+Gerbang deployment: Batch A code gate lulus; Batch B menunggu clean reset migration versi terbaru. Private Realtime dan dua akun/perangkat tetap memerlukan E2E sebelum aktivasi room Misi Pulau di Production.
