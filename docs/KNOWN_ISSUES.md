@@ -1,3 +1,13 @@
+
+## Profil Pemain dan Avatar — audit source 24 Desember 2026
+- [x] Source `main` diperiksa: halaman profil, server action, Avatar Studio, builder 3D bersama, thumbnail SVG, dan helper login.
+- [x] Alur simpan profil tetap memvalidasi nama dan setiap opsi avatar dengan allowlist server; perubahan hanya disimpan saat tombol Simpan digunakan.
+- [x] Preview editor dan avatar Lounge memakai builder model yang sama; thumbnail memakai SVG lokal.
+- [ ] Uji browser simpan/muat ulang profil dan kesesuaian preview, thumbnail, serta avatar Lounge.
+- [ ] Uji fallback WebGL dan tampilan desktop/HP.
+- [ ] Uji dua akun pada room yang sama untuk memastikan identitas avatar masing-masing tetap benar.
+- Tidak ada perubahan runtime/backend/database pada audit ini; Misi Pulau tetap dibekukan sementara.
+
 ## Perbaikan source terbaru — Lounge Hall of Fame — 24 Desember 2026
 - [x] PR #15 merged ke `main` (`d37aa6c6a9e63014c1f43885c3cad3fef2edd650`): literal `\\n` di antara tombol tab dihapus; struktur JSX sudah normal.
 - Code Archive #1337 SUCCESS: run `51581661311`, artifact `17766586138`, 575,585 bytes, SHA-256 `a14efac5fbd83966ed8a1cf0d4ae596886cf2800ec84cd4de029a1121bb5b5ea`; source docs commit `c3014d404732a74912ad02b048f150e9f1b8c873`; retensi sampai 24 Maret 2027.
