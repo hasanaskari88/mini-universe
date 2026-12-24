@@ -478,3 +478,11 @@ Catatan: validasi source/CI bukan bukti E2E. Tidak ada deployment Production/Pre
 - Mini Universe CI #650: SUCCESS pada commit `74ef07863c38aace5c3384e5c7b3e3777c1c05ee`; 17 tes gabungan game/chat, Content Pack tests, validasi ContentPack, TypeScript, dan production build lulus.
 - Tes awal menemukan satu mismatch kontrak kunci jawaban; tes diperbaiki agar jawaban benar dicari melalui checker, bukan dibaca dari prompt/state.
 - Code Archive #743 berhasil dan SHA arsip cocok dengan `main` pada saat pemeriksaan. Perubahan dokumentasi setelah pemeriksaan memerlukan arsip ulang.
+
+
+## Misi Pulau room protocol — 24 Desember 2026
+- [x] Event aksi terikat pada room dan divalidasi oleh kontrak event core.
+- [x] Penolakan pesan malformed, oversized, room/match salah, aktor bukan giliran, dan sequence tidak valid.
+- [x] Snapshot host memeriksa room, host, match, urutan roster, sequence monotonik, ukuran payload, posisi/peta, artefak, gerbang, tantangan, dan status.
+- [ ] Adapter WebSocket dua akun, isolasi room, reconnect, host disconnect, dan hasil idempoten masih belum diuji.
+- Catatan: tes protokol hanya menguji data lokal dan tidak membuktikan identitas pengirim Broadcast atau izin RLS.
