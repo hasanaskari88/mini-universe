@@ -4,6 +4,7 @@
 - Referensi cooperative maze/team puzzle mengarah pada game co-op bergiliran: Misi Pulau. Ini memberi pengalaman berbeda dari Grisan Circuit dan mengurangi kebutuhan stream gerakan.
 - Keputusan: gunakan room Lounge dan private Realtime Broadcast untuk event diskret; tanpa tabel, migration, Edge Function, vendor, polling, atau request per soal/gerakan. Satu RPC hasil per pemain hanya di akhir.
 - Implementasi belum dimulai; tidak ada perubahan runtime/database/deployment dalam batch keputusan ini.
+- Code Archive terbaru yang dapat diverifikasi masih run `51500915606` untuk commit `b976f00550438d85bf3d555245485c3bf21c33a4`; belum mencakup dokumen multiplayer baru. Run otomatis untuk commit dokumentasi terbaru belum muncul pada pemeriksaan ini, jadi arsip terbaru dinyatakan pending dan tidak diklaim selesai.
 - Detail: [MULTIPLAYER_GAME_DIRECTION_2026-12-24](MULTIPLAYER_GAME_DIRECTION_2026-12-24.md).
 
 ## 24 Desember 2026 — sinkronisasi prinsip dan status dokumentasi
