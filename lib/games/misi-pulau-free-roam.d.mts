@@ -7,3 +7,5 @@ export function finishMissionRun(run:MissionRun,elapsedMs:number):{ok:true;run:M
 export function getMissionWorldLayout(matchId:string):{radius:number;start:{x:number;z:number};exit:{x:number;z:number};trees:{x:number;z:number}[];questions:{id:string;index:number;x:number;z:number}[]};
 export function calculateMissionScore(elapsedMs:number,wrongAnswers?:number):number;
 export function getMissionCheckpointTrigger(run: MissionRun, position: {x:number;z:number}, triggeredQuestionId: string | null, radius?: number): {questionId:string|null;resetTriggered:boolean};
+
+export function getMissionExitBearing(position:{x:number;z:number},cameraYaw?:number):number;
