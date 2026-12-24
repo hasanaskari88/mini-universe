@@ -125,3 +125,11 @@ Integrasi dilakukan pada kontrak JSON/event yang terdokumentasi, bukan dengan me
 - Tidak mengklaim redundansi/ketahanan penuh tanpa backup, pemulihan, dan pengujian nyata.
 
 Detail baseline game dan katalog: [Baseline Platform Game](GAME_PLATFORM_BASELINE_2026-12-24.md). Inventaris permainan: [Inventaris Game Fun First](GAME_INVENTORY_FUN_FIRST_2026-12-24.md).
+
+
+## Komunikasi realtime — 24 Desember 2026
+- Chat room memakai topik privat `racing-room:<roomId>`; hanya anggota room dapat menerima pesan. UI dropdown chat yang sudah ada dipertahankan untuk koordinasi.
+- Policy `realtime.messages` kini mengizinkan anggota room mengirim Broadcast hanya pada topik room miliknya sendiri. Pesan tidak dipersist.
+- Broadcast lintas halaman memakai topik privat tetap `universe:announcements`; semua pengguna terautentikasi boleh menerima, tetapi pengiriman hanya melalui Edge Function server yang memverifikasi `game_profiles.role = admin`.
+- Listener dipasang di root layout agar aktif pada seluruh route saat sesi login tersedia. Pesan baru membuka panel pengumuman; tidak ada riwayat/persistensi pesan.
+- Pengiriman global dibatasi 160 karakter, tanpa tautan, dengan pembatasan frekuensi sederhana di memori Edge Function. Tidak ada tabel, polling, atau request database per pesan selain pemeriksaan role saat mengirim.
