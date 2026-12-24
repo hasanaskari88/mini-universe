@@ -13,7 +13,7 @@ Status rinci dan satu sumber kebenaran: [BATCH_REPAIR_STATUS_2026-12-24.md](BATC
 
 ## Verifikasi browser yang menunggu perangkat
 
-- [ ] Dua akun: create/join → semua SIAP → host mulai → countdown bersama.
+- [ ] Dua akun: create/join → SIAP opsional → host mulai dengan minimal dua pemain → countdown bersama.
 - [ ] Lima soal → BOOST → finish → hasil room, poin, leaderboard dan riwayat.
 - [ ] Pemain yang selesai lebih awal tetap dapat menunggu hasil pemain lain di Lounge.
 - [ ] Reload saat race aktif dapat melanjutkan attempt aktif.
