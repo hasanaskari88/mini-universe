@@ -1149,3 +1149,29 @@ html:has(.buto-playing),body:has(.buto-playing){height:100%;overflow:hidden}
 .admin-season-stats b{color:#315a7b;font-size:13px}
 .lounge-season-label{display:block;margin-top:4px;color:#ed9a42!important;font-size:10px!important;font-weight:900}
 @media(max-width:560px){.admin-season-create{grid-template-columns:1fr}.admin-season-create label{grid-column:auto}.admin-season-create button{width:100%}.admin-season-stats{gap:7px 12px}}
+
+
+/* Cross-page Universe announcements and compact admin sender. */
+.universe-broadcast-widget { position:fixed; z-index:120; right:18px; bottom:18px; }
+.universe-broadcast-trigger { position:relative; display:grid; width:54px; height:54px; place-items:center; border:3px solid #fff; border-radius:50%; color:#73541b; background:linear-gradient(145deg,#ffe58b,#ffbd68); box-shadow:0 5px 0 #e9a74f,0 10px 24px #4b5b812b; font-size:1.35rem; cursor:pointer; }
+.universe-broadcast-trigger:hover { transform:translateY(-2px); }
+.universe-broadcast-count { position:absolute; top:-5px; right:-5px; display:grid; min-width:21px; height:21px; place-items:center; padding:0 5px; border:2px solid #fff; border-radius:999px; color:#fff; background:#f06b82; font-size:.66rem; font-weight:1000; }
+.universe-broadcast-panel { position:absolute; right:0; bottom:68px; width:min(340px,calc(100vw - 30px)); overflow:hidden; border:2px solid #fff; border-radius:20px; background:#fff; box-shadow:0 14px 42px #29385a2b; }
+.universe-broadcast-panel header { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:13px 15px; color:#fff; background:linear-gradient(100deg,#598df1,#927be8); font-size:.78rem; letter-spacing:.03em; }
+.universe-broadcast-panel header button { width:28px; height:28px; border:0; border-radius:50%; color:#fff; background:#ffffff30; font-size:1.2rem; cursor:pointer; }
+.universe-broadcast-panel article { padding:15px; color:#34415f; }
+.universe-broadcast-panel article b { font-size:.85rem; }
+.universe-broadcast-panel article p { margin:7px 0 9px; line-height:1.55; overflow-wrap:anywhere; }
+.universe-broadcast-panel article small,.universe-broadcast-panel footer { color:#8b96ac; font-size:.7rem; }
+.universe-broadcast-empty { margin:0; padding:18px 15px; color:#7b879e; font-size:.83rem; line-height:1.6; }
+.universe-broadcast-panel footer { padding:10px 15px; border-top:1px solid #edf0f8; background:#fafbff; }
+.admin-broadcast-card { margin:18px 0; padding:18px; border:2px solid #e6eaff; border-radius:20px; background:linear-gradient(135deg,#f4f7ff,#fff9e9); }
+.admin-broadcast-card h2 { margin:0 0 7px; color:#34466f; font-size:1.05rem; }
+.admin-broadcast-card>p { margin:0 0 13px; color:#71809c; font-size:.82rem; line-height:1.55; }
+.admin-broadcast-card form textarea { display:block; width:100%; resize:vertical; padding:12px; border:1px solid #dfe6f6; border-radius:12px; color:#34415f; background:#fff; font:inherit; font-size:.9rem; }
+.admin-broadcast-card form>div { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:10px; }
+.admin-broadcast-card form small,.admin-broadcast-status { color:#7b879e; font-size:.75rem; }
+.admin-broadcast-card form button { padding:10px 14px; border:0; border-radius:12px; color:#fff; background:#648df0; font:inherit; font-size:.75rem; font-weight:1000; cursor:pointer; }
+.admin-broadcast-card form button:disabled { opacity:.55; cursor:not-allowed; }
+.admin-broadcast-status { margin:10px 0 0!important; }
+@media (max-width:600px) { .universe-broadcast-widget { right:12px; bottom:12px; }.universe-broadcast-trigger { width:49px; height:49px; } }
