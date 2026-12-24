@@ -180,7 +180,7 @@ test("exit guide appears only after every question and points camera toward the 
  assert.ok(bearing<0);assert.ok(Math.abs(bearing-Math.atan2(-5,27))<1e-9);
  assert.equal(getMissionExitBearing({x:0,z:27},0),0);
  assert.throws(()=>getMissionExitBearing({x:NaN,z:0},0),/posisi arah gerbang/);
- assert.match(view,/allQuestionsComplete&&run\.status===\\"playing\\"/);
+ assert.match(view,/allQuestionsComplete&&run\.status==="playing"/);
  assert.match(view,/TUNJUKKAN ARAH GERBANG/);
  assert.match(world,/getMissionExitBearing\(local\.position,cameraFollow\.yaw\)/);
  assert.match(world,/guideExitRef\.current!==lastGuideExitRequest/);
