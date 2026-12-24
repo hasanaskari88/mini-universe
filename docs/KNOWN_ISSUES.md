@@ -146,3 +146,11 @@ Tanggal pembaruan: 24 Desember 2026.
 - Vercel Production deployment dpl_7qq5i4gD6HWXR8QYhNvPBxa6JsXh berstatus READY dan menggunakan alias grisan-universe-heins14-6684.vercel.app.
 - Code Archive run 51480406250 SUCCESS, artifact 17723879395 (371,277 byte), berlaku sampai 24 Maret 2027.
 - Database Migration CI 51480235129 SUCCESS; Mini Universe CI 51480235141 SUCCESS.
+
+
+## Hub Game belum terhubung ke ledger — 24 Desember 2026
+- Dua game HTML Hub masih menyimpan evaluasi/skor di browser dan belum memiliki sesi game server yang memvalidasi jawaban.
+- Pemeriksaan Production read-only: 0 paket soal aktif, 0 soal aktif, 0 assignment universe_game_question_assignments; 2 event ledger yang ada semuanya grisan_racing.
+- Skor browser tidak boleh langsung dimasukkan ke player_point_events; itu dapat dimanipulasi dan membuat klasemen tidak adil.
+- Penyelesaian: sinkronkan paket soal dari CBT → tetapkan assignment game → sesi/validasi server → satu ringkasan hasil ke ledger → Hall of Fame. Sampai itu selesai, jangan tampilkan game Hub seolah-olah sudah memberi poin resmi.
+- Pagination katalog Lounge saat ini hanya membatasi render dari konstanta lokal, bukan query Supabase.
