@@ -23,7 +23,15 @@ test("world is expanded and displays question stations, an exit, and room roster
  assert.doesNotMatch(room,/turn_action|state_sync|turnIndex|pendingActionRef/);
 });
 
-test("movement stays local and UI snapshots are coarse to protect Realtime quotas",()=>{\n assert.match(world,/t\\*1000-lastLocalSync>1000/);assert.doesNotMatch(room,/channel\\.send\\(\\{type:"broadcast",event:"player_move"/);assert.match(room,/channel\\.send\\(\\{type:"broadcast",event:"player_finished"/);\n});\n\ntest("solo checkpoints are saved every five correct answers, not on movement or every question",()=>{\n assert.match(solo,/completedQuestionIds\\.length%5===0/);assert.doesNotMatch(solo,/completedQuestionIds\\.length%3===0/);\n});\n\ntest("solo and room use the same shared free-roam HUD with twenty-question progress and timer",()=>{
+test("movement stays local and UI snapshots are coarse to protect Realtime quotas",()=>{
+ assert.match(world,/t\*1000-lastLocalSync>1000/);assert.doesNotMatch(room,/channel\.send\(\{type:"broadcast",event:"player_move"/);assert.match(room,/channel\.send\(\{type:"broadcast",event:"player_finished"/);
+});
+
+test("solo checkpoints are saved every five correct answers, not on movement or every question",()=>{
+ assert.match(solo,/completedQuestionIds\.length%5===0/);assert.doesNotMatch(solo,/completedQuestionIds\.length%3===0/);
+});
+
+test("solo and room use the same shared free-roam HUD with twenty-question progress and timer",()=>{
  assert.match(solo,/MisiPulauGameView/);assert.match(room,/MisiPulauGameView/);
  assert.match(view,/run\.questions\.length/);assert.match(view,/run\.startedAt/);assert.match(view,/misi-pulau-minimap-large/);
  assert.match(view,/not harus masuk 7 besar|tidak harus masuk 7 besar/i);
