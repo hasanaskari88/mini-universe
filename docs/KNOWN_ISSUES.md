@@ -180,3 +180,10 @@ Tanggal pembaruan: 24 Desember 2026.
 - Edge Function `admin-player-management` v14 mendapat aksi admin `game-list` dan `game-save`; statistik Season juga menghitung sesi game Universe.
 - Database Production sudah memiliki 2 game terdaftar; belum ada sesi atau poin game karena halaman HTML belum dihubungkan ke API. Hub/Lounge masih memakai katalog frontend statis; UI pengelolaan game belum dibuat.
 - Grisan Circuit, tabel attempt balapan, dan rumus poin balapan tidak diubah. Integrasi penuh menunggu bridge HTML, katalog dinamis pada UI, dan E2E.
+
+
+## Catatan jalur hasil game ringan — 24 Desember 2026
+- Skor game tambahan diproses di browser dan diterima sebagai ringkasan gamifikasi. Nilai dapat dimodifikasi oleh pengguna teknis; hal ini disengaja untuk menjaga permainan ringan dan tidak menambah beban validasi Supabase.
+- Jangan gunakan jalur ini untuk ujian resmi, penilaian akademik, hadiah bernilai uang, atau kompetisi yang memerlukan integritas hasil. Jika kebutuhan itu muncul, pilih validasi server khusus hanya untuk game tersebut.
+- Bila koneksi gagal saat game selesai, wrapper menyediakan tombol coba simpan lagi dengan runId yang sama. E2E retry browser masih menunggu.
+- `universe_game_sessions` dan API `start/check/complete` adalah jalur legacy/opsional; game santai baru tidak boleh diwajibkan memakai jalur itu.
