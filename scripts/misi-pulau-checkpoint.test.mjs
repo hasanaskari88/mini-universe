@@ -129,7 +129,7 @@ test("solo result persistence is scoped to its run and stale responses cannot up
   assert.ok(soloClient.includes('const savedRun = useRef("");'));
   assert.match(soloClient, /savedRun\.current === current\.matchId/);
   assert.match(soloClient, /savedRun\.current = current\.matchId/);
-  assert.match(soloClient, /stateRef\.current\?\.matchId === current\.matchId/);
+  assert.match(soloClient, /runRef.current\?\.matchId === current\.matchId/);
   assert.doesNotMatch(soloClient, /savedResultRef/);
 });
 
