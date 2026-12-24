@@ -1228,3 +1228,14 @@ Lounge browser memakai warna ceria, header identitas ringkas, dropdown Jelajahi 
 - Saat tim menang, setiap akun memanggil `record_universe_game_result` sekali dengan `runId=matchId`, 50 poin tim, 3/3 gerbang. RPC yang sudah ada menjaga idempotensi.
 - `universe-games` menampilkan Misi Pulau sebagai game aktif, tetapi aksi standalone quiz untuk slug ini ditolak; Hub mengarahkan ke room Lounge.
 - Belum diterapkan ke Supabase Production, belum ada deploy, dan E2E dua akun/perangkat tetap pending.
+
+## Misi Pulau — mode solo dan checkpoint hemat (24 Desember 2026)
+- Misi Pulau mendukung 1–15 pemain pada pure game core. Room bersama tetap menggunakan daftar anggota room 2–15; mode solo masuk melalui Hub tanpa membuat room palsu.
+- Hub menyediakan dua pintu: MAIN BERSAMA menuju Lounge room, JELAJAH SENDIRI menuju `/games/misi-pulau?solo=1`.
+- Mode solo memakai core reducer yang sama dengan multiplayer, satu playerId, tanpa Supabase Realtime/channel.
+- Progres solo disimpan dalam satu baris per akun di `misi_pulau_progress`, melalui RPC `get_misi_pulau_checkpoint` dan `save_misi_pulau_checkpoint`. Data hanya matchId, posisi x/y, daftar artefak, gerbang terbuka, dan status playing/won.
+- Checkpoint ditulis saat artefak ditemukan, gerbang terbuka, menang, atau setiap lima aksi valid. Tidak ada polling dan tidak ada write per langkah. Jika save sebelumnya masih berjalan, checkpoint terbaru diantrikan.
+- Restore membangun ulang peta deterministik dari matchId; challenge aktif dan riwayat aksi tidak disimpan. Jika keluar sebelum checkpoint berikutnya, maksimal empat aksi terakhir dapat diulang.
+- Poin kemenangan memakai RPC hasil idempoten yang sudah ada, satu kali per matchId.
+- Grisan Circuit mode solo sudah memakai dua rival AI lokal di Three.js; mereka disembunyikan pada balapan room, sehingga tidak dibuat akun dummy atau write Supabase.
+- Migration checkpoint masih hanya di repo, belum Production; deployment dan E2E masih menunggu gerbang terpisah.
