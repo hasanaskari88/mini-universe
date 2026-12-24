@@ -73,3 +73,10 @@ Status audit pendukung: [Audit Terpadu Admin, Lounge, Hub Game, dan Hasil](UNIVE
 - Pemuatan awal halaman Rekap & Klasemen sempat tidak dipicu karena escape literal pada baris efek React. Source sudah diperbaiki pada commit 6ee3331; CI dan verifikasi browser untuk koreksi ini masih menunggu.
 
 - Koreksi pemuatan awal commit 6ee3331 sudah lulus Mini Universe CI dan Code Archive (run 51471428749 dan 51471428678). Uji browser tetap pending.
+
+
+## 24 Desember 2026 — Akses ganti akun Lounge
+- [x] Source menyediakan tombol GANTI AKUN dari daftar room dan room aktif; leave dicoba lebih dahulu, tetapi sign-out tidak diblokir jika lobby offline.
+- [ ] Konfirmasi Mini Universe CI dan Code Archive untuk commit 4a95921 (masih queued pada pembaruan terakhir).
+- [ ] Uji manual: ganti akun saat daftar room, room waiting, room finished, serta saat leave gagal karena koneksi.
+- Catatan: jika leave gagal saat outage, membership room dapat tertinggal sampai expiry atau ditangani admin. Tidak ada penghapusan attempt/ledger.
