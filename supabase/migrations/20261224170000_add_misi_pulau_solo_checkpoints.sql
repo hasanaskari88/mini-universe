@@ -59,8 +59,8 @@ begin
      or coalesce(pos->>'y','') !~ '^[0-5]$' then
     raise exception 'invalid_checkpoint_position';
   end if;
-  artifacts := p_checkpoint->'collectedArtifacts';
-  gates := p_checkpoint->'openedGates';
+  artifacts := coalesce(p_checkpoint->'collectedArtifacts', '[]'::jsonb);
+  gates := coalesce(p_checkpoint->'openedGates', '[]'::jsonb);
   if jsonb_typeof(artifacts) <> 'array' or jsonb_array_length(artifacts) > 3
      or exists (select 1 from jsonb_array_elements_text(artifacts) v where v not in ('bintang','kompas','mutiara'))
      or jsonb_array_length(artifacts) <> (select count(distinct v) from jsonb_array_elements_text(artifacts) v) then
@@ -71,7 +71,7 @@ begin
      or jsonb_array_length(gates) <> (select count(distinct v) from jsonb_array_elements_text(gates) v) then
     raise exception 'invalid_checkpoint_gates';
   end if;
-  if p_checkpoint->>'status' not in ('playing','won') then raise exception 'invalid_checkpoint_status'; end if;
+  if coalesce(p_checkpoint->>'status','') not in ('playing','won') then raise exception 'invalid_checkpoint_status'; end if;
   if not exists (select 1 from public.game_profiles where id = caller_id and role in ('player','admin')) then
     raise exception 'player_profile_required';
   end if;
