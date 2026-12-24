@@ -160,3 +160,18 @@ test("room actions depend on an active channel and authoritative snapshot, not p
   assert.equal(canPlayMissionRoom({ ...ready, myTurn: false, offlineTurnAssist: true }), true);
   assert.equal(canPlayMissionRoom({ ...ready, gameStatus: "won" }), false);
 });
+
+
+test("only the room host may delegate an offline player's turn", () => {
+  const current = { ...state(), turnIndex: 1 };
+  const delegated = createMissionActionMessage(roomId, {
+    ...action(current, hostId),
+    turnPlayerId: players[1],
+  });
+  assert.equal(validateMissionActionMessage(delegated, {
+    roomId, state: current, hostPlayerId: hostId,
+  }), null);
+  assert.equal(validateMissionActionMessage(delegated, {
+    roomId, state: current, hostPlayerId: players[1],
+  }), "delegation_not_host");
+});
