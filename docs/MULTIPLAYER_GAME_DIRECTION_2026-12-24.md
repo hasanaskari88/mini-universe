@@ -149,3 +149,12 @@ Referensi resmi: https://supabase.com/docs/guides/realtime/broadcast dan https:/
 - Hasil kemenangan menggunakan RPC ledger yang sudah ada satu kali per akun, runId = matchId. Tidak ada penulisan DB per langkah.
 - Misi Pulau aktif di katalog room dan Hub, tetapi Hub mengarah ke Lounge, bukan standalone quiz wrapper.
 - Mini Universe CI #731 dan Supabase Functions CI #90 SUCCESS; Database Migration CI #44 menunggu hasil clean reset. Belum ada Production migration, deployment, atau E2E dua perangkat.
+
+## Mode solo dan checkpoint Misi Pulau (24 Desember 2026)
+- Satu core reducer mendukung 1–15 pemain. Mode solo menggunakan satu playerId dan tidak membuat room atau channel Realtime; mode bersama memakai Lounge room 2–15 anggota.
+- Hub menawarkan dua pilihan eksplisit: MAIN BERSAMA dan JELAJAH SENDIRI.
+- Mode solo menyimpan satu checkpoint terbaru per akun melalui RPC. Payload ringkas: matchId, posisi, artefak terkumpul, gerbang terbuka, dan status. Tidak ada event log, sequence, jawaban, atau riwayat langkah.
+- Save dipanggil saat artefak/gate/win milestone dan setiap lima aksi valid. Jika save sedang berjalan, checkpoint terbaru diantrikan; tidak ada polling atau write per langkah.
+- Saat resume, peta dibangun ulang secara deterministik dari matchId dan state ringkas dipulihkan. Challenge aktif tidak disimpan; checkpoint sebelumnya tetap menjadi titik kembali.
+- Circuit solo sudah mempunyai dua AI rival lokal di Three.js. Mereka berjalan di browser, tidak punya akun, tidak memakai Realtime, dan disembunyikan saat race room memakai pemain sungguhan.
+- Migration checkpoint berada di repo dan sudah lulus clean local reset CI; belum diterapkan ke Production.
