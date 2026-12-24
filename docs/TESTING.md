@@ -595,3 +595,8 @@ Catatan: validasi source/CI bukan bukti E2E. Tidak ada deployment Production/Pre
 - Source setelah pembaruan dokumentasi hanya berbeda pada lima dokumen; file migration tidak berubah dari versi yang diuji.
 - Code Archive #1112 (run `51529314654`) SUCCESS, artifact `17743204893`, 497.380 byte, SHA sama dengan commit source terbaru.
 - Tidak ada migration Production atau deployment; E2E private Realtime dua perangkat tetap pending.
+
+### Audit kebijakan Realtime — 24 Desember 2026
+- Source policy membatasi SELECT Broadcast untuk anggota room; INSERT generik dihapus dan diganti event-specific policy untuk turn_action, sync_request, dan state_sync yang memvalidasi identitas, membership, game slug, serta status room.
+- Presence memiliki policy terpisah. E2E private Realtime dua akun masih belum diverifikasi.
+- Code Archive #1113 artifact `17745365974` cocok dengan source `ec8666b964bfb19e82a05d19891515569720ef44`.

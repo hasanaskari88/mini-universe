@@ -728,3 +728,8 @@
 - File migration yang diuji identik dengan file di commit dokumentasi terbaru; setelah CI #56 hanya lima dokumen yang berubah.
 - Mini Universe CI #787 (run `51528990282`) SUCCESS. Code Archive #1112 (run `51529314654`) SUCCESS, artifact `17743204893`, 497.380 byte, source `92fc5e5b33ced0e4dc877d990a08c644c59124a7`.
 - Ini validasi lokal disposable, bukan penerapan Production atau E2E dua perangkat.
+
+### Audit policy Realtime — 24 Desember 2026
+- Pemeriksaan statis mengonfirmasi pembacaan Broadcast dibatasi anggota room; pengiriman aksi hanya anggota yang mengirim sebagai identitas sendiri ke room Misi Pulau aktif; sync request hanya anggota; state snapshot hanya host terautentikasi. Presence memakai policy terpisah.
+- Code Archive #1113 (artifact `17745365974`) berhasil untuk source `ec8666b964bfb19e82a05d19891515569720ef44`.
+- Ini belum menggantikan uji private Realtime dua browser.

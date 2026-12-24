@@ -1298,3 +1298,8 @@ Lounge browser memakai warna ceria, header identitas ringkas, dropdown Jelajahi 
 - Batch B: clean migration reset lulus (Database Migration CI #56); source migration tidak berubah setelah pengujian, hanya dokumentasi yang diperbarui.
 - Code Archive #1112 cocok dengan commit `92fc5e5b33ced0e4dc877d990a08c644c59124a7`.
 - Belum ada perubahan Production. Tahap berikutnya tetap audit/tes private Realtime dua akun, lalu persetujuan deployment DB → Edge Functions → Vercel.
+
+### Audit keamanan Realtime — 24 Desember 2026
+- Policy statis Broadcast room telah diperiksa: read dibatasi anggota; action, sync request, dan state snapshot memiliki policy insert terpisah dengan pemeriksaan identitas/membership/status. Presence tetap terpisah.
+- E2E private Realtime dua akun/perangkat masih menjadi gerbang sebelum mengaktifkan multiplayer Misi Pulau di Production.
+- Code Archive #1113 artifact `17745365974` tersedia untuk source `ec8666b964bfb19e82a05d19891515569720ef44`.

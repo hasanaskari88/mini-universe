@@ -137,3 +137,11 @@ Gerbang deployment: Batch A code gate lulus; Batch B menunggu clean reset migrat
 - Mini Universe CI #787 (run `51528990282`) SUCCESS: game/protocol/security/checkpoint tests, Content Pack tests, validator, TypeScript, dan production build.
 - Code Archive #1112 (run `51529314654`) SUCCESS, artifact `17743204893`, 497.380 byte, source SHA `92fc5e5b33ced0e4dc877d990a08c644c59124a7`.
 - Gerbang kode dan clean migration reset untuk batch ini lulus. Production migration, Edge deploy, Vercel deploy, private Realtime E2E, dan dua perangkat masih belum dilakukan.
+
+## Audit kebijakan Realtime dan arsip dokumentasi
+
+- Audit statis migration Realtime: SELECT room Broadcast dibatasi pada anggota room; INSERT generik anggota room dihapus; `turn_action` mengikat actor ke `auth.uid()` dan room Misi Pulau berstatus `starting`; `sync_request` hanya anggota room; `state_sync` hanya host terautentikasi. Presence tetap memakai policy terpisah.
+- Database Migration CI #56 telah lulus clean reset untuk migration yang sama dengan source sebelum pembaruan dokumentasi.
+- Code Archive #1113: artifact `17745365974`, 498.246 byte, source `ec8666b964bfb19e82a05d19891515569720ef44`.
+- Arsip setelah commit dokumentasi ini akan diverifikasi kembali terhadap HEAD `main`.
+- Audit ini bersifat source/migration review; perilaku private Realtime antar dua browser masih menunggu E2E.
