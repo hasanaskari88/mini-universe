@@ -68,3 +68,15 @@ Bagian status dan checklist historis di atas disupersesi oleh pembaruan ini.
 - CI PR #896 SUCCESS: Content Pack tests, game/protocol/regression tests, validator, TypeScript, dan Production build lulus.
 - Tidak ada migration, perubahan schema/RLS, RPC, Edge Function, dependency, atau perubahan alur penyimpanan. Pilihan tetap disimpan satu kali melalui aksi Simpan profil.
 - Belum ada klaim uji browser visual/WebGL, perangkat desktop/HP, atau konsistensi tampilan saat runtime; pemeriksaan nyata tetap pending.
+
+## Putar pratinjau & aksesori dua slot — 24 Desember 2026
+- PR #18 merged ke `main`; source commit `0a8a5de8c6c809e1269a295a9fd26c5fd12df93d`.
+- Pratinjau avatar 3D dapat diputar dengan drag pointer/touch horizontal, tombol putar kiri/kanan 45°, dan reset tampak depan. Sudut putaran tetap saat konfigurasi berubah; putaran otomatis kecil dihilangkan agar inspeksi bentuk lebih jelas.
+- Slot aksesori dipisah: aksesori kepala/wajah lama tetap ada, ditambah slot kedua yang dapat dipakai bersamaan: syal, ransel, sayap, kalung, gelang lengan, sabuk alat.
+- Editor, builder 3D bersama (preview dan Lounge), thumbnail SVG, hidden form, dan server allowlist diselaraskan. `wearable` opsional di tipe agar profil lama tetap tampil; server menerima form lama tanpa field tersebut dengan default `none`.
+- Ditambahkan `scripts/avatar-studio.test.mjs` ke `npm run test:games` untuk memeriksa sinkronisasi opsi editor/model/server/thumbnail, drag/pointer capture/cancel/reset, dan kompatibilitas config lama.
+- CI PR #901 dan Main CI #902 SUCCESS: Content Pack tests, game/protocol/regression (termasuk Avatar Studio), validator, TypeScript, Production build.
+- Vercel Production READY: `dpl_6ZyajMjJKNuDDWkuLst5wsx5kX4m`, source commit sama, alias utama `https://mini-universe.vercel.app`, `aliasError: null`.
+- Code Archive #1355 SUCCESS: run `51594473850`, artifact `17772330571`, 581,226 bytes, SHA-256 `27d77a1b9f691880d082208e30678578ac07e9dbb7e514aa73946dcdd62dce4a`, source commit sama, retensi sampai 24 Maret 2027.
+- Tidak ada perubahan Supabase, schema, migration, RPC, Edge Function, atau dependency. Save profile tetap satu kali.
+- Uji visual browser/WebGL, pointer drag di mouse dan layar sentuh, penyimpanan lalu muat ulang, serta kesesuaian Lounge desktop/HP tetap pending; CI bukan pengganti E2E.
