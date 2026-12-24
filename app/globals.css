@@ -974,3 +974,15 @@ html:has(.buto-playing),body:has(.buto-playing){height:100%;overflow:hidden}
 .admin-room-pagination{padding-top:5px}
 .admin-room-pagination>span{color:#718594;font-size:10px}
 @media(max-width:650px){.admin-room-filters{grid-template-columns:1fr}.admin-room-card>header{align-items:flex-start}.admin-room-pagination{flex-wrap:wrap}.admin-room-pagination>span{order:-1;width:100%;text-align:center}}
+
+
+/* Admin activity history controls */
+.admin-history-controls{display:grid;grid-template-columns:minmax(180px,1.5fr) repeat(3,minmax(130px,.8fr)) auto;gap:8px;align-items:center}
+.admin-history-controls input,.admin-history-controls select{width:100%;min-width:0;padding:10px 11px;border:1px solid #d5e2e8;border-radius:10px;background:#fff;color:#29485b;font:inherit;font-size:11px}
+.admin-history-controls button,.admin-history-pagination button{padding:10px 13px;border-radius:10px;background:#174e4c;color:#fff;font-size:11px;font-weight:900;white-space:nowrap}
+.admin-history-controls button:disabled,.admin-history-pagination button:disabled{opacity:.45;cursor:not-allowed}
+.admin-history-count{margin:-5px 0;color:#718594;font-size:10px}
+.admin-history-pagination{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.admin-history-pagination span{color:#718594;font-size:10px}
+@media(max-width:850px){.admin-history-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-history-controls input{grid-column:1/-1}}
+@media(max-width:480px){.admin-history-controls{grid-template-columns:1fr}.admin-history-controls input{grid-column:auto}.admin-history-controls button{width:100%}.admin-history-pagination{flex-wrap:wrap}.admin-history-pagination span{order:-1;width:100%;text-align:center}}
