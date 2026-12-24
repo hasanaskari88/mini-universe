@@ -8,7 +8,7 @@ const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]
 type Checkpoint={version:2;matchId:string;position:{x:number;z:number;rotation:number};completedQuestionIds:string[];wrongAnswers:number;startedAt:number};
 function restore(saved:unknown,playerId:string):MissionRun|null{
  if(!saved||typeof saved!=="object")return null;const c=saved as Partial<Checkpoint>;
- if(c.version!==2||typeof c.matchId!=="string"||!UUID.test(c.matchId)||!Number.isFinite(c.startedAt)||!c.position||![c.position.x,c.position.z,c.position.rotation].every(Number.isFinite)||Math.hypot(c.position.x!,c.position.z!)>30||!Array.isArray(c.completedQuestionIds)||c.completedQuestionIds.length>20||c.completedQuestionIds.some(id=>typeof id!=="string"||!/^soal-(0[1-9]|1[0-9]|20)$/.test(id))||new Set(c.completedQuestionIds).size!==c.completedQuestionIds.length||!Number.isInteger(c.wrongAnswers)||c.wrongAnswers!<0||c.wrongAnswers!>1000)return null;
+ if(c.version!==2||typeof c.matchId!=="string"||!UUID.test(c.matchId)||!Number.isFinite(c.startedAt)||!c.position||![c.position.x,c.position.z,c.position.rotation].every(Number.isFinite)||Math.hypot(c.position.x!,c.position.z!)>30||Math.abs(c.position.rotation!)>7||!Array.isArray(c.completedQuestionIds)||c.completedQuestionIds.length>20||c.completedQuestionIds.some(id=>typeof id!=="string"||!/^soal-(0[1-9]|1[0-9]|20)$/.test(id))||new Set(c.completedQuestionIds).size!==c.completedQuestionIds.length||!Number.isInteger(c.wrongAnswers)||c.wrongAnswers!<0||c.wrongAnswers!>1000)return null;
  const run=createMissionRun(c.matchId,playerId,c.startedAt!);run.position={...c.position};run.completedQuestionIds=[...c.completedQuestionIds];run.wrongAnswers=c.wrongAnswers!;return run;
 }
 export default function MisiPulauSoloClient(){
