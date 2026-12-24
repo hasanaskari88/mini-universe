@@ -1,3 +1,11 @@
+## Status rilis terbaru — dashboard aktivitas admin — 24 Desember 2026
+- PR #23 merged; runtime commit `a0e49691fbe42db7534190e18261eed07b2a2803`.
+- PR CI #914, Main CI #915, Supabase Functions CI #131, dan Main Supabase Functions CI #132 SUCCESS.
+- Vercel Production `dpl_X4BH38fGmEPmJBnrZo4tABjqztWs` READY; alias `mini-universe.vercel.app` aktif. Smoke check login HTTP 200.
+- Supabase Edge Function `admin-player-management` ACTIVE versi 21.
+- Code Archive #1376 artifact `17774804161`, 594,354 bytes, SHA-256 `bf4b80168e2c2df92e59bcd5882090130bbff423146d469cf66bcf64448c7fd0`.
+- Tidak ada perubahan schema/migration/RPC/RLS/Auth/dependency/write baru. Misi Pulau tetap beku. Uji browser visual dan E2E admin terautentikasi tetap pending.
+
 ## Batch berjalan — dashboard aktivitas admin — 24 Desember 2026
 - Branch: `perf/admin-activity-lazy-summary`.
 - Dashboard ringkasan awal memakai exact counts, recent activity terbatas, dan aktivitas 7 hari terakhir; tidak memindai seluruh ledger.
