@@ -22,8 +22,8 @@ test("removes unrestricted room-member Broadcast writes", () => {
 test("Grisan Circuit members retain scoped kart-position broadcasts", () => {
   assert.match(migration, /event = 'kart_position'/);
   assert.ok(migration.includes("payload ->> 'playerId' = (select auth.uid())::text"));
-  assert.match(migration, /r\\.game_slug = 'grisan-circuit'/);
-  assert.match(migration, /r\\.status in \\('starting', 'racing'\\)/);
+  assert.ok(migration.includes("and r.game_slug = 'grisan-circuit'"));
+  assert.ok(migration.includes("and r.status in ('starting', 'racing')"));
 });
 
 test("turn actions must identify the authenticated member and an active Misi Pulau room", () => {
