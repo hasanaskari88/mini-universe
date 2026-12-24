@@ -540,6 +540,7 @@
     // Quiz / Ring tracking
     let nextQuizIndex = 0;
     let ringsCleared = 0;
+    let resultReported = false;
     let currentQuizCorrect = false;
     let activeRingSpawned = false;
     let spawnTimer = 0;
@@ -1258,6 +1259,7 @@
       shakeTimer = 0;
       nextQuizIndex = 0;
       ringsCleared = 0;
+      resultReported = false;
       activeRingSpawned = false;
       finishSpawned = false;
       spawnTimer = 1.0;
@@ -1414,8 +1416,23 @@
       }
     }
 
+    function reportUniverseResult() {
+      if (resultReported) return;
+      resultReported = true;
+      window.parent.postMessage({
+        type: 'grisan-universe:game-complete',
+        slug: 'charlie-sirkus-3d',
+        runId: crypto.randomUUID(),
+        points: ringsCleared * 10,
+        score: Math.floor(score),
+        correctCount: ringsCleared,
+        totalQuestions: 5
+      }, window.location.origin);
+    }
+
     function triggerGameOver() {
       gameState = 'GAMEOVER';
+      reportUniverseResult();
       document.getElementById('go-score').textContent = Math.floor(score);
       document.getElementById('go-rings').textContent = `${ringsCleared} / 5`;
       document.getElementById('gameover-screen').classList.remove('hidden');
@@ -1424,6 +1441,7 @@
 
     function triggerVictory() {
       gameState = 'VICTORY';
+      reportUniverseResult();
       sound.playVictoryFanfare();
       const grade = ringsCleared * 20;
       document.getElementById('vic-score').textContent = Math.floor(score);
