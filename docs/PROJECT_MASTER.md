@@ -1,9 +1,16 @@
 # STATUS TERKINI — 24 Desember 2026 (Production aktif)
 
+## Baseline platform game
+- Fondasi website ditetapkan untuk banyak game HTML ringan: katalog tunggal, runtime browser, helper hasil opsional, dan adapter room multiplayer tanpa database write per aksi.
+- Peta dirancang sebagai Map Pack/area modular yang dapat disambungkan dan diperluas dari file JSON lokal; bukan peta yang disimpan sebagai log/database state.
+- Inventaris game dan kontrak teknis: [Inventaris Game Fun First](GAME_INVENTORY_FUN_FIRST_2026-12-24.md) · [Baseline Platform Game](GAME_PLATFORM_BASELINE_2026-12-24.md).
+- Metadata katalog sudah diperluas dengan mode bermain, mode peluncuran, dan kebijakan hasil. Game baru belum otomatis aktif sebelum implementasi dan pengujian.
+
+
 ## Arah game multiplayer tambahan
 - Grisan Circuit adalah salah satu pilihan, bukan seluruh pengalaman bermain. Variasi game harus memakai mekanik berbeda agar anak tidak cepat bosan.
 - Game tambahan pertama yang diprioritaskan: Misi Pulau, petualangan labirin/puzzle co-op dengan giliran dan tujuan tim.
-- Reuse room Lounge dan private Realtime Broadcast yang sudah ada; tidak menambah tabel, migration, Edge Function, atau vendor multiplayer. Tidak ada stream posisi/frame atau request per soal.
+- Reuse room Lounge dan private Realtime Broadcast yang sudah ada; tanpa tabel state/log atau Edge Function per aksi. Policy Broadcast send anggota room mungkin memerlukan migration otorisasi sempit. Tidak ada stream posisi/frame atau request per soal.
 - Detail keputusan, referensi desain, dan kontrak teknis: [Arah Multiplayer Game Tambahan](MULTIPLAYER_GAME_DIRECTION_2026-12-24.md). Implementasi game ini belum dimulai.
 
 ## Prinsip pengembangan\n- **Fun First:** sederhana, cepat selesai, stabil, dan konsisten dengan tujuan bermain-belajar anak. Hindari scope creep dan fitur yang tidak menambah pengalaman inti.\n- Utamakan permainan bersama/multiplayer bila bisa dilakukan ringan dan stabil; gameplay tidak boleh bergantung pada request Supabase per soal/gerakan.\n- Game santai berjalan di browser dan hanya mengirim satu ringkasan hasil saat selesai. Skor bersifat gamifikasi/trust-based.\n- Setiap perubahan harus menjaga alur inti, memperbarui arsip/dokumentasi, dan menyebutkan status verifikasi secara jujur.\n\n## Alur produk
