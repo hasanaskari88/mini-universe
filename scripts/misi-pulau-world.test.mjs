@@ -23,7 +23,7 @@ test("world is expanded and displays question stations, an exit, and independent
  assert.doesNotMatch(room,/turn_action|state_sync|turnIndex|pendingActionRef/);
 });
 
-test("solo and room use the same shared free-roam HUD with fifteen-question progress and timer",()=>{
+test("solo and room use the same shared free-roam HUD with twenty-question progress and timer",()=>{
  assert.match(solo,/MisiPulauGameView/);assert.match(room,/MisiPulauGameView/);
  assert.match(view,/run\.questions\.length/);assert.match(view,/run\.startedAt/);assert.match(view,/misi-pulau-minimap-large/);
  assert.match(view,/not harus masuk 7 besar|tidak harus masuk 7 besar/i);
