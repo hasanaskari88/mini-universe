@@ -257,8 +257,8 @@ Deno.serve(async(req:Request)=>{
    admin.from("player_point_events").select("id",{count:"exact",head:true}).eq("activity_type","universe_game"),
    admin.from("racing_attempts").select("id,player_id,attempt_type,status,correct_count,boost,elapsed_ms,created_at,completed_at").order("created_at",{ascending:false}).order("id",{ascending:false}).limit(40),
    admin.from("player_point_events").select("id,player_id,points_delta,activity_type,reason,created_at").eq("activity_type","universe_game").order("created_at",{ascending:false}).order("id",{ascending:false}).limit(40),
-   readAllPages((from,to)=>admin.from("racing_attempts").select("player_id,created_at,completed_at").or("created_at.gte."+cutoff+",completed_at.gte."+cutoff).range(from,to)),
-   readAllPages((from,to)=>admin.from("player_point_events").select("player_id,created_at").eq("activity_type","universe_game").gte("created_at",cutoff).range(from,to))
+   readAllPages((from,to)=>admin.from("racing_attempts").select("player_id,created_at,completed_at").or("created_at.gte."+cutoff+",completed_at.gte."+cutoff).order("created_at",{ascending:true}).order("id",{ascending:true}).range(from,to)),
+   readAllPages((from,to)=>admin.from("player_point_events").select("player_id,created_at").gte("created_at",cutoff).order("created_at",{ascending:true}).order("id",{ascending:true}).range(from,to))
   ]);
   if(profileCount.error||classCount.error||attemptCount.error||completedCount.error||gameEventCount.error
    ||recentAttemptsResult.error||recentEventsResult.error||activeAttemptsResult.error||activeEventsResult.error)
