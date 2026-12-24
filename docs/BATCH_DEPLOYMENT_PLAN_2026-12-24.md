@@ -323,3 +323,12 @@ Code Archive #1139: artifact 17746594195, 509.770 byte, SHA-256 50e10253fbf2066d
 - Production: `dpl_5dzV8o8V2DktBcYFPEPJBEoJz1xF` READY; alias utama `mini-universe.vercel.app`.
 - Code Archive #1255: artifact `17752643966`, 536,445 bytes, 188 file.
 - E2E visual dan dua perangkat tetap sebagai pemeriksaan lanjutan; deployment tidak menunggu tes nyata yang tidak tersedia.
+
+
+## Batch hemat kuota Realtime Misi Pulau — 24 Desember 2026
+- Audit menemukan sinkronisasi posisi sebelumnya mengirim Broadcast sekitar 6–7 kali/detik per pemain. Karena setiap Broadcast dihitung satu pesan terkirim ditambah satu pesan untuk setiap subscriber, room 15 pemain dapat menghasilkan sekitar 1.500 delivery events/detik hanya dari gerakan.
+- Perubahan batch: gerakan avatar tetap sepenuhnya lokal dan render tetap 3D mulus; sinkronisasi posisi antar-avatar melalui Supabase dihapus. Room tetap multiplayer sebagai sesi bersama: roster/online presence terlihat, setiap pemain punya progres dan timer sendiri, dan satu event `player_finished` dikirim saat selesai untuk status room. Tidak ada tabel/log gerakan atau write DB per frame.
+- Snapshot posisi lokal diperlambat menjadi paling banyak sekali per detik untuk state browser; tidak memengaruhi animasi atau kontrol gerak.
+- Checkpoint solo dihemat dari setiap 3 menjadi setiap 5 jawaban benar; checkpoint akhir tidak lagi ditulis terpisah karena RPC hasil akhir sudah mencatat penyelesaian.
+- Tidak ada migration, tabel, Edge Function, atau service baru. Target: menurunkan Realtime messages/egress secara material dan menjaga jalur hasil akhir idempoten.
+- Verifikasi otomatis dan Code Archive dijalankan pada commit batch; uji browser visual dan E2E dua akun tetap dicatat terpisah.

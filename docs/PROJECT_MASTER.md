@@ -1462,3 +1462,12 @@ Lounge browser memakai warna ceria, header identitas ringkas, dropdown Jelajahi 
 - Production deployment `dpl_5dzV8o8V2DktBcYFPEPJBEoJz1xF` READY; alias `https://mini-universe.vercel.app` dan `https://grisan-universe-heins14-6684.vercel.app`.
 - Runtime Code Archive #1255 SUCCESS: artifact `17752643966`, 536,445 bytes, 188 file. Arsip terbaru branch docs sebelum catatan rilis: Code Archive #1260, artifact `17754085238`, 536,860 bytes.
 - Tidak ada migration atau Edge Function baru. Visual WebGL di desktop/HP dan E2E dua akun masih menunggu pemeriksaan nyata.
+
+
+## Batch hemat kuota Realtime Misi Pulau — 24 Desember 2026
+- Audit menemukan sinkronisasi posisi sebelumnya mengirim Broadcast sekitar 6–7 kali/detik per pemain. Karena setiap Broadcast dihitung satu pesan terkirim ditambah satu pesan untuk setiap subscriber, room 15 pemain dapat menghasilkan sekitar 1.500 delivery events/detik hanya dari gerakan.
+- Perubahan batch: gerakan avatar tetap sepenuhnya lokal dan render tetap 3D mulus; sinkronisasi posisi antar-avatar melalui Supabase dihapus. Room tetap multiplayer sebagai sesi bersama: roster/online presence terlihat, setiap pemain punya progres dan timer sendiri, dan satu event `player_finished` dikirim saat selesai untuk status room. Tidak ada tabel/log gerakan atau write DB per frame.
+- Snapshot posisi lokal diperlambat menjadi paling banyak sekali per detik untuk state browser; tidak memengaruhi animasi atau kontrol gerak.
+- Checkpoint solo dihemat dari setiap 3 menjadi setiap 5 jawaban benar; checkpoint akhir tidak lagi ditulis terpisah karena RPC hasil akhir sudah mencatat penyelesaian.
+- Tidak ada migration, tabel, Edge Function, atau service baru. Target: menurunkan Realtime messages/egress secara material dan menjaga jalur hasil akhir idempoten.
+- Verifikasi otomatis dan Code Archive dijalankan pada commit batch; uji browser visual dan E2E dua akun tetap dicatat terpisah.

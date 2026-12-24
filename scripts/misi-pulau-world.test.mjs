@@ -17,10 +17,18 @@ test("mobile D-pad supports press-and-hold, pointer capture, and cancellation",(
  assert.match(world,/misi-pulau-touch-pad/);assert.match(world,/pointerdown/);assert.match(world,/pointerup/);assert.match(world,/pointercancel/);assert.match(world,/setPointerCapture/);
 });
 
-test("world is expanded and displays question stations, an exit, and independent remote avatars",()=>{
+test("world is expanded and displays question stations, an exit, and room roster support",()=>{
  assert.match(world,/buildStations/);assert.match(world,/remoteRef\.current/);assert.match(world,/exitRing/);assert.match(world,/onCheckpoint/);assert.match(world,/onFinish/);
- assert.match(room,/event:"player_move"/);assert.match(room,/event:"player_finished"/);
+ assert.doesNotMatch(room,/event:"player_move"/);assert.match(room,/event:"player_finished"/);
  assert.doesNotMatch(room,/turn_action|state_sync|turnIndex|pendingActionRef/);
+});
+
+test("movement stays local and UI snapshots are coarse to protect Realtime quotas",()=>{
+ assert.match(world,/t\*1000-lastLocalSync>1000/);assert.doesNotMatch(room,/channel\.send\(\{type:"broadcast",event:"player_move"/);assert.match(room,/channel\.send\(\{type:"broadcast",event:"player_finished"/);
+});
+
+test("solo checkpoints are saved every five correct answers, not on movement or every question",()=>{
+ assert.match(solo,/completedQuestionIds\.length%5===0/);assert.doesNotMatch(solo,/completedQuestionIds\.length%3===0/);
 });
 
 test("solo and room use the same shared free-roam HUD with twenty-question progress and timer",()=>{
