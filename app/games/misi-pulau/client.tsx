@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import MisiPulauWorld from "./world";
 import {
   applyMissionEvent,
   createMissionState,
@@ -43,6 +44,7 @@ export default function MisiPulauPage() {
   const [roomStatus, setRoomStatus] = useState("starting");
   const [channelReady, setChannelReady] = useState(false);
   const [authoritativeStateReady, setAuthoritativeStateReady] = useState(false);
+  const authoritativeStateReadyRef = useRef(false);
   const [hostOnline, setHostOnline] = useState(false);
   const [onlinePlayerIds, setOnlinePlayerIds] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
@@ -72,7 +74,7 @@ export default function MisiPulauPage() {
     roomStatus,
     channelReady,
     authoritativeStateReady,
-    hostOnline,
+    hostOnline: isHost || hostOnline,
     myTurn,
     offlineTurnAssist,
   });
@@ -196,6 +198,7 @@ export default function MisiPulauPage() {
         }
         commitState(initial, room.hostPlayerId, roomId);
         setAuthoritativeStateReady(userId === room.hostPlayerId);
+        authoritativeStateReadyRef.current = userId === room.hostPlayerId;
 
         const { data: session, error: sessionError } = await supabase.auth.getSession();
         if (sessionError || !session.session?.access_token || session.session.user.id !== userId) {
@@ -213,11 +216,25 @@ export default function MisiPulauPage() {
         });
         channelRef.current = channel;
 
+        let syncRetryTimer: ReturnType<typeof setInterval> | null = null;
         const publishSnapshot = async (snapshotState: MissionState) => {
           if (userId !== room.hostPlayerId || !channel) return;
           const payload = createMissionSnapshotMessage(roomId, room.hostPlayerId, snapshotState);
-          const result = await channel.send({ type: "broadcast", event: "state_sync", payload });
-          if (result !== "ok" && aliveRef.current) setError("Sinkronisasi permainan terganggu. Host perlu menyambungkan ulang.");
+          // A broadcast ACK timeout is not proof that the state was lost. Keep the
+          // host snapshot locally; guests repeat sync_request until they receive it.
+          for (let attempt = 0; attempt < 2; attempt++) {
+            const result = await channel.send({ type: "broadcast", event: "state_sync", payload });
+            if (result === "ok") return;
+            if (attempt === 0) await new Promise((resolve) => setTimeout(resolve, 350));
+          }
+        };
+        const requestSnapshot = async () => {
+          if (!channel || userId === room.hostPlayerId || !aliveRef.current) return;
+          await channel.send({
+            type: "broadcast",
+            event: "sync_request",
+            payload: { type: "sync_request", roomId, requesterId: userId },
+          });
         };
 
         const applyOnHost = async (payload: unknown) => {
@@ -257,6 +274,9 @@ export default function MisiPulauPage() {
           if (invalid) return;
           commitState(payload.state as MissionState, room.hostPlayerId, roomId);
           setAuthoritativeStateReady(true);
+          authoritativeStateReadyRef.current = true;
+          setError("");
+          if (syncRetryTimer) { clearInterval(syncRetryTimer); syncRetryTimer = null; }
         });
         channel.on("presence", { event: "sync" }, () => {
           if (!aliveRef.current || !channel) return;
@@ -273,7 +293,9 @@ export default function MisiPulauPage() {
           if (!aliveRef.current) return;
           if (status === "SUBSCRIBED") {
             if (userId !== room.hostPlayerId) setAuthoritativeStateReady(false);
+            authoritativeStateReadyRef.current = false;
             setChannelReady(true);
+            setError("");
             const tracked = await channel.track({ playerId: userId });
             if (tracked === "ok" && aliveRef.current) {
               const onlineIds = Object.keys(channel.presenceState());
@@ -284,18 +306,18 @@ export default function MisiPulauPage() {
               const current = stateRef.current;
               if (current) await publishSnapshot(current);
             } else {
-              const sent = await channel.send({
-                type: "broadcast",
-                event: "sync_request",
-                payload: { type: "sync_request", roomId, requesterId: userId },
-              });
-              if (sent !== "ok" && aliveRef.current) setError("Belum dapat meminta sinkronisasi dari host.");
+              if (syncRetryTimer) clearInterval(syncRetryTimer);
+              void requestSnapshot();
+              syncRetryTimer = setInterval(() => {
+                if (!aliveRef.current || authoritativeStateReadyRef.current) return;
+                void requestSnapshot();
+              }, 2500);
             }
           } else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT" || status === "CLOSED") {
             setChannelReady(false);
             setHostOnline(false);
             if (userId !== room.hostPlayerId) setAuthoritativeStateReady(false);
-            if (aliveRef.current) setError("Koneksi permainan terputus. Permainan dijeda sampai tersambung kembali.");
+            if (aliveRef.current) setError("");
           }
         });
       } catch (err) {
@@ -308,6 +330,7 @@ export default function MisiPulauPage() {
     void initialize();
     return () => {
       aliveRef.current = false;
+      if (typeof syncRetryTimer !== "undefined" && syncRetryTimer) clearInterval(syncRetryTimer);
       channelRef.current = null;
       setChannelReady(false);
       if (channel) void supabase.removeChannel(channel);
@@ -336,11 +359,12 @@ export default function MisiPulauPage() {
       const applied = applyMissionEvent(current, event);
       if (!applied.ok) return;
       commitState(applied.state, hostPlayerId, roomId);
-      const sent = await channel.send({
+      // Keep the host authoritative snapshot in sessionStorage; a guest will
+      // automatically request it again if this broadcast ACK is delayed.
+      await channel.send({
         type: "broadcast", event: "state_sync",
         payload: createMissionSnapshotMessage(roomId, hostPlayerId, applied.state),
       });
-      if (sent !== "ok") setError("Sinkronisasi gagal. Jangan tutup tab host; coba gerakkan kembali setelah tersambung.");
     } else {
       const sent = await channel.send({ type: "broadcast", event: "turn_action", payload });
       if (sent !== "ok") setError("Aksi belum terkirim. Periksa koneksi sebelum mencoba lagi.");
@@ -384,21 +408,12 @@ export default function MisiPulauPage() {
               ))}
             </div>
             <div className="misi-pulau-game-layout">
-              <section className="misi-pulau-board" aria-label="Peta Misi Pulau">
-                {Array.from({ length: layout.size * layout.size }, (_, index) => {
-                  const x = index % layout.size;
-                  const y = Math.floor(index / layout.size);
-                  const wall = layout.walls.some((point) => point.x === x && point.y === y);
-                  const artifact = gameState.artifacts.find((item) => item.x === x && item.y === y && !item.collected);
-                  const gate = layout.gates.find((item) => item.x === x && item.y === y);
-                  const gateOpen = gate ? gameState.openedGates.includes(gate.id) : false;
-                  const pawn = gameState.position.x === x && gameState.position.y === y;
-                  const exit = layout.exit.x === x && layout.exit.y === y;
-                  const content = pawn ? "🧑‍🚀" : wall ? "🌳" : artifact ? ({ bintang: "⭐", kompas: "🧭", mutiara: "🐚" } as Record<string, string>)[artifact.id] : gate ? (gateOpen ? "🟢" : "🔒") : exit ? "🚪" : "";
-                  const classes = ["misi-tile", wall ? "is-wall" : "", artifact ? "has-artifact" : "", gate && !gateOpen ? "is-gate" : "", pawn ? "has-pawn" : "", exit ? "is-exit" : ""].filter(Boolean).join(" ");
-                  return <div className={classes} key={index} aria-label={"Petak " + (x + 1) + "," + (y + 1)}>{content}</div>;
-                })}
-              </section>
+              <MisiPulauWorld
+                state={gameState}
+                playerName={playerNames.get(playerId) ?? "Penjelajah"}
+                onMove={(direction) => void submitAction({ type: "move", direction })}
+                disabled={disabledControls}
+              />
               <aside className="misi-pulau-side">
                 <div className="misi-pulau-turn">
                   <small>GILIRAN SEKARANG</small>
@@ -451,7 +466,7 @@ export default function MisiPulauPage() {
               </section>
             ) : (
               <div className="misi-pulau-footer">
-                {hostOnline ? "Host menjaga sinkronisasi permainan." : "Permainan dijeda sementara sampai host tersambung kembali."}
+                {hostOnline ? "Petualangan tim sedang berlangsung." : "Koneksi sedang dicoba pulihkan otomatis; progres host tetap tersimpan."}
                 <span>SETIAP LANGKAH BERGILIR · HASIL TIM DISIMPAN SAAT SELESAI</span>
               </div>
             )}
