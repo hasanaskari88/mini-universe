@@ -61,12 +61,14 @@ begin
   end if;
   artifacts := coalesce(p_checkpoint->'collectedArtifacts', '[]'::jsonb);
   gates := coalesce(p_checkpoint->'openedGates', '[]'::jsonb);
-  if jsonb_typeof(artifacts) <> 'array' or jsonb_array_length(artifacts) > 3
+  if jsonb_typeof(artifacts) <> 'array' then raise exception 'invalid_checkpoint_artifacts'; end if;
+  if jsonb_array_length(artifacts) > 3
      or exists (select 1 from jsonb_array_elements_text(artifacts) v where v not in ('bintang','kompas','mutiara'))
      or jsonb_array_length(artifacts) <> (select count(distinct v) from jsonb_array_elements_text(artifacts) v) then
     raise exception 'invalid_checkpoint_artifacts';
   end if;
-  if jsonb_typeof(gates) <> 'array' or jsonb_array_length(gates) > 3
+  if jsonb_typeof(gates) <> 'array' then raise exception 'invalid_checkpoint_gates'; end if;
+  if jsonb_array_length(gates) > 3
      or exists (select 1 from jsonb_array_elements_text(gates) v where v not in ('gerbang-1','gerbang-2','gerbang-3'))
      or jsonb_array_length(gates) <> (select count(distinct v) from jsonb_array_elements_text(gates) v) then
     raise exception 'invalid_checkpoint_gates';
