@@ -1196,3 +1196,10 @@ Lounge browser memakai warna ceria, header identitas ringkas, dropdown Jelajahi 
 - Mini Universe CI #663 SUCCESS pada commit `c9df036ba764753fe3d591d0d3135e959320df62`: 23 tes, ContentPack tests/validation, TypeScript, production build.
 - Code Archive #777 menghasilkan artifact `17738141191` (455.385 byte) untuk commit yang sama.
 - Ini hanya fondasi validasi pesan; belum ada adapter WebSocket/UI/launch/result RPC dan belum ada deploy atau E2E.
+
+## Room berbasis pilihan game — 24 Desember 2026
+- Lounge mulai memakai satu sistem room dengan metadata `game_slug`, sehingga daftar room dapat menampilkan game, kode room, host, jumlah pemain, dan status menunggu.
+- Host memilih game sebelum membuat room. Saat ini hanya Grisan Circuit yang aktif untuk room; Misi Pulau terlihat sebagai opsi mendatang tetapi tetap nonaktif sampai adapter Realtime, UI, dan alur start/finish-nya siap.
+- Migration `20261224120000_add_selected_game_to_racing_rooms.sql` menambahkan `game_slug` dengan default aman `grisan-circuit` untuk semua room lama dan RPC game-aware yang baru.
+- Edge Function lobby memvalidasi game aktif di server; Edge Function racing menolak room yang bukan Grisan Circuit agar tidak salah meluncurkan balapan.
+- Belum diterapkan ke Supabase Production atau dideploy. Migration dan Edge Function perlu lulus CI terlebih dahulu; setelah itu gerbang deployment tetap terpisah.
