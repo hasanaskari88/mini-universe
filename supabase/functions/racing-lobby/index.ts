@@ -1,7 +1,12 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { normalizeMessageText } from "../_shared/message-validation.js";
-import { isSelectableRoomGame } from "../../../lib/games/room-catalog.mjs";
+
+// Keep this server-side allowlist aligned with lib/games/room-catalog.json.
+const SELECTABLE_ROOM_GAME_SLUGS = new Set(["grisan-circuit", "misi-pulau"]);
+function isSelectableRoomGame(slug: string) {
+  return SELECTABLE_ROOM_GAME_SLUGS.has(slug);
+}
 
 const cors = {
   "Access-Control-Allow-Origin": "*",
