@@ -35,7 +35,7 @@ Detail temuan dan urutan batch: [Audit Terpadu Admin, Lounge, Hub Game, dan Hasi
 - Daftar room membaca semua status (waiting, starting, racing, finished, cancelled), 50 data per halaman, filter status, pencarian kode/host/pemain pada halaman aktif, ringkasan anggota dan attempt.
 - Force close hanya tersedia untuk room waiting/starting/racing. Edge Function memverifikasi sesi dan role admin; RPC `force_close_racing_room` memverifikasi admin lagi di database, mengunci room, menandai attempt aktif sebagai failed, mengubah status room menjadi cancelled, menghapus membership aktif, dan menyimpan event admin beserta alasan.
 - Riwayat attempt dan ledger poin tidak dihapus. Room cancelled tetap tersimpan untuk pemeriksaan. Room finished tidak dapat dipaksa tutup.
-- Migration baru: `20261224100000_add_admin_room_management.sql`. Migration belum diterapkan ke Supabase Production; Edge Function belum dideploy. Validasi otomatis source telah dikonfirmasi: Database Migration CI run 51470364244 SUCCESS (clean migration test), Supabase Functions CI run 51470392866 SUCCESS (Deno check). Mini Universe CI untuk beberapa commit UI perantara sempat cancelled karena ada push berikutnya; validasi penuh source terkini lulus pada run 51471999159. Migration tetap belum diterapkan ke Production dan Edge Function belum dideploy.
+- Migration baru: `20261224011035_add_admin_room_management.sql`. Migration belum diterapkan ke Supabase Production; Edge Function belum dideploy. Validasi otomatis source telah dikonfirmasi: Database Migration CI run 51470364244 SUCCESS (clean migration test), Supabase Functions CI run 51470392866 SUCCESS (Deno check). Mini Universe CI untuk beberapa commit UI perantara sempat cancelled karena ada push berikutnya; validasi penuh source terkini lulus pada run 51471999159. Migration tetap belum diterapkan ke Production dan Edge Function belum dideploy.
 - E2E wajib: admin vs akun player, force close waiting/starting/racing, race attempt aktif ditutup, membership hilang dari current room, Realtime room refresh, riwayat attempt dan poin tetap ada, serta penutupan berulang bersifat idempotent.
 - Sisa pekerjaan berikutnya: kontrol riwayat aktivitas (filter/sort/pagination dan pilihan data), dengan pemisahan data operasional dari hasil attempt/ledger. Penghapusan riwayat skor/poin tetap tidak boleh menjadi aksi massal tanpa kebijakan retensi dan dampak yang jelas.
 
@@ -116,3 +116,12 @@ Detail temuan dan urutan batch: [Audit Terpadu Admin, Lounge, Hub Game, dan Hasi
 
 ### Koreksi migration ledger question-cache — 24 Desember 2026
 Dua migration question-cache/assignment terbukti cocok byte-for-byte dengan SQL yang tersimpan di Production. Nama file source sudah diselaraskan ke versi ledger `20261223124703` dan `20261223125137` tanpa mengubah SQL. Gap Production yang tersisa hanya empat migration room/admin/Presence yang tercantum pada [audit rilis](PRODUCTION_RELEASE_GAP_AUDIT_2026-12-24.md). CI penyelarasan masih berjalan; tidak ada perubahan Production.
+
+
+## Rilis Production — 24 Desember 2026
+- [x] Empat migration room/gameplay/admin/Presence diterapkan dan diverifikasi pada Supabase Production.
+- [x] Ledger Production dan nama file source diselaraskan; 30/30 versi migration memiliki pasangan source.
+- [x] Edge Functions Production aktif: racing-lobby v7, racing-game v13, leaderboard v9, admin-player-management v10; file aktif cocok persis dengan source.
+- [x] Vercel Production deployment dpl_Dp59CgQcpe9hyG53GxjuRtKvGib2 READY pada commit 04717fefa5d1d2b4662cb342c0f8e5968f3802f5; route utama, login, games, leaderboard, admin rooms, dan lounge memberi HTTP 200.
+- [ ] E2E dua akun/perangkat dan pemeriksaan visual desktop/mobile. Rilis tidak lagi ditahan sambil menunggu E2E.
+- Detail bukti: [PRODUCTION_RELEASE_GAP_AUDIT_2026-12-24.md](PRODUCTION_RELEASE_GAP_AUDIT_2026-12-24.md).
