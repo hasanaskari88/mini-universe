@@ -10,7 +10,8 @@ export default function AdminActivityDashboard(){
  const [data,setData]=useState<Payload|null>(null),[busy,setBusy]=useState(true),[error,setError]=useState(""),[tab,setTab]=useState("ringkasan");
  const [historySearch,setHistorySearch]=useState(""),[historyStatus,setHistoryStatus]=useState("all"),[historyType,setHistoryType]=useState("all"),[historySort,setHistorySort]=useState("newest"),[historyPage,setHistoryPage]=useState(0);
  const load=useCallback(async(page=historyPage)=>{setBusy(true);setError("");const {data:result,error:invokeError}=await createClient().functions.invoke<Payload>("admin-player-management",{body:{action:"activity-summary",historyPage:page,historyStatus,historyType,historySort,historySearch:historySearch.trim()}});if(invokeError||result?.error){setError(result?.error??"Rekap belum dapat dimuat. Periksa koneksi dan sesi pengelola.");setBusy(false);return;}setData(result);setBusy(false);},[historyPage,historyStatus,historyType,historySort,historySearch]);
- // eslint-disable-next-line react-hooks/exhaustive-deps\n useEffect(()=>{void load(0);},[]);
+ // eslint-disable-next-line react-hooks/exhaustive-deps
+ useEffect(()=>{void load(0);},[]);
  const stats=data?.stats;
  return <section className="admin-activity">
   <div className="admin-activity-toolbar"><span>{busy?"Memuat data server...":"Data langsung dari database Grisan"}</span><button type="button" className="player-refresh" onClick={()=>void load()} disabled={busy}>{busy?"Memuat...":"↻ Segarkan"}</button></div>
