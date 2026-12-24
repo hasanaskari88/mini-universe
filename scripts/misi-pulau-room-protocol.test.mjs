@@ -67,7 +67,8 @@ test("snapshot rejects wrong room, non-host, wrong match and stale sequence", ()
     ...message, hostPlayerId: players[1],
   }, context), "not_host");
   assert.equal(validateMissionSnapshotMessage({ ...message, matchId: "other" }, context), "wrong_match");
-  assert.equal(validateMissionSnapshotMessage(message, { ...context, lastSeq: 0 }), "stale_snapshot");
+  assert.equal(validateMissionSnapshotMessage(message, { ...context, lastSeq: 1 }), "stale_snapshot");
+  assert.equal(validateMissionSnapshotMessage(message, { ...context, lastSeq: 0 }), null);
 });
 
 test("snapshot rejects roster drift and malformed state structures", () => {
