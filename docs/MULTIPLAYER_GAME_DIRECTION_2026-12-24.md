@@ -106,3 +106,11 @@ Referensi resmi: https://supabase.com/docs/guides/realtime/broadcast dan https:/
 - Untuk Misi Pulau, client tetap dapat memakai private room Broadcast INSERT policy yang dibatasi membership. Gunakan payload kecil, event diskret, dan sequence guard; jangan menulis tiap aksi ke database.
 - Global announcement berada pada topic terpisah dan tidak boleh digunakan untuk sinkronisasi state game.
 - Tes unit validasi teks dan Deno check telah lulus; E2E authorization/channel dua akun masih pending.
+
+## Implementasi core Misi Pulau — 24 Desember 2026
+- Ditambahkan modul murni `lib/games/misi-pulau-core.mjs` sebagai fondasi aturan permainan, tanpa UI, koneksi Realtime, atau penulisan database.
+- Versi awal memakai satu pion tim yang digerakkan bergiliran, dua variasi peta 6×6 deterministik dari matchId, tiga artefak, tiga gerbang soal perkalian/pembagian, dan satu titik pulang.
+- Event lokal memiliki `matchId`, `seq`, `actorId`, `actionId`, dan aksi terbatas `move`/`answer`. Reducer menolak match salah, event lama/lompat, pemain bukan giliran, payload terlalu besar, gerakan keluar peta/menabrak tembok, dan aksi saat tantangan belum selesai.
+- Tantangan menghasilkan soal deterministik dari matchId dan gerbang. Jawaban salah mempertahankan giliran dan tantangan; jawaban benar membuka gerbang lalu meneruskan giliran.
+- Tes Node mencakup validasi jumlah/keunikan pemain, layout deterministik, ukuran dan urutan event, giliran, batas peta, tembok, tantangan benar/salah, immutability, kondisi menang, dan keterjangkauan semua artefak/titik pulang pada kedua layout.
+- Ini baru core lokal yang dapat diuji. Belum ada peluncuran dari Lounge, adapter Broadcast, UI permainan, pemulihan snapshot, atau RPC hasil. Jangan aktifkan di katalog/Production sebelum integrasi dan CI selesai.
