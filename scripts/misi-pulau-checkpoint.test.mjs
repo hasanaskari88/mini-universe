@@ -2,6 +2,10 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createMissionState } from "../lib/games/misi-pulau-core.mjs";
 import { createMissionCheckpoint, restoreMissionCheckpoint } from "../lib/games/misi-pulau-checkpoint.mjs";
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+
+const migration = readFileSync(fileURLToPath(new URL("../supabase/migrations/20261224170000_add_misi_pulau_solo_checkpoints.sql", import.meta.url)), "utf8");
 
 test("checkpoint stores only resume-critical progress, not turn/event history", () => {
   const state = createMissionState("123e4567-e89b-42d3-a456-426614174000", ["player"]);
@@ -46,4 +50,21 @@ test("rejects malformed positions, unknown artifacts, duplicate gates, and inval
     { ...base, openedGates: ["gerbang-1", "gerbang-1"] },
     { ...base, status: "active" },
   ]) assert.throws(() => restoreMissionCheckpoint(invalid, "player", createMissionState), /Checkpoint/);
+});
+
+test("database checkpoint is one row per player and only writable through authenticated RPC", () => {
+  assert.match(migration, /player_id uuid primary key/);
+  assert.match(migration, /alter table public\.misi_pulau_progress enable row level security/);
+  assert.match(migration, /revoke all on public\.misi_pulau_progress from anon, authenticated, public/);
+  assert.match(migration, /auth\.uid\(\)/);
+  assert.match(migration, /grant execute on function public\.save_misi_pulau_checkpoint\(jsonb\) to authenticated/);
+  assert.match(migration, /grant execute on function public\.get_misi_pulau_checkpoint\(\) to authenticated/);
+});
+
+test("database checkpoint validates compact position and milestone identifiers", () => {
+  assert.match(migration, /invalid_checkpoint_position/);
+  assert.match(migration, /invalid_checkpoint_artifacts/);
+  assert.match(migration, /invalid_checkpoint_gates/);
+  assert.match(migration, /invalid_checkpoint_status/);
+  assert.match(migration, /on conflict \(player_id\) do update/);
 });
