@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
+import MisiPulauWorld from "./world";
 import { applyMissionEvent, createMissionState, getMissionLayout, type MissionEvent, type MissionState } from "../../../lib/games/misi-pulau-core.mjs";
 import { createMissionCheckpoint, restoreMissionCheckpoint, shouldSaveMissionCheckpoint } from "../../../lib/games/misi-pulau-checkpoint.mjs";
 import { createSerialSaveQueue } from "../../../lib/games/serial-save-queue.mjs";
@@ -193,21 +194,12 @@ export default function MisiPulauSoloClient() {
               <div className="misi-player is-turn"><span>🧑‍🚀</span><b>Penjelajah</b><small>GILIRANMU</small></div>
             </div>
             <div className="misi-pulau-game-layout">
-              <section className="misi-pulau-board" aria-label="Peta Misi Pulau">
-                {Array.from({ length: layout.size * layout.size }, (_, index) => {
-                  const x = index % layout.size;
-                  const y = Math.floor(index / layout.size);
-                  const wall = layout.walls.some((point) => point.x === x && point.y === y);
-                  const artifact = current.artifacts.find((item) => item.x === x && item.y === y && !item.collected);
-                  const gate = layout.gates.find((item) => item.x === x && item.y === y);
-                  const gateOpen = gate ? current.openedGates.includes(gate.id) : false;
-                  const pawn = current.position.x === x && current.position.y === y;
-                  const exit = layout.exit.x === x && layout.exit.y === y;
-                  const content = pawn ? "🧑‍🚀" : wall ? "🌳" : artifact ? ({ bintang: "⭐", kompas: "🧭", mutiara: "🐚" } as Record<string, string>)[artifact.id] : gate ? (gateOpen ? "🟢" : "🔒") : exit ? "🚪" : "";
-                  const classes = ["misi-tile", wall ? "is-wall" : "", artifact ? "has-artifact" : "", gate && !gateOpen ? "is-gate" : "", pawn ? "has-pawn" : "", exit ? "is-exit" : ""].filter(Boolean).join(" ");
-                  return <div className={classes} key={index} aria-label={"Petak " + (x + 1) + "," + (y + 1)}>{content}</div>;
-                })}
-              </section>
+              <MisiPulauWorld
+                state={current}
+                playerName="Penjelajah"
+                onMove={(direction) => void submitAction({ type: "move", direction })}
+                disabled={disabled}
+              />
               <aside className="misi-pulau-side">
                 <div className="misi-pulau-turn"><small>MODE PETUALANGAN</small><strong>Penjelajah Tunggal</strong><span>Semua langkah menjadi giliranmu.</span></div>
                 <div className="misi-pulau-artifacts">
