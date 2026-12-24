@@ -948,3 +948,29 @@ html:has(.buto-playing),body:has(.buto-playing){height:100%;overflow:hidden}
 .admin-question-assignments button{padding:10px 13px;border-radius:10px;background:#174e4c;color:#fff;font-size:10px;font-weight:1000;white-space:nowrap}
 .admin-question-assignments button:disabled{opacity:.4;cursor:not-allowed}
 @media(max-width:700px){.admin-question-assignments article{grid-template-columns:1fr}.admin-question-assignments button{width:100%}}
+
+/* Admin room management */
+.admin-room-control{display:grid;gap:14px;margin:22px 0}
+.admin-room-toolbar,.admin-room-pagination{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#617487;font-size:11px}
+.admin-room-filters{display:grid;grid-template-columns:minmax(150px,.7fr) minmax(220px,1.3fr);gap:10px}
+.admin-room-filters label{display:grid;gap:6px;color:#536b7d;font-size:11px;font-weight:800}
+.admin-room-filters input,.admin-room-filters select{width:100%;min-width:0;padding:11px 12px;border:1px solid #d5e2e8;border-radius:11px;background:#fff;color:#29485b;font:inherit}
+.admin-room-list{display:grid;gap:10px}
+.admin-room-card{display:grid;gap:10px;padding:14px;border:1px solid #dce7ed;border-radius:15px;background:#fbfdff}
+.admin-room-card>header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.admin-room-card>header>div{display:grid;gap:4px;min-width:0}
+.admin-room-card>header strong{color:#194657;font-size:14px;letter-spacing:.06em}
+.admin-room-card>header small,.admin-room-card p{color:#6b7f8d;font-size:11px;line-height:1.5}
+.admin-room-status{flex:0 0 auto;padding:6px 9px;border-radius:999px;background:#edf2f5;color:#526879;font-size:10px;font-weight:900}
+.admin-room-status.status-waiting{background:#fff4d8;color:#8b6414}
+.admin-room-status.status-starting,.admin-room-status.status-racing{background:#e1f5ee;color:#147257}
+.admin-room-status.status-cancelled{background:#fce9e9;color:#a13c42}
+.admin-room-status.status-finished{background:#e8eefb;color:#455f99}
+.admin-room-meta{display:flex;flex-wrap:wrap;gap:7px}
+.admin-room-meta span{padding:5px 8px;border-radius:8px;background:#eef4f7;color:#526b7a;font-size:10px}
+.admin-room-card p{margin:0}
+.admin-room-close{justify-self:start;padding:9px 13px;border:1px solid #efc4c4;border-radius:10px;background:#fff0ef;color:#9c3434;font-size:11px;font-weight:900}
+.admin-room-close:disabled{opacity:.55;cursor:wait}
+.admin-room-pagination{padding-top:5px}
+.admin-room-pagination>span{color:#718594;font-size:10px}
+@media(max-width:650px){.admin-room-filters{grid-template-columns:1fr}.admin-room-card>header{align-items:flex-start}.admin-room-pagination{flex-wrap:wrap}.admin-room-pagination>span{order:-1;width:100%;text-align:center}}
