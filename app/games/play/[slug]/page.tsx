@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useParams, useSearchParams } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
@@ -37,9 +37,10 @@ export default function UniverseGamePlayerPage() {
   const [saved, setSaved] = useState<SavedResult | null>(null);
   const [notice, setNotice] = useState("");
 
-  async function saveResult(result: GameResult) {
+  const saveResult = useCallback(async (result: GameResult) => {
     if (savingRef.current || handledRunsRef.current.has(result.runId)) return;
     savingRef.current = true;
+    setSaved(null);
     pendingRef.current = result;
     setPending(result);
     setSaving(true);
@@ -72,7 +73,7 @@ export default function UniverseGamePlayerPage() {
       savingRef.current = false;
       setSaving(false);
     }
-  }
+  }, [slug]);
 
   useEffect(() => {
     const onMessage = (event: MessageEvent) => {
@@ -86,7 +87,7 @@ export default function UniverseGamePlayerPage() {
     };
     window.addEventListener("message", onMessage);
     return () => window.removeEventListener("message", onMessage);
-  }, [slug]);
+  }, [slug, saveResult]);
 
   return (
     <main style={{ minHeight: "100vh", background: "#10172b", color: "#fff", display: "flex", flexDirection: "column" }}>
