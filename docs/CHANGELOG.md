@@ -4,7 +4,9 @@
 - Menjelaskan Room bersama saat ini khusus Grisan Circuit; game HTML tetap standalone sampai sesi multiplayer server tersedia.
 - Hall of Fame membedakan agregasi poin dari ledger dengan hasil balapan server, termasuk penjelasan saat poin semua akun masih nol.
 - Browser room kembali memakai scroll halaman normal, bukan area scroll internal.
-- Detail: [Audit UX Lounge Universe](LOUNGE_UNIVERSE_UX_AUDIT_2026-12-24.md). CI dan deployment Production batch ini menunggu.
+- Mini Universe CI `51482857002` SUCCESS; Code Archive `51483047337` SUCCESS, artifact `17725793988`.
+- Production deployment `dpl_6Zumoddsm4TkDAjdqrJK3Q753Xa1` READY; route `/lounge`, `/games`, `/leaderboard` HTTP 200.
+- Detail: [Audit UX Lounge Universe](LOUNGE_UNIVERSE_UX_AUDIT_2026-12-24.md).
 
 ## 24 Desember 2026 — audit hasil game HTML
 - Mengonfirmasi dua game HTML masih standalone dan seluruh skor/hasil dihitung di browser.
