@@ -23,7 +23,7 @@ Deno.serve(async(req:Request)=>{
  const {data:me,error:meError}=await admin.from("game_profiles").select("id,role,class_id").eq("id",userData.user.id).maybeSingle();
  if(meError||!me||!["player","admin"].includes(me.role))return reply({error:"Peringkat hanya tersedia untuk akun pemain dan admin."},403);
  let body:Record<string,unknown>;try{body=await req.json();}catch{return reply({error:"Permintaan tidak valid."},400);}
- const scope=body.scope==="class"||body.scope==="school"?body.scope:"global",mode=body.mode==="racing"?"racing":"overall";
+ const scope=body.scope==="class"||body.scope==="school"?body.scope:"global",mode=body.mode==="racing"?"racing":body.mode==="mission"?"mission":"overall";
  const {data:activeSeason,error:seasonError}=await admin.from("universe_seasons").select("id,name,starts_at").eq("status","active").maybeSingle();
  if(seasonError||!activeSeason)return reply({error:"Season aktif belum tersedia."},503);
  const [profileResult,classResult]=await Promise.all([
@@ -37,7 +37,18 @@ Deno.serve(async(req:Request)=>{
  if(scope==="class"){if(!me.class_id||!myClass){filtered=[];message="Akunmu belum ditempatkan di kelas oleh pengelola.";}else filtered=filtered.filter(player=>player.class_id===me.class_id);}
  else if(scope==="school"){if(!myClass){filtered=[];message="Kelas dan sekolah akunmu belum diatur oleh pengelola.";}else filtered=filtered.filter(player=>{const cls=player.class_id?classById.get(player.class_id):undefined;return cls?.school_name===myClass.school_name;});}
  let allRanked:{id:string;displayName:string;className:string;schoolName:string;points:number;correctCount?:number;totalQuestions?:number;elapsedSeconds?:number}[];
- if(mode==="racing"){
+ if(mode==="mission"){
+  const records:{player_id:string;elapsed_ms:number;points_awarded:number;correct_count:number;total_questions:number;completed_at:string}[]=[];
+  for(let from=0;;from+=1000){
+   const {data,error}=await admin.from("misi_pulau_records").select("player_id,elapsed_ms,points_awarded,correct_count,total_questions,completed_at").eq("season_id",activeSeason.id).order("elapsed_ms",{ascending:true}).range(from,from+999);
+   if(error)return reply({error:"Rekor waktu Misi Pulau belum dapat dimuat."},500);
+   records.push(...(data??[]));if(!data||data.length<1000)break;
+  }
+  const bestByPlayer=new Map<string,{elapsedSeconds:number;points:number;correctCount:number;totalQuestions:number;completedAt:number}>();
+  for(const record of records){const candidate={elapsedSeconds:Number(record.elapsed_ms)/1000,points:Number(record.points_awarded)||0,correctCount:Number(record.correct_count)||0,totalQuestions:Number(record.total_questions)||15,completedAt:new Date(record.completed_at).getTime()};const current=bestByPlayer.get(record.player_id);if(!current||candidate.elapsedSeconds<current.elapsedSeconds||(candidate.elapsedSeconds===current.elapsedSeconds&&candidate.points>current.points))bestByPlayer.set(record.player_id,candidate);}
+  allRanked=filtered.flatMap(player=>{const best=bestByPlayer.get(player.id);if(!best)return[];const cls=player.class_id?classById.get(player.class_id):undefined;return[{id:player.id,displayName:player.display_name,className:cls?.name??"Belum ada kelas",schoolName:cls?.school_name??"—",points:best.points,correctCount:best.correctCount,totalQuestions:best.totalQuestions,elapsedSeconds:best.elapsedSeconds}];}).sort((a,b)=>(a.elapsedSeconds??Number.POSITIVE_INFINITY)-(b.elapsedSeconds??Number.POSITIVE_INFINITY)||b.points-a.points||a.displayName.localeCompare(b.displayName,"id"));
+  if(allRanked.length===0&&!message)message="Belum ada petualangan Misi Pulau yang selesai pada lingkup ini.";
+ }else if(mode==="racing"){
   const attempts:{player_id:string;correct_count:number;boost:number;elapsed_ms:number|null;created_at:string;completed_at:string|null}[]=[];
   for(let from=0;;from+=1000){
    const {data,error}=await admin.from("racing_attempts").select("player_id,correct_count,boost,elapsed_ms,created_at,completed_at,season_id").eq("season_id",activeSeason.id).eq("status","completed").in("attempt_type",["practice","race"]).not("completed_at","is",null).order("completed_at",{ascending:true}).range(from,from+999);
@@ -64,5 +75,5 @@ Deno.serve(async(req:Request)=>{
   allRanked=filtered.map(player=>{const cls=player.class_id?classById.get(player.class_id):undefined;return{id:player.id,displayName:player.display_name,className:cls?.name??"Belum ada kelas",schoolName:cls?.school_name??"—",points:totals.get(player.id)??0};}).sort((a,b)=>b.points-a.points||a.displayName.localeCompare(b.displayName,"id"));
  }
  const myIndex=allRanked.findIndex(item=>item.id===me.id),ranked=allRanked.slice(0,100),entries=ranked.map(({id,...item},index)=>({rank:index+1,...item})),myEntry=myIndex>=0?allRanked[myIndex]:undefined;
- return reply({season:{id:activeSeason.id,name:activeSeason.name,startsAt:activeSeason.starts_at},scope,mode,scopeLabel:scope==="global"?"Global":scope==="class"?(myClass?.name??"Kelas"):(myClass?.school_name??"Sekolah"),entries,myRank:myIndex>=0?myIndex+1:null,myPoints:mode==="racing"?(myEntry?.points??0):(allRanked.find(item=>item.id===me.id)?.points??0),totalPlayers:allRanked.length,message});
+ return reply({season:{id:activeSeason.id,name:activeSeason.name,startsAt:activeSeason.starts_at},scope,mode,scopeLabel:scope==="global"?"Global":scope==="class"?(myClass?.name??"Kelas"):(myClass?.school_name??"Sekolah"),entries,myRank:myIndex>=0?myIndex+1:null,myPoints:mode==="racing"||mode==="mission"?(myEntry?.points??0):(allRanked.find(item=>item.id===me.id)?.points??0),myElapsedSeconds:mode==="mission"?(myEntry?.elapsedSeconds??null):null,totalPlayers:allRanked.length,message});
 });
