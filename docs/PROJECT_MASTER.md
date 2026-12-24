@@ -1203,3 +1203,17 @@ Lounge browser memakai warna ceria, header identitas ringkas, dropdown Jelajahi 
 - Migration `20261224120000_add_selected_game_to_racing_rooms.sql` menambahkan `game_slug` dengan default aman `grisan-circuit` untuk semua room lama dan RPC game-aware yang baru.
 - Edge Function lobby memvalidasi game aktif di server; Edge Function racing menolak room yang bukan Grisan Circuit agar tidak salah meluncurkan balapan.
 - Belum diterapkan ke Supabase Production atau dideploy. Migration dan Edge Function perlu lulus CI terlebih dahulu; setelah itu gerbang deployment tetap terpisah.
+
+## Verifikasi Lounge room multi-game — 24 Desember 2026
+- Lounge memakai satu backend room. Host memilih game sebelum membuat room; daftar room menampilkan game, kode, host, jumlah pemain, dan status.
+- Katalog bersama ada di `lib/games/room-catalog.json`; hanya Grisan Circuit aktif untuk room saat ini. Misi Pulau tetap nonaktif sampai adapter/UI multiplayer siap.
+- Lobby server memvalidasi game saat create dan join. Racing-game serta Lounge UI menolak jalur balapan untuk slug selain Grisan Circuit.
+- Migration game-aware dan Edge Function sudah lulus CI lokal, tetapi belum diterapkan/deploy ke Production.
+
+### Verifikasi akhir room multi-game — 24 Desember 2026
+- Mini Universe CI #688 (run `51515658862`) **SUCCESS** pada source commit `ecb3fc587952f828355a4b0cd8ceec731ead3539`: 26 tes gabungan, Content Pack tests/validation, TypeScript check, dan production build lulus.
+- Supabase Functions CI #84 (run `51515210166`) **SUCCESS**: Deno check untuk seluruh Edge Functions, termasuk `racing-lobby` dan `racing-game`; helper room catalog berbagi JSON yang sama dengan UI.
+- Database Migration CI #33 (run `51514553421`) **SUCCESS**: seluruh migration diuji dari database Supabase lokal kosong, termasuk penambahan `game_slug` dan RPC create-room game-aware.
+- Code Archive #842 (run `51515658823`) **SUCCESS**, artifact `17738949107`, 459.486 byte, source commit `ecb3fc587952f828355a4b0cd8ceec731ead3539`. SHA arsip cocok dengan `main` saat verifikasi.
+- Tes CI sempat menemukan dan membantu memperbaiki: kolom `game_slug` yang belum diambil oleh query aktivasi race, serta jalur impor katalog JSON yang keliru. Tes katalog dan seluruh pemeriksaan akhir lulus setelah koreksi.
+- Migration belum diterapkan ke Supabase Production; Edge Function dan frontend belum dideploy. E2E dua akun/perangkat masih pending.
