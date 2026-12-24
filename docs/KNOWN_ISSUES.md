@@ -80,3 +80,14 @@ Status audit pendukung: [Audit Terpadu Admin, Lounge, Hub Game, dan Hasil](UNIVE
 - [x] Mini Universe CI run 51471999159 dan Code Archive run 51471999039 SUCCESS; artifact 17721975337 mencakup source commit 4a95921.
 - [ ] Uji manual: ganti akun saat daftar room, room waiting, room finished, serta saat leave gagal karena koneksi.
 - Catatan: jika leave gagal saat outage, membership room dapat tertinggal sampai expiry atau ditangani admin. Tidak ada penghapusan attempt/ledger.
+
+
+## 24 Desember 2026 — Koneksi room
+- [x] Hapus pemasangan access token Realtime satu kali secara manual; gunakan sinkronisasi token oleh Supabase Auth client.
+- [x] Setelah Realtime berhasil subscribe/reconnect, ambil satu snapshot room dari server untuk menyelaraskan status yang mungkin terlewat.
+- [x] Realtime bukan syarat tombol SIAP/KELUAR/MULAI; tampilkan status TERHUBUNG/MENYAMBUNG.
+- [x] Batasi waktu request lobby 12 detik dan sign-out 10 detik agar UI tidak terkunci tanpa batas.
+- [x] Jadikan tombol SIAP penanda opsional; host cukup memerlukan minimal dua pemain untuk memulai, dengan validasi server lain tetap aktif.
+- [ ] Telusuri penolakan private channel `Unauthorized` pada sesi browser nyata; log historis tidak menunjukkan klaim sub token.
+- [ ] Uji dua akun/perangkat: reconnect, perubahan roster, siap opsional, host mulai, dan keluar saat koneksi putus.
+- [ ] Terapkan migration hanya setelah gerbang pengujian dan persetujuan rilis; tidak ada perubahan Production pada batch ini.
