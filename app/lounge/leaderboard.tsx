@@ -26,7 +26,8 @@ export default function LoungeLeaderboard(){
   <header><div><span>🏆 HALL OF FAME</span><h2>Klasemen Universe</h2><small className="lounge-season-label">{result?.season?.name??"Season aktif"} · {mode==="overall"?"Total poin resmi dari riwayat aktivitas akun.":mode==="racing"?"Hasil terbaik dari attempt Grisan Circuit yang selesai.":"Waktu tercepat dari petualangan Misi Pulau yang selesai."}</small></div><button type="button" onClick={()=>void load(scope,mode)} disabled={busy} aria-label="Segarkan klasemen">↻</button></header>
   <nav className="lounge-leaderboard-modes" aria-label="Jenis klasemen">
    <button type="button" className={mode==="overall"?"active":""} onClick={()=>setMode("overall")}>⭐ POIN UNIVERSE</button>
-   <button type="button" className={mode==="racing"?"active":""} onClick={()=>setMode("racing")}>🏁 HASIL BALAPAN</button>\n   <button type="button" className={mode==="mission"?"active":""} onClick={()=>setMode("mission")}>🏝️ MISI PULAU</button>
+   <button type="button" className={mode==="racing"?"active":""} onClick={()=>setMode("racing")}>🏁 HASIL BALAPAN</button>
+   <button type="button" className={mode==="mission"?"active":""} onClick={()=>setMode("mission")}>🏝️ MISI PULAU</button>
   </nav>
   <nav aria-label="Lingkup klasemen">{([{id:"global",label:"🌐 Universe"},{id:"school",label:"🏫 Sekolah"},{id:"class",label:"📚 Kelas"}] as const).map(item=><button key={item.id} type="button" className={scope===item.id?"active":""} onClick={()=>setScope(item.id)}>{item.label}</button>)}</nav>
   {result?.myRank?<div className="lounge-leaderboard-mine"><strong>Posisimu #{result.myRank}</strong><span>{mode==="mission"?(result.myElapsedSeconds!=null?Math.floor(result.myElapsedSeconds/60).toString().padStart(2,"0")+":"+Math.floor(result.myElapsedSeconds%60).toString().padStart(2,"0")+" · ":""):""}{result.myPoints.toLocaleString("id-ID")} {mode==="racing"?"poin balapan":"poin"} · {result.totalPlayers} peserta</span></div>:null}
