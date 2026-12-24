@@ -16,7 +16,7 @@ export default function AvatarThumbnail({ config, avatarKey = "explorer-01", nam
       <rect x="31" y="48" width="34" height="27" rx="4" fill={c.shirtColor} />
       {c.outfitStyle === "jacket" ? <><rect x="31" y="48" width="7" height="27" fill={c.accessoryColor} /><rect x="58" y="48" width="7" height="27" fill={c.accessoryColor} /></> : null}
       {c.outfitStyle === "hoodie" ? <rect x="39" y="45" width="18" height="8" rx="3" fill={c.shirtColor} stroke="#ffffff66" /> : null}
-      {c.outfitStyle === "overalls" ? <><rect x="36" y="58" width="24" height="17" fill="#4c79b9" /><rect x="37" y="49" width="5" height="12" fill="#4c79b9" /><rect x="54" y="49" width="5" height="12" fill="#4c79b9" /></> : null}
+      {c.outfitStyle === "overalls" ? <><rect x="36" y="58" width="24" height="17" fill="#4c79b9" /><rect x="37" y="49" width="5" height="12" fill="#4c79b9" /><rect x="54" y="49" width="5" height="12" fill="#4c79b9" /></> : null}\n      {c.outfitStyle === "varsity" || c.outfitStyle === "robe" ? <><rect x="31" y="48" width="7" height="27" fill={c.accessoryColor} /><rect x="58" y="48" width="7" height="27" fill={c.accessoryColor} /><rect x="47" y="48" width="2" height="27" fill="#34415f" /></> : null}\n      {c.outfitStyle === "dress" ? <path d="M34 57 L62 57 L68 78 L28 78 Z" fill={c.shirtColor} /> : null}\n      {c.outfitStyle === "spacesuit" ? <><rect x="37" y="53" width="22" height="17" rx="3" fill={c.accessoryColor} /><rect x="44" y="57" width="8" height="7" fill="#34415f" /></> : null}
       <rect x="34" y="72" width="12" height="11" fill={c.pantsColor} />
       <rect x="50" y="72" width="12" height="11" fill={c.pantsColor} />
       <rect x="31" y="81" width="17" height="6" rx="2" fill={c.shoeColor} />
@@ -32,7 +32,7 @@ export default function AvatarThumbnail({ config, avatarKey = "explorer-01", nam
       {c.hairStyle === "long" || c.hairStyle === "bob" ? <><rect x="26" y="28" width="8" height={c.hairStyle === "long" ? 30 : 20} fill={c.hairColor} /><rect x="62" y="28" width="8" height={c.hairStyle === "long" ? 30 : 20} fill={c.hairColor} /></> : null}
       {c.hairStyle === "curly" ? <><rect x="31" y="12" width="9" height="9" fill={c.hairColor} /><rect x="43" y="10" width="10" height="10" fill={c.hairColor} /><rect x="56" y="12" width="9" height="9" fill={c.hairColor} /></> : null}
       {c.hairStyle === "ponytail" ? <rect x="64" y="25" width="9" height="20" fill={c.hairColor} /> : null}
-      {c.hairStyle === "bun" ? <rect x="42" y="7" width="13" height="10" fill={c.hairColor} /> : null}
+      {c.hairStyle === "bun" ? <rect x="42" y="7" width="13" height="10" fill={c.hairColor} /> : null}\n      {c.hairStyle === "afro" ? <><rect x="25" y="9" width="46" height="15" rx="7" fill={c.hairColor} /><rect x="29" y="5" width="10" height="10" fill={c.hairColor} /><rect x="45" y="3" width="10" height="10" fill={c.hairColor} /><rect x="58" y="7" width="10" height="10" fill={c.hairColor} /></> : null}\n      {c.hairStyle === "mohawk" ? <rect x="43" y="4" width="10" height="19" fill={c.hairColor} /> : null}\n      {c.hairStyle === "sidepart" ? <rect x="27" y="14" width="28" height="8" fill={c.hairColor} /> : null}\n      {c.hairStyle === "twinbun" ? <><rect x="25" y="6" width="13" height="13" rx="4" fill={c.hairColor} /><rect x="58" y="6" width="13" height="13" rx="4" fill={c.hairColor} /></> : null}
       <rect x="37" y="32" width="5" height="5" fill={c.eyeColor} />
       <rect x="54" y="32" width="5" height="5" fill={c.eyeColor} />
       <rect x="42" y="44" width="12" height="2" fill="#714b45" />
