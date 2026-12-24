@@ -127,3 +127,10 @@ Referensi resmi: https://supabase.com/docs/guides/realtime/broadcast dan https:/
 - CI #663 SUCCESS pada commit `c9df036ba764753fe3d591d0d3135e959320df62`: 23 tes gabungan, ContentPack tests/validation, TypeScript, dan production build.
 - Snapshot sequence yang sama sengaja diterima agar client dapat meminta snapshot host setelah reconnect; sequence yang lebih lama tetap ditolak.
 - Adapter Realtime dan UI belum diintegrasikan. Status E2E, deploy, dan hasil ledger tetap pending.
+
+## Lounge room multi-game — 24 Desember 2026
+- Satu daftar room dan satu membership backend tetap dipakai untuk semua game room. Game dipilih host sebelum room dibuat, lalu metadata game ikut dikembalikan pada snapshot/list room.
+- Kartu room menampilkan game, kode, host, jumlah pemain, dan status agar pemain tahu apakah membuat room baru atau bergabung.
+- Hanya Grisan Circuit yang selectable saat ini. Misi Pulau nonaktif sebagai pilihan room sampai integrasi co-op selesai; jangan mengizinkan room Misi Pulau diluncurkan oleh `racing-game`.
+- Kolom `game_slug` memiliki default Grisan Circuit agar room lama tetap terbaca. RPC baru menerima slug eksplisit dan Edge Function lobby memvalidasi game yang aktif.
+- Migration dan Edge Function tersimpan di repo, belum diterapkan/deploy ke Production. CI database, functions, frontend, dan arsip adalah gerbang berikutnya.
