@@ -75,6 +75,7 @@ Deno.serve(async (req: Request) => {
 
   if (action === "start") {
     const slug = typeof body.slug === "string" ? body.slug.trim() : "";
+    if (slug === "misi-pulau") return reply({ error: "Misi Pulau dimainkan melalui room bersama di Lounge." }, 409);
     if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) {
       return reply({ error: "Identitas game tidak valid." }, 400);
     }
