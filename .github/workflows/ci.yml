@@ -38,6 +38,9 @@ jobs:
       - name: Content Pack tests
         run: npm run test:content-packs
 
+      - name: Game core tests
+        run: npm run test:games
+
       - name: Validate Content Packs
         run: npm run validate:content-packs
 
