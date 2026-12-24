@@ -1,3 +1,12 @@
+## 24 Desember 2026 — baseline platform multi-game
+
+- Menyatukan inventaris permainan dengan kontrak baseline website: katalog tunggal, HTML-first runtime, hasil opsional satu kali di akhir, sinkronisasi room berbasis event, dan Map Pack modular.
+- Peta dirancang dapat diperluas dengan menambah area/chunk dan Map Pack lokal berversi; tidak memerlukan tabel peta atau log database.
+- Metadata katalog aktif kini menyatakan mode bermain, mode peluncuran, dan kebijakan hasil. Game baru tetap belum aktif sebelum runtime dan E2E siap.
+- Menegaskan batas biaya: nol query/insert database selama gameplay; Broadcast ephemeral tetap memakai kuota Realtime. Policy send anggota room mungkin perlu migration otorisasi sempit, bukan tabel/log aksi.
+- Tidak ada perubahan Production, database, Edge Function, atau deployment. Code Archive harus diverifikasi untuk commit terbaru setelah workflow selesai.
+- Detail: [Baseline Platform Game](GAME_PLATFORM_BASELINE_2026-12-24.md) · [Inventaris Game](GAME_INVENTORY_FUN_FIRST_2026-12-24.md).
+
 ## 24 Desember 2026 — arah game multiplayer tambahan
 
 - Audit katalog, room Lounge, private Realtime, dan integrasi hasil game menunjukkan fondasi room dan channel dapat dipakai ulang tanpa membuat backend room kedua.
