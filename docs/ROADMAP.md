@@ -104,3 +104,11 @@ Detail temuan dan urutan batch: [Audit Terpadu Admin, Lounge, Hub Game, dan Hasi
 - [x] Code Archive 51475613557 menghasilkan artifact 17722652443.
 - [ ] Apply migration dan deploy Production pada gerbang rilis.
 - [ ] E2E dua akun dan pemeriksaan visual desktop/mobile.
+
+
+## Audit rekonsiliasi Production — 24 Desember 2026
+- [x] Pemeriksaan baca-saja mengonfirmasi Production masih memakai `start_racing_room` dengan gate SIAP dan qualification lama.
+- [x] Objek question cache/assignment sudah ada, tetapi versi migration ledger berbeda dari nomor file source; jangan menjalankan migration up sebelum rekonsiliasi.
+- [x] Tabel/event admin room, fungsi force-close, dan policy INSERT Presence belum ada di Production.
+- [ ] Rekonsiliasi ledger dan definisi objek, lalu rilis DB → Edge Functions → Vercel secara terkoordinasi setelah gerbang disetujui.
+- Detail bukti dan urutan aman: [Audit Rekonsiliasi Supabase Production](PRODUCTION_RELEASE_GAP_AUDIT_2026-12-24.md).
