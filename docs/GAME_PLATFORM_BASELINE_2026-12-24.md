@@ -162,3 +162,11 @@ Batas ini adalah target desain, bukan jaminan kapasitas. Ukur penggunaan Realtim
 ## Batas klaim
 
 Dokumen ini adalah baseline arsitektur. Katalog metadata dan kontrak hasil ringan sudah ada sebagian; peluncuran room untuk game tambahan, policy Broadcast send, Map Pack runtime, dan E2E belum dianggap selesai. Tidak ada deployment atau perubahan database pada pembuatan dokumen ini.
+
+
+## Komunikasi pemain
+- [x] Dropdown Chat Room yang sudah ada dipertahankan untuk koordinasi anggota room; pesan hanya sementara dan room-scoped.
+- [x] Policy Realtime untuk pengiriman Broadcast oleh anggota room dibatasi pada topik room yang sesuai.
+- [x] Ikon Broadcast Universe global tersedia pada root layout lintas halaman; pengumuman muncul saat dipicu.
+- [x] Pengiriman broadcast global dibatasi untuk admin melalui Edge Function, sedangkan pemain terautentikasi hanya dapat menerima.
+- [ ] Verifikasi E2E dua akun/perangkat dan uji perpindahan halaman masih menunggu; belum ada deploy Edge Function/frontend dari batch ini.
