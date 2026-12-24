@@ -1528,3 +1528,74 @@ html:has(.buto-playing),body:has(.buto-playing){height:100%;overflow:hidden}
 @media (prefers-reduced-motion: reduce) {
   .online-lounge.room-browser::before { animation: none; }
 }
+
+
+/* Misi Pulau 3D world — playful island presentation shared by room and solo modes. */
+.misi-pulau-page {
+  background:
+    radial-gradient(ellipse at 9% 5%, #fff1b8 0, transparent 27rem),
+    radial-gradient(ellipse at 94% 13%, #a9eff0 0, transparent 30rem),
+    linear-gradient(145deg, #dff5ff 0%, #e8eaff 52%, #fff0dc 100%);
+}
+.misi-pulau-topbar {
+  max-width: 1240px; padding: 0 12px;
+  border-bottom: 1px solid #ffffffa8;
+}
+.misi-pulau-topbar strong { color: #194e72; }
+.misi-pulau-topbar a { color: #285c7d; }
+.misi-pulau-topbar span { color: #397c85; }
+.misi-pulau-shell { max-width: 1240px; }
+.misi-pulau-heading h1 { color: #174b70; text-shadow: 0 2px #ffffffa8; }
+.misi-pulau-heading p { color: #426b83; font-weight: 650; }
+.misi-pulau-game-layout {
+  grid-template-columns: minmax(0, 1.55fr) minmax(260px, .7fr);
+  align-items: stretch;
+  gap: 18px;
+}
+.misi-pulau-world-wrap { min-width: 0; }
+.misi-pulau-world {
+  position: relative; overflow: hidden; width: 100%; height: clamp(390px, 42vw, 570px);
+  border: 3px solid #ffffff; border-radius: 26px;
+  background: linear-gradient(180deg, #9bdfff, #d5f4ff);
+  box-shadow: 0 8px 0 #b8d8e7, 0 18px 38px #2d668b22;
+}
+.misi-pulau-world canvas { display: block; width: 100%; height: 100%; outline: none; }
+.misi-pulau-world-caption {
+  position: absolute; inset: 14px 14px auto;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  pointer-events: none;
+}
+.misi-pulau-world-caption span,
+.misi-pulau-world-caption b {
+  padding: 8px 11px; border: 1px solid #ffffffb8; border-radius: 999px;
+  background: #ffffffd9; color: #24536f; font-size: .65rem; font-weight: 1000;
+  box-shadow: 0 3px 10px #24536f16;
+}
+.misi-pulau-world-fallback {
+  position: absolute; inset: 0; z-index: 2; display: grid; place-items: center;
+  padding: 24px; background: #eaf7ff; color: #285a78; text-align: center; font-weight: 850;
+}
+.misi-pulau-side { gap: 13px; }
+.misi-pulau-turn,.misi-pulau-artifacts,.misi-pulau-challenge,.misi-pulau-controls,.misi-pulau-legend {
+  border-color: #ffffff; border-radius: 19px; background: #ffffffed;
+  box-shadow: 0 5px 0 #d7e8ef, 0 12px 24px #2c658216;
+}
+.misi-pulau-turn small,.misi-pulau-artifacts small,.misi-pulau-challenge small,.misi-pulau-controls small { color: #39788a; }
+.misi-pulau-turn strong,.misi-pulau-artifacts strong { color: #194e72; }
+.misi-pulau-turn span { color: #4b7185; }
+.misi-pulau-challenge { background: linear-gradient(145deg, #fff9e6, #ffefd0); }
+.misi-pulau-challenge strong { color: #714b19; }
+.misi-pulau-challenge button,.misi-pulau-victory button {
+  background: linear-gradient(120deg, #ff9a59, #ffc34d); color: #55331b;
+  box-shadow: 0 3px 0 #d88c40;
+}
+.misi-pulau-footer { color: #426d83; }
+@media(max-width:760px) {
+  .misi-pulau-game-layout { grid-template-columns: minmax(0, 1fr); }
+  .misi-pulau-world { height: min(88vw, 410px); min-height: 300px; border-radius: 19px; }
+  .misi-pulau-world-caption { inset: 9px 9px auto; }
+  .misi-pulau-world-caption span,.misi-pulau-world-caption b { padding: 6px 8px; font-size: .56rem; }
+}
+@media(prefers-reduced-motion: reduce) {
+  .misi-pulau-world canvas { scroll-behavior: auto; }
+}
