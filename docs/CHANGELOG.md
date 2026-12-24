@@ -905,3 +905,12 @@
 - **Beban backend:** tidak ada tabel, migration, Edge Function, Realtime event baru, atau dependency. Jeda solo menambah paling banyak satu pemanggilan checkpoint saat pemain menekan tombol simpan; room tetap lokal.
 - **Tes regresi:** gerak cardinal pada yaw 0/90 derajat, input netral, heading kamera terkunci, resume timestamp, callback penyimpanan solo/room, serta kontrak audio lokal.
 - **Batas verifikasi:** CI/TypeScript/build dan tes kode wajib lulus sebelum Production. Pengujian visual WebGL, audio browser, dan dua perangkat tetap dicatat sebagai E2E yang menunggu verifikasi nyata.
+
+
+### Rilis Production — batch kendali arah, jeda, dan audio Misi Pulau — 24 Desember 2026
+- PR #8 membawa perbaikan arah relatif kamera, tombol jeda/simpan/resume, dan audio lokal. CI PR #877 awalnya menemukan dua karakter newline literal pada callback solo/room; masalah diperbaiki melalui PR #9, bukan diabaikan.
+- Mini Universe CI #879 SUCCESS pada PR hotfix; Mini Universe CI #880 SUCCESS setelah merge main commit `1c83c04d371fd6f0d03e37dfc023b7ceced64987`: 90/90 game/protocol/regression tests, 4/4 Content Pack tests, validator, TypeScript, dan Production build lulus.
+- Production Vercel READY: `dpl_5GJUWrYfxno4YQxLKXatvSGnUMUi`, source commit `1c83c04d371fd6f0d03e37dfc023b7ceced64987`. Alias `https://mini-universe.vercel.app` dan `https://grisan-universe-heins14-6684.vercel.app` terpasang.
+- Code Archive #1292 SUCCESS: run `51563533055`, artifact `17759012072`, 560,964 bytes, SHA-256 `f0669a9b3a8f5f60e4111d29a0ba4a69ee28591129eaf5cf3ca76c851ee2c633`, source commit sama dengan Production.
+- Tidak ada perubahan Supabase: tanpa migration, tabel, RPC baru, Edge Function, Realtime event, atau dependency. Pause solo memakai RPC checkpoint lama; pause room hanya sessionStorage. Audio sepenuhnya lokal.
+- E2E visual WebGL, uji audio pada browser/HP, dan dua akun/perangkat belum diuji nyata dan tetap pending.
