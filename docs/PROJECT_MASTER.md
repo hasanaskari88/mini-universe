@@ -1248,3 +1248,10 @@ Lounge browser memakai warna ceria, header identitas ringkas, dropdown Jelajahi 
 - Poin kemenangan memakai RPC hasil idempoten yang sudah ada, satu kali per matchId.
 - Grisan Circuit mode solo sudah memakai dua rival AI lokal di Three.js; mereka disembunyikan pada balapan room, sehingga tidak dibuat akun dummy atau write Supabase.
 - Migration checkpoint masih hanya di repo, belum Production; deployment dan E2E masih menunggu gerbang terpisah.
+
+
+### Verifikasi koreksi roster satu pemain — 24 Desember 2026
+- Snapshot Realtime kini menerima roster 1–15 pemain; regression test baru memastikan room satu pemain dapat memulihkan snapshot host.
+- Mini Universe CI #770 (run 51523016788) SUCCESS pada commit c2627d7efcdf97417e1c0318d68e234592cb4a76: 46/46 game/protocol/regression tests, 4/4 Content Pack tests, validasi paket, TypeScript, dan production build lulus.
+- Code Archive #1040 (run 51523016830) SUCCESS, artifact 17741869121, 482.371 byte, source SHA c2627d7efcdf97417e1c0318d68e234592cb4a76.
+- Ini verifikasi kode dan build, bukan E2E. Migration Production, deployment, dan pengujian dua perangkat masih pending.
