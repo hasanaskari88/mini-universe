@@ -336,3 +336,17 @@ Dua migration question-cache/assignment terbukti cocok byte-for-byte dengan SQL 
 - [ ] Terapkan migration dan deploy Edge Function/frontend setelah gerbang persetujuan.
 - [ ] E2E dua akun/perangkat untuk game selection, room list/host, join, isolasi room, dan start.
 - [ ] Setelah integrasi Misi Pulau selesai, aktifkan slug-nya dalam katalog room dan tes alur co-op end-to-end.
+
+## Misi Pulau — integrasi runtime room (24 Desember 2026)
+- [x] Host memulai dari room Lounge yang sama; server memvalidasi host dan mengunci join saat pertandingan dimulai.
+- [x] Simpan `active_match_id` pada room agar anggota dapat melanjutkan setelah melewatkan Broadcast.
+- [x] Implementasikan halaman kooperatif 6×6, tiga artefak, tiga gerbang matematika, dan roster 2–15 pemain.
+- [x] Gunakan Broadcast room yang sama: turn_action, sync_request, state_sync. Tidak ada polling atau DB write per langkah.
+- [x] RLS batasi aksi pada identitas anggota, snapshot pada host, dan SELECT metadata hanya read-only untuk anggota room.
+- [x] Host dapat membantu giliran pemain yang offline; host disconnect membuat permainan pause, tanpa host migration.
+- [x] Satu RPC hasil idempoten per akun saat tim menang.
+- [x] Mini Universe CI #731 SUCCESS: ContentPack tests/validation, game/core/protocol/security tests, TypeScript, production build.
+- [x] Supabase Functions CI #90 SUCCESS untuk Edge Functions yang berubah.
+- [ ] Database Migration CI #44 dan Code Archive HEAD final: verifikasi sebelum mengunci batch.
+- [ ] Terapkan migration/deploy hanya setelah gerbang persetujuan terpisah.
+- [ ] E2E dua akun/perangkat: start event, roster, giliran, snapshot sync, host assist, host reconnect, hasil idempoten.
