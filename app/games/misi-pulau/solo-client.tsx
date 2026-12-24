@@ -27,6 +27,7 @@ export default function MisiPulauSoloClient() {
   const saveCheckpointRef = useRef<((state: MissionState) => Promise<void>) | null>(null);
   const resultBusyRef = useRef(false);
   const savedResultRunIdRef = useRef("");
+  // A saved result belongs to one matchId; an older response must not mark a newer journey as saved.
   const aliveRef = useRef(true);
   const [checkpointVersion, setCheckpointVersion] = useState(0);
   const layout = useMemo(() => gameState ? getMissionLayout(gameState.matchId) : null, [gameState?.matchId]);
