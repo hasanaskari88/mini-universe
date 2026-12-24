@@ -129,3 +129,11 @@ Source saat audit: `0e1fda3957bf6bc99b55e7cf1073981edc318673`.
 - Tidak ada migration Production, Edge deployment, atau Vercel deployment.
 
 Gerbang deployment: Batch A code gate lulus; Batch B menunggu clean reset migration versi terbaru. Private Realtime dan dua akun/perangkat tetap memerlukan E2E sebelum aktivasi room Misi Pulau di Production.
+
+## Hasil gerbang Batch B — 24 Desember 2026
+
+- Database Migration CI #56 (run `51528990320`) SUCCESS: stack Supabase disposable berhasil start dan seluruh migration berhasil diterapkan dari database kosong.
+- Migration hardening yang diuji adalah versi pada source `0e1fda3957bf6bc99b55e7cf1073981edc318673`; file migration pada commit dokumentasi ini tidak berubah. Compare commit membuktikan hanya lima file dokumentasi yang berubah setelah pengujian tersebut.
+- Mini Universe CI #787 (run `51528990282`) SUCCESS: game/protocol/security/checkpoint tests, Content Pack tests, validator, TypeScript, dan production build.
+- Code Archive #1112 (run `51529314654`) SUCCESS, artifact `17743204893`, 497.380 byte, source SHA `92fc5e5b33ced0e4dc877d990a08c644c59124a7`.
+- Gerbang kode dan clean migration reset untuk batch ini lulus. Production migration, Edge deploy, Vercel deploy, private Realtime E2E, dan dua perangkat masih belum dilakukan.
