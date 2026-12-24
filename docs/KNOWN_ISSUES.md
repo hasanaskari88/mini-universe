@@ -221,3 +221,11 @@ Tanggal pembaruan: 24 Desember 2026.
 - Rate limit di Edge Function bersifat best-effort per instance, bukan penghitung terdistribusi lintas instance. Ini cukup sebagai pagar ringan, bukan jaminan anti-spam global.
 - Unit tests dan Deno type-check telah ditambahkan; verifikasi WebSocket dua akun/perangkat, isolasi room, role player/admin, dan pergantian sesi masih pending.
 - Source belum dideploy setelah audit; jangan menganggap perubahan kode terakhir sudah aktif di website Production.
+
+## Misi Pulau — batasan integrasi awal (24 Desember 2026)
+- Koordinator state adalah host browser. Snapshot disimpan pada sessionStorage tab host, bukan database; host refresh pada tab yang sama dapat memulihkan state, tetapi kehilangan sesi/tab host dapat menghentikan pertandingan.
+- Tidak ada host migration. Jika host offline, semua pemain pause sampai host tersambung kembali.
+- Jika anggota biasa offline saat gilirannya, host dapat membantu menjalankan giliran. Presence mungkin memiliki jeda saat koneksi terputus.
+- Snapshot dan hasil kemenangan tetap dikirim melalui Broadcast/RPC yang sudah ada; tidak ada event log atau state per langkah di database.
+- Migration RLS, registrasi game, dan active_match_id belum diterapkan ke Production. Jangan deploy sebelum clean migration CI dan approval.
+- E2E dua akun/perangkat untuk Broadcast RLS, reconnect, host assist, dan idempotensi hasil masih pending.
