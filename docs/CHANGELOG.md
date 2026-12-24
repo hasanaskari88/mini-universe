@@ -1,3 +1,13 @@
+## Optimasi Hall of Fame kelas/sekolah — 25 Desember 2026
+- PR #25 merged ke main; runtime commit 7bbfb52539f2b71dee55989214669d0056bf2a10.
+- Scope kelas/sekolah kini menyaring profil dan sumber data poin/balapan/rekor berdasarkan ID peserta yang relevan; ID dibaca dalam chunk 100. Scope global tetap membaca seluruh data untuk menjaga ranking dan posisi pribadi tetap akurat.
+- Aturan total poin, best race, best time, tie-break, dan top 7 Lounge tidak berubah.
+- Regression tests leaderboard masuk suite test:games; 117 tes game/protokol/regresi, Content Pack, validator, TypeScript, dan Production build lulus.
+- PR CI #920, PR Supabase Functions CI #134, Main CI #921, dan Main Supabase Functions CI #135 SUCCESS.
+- Supabase Edge Function leaderboard Production ACTIVE v12 (verify_jwt=true). Vercel Production dpl_J5bHgxfCW5zcVABpz6XMy1uP8UYr READY pada source commit runtime; alias mini-universe.vercel.app aktif.
+- Smoke check login HTTP 200 dan root menampilkan Lounge; E2E ranking dengan akun terautentikasi masih menunggu.
+- Code Archive #1387: artifact 17806722296, 599,710 bytes, SHA-256 6e433c0aa3a675f734825e95e4f058d4840dbe6b55b1eb2149d0a3db72c8f57a; source runtime commit 7bbfb52539f2b71dee55989214669d0056bf2a10; retensi sampai 24 Maret 2027.
+- Tidak ada migration/schema/RPC/RLS/Auth/dependency atau perubahan gameplay; Misi Pulau tetap beku.
 ## Batch penyegaran Lounge, Panel Pengelola, dan Profil — 25 Desember 2026
 - PR #24 merged ke `main`; runtime commit `a725fa0dfa0a2f6b3422fd82e1488ed24b87b61c`.
 - Lounge/halaman awal kini memakai area lebih lebar (maksimum 1.480 px), dengan portal dan Hall of Fame berdampingan pada desktop; kartu room/portal mendapat depth ringan.
