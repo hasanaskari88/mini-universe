@@ -1,3 +1,7 @@
+export type GamePlayMode = "solo" | "cooperative" | "turn-based";
+export type GameLaunchMode = "standalone" | "room";
+export type GameResultPolicy = "local-only" | "record-on-finish";
+
 export type UniverseGame = {
   id: string;
   href: string;
@@ -7,11 +11,15 @@ export type UniverseGame = {
   emoji: string;
   theme: "jungle" | "circus" | "space" | "ocean" | "school";
   tag: string;
+  playMode: GamePlayMode;
+  launchMode: GameLaunchMode;
+  resultPolicy: GameResultPolicy;
   enabled: boolean;
 };
 
-// To add a standalone HTML game: place the file in public/games/ and add one entry here.
-// Keep IDs stable; future score integration can attach to this ID without changing the hub.
+// To add a standalone HTML game: place the file in public/games/ and add one entry.
+// Room games reuse the Lounge room/channel; never create a second room backend.
+// Keep IDs stable because the result ledger and game URLs refer to them.
 export const universeGames: UniverseGame[] = [
   {
     id: "dikejar-macan",
@@ -22,6 +30,9 @@ export const universeGames: UniverseGame[] = [
     emoji: "🐯",
     theme: "jungle",
     tag: "PETUALANGAN",
+    playMode: "solo",
+    launchMode: "standalone",
+    resultPolicy: "record-on-finish",
     enabled: true,
   },
   {
@@ -33,6 +44,9 @@ export const universeGames: UniverseGame[] = [
     emoji: "🎪",
     theme: "circus",
     tag: "MATEMATIKA",
+    playMode: "solo",
+    launchMode: "standalone",
+    resultPolicy: "record-on-finish",
     enabled: true,
   },
 ];
