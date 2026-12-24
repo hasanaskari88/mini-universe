@@ -944,3 +944,11 @@
 - Code Archive #1304 SUCCESS: artifact `17760501633`, 566,193 bytes, SHA-256 `13f01f7be5cff4bf720af4efb646d3765b8513bd85b6bc38107ed29eb79bc1c4`, source commit sama dengan Production; retensi sampai 24 Maret 2027.
 - Supabase tidak berubah: tanpa migration, schema, RPC, Edge Function, Realtime, dependency, atau write tambahan.
 - E2E WebGL desktop/HP, rasa orbit kamera, kontrol sentuh, dan siklus misi penuh masih perlu pemeriksaan nyata; tidak diklaim lulus dari CI.
+
+## Batch HUD poin sementara dan panduan gerbang Misi Pulau — 24 Desember 2026
+- HUD menampilkan poin sementara yang dihitung lokal setiap pembaruan timer dengan `calculateMissionScore`, rumus yang sama dengan skor akhir client dan fungsi SQL hasil akhir. Label menjelaskan bahwa angka berlaku jika pemain menyelesaikan misi saat itu.
+- Setelah 20/20 soal benar, tombol `TUNJUKKAN ARAH GERBANG` muncul. Tombol membuka peta dan memutar kamera secara halus ke arah gerbang aktual (0,27); tidak memindahkan/teleport avatar dan tidak mengubah syarat finish.
+- Tidak ada Supabase query/write, migration, schema, RPC, Edge Function, Realtime, atau dependency baru untuk kedua fitur.
+- Regression tests mengunci konsistensi rumus skor, batas nol, bearing gerbang, visibilitas tombol hanya setelah semua soal, serta tidak adanya persistence Supabase pada HUD.
+- Status saat batch disiapkan: CI/build/arsip/deploy menunggu gerbang. Visual WebGL dan E2E perangkat tetap pending.
+
