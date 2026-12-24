@@ -134,3 +134,9 @@ Referensi resmi: https://supabase.com/docs/guides/realtime/broadcast dan https:/
 - Hanya Grisan Circuit yang selectable saat ini. Misi Pulau nonaktif sebagai pilihan room sampai integrasi co-op selesai; jangan mengizinkan room Misi Pulau diluncurkan oleh `racing-game`.
 - Kolom `game_slug` memiliki default Grisan Circuit agar room lama tetap terbaca. RPC baru menerima slug eksplisit dan Edge Function lobby memvalidasi game yang aktif.
 - Migration dan Edge Function tersimpan di repo, belum diterapkan/deploy ke Production. CI database, functions, frontend, dan arsip adalah gerbang berikutnya.
+
+### Verifikasi room multi-game
+- Satu sumber metadata room dipusatkan di `lib/games/room-catalog.json`; UI dan Edge Function menggunakan katalog yang sama.
+- Create dan join server menolak game yang belum aktif. Start/activate balapan memiliki guard game slug, sehingga room masa depan tidak salah masuk ke Grisan Circuit.
+- Mini Universe CI #688, Supabase Functions CI #84, dan Database Migration CI #33 lulus. Code Archive #842 cocok dengan commit source yang diuji.
+- Misi Pulau masih disabled sampai adapter/UI/hasil co-op terintegrasi. Migration belum diterapkan Production dan belum ada E2E/deployment.
