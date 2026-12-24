@@ -136,3 +136,10 @@ Koneksi repo rekanan saat ini read-only. Tidak ada perubahan pada repo rekanan, 
 - [ ] E2E room recovery/force close dua akun/perangkat.
 
 Catatan: validasi source/CI bukan bukti E2E. Tidak ada deployment Production/Preview.
+
+
+## Koreksi pemuatan awal admin activity — 24 Desember 2026
+- [x] Audit menemukan dan memperbaiki baris efek pemuatan awal yang sebelumnya berisi karakter literal backslash-n.
+- [ ] CI TypeScript + production build untuk commit 6ee3331.
+- [ ] Code Archive yang mencakup koreksi ini.
+- [ ] Uji browser awal /admin/activity: data harus dimuat otomatis tanpa klik Segarkan.
