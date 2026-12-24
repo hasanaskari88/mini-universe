@@ -857,3 +857,11 @@
 - Menambahkan regression tests untuk scene 3D, integrasi room/solo, validasi navigasi, serta retry sinkronisasi. Tidak ada perubahan database/Edge Functions atau penulisan DB setiap langkah.
 
 - Memperbaiki bantuan giliran offline: host tidak lagi mengirim identitas pemain lain sebagai actor. Event memakai identitas host yang terautentikasi plus `turnPlayerId`; protocol memverifikasi delegasi host-only dan core memvalidasi pemilik giliran.
+
+
+## 24 Desember 2026 — Misi Pulau 3D dirilis
+- Production READY: `dpl_5dzV8o8V2DktBcYFPEPJBEoJz1xF` pada alias `mini-universe.vercel.app`.
+- Source runtime `61e6f3a92dfe1fac2a653710e27582fe14d436a4`.
+- CI #838 SUCCESS: 77/77 game/protocol/regression tests; 4/4 Content Pack tests; validator, TypeScript, dan Production build lulus.
+- Runtime archive #1255 SUCCESS: artifact `17752643966` (536,445 bytes; 188 file). Arsip HEAD dokumentasi sebelum catatan rilis #1260 SUCCESS, artifact `17754085238`.
+- Verifikasi visual browser desktop/HP dan E2E dua akun/perangkat masih belum dilakukan; tidak diklaim lulus.
