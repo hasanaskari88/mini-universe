@@ -525,3 +525,12 @@
 - Memperbarui dokumen arah multiplayer, master project, roadmap, known issues, dan testing.
 - Tidak ada perubahan runtime, schema, database Production, Edge Function, atau deployment.
 - Arsip Code Archive untuk commit dokumentasi ini belum diverifikasi; status tetap pending sampai workflow menghasilkan artifact yang cocok dengan HEAD.
+
+
+## 24 Desember 2026 — verifikasi jalur sinkronisasi multiplayer paling hemat
+
+- Audit migration memastikan policy Broadcast send client memang belum aktif; policy lama telah dihapus saat hardening room dan policy Presence tidak memberi izin Broadcast.
+- Dokumentasi resmi Supabase mengonfirmasi client Broadcast melalui WebSocket bersifat ephemeral secara default, tidak menulis row permanen kecuali `persist` diaktifkan, dan izin channel dihitung ketika join.
+- Keputusan: tambahkan policy INSERT yang sangat terbatas untuk extension `broadcast` bagi anggota room saja; jangan izinkan `persistence`; client mengirim aksi langsung melalui satu channel room.
+- Dengan pendekatan ini tidak perlu Edge Function atau query database untuk setiap langkah permainan. Realtime tetap memakai kuota pesan/koneksi, dan join/reconnect tetap menjalankan authorization.
+- Perubahan runtime/migration belum dibuat; menunggu batch implementasi Misi Pulau dan clean migration CI.
