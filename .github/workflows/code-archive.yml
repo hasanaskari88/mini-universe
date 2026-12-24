@@ -1,5 +1,7 @@
 name: Code Archive
 
+# Keep a downloadable source snapshot for every main-branch commit.
+
 on:
   push:
     branches: [main]
