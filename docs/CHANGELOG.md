@@ -2,7 +2,7 @@
 - PR #15 merged ke `main`; merge commit `d37aa6c6a9e63014c1f43885c3cad3fef2edd650`.
 - Menghapus dua karakter literal `\\n` yang tersisip di antara tombol mode Poin Universe, Hasil Balapan, dan Misi Pulau; struktur JSX kini memakai pemisah baris normal.
 - Code Archive #1337 SUCCESS: run `51581661311`, artifact `17766586138`, 575,585 bytes, SHA-256 `a14efac5fbd83966ed8a1cf0d4ae596886cf2800ec84cd4de029a1121bb5b5ea`; source docs commit `c3014d404732a74912ad02b048f150e9f1b8c873`; retensi sampai 24 Maret 2027.
-- Vercel Production deployment `dpl_7Ugo6aF5W88LVfS76p3Rn7iHqQ1d` sedang BUILDING untuk runtime merge commit `d37aa6c6a9e63014c1f43885c3cad3fef2edd650`; belum dinyatakan READY.
+- Vercel Production READY: deployment `dpl_7Ugo6aF5W88LVfS76p3Rn7iHqQ1d`, URL `https://mini-universe.vercel.app`, source runtime merge commit `d37aa6c6a9e63014c1f43885c3cad3fef2edd650`; alias utama terpasang, `aliasError: null`.
 - Tidak mengubah logika klasemen, query, sumber data, room, gameplay, Supabase, atau dependency.
 - PR CI run `51581409723` SUCCESS: Content Pack tests, game/protocol/regression tests, validator, TypeScript, dan Production build.
 - Deployment Production dan arsip kode mengikuti verifikasi main setelah merge; E2E browser tetap terpisah.
