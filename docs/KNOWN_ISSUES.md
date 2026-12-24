@@ -6,7 +6,7 @@
 - [x] Hasil selesai disimpan idempotent dan masuk Poin Universe; rekor waktu tercepat memiliki tab Hall of Fame sendiri.
 - [x] Migration Production applied; leaderboard Edge Function v11 ACTIVE.
 - [x] Mini Universe CI #865 dan Supabase Functions CI #118 SUCCESS. Database Migration CI #82 SUCCESS untuk SQL yang sama; validasi ulang main setelah rename file migration masih berjalan.
-- [ ] Vercel Production deploy batch ini.
+- [x] Vercel Production READY; alias mini-universe.vercel.app dan grisan-universe-heins14-6684.vercel.app terverifikasi.
 - [ ] Uji visual WebGL desktop/HP dan E2E dua akun/perangkat; belum dilakukan, jangan klaim lulus.
 
 ## Status rilis Misi Pulau full-screen — 24 Desember 2026
@@ -400,3 +400,11 @@ Tanggal pembaruan: 24 Desember 2026. Backend Production sudah tersinkron dengan 
 - [x] Code Archive runtime #1255 sukses untuk source yang dirilis.
 - [ ] Visual WebGL desktop/HP masih menunggu pemeriksaan nyata.
 - [ ] E2E dua akun/perangkat (giliran, soal gerbang, host/guest reconnect, finish) masih menunggu.
+
+## Status rilis Production Misi Pulau — 24 Desember 2026
+- Vercel Production READY: `dpl_B6mbEDpdZwaz92tnzR3JLCvi1gJH`, source commit `c0a0dfbadb92830e0bc83de24a6e79e48c51c9de`.
+- Alias Production sudah dipindahkan dan diverifikasi: https://mini-universe.vercel.app dan https://grisan-universe-heins14-6684.vercel.app.
+- Build Vercel selesai: Next.js compile sukses, TypeScript berjalan, static page generation selesai, dan route `/games/misi-pulau` masuk hasil build.
+- Supabase Production migration `20261224094247_misi_pulau_free_roam_records` applied; Edge Function `leaderboard` ACTIVE v11 dengan JWT verification.
+- Code Archive #1280 SUCCESS untuk source commit `c0a0dfbadb92830e0bc83de24a6e79e48c51c9de`: artifact `17756391807`, 551,261 byte, SHA-256 `61b1b252360feac34a9377414f123504b1cacff156a60f2d0a646a61e969195e`.
+- Verifikasi visual WebGL desktop/HP dan E2E dua akun/perangkat tetap menunggu pengujian nyata; READY/build/CI bukan klaim bahwa E2E sudah lulus.

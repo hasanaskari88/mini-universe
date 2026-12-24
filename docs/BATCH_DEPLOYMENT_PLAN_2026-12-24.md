@@ -1,3 +1,11 @@
+## Status rilis Production Misi Pulau — 24 Desember 2026
+- Vercel Production READY: `dpl_B6mbEDpdZwaz92tnzR3JLCvi1gJH`, source commit `c0a0dfbadb92830e0bc83de24a6e79e48c51c9de`.
+- Alias Production sudah dipindahkan dan diverifikasi: https://mini-universe.vercel.app dan https://grisan-universe-heins14-6684.vercel.app.
+- Build Vercel selesai: Next.js compile sukses, TypeScript berjalan, static page generation selesai, dan route `/games/misi-pulau` masuk hasil build.
+- Supabase Production migration `20261224094247_misi_pulau_free_roam_records` applied; Edge Function `leaderboard` ACTIVE v11 dengan JWT verification.
+- Code Archive #1280 SUCCESS untuk source commit `c0a0dfbadb92830e0bc83de24a6e79e48c51c9de`: artifact `17756391807`, 551,261 byte, SHA-256 `61b1b252360feac34a9377414f123504b1cacff156a60f2d0a646a61e969195e`.
+- Verifikasi visual WebGL desktop/HP dan E2E dua akun/perangkat tetap menunggu pengujian nyata; READY/build/CI bukan klaim bahwa E2E sudah lulus.
+
 ## Batch Misi Pulau Free-Roam & Speed Run — 24 Desember 2026
 - PR #5 merged to `main`; runtime merge commit `f86b756d65c96973446e5aeb47b070e02cac8244`.
 - Replaced turn-by-turn movement with continuous Lounge-style avatar controls: held WASD/arrow keys, touch D-pad press-and-hold, animated arms/legs, character-facing rotation, and third-person follow camera.
@@ -8,8 +16,8 @@
 - Scoring: 200 base points + speed bonus `max(0, 200 - floor(elapsed_ms / 5000))` − 5 points per wrong answer. Server computes the award.
 - Every completed 20/20 run is stored in `misi_pulau_records` (idempotent per player/run) and contributes to `player_point_events`; Hall of Fame's Misi Pulau tab ranks each player's fastest time. The visible list shows top 7, but completed records and personal rank are retained even outside the top 7.
 - Production migration `20261224094247_misi_pulau_free_roam_records` applied successfully. Production `leaderboard` Edge Function deployed ACTIVE v11 with JWT verification.
-- CI: Mini Universe CI #865 SUCCESS (79/79 game/protocol/regression tests, content checks, TypeScript, Production build); Supabase Functions CI #118 SUCCESS; Database Migration CI #82 SUCCESS on the same SQL migration before the final migration-file version alignment. The final main-branch CI after migration filename alignment is pending.
-- Vercel Production deployment for the merged runtime is being prepared. Browser/WebGL visual verification on desktop/HP and two-account/two-device E2E remain pending; CI/build success is not presented as real-device E2E.
+- CI: Mini Universe CI #865 SUCCESS (79/79 game/protocol/regression tests, content checks, TypeScript, Production build); Supabase Functions CI #118 SUCCESS; Database Migration CI #82 SUCCESS on the same SQL migration before the final migration-file version alignment. The migration filename now matches the applied Production version; the SQL content passed Database Migration CI #82 and the migration is applied in Production.
+- Vercel Production READY; lihat detail deployment dan alias di atas. Browser/WebGL visual verification on desktop/HP and two-account/two-device E2E remain pending; CI/build success is not presented as real-device E2E.
 
 ## Status Production Misi Pulau full-screen — 24 Desember 2026
 - Vercel Production READY: `dpl_DG1LigUW5okcEDtAQM461MCbwNfo`, source commit `f80ed4ba9936550e29b82656943c75a5708e28ec`.
