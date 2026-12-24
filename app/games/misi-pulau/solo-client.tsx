@@ -65,7 +65,7 @@ export default function MisiPulauSoloClient() {
     }
     // Await this exact save, including earlier queued checkpoints. A caller never
     // reports completion while its checkpoint is still waiting behind another RPC.
-    await saveQueueRef.current(state);
+    await saveQueueRef.current!(state);
   }, [supabase]);
 
   const saveResult = useCallback(async () => {

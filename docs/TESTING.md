@@ -649,3 +649,5 @@ Catatan: validasi source/CI bukan bukti E2E. Tidak ada deployment Production/Pre
 - Mini Universe CI #797 (run 51537174159) memeriksa game/protocol/security/checkpoint tests, Content Pack tests, validator, TypeScript, dan production build. Status akhir dicatat setelah seluruh job selesai.
 - Code Archive #1139 (run 51537174216) mengambil source commit 8bfdb6518423fd5a5c37ce3f28260ef610de521b, artifact 17746594195, 509.770 byte, SHA-256 50e10253fbf2066dd467c6a0a9973e0ed563fed2bb2309253adbebd76e44063b.
 - Tidak ada perubahan skema/RPC, cadence checkpoint, atau deploy Production. E2E browser dua perangkat tetap menunggu verifikasi nyata.
+
+- Catatan CI awal: run 51537174159 meluluskan 54/54 game/regression tests dan Content Pack tests, tetapi TypeScript menemukan deklarasi tipe helper .mjs belum tersedia dan narrowing ref nullable. Keduanya diperbaiki pada commit lanjutan sebelum gerbang batch dinyatakan lulus.
