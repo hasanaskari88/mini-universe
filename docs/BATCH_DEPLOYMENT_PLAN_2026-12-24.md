@@ -258,3 +258,12 @@ Code Archive #1139: artifact 17746594195, 509.770 byte, SHA-256 50e10253fbf2066d
 - Regression test: scripts/lounge-background.test.mjs memeriksa overlay, reduced motion, palet final, empty-state, dan link profil.
 - Tidak ada perubahan gameplay, room protocol, Supabase, Edge Functions, atau struktur database.
 - Gerbang rilis: Mini Universe CI lengkap + Code Archive pada source commit yang sama; satu Production deployment setelah CI sukses. Visual browser desktop/HP dan E2E nyata tetap dicatat terpisah.
+
+
+## Hasil batch koreksi keterbacaan Lounge — 24 Desember 2026
+- **Source/runtime:** df7fe4042c6dedfacd63689ac50ddb124e28bbc2.
+- **Production:** dpl_GHX5GZzsVidpVc6LmdXCvh4veyRv READY, alias https://grisan-universe-heins14-6684.vercel.app.
+- **CI:** Mini Universe CI #816 SUCCESS; 68/68 game/protocol/regression tests, 4/4 Content Pack tests, validator, TypeScript, production build.
+- **Archive:** Code Archive #1200 SUCCESS; artifact 17751312639, 528,534 bytes, SHA-256 1d4701bb01cf619ed5d6899fcdffd468a44977ef2eb9c7ee5392adf89051b048; 186 files.
+- **Backend:** tidak ada migration atau deploy Edge Function. Gameplay/room protocol tidak berubah.
+- **Pemeriksaan tersisa:** lihat tampilan aktual di desktop dan HP; login admin; alur room dengan dua akun/perangkat. CI bukan pengganti E2E browser.
