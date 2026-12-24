@@ -346,3 +346,12 @@ Catatan: validasi source/CI bukan bukti E2E. Tidak ada deployment Production/Pre
 - [x] File duplikat dihapus dari `main`; migrasi canonical `20261224020100_restrict_season_rotation_to_service_role.sql` tetap menjadi satu-satunya perubahan privilege season.
 - [ ] Database Migration CI run `51495176534` — MENUNGGU hasil clean stack dan penerapan semua migrasi.
 - [ ] Jika gagal lagi, periksa log migrasi berikutnya; jangan mengubah Production untuk memperbaiki CI.
+
+
+### Hasil final — katalog dinamis dan clean migration (24 Desember 2026)
+- [x] Mini Universe CI run `51495317886` SUCCESS: TypeScript check dan production build.
+- [x] Database Migration CI run `51495176534` SUCCESS: stack lokal berhasil dijalankan, seluruh migration dari database kosong berhasil diterapkan, dan stack dibersihkan.
+- [x] Code Archive run `51495317764` SUCCESS; artifact `17730658372` (400,449 byte), source commit `4c01d286591c389168d8edc67292da7391f29404`.
+- [ ] Browser E2E Hub dengan akun player belum dilakukan.
+- [ ] Bridge HTML → sesi server → validasi jawaban → penyelesaian → ledger → Hall of Fame belum dilakukan.
+- Tidak ada deployment Vercel Production/Preview pada batch ini. Keberhasilan CI tidak dianggap sebagai E2E.
