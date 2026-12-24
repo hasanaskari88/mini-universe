@@ -532,3 +532,13 @@ Catatan: validasi source/CI bukan bukti E2E. Tidak ada deployment Production/Pre
 - [ ] Mini Universe CI terbaru harus lulus tests, typecheck, dan production build.
 - [ ] Database Migration CI harus lulus clean reset semua migration.
 - [ ] E2E tetap pending: refresh/resume solo, checkpoint retry, kemenangan, serta dua perangkat multiplayer.
+
+
+## Misi Pulau solo dan room 1–15 pemain — 24 Desember 2026
+- Regression tests memeriksa mode solo pada core reducer, restore checkpoint, data checkpoint minimum, cadence save, validasi payload SQL, status kemenangan, posisi pada tembok, dan pengikatan konteks Supabase RPC.
+- Room Misi Pulau sekarang menerima roster 1–15 pemain di Edge Function dan UI; core/protocol menguji roster tunggal serta maksimum 15.
+- Circuit solo memakai dua AI lokal di Three.js; regression test memastikan AI disembunyikan pada race room yang memakai pemain sebenarnya.
+- Mini Universe CI #765 (run 51522490388) SUCCESS pada commit 4419df90eb3ea0c20df6cf71f4266c56dbbf1ccd: 45/45 game/protocol/regression tests, 4/4 Content Pack tests, validasi Content Pack, TypeScript, dan production build.
+- CI #761 sebelumnya gagal karena ekspresi regex regression test tidak valid; diperbaiki dengan pemeriksaan string literal. CI #765 lulus setelah perbaikan.
+- Code Archive #1027 (run 51522490335) SUCCESS, artifact 17741539513, 479.998 byte, source SHA 4419df90eb3ea0c20df6cf71f4266c56dbbf1ccd.
+- Belum ada E2E dua akun/perangkat. Migration checkpoint dan room multi-game belum diterapkan ke Production; tidak ada deployment pada batch ini.
