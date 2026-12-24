@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {fileURLToPath} from "node:url";
+import {CAMERA_FOLLOW_CONFIG,stepCameraFollow} from "../lib/games/misi-pulau-camera.mjs";
 const read=p=>readFileSync(fileURLToPath(new URL(p,import.meta.url)),"utf8");
 const world=read("../app/games/misi-pulau/world.tsx"),room=read("../app/games/misi-pulau/client.tsx"),solo=read("../app/games/misi-pulau/solo-client.tsx"),view=read("../app/games/misi-pulau/game-view.tsx"),sql=read("../supabase/migrations/20261224094247_misi_pulau_free_roam_records.sql");
 
@@ -44,4 +45,37 @@ test("every completed run records its speed and contributes points independently
  assert.match(sql,/player_point_events/);
  assert.match(sql,/event = 'player_move'/);assert.match(sql,/event = 'player_finished'/);
  assert.match(sql,/create or replace function public\.save_misi_pulau_checkpoint/);
+});
+
+test("camera keeps a 2.2-unit dead zone before following the avatar",()=>{
+ const state={x:0,z:0,yaw:0};
+ const inside=stepCameraFollow(state,{x:1.8,z:0,yaw:0},1/60);
+ assert.equal(inside.x,0);assert.equal(inside.z,0);
+ assert.equal(CAMERA_FOLLOW_CONFIG.deadZone,2.2);
+});
+test("camera follows excess distance smoothly and never exceeds its speed cap",()=>{
+ const state={x:0,z:0,yaw:0};
+ const next=stepCameraFollow(state,{x:8,z:0,yaw:0},1/60);
+ const moved=Math.hypot(next.x-state.x,next.z-state.z);
+ assert.ok(moved>0);assert.ok(moved<=CAMERA_FOLLOW_CONFIG.maxFollowSpeed/60+1e-9);
+ assert.ok(Math.hypot(8-next.x,0)>=CAMERA_FOLLOW_CONFIG.deadZone-1e-9);
+});
+test("camera yaw takes the shortest route and is angular-speed limited",()=>{
+ const state={x:0,z:0,yaw:Math.PI-0.02};
+ const next=stepCameraFollow(state,{x:0,z:0,yaw:-Math.PI+0.02},1/60);
+ const delta=Math.atan2(Math.sin(next.yaw-state.yaw),Math.cos(next.yaw-state.yaw));
+ assert.ok(delta>0);assert.ok(Math.abs(delta)<=CAMERA_FOLLOW_CONFIG.maxRotationSpeed/60+1e-9);
+});
+test("camera follow is frame-rate bounded and ignores invalid negative delta time",()=>{
+ const state={x:0,z:0,yaw:0};
+ const noTime=stepCameraFollow(state,{x:10,z:0,yaw:1},-1);
+ assert.deepEqual(noTime,state);
+ const largeFrame=stepCameraFollow(state,{x:10,z:0,yaw:1},1);
+ const cappedFrame=stepCameraFollow(state,{x:10,z:0,yaw:1},0.05);
+ assert.deepEqual(largeFrame,cappedFrame);
+});
+test("3D camera uses the smoothed anchor and bounded yaw, not raw avatar position",()=>{
+ assert.match(world,/stepCameraFollow\(cameraFollow/);
+ assert.match(world,/cameraFollow\.x-forwardX\*8/);
+ assert.match(world,/camera\.position\.lerp\(camTarget,Math\.min\(1,dt\*3\.8\)\)/);
 });
