@@ -107,3 +107,14 @@ Status audit pendukung: [Audit Terpadu Admin, Lounge, Hub Game, dan Hasil](UNIVE
 - [ ] Buktikan subscribe private topic sukses dari browser nyata; HTTP WebSocket 101 saja belum cukup.
 - [ ] Uji reconnect, perubahan roster, chat, dan leave dengan dua akun/perangkat.
 - [ ] Production migration ledger masih tertinggal dari migration repo; belum ada apply/deploy.
+
+
+### Indikator online dan layout Lounge — 24 Desember 2026
+- [x] Akar penyebab badge lama dipetakan: angka sebelumnya jumlah membership, dot hijau statis.
+- [x] RLS Production diperiksa: belum ada INSERT policy untuk Presence.
+- [x] Source main menambahkan Presence tracking, online count dari presenceState, dan status fallback bila Presence gagal.
+- [x] Header diubah menjadi normal flow dan badge dipindah ke action group agar tidak menutupi scene.
+- [ ] Migration Presence CI lulus dan migration diterapkan melalui gerbang rilis.
+- [ ] Deployment Production memuat commit UI terbaru.
+- [ ] E2E dua akun/perangkat: join/leave/reconnect dan responsive desktop/mobile.
+- Detail: docs/LOUNGE_ONLINE_INDICATOR_AND_LAYOUT_AUDIT_2026-12-24.md.
