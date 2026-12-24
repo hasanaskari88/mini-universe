@@ -12,7 +12,7 @@ export default function AdminActivityDashboard(){
  const [data,setData]=useState<Payload|null>(null),[busy,setBusy]=useState(true),[error,setError]=useState(""),[tab,setTab]=useState("ringkasan");
  const [historySearch,setHistorySearch]=useState(""),[historyStatus,setHistoryStatus]=useState("all"),[historyType,setHistoryType]=useState("all"),[historySort,setHistorySort]=useState("newest"),[historyPage,setHistoryPage]=useState(0);
  const refreshAll=useCallback(async(page=historyPage)=>{
-  setBusy(true);setError("");
+  setHistoryPage(page);setBusy(true);setError("");
   const [summary,history]=await Promise.all([
    createClient().functions.invoke<Payload>("admin-player-management",{body:{action:"activity-summary"}}),
    createClient().functions.invoke<Payload>("admin-player-management",{body:{action:"activity-history",historyPage:page,historyStatus,historyType,historySort,historySearch:historySearch.trim()}})
