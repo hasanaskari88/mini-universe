@@ -179,3 +179,12 @@ Tanggal pembaruan: 24 Desember 2026.
 - Jangan gunakan jalur ini untuk ujian resmi, penilaian akademik, hadiah bernilai uang, atau kompetisi yang memerlukan integritas hasil. Jika kebutuhan itu muncul, pilih validasi server khusus hanya untuk game tersebut.
 - Bila koneksi gagal saat game selesai, wrapper menyediakan tombol coba simpan lagi dengan runId yang sama. E2E retry browser masih menunggu.
 - `universe_game_sessions` dan API `start/check/complete` adalah jalur legacy/opsional; game santai baru tidak boleh diwajibkan memakai jalur itu.
+
+
+## Inventaris game dan batas Supabase — 24 Desember 2026
+
+- Inventaris jenis game sudah dibuat, tetapi selain tiga game yang tercatat ada saat ini, kandidat lain belum diimplementasikan. Lihat [GAME_INVENTORY_FUN_FIRST_2026-12-24.md](GAME_INVENTORY_FUN_FIRST_2026-12-24.md).
+- Misi Pulau masih keputusan arsitektur, belum tersedia sebagai game runtime.
+- Policy private Realtime untuk Broadcast send oleh client belum diverifikasi. Event chat saat ini dikirim melalui Edge Function service-role; jangan menyimpulkan client boleh mengirim event langsung.
+- Broadcast tidak menulis row database, tetapi tetap memakai kuota Realtime. Payload/event harus diskret dan kecil; tidak boleh ada streaming posisi/frame, polling, heartbeat, atau penyimpanan per giliran.
+- Game lokal yang tidak membutuhkan Hall of Fame sebaiknya tidak mengirim hasil ke Supabase. Game yang mencatat poin memakai satu RPC idempoten di akhir.
