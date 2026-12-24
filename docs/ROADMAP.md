@@ -85,3 +85,12 @@ Detail temuan dan urutan batch: [Audit Terpadu Admin, Lounge, Hub Game, dan Hasi
 - [x] Pertahankan pembaruan token otomatis Supabase Auth setelah bootstrap.
 - [ ] Verifikasi status SUBSCRIBED dan penerimaan broadcast pada dua akun/perangkat.
 - [ ] Setelah E2E, selesaikan gerbang migration/Edge Function dan deployment.
+
+
+### Batch penyelesaian indikator online dan layout — 24 Desember 2026
+- [x] Audit penuh sumber angka online, Realtime presence, RLS, CSS header, dan deployment Production.
+- [x] Implement Presence pada private room channel dan online count berdasarkan Presence sync.
+- [x] Tambah migration INSERT policy khusus extension presence dan membership room.
+- [x] Pindahkan header ke normal flow; pindahkan badge ke action group; perbaiki ruang scene dan room browser.
+- [ ] Migration CI dan Mini Universe CI harus lulus.
+- [ ] Gerbang rilis: apply migration, deploy Production, lalu E2E dua akun/perangkat + visual desktop/mobile.
