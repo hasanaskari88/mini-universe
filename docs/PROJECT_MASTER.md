@@ -1103,3 +1103,10 @@ Lounge browser memakai warna ceria, header identitas ringkas, dropdown Jelajahi 
 - CI TypeScript/build untuk commit `4c01d286591c389168d8edc67292da7391f29404` sedang berjalan saat catatan ini dibuat. Code Archive run `51495176548` SUCCESS untuk commit sebelumnya `f16dc4f`; Code Archive run `51495317764` menunggu untuk commit Hub dinamis.
 - Database Migration CI #29 (`51495176534`) sedang berjalan setelah file migrasi duplikat `20261224040100_restrict_season_rotation_to_service_role.sql` dihapus. Mini Universe CI run `51495317886` sedang berjalan. Jangan menyebut kedua validasi lulus sebelum hasil final.
 - Tidak ada deploy Vercel Production pada batch ini. E2E akun nyata dan alur game → ledger → Hall of Fame belum diverifikasi.
+
+
+## Verifikasi final katalog Hub dan clean migration — 24 Desember 2026
+- Mini Universe CI run `51495317886` (run #591) SUCCESS: TypeScript check dan production build.
+- Database Migration CI run `51495176534` (run #29) SUCCESS: seluruh migrasi diterapkan pada Supabase lokal kosong. Duplikat migration season sudah dihapus; tidak perlu perubahan pada Production.
+- Code Archive run `51495317764` (run #573) SUCCESS untuk commit `4c01d286591c389168d8edc67292da7391f29404`; artifact `17730658372` (400,449 byte), kedaluwarsa 24 Maret 2027.
+- Hub Game kini membaca katalog dari registry server. Sesi dan scoring game HTML tetap belum diintegrasikan; belum ada E2E terautentikasi atau deploy Vercel untuk batch ini.
