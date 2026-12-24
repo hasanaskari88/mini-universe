@@ -45,3 +45,8 @@ Detail temuan dan urutan batch: [Audit Terpadu Admin, Lounge, Hub Game, dan Hasi
 - [x] Mini Universe CI `51470890053`, Supabase Functions CI `51470829739`, dan Code Archive `51470890151` sukses.
 - [ ] E2E admin/player untuk room console dan kontrol riwayat.
 - [ ] Tetapkan kebijakan retensi sebelum merancang penghapusan data historis. Jangan menghapus attempt/ledger sebagai pembersihan operasional.
+
+
+## Koreksi kecil 24 Desember 2026
+- [x] Memperbaiki pemuatan awal data pada halaman Rekap & Klasemen admin.
+- [ ] Menunggu CI dan Code Archive untuk commit koreksi 6ee3331.
