@@ -12,7 +12,7 @@ const reply = (body: Record<string, unknown>, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { ...cors, "Content-Type": "application/json" } });
 
 type RoomRow = {
-  id: string; room_code: string; host_player_id: string; grade: number; game_slug: string;
+  id: string; room_code: string; host_player_id: string; grade: number; game_slug: string; active_match_id: string | null;
   max_players: number; status: string; created_at: string; expires_at: string;
   started_at: string | null;
 };
@@ -28,14 +28,14 @@ function roomView(room: RoomRow, members: MemberRow[], profiles: ProfileRow[], r
  const displayName = (a: RaceAttemptRow) => byId.get(a.player_id)?.display_name || "Pemain";
  const ranked = raceAttempts.filter(a=>a.status==="completed").sort((a,b)=>b.correct_count-a.correct_count||score(b)-score(a)||elapsed(a)-elapsed(b)||displayName(a).localeCompare(displayName(b),"id"));
  const rank = new Map(ranked.map((a,i)=>[a.player_id,i+1]));
- return {id:room.id,roomCode:room.room_code,hostPlayerId:room.host_player_id,grade:room.grade,gameSlug:room.game_slug,maxPlayers:room.max_players,status:room.status,startedAt:room.started_at,createdAt:room.created_at,expiresAt:room.expires_at,
+ return {id:room.id,roomCode:room.room_code,hostPlayerId:room.host_player_id,grade:room.grade,gameSlug:room.game_slug,activeMatchId:room.active_match_id,maxPlayers:room.max_players,status:room.status,startedAt:room.started_at,createdAt:room.created_at,expiresAt:room.expires_at,
  raceResults:raceAttempts.map(a=>({playerId:a.player_id,displayName:byId.get(a.player_id)?.display_name||"Pemain",gridPosition:a.grid_position,status:a.status,rank:rank.get(a.player_id)??null,correctCount:a.correct_count,boost:a.boost,elapsedMs:a.elapsed_ms??(a.completed_at?Math.max(0,Date.parse(a.completed_at)-Date.parse(a.created_at)):null)})).sort((a,b)=>(a.rank??99)-(b.rank??99)||(a.gridPosition??99)-(b.gridPosition??99)),
  players:members.map(m=>{const p=byId.get(m.player_id);return {playerId:m.player_id,displayName:p?.display_name||"Pemain",avatarKey:p?.avatar_key||"explorer-01",avatarConfig:p?.avatar_config||null,isReady:m.is_ready,isHost:m.player_id===room.host_player_id};})};
 }
 
 async function getRoom(admin: any, roomId: string) {
   const { data: room, error } = await admin.from("racing_rooms")
-    .select("id,room_code,host_player_id,grade,game_slug,max_players,status,started_at,created_at,expires_at")
+    .select("id,room_code,host_player_id,grade,game_slug,active_match_id,max_players,status,started_at,created_at,expires_at")
     .eq("id", roomId).maybeSingle();
   if (error) throw new Error("room_read_failed");
   if (!room) return null;
@@ -204,7 +204,7 @@ Deno.serve(async (req: Request) => {
     const matchId = crypto.randomUUID();
     const startedAt = new Date().toISOString();
     const { data: changed, error: startError } = await admin.from("racing_rooms")
-      .update({ status: "starting", started_at: startedAt, updated_at: startedAt })
+      .update({ status: "starting", started_at: startedAt, active_match_id: matchId, updated_at: startedAt })
       .eq("id", roomId).eq("status", "waiting").select("id").maybeSingle();
     if (startError || !changed) return reply({ error: "Room belum dapat dimulai. Segarkan room lalu coba lagi." }, 409);
 
@@ -225,7 +225,7 @@ Deno.serve(async (req: Request) => {
     }
     if (sent !== "ok") {
       await admin.from("racing_rooms")
-        .update({ status: "waiting", started_at: null, updated_at: new Date().toISOString() })
+        .update({ status: "waiting", started_at: null, active_match_id: null, updated_at: new Date().toISOString() })
         .eq("id", roomId).eq("status", "starting");
       return reply({ error: "Sinyal mulai belum terkirim. Room dikembalikan ke daftar tunggu; coba lagi." }, 503);
     }
