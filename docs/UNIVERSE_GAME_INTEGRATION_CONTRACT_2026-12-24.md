@@ -51,7 +51,7 @@ Hanya jika kelak ada game yang memang membutuhkan hasil berintegritas tinggi. Ja
 - [x] Idempotensi retry berdasarkan runId.
 - [x] Wrapper iframe same-origin untuk mengirim hasil.
 - [x] Dikejar Macan dan Charlie Sirkus 3D mengirim ringkasan lokal saat game over/finish.
-- [x] Statistik season menghitung event `universe_game` dari ledger.
+- [x] Statistik season dan rekap admin menghitung event `universe_game` dari ledger.\n- [x] Hall of Fame Poin Universe menjumlahkan seluruh ledger season aktif, termasuk hasil game santai.\n- [x] Riwayat admin menggabungkan attempt Grisan Circuit dan hasil game santai; poin game ditampilkan sebagai gamifikasi.
 - [ ] Browser E2E terautentikasi: permainan selesai dan poin terlihat di Hall of Fame.
 - [ ] Uji jaringan gagal lalu retry simpan.
 - [ ] Deploy frontend setelah CI lulus.
