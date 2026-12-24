@@ -894,6 +894,7 @@
     let lives = 3;
     let quizIndex = 0;
     let correctAnswers = 0;
+    let resultReported = false;
     let boostTimer = 0;
     let gateTimer = 0;
     let spawnTimer = 0;
@@ -905,6 +906,20 @@
     const coinList = [];
     const gates = [];
     let finishGate = null;
+
+    function reportUniverseResult() {
+      if (resultReported) return;
+      resultReported = true;
+      window.parent.postMessage({
+        type: 'grisan-universe:game-complete',
+        slug: 'dikejar-macan',
+        runId: crypto.randomUUID(),
+        points: correctAnswers * 10,
+        score: Math.floor(score),
+        correctCount: correctAnswers,
+        totalQuestions: 5
+      }, window.location.origin);
+    }
 
     // UI References
     const elHud = document.getElementById('hud');
@@ -959,6 +974,7 @@
       lives = 3;
       quizIndex = 0;
       correctAnswers = 0;
+      resultReported = false;
       boostTimer = 0;
       gateTimer = 0;
       spawnTimer = 0;
@@ -1276,6 +1292,7 @@
             obstacles.splice(i, 1);
             if (lives <= 0) {
               gameState = 'gameover';
+              reportUniverseResult();
               document.getElementById('go-score').textContent = Math.floor(score);
               document.getElementById('go-coins').textContent = coins;
               document.getElementById('gameover-screen').classList.remove('hidden');
@@ -1312,6 +1329,7 @@
             spawnParticles(new THREE.Vector3(0, 3, 0), 0xfacc15, 25, 0.3);
             spawnParticles(new THREE.Vector3(0, 3, 0), 0x38bdf8, 25, 0.3);
             gameState = 'victory';
+            reportUniverseResult();
             document.getElementById('vic-score').textContent = Math.floor(score);
             document.getElementById('vic-coins').textContent = coins;
             document.getElementById('vic-correct').textContent = `${correctAnswers} / 5`;
