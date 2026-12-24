@@ -49,7 +49,7 @@ test("every completed run records its speed and contributes points independently
  assert.match(sql,/create or replace function public\.save_misi_pulau_checkpoint/);
 });
 
-test("camera keeps a 2.2-unit dead zone before following the avatar",()=>{
+test("camera keeps the configured 3.5-unit dead zone before following the avatar",()=>{
  const state={x:0,z:0,yaw:0};
  const inside=stepCameraFollow(state,{x:1.8,z:0,yaw:0},1/60);
  assert.equal(inside.x,0);assert.equal(inside.z,0);
@@ -85,7 +85,7 @@ test("camera follow is frame-rate bounded and ignores invalid negative delta tim
 test("3D camera uses the smoothed anchor and bounded yaw, not raw avatar position",()=>{
  assert.match(world,/stepCameraFollow\(cameraFollow/);
  assert.match(world,/cameraFollow\.x-forwardX\*8/);
- assert.match(world,/camera\.position\.lerp\(camTarget,Math\.min\(1,dt\*3\.8\)\)/);
+ assert.match(world,/camera\.position\.lerp\(camTarget,Math\.min\(1,dt\*2\.8\)\)/);
 });
 
 test("WASD movement is camera-relative and cardinal directions remain stable",()=>{
