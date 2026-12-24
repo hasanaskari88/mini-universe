@@ -979,3 +979,11 @@ Halaman admin activity saat ini belum memiliki sort/filter/select/delete history
 - Leave room dicoba lebih dahulu; jika lobby offline, sign-out tetap bisa dilakukan agar pemain tidak terkunci. Membership yang belum terhapus mengikuti expiry room atau tindakan admin.
 - Commit: 4a95921d24c6b2069f6a3f1dc5ad7ac3e23be5b3. Mini Universe CI run 51471999159 dan Code Archive run 51471999039 sudah SUCCESS; artifact 17721975337 mencakup source commit 4a95921d24c6b2069f6a3f1dc5ad7ac3e23be5b3. E2E belum dilakukan.
 - Tidak ada perubahan database atau deployment. Room force-close migration/Edge Function masih belum diterapkan ke Production.
+
+
+## Status stabilitas room — 24 Desember 2026
+- Realtime sekarang diperlakukan sebagai notifikasi, bukan prasyarat tombol SIAP/KELUAR/MULAI. Saat koneksi kembali `SUBSCRIBED`, satu snapshot server diambil ulang; tidak ada polling periodik.
+- Source tidak lagi memasang token sesi Realtime satu kali secara manual. Request lobby diberi batas waktu 12 detik, sign-out 10 detik, supaya UI tidak terkunci tanpa batas.
+- SIAP kini opsional; host dapat mulai dengan minimal dua pemain. Validasi host, kapasitas, attempt aktif, dan soal/grid server-side tetap berlaku.
+- Supabase Production berstatus ACTIVE_HEALTHY. Ada log penolakan private Realtime channel, tetapi policy simulasi authenticated untuk anggota room lulus; identitas JWT aktual pada log historis belum dapat dipastikan. Jangan klaim koneksi final stabil sebelum E2E dua akun/perangkat.
+- Migration `20261224120000_make_room_ready_optional.sql` clean migration CI SUCCESS; belum diterapkan ke Production. Supabase Functions CI SUCCESS; Mini Universe CI TypeScript SUCCESS dan production build masih berjalan pada pembaruan ini. Code Archive artifact 17722171230 tersedia untuk source commit e0ac730.
