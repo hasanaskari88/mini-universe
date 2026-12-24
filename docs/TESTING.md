@@ -129,9 +129,9 @@ Koneksi repo rekanan saat ini read-only. Tidak ada perubahan pada repo rekanan, 
 - [x] Source menyediakan pencarian nama/kode peserta, filter status dan jenis attempt, urutan terbaru/terlama/benar terbanyak, dan pagination 20 data.
 - [x] Endpoint mengirim total hasil dan halaman aktif; ringkasan terbaru tidak ikut berubah oleh filter.
 - [x] Tidak ada aksi hapus terhadap attempt maupun ledger poin.
-- [ ] CI TypeScript + production build untuk perubahan UI terbaru.
-- [ ] Supabase Functions Deno check untuk endpoint riwayat terbaru.
-- [ ] Code Archive setelah dokumentasi batch ini.
+- [x] Mini Universe CI run `51470890053` SUCCESS (TypeScript check + production build).
+- [x] Supabase Functions CI run `51470829739` SUCCESS (Deno check).
+- [x] Code Archive run `51470890151` SUCCESS; archive berhasil dibuat dari commit source terbaru saat workflow berjalan.
 - [ ] Uji browser filter, pencarian, sort, pagination, lintas halaman, dan sesi admin/player.
 - [ ] E2E room recovery/force close dua akun/perangkat.
 
