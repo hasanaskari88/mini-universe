@@ -446,3 +446,9 @@ Tanggal pembaruan: 24 Desember 2026. Backend Production sudah tersinkron dengan 
 - The source formatting issue found by CI #877 was fixed in PR #9; CI #879 and main CI #880 pass.
 - Production is READY on commit `1c83c04d371fd6f0d03e37dfc023b7ceced64987`.
 - Still pending: verify actual camera feel and controls in WebGL on desktop/mobile, browser audio behavior (including mute/autoplay restrictions), and room behavior with two accounts/devices. CI does not replace these checks.
+
+
+## Misi Pulau — camera and checkpoint fixes
+- The previous test run #881 exposed two outdated assertions; updated assertions now check the real camera-view vector and floating-point zero tolerance. CI #882 and #883 pass.
+- Runtime fix addresses checkpoint trigger not resetting after panel deactivation; tests cover correct/incorrect answers and completed checkpoints.
+- Real WebGL camera feel, mobile controls, and a complete 20-station playthrough still require actual browser/device verification.
