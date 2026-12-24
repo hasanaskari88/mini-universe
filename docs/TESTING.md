@@ -13,6 +13,16 @@ Sumber status: [Batch Room/Race](BATCH_REPAIR_STATUS_2026-12-24.md) dan [Audit R
 - [x] Auth guard smoke test: GET `/admin/rooms` tanpa sesi menampilkan login, bukan dashboard admin. Ini bukan login valid.
 - [x] Code Archive workflow aktif pada setiap push ke `main`; artefak untuk commit terbaru diperiksa melalui [riwayat workflow](https://github.com/heins14/grisan-universe/actions/workflows/code-archive.yml).
 
+## Arsitektur data terbagi — 24 Desember 2026
+
+- [x] Domain akun/profil/room/season/ledger dibedakan dari konten statis, state sesi browser, dan event Realtime.
+- [x] Kontrak ContentPack JSON berversi dan prinsip pengolahan offline terdokumentasi.
+- [ ] Validator schema: ID unik/stabil, versi schema, referensi aset, dan validitas isi paket.
+- [ ] Uji fallback saat paket lokal hilang/tidak kompatibel; game lokal tidak boleh membuat query berulang.
+- [ ] Uji bahwa tool pengolah konten berjalan tanpa kredensial Supabase dan hanya menghasilkan file JSON tervalidasi.
+
+Detail: [Arsitektur Data Terbagi](UNIVERSE_DATA_ARCHITECTURE_2026-12-24.md).
+
 ## Baseline platform multi-game — 24 Desember 2026
 
 - [x] Inventaris game dan kontrak arsitektur HTML-first terdokumentasi.
