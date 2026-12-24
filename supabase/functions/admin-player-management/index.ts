@@ -359,13 +359,10 @@ Deno.serve(async(req:Request)=>{
    .select("id,username,display_name,avatar_key,created_at,class_id,class:game_classes(name,school_name)",{count:"exact"})
    .eq("role","player").order("created_at",{ascending:false}).order("id")
    .range(page*pageSize,page*pageSize+pageSize-1);
-  if(search){const pattern="%"+search.replace(/[%_]/g,"\\ if(body.action==="list"){
-  const {data:players,error}=await readAllPages((from,to)=>admin.from("game_profiles").select("id,username,display_name,avatar_key,created_at,class_id,class:game_classes(name,school_name)").eq("role","player").order("created_at",{ascending:false}).order("id").range(from,to));
-  if(error)return reply({error:"Daftar pemain gagal dimuat. Silakan muat ulang."},500);
-  const totals=new Map<string,number>();
-  for(let from=0;;from+=1000){const {data:events,error:eventError}=await admin.from("player_point_events").select("player_id,points_delta").order("created_at",{ascending:true}).order("id",{ascending:true}).range(from,from+999);if(eventError)return reply({error:"Total poin pemain belum dapat dimuat."},500);for(const event of events??[])totals.set(event.player_id,(totals.get(event.player_id)??0)+event.points_delta);if(!events||events.length<1000)break;}
-  return reply({players:(players??[]).map(({id,...p})=>({...p,points_total:totals.get(id)??0}))});
- }")+"%";playerQuery=playerQuery.or("username.ilike."+pattern+",display_name.ilike."+pattern);}
+  if(search){
+   const pattern="%"+search.replace(/[%_]/g,"\\$&")+"%";
+   playerQuery=playerQuery.or("username.ilike."+pattern+",display_name.ilike."+pattern);
+  }
   const {data:players,error,count}=await playerQuery;
   if(error)return reply({error:"Daftar pemain gagal dimuat. Silakan muat ulang."},500);
   const {count:unassignedCount,error:unassignedError}=await admin.from("game_profiles")
