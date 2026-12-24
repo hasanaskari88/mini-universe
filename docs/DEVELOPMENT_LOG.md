@@ -631,3 +631,7 @@ Catatan ini **menggantikan status migration yang masih tertulis pending/gagal pa
 - Preserved the independent recent-activity snapshot and all attempt/points-ledger records.
 - Deletion was intentionally omitted pending an explicit retention policy.
 - CI, Code Archive, and browser E2E for this batch remain pending at the time of this entry.
+
+
+## 2026-12-24 — Fix admin activity initial load
+- Fixed a literal escaped newline that prevented the initial useEffect data load from executing. The page now invokes load(0) on mount. Commit 6ee3331; CI and browser verification pending.
