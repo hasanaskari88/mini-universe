@@ -1503,3 +1503,12 @@ Lounge browser memakai warna ceria, header identitas ringkas, dropdown Jelajahi 
 - Production Vercel READY: `dpl_5GJUWrYfxno4YQxLKXatvSGnUMUi`; primary alias `mini-universe.vercel.app`.
 - Code Archive #1292, artifact `17759012072`, 560,964 bytes, SHA-256 `f0669a9b3a8f5f60e4111d29a0ba4a69ee28591129eaf5cf3ca76c851ee2c633`.
 - No Supabase schema/Edge/Realtime changes. Real-device visual/audio and two-device E2E remain pending.
+
+
+### Misi Pulau camera/input/checkpoint fix — Production
+- Controls use actual camera view direction, not avatar facing. Camera follow continues even while question/pause disables movement.
+- Checkpoint trigger is re-armed only after a correct answer is recorded; wrong answers retain the active checkpoint.
+- PR #10 merged; main CI #883 and PR CI #882 pass (94/94 game tests, 4/4 Content Pack tests, validator, TS, build).
+- Production READY `dpl_FBYTvmhEu1PTKLBXuSqfn6C2UBuN` on commit `8dc39609e9b67135f541d3982d5e4c38ec1a835a`.
+- Archive #1298 artifact `17758464093`, SHA-256 `cbc8c03f4b2c87f3779e69bbc7385e5d00ef6268cbf627d3c555c126fd779717`.
+- Supabase untouched; real browser/device E2E remains pending.
