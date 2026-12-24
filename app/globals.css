@@ -1119,3 +1119,5 @@ html:has(.buto-playing),body:has(.buto-playing){height:100%;overflow:hidden}
 }
 
 .room-browser .lounge-account-chip:focus-visible,.lounge-world-summary:focus-visible,.lounge-game-pagination button:focus-visible,.lounge-world-copy>a:focus-visible{outline:3px solid #ffb64d;outline-offset:3px}
+
+/* Archive sync: release verification notes recorded on 2026-12-24. */
