@@ -180,3 +180,12 @@ Catatan: validasi source/CI bukan bukti E2E. Tidak ada deployment Production/Pre
 - [x] Supabase Functions CI 51473501497 — SUCCESS.
 - [x] Code Archive 51473683224 — SUCCESS, artifact 17722171230.
 - [ ] E2E dua akun/perangkat, reconnect, SIAP opsional, start, leave, dan ganti akun saat jaringan terganggu.
+
+
+### Realtime auth bootstrap — 24 Desember 2026
+- [x] Source memvalidasi session user id terhadap pemain aktif sebelum subscribe.
+- [x] Source memasang JWT pemain dengan realtime.setAuth() sebelum subscribe.
+- [x] Pembaruan token setelah bootstrap tetap dikelola Supabase Auth SDK.
+- [ ] Pastikan private channel benar-benar menerima status SUBSCRIBED pada browser nyata. HTTP 101 hanya handshake WebSocket.
+- [ ] Uji dua akun/perangkat dan reconnect.
+- Production migration ledger belum sampai migration terbaru; tidak ada deploy.
