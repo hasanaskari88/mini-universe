@@ -1,87 +1,95 @@
-# Audit Rekonsiliasi Supabase Production — 24 Desember 2026
+# Audit Rilis Production Grisan Universe — 24 Desember 2026
 
-## Tujuan dan batas
+## Ringkasan rilis
 
-Audit baca-saja untuk memastikan urutan rilis Grisan Universe tidak merusak skema yang sudah berjalan. Tidak ada SQL tulis, migration apply, Edge Function deploy, atau Vercel deploy dalam audit ini.
+Rangkaian rilis yang sebelumnya tertunda kini sudah diterapkan dan diverifikasi pada Production. Tujuan produk dan alur inti tidak berubah: room → countdown → lima soal → BOOST → finish → hasil dan klasemen.
 
-Project: `zkafqrtlobkelyaprncx` — status `ACTIVE_HEALTHY`, PostgreSQL 17.12, region `ap-southeast-1`.
+- Supabase Production: zkafqrtlobkelyaprncx, status ACTIVE_HEALTHY.
+- Vercel Production: https://grisan-universe-heins14-6684.vercel.app
+- Branch: main.
+- Kode website yang dibangun: commit 04717fefa5d1d2b4662cb342c0f8e5968f3802f5.
+- Setelah deployment tersebut, nama file migration diselaraskan dengan ledger Production pada commit 3c332e55c1121f9680dcefb490f318738b1b3749; perubahan ini hanya rename migration dan tidak mengubah SQL atau kode aplikasi.
 
-## Temuan Production yang terverifikasi
+## 1. Rekonsiliasi migration history
 
-### 1. Migration ledger
+Dua migration question-cache/assignment sudah cocok byte-for-byte dengan SQL yang tersimpan di ledger Production. Nama file source diselaraskan ke versi Production tanpa menjalankan ulang SQL:
 
-Production melaporkan 26 versi migration, dengan versi terakhir yang tercatat:
+- 20261223124703_universe_question_sync_cache.sql
+- 20261223125137_universe_game_question_assignments.sql
 
-- `20261223124703` — `universe_question_sync_cache`
-- `20261223125137` — `universe_game_question_assignments`
+Empat migration berikut diterapkan ke Production melalui Supabase Migration API. Supabase memberi versi ledger aktual berikut:
 
-Di folder `supabase/migrations` pada branch `main`, file yang berkaitan memakai versi berbeda:
-
-- `20261223130000_universe_question_sync_cache.sql`
-- `20261223140100_universe_game_question_assignments.sql`
-
-Objek skema yang terkait sudah ditemukan di Production: `universe_question_packages`, `universe_questions`, `universe_question_sync_runs`, `universe_game_question_assignments`, dan fungsi `sync_universe_question_snapshot`.
-
-**Keputusan:** jangan menganggap dua file source tersebut belum diterapkan hanya karena nomor versinya berbeda. Jangan menjalankan migration up tanpa rekonsiliasi ledger dan isi SQL. Objek sudah ada; cocokkan definisi, privilege, RLS, dan isi migration historis sebelum memilih strategi penyelarasan.
-
-### 2. Migration source yang belum tercatat / belum tersedia di Production
-
-Perbandingan ledger dan objek aktual menunjukkan gap berikut:
-
-| Source migration | Bukti Production | Dampak |
+| Versi Production | Migration | Hasil |
 |---|---|---|
-| `20261223140000_unify_room_gameplay_without_qualification.sql` | `start_racing_room` masih memiliki `ready_count`, syarat semua pemain SIAP, `qualified_count`, dan cabang qualification/solo-best | Alur room Production belum sama dengan alur source |
-| `20261224100000_add_admin_room_management.sql` | `racing_room_admin_events` dan `force_close_racing_room` belum ditemukan | Konsol force-close room belum dapat bekerja di Production |
-| `20261224120000_make_room_ready_optional.sql` | definisi `start_racing_room` Production masih memiliki gate SIAP | SIAP belum opsional di Production |
-| `20261224130000_add_room_presence_tracking_policy.sql` | policy INSERT Presence belum ditemukan pada `realtime.messages` | Badge online berbasis Presence belum dapat dipastikan bekerja di Production |
+| 20261224011034 | unify_room_gameplay_without_qualification | sukses |
+| 20261224011035 | add_admin_room_management | sukses |
+| 20261224011037 | make_room_ready_optional | sukses |
+| 20261224011039 | add_room_presence_tracking_policy | sukses |
 
-Migration source yang terkait fondasi question cache/assignment sudah memiliki objek Production, tetapi nomor versinya berbeda seperti dijelaskan di atas. Daftar migration dan definisi fungsi diperiksa dengan query baca-saja pada 24 Desember 2026.
+Nama file migration di main kemudian diselaraskan persis dengan versi yang tercatat:
 
-### 3. Edge Functions Production
+- 20261224011034_unify_room_gameplay_without_qualification.sql
+- 20261224011035_add_admin_room_management.sql
+- 20261224011037_make_room_ready_optional.sql
+- 20261224011039_add_room_presence_tracking_policy.sql
 
-Fungsi aktif yang terbaca:
+Ledger Production kini memuat 30 migration dan seluruh 30 versi memiliki pasangan file source dengan versi yang sama.
 
-- `racing-lobby` v6
-- `racing-game` v12
-- `leaderboard` v8
-- `admin-player-management` v9
+## 2. Pemeriksaan skema setelah apply
 
-Versi aktif ini belum membuktikan bahwa seluruh perilaku source terbaru sudah terpasang. Khususnya, admin room-list/force-close harus dirilis bersama migration admin-room; jangan mengaktifkan UI seolah backend Production sudah mendukungnya.
+Query verifikasi Production menghasilkan:
 
-## Urutan rilis aman yang direkomendasikan
+- Policy INSERT room members can track room presence: ditemukan tepat satu.
+- Fungsi force_close_racing_room(uuid,uuid,text): tersedia.
+- Fungsi start_racing_room(uuid,uuid,jsonb): tidak lagi memiliki ready_count atau qualified_count gate.
+- Penjagaan minimal dua pemain tetap ada.
+- Tabel audit racing_room_admin_events tersedia dan awalnya kosong; event akan tercatat saat admin melakukan force-close.
 
-1. **Rekonsiliasi migration history** untuk dua migration question-cache/assignment yang nomor versinya berbeda. Cocokkan definisi objek, grants, RLS, fungsi, dan isi SQL historis; jangan membuat duplikasi versi secara membabi buta.
-2. Siapkan urutan migration yang benar-benar belum ada: gameplay room tanpa qualification, admin room management, SIAP opsional, lalu policy Presence. Periksa dependensi dan hasil clean-reset CI sebelum perubahan Production.
-3. Terapkan migration database sebagai satu batch terkontrol setelah gerbang rilis disetujui.
-4. Deploy Edge Functions yang sesuai source setelah database siap: `racing-lobby`, `racing-game`, `leaderboard`, dan `admin-player-management` sesuai perubahan yang diperlukan.
-5. Deploy UI Vercel Production setelah kontrak database/function siap. Jangan membuat Preview deployment.
-6. Verifikasi dua akun/perangkat: room join/leave, SIAP opsional, start bersama, lima soal/BOOST/finish, online presence, admin force close, riwayat/ledger tetap utuh, serta visual desktop/mobile.
+Tidak ada attempt, ledger poin, atau histori evaluasi yang dihapus.
 
-## Yang tidak boleh dilakukan
+## 3. Edge Functions Production
 
-- Jangan apply migration atau deploy fungsi/UI secara parsial.
-- Jangan menghapus attempt, ledger poin, atau histori room.
-- Jangan menganggap CI clean-reset sebagai bukti Production telah diperbarui.
-- Jangan menganggap tabel yang sudah ada berarti nomor migration ledger sudah sinkron.
-- Jangan klaim Presence, force-close admin, atau alur room baru aktif di website sebelum verifikasi nyata.
+Empat fungsi dideploy dari file main, verify_jwt=true, lalu isi file terpasang dibaca kembali dan dibandingkan dengan source. Semuanya cocok persis:
 
-## Status akhir
+| Fungsi | Versi aktif setelah deploy | Status | Source sama persis |
+|---|---:|---|---|
+| racing-lobby | 7 | ACTIVE | ya |
+| racing-game | 13 | ACTIVE | ya |
+| leaderboard | 9 | ACTIVE | ya |
+| admin-player-management | 10 | ACTIVE | ya |
 
-- [x] Production project sehat saat pemeriksaan.
-- [x] Migration ledger dibaca.
-- [x] Definisi `start_racing_room` Production diperiksa dan terbukti masih memakai gate lama.
-- [x] Objek question cache/assignment dan ketidaksamaan nomor versi teridentifikasi.
-- [x] Ketiadaan tabel/event admin room, fungsi force-close, dan policy INSERT Presence dikonfirmasi.
-- [ ] Rekonsiliasi migration history.
-- [ ] Persetujuan gerbang rilis.
-- [ ] Apply migration, deploy Edge Functions, dan deploy Vercel Production secara terkoordinasi.
-- [ ] E2E dua akun/perangkat dan visual desktop/mobile.
+## 4. Vercel Production
 
-Audit ini menjadi dasar persiapan rilis berikutnya; tidak mengubah alur produk atau menambah layanan baru.
+Deployment:
 
+- ID: dpl_Dp59CgQcpe9hyG53GxjuRtKvGib2
+- URL deployment: https://grisan-universe-1mb4xcug2-heins14-6684.vercel.app
+- Target: production
+- State: READY
+- Branch: main
+- Commit: 04717fefa5d1d2b4662cb342c0f8e5968f3802f5
+- Alias Production terpasang: grisan-universe-heins14-6684.vercel.app dan grisan-universe-git-main-heins14-6684.vercel.app.
 
-## Koreksi rekonsiliasi migration question-cache — 24 Desember 2026
-- Pemeriksaan membandingkan `statements` yang tersimpan pada `supabase_migrations.schema_migrations` Production dengan isi file source. Kedua migration cocok byte-for-byte (`exactMatch=true`), termasuk seluruh SQL dan privilege.
-- Karena itu, ketidaksamaan sebelumnya hanya pada timestamp/nama file, bukan isi migration. Dua file source telah diganti nama tanpa mengubah SQL agar cocok dengan ledger Production: `20261223124703_universe_question_sync_cache.sql` dan `20261223125137_universe_game_question_assignments.sql`.
-- Kedua migration tersebut bukan gap dan tidak perlu dijalankan ulang. Setelah penyelarasan nama, gap migration aktual yang tersisa adalah `20261223140000_unify_room_gameplay_without_qualification.sql`, `20261224100000_add_admin_room_management.sql`, `20261224120000_make_room_ready_optional.sql`, dan `20261224130000_add_room_presence_tracking_policy.sql`.
-- Production tidak diubah. Database Migration CI `51476736155`, Mini Universe CI `51476736211`, dan Code Archive `51476736057` dipicu untuk commit penyelarasan; hasil masih menunggu.
+Build log mengonfirmasi Next.js compile, TypeScript, static generation, dan route optimization selesai. Route yang terdaftar termasuk /admin/rooms, /admin/activity, /games, /leaderboard, /login, /lounge, dan /racing.
+
+Pemeriksaan HTTP terhadap alias Production memberikan status 200 untuk /, /login, /games, /leaderboard, /admin/rooms, dan /lounge. Ini memverifikasi respons HTTP/SSR, bukan interaksi browser yang membutuhkan autentikasi.
+
+## 5. Validasi dan batas bukti
+
+- Database Migration CI run 51476736155: SUCCESS pada disposable local Supabase database.
+- Mini Universe CI run 51476736211: SUCCESS (TypeScript check dan production build).
+- Code Archive run 51476832674: SUCCESS, artifact 17723726246, 369,831 bytes, source commit 04717fefa5d1d2b4662cb342c0f8e5968f3802f5, expires 24 Maret 2027.
+- Supabase Production migration ledger dan objek terverifikasi setelah apply.
+- Keempat Edge Functions terverifikasi ACTIVE dan source cocok persis.
+- Vercel Production deployment terverifikasi READY dan halaman utama/route publik merespons HTTP 200.
+
+Belum diklaim lulus: E2E dua akun/perangkat untuk join/leave, presence dua pemain, host start, countdown, lima soal, BOOST, finish, klasemen, admin force-close, dan pengujian visual desktop/mobile. Tidak ada sesi dua akun yang dapat dipakai untuk menjalankan skenario autentikasi secara sah pada pemeriksaan ini. Fitur sudah dirilis ke Production dan sekarang siap diuji melalui akun pengguna; keterbatasan E2E bukan alasan menahan rilis.
+
+## 6. Catatan operasional berikutnya
+
+1. Buka situs Production dan jalankan skenario dua akun/perangkat.
+2. Jika ada kegagalan, catat langkah, akun/role, room, waktu, dan pesan error; perbaiki akar masalah di main, bukan dengan patch ad hoc di Production.
+3. Setelah perubahan kode, jalankan CI, deploy Production dari commit main, verifikasi deployment READY dan route terkait, lalu buat Code Archive untuk commit terbaru.
+4. Tidak perlu membuat Preview deployment untuk alur rilis ini.
+
+Catatan di dokumen lama yang menyebut migration belum diterapkan atau website belum dideploy adalah status historis saat audit tersebut dibuat. Status operasional terkini adalah ringkasan rilis di dokumen ini.
