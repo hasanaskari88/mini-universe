@@ -101,3 +101,5 @@ Ada celah pemulihan saat snapshot UI tertinggal atau request leave gagal: UI tet
 - Riwayat game admin kini memiliki pencarian peserta, filter status/jenis, sort, dan pagination 20 baris. Attempt/ledger tidak dihapus.
 - Audit pasca-implementasi menemukan pemuatan awal /admin/activity tidak berjalan akibat literal escaped newline pada efek React. Source diperbaiki pada commit 6ee3331; CI dan browser check masih pending.
 - Archive run 51470890151 successful untuk source sebelumnya (b847885); archive yang mencakup commit koreksi belum terkonfirmasi.
+
+- Koreksi source 6ee3331 sudah tervalidasi oleh Mini Universe CI run 51471428749 dan Code Archive run 51471428678 (artifact 17721830406). Pengujian browser awal dan E2E dua akun/perangkat masih pending.
