@@ -24,7 +24,8 @@ const avatarPreset=(key?:string):Partial<AvatarConfig>=>{
 export default function MisiPulauWorld({run,playerId,playerName,avatarKey="explorer-01",avatarConfig,remotePlayers=[],disabled=false,onPosition,onCheckpoint,onFinish}:Props){
  const host=useRef<HTMLDivElement>(null);
  const runRef=useRef(run),remoteRef=useRef(remotePlayers),disabledRef=useRef(disabled);
- const positionCallback=useRef(onPosition),checkpointCallback=useRef(onCheckpoint),finishCallback=useRef(onFinish);\n const cameraOrbitTarget=useRef(0);
+ const positionCallback=useRef(onPosition),checkpointCallback=useRef(onCheckpoint),finishCallback=useRef(onFinish);
+ const cameraOrbitTarget=useRef(0);
  const [supported,setSupported]=useState(true);
  runRef.current=run;remoteRef.current=remotePlayers;disabledRef.current=disabled;
  positionCallback.current=onPosition;checkpointCallback.current=onCheckpoint;finishCallback.current=onFinish;
