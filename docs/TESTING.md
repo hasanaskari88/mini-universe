@@ -330,3 +330,19 @@ Catatan: validasi source/CI bukan bukti E2E. Tidak ada deployment Production/Pre
 - Edge Function `admin-player-management` v14 mendapat aksi admin `game-list` dan `game-save`; statistik Season juga menghitung sesi game Universe.
 - Database Production sudah memiliki 2 game terdaftar; belum ada sesi atau poin game karena halaman HTML belum dihubungkan ke API. Hub/Lounge masih memakai katalog frontend statis; UI pengelolaan game belum dibuat.
 - Grisan Circuit, tabel attempt balapan, dan rumus poin balapan tidak diubah. Integrasi penuh menunggu bridge HTML, katalog dinamis pada UI, dan E2E.
+
+
+## Integrasi katalog game dinamis — 24 Desember 2026
+- [x] Kode Hub Game memanggil `universe-games` dengan action `catalog` melalui browser Supabase client.
+- [x] Katalog hanya menampilkan data aktif dari server; path tautan dibatasi ke path relatif satu-origin.
+- [x] Tampilan memuat, error, dan katalog kosong tersedia.
+- [ ] Mini Universe CI run `51495317886` untuk commit `4c01d286591c389168d8edc67292da7391f29404` — MENUNGGU HASIL.
+- [ ] Code Archive run `51495317764` untuk commit tersebut — MENUNGGU HASIL.
+- [ ] Uji browser terautentikasi: dua game muncul dari registry, tautan membuka file yang benar, akun tanpa akses menerima error yang sesuai.
+- [ ] Bridge sesi dan scoring belum terhubung; jangan menguji/menilai poin Hall of Fame dari skor HTML lokal.
+
+## Koreksi clean migration CI — 24 Desember 2026
+- [x] Akar kegagalan run Database Migration CI `51490391143` ditemukan: migrasi duplikat `20261224040100_restrict_season_rotation_to_service_role.sql` menghapus signature `admin_start_universe_season(text)` yang sudah tidak ada.
+- [x] File duplikat dihapus dari `main`; migrasi canonical `20261224020100_restrict_season_rotation_to_service_role.sql` tetap menjadi satu-satunya perubahan privilege season.
+- [ ] Database Migration CI run `51495176534` — MENUNGGU hasil clean stack dan penerapan semua migrasi.
+- [ ] Jika gagal lagi, periksa log migrasi berikutnya; jangan mengubah Production untuk memperbaiki CI.
