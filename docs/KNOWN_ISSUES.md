@@ -229,3 +229,10 @@ Tanggal pembaruan: 24 Desember 2026.
 - Snapshot dan hasil kemenangan tetap dikirim melalui Broadcast/RPC yang sudah ada; tidak ada event log atau state per langkah di database.
 - Migration RLS, registrasi game, dan active_match_id belum diterapkan ke Production. Jangan deploy sebelum clean migration CI dan approval.
 - E2E dua akun/perangkat untuk Broadcast RLS, reconnect, host assist, dan idempotensi hasil masih pending.
+
+## Mode solo Misi Pulau — batasan checkpoint (24 Desember 2026)
+- Checkpoint disimpan pada milestone atau setiap lima aksi valid. Jika browser ditutup sebelum checkpoint berikutnya, paling banyak empat aksi terakhir perlu diulang.
+- Challenge matematika yang sedang terbuka tidak disimpan; setelah resume, pemain kembali ke checkpoint sebelumnya dan dapat membuka gerbang kembali.
+- Hanya satu checkpoint terbaru per akun; memulai perjalanan baru menggantikan checkpoint perjalanan sebelumnya.
+- Jika jaringan gagal saat checkpoint, progres tetap ada di memori halaman dan dapat dicoba simpan lagi; jangan menutup halaman sebelum retry berhasil.
+- Migration checkpoint belum diterapkan ke Production. Solo route belum dapat digunakan di Production sampai migration dan frontend deploy disetujui.
