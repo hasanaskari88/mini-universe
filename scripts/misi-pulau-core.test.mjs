@@ -73,8 +73,8 @@ test("valid movement advances sequence and rotates team turn", () => {
 
 test("a closed gate starts a deterministic challenge and keeps the same turn", () => {
   const current = state();
-  const result = applyMissionEvent(current, event(current, players[0], { type: "move", direction: "right" }));
-  const next = applyMissionEvent(result.state, event(result.state, players[1], { type: "move", direction: "right" }));
+  const result = applyMissionEvent(current, event(current, players[0], { type: "move", direction: "down" }));
+  const next = applyMissionEvent(result.state, event(result.state, players[1], { type: "move", direction: "down" }));
   assert.equal(next.ok, true);
   assert.equal(next.event, "challenge_started");
   assert.equal(next.state.challenge.gateId, "gerbang-1");
@@ -84,8 +84,8 @@ test("a closed gate starts a deterministic challenge and keeps the same turn", (
 
 test("blocks movement while a challenge is pending", () => {
   const current = state();
-  const first = applyMissionEvent(current, event(current, players[0], { type: "move", direction: "right" }));
-  const gate = applyMissionEvent(first.state, event(first.state, players[1], { type: "move", direction: "right" }));
+  const first = applyMissionEvent(current, event(current, players[0], { type: "move", direction: "down" }));
+  const gate = applyMissionEvent(first.state, event(first.state, players[1], { type: "move", direction: "down" }));
   const blocked = applyMissionEvent(gate.state, event(gate.state, players[1], { type: "move", direction: "down" }));
   assert.equal(blocked.ok, false);
   assert.equal(blocked.reason, "challenge_pending");
@@ -93,8 +93,8 @@ test("blocks movement while a challenge is pending", () => {
 
 test("wrong answer keeps the challenge and correct answer opens gate and passes turn", () => {
   let current = state();
-  current = applyMissionEvent(current, event(current, players[0], { type: "move", direction: "right" })).state;
-  current = applyMissionEvent(current, event(current, players[1], { type: "move", direction: "right" })).state;
+  current = applyMissionEvent(current, event(current, players[0], { type: "move", direction: "down" })).state;
+  current = applyMissionEvent(current, event(current, players[1], { type: "move", direction: "down" })).state;
   const wrong = applyMissionEvent(current, event(current, players[1], { type: "answer", value: -1 }));
   assert.equal(wrong.ok, false);
   assert.equal(wrong.reason, "invalid_action");
