@@ -70,3 +70,17 @@ Gerakan kontinu membutuhkan banyak pesan dan sinkronisasi fisika, serta menambah
 Grisan Circuit tetap berjalan pada alur saat ini: room → host start → countdown → lima soal server → BOOST → finish → hasil. Misi Pulau adalah pilihan game tambahan di room Lounge dan tidak mengganti atau mengubah alur tersebut.
 
 Status pada tanggal dokumen ini: audit dan keputusan arsitektur selesai; implementasi multiplayer Misi Pulau belum dimulai. Tidak ada klaim E2E atau deployment.
+
+## Inventaris dan batas beban — 24 Desember 2026
+
+Inventaris lintas genre, prioritas, dan aturan biaya Supabase dipusatkan pada [GAME_INVENTORY_FUN_FIRST_2026-12-24.md](GAME_INVENTORY_FUN_FIRST_2026-12-24.md). Misi Pulau tetap game multiplayer pertama yang direkomendasikan; game lokal seperti Tantangan Ingatan/Puzzle Kata dapat menyusul tanpa backend.
+
+Koreksi penting tentang beban:
+- Broadcast Realtime tidak menulis row database, tetapi tetap memakai kuota Realtime dan koneksi WebSocket. Target gameplay adalah nol query/insert database per langkah, bukan klaim nol penggunaan Supabase.
+- Gunakan satu channel private room yang sudah ada. Jangan membuat channel baru per pemain/aksi atau koneksi berulang.
+- Private channel saat ini sudah dipakai untuk menerima event room dan chat; chat dikirim melalui Edge Function dengan service role. Itu **belum membuktikan** browser player diizinkan mengirim Broadcast langsung. Audit policy Broadcast `send` untuk anggota room sebelum implementasi; jika tidak tersedia, pilih relay terautentikasi paling tipis tanpa menulis log database, atau ubah pendekatan.
+- Presence hanya untuk status online; jangan menggunakannya untuk posisi, giliran, atau state permainan.
+- State sementara tidak perlu disimpan ke tabel. Satu RPC hasil di akhir hanya untuk pemain yang memang perlu mendapat poin.
+- Jika game hanya latihan lokal dan tidak perlu Hall of Fame, tidak perlu RPC hasil.
+
+Status inventaris: [x] kategori dan prioritas permainan dicatat; [x] target biaya interaksi dicatat; [ ] implementasi Misi Pulau; [ ] audit izin Broadcast send; [ ] E2E dua akun/perangkat.
