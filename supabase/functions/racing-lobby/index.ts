@@ -199,7 +199,7 @@ Deno.serve(async (req: Request) => {
     if (!room || room.gameSlug !== "misi-pulau") return reply({ error: "Room Misi Pulau tidak ditemukan." }, 404);
     if (room.hostPlayerId !== userId || !room.players.some((member) => member.playerId === userId)) return reply({ error: "Hanya host room yang dapat memulai Misi Pulau." }, 403);
     if (room.status !== "waiting" || Date.parse(room.expiresAt) <= Date.now()) return reply({ error: "Room sudah dimulai, kedaluwarsa, atau ditutup." }, 409);
-    if (room.players.length < 2 || room.players.length > 15) return reply({ error: "Misi Pulau membutuhkan 2–15 pemain." }, 409);
+    if (room.players.length < 1 || room.players.length > 15) return reply({ error: "Misi Pulau mendukung 1–15 pemain." }, 409);
 
     const matchId = crypto.randomUUID();
     const startedAt = new Date().toISOString();
