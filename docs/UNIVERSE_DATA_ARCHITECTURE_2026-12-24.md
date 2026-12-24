@@ -109,7 +109,7 @@ Integrasi dilakukan pada kontrak JSON/event yang terdokumentasi, bukan dengan me
 
 1. [x] Tetapkan pemisahan domain data dan pemilik sumber.
 2. [x] Tetapkan ContentPack JSON versioned dan prinsip pengolahan offline.
-3. [ ] Tambahkan validasi schema/paket sebagai script ringan saat paket konten pertama dibutuhkan.
+3. [x] Tambahkan validator ContentPack ringan (`scripts/validate-content-packs.mjs`) dan tes Node bawaan; berjalan offline tanpa dependency tambahan.\n   - Memeriksa metadata wajib, format versi/tanggal/sumber, array items, ID stabil, dan ID item duplikat.\n   - Folder kosong dinyatakan valid sampai paket pertama tersedia; belum memeriksa referensi aset khusus karena belum ada kontrak item per jenis game.
 4. [ ] Buat satu paket contoh untuk Map Pack Misi Pulau; belum perlu editor visual.
 5. [ ] Buat content loader lokal yang tidak memanggil Supabase.
 6. [ ] Sambungkan room adapter setelah izin Broadcast diverifikasi.
