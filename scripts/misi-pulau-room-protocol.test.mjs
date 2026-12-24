@@ -95,6 +95,22 @@ test("snapshot rejects roster drift and malformed state structures", () => {
   }, context), "invalid_status");
 });
 
+test("snapshot rejects unknown state fields and prevents challenge answer leakage", () => {
+  const current = state();
+  const context = { roomId, hostPlayerId: hostId, matchId: current.matchId, playerIds: players };
+  const message = createMissionSnapshotMessage(roomId, hostId, current);
+  assert.equal(validateMissionSnapshotMessage({
+    ...message, debug: true,
+  }, context), "invalid_message_shape");
+  assert.equal(validateMissionSnapshotMessage({
+    ...message, state: { ...current, debug: true },
+  }, context), "invalid_state_shape");
+  assert.equal(validateMissionSnapshotMessage({
+    ...message,
+    state: { ...current, challenge: { gateId: "gerbang-1", question: "2 × 3 = ?", answer: 6 } },
+  }, context), "invalid_challenge");
+});
+
 test("snapshot accepts the complete 15-player room roster", () => {
   const ids = Array.from({ length: 15 }, (_, index) => "pemain-" + index);
   const current = createMissionState("match-15-player", ids);
@@ -113,7 +129,6 @@ test("snapshot size is bounded before accepting remote state", () => {
     roomId, hostPlayerId: hostId, matchId: current.matchId, playerIds: players,
   }), "snapshot_too_large");
 });
-
 
 test("snapshot accepts a one-player room roster", () => {
   const ids = [hostId];
