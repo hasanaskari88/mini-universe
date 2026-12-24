@@ -24,14 +24,11 @@ test("lounge overlay respects reduced-motion preferences", () => {
 
 
 test("room browser uses a restrained dot texture instead of animated starfield", () => {
-  const overlays = [...css.matchAll(/\.online-lounge\.room-browser::before\s*\{([^}]+)\}/g)];
-  const browser = overlays.at(-1);
-  assert.ok(browser, "room browser overlay override must exist");
-  assert.match(browser[1], /background-size:\s*34px 34px/);
-  assert.match(browser[1], /opacity:\s*\.16/);
-  assert.match(browser[1], /animation:\s*none/);
+  const finalStyles = css.slice(css.lastIndexOf("/* Lounge visual correction"));
+  assert.match(finalStyles, /\.online-lounge\.room-browser::before\s*\{[^}]*background-size:\s*34px 34px/s);
+  assert.match(finalStyles, /\.online-lounge\.room-browser::before\s*\{[^}]*opacity:\s*\.16/s);
+  assert.match(finalStyles, /\.online-lounge\.room-browser::before\s*\{[^}]*animation:\s*none/s);
 });
-
 test("empty-room guidance and avatar/profile link have explicit high-contrast surfaces", () => {
   assert.match(css, /\.room-browser \.room-empty-state\s*\{[^}]*background:\s*#ffffffd9/s);
   assert.match(css, /\.room-browser \.room-empty-state span\s*\{[^}]*color:\s*#365b76/s);
@@ -40,10 +37,7 @@ test("empty-room guidance and avatar/profile link have explicit high-contrast su
 });
 
 test("room browser uses one coherent light palette with dark readable text", () => {
-  const backgrounds = [...css.matchAll(/\.online-lounge\.room-browser\s*\{([^}]+)\}/g)];
-  const finalBackground = backgrounds.at(-1);
-  assert.ok(finalBackground);
-  assert.match(finalBackground[1], /linear-gradient\(145deg, #edf7ff 0%, #f5f4ff 52%, #fff8ef 100%\)/);
-  const headings = [...css.matchAll(/\.room-browser \.room-browser-heading h1\s*\{([^}]+)\}/g)];
-  assert.match(headings.at(-1)[1], /color:\s*#183e5d/);
+  const finalStyles = css.slice(css.lastIndexOf("/* Lounge visual correction"));
+  assert.match(finalStyles, /\.online-lounge\.room-browser\s*\{[^}]*linear-gradient\(145deg, #edf7ff 0%, #f5f4ff 52%, #fff8ef 100%\)/s);
+  assert.match(finalStyles, /\.room-browser \.room-browser-heading h1\s*\{[^}]*color:\s*#183e5d/s);
 });
