@@ -170,7 +170,7 @@ values
     {"prompt":"Ada 54 pensil yang dibagikan sama banyak ke dalam 6 kotak. Berapa pensil di setiap kotak?","options":["8 pensil","9 pensil","10 pensil","11 pensil"],"answerIndex":1,"explanation":"54 ÷ 6 = 9. Setiap kotak berisi 9 pensil."},
     {"prompt":"Berapakah hasil dari perkalian 9 × 9?","options":["72","79","81","90"],"answerIndex":2,"explanation":"9 × 9 = 81."},
     {"prompt":"Sebanyak 72 jeruk dibagikan sama rata kepada 8 anak. Berapa jeruk yang diterima setiap anak?","options":["7 jeruk","8 jeruk","9 jeruk","10 jeruk"],"answerIndex":2,"explanation":"72 ÷ 8 = 9. Setiap anak menerima 9 jeruk."},
-    {"prompt":"Ada 10 rak. Setiap rak berisi 7 buku cerita. Berapa jumlah seluruh buku?","options":["60 buku","70 buku","80 buku","90 buku"],"answerIndex":1,"explanation":"10 × 7 = 70. Jadi, jumlah seluruh buku adalah 70."}
+    {"prompt":"Ada 10 rak. Setiap rak berisi 7 buku cerita. Berapa jumlah seluruh buku?","options":["60 buku","70 buku","80 buku","90 buku"],"answerIndex":1,"explanation":"10 × 7 = 70. Jadi, jumlah seluruh buku adalah 70 buah."}
   ]'::jsonb
 ),
 (
