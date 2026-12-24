@@ -267,3 +267,12 @@ Code Archive #1139: artifact 17746594195, 509.770 byte, SHA-256 50e10253fbf2066d
 - **Archive:** Code Archive #1200 SUCCESS; artifact 17751312639, 528,534 bytes, SHA-256 1d4701bb01cf619ed5d6899fcdffd468a44977ef2eb9c7ee5392adf89051b048; 186 files.
 - **Backend:** tidak ada migration atau deploy Edge Function. Gameplay/room protocol tidak berubah.
 - **Pemeriksaan tersisa:** lihat tampilan aktual di desktop dan HP; login admin; alur room dengan dua akun/perangkat. CI bukan pengganti E2E browser.
+
+ 
+## Batch Misi Pulau 3D + reconnect — 24 Desember 2026
+- **Visual runtime:** komponen baru `app/games/misi-pulau/world.tsx` membangun pulau 3D Three.js dengan avatar Universe, tile terrain 3D, pohon, artefak, gerbang, dan portal finish. Room + solo menggunakan scene yang sama.
+- **Kontrol:** WASD/panah diteruskan ke event `move` pada core lama; tombol arah tetap tersedia untuk sentuh. Aturan peta, tantangan matematika, koleksi, giliran, dan result tidak berubah.
+- **Realtime:** presence host tidak menjadi syarat aktivasi setelah snapshot tersedia. Guest meminta snapshot berulang setiap 2.5 detik sampai sinkron, dan satu aksi tertunda dicoba ulang otomatis setiap 2.5 detik sampai sequence-nya dikonfirmasi host. Host mengirim snapshot ulang ketika menerima `sync_request` dan retry sekali jika ACK terlambat.
+- **Biaya/backend:** tidak ada migration atau Edge Function deploy; tidak ada write database per langkah. Hasil dan solo checkpoint mengikuti desain lama.
+- **Test gate:** `scripts/misi-pulau-world.test.mjs` masuk ke `test:games`. CI lengkap, TypeScript, dan production build wajib lulus sebelum satu batch Production deploy.
+- **E2E manual belum diklaim:** perlu desktop/HP WebGL dan dua akun/perangkat untuk uji start, move, challenge, reconnect, dan finish.
