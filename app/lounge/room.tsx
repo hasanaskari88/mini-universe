@@ -165,11 +165,19 @@ export default function LoungeRoom() {
     let channel: ReturnType<typeof supabase.channel> | null = null;
     setRoomChannelReady(false);
 
-    const connectRoomChannel = () => {
+    const connectRoomChannel = async () => {
+      // Bootstrap Realtime with the signed-in player's JWT before subscribing.
+      // Supabase JS continues syncing later TOKEN_REFRESHED/SIGNED_IN events itself.
+      const { data: auth, error: authError } = await supabase.auth.getSession();
+      if (!alive) return;
+      if (authError || !auth.session?.access_token || (currentUserId && auth.session.user.id !== currentUserId)) {
+        setRoomChannelReady(false);
+        setRoomError("Sesi pemain belum siap untuk menyambungkan room. Muat ulang sesi login jika masalah berlanjut.");
+        return;
+      }
+      await supabase.realtime.setAuth(auth.session.access_token);
       if (!alive) return;
 
-      // Supabase Auth keeps Realtime's JWT in sync. Do not pin a one-time
-      // session token here; that can race a token refresh and stale the channel.
       channel = supabase.channel("racing-room:" + room.id, { config: { private: true, broadcast: { self: false } } });
       channel.on("broadcast", { event: "room_changed" }, () => { if (alive) void refreshRoom(room.id); });
       channel.on("broadcast", { event: "chat_message" }, ({ payload }) => {
@@ -202,14 +210,18 @@ export default function LoungeRoom() {
       });
     };
 
-    connectRoomChannel();
+    void connectRoomChannel().catch(() => {
+      if (!alive) return;
+      setRoomChannelReady(false);
+      setRoomError("Sesi Realtime belum siap. Coba segarkan room.");
+    });
 
     return () => {
       alive = false;
       setRoomChannelReady(false);
       if (channel) void supabase.removeChannel(channel);
     };
-  }, [room?.id, supabase, refreshRoom]);
+  }, [room?.id, supabase, refreshRoom, currentUserId]);
 
   async function createRoom() {
     setRoomBusy(true); setRoomError("");
