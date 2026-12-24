@@ -189,3 +189,14 @@ Catatan: validasi source/CI bukan bukti E2E. Tidak ada deployment Production/Pre
 - [ ] Pastikan private channel benar-benar menerima status SUBSCRIBED pada browser nyata. HTTP 101 hanya handshake WebSocket.
 - [ ] Uji dua akun/perangkat dan reconnect.
 - Production migration ledger belum sampai migration terbaru; tidak ada deploy.
+
+
+### Batch indikator online dan layout Lounge — 24 Desember 2026
+- [x] Static audit menemukan badge lama menghitung membership, bukan online presence.
+- [x] Static audit menemukan RLS INSERT Presence belum tersedia.
+- [x] Source menambahkan Presence tracking hanya setelah SUBSCRIBED dan menggunakan sync; tidak ada polling.
+- [x] Source layout memindahkan header ke normal flow dan menghindari overlay pada scene.
+- [ ] Database Migration CI 51475186457.
+- [ ] Mini Universe CI 51475186482.
+- [ ] Setelah migration dan deploy pada gerbang rilis, uji dua akun: count online, leave, reconnect, dan desktop/mobile.
+- Catatan: Production deployment masih commit f11ee66; tidak ada perubahan Production dalam batch ini.
