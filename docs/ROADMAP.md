@@ -15,14 +15,14 @@ Detail temuan dan urutan batch: [Audit Terpadu Admin, Lounge, Hub Game, dan Hasi
 # Roadmap Grisan Universe
 
 
-## Prioritas berikutnya — pemulihan room dan alat kendali pengelola
+## Status pemulihan room dan alat kendali pengelola — selesai di source
 
-- [x] Audit source pesan Realtime terputus, jalur leave, logout/ganti akun, dan halaman admin activity.
-- [ ] Batch prioritas: leave idempotent + pemulihan tampilan room stale + tombol keluar paksa yang tetap berfungsi saat Realtime putus.
-- [ ] Tambahkan aksi ganti akun/logout yang mudah dijangkau dari room; logout tidak boleh dianggap menghapus membership server.
-- [ ] Konsol room admin: daftar semua status, sort/filter, detail anggota/attempt, force close server-side atomik; histori hasil dan ledger tetap dipertahankan.
-- [ ] Admin activity: sort/filter, pilih baris, paginasi, dan bulk action dengan kebijakan retensi/hapus yang eksplisit; jangan menghapus histori poin secara tidak sengaja.
-- Detail audit dan urutan implementasi: [ROOM_RECOVERY_ADMIN_CONTROL_AUDIT_2026-12-24](ROOM_RECOVERY_ADMIN_CONTROL_AUDIT_2026-12-24.md).
+- [x] Leave room idempotent melalui RPC langsung; hasil `left`, `room_deleted`, `not_member`, dan `not_found` diperlakukan sebagai exit terkonfirmasi.
+- [x] GANTI AKUN tersedia dari daftar room dan room aktif; sign-out tidak terkunci saat lobby offline.
+- [x] Konsol `/admin/rooms` tersedia untuk semua status, filter, pencarian halaman, pagination, dan force-close server-side dengan audit event.
+- [x] Rekap aktivitas admin memiliki pencarian, filter status/jenis, sort, dan pagination. Attempt serta ledger tidak dihapus.
+- [ ] E2E dua akun/perangkat, force-close pada room nyata, reconnect, dan visual desktop/mobile masih menunggu.
+- Detail implementasi dan batas pengujian tercatat pada [BATCH_REPAIR_STATUS_2026-12-24](BATCH_REPAIR_STATUS_2026-12-24.md).
 
 ## 2026-12-24 — Room exit recovery and shortcut order
 - Source audit confirmed the SQL RPC `leave_racing_room` already handles live-attempt closure, host transfer, and room deletion, but the Edge Function previously fetched and validated the room snapshot before invoking the RPC. A stale/missing membership or unavailable room snapshot could therefore block the exit path before its idempotent SQL handling ran.
