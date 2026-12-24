@@ -13,7 +13,9 @@ const hostId = "pemain-a";
 const players = ["pemain-a", "pemain-b"];
 const state = () => createMissionState("match-uuid-001", players);
 const action = (current, actorId = hostId) => ({
-  matchId: current.matchId, seq: current.seq + 1, actorId,
+  matchId: current.matchId,
+  seq: current.seq + 1,
+  actorId,
   actionId: "action-" + (current.seq + 1),
   action: { type: "move", direction: "right" },
 });
@@ -22,17 +24,28 @@ test("action message preserves the core event and binds it to one room", () => {
   const current = state();
   const message = createMissionActionMessage(roomId, action(current));
   assert.equal(validateMissionActionMessage(message, { roomId, state: current }), null);
-  assert.equal(validateMissionActionMessage(message, { roomId: roomId.replace("a", "b"), state: current }), "wrong_room");
+  assert.equal(validateMissionActionMessage(message, {
+    roomId: roomId.replace("a", "b"), state: current,
+  }), "wrong_room");
 });
 
-test("action message rejects malformed, oversized, wrong-turn and stale payloads", () => {
+test("action message rejects malformed, oversized, wrong-room, wrong-turn and stale payloads", () => {
   const current = state();
   const base = createMissionActionMessage(roomId, action(current));
-  assert.equal(validateMissionActionMessage(null, { roomId, state: current }), "invalid_message");\n  assert.equal(validateMissionActionMessage(base, { roomId: "not-a-uuid", state: current }), "wrong_room");
-  assert.equal(validateMissionActionMessage({ ...base, extra: "x".repeat(1200) }, { roomId, state: current }), "message_too_large");
-  assert.equal(validateMissionActionMessage({ ...base, actorId: players[1] }, { roomId, state: current }), "not_your_turn");
-  assert.equal(validateMissionActionMessage({ ...base, seq: 4 }, { roomId, state: current }), "stale_or_out_of_order");
-  assert.equal(validateMissionActionMessage({ ...base, matchId: "another-match" }, { roomId, state: current }), "wrong_match");
+  assert.equal(validateMissionActionMessage(null, { roomId, state: current }), "invalid_message");
+  assert.equal(validateMissionActionMessage(base, { roomId: "not-a-uuid", state: current }), "wrong_room");
+  assert.equal(validateMissionActionMessage({ ...base, extra: "x".repeat(1200) }, {
+    roomId, state: current,
+  }), "message_too_large");
+  assert.equal(validateMissionActionMessage({ ...base, actorId: players[1] }, {
+    roomId, state: current,
+  }), "not_your_turn");
+  assert.equal(validateMissionActionMessage({ ...base, seq: 4 }, {
+    roomId, state: current,
+  }), "stale_or_out_of_order");
+  assert.equal(validateMissionActionMessage({ ...base, matchId: "another-match" }, {
+    roomId, state: current,
+  }), "wrong_match");
 });
 
 test("snapshot message accepts a newer host snapshot for the exact roster", () => {
@@ -47,8 +60,12 @@ test("snapshot rejects wrong room, non-host, wrong match and stale sequence", ()
   const current = state();
   const message = createMissionSnapshotMessage(roomId, hostId, current);
   const context = { roomId, hostPlayerId: hostId, matchId: current.matchId, playerIds: players };
-  assert.equal(validateMissionSnapshotMessage({ ...message, roomId: "87654321-1234-4234-8234-123456789abc" }, context), "wrong_room");
-  assert.equal(validateMissionSnapshotMessage({ ...message, hostPlayerId: players[1] }, context), "not_host");
+  assert.equal(validateMissionSnapshotMessage({
+    ...message, roomId: "87654321-1234-4234-8234-123456789abc",
+  }, context), "wrong_room");
+  assert.equal(validateMissionSnapshotMessage({
+    ...message, hostPlayerId: players[1],
+  }, context), "not_host");
   assert.equal(validateMissionSnapshotMessage({ ...message, matchId: "other" }, context), "wrong_match");
   assert.equal(validateMissionSnapshotMessage(message, { ...context, lastSeq: 0 }), "stale_snapshot");
 });
@@ -57,15 +74,31 @@ test("snapshot rejects roster drift and malformed state structures", () => {
   const current = state();
   const message = createMissionSnapshotMessage(roomId, hostId, current);
   const context = { roomId, hostPlayerId: hostId, matchId: current.matchId, playerIds: players };
-  assert.equal(validateMissionSnapshotMessage(message, { ...context, playerIds: [...players].reverse() }), "invalid_roster_or_turn");
-  assert.equal(validateMissionSnapshotMessage({ ...message, state: { ...current, position: { x: 99, y: 0 } } }, context), "invalid_map");\n  assert.equal(validateMissionSnapshotMessage({ ...message, state: { ...current, walls: [null] } }, context), "invalid_map");
-  assert.equal(validateMissionSnapshotMessage({ ...message, state: { ...current, artifacts: [] } }, context), "invalid_artifacts");\n  assert.equal(validateMissionSnapshotMessage({ ...message, state: { ...current, artifacts: current.artifacts.map((item) => ({ ...item, x: 99 })) } }, context), "invalid_artifacts");
-  assert.equal(validateMissionSnapshotMessage({ ...message, state: { ...current, status: "racing" } }, context), "invalid_status");
+  assert.equal(validateMissionSnapshotMessage(message, {
+    ...context, playerIds: [...players].reverse(),
+  }), "invalid_roster_or_turn");
+  assert.equal(validateMissionSnapshotMessage({
+    ...message, state: { ...current, position: { x: 99, y: 0 } },
+  }, context), "invalid_map");
+  assert.equal(validateMissionSnapshotMessage({
+    ...message, state: { ...current, walls: [null] },
+  }, context), "invalid_map");
+  assert.equal(validateMissionSnapshotMessage({
+    ...message, state: { ...current, artifacts: [] },
+  }, context), "invalid_artifacts");
+  assert.equal(validateMissionSnapshotMessage({
+    ...message, state: { ...current, artifacts: current.artifacts.map((item) => ({ ...item, x: 99 })) },
+  }, context), "invalid_artifacts");
+  assert.equal(validateMissionSnapshotMessage({
+    ...message, state: { ...current, status: "racing" },
+  }, context), "invalid_status");
 });
 
 test("snapshot size is bounded before accepting remote state", () => {
   const current = state();
-  const message = createMissionSnapshotMessage(roomId, hostId, { ...current, unexpected: "x".repeat(5000) });
+  const message = createMissionSnapshotMessage(roomId, hostId, {
+    ...current, unexpected: "x".repeat(5000),
+  });
   assert.equal(validateMissionSnapshotMessage(message, {
     roomId, hostPlayerId: hostId, matchId: current.matchId, playerIds: players,
   }), "snapshot_too_large");
