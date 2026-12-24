@@ -266,11 +266,14 @@ Deno.serve(async(req:Request)=>{
   const attempts=recentAttemptsResult.data??[],events=recentEventsResult.data??[];
   const activeAttempts=activeAttemptsResult.data??[],activeEvents=activeEventsResult.data??[];
   const activePlayerIds=[...new Set([...activeAttempts.map(row=>row.player_id),...activeEvents.map(row=>row.player_id)].filter(Boolean))];
-  const {data:activeProfiles,error:activeProfileError}=activePlayerIds.length
-   ?await admin.from("game_profiles").select("id").eq("role","player").in("id",activePlayerIds)
-   :{data:[],error:null};
-  if(activeProfileError)return reply({error:"Statistik peserta aktif belum dapat dimuat."},500);
-  const activePlayers7d=countActivePlayers7d(activeAttempts,activeEvents,Date.now()-7*24*60*60*1000,new Set((activeProfiles??[]).map(profile=>profile.id)));
+  const activeProfileIds=new Set<string>();
+  for(let from=0;from<activePlayerIds.length;from+=500){
+   const {data:activeProfiles,error:activeProfileError}=await admin.from("game_profiles")
+    .select("id").eq("role","player").in("id",activePlayerIds.slice(from,from+500));
+   if(activeProfileError)return reply({error:"Statistik peserta aktif belum dapat dimuat."},500);
+   for(const profile of activeProfiles??[])activeProfileIds.add(profile.id);
+  }
+  const activePlayers7d=countActivePlayers7d(activeAttempts,activeEvents,Date.now()-7*24*60*60*1000,activeProfileIds);
   const profileIds=[...new Set([...attempts.map(row=>row.player_id),...events.map(row=>row.player_id)])];
   const {data:profiles,error:profileError}=profileIds.length
    ?await admin.from("game_profiles").select("id,username,display_name,class_id").eq("role","player").in("id",profileIds)
