@@ -13,8 +13,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: mini-universe-ci-room-selection-${{ github.ref }}
-  cancel-in-progress: true
+  group: mini-universe-ci-${{ github.sha }}
+  cancel-in-progress: false
 
 jobs:
   verify:
