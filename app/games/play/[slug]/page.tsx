@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { useParams, useSearchParams } from "next/navigation";
+import { useParams } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 
 type GameResult = {
@@ -24,10 +24,14 @@ const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}
 
 export default function UniverseGamePlayerPage() {
   const params = useParams<{ slug: string }>();
-  const searchParams = useSearchParams();
   const slug = String(params.slug ?? "");
-  const launch = searchParams.get("launch") ?? "";
+  const [launch, setLaunch] = useState("");
   const safeLaunch = /^\/games\/[a-z0-9-]+\.html$/.test(launch) ? launch : "";
+
+  useEffect(() => {
+    const value = new URLSearchParams(window.location.search).get("launch") ?? "";
+    setLaunch(value);
+  }, []);
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const savingRef = useRef(false);
   const handledRunsRef = useRef<Set<string>>(new Set());
