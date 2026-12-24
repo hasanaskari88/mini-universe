@@ -1,6 +1,6 @@
 # Known Issues — status aktual
 
-Tanggal pembaruan: 24 Desember 2026.
+Tanggal pembaruan: 24 Desember 2026. Backend Production sudah tersinkron dengan migration dan Edge Functions batch Misi Pulau; frontend batch terbaru sedang diproses.
 
 **Production aktif.** Daftar ini hanya memuat pekerjaan yang belum terbukti selesai; catatan historis setelah pemisah tetap dipertahankan sebagai arsip.
 
@@ -10,7 +10,7 @@ Tanggal pembaruan: 24 Desember 2026.
 
 - [ ] Integrasi assignment paket soal CBT ke runtime: endpoint resmi `GET /api/integrations/grisan/questions` belum ditemukan pada branch main CBT rekanan. Grisan Circuit tetap memakai generator soal server sebagai fallback.
 - [ ] Implementasi baseline multi-game: adapter room untuk game tambahan, Map Pack runtime, dan peluncuran host. Metadata katalog sudah disiapkan; game baru belum diaktifkan.
-- [x] Misi Pulau solo dan multiplayer room 1–15 pemain sudah tersedia pada source. Checkpoint solo satu row per akun dan save berbasis milestone/lima aksi; multiplayer memakai Broadcast diskret dan satu result RPC saat menang. E2E reconnect/dua perangkat serta Production migration/deployment masih pending. Detail: [Baseline Platform Game](GAME_PLATFORM_BASELINE_2026-12-24.md) dan [Arah Multiplayer Game Tambahan](MULTIPLAYER_GAME_DIRECTION_2026-12-24.md).
+- [x] Misi Pulau solo dan multiplayer room 1–15 pemain tersedia pada source dan backend Production. Keenam migration telah diterapkan; Edge Functions terkait ACTIVE. E2E reconnect/dua perangkat tetap pending. Detail: [Baseline Platform Game](GAME_PLATFORM_BASELINE_2026-12-24.md) dan [Arah Multiplayer Game Tambahan](MULTIPLAYER_GAME_DIRECTION_2026-12-24.md).
 - [ ] E2E dua akun/perangkat: create/join room, SIAP opsional, countdown, lima soal, BOOST, finish, hasil, leaderboard, leave, host transfer, force-close admin, dan hasil game santai → ledger → Hall of Fame/riwayat.
 - [ ] Reconnect Realtime dan pemeriksaan visual desktop/mobile.
 - [ ] Uji kapasitas bertahap sampai target awal 20–100 pemain; jangan menganggap kapasitas terbukti dari CI.
@@ -21,7 +21,7 @@ Tanggal pembaruan: 24 Desember 2026.
 - [x] Dikejar Macan dan Charlie Sirkus 3D mengirim satu ringkasan akhir melalui RPC idempoten; retry memakai runId yang sama.
 - [x] Rekap admin menggabungkan hasil game santai dan attempt Grisan Circuit dalam total sesi, aktivitas terbaru, dan riwayat permainan.
 - [x] Edge Function `admin-player-management` v16 ACTIVE; Mini Universe CI #608, Supabase Functions CI, dan Code Archive untuk commit `09b33d105940693159672651e857d0e2a8df1488` SUCCESS.
-- [x] Runtime UX Lounge telah dideploy ke Production; perubahan frontend setelah deployment tersebut belum dirilis.
+- [x] Batch frontend Production terbaru sedang dibangun dari source commit `f93d8c5793c4d4ee80cb16ab14e6e7b1ce38cc9b`; perbarui setelah status deployment READY.
 
 ## Batas klaim pengujian
 
