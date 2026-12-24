@@ -1,3 +1,8 @@
+## Status batch kamera Misi Pulau — 24 Desember 2026
+- Penyetelan kamera lebih tenang sedang dikerjakan pada branch `fix/misi-pulau-camera-comfort`: dead zone 3,5 unit, follow maksimum 4,5 unit/detik, damping lebih lembut, dan interpolasi kamera lebih pelan.
+- Tujuan: mengurangi kamera terasa menempel pada avatar tanpa mengubah kecepatan/kontrol avatar, checkpoint, soal, multiplayer, skor, atau gerbang finish.
+- CI, arsip, dan Production belum dinyatakan selesai sampai gerbang batch berhasil. E2E WebGL desktop/HP tetap menunggu verifikasi nyata.
+
 ## Status rilis Production Misi Pulau — 24 Desember 2026
 - Vercel Production READY: `dpl_B6mbEDpdZwaz92tnzR3JLCvi1gJH`, source commit `c0a0dfbadb92830e0bc83de24a6e79e48c51c9de`.
 - Alias Production sudah dipindahkan dan diverifikasi: https://mini-universe.vercel.app dan https://grisan-universe-heins14-6684.vercel.app.
