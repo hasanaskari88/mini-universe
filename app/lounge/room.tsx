@@ -15,6 +15,16 @@ type ChatMessage = { id: string; playerId: string; displayName: string; text: st
 
 function messageId() { return typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(36).slice(2); }
 
+function withRequestTimeout<T>(request: Promise<T>, message: string, timeoutMs = 12000): Promise<T> {
+  return new Promise<T>((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error(message)), timeoutMs);
+    request.then(
+      (value) => { clearTimeout(timer); resolve(value); },
+      (error) => { clearTimeout(timer); reject(error); },
+    );
+  });
+}
+
 export default function LoungeRoom() {
   const supabase = useMemo(() => createClient(), []);
   const router = useRouter();
@@ -34,7 +44,10 @@ export default function LoungeRoom() {
   const [roomChannelReady, setRoomChannelReady] = useState(false);
 
   const lobbyAction = useCallback(async (action: string, payload: Record<string, unknown> = {}) => {
-    const { data, error } = await supabase.functions.invoke("racing-lobby", { body: { action, ...payload } });
+    const { data, error } = await withRequestTimeout(
+      supabase.functions.invoke("racing-lobby", { body: { action, ...payload } }),
+      "Layanan room belum merespons. Tombol dapat dicoba kembali tanpa memuat ulang halaman.",
+    );
     if (error || data?.error) throw new Error(data?.error || error?.message || "Koneksi lobby belum tersedia.");
     return data as { room?: LobbyRoom | null; rooms?: LobbyRoom[]; message?: ChatMessage };
   }, [supabase]);
@@ -223,7 +236,10 @@ export default function LoungeRoom() {
     if (!room || !myRoomPlayer?.isHost) return;
     setRoomBusy(true); setRoomError("");
     try {
-      const { data, error } = await supabase.functions.invoke("racing-game", { body: { action: "start_room", roomId: room.id } });
+      const { data, error } = await withRequestTimeout(
+        supabase.functions.invoke("racing-game", { body: { action: "start_room", roomId: room.id } }),
+        "Permintaan mulai balapan belum mendapat jawaban. Segarkan room sebelum mencoba lagi.",
+      );
       if (error || data?.error) throw new Error(data?.error || error?.message || "Balapan room belum dapat dimulai.");
       router.push(`/racing?roomId=${room.id}&grade=${room.grade}&mode=race`);
     } catch (error) { setRoomError(error instanceof Error ? error.message : "Balapan room belum dapat dimulai."); }
@@ -251,7 +267,11 @@ export default function LoungeRoom() {
       try { await lobbyAction("leave", { roomId: room.id }); }
       catch { /* Continue to sign out so another account can be used. */ }
     }
-    const { error } = await supabase.auth.signOut();
+    const { error } = await withRequestTimeout(
+      supabase.auth.signOut(),
+      "Permintaan keluar akun belum mendapat jawaban. Periksa koneksi lalu coba lagi.",
+      10000,
+    );
     if (error) {
       setRoomError("Belum dapat mengganti akun. Periksa koneksi lalu coba lagi.");
       setRoomBusy(false);
