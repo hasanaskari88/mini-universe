@@ -106,6 +106,7 @@ test("solo and multiplayer clients bind Supabase RPC to its client instance", ()
 
 test("database rejects oversized, extra-field, and inconsistent victory checkpoints", () => {
   assert.equal((hardeningMigration.match(/create or replace function/g) ?? []).length, 1);
+  assert.equal((hardeningMigration.match(/match_value :=/g) ?? []).length, 1);
   assert.ok(hardeningMigration.trimEnd().endsWith("grant execute on function public.save_misi_pulau_checkpoint(jsonb) to authenticated;"));
   assert.match(hardeningMigration, /pg_column_size\(p_checkpoint\) > 512/);
   assert.match(hardeningMigration, /invalid_checkpoint_size/);
