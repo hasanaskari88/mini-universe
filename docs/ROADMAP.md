@@ -260,3 +260,4 @@ Dua migration question-cache/assignment terbukti cocok byte-for-byte dengan SQL 
 - [ ] Uji dua akun/perangkat, reconnect, host disconnect, dan jumlah pesan Realtime.
 - [ ] Setelah game lokal ringan, tambahkan satu variasi non-runner yang tidak membutuhkan backend (Tantangan Ingatan atau Puzzle Kata).
 - Game gerak kontinu bukan prioritas awal; cari bentuk ronde diskret lebih dahulu.
+\n\n## ContentPack offline — 24 Desember 2026\n- [x] Tambahkan validator JSON ContentPack tanpa dependency baru dan tanpa akses Supabase.\n- [x] Tambahkan tes untuk paket valid, metadata/tanggal invalid, ID duplikat, sumber tidak didukung, dan bentuk items yang salah.\n- [x] Jalankan validasi paket pada Mini Universe CI.\n- [ ] Buat paket Map Pack pertama saat runtime Misi Pulau mulai dikerjakan; tidak membuat fixture konten palsu di production.\n- [ ] Tambahkan loader hanya setelah format paket pertama dan kebutuhan runtime sudah nyata.\n
