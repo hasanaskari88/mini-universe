@@ -635,3 +635,5 @@ Catatan ini **menggantikan status migration yang masih tertulis pending/gagal pa
 
 ## 2026-12-24 — Fix admin activity initial load
 - Fixed a literal escaped newline that prevented the initial useEffect data load from executing. The page now invokes load(0) on mount. Commit 6ee3331; CI and browser verification pending.
+
+- Follow-up validation: Mini Universe CI run 51471428749 passed TypeScript and production build; Code Archive run 51471428678 passed and produced artifact 17721830406. Browser E2E remains pending.
