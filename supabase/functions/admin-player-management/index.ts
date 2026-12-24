@@ -12,6 +12,17 @@ async function readAllPages<T>(queryPage:(from:number,to:number)=>PromiseLike<{d
  for(let from=0;;from+=1000){const {data,error}=await queryPage(from,from+999);if(error)return{data:null,error};rows.push(...(data??[]));if(!data||data.length<1000)break;}
  return{data:rows,error:null};
 }
+async function readFirstRows<T>(queryPage:(from:number,to:number)=>PromiseLike<{data:T[]|null;error:any;count?:number|null}>,limit:number):Promise<{data:T[];error:any;count:number}>{
+ const rows:T[]=[];let count=0;
+ for(let from=0;from<limit;from+=1000){
+  const to=Math.min(limit-1,from+999),result=await queryPage(from,to);
+  if(result.error)return{data:[],error:result.error,count:0};
+  if(from===0)count=result.count??0;
+  rows.push(...(result.data??[]));
+  if(!result.data||result.data.length<to-from+1)break;
+ }
+ return{data:rows,error:null,count};
+}
 Deno.serve(async(req:Request)=>{
  if(req.method==="OPTIONS")return new Response("ok",{headers:cors});
  if(req.method!=="POST")return reply({error:"Metode tidak diizinkan."},405);
@@ -190,7 +201,7 @@ Deno.serve(async(req:Request)=>{
     if(result.error)return reply({error:"Riwayat balapan belum dapat dimuat."},500);
     raceRows=result.data??[];raceTotal=raceRows.length;
    }else{
-    const result=await makeRaceQuery().order("created_at",{ascending:sort==="oldest"}).order("id",{ascending:sort==="oldest"}).range(0,limit-1);
+    const result=await readFirstRows((from,to)=>makeRaceQuery().order("created_at",{ascending:sort==="oldest"}).order("id",{ascending:sort==="oldest"}).range(from,to),limit);
     if(result.error)return reply({error:"Riwayat balapan belum dapat dimuat."},500);
     raceRows=result.data??[];raceTotal=result.count??0;
    }
@@ -208,7 +219,7 @@ Deno.serve(async(req:Request)=>{
     if(result.error)return reply({error:"Riwayat game Universe belum dapat dimuat."},500);
     gameRows=result.data??[];gameTotal=gameRows.length;
    }else{
-    const result=await makeGameQuery().order("created_at",{ascending:sort==="oldest"}).order("id",{ascending:sort==="oldest"}).range(0,limit-1);
+    const result=await readFirstRows((from,to)=>makeGameQuery().order("created_at",{ascending:sort==="oldest"}).order("id",{ascending:sort==="oldest"}).range(from,to),limit);
     if(result.error)return reply({error:"Riwayat game Universe belum dapat dimuat."},500);
     gameRows=result.data??[];gameTotal=result.count??0;
    }
