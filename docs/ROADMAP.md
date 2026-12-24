@@ -317,3 +317,13 @@ Dua migration question-cache/assignment terbukti cocok byte-for-byte dengan SQL 
 - [x] Mini Universe CI #663 SUCCESS: 23 tes, ContentPack tests/validation, TypeScript, production build.
 - [x] Code Archive #777 SUCCESS pada source commit `c9df036ba764753fe3d591d0d3135e959320df62`.
 - [ ] Adapter Realtime dan UI Misi Pulau belum dibuat; E2E dua akun tetap pending.
+
+## Lounge — room berbasis pilihan game (24 Desember 2026)
+- [x] Tambahkan katalog game room terpisah dari katalog game mandiri.
+- [x] Tambahkan pilihan game saat host membuat room.
+- [x] Daftar room menampilkan nama game, kode, host, jumlah pemain, dan status.
+- [x] Pertahankan default Grisan Circuit untuk room lama.
+- [x] Guard racing-game agar hanya menerima room Grisan Circuit.
+- [ ] CI Mini Universe, Supabase Functions, Database Migration, dan Code Archive untuk HEAD batch ini.
+- [ ] Setelah CI, terapkan migration dan deploy Edge Function/frontend dengan gerbang persetujuan terpisah.
+- [ ] Aktifkan Misi Pulau sebagai game room hanya setelah adapter, UI, sinkronisasi, dan hasil selesai diuji kode.
