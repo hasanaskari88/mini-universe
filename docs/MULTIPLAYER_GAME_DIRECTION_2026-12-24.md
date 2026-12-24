@@ -167,3 +167,10 @@ Referensi resmi: https://supabase.com/docs/guides/realtime/broadcast dan https:/
 - Circuit solo sudah memakai dua rival AI lokal di browser. Mereka hanya visual/gameplay AI, bukan akun palsu; pada race room, AI disembunyikan dan peserta asli digunakan.
 - RPC pada halaman solo dan multiplayer diperbaiki agar konteks Supabase tetap terikat. Tes regresi memastikan kedua jalur menggunakan binding yang benar.
 - Mini Universe CI #765 SUCCESS dan Code Archive #1027 SUCCESS pada commit 4419df90eb3ea0c20df6cf71f4266c56dbbf1ccd. Production migration/deployment dan E2E masih pending.
+
+
+### Verifikasi koreksi roster satu pemain — 24 Desember 2026
+- Snapshot Realtime kini menerima roster 1–15 pemain; regression test baru memastikan room satu pemain dapat memulihkan snapshot host.
+- Mini Universe CI #770 (run 51523016788) SUCCESS pada commit c2627d7efcdf97417e1c0318d68e234592cb4a76: 46/46 game/protocol/regression tests, 4/4 Content Pack tests, validasi paket, TypeScript, dan production build lulus.
+- Code Archive #1040 (run 51523016830) SUCCESS, artifact 17741869121, 482.371 byte, source SHA c2627d7efcdf97417e1c0318d68e234592cb4a76.
+- Ini verifikasi kode dan build, bukan E2E. Migration Production, deployment, dan pengujian dua perangkat masih pending.
