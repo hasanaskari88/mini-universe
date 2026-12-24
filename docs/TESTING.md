@@ -13,6 +13,15 @@ Sumber status: [Batch Room/Race](BATCH_REPAIR_STATUS_2026-12-24.md) dan [Audit R
 - [x] Auth guard smoke test: GET `/admin/rooms` tanpa sesi menampilkan login, bukan dashboard admin. Ini bukan login valid.
 - [x] Code Archive workflow aktif pada setiap push ke `main`; artefak untuk commit terbaru diperiksa melalui [riwayat workflow](https://github.com/heins14/grisan-universe/actions/workflows/code-archive.yml).
 
+## Validasi source UX Lounge — 24 Desember 2026
+
+- [x] Identitas akun aktif memakai `game_profiles.username` dan `display_name` yang sudah dibaca saat inisialisasi Lounge.
+- [x] Portal Lounge mengambil seluruh game aktif dari katalog `app/games/catalog.ts`, bukan daftar duplikat.
+- [x] Hall of Fame memakai mode `overall` (ledger poin) dan `racing` (attempt balapan selesai); tidak ada skor browser yang dipercaya.
+- [x] Browser room tidak lagi memakai nested scroll container.
+- [ ] Mini Universe CI dan Code Archive untuk source batch terbaru.
+- [ ] Deployment Production dan HTTP smoke test setelah deployment.
+
 ## Verifikasi browser yang masih menunggu
 
 - [ ] Dua akun: create/join → SIAP opsional → host mulai → countdown bersama.
