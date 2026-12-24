@@ -23,7 +23,7 @@ test("catalog uses unique stable slugs", () => {
 
 test("Edge lobby allowlist stays synchronized with enabled room catalog entries", () => {
   const lobby = readFileSync(new URL("../supabase/functions/racing-lobby/index.ts", import.meta.url), "utf8");
-  const match = lobby.match(/SELECTABLE_ROOM_GAME_SLUGS = new Set\\(\\[([^\\]]+)\\]\\)/);
+  const match = lobby.match(/SELECTABLE_ROOM_GAME_SLUGS = new Set\(\[([^\]]+)\]\)/);
   assert.ok(match, "lobby allowlist must be declared");
   const slugs = [...match[1].matchAll(/"([a-z0-9-]+)"/g)].map((entry) => entry[1]).sort();
   const enabled = ROOM_GAME_OPTIONS.filter((game) => game.enabled).map((game) => game.slug).sort();
