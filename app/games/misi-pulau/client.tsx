@@ -92,7 +92,7 @@ export default function MisiPulauPage() {
           data: unknown;
           error: { message: string } | null;
         }>;
-      }).rpc;
+      }).rpc.bind(supabase);
       const { data, error: rpcError } = await rpc("record_universe_game_result", {
         p_game_slug: "misi-pulau",
         p_run_id: matchId,
