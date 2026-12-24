@@ -7,7 +7,8 @@ Tanggal pembaruan: 24 Desember 2026.
 ## Belum selesai
 
 - [ ] Integrasi assignment paket soal CBT ke runtime: endpoint resmi `GET /api/integrations/grisan/questions` belum ditemukan pada branch main CBT rekanan. Grisan Circuit tetap memakai generator soal server sebagai fallback.
-- [ ] Implementasi Misi Pulau multiplayer co-op dari room Lounge: peluncuran host, giliran, Broadcast event diskret, sinkronisasi snapshot, dan pencatatan hasil satu kali per pemain. Keputusan arsitektur sudah dicatat; implementasi belum dimulai. Tanpa tabel/migration/Edge Function/vendor baru. Detail: [Arah Multiplayer Game Tambahan](MULTIPLAYER_GAME_DIRECTION_2026-12-24.md).
+- [ ] Implementasi baseline multi-game: adapter room untuk game tambahan, Map Pack runtime, dan peluncuran host. Metadata katalog sudah disiapkan; game baru belum diaktifkan.
+- [ ] Misi Pulau multiplayer co-op: giliran, Broadcast event diskret, snapshot/reconnect, dan pencatatan hasil satu kali per pemain. Policy Broadcast send anggota room belum tersedia dan perlu audit/migration otorisasi sempit; jangan membuat tabel state/log atau Edge Function per aksi. Detail: [Baseline Platform Game](GAME_PLATFORM_BASELINE_2026-12-24.md) dan [Arah Multiplayer Game Tambahan](MULTIPLAYER_GAME_DIRECTION_2026-12-24.md).
 - [ ] E2E dua akun/perangkat: create/join room, SIAP opsional, countdown, lima soal, BOOST, finish, hasil, leaderboard, leave, host transfer, force-close admin, dan hasil game santai → ledger → Hall of Fame/riwayat.
 - [ ] Reconnect Realtime dan pemeriksaan visual desktop/mobile.
 - [ ] Uji kapasitas bertahap sampai target awal 20–100 pemain; jangan menganggap kapasitas terbukti dari CI.
