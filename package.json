@@ -15,6 +15,7 @@
     "test:avatar-studio": "node --test scripts/avatar-studio.test.mjs",
     "test:admin-activity-history": "node --test scripts/admin-activity-history.test.mjs",
     "test:admin-activity-dashboard": "node --test scripts/admin-activity-dashboard.test.mjs",
+    "test:admin-season-fetch": "node --test scripts/admin-season-fetch.test.mjs",
     "test:admin-player-list": "node --test scripts/admin-player-list.test.mjs",
     "test:ui-layout": "node --test scripts/ui-layout.test.mjs",
     "test:leaderboard-query": "node --test scripts/leaderboard-query.test.mjs"
