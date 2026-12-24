@@ -830,3 +830,12 @@
 - 4/4 Content Pack tests, validator, TypeScript, dan production build lulus.
 - Code Archive #1145 (run 51537764805) SUCCESS, artifact 17746884984, 513.105 byte, SHA-256 ba96f29c773aa057b62115b9d5078c665f826c869a872241739c02a51904fd42. Source SHA sama dengan commit kode yang diuji.
 - Belum ada deploy Production atau perubahan DB. E2E private Realtime dua perangkat tetap dicatat sebagai pending, bukan dianggap lulus.
+
+
+## 24 Desember 2026 — Lounge readability & background correction
+- Mengganti starfield bergerak yang terasa ramai dengan pola titik statis, jarang, dan berkontras rendah di atas latar gradasi biru muda–lavender–krim.
+- Menyatukan header biru tua, kartu room putih, dan teks biru tua/hijau tua agar komponen memakai satu sistem warna.
+- Memperjelas empty-state “Buat room pertama dan undang teman menggunakan kode room” serta tautan “Atur avatar dan profil” dengan panel/permukaan putih dan teks kontras.
+- Menambahkan regression tests untuk pola, palet, empty-state, dan link profil. Alur room/game/backend tidak diubah.
+- Referensi visual: prinsip background tidak boleh bersaing dengan komponen game dan prioritas kontras dari Board Game Arena UX Guidelines; pola tekstur titik transparan yang halus dari contoh Cozy Gamer.
+- Status CI, Production deployment, dan Code Archive ditambahkan setelah gerbang batch selesai.
