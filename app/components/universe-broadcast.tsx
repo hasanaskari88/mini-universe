@@ -93,7 +93,7 @@ export default function UniverseBroadcast() {
         connecting = false;
         const pending = pendingSession;
         pendingSession = null;
-        if (alive && pending && pending.user.id !== activeUserId) void connect(pending);
+        if (alive && pending && (!channel || pending.user.id !== activeUserId)) void connect(pending);
       }
     };
 
