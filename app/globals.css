@@ -989,3 +989,49 @@ html:has(.buto-playing),body:has(.buto-playing){height:100%;overflow:hidden}
 .admin-history-pagination span{color:#718594;font-size:10px}
 @media(max-width:850px){.admin-history-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-history-controls input{grid-column:1/-1}}
 @media(max-width:480px){.admin-history-controls{grid-template-columns:1fr}.admin-history-controls input{grid-column:auto}.admin-history-controls button{width:100%}.admin-history-pagination{flex-wrap:wrap}.admin-history-pagination span{order:-1;width:100%;text-align:center}}
+
+
+/* Lounge clarity pass — active identity, discoverable game portals, and one natural page scroll. */
+.online-lounge.room-browser{position:relative;inset:auto;min-height:100dvh;height:auto;overflow:visible}
+.room-browser-content{flex:0 0 auto;min-height:auto;overflow:visible;padding:clamp(24px,4vw,42px) 0 48px}
+.lounge-account-chip{display:flex;flex-direction:column;justify-content:center;gap:2px;min-width:132px;padding:7px 12px;border:1px solid #ffffff35;border-radius:13px;background:#ffffff12;line-height:1.15}
+.lounge-account-chip>span{color:#a8f1cb;font-size:9px;font-weight:1000;letter-spacing:.12em}
+.lounge-account-chip>strong{max-width:170px;overflow:hidden;color:#fff;font-size:12px;text-overflow:ellipsis;white-space:nowrap}
+.lounge-account-chip>small{color:#c2d9e2;font-size:9px;font-weight:800;letter-spacing:.06em}
+.lounge-top-actions .lounge-account-chip{flex:0 1 auto}
+.lounge-world-portals{margin:30px 0 34px;padding:22px;border:1px solid #ffffff25;border-radius:25px;background:linear-gradient(135deg,#ffffff12,#ffffff08);box-shadow:0 16px 38px #061b2433}
+.lounge-world-heading{margin-bottom:16px}
+.lounge-world-heading>span{color:#ffe58a;font-size:10px;font-weight:1000;letter-spacing:.16em}
+.lounge-world-heading h2{margin:6px 0;color:#fff;font-size:clamp(1.25rem,3vw,1.8rem);letter-spacing:-.04em}
+.lounge-world-heading p{margin:0;color:#c6dce5;font-size:12px}
+.lounge-world-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.lounge-world-card{display:grid;grid-template-columns:112px minmax(0,1fr);min-height:144px;overflow:hidden;border:1px solid #ffffff35;border-radius:19px;background:#ffffff12;box-shadow:0 8px 20px #061b2433}
+.lounge-world-art{display:grid;place-items:center;background:radial-gradient(circle at 50% 42%,#ffffff66,transparent 48%),linear-gradient(145deg,#397c57,#174c53)}
+.lounge-world-art span{font-size:58px;filter:drop-shadow(0 7px 8px #0005);transition:transform .2s}
+.lounge-world-card:hover .lounge-world-art span{transform:translateY(-4px) scale(1.06)}
+.lounge-world-circus .lounge-world-art{background:radial-gradient(circle at 50% 42%,#ffffff66,transparent 48%),linear-gradient(145deg,#b33d58,#542c79)}
+.lounge-world-space .lounge-world-art{background:linear-gradient(145deg,#5542a5,#182c62)}
+.lounge-world-ocean .lounge-world-art{background:linear-gradient(145deg,#2a9cb4,#17517d)}
+.lounge-world-copy{display:flex;min-width:0;flex-direction:column;align-items:flex-start;gap:4px;padding:13px}
+.lounge-world-copy>small{color:#ffe58a;font-size:9px;font-weight:1000;letter-spacing:.12em}
+.lounge-world-copy>strong{color:#fff;font-size:15px}
+.lounge-world-copy>span{color:#c5d9e4;font-size:11px}
+.lounge-world-copy>a{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin-top:auto;padding:8px 10px;border-radius:10px;background:linear-gradient(135deg,#ffe47a,#f4b43c);color:#3e2c0d;font-size:9px;font-weight:1000;text-decoration:none}
+.lounge-room-mode-note{margin:13px 2px 0;color:#b9d0db;font-size:10px;line-height:1.6}
+.room-browser .lounge-leaderboard{margin-top:28px}
+.lounge-leaderboard>nav.lounge-leaderboard-modes{margin:13px 0 8px}
+.lounge-leaderboard-explainer{margin:10px 0 12px;padding:12px 14px;border:1px solid #f0dfaa;border-radius:13px;background:#fff8df;color:#775a21;font-size:11px;line-height:1.55}
+@media(max-width:760px){
+ .lounge-account-chip{min-width:116px;padding:6px 9px}
+ .lounge-account-chip>strong{max-width:135px}
+ .lounge-world-portals{margin:23px 0 28px;padding:15px;border-radius:19px}
+ .lounge-world-grid{grid-template-columns:1fr}
+ .lounge-world-card{grid-template-columns:94px minmax(0,1fr);min-height:126px}
+ .lounge-world-art span{font-size:48px}
+ .room-browser-content{width:calc(100% - 28px);padding-top:22px}
+}
+@media(max-width:420px){
+ .lounge-world-card{grid-template-columns:82px minmax(0,1fr)}
+ .lounge-world-copy{padding:10px}
+ .lounge-world-copy>strong{font-size:13px}
+}
