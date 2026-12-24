@@ -27,9 +27,9 @@ test("active player count is distinct across game events and attempts", () => {
   const cutoff = Date.parse("2026-12-17T00:00:00.000Z");
   assert.equal(countActivePlayers7d(
     [{ player_id: "p1", created_at: "2026-12-01", completed_at: "2026-12-20" }, { player_id: "p2", created_at: "2026-12-21", completed_at: null }],
-    [{ player_id: "p1", created_at: "2026-12-22" }, { player_id: "p3", created_at: "2026-12-10" }],
+    [{ player_id: "p1", created_at: "2026-12-22", activity_type: "universe_game" }, { player_id: "p3", created_at: "2026-12-10", activity_type: "universe_game" }, { player_id: "p4", created_at: "2026-12-23", activity_type: "adjustment" }],
     cutoff,
-  ), 2);
+  ), 3);
 });
 
 test("lifetime player aggregation preserves negative adjustments and stable tie ordering", () => {
