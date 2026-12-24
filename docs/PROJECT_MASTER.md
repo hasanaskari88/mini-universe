@@ -1121,3 +1121,11 @@ Lounge browser memakai warna ceria, header identitas ringkas, dropdown Jelajahi 
 - Tabel `universe_game_sessions` dan RPC validasi lama tetap ada sebagai opsi khusus/legacy, tidak dipakai jalur default. Grisan Circuit tidak berubah.
 - Beban target: 0 request selama bermain; 1 RPC saat hasil selesai; 1 request katalog ketika Hub dibuka.
 - Uji SQL RPC berhasil dalam transaksi rollback; pengujian browser dua akun dan deploy frontend belum dilakukan.
+
+
+## Verifikasi jalur ringan — 24 Desember 2026
+- Mini Universe CI run #605 (`51497325383`) SUCCESS pada source commit `91437c417143d206f21a1522eb47bbb774e31708` (TypeScript + production build).
+- Database Migration CI run #31 (`51496749050`) SUCCESS; kedua migration RPC ringan diterapkan dari database kosong.
+- Supabase Functions CI run #63 (`51496910497`) SUCCESS; `admin-player-management` v15 sudah aktif.
+- Code Archive run #600 (`51497325336`) SUCCESS, artifact `17732271195` (408,995 byte) untuk source commit `91437c4`; Code Archive run #601 (`51497403486`) SUCCESS, artifact `17731058214` (409,033 byte) untuk dokumen kontrak helper.
+- Browser E2E belum tersedia, sehingga belum ada klaim hasil game muncul di Hall of Fame dan belum ada deploy Vercel dari batch ini.
