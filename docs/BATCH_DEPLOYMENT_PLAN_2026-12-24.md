@@ -332,3 +332,11 @@ Code Archive #1139: artifact 17746594195, 509.770 byte, SHA-256 50e10253fbf2066d
 - Checkpoint solo dihemat dari setiap 3 menjadi setiap 5 jawaban benar; checkpoint akhir tidak lagi ditulis terpisah karena RPC hasil akhir sudah mencatat penyelesaian.
 - Tidak ada migration, tabel, Edge Function, atau service baru. Target: menurunkan Realtime messages/egress secara material dan menjaga jalur hasil akhir idempoten.
 - Verifikasi otomatis dan Code Archive dijalankan pada commit batch; uji browser visual dan E2E dua akun tetap dicatat terpisah.
+
+
+## Rilis hemat kuota Realtime — Production — 24 Desember 2026
+- PR #6 merged ke `main`; merge commit `4c79710c39419836a59f5ea828bb104eb31a455e`.
+- Mini Universe CI #871 SUCCESS: Content Pack tests, 79 game/protocol/regression tests, validator, TypeScript, dan production build lulus.
+- Vercel Production `dpl_6QyaHi5M55T26Mawt2i2ha979HsK` READY dari commit yang sama; alias utama `https://mini-universe.vercel.app` dan `https://grisan-universe-heins14-6684.vercel.app` sudah terpasang.
+- Tidak ada migration, perubahan tabel, RPC, Edge Function, atau deployment backend Supabase pada batch ini. Gerakan avatar multiplayer sekarang lokal; Realtime hanya untuk presence dan event selesai, sedangkan hasil disimpan melalui RPC idempoten.
+- Uji visual WebGL desktop/HP dan E2E dua akun/perangkat masih menunggu pemeriksaan nyata. CI/build lulus tidak menggantikan E2E.
