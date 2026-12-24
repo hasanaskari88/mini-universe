@@ -1,3 +1,13 @@
+## Rilis Lounge UX v2 dan Bank Soal Grisan Circuit — 24 Desember 2026
+- Production frontend: `dpl_4q8cFMaj3PM3ek9QiVubQdJca9e4` READY pada commit `af58265baa0cfedc77582d9ece7be334b1a0b07a`; alias utama `https://grisan-universe-heins14-6684.vercel.app`.
+- Lounge: starfield kontras tinggi, latar pastel berlapis, kontrol game/pilih room dengan grid responsif, warna teks dan tombol diselaraskan; role admin mendapat shortcut Pengelola di topbar.
+- Bank Grisan Circuit: migration `20261224200000_seed_grisan_circuit_question_bank.sql` diterapkan dan diverifikasi; 20 soal numerik tersimpan privat di `universe_games.question_pack` (baris registry tidak aktif di katalog publik). Admin dapat mengelola 5–20 soal di Pengelola → Bank Soal.
+- Setiap attempt memilih lima soal acak berbeda dari bank, mengacak pilihan, dan menyimpan snapshot privat; soal tidak berulang dalam satu attempt. Edit bank berlaku untuk attempt baru, tidak mengubah balapan yang sedang berjalan.
+- Supabase Production mencatat 43 migration; Edge Functions `racing-game v15` dan `admin-player-management v18` ACTIVE.
+- Mini Universe CI #812 SUCCESS: 65/65 game/protocol/regression tests, 4/4 Content Pack tests, validator, TypeScript, dan production build lulus. Supabase Functions CI #95 SUCCESS. Database Migration CI #60 SUCCESS.
+- Code Archive #1186 SUCCESS untuk source commit `af58265baa0cfedc77582d9ece7be334b1a0b07a`: artifact `17750829282`, 524,789 byte, SHA-256 `d42a57888ff400fc2867ee0630fd4fa0e200095349dda805d0cd10fdc5a1e7dd`.
+- Verifikasi browser terautentikasi, tampilan aktual desktop/HP, dan E2E dua akun/perangkat tetap perlu dilakukan secara nyata; tidak diklaim lulus.
+
 ## Batch Lounge UX + Grisan Circuit question bank — 24 Desember 2026
 - Scope: high-contrast starfield and responsive Lounge controls; admin shortcut in topbar; admin-managed 5–20 question bank for Grisan Circuit; five unique randomized questions snapshotted per attempt.
 - Architecture: existing `universe_games.question_pack`, no new table, no per-question DB write, no question payload/key in browser until question delivery, active attempts retain their original private snapshot.

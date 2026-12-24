@@ -1,3 +1,8 @@
+## Pemeriksaan lanjutan setelah rilis 24 Desember 2026
+- Tampilan Lounge di perangkat desktop/HP, navigasi admin dengan akun admin nyata, pengelolaan bank soal melalui browser, dan balapan dengan dua akun/perangkat perlu diverifikasi secara nyata.
+- CI kode #812, Functions #95, dan Database Migration #60 telah lulus; migration Production dan bank 20 soal sudah diverifikasi melalui query. Status ini tidak menggantikan E2E browser.
+- Tidak ada bug runtime yang diketahui dari pengujian otomatis pada batch ini.
+
 # Known Issues — status aktual
 
 Tanggal pembaruan: 24 Desember 2026. Backend Production sudah tersinkron dengan migration dan Edge Functions batch Misi Pulau; frontend batch terbaru sedang diproses.
