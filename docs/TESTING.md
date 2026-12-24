@@ -230,8 +230,15 @@ Catatan: validasi source/CI bukan bukti E2E. Tidak ada deployment Production/Pre
 ## Rilis Production — hasil verifikasi 24 Desember 2026
 - [x] Supabase Production menerima empat migration terbaru; start_racing_room tanpa gate SIAP/qualification, minimal dua pemain tetap diwajibkan, force-close function tersedia, dan Presence INSERT policy tersedia.
 - [x] Empat Edge Functions Production ACTIVE dan file terpasang cocok persis dengan source: racing-lobby v7, racing-game v13, leaderboard v9, admin-player-management v10.
-- [x] Vercel Production deployment dpl_Dp59CgQcpe9hyG53GxjuRtKvGib2 READY, commit 04717fefa5d1d2b4662cb342c0f8e5968f3802f5.
+- [x] Vercel Production deployment dpl_7qq5i4gD6HWXR8QYhNvPBxa6JsXh READY, commit 8a8cde8a9042dcabde5e4951afdec2bdb0b79c0e.
 - [x] HTTP 200: /, /login, /games, /leaderboard, /admin/rooms, /lounge.
 - [ ] E2E dua akun/perangkat: room join/leave, presence count, SIAP opsional, host start, countdown, lima soal, BOOST, finish, klasemen, admin force-close.
 - [ ] Visual desktop/mobile dan interaksi browser terautentikasi.
 - Build/HTTP/DB verification tidak disamakan dengan E2E. Detail: [PRODUCTION_RELEASE_GAP_AUDIT_2026-12-24.md](PRODUCTION_RELEASE_GAP_AUDIT_2026-12-24.md).
+
+
+### Pembaruan final sinkronisasi rilis — 24 Desember 2026
+- HEAD main untuk rilis: 8a8cde8a9042dcabde5e4951afdec2bdb0b79c0e.
+- Vercel Production deployment dpl_7qq5i4gD6HWXR8QYhNvPBxa6JsXh berstatus READY dan menggunakan alias grisan-universe-heins14-6684.vercel.app.
+- Code Archive run 51480406250 SUCCESS, artifact 17723879395 (371,277 byte), berlaku sampai 24 Maret 2027.
+- Database Migration CI 51480235129 SUCCESS; Mini Universe CI 51480235141 SUCCESS.
