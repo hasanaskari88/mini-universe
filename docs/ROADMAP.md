@@ -286,3 +286,10 @@ Dua migration question-cache/assignment terbukti cocok byte-for-byte dengan SQL 
 - [x] Tambahkan composer broadcast admin melalui Edge Function terproteksi role.
 - [ ] Deploy Edge Function dan frontend setelah pemeriksaan CI serta gerbang deployment.
 - [ ] E2E dua akun/perangkat: chat room privat, pengumuman lintas route, dan isolasi room.
+
+## Langkah berikutnya setelah audit komunikasi — 24 Desember 2026
+- [x] Satukan validasi pesan chat dan broadcast serta tambahkan tes otomatis.
+- [x] Perkuat penanganan kegagalan jaringan pada composer dan lifecycle listener global.
+- [ ] Selesaikan CI frontend, CI Edge Functions, dan Code Archive pada HEAD dokumentasi terbaru.
+- [ ] Lakukan E2E dua akun/perangkat untuk isolasi chat room, penerimaan broadcast lintas route, role admin/player, dan reconnect.
+- [ ] Setelah gerbang tersebut, lanjutkan Misi Pulau multiplayer co-op dengan private room channel dan Broadcast diskret; jangan menambah backend atau mengubah alur Grisan Circuit.
