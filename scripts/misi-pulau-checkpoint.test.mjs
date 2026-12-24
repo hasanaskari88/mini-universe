@@ -122,3 +122,12 @@ test("database rejects oversized, extra-field, and inconsistent victory checkpoi
   assert.ok(hardeningMigration.includes("coalesce(pos->>'y','') !~ '^[0-5]'"));
   assert.match(hardeningMigration, /jsonb_array_length\(artifacts\) <> 3/);
 });
+
+test("solo result persistence is scoped to its run and stale responses cannot update a newer journey", () => {
+  const soloClient = readFileSync(fileURLToPath(new URL("../app/games/misi-pulau/solo-client.tsx", import.meta.url)), "utf8");
+  assert.match(soloClient, /const savedResultRunIdRef = useRef\("\\"\);/);
+  assert.match(soloClient, /savedResultRunIdRef\.current === current\.matchId/);
+  assert.match(soloClient, /savedResultRunIdRef\.current = current\.matchId/);
+  assert.match(soloClient, /stateRef\.current\?\.matchId === current\.matchId/);
+  assert.doesNotMatch(soloClient, /savedResultRef/);
+});
