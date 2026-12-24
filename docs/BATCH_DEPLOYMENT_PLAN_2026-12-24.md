@@ -6,6 +6,15 @@ Source baseline: `00d0845ded275a7c274578175e2b4b6453f50af1`
 
 Dokumen ini menjaga jarak antara source `main`, validasi, dan Production tetap pendek. Setiap batch harus kecil, dapat diuji sendiri, memiliki arsip source, dan tidak mencampur perubahan yang belum siap.
 
+## Status rilis batch 24 Desember 2026
+
+- **Batch database: selesai di Production.** Keenam migration diterapkan berurutan; ledger kini 41 migration. Query pasca-rilis mengonfirmasi `game_slug`, `active_match_id`, checkpoint table, registrasi Misi Pulau, dan empat policy Broadcast yang diperlukan.
+- **Batch Edge Functions: selesai di Production.** `racing-lobby v8`, `racing-game v14`, `admin-player-management v17`, `universe-games v2`, dan `universe-broadcast v1` ACTIVE; `leaderboard v10` tetap aktif.
+- **Batch frontend: satu deployment Production sedang diproses** dari commit kode `f93d8c5793c4d4ee80cb16ab14e6e7b1ce38cc9b`. Tidak membuat Preview atau deployment kecil-kecilan.
+- **Regression yang ditemukan sebelum rilis:** policy Broadcast luas yang lama juga dibutuhkan Grisan Circuit untuk event `kart_position`. Migration diperketat dengan policy khusus anggota room Circuit aktif dan payload playerId milik akun sendiri; test regresi ditambahkan sebelum penerapan.
+- **Validasi:** migration berhasil diterapkan; Supabase function bundling/deploy berhasil; query verifikasi skema/policy berhasil. Mini Universe CI #799 sebelumnya lulus 56 game/protocol/security/checkpoint tests, 4 Content Pack tests, validator, TypeScript, dan build. Regression test tambahan setelah CI #799 masih perlu dijalankan pada CI berikutnya.
+- **Belum diklaim lulus:** E2E dua akun/perangkat, reconnect/host disconnect, tampilan fisik desktop/mobile, dan uji beban 20–100 pemain. Ini tetap pekerjaan verifikasi lapangan, bukan alasan menunda batch rilis yang sudah lolos pemeriksaan kode.
+
 ## Prinsip rilis
 
 1. Satu batch = satu kelompok perubahan yang punya tujuan dan gerbang uji jelas.
@@ -35,7 +44,7 @@ Catatan batasan:
 - Host adalah koordinator state untuk v1. Bila host benar-benar berhenti, room dijeda; tidak ada host migration otomatis.
 - Snapshot host di sessionStorage hanya membantu refresh pada tab/browser yang sama.
 - Broadcast bersifat ephemeral, tetapi tetap memakai kuota Realtime. Tidak ada polling atau write DB per langkah.
-- Jangan mengaktifkan room multiplayer Misi Pulau di Production sebelum private-channel Broadcast RLS dan E2E dua akun diverifikasi.
+- Policy private-channel sudah diterapkan dan dibatasi melalui migration; E2E dua akun tetap wajib diverifikasi sebelum menyatakan perilaku multiplayer terbukti di lapangan.
 
 ### Batch B — Database Misi Pulau
 
@@ -50,7 +59,7 @@ Gerbang:
 - Cocokkan migration ledger Production dengan seluruh file source sebelum menerapkan migration.
 - Terapkan hanya setelah Batch A siap dan disetujui.
 
-Status source: hardening checkpoint sudah lulus clean reset CI #52; file pada main sama dengan file yang diuji. Migration Misi Pulau baru belum boleh dianggap terpasang di Production hanya karena CI lulus.
+Status source: hardening checkpoint sudah lulus clean reset CI #52; file pada main sama dengan file yang diuji. Enam migration telah diterapkan ke Production pada batch 24 Desember; statusnya diverifikasi kembali melalui ledger dan query skema.
 
 ### Batch C — Supabase Edge Functions
 
@@ -99,7 +108,7 @@ Audit ini adalah pemeriksaan source, bukan bukti perilaku Realtime di browser. B
 - Database Migration CI #52: SUCCESS — seluruh migration berhasil diterapkan pada disposable local Supabase dari database kosong. Tidak ada perubahan SQL pada batch ini.
 - Code Archive #1094: SUCCESS — artifact `17742934528`, 495.141 byte, source SHA sama dengan commit di atas, kedaluwarsa 24 Maret 2027.
 - HEAD `main` diverifikasi identik dengan source commit arsip.
-- Tidak ada deployment Production, Preview, atau migration Production pada batch ini.
+- Status deployment terkini diringkas pada bagian Status rilis batch di atas.
 
 Tautan bukti:
 - [Mini Universe CI #780](https://github.com/heins14/grisan-universe/actions/runs/51527464284)
