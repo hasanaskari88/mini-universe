@@ -9,6 +9,7 @@ const groups = {
   hairStyle: { label: "Model rambut", items: [["short", "✂️", "Pendek"], ["curly", "🌀", "Keriting"], ["long", "💇", "Panjang"], ["bob", "🌸", "Bob"], ["ponytail", "🎀", "Kuncir"], ["bun", "🍡", "Sanggul"], ["afro", "☁️", "Afro"], ["mohawk", "⚡", "Mohawk"], ["sidepart", "💈", "Belah samping"], ["twinbun", "🎀", "Dua sanggul"]] },
   outfitStyle: { label: "Model pakaian", items: [["tee", "👕", "Kaos"], ["hoodie", "🧥", "Hoodie"], ["jacket", "🥼", "Jaket"], ["overalls", "👖", "Overall"], ["varsity", "🏫", "Varsity"], ["dress", "👗", "Gaun"], ["spacesuit", "🚀", "Baju astronot"], ["robe", "🧙", "Jubah"]] },
   accessory: { label: "Aksesori kepala & wajah", items: [["none", "🙂", "Tanpa"], ["cap", "🧢", "Topi"], ["beanie", "🎿", "Kupluk"], ["headphones", "🎧", "Headphone"], ["glasses", "👓", "Kacamata"], ["bow", "🎀", "Pita"], ["crown", "👑", "Mahkota"], ["comet", "☄️", "Komet"], ["leaf", "🍃", "Daun"], ["star", "⭐", "Bintang"]] },
+  wearable: { label: "Aksesori tambahan", items: [["none", "➖", "Tanpa"], ["scarf", "🧣", "Syal"], ["backpack", "🎒", "Ransel"], ["wings", "🪽", "Sayap"], ["necklace", "📿", "Kalung"], ["armband", "💪", "Gelang lengan"], ["utility-belt", "🧰", "Sabuk alat"]] },
 } as const;
 const colors = {
   skinColor: { label: "Warna kulit", items: [["#f5c49e", "Madu"], ["#e8ae83", "Hangat"], ["#c9875d", "Sawo matang"], ["#75452f", "Cokelat"]] },
@@ -31,6 +32,8 @@ const tabs: { id: TabKey; label: string; groups: GroupKey[]; colors: ColorKey[] 
 
 function Preview({ config }: { config: AvatarConfig }) {
   const host = useRef<HTMLDivElement>(null);
+  const rotation = useRef(0);
+  const drag = useRef<{ x: number; pointerId: number } | null>(null);
   const signature = JSON.stringify(config);
   useEffect(() => {
     const element = host.current;
@@ -92,7 +95,21 @@ function Preview({ config }: { config: AvatarConfig }) {
       renderer.domElement.remove();
     };
   }, [signature]);
-  return (\n    <div className="avatar-preview-interactive">\n      <div className="avatar-preview-3d" ref={host} role="group" aria-label="Pratinjau avatar 3D. Geser kiri atau kanan untuk memutar." style={{ touchAction: "pan-y", cursor: "grab" }}\n        onPointerDown={(event) => { drag.current = { x: event.clientX, pointerId: event.pointerId }; event.currentTarget.setPointerCapture(event.pointerId); }}\n        onPointerMove={(event) => { if (!drag.current || drag.current.pointerId !== event.pointerId) return; rotation.current += (event.clientX - drag.current.x) * 0.012; drag.current.x = event.clientX; }}\n        onPointerUp={(event) => { if (drag.current?.pointerId === event.pointerId) drag.current = null; }}\n        onPointerCancel={() => { drag.current = null; }}\n      />\n      <div className="avatar-preview-controls" style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: 8, padding: "8px 0" }}>\n        <button type="button" aria-label="Putar avatar ke kiri" onClick={() => { rotation.current -= Math.PI / 4; }}>↶ Putar</button>\n        <button type="button" aria-label="Kembalikan arah avatar" onClick={() => { rotation.current = 0; }}>Tampak depan</button>\n        <button type="button" aria-label="Putar avatar ke kanan" onClick={() => { rotation.current += Math.PI / 4; }}>Putar ↷</button>\n      </div>\n    </div>\n  );
+  return (
+    <div className="avatar-preview-interactive">
+      <div className="avatar-preview-3d" ref={host} role="group" aria-label="Pratinjau avatar 3D. Geser kiri atau kanan untuk memutar." style={{ touchAction: "pan-y", cursor: "grab" }}
+        onPointerDown={(event) => { drag.current = { x: event.clientX, pointerId: event.pointerId }; event.currentTarget.setPointerCapture(event.pointerId); }}
+        onPointerMove={(event) => { if (!drag.current || drag.current.pointerId !== event.pointerId) return; rotation.current += (event.clientX - drag.current.x) * 0.012; drag.current.x = event.clientX; }}
+        onPointerUp={(event) => { if (drag.current?.pointerId === event.pointerId) drag.current = null; }}
+        onPointerCancel={() => { drag.current = null; }}
+      />
+      <div className="avatar-preview-controls" style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: 8, padding: "8px 0" }}>
+        <button type="button" aria-label="Putar avatar ke kiri" onClick={() => { rotation.current -= Math.PI / 4; }}>↶ Putar</button>
+        <button type="button" aria-label="Kembalikan arah avatar" onClick={() => { rotation.current = 0; }}>Tampak depan</button>
+        <button type="button" aria-label="Putar avatar ke kanan" onClick={() => { rotation.current += Math.PI / 4; }}>Putar ↷</button>
+      </div>
+    </div>
+  );
 }
 
 export default function AvatarCustomizer({ initialConfig }: { initialConfig: AvatarConfig }) {
