@@ -1,3 +1,10 @@
+## Batch aktif — optimasi riwayat aktivitas admin — 24 Desember 2026
+- Implementasi di branch `perf/admin-activity-history-2026-12-24`; memisahkan ringkasan dan halaman riwayat agar filter/pagination tidak memicu pemindaian ulang semua ringkasan.
+- Memperbaiki bug parsing jumlah jawaban benar game santai.
+- Regression test ditambahkan dan masuk ke `test:games`; menunggu CI PR, Deno check, typecheck, dan Production build.
+- Tidak ada perubahan database/schema/RLS/Auth/RPC; Misi Pulau tetap beku.
+- Deployment Production dan arsip code snapshot menunggu CI main lulus; browser/E2E tetap pending.
+
 - PR #16 merged ke `main`; merge commit `cc12e8cf47d637dc25aaccc0577ce0fdbdf4ded8`. Audit dokumentasi profil/avatar menyelaraskan status implementasi yang sudah aktif dan checklist verifikasi nyata.
 - Code Archive #1347 SUCCESS: run `51589989982`, artifact `17769068589`, 577,510 bytes, SHA-256 `c31f1a7da63c0d8b3093687fe5d6fc5cb685b6bf09d118e3b28598426d0dbf98`; source commit `cc12e8cf47d637dc25aaccc0577ce0fdbdf4ded8`; retensi sampai 24 Maret 2027.
 - Tidak ada perubahan runtime, dependency, Supabase, Auth, schema, migration, atau deployment. Tidak ada CI runtime baru karena PR hanya dokumentasi.
