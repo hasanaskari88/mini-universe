@@ -466,3 +466,9 @@ Tanggal pembaruan: 24 Desember 2026. Backend Production sudah tersinkron dengan 
 - Code Archive #1304 SUCCESS: artifact `17760501633`, 566,193 bytes, SHA-256 `13f01f7be5cff4bf720af4efb646d3765b8513bd85b6bc38107ed29eb79bc1c4`, source commit sama dengan Production; retensi sampai 24 Maret 2027.
 - Supabase tidak berubah: tanpa migration, schema, RPC, Edge Function, Realtime, dependency, atau write tambahan.
 - E2E WebGL desktop/HP, rasa orbit kamera, kontrol sentuh, dan siklus misi penuh masih perlu pemeriksaan nyata; tidak diklaim lulus dari CI.
+
+## Misi Pulau — poin sementara dan panduan gerbang (batch verifikasi)
+- Preview poin dihitung lokal; validasi test memastikan formula sama dengan formula hasil akhir. Pastikan nilai HUD terasa jelas dan tidak menutupi kontrol pada layar kecil.
+- Tombol panduan muncul setelah 20/20; kamera diarahkan ke gerbang dan minimap dibuka. Periksa arah visual aktual di WebGL desktop/HP setelah deploy.
+- Tidak ada backend write/query tambahan dari fitur HUD/panduan. E2E nyata tetap perlu dilakukan setelah rilis.
+
