@@ -474,3 +474,11 @@
 - Menambahkan state loading, error, dan katalog kosong; tautan launch dibatasi ke path lokal.
 - Mini Universe CI #591 dan Database Migration CI #29 SUCCESS; Code Archive #573 SUCCESS (artifact `17730658372`).
 - Belum ada integrasi sesi dan poin HTML. Tidak ada deploy Production pada perubahan ini.
+
+
+## 2026-12-24 — Fun First: hasil game dengan satu RPC
+- Mengubah jalur standar game tambahan menjadi client-side; tidak ada validasi server atau request Supabase di setiap soal.
+- Menambahkan RPC `record_universe_game_result` untuk satu catatan ledger saat game berakhir, dengan identitas `auth.uid()` dan idempotensi runId.
+- Menambahkan wrapper `/games/play/[slug]` dan pesan hasil same-origin untuk dua game HTML awal.
+- Statistik Season menghitung game dari event ledger `universe_game`.
+- Jalur sesi/validasi lama dipertahankan sebagai opsi khusus, bukan kewajiban. Skor jalur ringan adalah gamifikasi trust-based.
