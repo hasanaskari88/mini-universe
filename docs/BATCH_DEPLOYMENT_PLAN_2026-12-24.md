@@ -2,7 +2,7 @@
 
 Tanggal pembaruan: 24 Desember 2026  
 Branch acuan: `main`  
-Source baseline: `cf0b684588b3b2667f8d48b6d2e3c7d44b5fd3c1`
+Source baseline: `00d0845ded275a7c274578175e2b4b6453f50af1`
 
 Dokumen ini menjaga jarak antara source `main`, validasi, dan Production tetap pendek. Setiap batch harus kecil, dapat diuji sendiri, memiliki arsip source, dan tidak mencampur perubahan yang belum siap.
 
@@ -88,20 +88,24 @@ Gerbang:
 - Hasil akhir ditulis per akun dengan `matchId` sebagai run ID. RPC idempoten mencegah retry menghasilkan poin ganda.
 - `finish_misi_pulau` mengubah status room secara bersyarat dari `starting` ke `finished`; retry pada room yang sudah `finished` diterima sebagai duplikat aman.
 - Batas 1–15 pemain konsisten pada core, snapshot protocol, dan validasi start Misi Pulau di lobby.
+- Batch tambahan memperketat snapshot: bentuk objek pesan/state harus tepat, posisi/artifact tidak boleh membawa field asing, dan challenge hanya boleh berisi `gateId` serta teks soal. Ini mencegah field internal seperti kunci jawaban ikut tersisip ke snapshot.
 
 Audit ini adalah pemeriksaan source, bukan bukti perilaku Realtime di browser. Broadcast private-channel policy, reconnect nyata, dan dua akun/perangkat tetap perlu E2E.
 
-## Status verifikasi dan arsip baseline
+## Status verifikasi dan arsip
 
-- Mini Universe CI #779: SUCCESS — 47/47 game/protocol/checkpoint tests, 4/4 Content Pack tests, validator, TypeScript, production build.
-- Database Migration CI #52: SUCCESS — seluruh migration berhasil diterapkan pada disposable local Supabase dari database kosong.
-- Code Archive #1092: SUCCESS — artifact source cocok dengan `main` pada baseline sebelumnya.
-- Tidak ada deployment Production atau migration Production sebagai bagian dari pembaruan dokumen ini.
+- Mini Universe CI #780: SUCCESS pada commit `00d0845ded275a7c274578175e2b4b6453f50af1` — game/protocol/regression tests, Content Pack tests, validator, TypeScript, dan production build lulus.
+- Regression test baru memastikan snapshot menolak field tambahan dan challenge tidak dapat membawa properti jawaban.
+- Database Migration CI #52: SUCCESS — seluruh migration berhasil diterapkan pada disposable local Supabase dari database kosong. Tidak ada perubahan SQL pada batch ini.
+- Code Archive #1094: SUCCESS — artifact `17742934528`, 495.141 byte, source SHA sama dengan commit di atas, kedaluwarsa 24 Maret 2027.
+- HEAD `main` diverifikasi identik dengan source commit arsip.
+- Tidak ada deployment Production, Preview, atau migration Production pada batch ini.
 
 Tautan bukti:
-- [Mini Universe CI #779](https://github.com/heins14/grisan-universe/actions/runs/51525720968)
+- [Mini Universe CI #780](https://github.com/heins14/grisan-universe/actions/runs/51527464284)
 - [Database Migration CI #52](https://github.com/heins14/grisan-universe/actions/runs/51525619567)
-- [Code Archive #1092](https://github.com/heins14/grisan-universe/actions/runs/51525965121)
+- [Code Archive #1094](https://github.com/heins14/grisan-universe/actions/runs/51527464271)
+- [Source commit](https://github.com/heins14/grisan-universe/commit/00d0845ded275a7c274578175e2b4b6453f50af1)
 
 ## Batch kerja berikutnya
 
