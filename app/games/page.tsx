@@ -86,6 +86,7 @@ export default function GamesHubPage() {
                   ? game.launch_path
                   : "/games";
               const theme = game.slug.includes("sirkus") ? "circus" : "jungle";
+              const playPath = `/games/play/${encodeURIComponent(game.slug)}?launch=${encodeURIComponent(safePath)}`;
               return (
                 <article className={`games-hub-card games-hub-${theme}`} key={game.slug}>
                   <div className="games-hub-art" aria-hidden="true">
@@ -96,7 +97,7 @@ export default function GamesHubPage() {
                     <h2>{game.title}</h2>
                     <strong>Petualangan & tantangan</strong>
                     <p>{game.description || "Mainkan tantangan seru di Grisan Universe."}</p>
-                    <Link className="games-hub-play" href={safePath}>
+                    <Link className="games-hub-play" href={playPath}>
                       MAIN SEKARANG <span>→</span>
                     </Link>
                   </div>
@@ -106,8 +107,8 @@ export default function GamesHubPage() {
           </div>
         )}
         <p className="games-hub-note">
-          Katalog kini dibaca dari registry game server. Sesi soal dan pencatatan poin resmi
-          untuk masing-masing game akan diaktifkan melalui bridge gameplay berikutnya.
+          Permainan berjalan langsung di browser. Hasil akhir dikirim sekali untuk dicatat
+          pada Poin Universe dan Hall of Fame.
         </p>
       </section>
     </main>
