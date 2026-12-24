@@ -15,14 +15,19 @@ export default function BroadcastComposer() {
     if (!message || busy) return;
     setBusy(true);
     setStatus("");
-    const { data, error } = await supabase.functions.invoke("universe-broadcast", { body: { text: message } });
-    if (error || data?.error) {
-      setStatus(data?.error || "Broadcast belum terkirim. Periksa koneksi lalu coba lagi.");
-    } else {
-      setText("");
-      setStatus("Pengumuman berhasil dikirim ke halaman Universe yang sedang aktif.");
+    try {
+      const { data, error } = await supabase.functions.invoke("universe-broadcast", { body: { text: message } });
+      if (error || data?.error) {
+        setStatus(data?.error || "Broadcast belum terkirim. Periksa koneksi lalu coba lagi.");
+      } else {
+        setText("");
+        setStatus("Pengumuman berhasil dikirim ke halaman Universe yang sedang aktif.");
+      }
+    } catch {
+      setStatus("Koneksi terputus. Pengumuman belum dapat dipastikan terkirim; periksa panel pemain sebelum mengirim ulang.");
+    } finally {
+      setBusy(false);
     }
-    setBusy(false);
   }
 
   return (
