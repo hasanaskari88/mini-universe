@@ -149,6 +149,7 @@ export default function MisiPulauPage() {
     }
 
     let channel: any = null;
+    let syncRetryTimer: ReturnType<typeof setInterval> | null = null;
     const initialize = async () => {
       try {
         const { data: auth, error: authError } = await supabase.auth.getUser();
@@ -216,7 +217,6 @@ export default function MisiPulauPage() {
         });
         channelRef.current = channel;
 
-        let syncRetryTimer: ReturnType<typeof setInterval> | null = null;
         const publishSnapshot = async (snapshotState: MissionState) => {
           if (userId !== room.hostPlayerId || !channel) return;
           const payload = createMissionSnapshotMessage(roomId, room.hostPlayerId, snapshotState);
@@ -292,8 +292,13 @@ export default function MisiPulauPage() {
         channel.subscribe(async (status: string) => {
           if (!aliveRef.current) return;
           if (status === "SUBSCRIBED") {
-            if (userId !== room.hostPlayerId) setAuthoritativeStateReady(false);
-            authoritativeStateReadyRef.current = false;
+            if (userId !== room.hostPlayerId) {
+              setAuthoritativeStateReady(false);
+              authoritativeStateReadyRef.current = false;
+            } else {
+              setAuthoritativeStateReady(true);
+              authoritativeStateReadyRef.current = true;
+            }
             setChannelReady(true);
             setError("");
             const tracked = await channel.track({ playerId: userId });
@@ -301,7 +306,7 @@ export default function MisiPulauPage() {
               const onlineIds = Object.keys(channel.presenceState());
               setOnlinePlayerIds(onlineIds);
               setHostOnline(onlineIds.includes(room.hostPlayerId));
-            } else if (aliveRef.current) setError("Status online belum tersedia. Permainan menunggu host.");
+            }
             if (userId === room.hostPlayerId) {
               const current = stateRef.current;
               if (current) await publishSnapshot(current);
@@ -316,7 +321,10 @@ export default function MisiPulauPage() {
           } else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT" || status === "CLOSED") {
             setChannelReady(false);
             setHostOnline(false);
-            if (userId !== room.hostPlayerId) setAuthoritativeStateReady(false);
+            if (userId !== room.hostPlayerId) {
+              setAuthoritativeStateReady(false);
+              authoritativeStateReadyRef.current = false;
+            }
             if (aliveRef.current) setError("");
           }
         });
@@ -330,7 +338,7 @@ export default function MisiPulauPage() {
     void initialize();
     return () => {
       aliveRef.current = false;
-      if (typeof syncRetryTimer !== "undefined" && syncRetryTimer) clearInterval(syncRetryTimer);
+      if (syncRetryTimer) clearInterval(syncRetryTimer);
       channelRef.current = null;
       setChannelReady(false);
       if (channel) void supabase.removeChannel(channel);
