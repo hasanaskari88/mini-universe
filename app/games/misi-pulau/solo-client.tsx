@@ -26,7 +26,7 @@ export default function MisiPulauSoloClient() {
   const pendingCheckpointRef = useRef<MissionState | null>(null);
   const saveCheckpointRef = useRef<((state: MissionState) => Promise<void>) | null>(null);
   const resultBusyRef = useRef(false);
-  const savedResultRef = useRef(false);
+  const savedResultRunIdRef = useRef("");
   const aliveRef = useRef(true);
   const [checkpointVersion, setCheckpointVersion] = useState(0);
   const layout = useMemo(() => gameState ? getMissionLayout(gameState.matchId) : null, [gameState?.matchId]);
@@ -72,7 +72,7 @@ export default function MisiPulauSoloClient() {
 
   const saveResult = useCallback(async () => {
     const current = stateRef.current;
-    if (!current || current.status !== "won" || savedResultRef.current || resultBusyRef.current) return;
+    if (!current || current.status !== "won" || savedResultRunIdRef.current === current.matchId || resultBusyRef.current) return;
     resultBusyRef.current = true;
     setResultError("");
     try {
@@ -85,10 +85,10 @@ export default function MisiPulauSoloClient() {
         p_total_questions: 3,
       });
       if (rpcError) throw rpcError;
-      savedResultRef.current = true;
+      savedResultRunIdRef.current = current.matchId;
       const response = data as { pointsAwarded?: number } | null;
-      if (aliveRef.current) setResultSaved(true);
-      if (aliveRef.current) setResultPoints(Number(response?.pointsAwarded ?? RESULT_POINTS));
+      if (aliveRef.current && stateRef.current?.matchId === current.matchId) setResultSaved(true);
+      if (aliveRef.current && stateRef.current?.matchId === current.matchId) setResultPoints(Number(response?.pointsAwarded ?? RESULT_POINTS));
     } catch {
       if (aliveRef.current) setResultError("Poin belum tersimpan. Tekan COBA SIMPAN POIN LAGI.");
     } finally {
@@ -154,15 +154,15 @@ export default function MisiPulauSoloClient() {
 
   const startNewJourney = async () => {
     if (!playerId) return;
-    savedResultRef.current = false;
     setResultSaved(false);
+    setResultPoints(0);
     setResultError("");
     const fresh = createMissionState(crypto.randomUUID(), [playerId]);
     setState(fresh);
     await saveCheckpoint(fresh);
   };
 
-  const retryResult = () => { savedResultRef.current = false; void saveResult(); };
+  const retryResult = () => { void saveResult(); };
   const retryCheckpoint = () => { if (stateRef.current) void saveCheckpoint(stateRef.current); };
   const current = gameState;
   const won = current?.status === "won";
