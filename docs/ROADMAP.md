@@ -70,3 +70,11 @@ Detail temuan dan urutan batch: [Audit Terpadu Admin, Lounge, Hub Game, dan Hasi
 - [ ] Tunggu hasil production build Mini Universe CI.
 - [ ] E2E dua akun/perangkat: create/join, ready optional, host start, countdown, five-question race, leave/change account, disconnect/reconnect.
 - [ ] Setelah E2E, baru evaluasi penerapan migration dan Edge Function Production.
+
+
+### CI batch koneksi room — 24 Desember 2026
+- [x] Mini Universe CI 51473683161 lulus, termasuk production build.
+- [x] Database Migration CI 51473441190 lulus dari database lokal kosong.
+- [x] Supabase Functions CI 51473501497 lulus.
+- [x] Code Archive 51473683224 menghasilkan artifact 17722171230.
+- [ ] Lakukan E2E dua akun/perangkat sebelum menganggap koneksi room stabil dan sebelum gerbang rilis.
