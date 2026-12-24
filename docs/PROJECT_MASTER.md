@@ -1,40 +1,39 @@
-> **Status game HTML (audit 24 Desember 2026):** Dikejar Macan dan Charlie Sirkus 3D tetap standalone; hasil dihitung lokal dan belum dikirim ke server. Jangan memberi poin resmi dari angka browser sebelum ada sesi/validator server. Detail: [UNIVERSE_SUPPORT_FLOW_AUDIT_2026-12-24](UNIVERSE_SUPPORT_FLOW_AUDIT_2026-12-24.md).
-
-> **Ketergantungan integrasi bank soal:** endpoint GET /api/integrations/grisan/questions yang dipanggil Grisan belum ditemukan pada branch main CBT rekanan. Generator soal Grisan tetap fallback; assignment belum aktif di runtime. Detail dan keputusan: [UNIVERSE_SUPPORT_FLOW_AUDIT_2026-12-24](UNIVERSE_SUPPORT_FLOW_AUDIT_2026-12-24.md).
-
-> **Batch konsistensi profil/kelas 24 Desember 2026:** paginasi admin activity, daftar pemain/kelas, reset PIN massal, dan leaderboard sudah diseragamkan. Mini Universe CI 51462469809, Supabase Functions CI 51462469871, dan Code Archive 51462469892 SUCCESS. Detail: [UNIVERSE_SUPPORT_FLOW_AUDIT_2026-12-24](UNIVERSE_SUPPORT_FLOW_AUDIT_2026-12-24.md). Assignment paket soal dan hasil HTML tetap belum aktif di runtime.
-
-> **Audit alur pendukung 24 Desember 2026:** [Audit Terpadu Admin, Lounge, Hub Game, dan Hasil](UNIVERSE_SUPPORT_FLOW_AUDIT_2026-12-24.md). Ditemukan paginasi profil/kelas yang belum seragam, assignment paket soal yang belum dipakai runtime, dan hasil HTML yang belum memiliki kontrak server aman. Rekomendasi dan urutan batch tercatat pada dokumen audit tersebut. Tidak ada perubahan runtime atau deployment pada audit ini.
-
- > **Audit ledger poin 24 Desember 2026:** daftar peserta, profil, dan rekap aktivitas kini membaca ledger/riwayat secara bertahap agar total tidak terpotong batas respons. Mini Universe CI `51461359260`, Supabase Functions CI `51461353094`, dan Code Archive `51461594157` SUCCESS. Rincian source: [POINT_LEDGER_AUDIT_2026-12-24.md](POINT_LEDGER_AUDIT_2026-12-24.md). Game HTML masih belum terhubung ke penyimpanan hasil.
-
-> **Status terkini batch Room/Race (24 Desember 2026):** gunakan [BATCH_REPAIR_STATUS_2026-12-24.md](BATCH_REPAIR_STATUS_2026-12-24.md) sebagai satu sumber status. Mini Universe CI terbaru dan Supabase Functions CI terbaru sudah SUCCESS; clean migration CI #16 juga SUCCESS. Code Archive final dokumentasi sukses (run 51455538275). Temuan selesai tidak dibuka ulang tanpa bukti regresi baru. E2E dua akun menunggu perangkat. Production belum diubah dan tidak ada Preview deployment.
-
-# STATUS TERKINI — 24 Desember 2026
+# STATUS TERKINI — 24 Desember 2026 (Production aktif)
 
 ## Alur produk
-Grisan Universe tetap berfokus pada dunia bermain dan belajar: **Login → Lounge/Room → SIAP bersama → host mulai → grid acak server → lima soal/BOOST → finish → hasil, riwayat, dan leaderboard**. Hub game HTML menjadi ruang permainan tambahan tanpa menggantikan alur balapan.
+Grisan Universe tetap berfokus pada dunia bermain dan belajar: **Login → Lounge/Room → SIAP opsional → host mulai → countdown → lima soal server/BOOST → finish → hasil, riwayat, dan leaderboard**. Hub Game berisi permainan tambahan dan tidak menggantikan Grisan Circuit.
 
-## Batch Room/Race — source tervalidasi
-- Room baru tidak lagi memakai qualification/solo-best sebagai gerbang; histori attempt lama dipertahankan.
-- Perbaikan private Realtime JWT bootstrap, refresh snapshot, tombol Lounge, pemain finish lebih awal, reload attempt selesai, dan comparator klasemen room/global telah masuk `main`.
-- CI terakhir untuk batch kode: Mini Universe CI `51455286889` SUCCESS; Supabase Functions CI `51455286799` SUCCESS; Migration CI #16 clean reset SUCCESS.
-- Detail dan batas rilis: [BATCH_REPAIR_STATUS_2026-12-24.md](BATCH_REPAIR_STATUS_2026-12-24.md).
+## Status Production
+- Vercel Production: https://grisan-universe-heins14-6684.vercel.app — deployment `dpl_7qq5i4gD6HWXR8QYhNvPBxa6JsXh`, READY.
+- Aplikasi dibangun dari source main commit `8a8cde8a9042dcabde5e4951afdec2bdb0b79c0e`. Commit sesudahnya sampai HEAD `a921282ff7a2f5b17ade4a51b258cd08569b8827` hanya memperbarui dokumentasi; tidak ada perubahan runtime yang belum dirilis.
+- Supabase Production `zkafqrtlobkelyaprncx`: 30 migration di ledger dan 30/30 file source cocok versinya.
+- Edge Functions Production ACTIVE dan cocok persis dengan source: racing-lobby v7, racing-game v13, leaderboard v9, admin-player-management v10.
+- HTTP/SSR smoke test memberi 200 pada route publik yang diperiksa; /admin/rooms tanpa sesi diarahkan ke halaman login. Ini bukan bukti login valid atau interaksi dashboard.
 
-## Batch konsistensi ledger poin — source tervalidasi
-- Daftar peserta dan profil membaca ledger poin per halaman 1.000 baris; total tidak lagi bergantung pada satu respons terbatas.
-- Rekap aktivitas membaca ledger dan riwayat balapan bertahap tanpa batas buatan 20.000/5.000 baris.
-- Mini Universe CI `51461359260` SUCCESS; Supabase Functions CI `51461353094` SUCCESS.
-- Code Archive setelah pembaruan arsip: run `51461499895` SUCCESS. Arsip final untuk perubahan dokumen terbaru sedang diproses.
-- Detail: [POINT_LEDGER_AUDIT_2026-12-24.md](POINT_LEDGER_AUDIT_2026-12-24.md).
+## Validasi yang sudah lulus
+- Mini Universe CI: TypeScript check dan production build SUCCESS.
+- Database Migration CI: clean local database migration SUCCESS.
+- Supabase Functions CI: Deno check SUCCESS.
+- Code Archive terbaru untuk HEAD dokumentasi: run `51480824164`, artifact `17723978517`, source main `a921282ff7a2f5b17ade4a51b258cd08569b8827`, berlaku sampai 24 Maret 2027.
+- Detail bukti rilis: [PRODUCTION_RELEASE_GAP_AUDIT_2026-12-24](PRODUCTION_RELEASE_GAP_AUDIT_2026-12-24.md).
 
-## Batas integrasi dan rilis
-- Dua game HTML di `public/games/` masih standalone; source menghitung skor dan hasil lokal tanpa submit server. Tidak ada sesi/validator yang mengikat pemain, soal, dan hasil. Jangan menerima skor browser sebagai poin. Integrasi hanya dilanjutkan bila dapat memakai infrastruktur yang ada untuk sesi/validasi server; kirim satu ringkasan saat selesai, tanpa frame/gerakan/timer.
-- Production Supabase masih menggunakan RPC/Edge Functions versi lama dibanding source `main`. Rilis harus terkoordinasi; jangan menerapkan database, Edge Functions, dan UI secara parsial.
-- Belum ada perubahan Production DB, deploy Edge Function Production, Vercel Production, atau Preview pada batch ini.
-- E2E dua akun/perangkat, reconnect, visual HP/desktop, dan beban 20–100 pemain belum dilakukan. CI bukan pengganti uji browser.
-- Pekerjaan lanjutan: pertahankan game HTML standalone sambil audit reuse endpoint/RPC yang sudah ada untuk sesi dan validasi server. Jangan menambah tabel/layanan atau memberi poin dari browser.
+## Pekerjaan lanjutan tanpa menunggu E2E
+1. Audit dan rapikan alur admin, Lounge, leaderboard, dan pemulihan room berdasarkan source; jangan membuka ulang temuan yang sudah lulus tanpa bukti regresi.
+2. Pertahankan generator soal server Grisan Circuit sebagai fallback. Assignment paket CBT belum aktif karena endpoint resmi `GET /api/integrations/grisan/questions` belum ditemukan pada branch main repo rekanan.
+3. Pertahankan Dikejar Macan dan Charlie Sirkus 3D sebagai game standalone. Jangan memasukkan skor browser ke ledger; integrasi hasil hanya setelah kontrak sesi dan validasi server yang aman dapat memakai infrastruktur yang ada.
+4. Lanjutkan audit statis, perbaikan yang terbukti, CI, dokumentasi, dan Code Archive. E2E dua akun/perangkat, reconnect, visual HP/desktop, dan beban 20–100 pemain tetap menunggu hasil uji lapangan, tetapi bukan alasan menghentikan pekerjaan lain.
 
+## Dokumen status utama
+- [Batch Room/Race](BATCH_REPAIR_STATUS_2026-12-24.md)
+- [Audit terpadu Admin, Lounge, Hub Game, dan Hasil](UNIVERSE_SUPPORT_FLOW_AUDIT_2026-12-24.md)
+- [Audit ledger poin](POINT_LEDGER_AUDIT_2026-12-24.md)
+- [Roadmap](ROADMAP.md)
+- [Known Issues](KNOWN_ISSUES.md)
+- [Testing](TESTING.md)
+
+Catatan di bawah bagian ini merupakan riwayat batch/audit terdahulu. Jika isinya menyebut Production belum dirilis, ikuti status Production di bagian atas dan dokumen audit rilis terbaru.
+
+---
 ### Perlindungan histori attempt lama — 24 Desember 2026
 - Migration source menutup qualification attempt aktif milik anggota room baru walaupun room_id historisnya sudah NULL setelah cleanup expired room.
 - Practice aktif tidak diubah; histori attempt tetap disimpan. Commit edba3762498b950d7726d8191eab876034512d49; Migration CI #16 SUCCESS.
