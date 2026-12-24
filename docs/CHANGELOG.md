@@ -646,3 +646,12 @@
 - Code Archive #842 SUCCESS, artifact `17738949107`, 459.486 byte, SHA cocok dengan `main` saat verifikasi.
 - CI menemukan dua masalah integrasi yang telah diperbaiki: lookup game pada activate race dan path import katalog JSON di Lounge. Build akhir lulus setelah perbaikan.
 - Tidak ada migration Production, deployment, atau E2E dua akun/perangkat pada batch ini.
+
+## 24 Desember 2026 — Misi Pulau masuk ke room Lounge
+- Mengaktifkan Misi Pulau sebagai pilihan room; Hub mengarahkannya ke Lounge dan preselect game.
+- Menambahkan server action host-only untuk start/finish, status room starting/finished, serta `active_match_id` agar pertandingan dapat dilanjutkan.
+- Membuat UI kooperatif 6×6: satu pawn tim, tiga artefak, tiga gerbang matematika, roster 2–15 pemain.
+- Menghubungkan turn_action, sync_request, dan state_sync pada private room topic yang sudah ada. Host menyimpan snapshot sesi lokal; host assist dapat mengambil alih giliran anggota yang offline.
+- Mengganti policy Broadcast umum dengan policy sempit: aksi anggota hanya atas auth.uid sendiri; snapshot hanya host; metadata room read-only untuk anggota.
+- Menambahkan hasil tim 50 poin melalui RPC hasil yang sudah ada, satu kali per akun dengan matchId sebagai runId. Standalone quiz launch untuk Misi Pulau ditolak.
+- Mini Universe CI #731 dan Supabase Functions CI #90 SUCCESS. Database Migration CI #44 masih menunggu verifikasi clean reset. Belum ada Production migration/deploy/E2E.
