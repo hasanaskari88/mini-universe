@@ -987,3 +987,9 @@ Halaman admin activity saat ini belum memiliki sort/filter/select/delete history
 - SIAP kini opsional; host dapat mulai dengan minimal dua pemain. Validasi host, kapasitas, attempt aktif, dan soal/grid server-side tetap berlaku.
 - Supabase Production berstatus ACTIVE_HEALTHY. Ada log penolakan private Realtime channel, tetapi policy simulasi authenticated untuk anggota room lulus; identitas JWT aktual pada log historis belum dapat dipastikan. Jangan klaim koneksi final stabil sebelum E2E dua akun/perangkat.
 - Migration `20261224120000_make_room_ready_optional.sql` clean migration CI SUCCESS; belum diterapkan ke Production. Supabase Functions CI SUCCESS; Mini Universe CI TypeScript SUCCESS dan production build masih berjalan pada pembaruan ini. Code Archive artifact 17722171230 tersedia untuk source commit e0ac730.
+
+
+### Validasi batch koneksi room — 24 Desember 2026
+- Mini Universe CI 51473683161 SUCCESS (TypeScript + production build); Database Migration CI 51473441190 SUCCESS; Supabase Functions CI 51473501497 SUCCESS.
+- Code Archive 51473683224 SUCCESS, artifact 17722171230 untuk source commit e0ac730.
+- E2E browser masih menunggu; tidak ada migration apply, Edge Function deploy, Preview, atau Production deploy.
