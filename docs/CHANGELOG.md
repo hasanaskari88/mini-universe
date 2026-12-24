@@ -1,3 +1,11 @@
+## Batch optimasi daftar pemain dan ringkasan season — 24 Desember 2026
+- Daftar peserta kini dimuat per halaman 50 akun; pencarian nama/kode diproses server-side sebelum pagination.
+- Total poin daftar pemain dihitung hanya dari ledger untuk ID peserta pada halaman aktif. Jumlah seluruh peserta dan peserta tanpa kelas tetap memakai exact count agar ringkasan tidak berubah saat berpindah halaman.
+- Ringkasan season membatasi pembacaan point events dan racing attempts ke 30 season terbaru yang ditampilkan; event tanpa season dan season di luar daftar tidak ikut dipindai.
+- Agregasi dipisah ke helper murni dengan regression test untuk pagination, poin per peserta, pemain unik, dan ringkasan season.
+- Tidak ada perubahan database/schema/migration/RPC/RLS/Auth, aturan poin, dependency, atau write baru. Misi Pulau tidak disentuh.
+- CI, deploy Production, dan Code Archive menunggu gerbang batch; uji browser admin dan E2E nyata tetap dicatat terpisah.
+
 ## Batch optimasi riwayat aktivitas admin — 24 Desember 2026
 - PR #20 merged ke `main`; commit `6bf6ac4beb49394c6b2be322e20ca74d3eca0b5e`.
 - Memisahkan aksi ringkasan dashboard (`activity-summary`) dari riwayat halaman/filter (`activity-history`), sehingga navigasi riwayat tidak mengulang pemindaian ringkasan ledger.
