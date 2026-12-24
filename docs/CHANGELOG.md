@@ -6,7 +6,7 @@
 - Perbaikan deployability: `racing-lobby` memakai allowlist room game lokal yang diuji tetap sinkron dengan katalog; dependency lintas folder tidak lagi diperlukan untuk helper katalog.
 - Perbaikan parsing Bearer token pada `universe-broadcast`.
 - Satu deployment frontend Production `dpl_6okXHhcR2zcNCvtF6ae8jYPMYhk6` READY pada alias `https://grisan-universe-heins14-6684.vercel.app`, source commit `f93d8c5793c4d4ee80cb16ab14e6e7b1ce38cc9b`.
-- Validasi SQL dan Edge bundling/deploy berhasil. CI #799 sebelumnya lulus 56 game/protocol/security/checkpoint tests, 4 Content Pack tests, validator, TypeScript, dan build; regression test baru menunggu CI berikutnya.
+- Validasi SQL dan Edge bundling/deploy berhasil. Mini Universe CI #807 SUCCESS: 58/58 game/protocol/security/checkpoint/regression tests, 4/4 Content Pack tests, validator, TypeScript, dan production build lulus. Code Archive #1172 SUCCESS untuk source commit `4ccd005e636d05e37184c658a6452a5da6a60859`, artifact `17750062345` (516,572 byte), SHA-256 `93a71dab886454693bde15cb354eddf8874feaf0353cd744304d09765e207fb1`.
 - E2E dua perangkat, reconnect, visual HP/desktop, dan uji beban tetap pending; tidak diklaim lulus.
 - Source archive #1147 adalah arsip terakhir sebelum batch ini. Arsip baru wajib cocok dengan HEAD terbaru dan tidak boleh digantikan klaim arsip lama.
 
