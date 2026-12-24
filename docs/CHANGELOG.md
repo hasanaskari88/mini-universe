@@ -847,3 +847,11 @@
 - Code Archive #1200 SUCCESS: artifact 17751312639, 528,534 byte, SHA-256 1d4701bb01cf619ed5d6899fcdffd468a44977ef2eb9c7ee5392adf89051b048 (186 file).
 - Perubahan visual yang dirilis: latar biru muda/lavender/krim, pola titik statis halus, header navy-teal, kartu putih, teks gelap; empty-state room dan tautan avatar/profil diberi permukaan dan warna teks kontras.
 - Tidak ada perubahan backend, database, atau gameplay. Pemeriksaan nyata pada layar desktop/HP dan E2E dua perangkat belum diklaim lulus.
+
+ 
+## 24 Desember 2026 — Misi Pulau 3D & reconnect
+- Mengganti papan petak 2D dengan pulau 3D Three.js yang menggunakan model avatar Universe, pohon, artefak, gerbang matematika, dan portal finish. Mode room dan solo memakai scene yang sama.
+- Pergerakan keyboard WASD/panah dipetakan ke event game lama; tombol arah tetap tersedia di panel agar HP bisa bermain.
+- Presence host tidak lagi menjadi gate untuk mengaktifkan permainan setelah snapshot otoritatif diterima. Guest mengulang permintaan snapshot sampai mendapat state; aksi tertunda dikirim ulang otomatis hingga snapshot mengonfirmasi sequence.
+- ACK broadcast yang terlambat dianggap gangguan sementara, bukan alasan meminta host menyambungkan ulang manual. Snapshot tetap tersimpan pada tab host.
+- Menambahkan regression tests untuk scene 3D, integrasi room/solo, validasi navigasi, serta retry sinkronisasi. Tidak ada perubahan database/Edge Functions atau penulisan DB setiap langkah.
