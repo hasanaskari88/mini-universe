@@ -109,7 +109,7 @@ test("database rejects oversized, extra-field, and inconsistent victory checkpoi
   assert.ok(hardeningMigration.trimEnd().endsWith("grant execute on function public.save_misi_pulau_checkpoint(jsonb) to authenticated;"));
   assert.match(hardeningMigration, /pg_column_size\(p_checkpoint\) > 512/);
   assert.match(hardeningMigration, /invalid_checkpoint_size/);
-  assert.ok(hardeningMigration.includes("{12}$"));
+  assert.match(hardeningMigration, /length\(coalesce\(p_checkpoint->>'matchId',''\)\) <> 36/);
   assert.match(hardeningMigration, /jsonb_object_keys\(p_checkpoint\)/);
   assert.match(hardeningMigration, /invalid_checkpoint_shape/);
   assert.match(hardeningMigration, /invalid_checkpoint_victory/);

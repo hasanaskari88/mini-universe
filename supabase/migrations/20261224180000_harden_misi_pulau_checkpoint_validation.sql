@@ -29,7 +29,8 @@ begin
      ) then
     raise exception 'invalid_checkpoint_shape';
   end if;
-    if coalesce(p_checkpoint->>'matchId','') !~* '^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$' then
+  if length(coalesce(p_checkpoint->>'matchId','')) <> 36
+     or coalesce(p_checkpoint->>'matchId','') !~* '^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}' then
     raise exception 'invalid_checkpoint_match';
   end if;
   match_value := (p_checkpoint->>'matchId')::uuid;
