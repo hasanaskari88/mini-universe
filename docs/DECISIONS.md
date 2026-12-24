@@ -326,3 +326,7 @@ Start dilakukan melalui satu RPC transaksi: validasi host/minimum 2/semua ready/
 - Keputusan: kontrol admin untuk riwayat mencakup pencarian, filter, pengurutan, dan pagination; tidak menyediakan hapus massal attempt/ledger.
 - Alasan: attempt dan ledger menjadi sumber evaluasi, riwayat, dan klasemen. Penghapusan operasional harus dibedakan dari catatan hasil serta memerlukan kebijakan retensi, audit, dan dampak FK yang jelas.
 - Force close room menutup sesi aktif dan membership, bukan menghapus catatan hasil/poin.
+
+
+## 2026-12-24 — Pemuatan awal Rekap & Klasemen
+- Keputusan: pemuatan awal ringkasan dan riwayat tetap dilakukan otomatis melalui useEffect yang memanggil loader server-side; tombol Segarkan hanya untuk pemuatan ulang manual. Jangan mengandalkan aksi klik agar halaman pertama kali menampilkan data.
