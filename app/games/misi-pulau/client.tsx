@@ -261,7 +261,7 @@ export default function MisiPulauPage() {
         const applyOnHost = async (payload: unknown) => {
           const current = stateRef.current;
           if (userId !== room.hostPlayerId || !current) return;
-          const invalid = validateMissionActionMessage(payload, { roomId, state: current });
+          const invalid = validateMissionActionMessage(payload, { roomId, state: current, hostPlayerId: room.hostPlayerId });
           if (invalid) {
             await publishSnapshot(current);
             return;
@@ -394,7 +394,8 @@ export default function MisiPulauPage() {
     const event: MissionEvent = {
       matchId,
       seq: current.seq + 1,
-      actorId: myTurn ? playerId : currentTurnId,
+      actorId: playerId,
+      ...(offlineTurnAssist && !myTurn ? { turnPlayerId: currentTurnId } : {}),
       actionId: crypto.randomUUID(),
       action,
     };
