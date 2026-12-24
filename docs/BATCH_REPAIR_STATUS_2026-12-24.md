@@ -71,3 +71,9 @@ E2E tetap dicatat sebagai verifikasi lapangan tertunda. Ia akan ditanyakan kemba
 - Ini **masuk prioritas batch berikutnya**. Rencana lengkap, temuan source, akar masalah sementara, rancangan dan tes: [ROOM_RECOVERY_ADMIN_CONTROL_AUDIT_2026-12-24](ROOM_RECOVERY_ADMIN_CONTROL_AUDIT_2026-12-24.md).
 - Urutan: (1) leave idempotent + force-exit/reconnect + ganti akun; (2) room console + force close server-side atomik dengan histori tetap; (3) sort/filter/select/pagination dan kebijakan retensi riwayat. Audit schema/RPC/constraints dahulu; jangan menghapus ledger/hasil atau menambah tabel/layanan tanpa kebutuhan terbukti.
 - Status: audit source selesai, implementasi belum dimulai. Tidak ada perubahan runtime, database, Edge Function, atau deployment.
+
+## 2026-12-24 — Room exit recovery and shortcut order
+- Source audit confirmed the SQL RPC `leave_racing_room` already handles live-attempt closure, host transfer, and room deletion, but the Edge Function previously fetched and validated the room snapshot before invoking the RPC. A stale/missing membership or unavailable room snapshot could therefore block the exit path before its idempotent SQL handling ran.
+- Updated `racing-lobby` so `leave` calls the server RPC directly after validating the room UUID. `left`, `room_deleted`, `not_member`, and `not_found` are now treated as confirmed exit outcomes; transient RPC failures remain errors and do not falsely clear the UI. No score/ledger deletion is performed.
+- Reordered Panel Pengelola shortcuts to follow admin workflow: Rekap & Klasemen → Bank Soal → Hub Game. The room-management console remains planned, not represented by a dead shortcut.
+- Verification still required: Deno check + CI, then manual two-account/two-device E2E for waiting/starting/racing/finished rooms, stale membership, network failure, and account switching. No database migration or deployment was performed in this batch.
