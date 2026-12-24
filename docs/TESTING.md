@@ -295,3 +295,13 @@ Catatan: validasi source/CI bukan bukti E2E. Tidak ada deployment Production/Pre
 - RPC rotasi season diperketat pada migration `20261224020100_restrict_season_rotation_to_service_role`: hanya `service_role` yang dapat mengeksekusi SECURITY DEFINER RPC. Edge Function memverifikasi role admin dan mengirim ID admin sebagai argumen; database memeriksa ulang ID tersebut terhadap `game_profiles`.
 - Supabase security lint setelah perubahan tidak lagi melaporkan SECURITY DEFINER season RPC yang dapat dipanggil role authenticated. Satu peringatan lama yang tidak terkait tetap ada: Leaked Password Protection Auth belum diaktifkan.
 - Edge Function `admin-player-management` aktif v13; `leaderboard` aktif v10.
+
+
+## Rilis Season Hall of Fame — 24 Desember 2026
+- Vercel Production deployment `dpl_Dv84PmMZakgMx5DBwqZu5mNo8HNC` READY pada alias `grisan-universe-heins14-6684.vercel.app`, source `efe3a7e2a2428148eba720a774e01769ed816265`.
+- Build Production: kompilasi Next.js sukses, TypeScript selesai tanpa error, static page generation selesai, seluruh route app berhasil difinalisasi.
+- Supabase migration season: `20261224015819_add_universe_seasons_and_season_scoped_points` dan `20261224020100_restrict_season_rotation_to_service_role` tercatat.
+- Edge Functions aktif: `leaderboard` v10 dan `admin-player-management` v13. Supabase Functions CI run `51487590206` SUCCESS. Frontend Mini Universe CI sempat dibatalkan oleh antrean push berturut-turut; validasi TypeScript + production build tetap sukses melalui Vercel build.
+- Pemeriksaan DB: satu Season 1 aktif; 2 event poin dan 17 attempt historis sudah memiliki season_id; tidak ada event atau attempt tanpa season. RPC rotasi hanya dapat dipanggil service_role (anon/authenticated ditolak).
+- Security linter: peringatan SECURITY DEFINER season RPC sudah tidak muncul. Peringatan tersisa yang tidak terkait fitur season: Leaked Password Protection Auth belum aktif.
+- E2E login admin untuk membuat Season 2 dan verifikasi permainan → ledger → Hall of Fame setelah rotasi belum dijalankan karena tidak tersedia sesi akun penguji; jangan dianggap lulus.
