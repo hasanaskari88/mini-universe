@@ -1069,3 +1069,11 @@ Lounge browser memakai warna ceria, header identitas ringkas, dropdown Jelajahi 
 - RPC rotasi season diperketat pada migration `20261224020100_restrict_season_rotation_to_service_role`: hanya `service_role` yang dapat mengeksekusi SECURITY DEFINER RPC. Edge Function memverifikasi role admin dan mengirim ID admin sebagai argumen; database memeriksa ulang ID tersebut terhadap `game_profiles`.
 - Supabase security lint setelah perubahan tidak lagi melaporkan SECURITY DEFINER season RPC yang dapat dipanggil role authenticated. Satu peringatan lama yang tidak terkait tetap ada: Leaked Password Protection Auth belum diaktifkan.
 - Edge Function `admin-player-management` aktif v13; `leaderboard` aktif v10.
+
+
+## Bank soal mini-game dasar — 24 Desember 2026
+- Memperbarui lima soal pada Dikejar Macan dan lima soal pada Charlie Sirkus 3D agar konsisten dengan materi awal: perkalian dan pembagian dasar, bilangan pengali/pembagi 1–10, hasil maksimal 100.
+- Setiap game berisi campuran tiga soal perkalian dan dua soal pembagian. Teks pilihan, indeks jawaban benar, dan penjelasan diselaraskan; mekanik runner, ring/obstacle, skor lokal, serta alur finish tidak diubah.
+- Commit source: Dikejar Macan `325b2cc761d9324bd290ffbe00990dc0b76eeb4a`; Charlie Sirkus 3D `4d5052ed71ebe763a9f03e2b12077331c0a10f08`.
+- Batasan tetap: skor dua game masih lokal di browser dan belum menjadi poin resmi/riwayat Hall of Fame. Jangan mengirim skor browser ke ledger; integrasi menunggu sesi soal dan validasi server.
+- Verifikasi browser gameplay belum dilakukan. Perubahan konten soal tidak membuktikan E2E, visual, atau integrasi poin.
