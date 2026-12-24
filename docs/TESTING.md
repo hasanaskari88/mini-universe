@@ -486,3 +486,10 @@ Catatan: validasi source/CI bukan bukti E2E. Tidak ada deployment Production/Pre
 - [x] Snapshot host memeriksa room, host, match, urutan roster, sequence monotonik, ukuran payload, posisi/peta, artefak, gerbang, tantangan, dan status.
 - [ ] Adapter WebSocket dua akun, isolasi room, reconnect, host disconnect, dan hasil idempoten masih belum diuji.
 - Catatan: tes protokol hanya menguji data lokal dan tidak membuktikan identitas pengirim Broadcast atau izin RLS.
+
+### Verifikasi CI protokol room Misi Pulau — 24 Desember 2026
+- Mini Universe CI #663 (run `51512345985`) **SUCCESS** pada source commit `c9df036ba764753fe3d591d0d3135e959320df62`.
+- Seluruh 23 tes gabungan validasi pesan, core Misi Pulau, dan protokol room lulus; Content Pack tests, validasi paket, TypeScript check, dan production build juga SUCCESS.
+- Tes protokol mencakup pengikatan room/match, aktor giliran, batas payload, host snapshot, roster, map deterministik, artefak, gerbang/tantangan, status finish, serta penerimaan snapshot sequence yang sama untuk pemulihan reconnect.
+- Code Archive #777 (run `51512346094`) **SUCCESS**, artifact `17738141191`, 455.385 byte, source commit `c9df036ba764753fe3d591d0d3135e959320df62`.
+- Belum ada adapter Realtime, UI/launch room, result RPC Misi Pulau, perubahan Supabase Production, deployment, atau E2E dua akun. Arsip setelah pembaruan dokumentasi ini harus dicocokkan lagi dengan HEAD terbaru.
