@@ -261,3 +261,12 @@ Catatan: validasi source/CI bukan bukti E2E. Tidak ada deployment Production/Pre
 - [x] Halaman login merender field kode pemain, password/PIN, dan tombol submit.
 - [x] Route publik /, /login, /games, /leaderboard, /admin/rooms, /lounge merespons HTTP 200.
 - [ ] Uji login valid dan interaksi dashboard membutuhkan sesi akun uji; tidak diklaim lulus dari smoke test anonim.
+
+
+## UX Lounge dan audit integrasi Hub — 24 Desember 2026
+- [ ] Mini Universe CI untuk Lounge playful refresh dan TypeScript/build.
+- [ ] HTTP smoke /lounge, /games, /leaderboard setelah Production deploy.
+- [ ] Pemeriksaan visual desktop: Hall of Fame tampil di kolom kanan dan proporsional.
+- [ ] Pemeriksaan visual mobile: layout satu kolom, dropdown dan pagination mudah disentuh.
+- [ ] Sinkronisasi paket CBT, assignment per game, sesi server, validasi jawaban, event ledger, dan verifikasi Hall of Fame belum selesai; jangan tandai sebagai lulus.
+- Catatan DB read-only: 0 paket aktif, 0 soal aktif, 0 assignment; 2 event ledger keduanya grisan_racing.
