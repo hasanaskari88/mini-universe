@@ -45,3 +45,11 @@
 - Integrasi hasil Hub Game belum boleh dianggap selesai. Pemeriksaan Production read-only pada 24 Desember 2026 menemukan 0 paket soal aktif, 0 soal aktif, dan 0 assignment universe_game_question_assignments. Ledger saat ini berisi 2 event poin, keduanya activity_type=grisan_racing; tidak ada event dari dua game HTML Hub yang aktif. Karena game HTML masih menilai skor di browser, skor tersebut belum aman ditulis ke player_point_events.
 - Langkah integrasi yang benar: pulihkan/sinkronkan paket soal dari sumber CBT, tetapkan assignment per game_id, lalu buat sesi game server dan validasi jawaban di server sebelum satu ringkasan hasil ditulis ke ledger. Jangan menambah query polling atau menerima skor mentah dari browser.
 - Tidak ada migration atau perubahan data Production dalam batch UI ini.
+
+
+## Verifikasi rilis UX Lounge — 24 Desember 2026
+- Mini Universe CI run 51486069602 SUCCESS: TypeScript check dan production build.
+- Code Archive run 51486069568 SUCCESS; artifact 17727216578 (381,587 byte), source commit c02d5c7353922ca2fdb3c1b4c0d1c9442867ff60, berlaku sampai 24 Maret 2027.
+- Vercel Production deployment dpl_BEP7EcBwFgTeoaQ7GAf5j4yiWVvC READY, alias grisan-universe-heins14-6684.vercel.app, source commit c02d5c7353922ca2fdb3c1b4c0d1c9442867ff60.
+- Build logs mengonfirmasi kompilasi, TypeScript, static generation, dan finalisasi route selesai. HTTP smoke dari runtime ini tidak dapat dilakukan; login/E2E dan pemeriksaan visual perangkat nyata tetap belum diverifikasi.
+- Rilis ini hanya mengubah UX Lounge; tidak ada perubahan Supabase Production. Status integrasi Hub Game tetap sebagaimana audit data: paket/soal/assignment kosong dan skor HTML belum masuk ledger.
