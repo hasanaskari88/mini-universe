@@ -50,3 +50,38 @@ test("Misi Pulau room start accepts one player and caps the roster at fifteen", 
   assert.match(gameClient, /ids\.length < 1 \|\| ids\.length > 15/);
   assert.match(gameClient, /Misi Pulau mendukung 1–15 pemain/);
 });
+
+const resultMigration = readFileSync(fileURLToPath(new URL(
+  "../supabase/migrations/20261224030119_fix_universe_game_result_idempotency.sql",
+  import.meta.url,
+)), "utf8");
+const pointLedgerMigration = readFileSync(fileURLToPath(new URL(
+  "../supabase/migrations/20261221003807_add_player_classes_and_points_history.sql",
+  import.meta.url,
+)), "utf8");
+const lobbyFunction = readFileSync(fileURLToPath(new URL(
+  "../supabase/functions/racing-lobby/index.ts",
+  import.meta.url,
+)), "utf8");
+
+test("final game result uses a per-player, per-run unique idempotency key", () => {
+  assert.match(pointLedgerMigration, /reference_key text unique/);
+  assert.match(resultMigration, /event_key := 'universe-game:' \|\| caller_id::text \|\| ':' \|\| p_run_id::text/);
+  assert.match(resultMigration, /on conflict\(reference_key\) do nothing/);
+  assert.match(resultMigration, /get diagnostics inserted_rows = row_count/);
+  assert.match(resultMigration, /'duplicate',inserted_rows=0/);
+  assert.match(resultMigration, /'pointsAwarded',saved_event\.points_delta/);
+  assert.match(resultMigration, /revoke all on function public\.record_universe_game_result/);
+  assert.match(resultMigration, /to authenticated/);
+});
+
+test("Misi Pulau room finish is host-only and safely idempotent", () => {
+  const finish = lobbyFunction.slice(
+    lobbyFunction.indexOf('if (action === "finish_misi_pulau")'),
+    lobbyFunction.indexOf('if (action === "chat")'),
+  );
+  assert.match(finish, /room\.hostPlayerId !== userId/);
+  assert.match(finish, /if \(room\.status === "finished"\) return reply\(\{ finished: true, duplicate: true \}\)/);
+  assert.match(finish, /\.eq\("status", "starting"\)\.select\("id"\)\.maybeSingle\(\)/);
+  assert.match(finish, /\.update\(\{ status: "finished"/);
+});
