@@ -209,3 +209,13 @@ Catatan: validasi source/CI bukan bukti E2E. Tidak ada deployment Production/Pre
 - [ ] E2E dua akun: join, leave, reconnect, presence count.
 - [ ] Uji visual pada desktop dan mobile setelah deploy di gerbang rilis.
 - Production belum diubah.
+
+
+## Pemeriksaan Production baca-saja — 24 Desember 2026
+- [x] Project Supabase Production `zkafqrtlobkelyaprncx` ACTIVE_HEALTHY.
+- [x] Migration ledger dan objek question cache/assignment diperiksa; versi ledger tidak identik dengan nama file source.
+- [x] `start_racing_room` Production masih memakai gate SIAP dan qualification lama.
+- [x] Admin room force-close dan policy INSERT Presence belum tersedia di Production.
+- [ ] Rekonsiliasi migration history sebelum apply; setelah persetujuan, apply database → deploy Edge Functions → deploy Vercel Production.
+- [ ] E2E dua akun/perangkat dan visual desktop/mobile.
+- Detail: [Audit Rekonsiliasi Supabase Production](PRODUCTION_RELEASE_GAP_AUDIT_2026-12-24.md). Pemeriksaan ini baca-saja; tidak ada perubahan Production.
