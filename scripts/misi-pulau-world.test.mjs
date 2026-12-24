@@ -57,3 +57,15 @@ test("snapshot ACK failure is treated as transient and does not discard the host
   assert.match(room, /automatically request it again|automatically request it again/i);
   assert.match(room, /for \(let attempt = 0; attempt < 2; attempt\+\+\)/);
 });
+
+
+test("Misi Pulau uses an immersive full-screen stage and icon-driven popup minimap", () => {
+ assert.match(room,/misi-pulau-fullscreen-stage/); assert.match(solo,/misi-pulau-fullscreen-stage/);
+ assert.match(room,/aria-label="Buka peta mini"/); assert.match(solo,/aria-label="Buka peta mini"/);
+ assert.match(room,/misi-pulau-minimap/); assert.match(solo,/misi-pulau-minimap/);
+});
+test("3D island uses continuous ground and a third-person follow camera", () => {
+ assert.match(world,/cameraTarget\.set\(avatar\.position\.x \+ 9\.5/);
+ assert.match(world,/camera\.position\.lerp\(cameraTarget/);
+ assert.match(world,/Continuous terrain/); assert.doesNotMatch(world,/mapTile/);
+});
