@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createMissionState } from "../lib/games/misi-pulau-core.mjs";
-import { createMissionCheckpoint, restoreMissionCheckpoint } from "../lib/games/misi-pulau-checkpoint.mjs";
+import { createMissionCheckpoint, restoreMissionCheckpoint, shouldSaveMissionCheckpoint } from "../lib/games/misi-pulau-checkpoint.mjs";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
@@ -67,4 +67,18 @@ test("database checkpoint validates compact position and milestone identifiers",
   assert.match(migration, /invalid_checkpoint_gates/);
   assert.match(migration, /invalid_checkpoint_status/);
   assert.match(migration, /on conflict \(player_id\) do update/);
+});
+
+test("saves sparsely every fifth action and immediately at artifact, gate, or win milestones", () => {
+  const previous = createMissionState("cadence", ["player"]);
+  const one = { ...previous, seq: 1, position: { x: 1, y: 0 } };
+  const four = { ...previous, seq: 4, position: { x: 2, y: 1 } };
+  const five = { ...previous, seq: 5, position: { x: 2, y: 2 } };
+  assert.equal(shouldSaveMissionCheckpoint(previous, one), false);
+  assert.equal(shouldSaveMissionCheckpoint(previous, four), false);
+  assert.equal(shouldSaveMissionCheckpoint(previous, five), true);
+  assert.equal(shouldSaveMissionCheckpoint(previous, { ...one, openedGates: ["gerbang-1"] }), true);
+  assert.equal(shouldSaveMissionCheckpoint(previous, { ...one, artifacts: previous.artifacts.map((item, i) => ({ ...item, collected: i === 0 })) }), true);
+  assert.equal(shouldSaveMissionCheckpoint(previous, { ...one, status: "won" }), true);
+  assert.equal(shouldSaveMissionCheckpoint(null, previous), true);
 });
