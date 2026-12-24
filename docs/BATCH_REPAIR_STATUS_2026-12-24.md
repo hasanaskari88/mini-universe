@@ -92,3 +92,11 @@ E2E tetap dicatat sebagai verifikasi lapangan tertunda. Ia akan ditanyakan kemba
 - Migration baru: `20261224100000_add_admin_room_management.sql`. Migration belum diterapkan ke Supabase Production; Edge Function belum dideploy. CI dan pemeriksaan SQL masih perlu dikonfirmasi.
 - E2E wajib: admin vs akun player, force close waiting/starting/racing, race attempt aktif ditutup, membership hilang dari current room, Realtime room refresh, riwayat attempt dan poin tetap ada, serta penutupan berulang bersifat idempotent.
 - Sisa pekerjaan berikutnya: kontrol riwayat aktivitas (filter/sort/pagination dan pilihan data), dengan pemisahan data operasional dari hasil attempt/ledger. Penghapusan riwayat skor/poin tetap tidak boleh menjadi aksi massal tanpa kebijakan retensi dan dampak yang jelas.
+
+
+## 2026-12-24 — Riwayat aktivitas admin: filter dan pagination
+- Halaman Rekap & Klasemen kini menyediakan pencarian nama/kode peserta, filter status dan jenis sesi, urutan terbaru/terlama/benar terbanyak, serta pagination 20 baris.
+- Edge Function `activity-summary` mengembalikan riwayat terfilter beserta jumlah total dan metadata halaman. Ringkasan aktivitas terbaru tetap terpisah.
+- Tidak ada aksi hapus. Attempt, hasil, dan ledger poin dipertahankan sebagai rekam evaluasi. Penghapusan hanya dapat dipertimbangkan setelah kebijakan retensi dan dampak relasi disepakati.
+- Perubahan source: UI `29eb9b3`, Edge Function `4a783e8`, CSS `76334cf`, penyempurnaan UI `639169b` dan `b847885`.
+- Validasi CI untuk batch riwayat dan arsip setelah catatan ini: menunggu hasil workflow. E2E browser dua akun/perangkat tetap menunggu. Tidak ada migration apply, Edge Function deploy, atau deploy Preview/Production.
