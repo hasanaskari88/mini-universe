@@ -137,3 +137,9 @@ Dokumentasi resmi: [Broadcast](https://supabase.com/docs/guides/realtime/broadca
 - Roster 2–15 pemain, satu pawn tim, tiga artefak, tiga gerbang matematika. Hasil tim dicatat satu RPC per pemain setelah menang.
 - Broadcast memakai private room topic; RLS membatasi turn action per auth.uid dan snapshot pada host. Tidak ada polling atau write per langkah.
 - Status: kode, TypeScript, test suite, build, dan Deno checks lulus. Clean database migration CI #44 masih menunggu. Belum deploy Production atau E2E dua perangkat.
+
+## Pembaruan mode solo — 24 Desember 2026
+- Misi Pulau: mode sendiri (1 pemain) dan bersama (2–15 pemain) memakai core game yang sama.
+- Mode solo memiliki checkpoint ringkas, disimpan pada milestone atau setiap lima aksi valid; tanpa polling.
+- Grisan Circuit solo memakai dua AI dummy lokal yang sudah tersedia di scene Three.js; mode room memakai pemain asli.
+- Status kode: menunggu CI final untuk batch solo dan checkpoint.
