@@ -534,3 +534,10 @@
 - Keputusan: tambahkan policy INSERT yang sangat terbatas untuk extension `broadcast` bagi anggota room saja; jangan izinkan `persistence`; client mengirim aksi langsung melalui satu channel room.
 - Dengan pendekatan ini tidak perlu Edge Function atau query database untuk setiap langkah permainan. Realtime tetap memakai kuota pesan/koneksi, dan join/reconnect tetap menjalankan authorization.
 - Perubahan runtime/migration belum dibuat; menunggu batch implementasi Misi Pulau dan clean migration CI.
+
+
+## Status arsip setelah audit Broadcast — 24 Desember 2026
+
+- Code Archive run #637 (51503813177) SUCCESS dan menghasilkan artifact 17734588249 (421,672 byte).
+- Log workflow membuktikan archive tersebut dibuat dari commit d08b343beaed7d22281e3fb5e8385edc9f96f158, sedangkan pembaruan inventaris/policy Broadcast setelahnya sudah berada pada HEAD yang lebih baru.
+- Karena itu artifact #637 tidak dinyatakan mencakup pembaruan terakhir. Commit dokumentasi ini memicu Code Archive baru; tunggu artifact berikutnya dan cocokkan commit checkout sebelum menyatakan arsip sinkron.
