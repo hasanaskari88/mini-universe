@@ -1309,3 +1309,10 @@ Lounge browser memakai warna ceria, header identitas ringkas, dropdown Jelajahi 
 - Batch B clean migration reset: Database Migration CI #56 SUCCESS pada source SQL terbaru; batch test berikutnya tidak mengubah SQL.
 - Code Archive run `51529764222`, artifact `17743913790`, source `ec6ff5fa563227e91fed9a71df642c936ea2d971`.
 - Tidak ada Production migration atau deployment. Private Realtime E2E dua perangkat tetap menjadi gerbang sebelum aktivasi.
+
+### Perbaikan hasil Misi Pulau per sesi — 24 Desember 2026
+- Audit menemukan state hasil solo sebelumnya memakai satu boolean global. Jika pemain memulai petualangan baru sebelum respons penyimpanan hasil lama selesai, respons lama berpotensi menandai sesi baru sebagai sudah tersimpan.
+- Diganti menjadi identitas matchId per run: hasil yang sudah tersimpan hanya berlaku untuk run tersebut; respons lama hanya memperbarui UI bila run yang sama masih aktif; poin tampilan direset saat memulai petualangan baru.
+- Ditambahkan regression test yang memeriksa guard per-run dan mencegah state respons lama diterapkan pada run baru.
+- CI untuk perubahan kode awal berjalan pada commit 551ed318ee4588b0867d7988cc4d1e9142fa601d; hasil final setelah test tambahan harus diverifikasi pada CI commit terbaru sebelum batch dinyatakan lulus.
+- Tidak ada perubahan SQL, RPC, skema, atau alur permainan. Tidak ada deploy Production. Uji browser dua perangkat tetap menunggu.
