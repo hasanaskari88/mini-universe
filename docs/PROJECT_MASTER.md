@@ -1,5 +1,14 @@
 # STATUS TERKINI — 24 Desember 2026 (Production aktif)
 
+## Pembaruan Misi Pulau — mode solo dan room 1–15 pemain
+- Misi Pulau dapat dimainkan sendiri melalui Hub atau dari room Lounge berisi 1–15 anggota. Mode room menggunakan satu pawn tim dan giliran; room satu pemain tetap dapat dimulai.
+- Mode solo tidak membuat room/channel Realtime. Satu checkpoint per akun menyimpan matchId, posisi, status, artefak terkumpul, dan gerbang terbuka; hanya ditulis saat milestone atau setiap lima aksi valid, tanpa polling atau write per langkah.
+- Grisan Circuit solo menampilkan dua rival AI lokal. Mereka bukan akun dummy dan tidak menambah beban Supabase; race room tetap memakai peserta room sungguhan.
+- RPC Supabase di halaman Misi Pulau kini dipanggil dengan konteks client terikat; regression test ditambahkan setelah audit menemukan potensi kegagalan runtime.
+- Mini Universe CI #765 SUCCESS pada source commit 4419df90eb3ea0c20df6cf71f4266c56dbbf1ccd: 45 game/protocol/regression tests, 4 Content Pack tests, TypeScript, dan production build lulus. Code Archive #1027 cocok dengan source commit tersebut.
+- Migration room multi-game dan checkpoint masih belum diterapkan ke Supabase Production; frontend/Edge Function belum dirilis. E2E dua perangkat tetap pending.
+
+
 ## Arsitektur data terbagi
 - Tanggung jawab data dipisah: Supabase hanya menjadi sumber otoritatif akun, profil, room, season, dan ledger; katalog, aset, soal kasual, dan peta menjadi paket statis berversi di GitHub; state sesi berada di browser.
 - Pengolahan konten dapat dilakukan melalui tool lokal/offline ringan yang impor/validasi/ekspor JSON, tanpa mengakses database Production. Tidak membuat database kedua atau microservice tanpa kebutuhan yang terbukti.
@@ -16,7 +25,7 @@
 - Grisan Circuit adalah salah satu pilihan, bukan seluruh pengalaman bermain. Variasi game harus memakai mekanik berbeda agar anak tidak cepat bosan.
 - Game tambahan pertama yang diprioritaskan: Misi Pulau, petualangan labirin/puzzle co-op dengan giliran dan tujuan tim.
 - Reuse room Lounge dan private Realtime Broadcast yang sudah ada; tanpa tabel state/log atau Edge Function per aksi. Policy Broadcast send anggota room mungkin memerlukan migration otorisasi sempit. Tidak ada stream posisi/frame atau request per soal.
-- Detail keputusan, referensi desain, dan kontrak teknis: [Arah Multiplayer Game Tambahan](MULTIPLAYER_GAME_DIRECTION_2026-12-24.md). Implementasi game ini belum dimulai.
+- Detail keputusan, referensi desain, dan kontrak teknis: [Arah Multiplayer Game Tambahan](MULTIPLAYER_GAME_DIRECTION_2026-12-24.md). Implementasi mode solo dan room Misi Pulau sudah tersedia pada source; E2E dan rilis Production masih menunggu gerbang terpisah.
 
 ## Prinsip pengembangan\n- **Fun First:** sederhana, cepat selesai, stabil, dan konsisten dengan tujuan bermain-belajar anak. Hindari scope creep dan fitur yang tidak menambah pengalaman inti.\n- Utamakan permainan bersama/multiplayer bila bisa dilakukan ringan dan stabil; gameplay tidak boleh bergantung pada request Supabase per soal/gerakan.\n- Game santai berjalan di browser dan hanya mengirim satu ringkasan hasil saat selesai. Skor bersifat gamifikasi/trust-based.\n- Setiap perubahan harus menjaga alur inti, memperbarui arsip/dokumentasi, dan menyebutkan status verifikasi secara jujur.\n\n## Alur produk
 Grisan Universe tetap berfokus pada dunia bermain dan belajar: **Login → Lounge/Room → SIAP opsional → host mulai → countdown → lima soal server/BOOST → finish → hasil, riwayat, dan leaderboard**. Hub Game berisi permainan tambahan dan tidak menggantikan Grisan Circuit.
