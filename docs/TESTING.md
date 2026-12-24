@@ -13,6 +13,18 @@ Sumber status: [Batch Room/Race](BATCH_REPAIR_STATUS_2026-12-24.md) dan [Audit R
 - [x] Auth guard smoke test: GET `/admin/rooms` tanpa sesi menampilkan login, bukan dashboard admin. Ini bukan login valid.
 - [x] Code Archive workflow aktif pada setiap push ke `main`; artefak untuk commit terbaru diperiksa melalui [riwayat workflow](https://github.com/heins14/grisan-universe/actions/workflows/code-archive.yml).
 
+## Baseline platform multi-game — 24 Desember 2026
+
+- [x] Inventaris game dan kontrak arsitektur HTML-first terdokumentasi.
+- [x] Katalog menandai `playMode`, `launchMode`, dan `resultPolicy` untuk setiap game aktif.
+- [x] Kontrak Map Pack modular ditetapkan untuk peta statis yang dapat diperluas melalui chunk/area lokal.
+- [ ] Implementasi runtime Map Pack dan adapter peluncuran room.
+- [ ] Audit/migration policy Broadcast send terbatas untuk anggota room; clean migration dan uji otorisasi dua akun wajib.
+- [ ] E2E Misi Pulau dua akun: host launch, giliran, event duplikat/lama, reconnect, host disconnect, hasil akhir idempoten.
+- [ ] Verifikasi anggaran Realtime dengan pengukuran; Broadcast ephemeral tidak membuat row database bila persistence tidak diaktifkan, tetapi tetap memakai kuota Realtime.
+
+Detail: [Baseline Platform Game](GAME_PLATFORM_BASELINE_2026-12-24.md) dan [Inventaris Game](GAME_INVENTORY_FUN_FIRST_2026-12-24.md).
+
 ## Validasi source UX Lounge — 24 Desember 2026
 
 - [x] Identitas akun aktif memakai `game_profiles.username` dan `display_name` yang sudah dibaca saat inisialisasi Lounge.
