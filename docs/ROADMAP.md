@@ -327,3 +327,12 @@ Dua migration question-cache/assignment terbukti cocok byte-for-byte dengan SQL 
 - [ ] CI Mini Universe, Supabase Functions, Database Migration, dan Code Archive untuk HEAD batch ini.
 - [ ] Setelah CI, terapkan migration dan deploy Edge Function/frontend dengan gerbang persetujuan terpisah.
 - [ ] Aktifkan Misi Pulau sebagai game room hanya setelah adapter, UI, sinkronisasi, dan hasil selesai diuji kode.
+
+### Gerbang kualitas Lounge room multi-game
+- [x] Mini Universe CI #688 SUCCESS: 26 tes, ContentPack tests/validation, TypeScript, production build.
+- [x] Supabase Functions CI #84 SUCCESS: seluruh Deno checks.
+- [x] Database Migration CI #33 SUCCESS: clean local reset semua migration.
+- [x] Code Archive #842 SUCCESS pada source commit `ecb3fc587952f828355a4b0cd8ceec731ead3539`.
+- [ ] Terapkan migration dan deploy Edge Function/frontend setelah gerbang persetujuan.
+- [ ] E2E dua akun/perangkat untuk game selection, room list/host, join, isolasi room, dan start.
+- [ ] Setelah integrasi Misi Pulau selesai, aktifkan slug-nya dalam katalog room dan tes alur co-op end-to-end.
