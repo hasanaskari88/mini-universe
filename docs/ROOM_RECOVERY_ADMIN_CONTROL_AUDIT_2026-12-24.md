@@ -123,3 +123,11 @@ Ada celah pemulihan saat snapshot UI tertinggal atau request leave gagal: UI tet
 - Migration `20261224120000_make_room_ready_optional.sql` lulus clean migration CI run `51473441190`. Supabase Functions CI run `51473501497` SUCCESS. Mini Universe CI run `51473683161` TypeScript SUCCESS; build masih berjalan saat audit diperbarui. Code Archive run `51473683224` SUCCESS, artifact `17722171230`.
 - Migration ledger Production belum mencatat migration `20261223140000`, `20261224100000`, dan `20261224120000`. Tidak ada migration apply atau deploy Production dalam batch ini.
 - E2E dua akun/perangkat tetap wajib sebelum klaim stabilitas final.
+
+
+### Hasil CI batch koneksi room — 24 Desember 2026
+- Mini Universe CI run 51473683161 **SUCCESS** (TypeScript + production build).
+- Database Migration CI run 51473441190 **SUCCESS** (semua migration pada database lokal kosong).
+- Supabase Functions CI run 51473501497 **SUCCESS**.
+- Code Archive run 51473683224 **SUCCESS**, artifact 17722171230 untuk source commit e0ac730.
+- Browser E2E dua akun/perangkat belum dilakukan. Belum ada perubahan Production.
