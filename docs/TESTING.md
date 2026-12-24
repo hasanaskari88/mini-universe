@@ -521,3 +521,14 @@ Catatan: validasi source/CI bukan bukti E2E. Tidak ada deployment Production/Pre
 - [ ] Database Migration CI #44 (run `51518069715`) masih menunggu clean reset seluruh migration; jangan tandai lulus sebelum job selesai.
 - [ ] E2E dua akun/perangkat: validasi event Broadcast dan RLS aktual, host disconnect/reconnect, anggota offline, dan pencatatan hasil idempoten.
 - Catatan: tidak ada migration Production atau deployment pada tahap ini.
+
+## Mode solo Misi Pulau (24 Desember 2026)
+- [x] Core menerima 1 pemain dan tetap menjaga giliran pemain tunggal; room multiplayer tetap diuji sampai 15 pemain.
+- [x] Checkpoint serializer hanya menyimpan matchId, posisi, artefak, gerbang, dan status; tidak menyimpan seq, daftar pemain, atau challenge.
+- [x] Restore memvalidasi UUID, posisi 0–5, ID artefak/gerbang, duplikasi, dan status.
+- [x] Cadence test memastikan save tidak dipanggil setiap langkah: milestone atau setiap lima aksi valid.
+- [x] SQL regression test memeriksa RLS, auth.uid, RPC grants, satu row per player, dan validasi payload.
+- [x] Circuit AI regression test memeriksa dua rival lokal di solo dan penggunaan remote players di room.
+- [ ] Mini Universe CI terbaru harus lulus tests, typecheck, dan production build.
+- [ ] Database Migration CI harus lulus clean reset semua migration.
+- [ ] E2E tetap pending: refresh/resume solo, checkpoint retry, kemenangan, serta dua perangkat multiplayer.
