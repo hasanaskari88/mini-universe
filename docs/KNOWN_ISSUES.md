@@ -21,7 +21,7 @@ Tanggal pembaruan: 24 Desember 2026. Backend Production sudah tersinkron dengan 
 - [x] Dikejar Macan dan Charlie Sirkus 3D mengirim satu ringkasan akhir melalui RPC idempoten; retry memakai runId yang sama.
 - [x] Rekap admin menggabungkan hasil game santai dan attempt Grisan Circuit dalam total sesi, aktivitas terbaru, dan riwayat permainan.
 - [x] Edge Function `admin-player-management` v16 ACTIVE; Mini Universe CI #608, Supabase Functions CI, dan Code Archive untuk commit `09b33d105940693159672651e857d0e2a8df1488` SUCCESS.
-- [x] Batch frontend Production terbaru sedang dibangun dari source commit `f93d8c5793c4d4ee80cb16ab14e6e7b1ce38cc9b`; perbarui setelah status deployment READY.
+- [x] Batch frontend Production `dpl_6okXHhcR2zcNCvtF6ae8jYPMYhk6` READY dari source commit `f93d8c5793c4d4ee80cb16ab14e6e7b1ce38cc9b`.
 
 ## Batas klaim pengujian
 
