@@ -7,7 +7,7 @@ import ThreeWorldScene from "../components/three-world-scene";
 import AvatarThumbnail from "../components/avatar-thumbnail";
 import LoungeLeaderboard from "./leaderboard";
 import { universeGames } from "../games/catalog";
-import roomGameCatalog from "../games/room-catalog.json";
+import roomGameCatalog from "../../lib/games/room-catalog.json";
 
 const loungeGames = universeGames.filter((game) => game.enabled);
 type RoomGameOption = { slug: string; title: string; subtitle: string; emoji: string; enabled: boolean };
