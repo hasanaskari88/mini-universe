@@ -200,11 +200,11 @@ test("the host can safely delegate an offline player's turn without impersonatin
   assert.equal(result.state.turnIndex, 0);
 });
 
-test("a player cannot act for a different turn owner without explicit host protocol authorization", () => {
+test("delegated actions still must target the exact current turn owner", () => {
   const current = { ...state(), turnIndex: 1 };
   const forged = {
     ...event(current, players[0], { type: "move", direction: "right" }),
-    turnPlayerId: players[1],
+    turnPlayerId: players[0],
   };
-  assert.equal(validateMissionEvent(forged, current), null);
+  assert.equal(validateMissionEvent(forged, current), "not_your_turn");
 });
