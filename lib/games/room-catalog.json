@@ -1,0 +1,16 @@
+[
+  {
+    "slug": "grisan-circuit",
+    "title": "Grisan Circuit",
+    "subtitle": "Balapan edukatif bersama",
+    "emoji": "🏁",
+    "enabled": true
+  },
+  {
+    "slug": "misi-pulau",
+    "title": "Misi Pulau",
+    "subtitle": "Petualangan kerja sama",
+    "emoji": "🏝️",
+    "enabled": false
+  }
+]
