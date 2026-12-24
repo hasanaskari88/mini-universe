@@ -126,9 +126,9 @@ test("database rejects oversized, extra-field, and inconsistent victory checkpoi
 
 test("solo result persistence is scoped to its run and stale responses cannot update a newer journey", () => {
   const soloClient = readFileSync(fileURLToPath(new URL("../app/games/misi-pulau/solo-client.tsx", import.meta.url)), "utf8");
-  assert.ok(soloClient.includes('const savedResultRunIdRef = useRef("");'));
-  assert.match(soloClient, /savedResultRunIdRef\.current === current\.matchId/);
-  assert.match(soloClient, /savedResultRunIdRef\.current = current\.matchId/);
+  assert.ok(soloClient.includes('const savedRun = useRef("");'));
+  assert.match(soloClient, /savedRun\.current === current\.matchId/);
+  assert.match(soloClient, /savedRun\.current = current\.matchId/);
   assert.match(soloClient, /stateRef\.current\?\.matchId === current\.matchId/);
   assert.doesNotMatch(soloClient, /savedResultRef/);
 });
@@ -174,9 +174,9 @@ test("serial checkpoint queue continues after a failed write", async () => {
 test("Misi Pulau result retry remains scoped to the same match and marks success only after RPC", () => {
   const soloClient = readFileSync(fileURLToPath(new URL("../app/games/misi-pulau/solo-client.tsx", import.meta.url)), "utf8");
   assert.match(soloClient, /p_run_id: current\.matchId/);
-  assert.match(soloClient, /savedResultRunIdRef\.current = current\.matchId/);
-  assert.match(soloClient, /if \(rpcError\) throw rpcError/);
-  assert.match(soloClient, /COBA SIMPAN POIN LAGI/);
+  assert.match(soloClient, /savedRun\.current = current\.matchId/);
+  assert.match(soloClient, /if\(error\)throw error/);
+  const gameView = readFileSync(fileURLToPath(new URL("../app/games/misi-pulau/game-view.tsx", import.meta.url)), "utf8");\n  assert.match(gameView, /COBA SIMPAN LAGI/);
 });
 
 test("HTML games report one completion and the wrapper retries the identical pending run", () => {
