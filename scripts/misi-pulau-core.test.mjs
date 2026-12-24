@@ -57,7 +57,8 @@ test("rejects movement outside the board or into a wall without advancing sequen
   assert.equal(out.ok, false);
   assert.equal(out.reason, "blocked");
   assert.equal(out.state.seq, 0);
-  const wall = applyMissionEvent(current, event(current, players[0], { type: "move", direction: "down" }));
+  const beforeWall = { ...current, position: { x: 1, y: 0 }, walls: [[1, 1]] };
+  const wall = applyMissionEvent(beforeWall, event(beforeWall, players[0], { type: "move", direction: "down" }));
   assert.equal(wall.ok, false);
   assert.equal(wall.reason, "blocked");
 });
@@ -139,4 +140,28 @@ test("only a completed team route can trigger a win", () => {
   assert.equal(result.ok, true);
   assert.equal(result.state.status, "won");
   assert.equal(result.event, "game_finish");
+});
+
+
+test("both seeded maps keep every artifact and the exit reachable", () => {
+  for (const matchId of ["match-layout-0", "match-layout-1"]) {
+    const layout = getMissionLayout(matchId);
+    const walls = new Set(layout.walls.map(({ x, y }) => x + "," + y));
+    const queue = [layout.start];
+    const visited = new Set([layout.start.x + "," + layout.start.y]);
+    while (queue.length) {
+      const point = queue.shift();
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const x = point.x + dx;
+        const y = point.y + dy;
+        const key = x + "," + y;
+        if (x < 0 || y < 0 || x >= layout.size || y >= layout.size || walls.has(key) || visited.has(key)) continue;
+        visited.add(key);
+        queue.push({ x, y });
+      }
+    }
+    for (const target of [...layout.artifacts, layout.exit]) {
+      assert.ok(visited.has(target.x + "," + target.y), matchId + " unreachable target " + target.x + "," + target.y);
+    }
+  }
 });
