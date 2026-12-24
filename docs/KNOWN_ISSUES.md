@@ -365,3 +365,6 @@ Tanggal pembaruan: 24 Desember 2026. Backend Production sudah tersinkron dengan 
 - [ ] Jalankan seluruh CI dan TypeScript/Production build pada commit batch final.
 - [ ] Verifikasi visual WebGL pada desktop dan HP.
 - [ ] E2E dua akun/perangkat: start, giliran bergantian, gerbang matematika, reconnect host/guest, dan finish.
+
+- [x] Host membantu giliran pemain offline menggunakan identitas host sendiri; protocol membatasi delegasi hanya untuk host room.
+- [ ] Uji E2E nyata host/guest offline dan reconnect masih menunggu.
