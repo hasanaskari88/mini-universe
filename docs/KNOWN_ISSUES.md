@@ -148,6 +148,13 @@ Status audit pendukung: [Audit Terpadu Admin, Lounge, Hub Game, dan Hasil](UNIVE
 ## Status Production aktual — 24 Desember 2026
 - [x] Empat migration room/gameplay/admin/Presence sudah diterapkan di Production; ledger 30/30 selaras dengan file migration source.
 - [x] Edge Functions Production ACTIVE: racing-lobby v7, racing-game v13, leaderboard v9, admin-player-management v10; source terpasang cocok persis.
-- [x] Vercel Production deployment dpl_Dp59CgQcpe9hyG53GxjuRtKvGib2 READY; enam route publik/SSR yang diperiksa merespons HTTP 200.
+- [x] Vercel Production deployment dpl_7qq5i4gD6HWXR8QYhNvPBxa6JsXh READY; enam route publik/SSR yang diperiksa merespons HTTP 200.
 - [ ] Yang belum terbukti hanya E2E autentikasi dua akun/perangkat dan visual desktop/mobile. Ini tahap verifikasi setelah rilis, bukan penghalang deployment.
 - Detail: [PRODUCTION_RELEASE_GAP_AUDIT_2026-12-24.md](PRODUCTION_RELEASE_GAP_AUDIT_2026-12-24.md).
+
+
+### Pembaruan final sinkronisasi rilis — 24 Desember 2026
+- HEAD main untuk rilis: 8a8cde8a9042dcabde5e4951afdec2bdb0b79c0e.
+- Vercel Production deployment dpl_7qq5i4gD6HWXR8QYhNvPBxa6JsXh berstatus READY dan menggunakan alias grisan-universe-heins14-6684.vercel.app.
+- Code Archive run 51480406250 SUCCESS, artifact 17723879395 (371,277 byte), berlaku sampai 24 Maret 2027.
+- Database Migration CI 51480235129 SUCCESS; Mini Universe CI 51480235141 SUCCESS.
