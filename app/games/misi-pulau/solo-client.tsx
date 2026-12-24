@@ -27,7 +27,7 @@ export default function MisiPulauSoloClient() {
   const saveCheckpointRef = useRef<((state: MissionState) => Promise<void>) | null>(null);
   const resultBusyRef = useRef(false);
   const savedResultRunIdRef = useRef("");
-  // Per-run result guard keeps retries safe and isolates late responses from newer journeys.
+  // The run ID scopes result retries; stale replies cannot update the active journey.
   const aliveRef = useRef(true);
   const [checkpointVersion, setCheckpointVersion] = useState(0);
   const layout = useMemo(() => gameState ? getMissionLayout(gameState.matchId) : null, [gameState?.matchId]);
