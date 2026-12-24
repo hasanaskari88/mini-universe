@@ -357,4 +357,4 @@
 - Menambahkan tombol GANTI AKUN pada header daftar room dan room aktif.
 - Leave room dicoba lebih dahulu; bila lobby sedang offline, sign-out tetap dapat dilakukan agar pemain bisa masuk ke akun lain.
 - Jika leave gagal, membership room mungkin tertinggal hingga expiry atau tindakan admin. Riwayat attempt dan ledger tetap dipertahankan.
-- Commit: 4a95921d24c6b2069f6a3f1dc5ad7ac3e23be5b3. CI dan Code Archive masih queued saat pembaruan ini ditulis; E2E pending.
+- Commit: 4a95921d24c6b2069f6a3f1dc5ad7ac3e23be5b3. Mini Universe CI run 51471999159 dan Code Archive run 51471999039 SUCCESS; artifact 17721975337 mencakup source commit tersebut. E2E pending.
