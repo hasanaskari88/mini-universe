@@ -58,3 +58,13 @@ Branch audit belum digabung ke main dan belum di-deploy ke Vercel. Jangan mengan
 ## CI terbaru
 - GitHub Actions #355 pada branch audit: TypeScript check dan production build SUCCESS.
 - Belum ada deployment Vercel untuk branch audit; belum ada verifikasi browser/visual.
+
+## Pembaruan variasi Avatar Studio — 24 Desember 2026
+
+Bagian status dan checklist historis di atas disupersesi oleh pembaruan ini.
+- PR #17 merged ke `main` melalui commit `f87ce585ff00bba27587789350a4a7c17eeeab2f`.
+- Model rambut baru: Afro, Mohawk, Belah Samping, dan Dua Sanggul. Model pakaian baru: Varsity, Gaun, Baju Astronot, dan Jubah.
+- Editor, builder 3D bersama (preview dan Lounge), thumbnail SVG, serta allowlist server telah diperbarui bersama. Nilai lama `spiky` tetap diterima untuk profil terdahulu.
+- CI PR #896 SUCCESS: Content Pack tests, game/protocol/regression tests, validator, TypeScript, dan Production build lulus.
+- Tidak ada migration, perubahan schema/RLS, RPC, Edge Function, dependency, atau perubahan alur penyimpanan. Pilihan tetap disimpan satu kali melalui aksi Simpan profil.
+- Belum ada klaim uji browser visual/WebGL, perangkat desktop/HP, atau konsistensi tampilan saat runtime; pemeriksaan nyata tetap pending.
