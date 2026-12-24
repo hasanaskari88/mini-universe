@@ -839,3 +839,11 @@
 - Menambahkan regression tests untuk pola, palet, empty-state, dan link profil. Alur room/game/backend tidak diubah.
 - Referensi visual: prinsip background tidak boleh bersaing dengan komponen game dan prioritas kontras dari Board Game Arena UX Guidelines; pola tekstur titik transparan yang halus dari contoh Cozy Gamer.
 - Status CI, Production deployment, dan Code Archive ditambahkan setelah gerbang batch selesai.
+
+
+## 24 Desember 2026 — rilis koreksi keterbacaan Lounge
+- Production frontend READY: dpl_GHX5GZzsVidpVc6LmdXCvh4veyRv, source commit df7fe4042c6dedfacd63689ac50ddb124e28bbc2.
+- Mini Universe CI #816 SUCCESS: 68/68 regression/game/protocol tests dan 4/4 Content Pack tests; validator, TypeScript, production build lulus.
+- Code Archive #1200 SUCCESS: artifact 17751312639, 528,534 byte, SHA-256 1d4701bb01cf619ed5d6899fcdffd468a44977ef2eb9c7ee5392adf89051b048 (186 file).
+- Perubahan visual yang dirilis: latar biru muda/lavender/krim, pola titik statis halus, header navy-teal, kartu putih, teks gelap; empty-state room dan tautan avatar/profil diberi permukaan dan warna teks kontras.
+- Tidak ada perubahan backend, database, atau gameplay. Pemeriksaan nyata pada layar desktop/HP dan E2E dua perangkat belum diklaim lulus.
