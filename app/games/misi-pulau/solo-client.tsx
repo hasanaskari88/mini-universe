@@ -23,6 +23,7 @@ export default function MisiPulauSoloClient() {
   const stateRef = useRef<MissionState | null>(null);
   const matchIdRef = useRef("");
   const saveBusyRef = useRef(false);
+  const pendingCheckpointRef = useRef<MissionState | null>(null);
   const resultBusyRef = useRef(false);
   const savedResultRef = useRef(false);
   const aliveRef = useRef(true);
@@ -43,7 +44,10 @@ export default function MisiPulauSoloClient() {
   }, []);
 
   const saveCheckpoint = useCallback(async (state: MissionState) => {
-    if (saveBusyRef.current) return;
+    if (saveBusyRef.current) {
+      pendingCheckpointRef.current = state;
+      return;
+    }
     saveBusyRef.current = true;
     setSaving(true);
     setCheckpointError("");
@@ -57,6 +61,9 @@ export default function MisiPulauSoloClient() {
     } finally {
       saveBusyRef.current = false;
       if (aliveRef.current) setSaving(false);
+      const pending = pendingCheckpointRef.current;
+      pendingCheckpointRef.current = null;
+      if (pending && aliveRef.current) void saveCheckpoint(pending);
     }
   }, [supabase]);
 
