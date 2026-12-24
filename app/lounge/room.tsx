@@ -44,6 +44,7 @@ export default function LoungeRoom() {
   const [speakerMode, setSpeakerMode] = useState(false);
   const [roomChannelReady, setRoomChannelReady] = useState(false);
   const [onlinePlayerKeys, setOnlinePlayerKeys] = useState<string[]>([]);
+  const [roomPresenceReady, setRoomPresenceReady] = useState(false);
 
   const lobbyAction = useCallback(async (action: string, payload: Record<string, unknown> = {}) => {
     const { data, error } = await withRequestTimeout(
@@ -164,12 +165,14 @@ export default function LoungeRoom() {
     if (!room?.id || !currentUserId) {
       setRoomChannelReady(false);
       setOnlinePlayerKeys([]);
+      setRoomPresenceReady(false);
       return;
     }
     let alive = true;
     let channel: ReturnType<typeof supabase.channel> | null = null;
     setRoomChannelReady(false);
     setOnlinePlayerKeys([]);
+    setRoomPresenceReady(false);
 
     const connectRoomChannel = async () => {
       // Bootstrap Realtime with the signed-in player's JWT before subscribing.
@@ -192,7 +195,11 @@ export default function LoungeRoom() {
         },
       });
       channel.on("presence", { event: "sync" }, () => {
-        if (alive && channel) setOnlinePlayerKeys(Object.keys(channel.presenceState()));
+        if (alive && channel) {
+          const keys = Object.keys(channel.presenceState());
+          setOnlinePlayerKeys(keys);
+          setRoomPresenceReady(keys.includes(currentUserId));
+        }
       });
       channel.on("broadcast", { event: "room_changed" }, () => { if (alive) void refreshRoom(room.id); });
       channel.on("broadcast", { event: "chat_message" }, ({ payload }) => {
@@ -214,8 +221,12 @@ export default function LoungeRoom() {
           setRoomChannelReady(true);
           setRoomError("");
           // Presence is used only for low-frequency online status, never movement.
-          void channel?.track({ playerId: currentUserId }).catch(() => {
-            if (alive) setRoomError("Status online belum tersinkron. Fitur room tetap dapat digunakan.");
+          void channel?.track({ playerId: currentUserId }).then((result) => {
+            if (!alive) return;
+            if (result === "ok") setRoomPresenceReady(true);
+            else setRoomError("Status online belum tersedia. Fitur room tetap dapat digunakan.");
+          }).catch(() => {
+            if (alive) setRoomError("Status online belum tersedia. Fitur room tetap dapat digunakan.");
           });
           // Realtime is an invalidation signal, not the source of truth.
           // Fetch one authoritative snapshot after every successful (re)join.
@@ -223,10 +234,12 @@ export default function LoungeRoom() {
         } else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") {
           setRoomChannelReady(false);
           setOnlinePlayerKeys([]);
+          setRoomPresenceReady(false);
           setRoomError("Koneksi pembaruan room terganggu. Sistem sedang menyambungkan kembali; tombol SIAP dan KELUAR tetap bisa digunakan.");
         } else if (status === "CLOSED") {
           setRoomChannelReady(false);
           setOnlinePlayerKeys([]);
+          setRoomPresenceReady(false);
         }
       });
     };
@@ -235,6 +248,7 @@ export default function LoungeRoom() {
       if (!alive) return;
       setRoomChannelReady(false);
       setOnlinePlayerKeys([]);
+      setRoomPresenceReady(false);
       setRoomError("Sesi Realtime belum siap. Coba segarkan room.");
     });
 
@@ -242,6 +256,7 @@ export default function LoungeRoom() {
       alive = false;
       setRoomChannelReady(false);
       setOnlinePlayerKeys([]);
+      setRoomPresenceReady(false);
       if (channel) void supabase.removeChannel(channel);
     };
   }, [room?.id, supabase, refreshRoom, currentUserId]);
@@ -395,7 +410,7 @@ export default function LoungeRoom() {
     <header className="lounge-topbar">
       <Link href="/" className="lounge-brand">✦ GRISAN UNIVERSE</Link>
       <div className="lounge-top-actions">
-        <span className={roomChannelReady ? "lounge-online is-connected" : "lounge-online is-connecting"} aria-live="polite"><i/> {roomChannelReady ? onlineCount + " ONLINE" : "MENYAMBUNG"}</span>
+        <span className={roomChannelReady && roomPresenceReady ? "lounge-online is-connected" : "lounge-online is-connecting"} aria-live="polite"><i/> {roomChannelReady ? (roomPresenceReady ? onlineCount + " ONLINE" : "STATUS ONLINE TIDAK TERSEDIA") : "MENYAMBUNG"}</span>
         <span className="lounge-room-toggle">ROOM {room.roomCode} · {room.players.length}/{room.maxPlayers}</span><button type="button" className="lounge-back-rooms" disabled={roomBusy} onClick={() => void leaveRoom()}>← DAFTAR ROOM</button><button type="button" className="lounge-back-rooms" disabled={roomBusy} onClick={() => void switchAccount()}>GANTI AKUN</button><Link className="lounge-game-hub" href="/games">🎮 HUB GAME</Link>
       <Link className="lounge-profile" href="/profile" aria-label="Ubah avatar">{player ? <AvatarThumbnail config={player.avatar_config} avatarKey={player.avatar_key} name={player.display_name}/> : "👤"}</Link></div>
     </header>
