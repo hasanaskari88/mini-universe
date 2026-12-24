@@ -95,6 +95,15 @@ test("snapshot rejects roster drift and malformed state structures", () => {
   }, context), "invalid_status");
 });
 
+test("snapshot accepts the complete 15-player room roster", () => {
+  const ids = Array.from({ length: 15 }, (_, index) => "pemain-" + index);
+  const current = createMissionState("match-15-player", ids);
+  const message = createMissionSnapshotMessage(roomId, ids[0], current);
+  assert.equal(validateMissionSnapshotMessage(message, {
+    roomId, hostPlayerId: ids[0], matchId: current.matchId, playerIds: ids,
+  }), null);
+});
+
 test("snapshot size is bounded before accepting remote state", () => {
   const current = state();
   const message = createMissionSnapshotMessage(roomId, hostId, {
