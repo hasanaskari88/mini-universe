@@ -168,7 +168,7 @@ export default function LoungeRoom() {
   }, [room?.id]);
 
   useEffect(() => {
-    if (!room?.id || (room.status !== "starting" && room.status !== "racing")) return;
+    if (!room?.id || room.gameSlug !== "grisan-circuit" || (room.status !== "starting" && room.status !== "racing")) return;
     const ownAttempt = room.raceResults.find(result => result.playerId === currentUserId);
     const ownAttemptFinished = ownAttempt?.status === "completed" || ownAttempt?.status === "failed";
     if (!ownAttemptFinished) router.replace(`/racing?roomId=${room.id}&grade=${room.grade}&mode=race`);
@@ -297,7 +297,7 @@ export default function LoungeRoom() {
     finally { setRoomBusy(false); }
   }
   async function startRoomRace() {
-    if (!room || !myRoomPlayer?.isHost) return;
+    if (!room || room.gameSlug !== "grisan-circuit" || !myRoomPlayer?.isHost) return;
     setRoomBusy(true); setRoomError("");
     try {
       const { data, error } = await withRequestTimeout(
@@ -449,7 +449,7 @@ export default function LoungeRoom() {
     </header>
     {announcement ? <div className="lounge-announcement" role="status"><span>📢</span><div><b>PENGUMUMAN ROOM</b><strong>{announcement}</strong></div></div> : null}
     <section className="lounge-room">
-      <ThreeWorldScene players={room.players.filter((member) => member.playerId !== currentUserId).map((member) => ({ display_name: member.displayName, avatar_key: member.avatarKey, avatar_config: member.avatarConfig }))} localAvatarKey={player?.avatar_key || "explorer-01"} localAvatarConfig={player?.avatar_config} onEnter={() => { if (room.status !== "waiting") setRoomError(room.status === "finished" ? "Balapan room sudah selesai." : "Balapan sudah dimulai. Selesaikan balapanmu atau tunggu hasil room."); else if (myRoomPlayer?.isHost) void startRoomRace(); else setRoomError("Tunggu host memulai balapan setelah semua pemain siap."); }}/>
+      <ThreeWorldScene players={room.players.filter((member) => member.playerId !== currentUserId).map((member) => ({ display_name: member.displayName, avatar_key: member.avatarKey, avatar_config: member.avatarConfig }))} localAvatarKey={player?.avatar_key || "explorer-01"} localAvatarConfig={player?.avatar_config} onEnter={() => { if (room.status !== "waiting") setRoomError(room.status === "finished" ? "Balapan room sudah selesai." : "Balapan sudah dimulai. Selesaikan balapanmu atau tunggu hasil room."); else if (room.gameSlug !== "grisan-circuit") setRoomError("Game room ini belum siap dimainkan."); else if (myRoomPlayer?.isHost) void startRoomRace(); else setRoomError("Tunggu host memulai balapan setelah semua pemain siap."); }}/>
       <div className="lounge-room-title"><span>{room.status === "finished" ? "RACE FINISHED" : room.status === "racing" ? (ownRaceFinished ? "YOUR RACE FINISHED" : "RACE IN PROGRESS") : room.status === "starting" ? "COUNTDOWN" : "WAITING LOUNGE"}</span><strong>{room.status === "finished" ? "Balapan selesai!" : room.status === "racing" && ownRaceFinished ? "Kamu sudah finish!" : room.status === "racing" ? "Balapan sedang berlangsung" : room.status === "starting" ? "Balapan segera dimulai" : "Tempat berkumpul sebelum balapan"}</strong><small>{room.status === "finished" ? "Lihat hasil dan peringkat balapan room." : room.status === "racing" && ownRaceFinished ? "Menunggu pemain lain menyelesaikan balapan. Hasil room akan lengkap setelah semua attempt selesai." : room.status === "racing" ? "Selesaikan lima soal untuk mencapai finish." : room.status === "starting" ? "Countdown bersama sedang berjalan." : `${readyCount}/${room.players.length} pemain siap · Minimal 2 pemain. Host dapat mulai kapan saja; tombol SIAP hanya penanda. Posisi start diacak oleh server.`}</small></div>
       {room.status === "finished" || ownRaceFinished ? <section className="lounge-room-results" aria-label="Hasil balapan room">
         <header><strong>🏆 {room.status === "finished" ? "HASIL BALAPAN" : "HASIL SEMENTARA"}</strong><span>{room.raceResults.filter(result => result.status === "completed").length}/{room.raceResults.length} FINISH</span></header>
@@ -491,7 +491,7 @@ export default function LoungeRoom() {
         <span className="lounge-hint">GERAKKAN AVATAR · DEKATI PORTAL BIRU · TEKAN E</span>
         <div className="lounge-room-bottom-actions">
           {room.status === "waiting" ? <button className="lounge-ready-button" disabled={roomBusy} onClick={() => void toggleReady()}>{myRoomPlayer?.isReady ? "BATAL SIAP" : "SAYA SIAP"}</button> : null}
-          {myRoomPlayer?.isHost && room.status === "waiting" ? <button className="lounge-enter" disabled={roomBusy || room.players.length < 2} onClick={() => void startRoomRace()}>MULAI BALAPAN BERSAMA →</button> : null}
+          {myRoomPlayer?.isHost && room.gameSlug === "grisan-circuit" && room.status === "waiting" ? <button className="lounge-enter" disabled={roomBusy || room.players.length < 2} onClick={() => void startRoomRace()}>MULAI BALAPAN BERSAMA →</button> : null}
           <button className="lounge-leave-button" disabled={roomBusy} onClick={() => void leaveRoom()}>KELUAR & GANTI ROOM</button>
         </div>
       </div>
