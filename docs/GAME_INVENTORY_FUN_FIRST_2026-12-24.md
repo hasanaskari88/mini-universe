@@ -111,3 +111,18 @@ Catatan penting:
 - Misi Pulau sudah memiliki keputusan arsitektur pada dokumen arah multiplayer, tetapi implementasi runtime belum dimulai.
 - Izin Broadcast client-to-client pada private room channel harus diverifikasi sebelum implementasi; jangan menganggap policy chat server-side otomatis mengizinkan client mengirim event langsung.
 - Belum ada klaim E2E multiplayer tambahan atau deployment baru.
+
+
+## Koreksi teknis setelah verifikasi dokumentasi Supabase — 24 Desember 2026
+
+Broadcast dari client melalui WebSocket dapat dikirim langsung ke channel dan secara default bersifat ephemeral: pesan diteruskan ke klien yang terhubung, lalu dibuang. Pesan tidak menjadi row permanen `realtime.messages` kecuali sender mengaktifkan `persist`; Broadcast dari database adalah jalur yang berbeda dan memang menyimpan pesan. Untuk channel private, RLS menentukan izin Broadcast saat klien bergabung ke channel; kompleksitas policy memengaruhi waktu koneksi. Karena itu rancangan paling hemat adalah:
+
+1. Tambahkan policy INSERT sangat terbatas untuk `extension = 'broadcast'` pada topic `racing-room:<roomId>`, dan hanya jika `auth.uid()` masih tercatat sebagai anggota room.
+2. Jangan memberi izin extension `persistence`; jangan mengirim `persist`.
+3. Pemain bergabung satu kali ke channel room yang sudah dipakai. Otorisasi dilakukan pada saat join; aksi turn selanjutnya memakai WebSocket tanpa Edge Function atau query database per aksi.
+4. Jangan membuka policy untuk semua authenticated users atau semua topic. Batasi dengan membership dan topic room.
+5. Pertahankan satu channel dan satu koneksi per pemain; jangan subscribe/unsubscribe per aksi.
+
+Hasil audit source saat ini: migration `20261222041658_harden_room_lifecycle_and_server_broadcasts.sql` secara eksplisit menghapus policy lama `room members can send room broadcasts`, sedangkan migration Presence hanya mengizinkan extension `presence`. Jadi policy Broadcast send belum tersedia dan perlu migration sempit sebelum client multiplayer dapat mengirim aksi langsung. Ini perubahan policy saja, bukan tabel log atau tabel game.
+
+Dokumentasi resmi: [Broadcast](https://supabase.com/docs/guides/realtime/broadcast) dan [Realtime Authorization](https://supabase.com/docs/guides/realtime/authorization). Dokumentasi menyatakan policy authorization dihitung ketika channel di-join; Broadcast client tidak disimpan kecuali persist diminta; policy insert untuk extension broadcast dapat memberi izin kirim tanpa memberi izin persistence.
