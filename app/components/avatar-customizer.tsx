@@ -6,8 +6,8 @@ import { buildAvatarModel, DEFAULT_AVATAR_CONFIG, type AvatarConfig } from "./av
 
 const groups = {
   genderStyle: { label: "Gaya karakter", items: [["masculine", "🧑", "Maskulin"], ["feminine", "👧", "Feminin"]] },
-  hairStyle: { label: "Model rambut", items: [["short", "✂️", "Pendek"], ["curly", "🌀", "Keriting"], ["long", "💇", "Panjang"], ["bob", "🌸", "Bob"], ["ponytail", "🎀", "Kuncir"], ["bun", "🍡", "Sanggul"]] },
-  outfitStyle: { label: "Model pakaian", items: [["tee", "👕", "Kaos"], ["hoodie", "🧥", "Hoodie"], ["jacket", "🥼", "Jaket"], ["overalls", "👖", "Overall"]] },
+  hairStyle: { label: "Model rambut", items: [["short", "✂️", "Pendek"], ["curly", "🌀", "Keriting"], ["long", "💇", "Panjang"], ["bob", "🌸", "Bob"], ["ponytail", "🎀", "Kuncir"], ["bun", "🍡", "Sanggul"], ["afro", "☁️", "Afro"], ["mohawk", "⚡", "Mohawk"], ["sidepart", "💈", "Belah samping"], ["twinbun", "🎀", "Dua sanggul"]] },
+  outfitStyle: { label: "Model pakaian", items: [["tee", "👕", "Kaos"], ["hoodie", "🧥", "Hoodie"], ["jacket", "🥼", "Jaket"], ["overalls", "👖", "Overall"], ["varsity", "🏫", "Varsity"], ["dress", "👗", "Gaun"], ["spacesuit", "🚀", "Baju astronot"], ["robe", "🧙", "Jubah"]] },
   accessory: { label: "Topi & aksesori", items: [["none", "🙂", "Tanpa"], ["cap", "🧢", "Topi"], ["beanie", "🎿", "Kupluk"], ["headphones", "🎧", "Headphone"], ["glasses", "👓", "Kacamata"], ["bow", "🎀", "Pita"], ["crown", "👑", "Mahkota"], ["comet", "☄️", "Komet"], ["leaf", "🍃", "Daun"], ["star", "⭐", "Bintang"]] },
 } as const;
 const colors = {
