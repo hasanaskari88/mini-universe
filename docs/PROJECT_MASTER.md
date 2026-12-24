@@ -1135,3 +1135,11 @@ Lounge browser memakai warna ceria, header identitas ringkas, dropdown Jelajahi 
 - Supabase Functions CI run #63 (`51496910497`) SUCCESS; `admin-player-management` v15 sudah aktif.
 - Code Archive run #600 (`51497325336`) SUCCESS, artifact `17732271195` (408,995 byte) untuk source commit `91437c4`; Code Archive run #601 (`51497403486`) SUCCESS, artifact `17731058214` (409,033 byte) untuk dokumen kontrak helper.
 - Browser E2E belum tersedia, sehingga belum ada klaim hasil game muncul di Hall of Fame dan belum ada deploy Vercel dari batch ini.
+
+
+## Inventaris Game Universe — 24 Desember 2026
+
+- Inventaris genre, kandidat game, urutan prioritas, dan anggaran interaksi Supabase: [GAME_INVENTORY_FUN_FIRST_2026-12-24.md](GAME_INVENTORY_FUN_FIRST_2026-12-24.md).
+- Grisan Circuit tetap satu game di antara beragam pengalaman. Prioritas multiplayer pertama adalah Misi Pulau (co-op bergiliran); game lokal HTML seperti Tantangan Ingatan/Puzzle Kata dapat ditambahkan dengan backend nol.
+- Prinsip biaya: nol query/insert database selama gameplay; Broadcast Realtime hanya untuk aksi diskret dan tetap diperhitungkan terhadap kuota Realtime; maksimal satu RPC hasil per pemain di akhir jika hasil perlu masuk Hall of Fame.
+- Tidak membuat tabel/log per aksi, polling, heartbeat, atau streaming posisi. Jangan menganggap private channel mengizinkan client Broadcast send sebelum policy diverifikasi.
