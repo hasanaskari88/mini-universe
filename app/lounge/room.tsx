@@ -421,7 +421,7 @@ export default function LoungeRoom() {
           <div className="room-list-card-top"><span className="room-open-dot"/><small>MENUNGGU PEMAIN</small><b>{item.players.length}/{item.maxPlayers}</b></div>
           <h2>{getRoomGame(item.gameSlug)?.emoji || "🎮"} {getRoomGame(item.gameSlug)?.title || "Game Universe"}</h2><div className="room-card-code">KODE {item.roomCode}</div>
           <div className="room-card-avatars">{item.players.slice(0, 5).map((member) => <AvatarThumbnail key={member.playerId} config={member.avatarConfig} avatarKey={member.avatarKey} name={member.displayName}/>)}{item.players.length > 5 ? <span>+{item.players.length - 5}</span> : null}</div>
-          <div className="room-card-footer"><span>Dimulai oleh: <b>{item.players.find((member) => member.isHost)?.displayName || "Pemain"}</b></span><button disabled={roomBusy || item.players.length >= item.maxPlayers} onClick={() => void joinRoom(item.roomCode)}>GABUNG →</button></div>
+          <div className="room-card-footer"><span>Host: <b>{item.players.find((member) => member.isHost)?.displayName || "Pemain"}</b></span><button disabled={roomBusy || item.players.length >= item.maxPlayers} onClick={() => void joinRoom(item.roomCode)}>GABUNG →</button></div>
         </article>)}
       </div> : <div className="room-empty-state"><strong>Belum ada room terbuka.</strong><span>Buat room pertama dan undang teman menggunakan kode room.</span></div>}
       {roomError ? <p className="room-browser-error" role="alert">{roomError}</p> : null}
