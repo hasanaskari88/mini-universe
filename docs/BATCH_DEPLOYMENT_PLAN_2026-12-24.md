@@ -276,3 +276,5 @@ Code Archive #1139: artifact 17746594195, 509.770 byte, SHA-256 50e10253fbf2066d
 - **Biaya/backend:** tidak ada migration atau Edge Function deploy; tidak ada write database per langkah. Hasil dan solo checkpoint mengikuti desain lama.
 - **Test gate:** `scripts/misi-pulau-world.test.mjs` masuk ke `test:games`. CI lengkap, TypeScript, dan production build wajib lulus sebelum satu batch Production deploy.
 - **E2E manual belum diklaim:** perlu desktop/HP WebGL dan dua akun/perangkat untuk uji start, move, challenge, reconnect, dan finish.
+
+- Aksi host untuk giliran offline menggunakan `actorId` host + `turnPlayerId` pemilik giliran; protocol menolak delegasi dari non-host. Pastikan tes core, room protocol, dan RLS/security suite lulus.
