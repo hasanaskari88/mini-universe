@@ -302,3 +302,13 @@ Dua migration question-cache/assignment terbukti cocok byte-for-byte dengan SQL 
 - [ ] Penanganan host disconnect/reconnect dengan pause dan snapshot, tanpa host migration.
 - [ ] Satu RPC hasil per pemain saat tim selesai; idempotency memakai matchId.
 - [ ] CI/build/Code Archive untuk seluruh integrasi sebelum aktivasi katalog. E2E dua akun tetap gerbang terpisah.
+
+
+## Misi Pulau — validasi protokol room (24 Desember 2026)
+- [x] Helper validasi pesan aksi dan snapshot room tanpa dependency baru.
+- [x] Guard room/match/host/roster/sequence, ukuran payload, struktur peta, artefak, gerbang, tantangan, dan status.
+- [x] Tes otomatis protokol dimasukkan ke `test:games`.
+- [ ] Sambungkan helper ke adapter Broadcast pada private room channel yang sudah ada.
+- [ ] UI peluncuran host dan halaman game kooperatif.
+- [ ] Pause/reconnect host dan satu RPC hasil per pemain setelah menang.
+- [ ] CI dan Code Archive final untuk batch ini; E2E dua akun/perangkat tetap gerbang terpisah.
