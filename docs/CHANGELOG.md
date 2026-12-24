@@ -579,3 +579,12 @@
 - Menambahkan type-check Edge Function baru ke Supabase Functions CI.
 - Verifikasi: Mini Universe CI #626 sukses (tes paket, TypeScript, production build); Supabase Functions CI #69 sukses (termasuk type-check `universe-broadcast`).
 - Code Archive #692 sukses pada HEAD `cb8f51b3`; artifact 442.494 byte. Tidak ada deployment frontend/Edge Function dan belum menjalankan E2E dua akun/perangkat.
+
+## 24 Desember 2026 — Audit dan penguatan Chat/Broadcast
+- Menyatukan sanitasi dan validasi pesan chat room (maksimal 120 karakter) serta broadcast global (maksimal 160 karakter) pada helper bersama; batas karakter, normalisasi whitespace/control character, dan larangan tautan kini konsisten.
+- Menambahkan tes otomatis Node bawaan untuk pesan kosong/non-string, batas karakter, karakter kontrol, normalisasi whitespace, dan URL. CI Supabase Functions menjalankan tes ini sebelum Deno type-check.
+- Memperkuat lifecycle listener Broadcast global: menjaga satu channel per sesi, menghindari channel ganda saat pergantian sesi, menangani kegagalan setAuth/getSession, dan mempertahankan referensi channel selama mekanisme reconnect Supabase.
+- Memperkuat composer admin dengan try/catch/finally agar tombol tidak terkunci saat jaringan gagal; pesan status tidak mengklaim sukses ketika hasil pengiriman tidak pasti.
+- Audit skema Production read-only mengonfirmasi kolom `game_profiles.role` dan `display_name` tersedia. Tidak ada tabel, row pesan, atau migration baru pada batch ini.
+- Validasi otomatis pada commit `0c16e197404e11b19ba0774ec50f99bf1a025828`: tes pesan lulus dan seluruh Deno check Edge Function lulus pada Supabase Functions CI #75; Mini Universe CI dan Code Archive menunggu penyelesaian workflow.
+- Tidak ada deployment frontend/Edge Function. E2E dua akun/perangkat, isolasi room, broadcast lintas route, dan logout/reconnect masih menunggu verifikasi nyata.
