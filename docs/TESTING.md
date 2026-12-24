@@ -270,3 +270,11 @@ Catatan: validasi source/CI bukan bukti E2E. Tidak ada deployment Production/Pre
 - [ ] Pemeriksaan visual mobile: layout satu kolom, dropdown dan pagination mudah disentuh.
 - [ ] Sinkronisasi paket CBT, assignment per game, sesi server, validasi jawaban, event ledger, dan verifikasi Hall of Fame belum selesai; jangan tandai sebagai lulus.
 - Catatan DB read-only: 0 paket aktif, 0 soal aktif, 0 assignment; 2 event ledger keduanya grisan_racing.
+
+
+## Verifikasi rilis UX Lounge — 24 Desember 2026
+- Mini Universe CI run 51486069602 SUCCESS: TypeScript check dan production build.
+- Code Archive run 51486069568 SUCCESS; artifact 17727216578 (381,587 byte), source commit c02d5c7353922ca2fdb3c1b4c0d1c9442867ff60, berlaku sampai 24 Maret 2027.
+- Vercel Production deployment dpl_BEP7EcBwFgTeoaQ7GAf5j4yiWVvC READY, alias grisan-universe-heins14-6684.vercel.app, source commit c02d5c7353922ca2fdb3c1b4c0d1c9442867ff60.
+- Build logs mengonfirmasi kompilasi, TypeScript, static generation, dan finalisasi route selesai. HTTP smoke dari runtime ini tidak dapat dilakukan; login/E2E dan pemeriksaan visual perangkat nyata tetap belum diverifikasi.
+- Rilis ini hanya mengubah UX Lounge; tidak ada perubahan Supabase Production. Status integrasi Hub Game tetap sebagaimana audit data: paket/soal/assignment kosong dan skor HTML belum masuk ledger.
