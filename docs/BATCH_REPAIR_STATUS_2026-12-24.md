@@ -173,3 +173,11 @@ Audit akar masalah lengkap: [LOUNGE_ONLINE_INDICATOR_AND_LAYOUT_AUDIT_2026-12-24
 - Code Archive run 51475613557 **SUCCESS**, artifact terbaru 17722652443 untuk main commit 7cfa5fd; ukuran 365,221 byte, berlaku sampai 24 Maret 2027.
 - Source final UI: room.tsx 9b2c657, CSS 361b09b, migration Presence 670bf9b. Audit: LOUNGE_ONLINE_INDICATOR_AND_LAYOUT_AUDIT_2026-12-24.md.
 - Production Vercel masih commit f11ee66; migration Presence belum diterapkan di Production. Tidak ada deploy. E2E dua akun dan visual mobile/desktop belum dilakukan.
+
+
+## Audit gap Production dan rekonsiliasi migration — 24 Desember 2026
+- Pemeriksaan baca-saja pada Supabase Production `zkafqrtlobkelyaprncx` menunjukkan project ACTIVE_HEALTHY, tetapi skema belum selaras dengan source `main`.
+- `start_racing_room` Production masih memuat gate SIAP dan qualification/solo-best. Migration admin-room serta Presence belum diterapkan: tabel `racing_room_admin_events`, fungsi `force_close_racing_room`, dan policy INSERT Presence tidak ditemukan.
+- Tabel question cache/assignment sudah ada, tetapi migration ledger Production mencatat versi `20261223124703` dan `20261223125137`, sedangkan source saat ini memakai `20261223130000` dan `20261223140100`. Jangan apply ulang hanya berdasarkan ketidakcocokan nomor versi; rekonsiliasi isi SQL, objek, privilege, dan RLS terlebih dahulu.
+- Rilis aman: rekonsiliasi ledger → apply migration yang benar-benar belum ada → deploy Edge Functions yang sesuai → deploy Vercel Production → E2E dua akun/perangkat. Tidak ada tindakan Production pada audit ini.
+- Detail bukti dan urutan rilis: [PRODUCTION_RELEASE_GAP_AUDIT_2026-12-24](PRODUCTION_RELEASE_GAP_AUDIT_2026-12-24.md).
