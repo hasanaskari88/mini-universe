@@ -1670,3 +1670,12 @@ html:has(.buto-playing),body:has(.buto-playing){height:100%;overflow:hidden}
 .misi-pulau-camera-pad button{width:46px;height:46px;border:1px solid #ffffffb5;border-radius:15px;background:#173f5dcc;color:#fff;font-size:1.35rem;font-weight:950;box-shadow:0 5px 18px #12334c44;backdrop-filter:blur(10px);cursor:pointer}
 .misi-pulau-camera-pad button:active{background:#ffe16a;color:#26354d;transform:translateY(2px)}
 @media(max-width:700px){.misi-pulau-camera-pad{right:9px;top:50%;gap:4px}.misi-pulau-camera-pad button{width:40px;height:40px;border-radius:13px;font-size:1.15rem}}
+
+
+/* Misi Pulau live provisional score and post-questions exit guidance. */
+.misi-pulau-provisional-score{grid-column:1/-1;display:flex;align-items:center;gap:7px;color:#ffe98a;font-size:.68rem;font-weight:1000}
+.misi-pulau-provisional-score b{font-size:1.15rem;color:#fff}
+.misi-pulau-provisional-score em{margin-left:auto;color:#d9f2ff;font-size:.58rem;font-style:normal;font-weight:700}
+.misi-pulau-exit-guide{position:absolute;z-index:7;top:194px;right:20px;padding:11px 15px;border:1px solid #fff;border-radius:15px;background:#ffd95b;color:#29465c;font-size:.72rem;font-weight:1000;box-shadow:0 7px 22px #12334c55;cursor:pointer;touch-action:manipulation}
+.misi-pulau-exit-guide:active{transform:translateY(2px)}
+@media(max-width:700px){.misi-pulau-exit-guide{top:162px;right:10px;padding:9px 11px;font-size:.62rem}.misi-pulau-provisional-score{font-size:.6rem}.misi-pulau-provisional-score em{font-size:.52rem}}
