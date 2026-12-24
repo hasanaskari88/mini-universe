@@ -10,7 +10,7 @@ export default async function AdminPage(){
  if(typeof userId!=="string")redirect("/login");
  const {data:profile}=await supabase.from("game_profiles").select("username,display_name,role").eq("id",userId).maybeSingle();
  if(!profile||profile.role!=="admin")redirect("/profile");
- return <main className="auth-shell admin-shell"><section className="auth-card admin-card admin-wide-card">
+ return <main className="auth-shell admin-shell admin-workspace"><section className="auth-card admin-card admin-wide-card admin-workspace-card">
   <Link className="brand auth-brand" href="/lounge"><span className="brand-mark" aria-hidden="true">✦</span><span>grisan universe<span className="brand-period">.</span></span></Link>
   <span className="eyebrow">ADMINISTRATION</span><h1>Panel Pengelola</h1><p className="auth-description">Selamat datang, {profile.display_name}. Kelola akun pemain dari satu tempat.</p>
   <div className="admin-status"><strong>Akun pengelola aktif</strong><span>Kode pengelola: {profile.username}</span><span>Peran: Administrator</span></div>
