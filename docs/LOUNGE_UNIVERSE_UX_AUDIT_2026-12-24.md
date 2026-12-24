@@ -30,7 +30,7 @@
 
 - Runtime: `app/lounge/room.tsx`, `app/lounge/leaderboard.tsx`, `app/globals.css`.
 - Mini Universe CI run `51483317613` SUCCESS (TypeScript + production build).
-- Code Archive run `51483317513` SUCCESS; artifact `17726390877`, 377,989 bytes, berlaku sampai 24 Maret 2027.
+- Code Archive run `51483601729` SUCCESS untuk HEAD dokumentasi; artifact `17725319180`, 378,181 bytes, berlaku sampai 24 Maret 2027.
 - Vercel Production `dpl_H9cRpPWdu64ZHKskGG81q3mheMsp` READY dari source main runtime commit `fb6c262b9aa6febed529aa215a5c5497e3e60d4b`.
 - HTTP smoke test `/lounge`, `/games`, `/leaderboard` memberi 200 OK. SSR Lounge memuat markup akun aktif, placeholder status memuat yang jujur, dan portal katalog game.
 - Login nyata, akun kedua, interaksi dua pemain, dan tampilan perangkat fisik tetap menunggu verifikasi lapangan. Audit source/CI bukan E2E.
