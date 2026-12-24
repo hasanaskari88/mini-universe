@@ -169,3 +169,30 @@ test("serial checkpoint queue continues after a failed write", async () => {
   await save("retry");
   assert.deepEqual(writes, ["bad", "retry"]);
 });
+
+
+test("Misi Pulau result retry remains scoped to the same match and marks success only after RPC", () => {
+  const soloClient = readFileSync(fileURLToPath(new URL("../app/games/misi-pulau/solo-client.tsx", import.meta.url)), "utf8");
+  assert.match(soloClient, /p_run_id: current\.matchId/);
+  assert.match(soloClient, /savedResultRunIdRef\.current = current\.matchId/);
+  assert.match(soloClient, /if \(rpcError\) throw rpcError/);
+  assert.match(soloClient, /COBA SIMPAN POIN LAGI/);
+});
+
+test("HTML games report one completion and the wrapper retries the identical pending run", () => {
+  const macan = readFileSync(fileURLToPath(new URL("../public/games/dikejar-macan.html", import.meta.url)), "utf8");
+  const circus = readFileSync(fileURLToPath(new URL("../public/games/sirkus-3d.html", import.meta.url)), "utf8");
+  const wrapper = readFileSync(fileURLToPath(new URL("../app/games/play/[slug]/page.tsx", import.meta.url)), "utf8");
+  const bridge = readFileSync(fileURLToPath(new URL("../public/games/universe-result-bridge.js", import.meta.url)), "utf8");
+  for (const game of [macan, circus]) {
+    assert.match(game, /if \(resultReported\) return/);
+    assert.match(game, /resultReported = true/);
+    assert.equal((game.match(/GrisanUniverseResult\?\.submit\(\{/g) ?? []).length, 1);
+  }
+  assert.match(bridge, /const runId = crypto\.randomUUID\(\)/);
+  assert.match(wrapper, /pendingRef\.current = result/);
+  assert.match(wrapper, /handledRunsRef\.current\.add\(result\.runId\)/);
+  assert.match(wrapper, /saveResult\(pending\)/);
+  assert.match(wrapper, /event\.source !== iframeRef\.current\?\.contentWindow/);
+  assert.match(wrapper, /event\.origin !== window\.location\.origin/);
+});
