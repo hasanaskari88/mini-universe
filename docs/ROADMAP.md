@@ -78,3 +78,10 @@ Detail temuan dan urutan batch: [Audit Terpadu Admin, Lounge, Hub Game, dan Hasi
 - [x] Supabase Functions CI 51473501497 lulus.
 - [x] Code Archive 51473683224 menghasilkan artifact 17722171230.
 - [ ] Lakukan E2E dua akun/perangkat sebelum menganggap koneksi room stabil dan sebelum gerbang rilis.
+
+
+### Penyelesaian koneksi room — koreksi 24 Desember 2026
+- [x] Bootstrap token sesi pemain sebelum private channel subscribe; cek identitas akun.
+- [x] Pertahankan pembaruan token otomatis Supabase Auth setelah bootstrap.
+- [ ] Verifikasi status SUBSCRIBED dan penerimaan broadcast pada dua akun/perangkat.
+- [ ] Setelah E2E, selesaikan gerbang migration/Edge Function dan deployment.
