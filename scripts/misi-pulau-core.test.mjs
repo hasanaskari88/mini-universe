@@ -40,7 +40,7 @@ test("supports the full 15-player room capacity", () => {
   const ids = Array.from({ length: 15 }, (_, index) => "pemain-" + index);
   const current = createMissionState("match-15", ids);
   assert.equal(current.playerIds.length, 15);
-  assert.throws(() => createMissionState("match-16", [...ids, "pemain-15"]), /2–15/);
+  assert.throws(() => createMissionState("match-16", [...ids, "pemain-15"]), /1–15/);
 });
 
 test("creates deterministic shared layout and initial turn", () => {
