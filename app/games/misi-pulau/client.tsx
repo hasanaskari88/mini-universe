@@ -50,6 +50,7 @@ export default function MisiPulauPage() {
   const [onlinePlayerIds, setOnlinePlayerIds] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
   const [answer, setAnswer] = useState("");
+  const [hudPanel, setHudPanel] = useState<"map" | "team" | "help" | null>(null);
   const [error, setError] = useState("");
   const [resultSaved, setResultSaved] = useState(false);
   const [resultPoints, setResultPoints] = useState(0);
