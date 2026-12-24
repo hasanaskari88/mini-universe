@@ -119,7 +119,9 @@ test("movement uses the actual camera view yaw and never reads avatar yaw",()=>{
  assert.ok(Math.abs(forward.z-0.8)<1e-9);
  const right=cameraRelativeMovement({x:1,y:0},cameraViewYaw({x:0,y:0,z:1}));
  assert.equal(right.x,-1);assert.ok(Math.abs(right.z)<1e-9);
- assert.match(world,/camera\.getWorldDirection\(viewDirection\);const direction=cameraRelativeMovement/);\n assert.ok(Math.abs(cameraRelativeMovement({x:-1,y:0},0).x-1)<1e-9);\n assert.ok(Math.abs(cameraRelativeMovement({x:1,y:0},0).x+1)<1e-9);
+ assert.match(world,/camera\.getWorldDirection\(viewDirection\);const direction=cameraRelativeMovement/);
+ assert.ok(Math.abs(cameraRelativeMovement({x:-1,y:0},0).x-1)<1e-9);
+ assert.ok(Math.abs(cameraRelativeMovement({x:1,y:0},0).x+1)<1e-9);
  assert.doesNotMatch(world,/cameraRelativeMovement\(\{x:mx,y:mz\},local\.rotation\.y\)/);
 });
 test("camera follow continues while movement is disabled by pause or question panel",()=>{
@@ -151,4 +153,13 @@ test("checkpoint trigger does not retrigger on wrong answer or completed station
  assert.equal(getMissionCheckpointTrigger(run,{x:first.x,z:first.z},first.id).resetTriggered,true);
  assert.equal(getMissionCheckpointTrigger(run,{x:first.x,z:first.z},null).questionId,null);
 });
-\n\ntest("manual camera buttons rotate in 45-degree steps, reset, and ease without changing avatar movement",()=>{\n assert.match(world,/cameraOrbitTarget\.current-Math\.PI\/4/);\n assert.match(world,/cameraOrbitTarget\.current\+Math\.PI\/4/);\n assert.match(world,/cameraOrbitTarget\.current=0/);\n assert.match(world,/cameraOrbit\+=clamp\(orbitDelta,-2\.2\*dt,2\.2\*dt\)/);\n assert.match(world,/const viewYaw=cameraFollow\.yaw\+cameraOrbit/);\n assert.match(world,/Putar kamera ke kiri/);assert.match(world,/Putar kamera ke kanan/);\n});\n
+
+
+test("manual camera buttons rotate in 45-degree steps, reset, and ease without changing avatar movement",()=>{
+ assert.match(world,/cameraOrbitTarget\.current-Math\.PI\/4/);
+ assert.match(world,/cameraOrbitTarget\.current\+Math\.PI\/4/);
+ assert.match(world,/cameraOrbitTarget\.current=0/);
+ assert.match(world,/cameraOrbit\+=clamp\(orbitDelta,-2\.2\*dt,2\.2\*dt\)/);
+ assert.match(world,/const viewYaw=cameraFollow\.yaw\+cameraOrbit/);
+ assert.match(world,/Putar kamera ke kiri/);assert.match(world,/Putar kamera ke kanan/);
+});
