@@ -9,7 +9,9 @@
     "typecheck": "tsc --noEmit",
     "test:content-packs": "node --test scripts/validate-content-packs.test.mjs",
     "validate:content-packs": "node scripts/validate-content-packs.mjs",
-    "test:messages": "node --test scripts/message-validation.test.mjs"
+    "test:messages": "node --test scripts/message-validation.test.mjs",
+    "test:misi-pulau": "node --test scripts/misi-pulau-core.test.mjs",
+    "test:games": "node --test scripts/message-validation.test.mjs scripts/misi-pulau-core.test.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "0.12.7",
