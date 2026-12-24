@@ -1390,3 +1390,10 @@ Lounge browser memakai warna ceria, header identitas ringkas, dropdown Jelajahi 
 - 4/4 Content Pack tests, validator, TypeScript, dan production build lulus.
 - Code Archive #1145 (run 51537764805) SUCCESS, artifact 17746884984, 513.105 byte, SHA-256 ba96f29c773aa057b62115b9d5078c665f826c869a872241739c02a51904fd42. Source SHA sama dengan commit kode yang diuji.
 - Belum ada deploy Production atau perubahan DB. E2E private Realtime dua perangkat tetap dicatat sebagai pending, bukan dianggap lulus.
+
+
+## Lounge readability correction — 24 Desember 2026
+- Audit source menemukan teks empty-state dan tautan avatar/profil masih memakai warna pucat dari tema gelap, sementara room browser sudah mendapat permukaan/latar yang lebih terang. Ini menyebabkan kontras tidak konsisten.
+- Batch visual koreksi menyatukan latar biru-kertas/krim yang lembut, pola titik statis berjarak (tanpa starfield bergerak), header biru tua, kartu putih, dan teks biru tua/hijau tua.
+- Empty-state “Buat room pertama…” kini berada di panel putih dengan teks gelap; tautan avatar/profil menjadi pill putih dengan teks biru tua dan focus ring.
+- Tidak mengubah alur room, identitas, game, atau backend. Regression tests mengunci pola, palet, dan kedua elemen teks.
