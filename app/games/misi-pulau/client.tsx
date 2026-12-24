@@ -46,6 +46,7 @@ export default function MisiPulauPage() {
   const [authoritativeStateReady, setAuthoritativeStateReady] = useState(false);
   const authoritativeStateReadyRef = useRef(false);
   const [hostOnline, setHostOnline] = useState(false);
+  const [pendingAction, setPendingAction] = useState(false);
   const [onlinePlayerIds, setOnlinePlayerIds] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
   const [answer, setAnswer] = useState("");
@@ -62,6 +63,8 @@ export default function MisiPulauPage() {
   const savedRef = useRef(false);
   const savingRef = useRef(false);
   const finishStartedRef = useRef(false);
+  const pendingActionRef = useRef<any>(null);
+  const sendPendingActionRef = useRef<(() => Promise<void>) | null>(null);
 
   const isHost = Boolean(playerId && hostPlayerId && playerId === hostPlayerId);
   const playerNames = useMemo(() => new Map(players.map((player) => [player.playerId, player.displayName])), [players]);
@@ -74,7 +77,6 @@ export default function MisiPulauPage() {
     roomStatus,
     channelReady,
     authoritativeStateReady,
-    hostOnline: isHost || hostOnline,
     myTurn,
     offlineTurnAssist,
   });
@@ -237,6 +239,18 @@ export default function MisiPulauPage() {
           });
         };
 
+        const sendPendingAction = async () => {
+          const pending = pendingActionRef.current;
+          if (!pending || !channel || userId === room.hostPlayerId || !aliveRef.current) return;
+          for (let attempt = 0; attempt < 2; attempt++) {
+            const sent = await channel.send({ type: "broadcast", event: "turn_action", payload: pending });
+            if (sent === "ok") return;
+            if (attempt === 0) await new Promise((resolve) => setTimeout(resolve, 400));
+          }
+          if (aliveRef.current) setError("Koneksi sedang dipulihkan. Langkah akan dikirim ulang otomatis.");
+        };
+        sendPendingActionRef.current = sendPendingAction;
+
         const applyOnHost = async (payload: unknown) => {
           const current = stateRef.current;
           if (userId !== room.hostPlayerId || !current) return;
@@ -273,6 +287,11 @@ export default function MisiPulauPage() {
           });
           if (invalid) return;
           commitState(payload.state as MissionState, room.hostPlayerId, roomId);
+          const pending = pendingActionRef.current;
+          if (pending && payload.state.seq >= pending.seq) {
+            pendingActionRef.current = null;
+            setPendingAction(false);
+          }
           setAuthoritativeStateReady(true);
           authoritativeStateReadyRef.current = true;
           setError("");
@@ -313,6 +332,7 @@ export default function MisiPulauPage() {
             } else {
               if (syncRetryTimer) clearInterval(syncRetryTimer);
               void requestSnapshot();
+              if (pendingActionRef.current) void sendPendingAction();
               syncRetryTimer = setInterval(() => {
                 if (!aliveRef.current || authoritativeStateReadyRef.current) return;
                 void requestSnapshot();
@@ -340,6 +360,7 @@ export default function MisiPulauPage() {
       aliveRef.current = false;
       if (syncRetryTimer) clearInterval(syncRetryTimer);
       channelRef.current = null;
+      sendPendingActionRef.current = null;
       setChannelReady(false);
       if (channel) void supabase.removeChannel(channel);
     };
@@ -354,7 +375,7 @@ export default function MisiPulauPage() {
   const submitAction = async (action: MissionEvent["action"]) => {
     const current = stateRef.current;
     const channel = channelRef.current;
-    if (!current || !channel || !canPlay || !playerId) return;
+    if (!current || !channel || !canPlay || !playerId || pendingActionRef.current) return;
     const event: MissionEvent = {
       matchId,
       seq: current.seq + 1,
@@ -374,14 +395,16 @@ export default function MisiPulauPage() {
         payload: createMissionSnapshotMessage(roomId, hostPlayerId, applied.state),
       });
     } else {
-      const sent = await channel.send({ type: "broadcast", event: "turn_action", payload });
-      if (sent !== "ok") setError("Aksi belum terkirim. Periksa koneksi sebelum mencoba lagi.");
+      pendingActionRef.current = payload;
+      setPendingAction(true);
+      setError("");
+      await sendPendingActionRef.current?.();
     }
   };
 
   const retrySave = () => { savedRef.current = false; void saveResult(); };
   const isWon = gameState?.status === "won";
-  const disabledControls = !canPlay || Boolean(gameState?.challenge) || isWon;
+  const disabledControls = !canPlay || pendingAction || Boolean(gameState?.challenge) || isWon;
 
   return (
     <main className="misi-pulau-page">
@@ -426,7 +449,7 @@ export default function MisiPulauPage() {
                 <div className="misi-pulau-turn">
                   <small>GILIRAN SEKARANG</small>
                   <strong>{currentTurnName}</strong>
-                  <span>{myTurn ? "Sekarang giliranmu!" : offlineTurnAssist ? "Pemain sedang offline. Host dapat membantu giliran ini." : "Bantu tim menyusun langkah."}</span>
+                  <span>{pendingAction ? "Mengirim langkah..." : myTurn ? "Sekarang giliranmu!" : offlineTurnAssist ? "Pemain sedang offline. Host dapat membantu giliran ini." : "Bantu tim menyusun langkah."}</span>
                 </div>
                 <div className="misi-pulau-artifacts">
                   <small>ARTEFAK TERKUMPUL</small>
@@ -474,7 +497,7 @@ export default function MisiPulauPage() {
               </section>
             ) : (
               <div className="misi-pulau-footer">
-                {hostOnline ? "Petualangan tim sedang berlangsung." : "Koneksi sedang dicoba pulihkan otomatis; progres host tetap tersimpan."}
+                {hostOnline ? "Petualangan tim sedang berlangsung." : "Koneksi host dapat pulih otomatis; langkah tertunda akan dikirim ulang."}
                 <span>SETIAP LANGKAH BERGILIR · HASIL TIM DISIMPAN SAAT SELESAI</span>
               </div>
             )}
