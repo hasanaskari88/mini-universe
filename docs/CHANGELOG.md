@@ -655,3 +655,14 @@
 - Mengganti policy Broadcast umum dengan policy sempit: aksi anggota hanya atas auth.uid sendiri; snapshot hanya host; metadata room read-only untuk anggota.
 - Menambahkan hasil tim 50 poin melalui RPC hasil yang sudah ada, satu kali per akun dengan matchId sebagai runId. Standalone quiz launch untuk Misi Pulau ditolak.
 - Mini Universe CI #731 dan Supabase Functions CI #90 SUCCESS. Database Migration CI #44 masih menunggu verifikasi clean reset. Belum ada Production migration/deploy/E2E.
+
+## 24 Desember 2026 — Misi Pulau bisa dijelajahi sendiri
+- Mengubah pure core menjadi mendukung 1–15 pemain.
+- Hub kini memberi pilihan MAIN BERSAMA dan JELAJAH SENDIRI.
+- Mode solo tidak membuat room atau Realtime channel; memakai reducer yang sama dengan mode bersama.
+- Menambahkan satu checkpoint per akun. Hanya posisi, status, artefak terkumpul, gerbang terbuka, dan matchId yang disimpan.
+- Checkpoint ditulis pada milestone atau setiap lima aksi valid; tidak ada polling dan tidak ada write tiap langkah.
+- Menambahkan validasi dan pemulihan checkpoint serta antrean penyimpanan agar checkpoint terbaru tidak hilang ketika save sebelumnya masih berjalan.
+- Menambahkan regression tests untuk solo core, checkpoint, cadence, SQL security, dan AI Circuit.
+- Circuit solo sudah menggunakan dua AI rival lokal; tidak perlu akun dummy atau beban Supabase tambahan.
+- Belum menerapkan migration ke Production atau melakukan deployment.
