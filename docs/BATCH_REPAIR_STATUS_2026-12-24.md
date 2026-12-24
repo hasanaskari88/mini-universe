@@ -116,5 +116,5 @@ E2E tetap dicatat sebagai verifikasi lapangan tertunda. Ia akan ditanyakan kemba
 - Jika ada room aktif, aplikasi mencoba menjalankan leave server-side terlebih dahulu. Jika lobby sedang tidak dapat dihubungi, proses sign-out tetap dilanjutkan agar pemain tidak terkunci pada akun tersebut; membership yang gagal dibersihkan bergantung pada expiry room atau pemulihan admin.
 - Setelah sign-out berhasil, pemain diarahkan ke /login. Jika sign-out gagal, sesi tetap ada dan UI menampilkan pesan agar pemain mencoba kembali.
 - Source commit: 4a95921d24c6b2069f6a3f1dc5ad7ac3e23be5b3.
-- Mini Universe CI run 51471999159 dan Code Archive run 51471999039 baru masuk antrean saat catatan ini dibuat; hasil belum dikonfirmasi.
+- Mini Universe CI run 51471999159 **SUCCESS**: TypeScript check dan production build lulus. Code Archive run 51471999039 **SUCCESS**, artifact 17721975337 (source commit 4a95921d24c6b2069f6a3f1dc5ad7ac3e23be5b3; tersedia sampai 24 Maret 2027).
 - Belum ada deploy Preview/Production, perubahan database, atau deploy Edge Function. Uji manual ganti akun dan room recovery tetap menunggu.
