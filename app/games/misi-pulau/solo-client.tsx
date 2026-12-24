@@ -29,6 +29,13 @@ export default function MisiPulauSoloClient() {
   const [checkpointVersion, setCheckpointVersion] = useState(0);
   const layout = useMemo(() => gameState ? getMissionLayout(gameState.matchId) : null, [gameState?.matchId]);
 
+  const rpc = (supabase as unknown as {
+    rpc: (name: string, args?: Record<string, unknown>) => PromiseLike<{
+      data: unknown;
+      error: { message: string } | null;
+    }>;
+  }).rpc;
+
   const setState = useCallback((next: MissionState) => {
     stateRef.current = next;
     matchIdRef.current = next.matchId;
@@ -42,7 +49,7 @@ export default function MisiPulauSoloClient() {
     setCheckpointError("");
     try {
       const checkpoint = createMissionCheckpoint(state);
-      const { error: rpcError } = await supabase.rpc("save_misi_pulau_checkpoint", { p_checkpoint: checkpoint });
+      const { error: rpcError } = await rpc("save_misi_pulau_checkpoint", { p_checkpoint: checkpoint });
       if (rpcError) throw rpcError;
       if (aliveRef.current) setCheckpointVersion((value) => value + 1);
     } catch {
@@ -59,7 +66,7 @@ export default function MisiPulauSoloClient() {
     resultBusyRef.current = true;
     setResultError("");
     try {
-      const { data, error: rpcError } = await supabase.rpc("record_universe_game_result", {
+      const { data, error: rpcError } = await rpc("record_universe_game_result", {
         p_game_slug: "misi-pulau",
         p_run_id: current.matchId,
         p_points: RESULT_POINTS,
@@ -88,7 +95,7 @@ export default function MisiPulauSoloClient() {
         if (authError || !auth.user) throw new Error("Silakan masuk ke akun pemain untuk menyimpan progres.");
         if (!active) return;
         setPlayerId(auth.user.id);
-        const { data: saved, error: loadError } = await supabase.rpc("get_misi_pulau_checkpoint");
+        const { data: saved, error: loadError } = await rpc("get_misi_pulau_checkpoint");
         if (loadError) throw loadError;
         if (!active) return;
         const savedRecord = saved as { matchId?: string; checkpoint?: unknown } | null;
