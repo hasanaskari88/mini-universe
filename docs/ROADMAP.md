@@ -143,3 +143,13 @@ Dua migration question-cache/assignment terbukti cocok byte-for-byte dengan SQL 
 - Vercel Production deployment dpl_7qq5i4gD6HWXR8QYhNvPBxa6JsXh berstatus READY dan menggunakan alias grisan-universe-heins14-6684.vercel.app.
 - Code Archive run 51480406250 SUCCESS, artifact 17723879395 (371,277 byte), berlaku sampai 24 Maret 2027.
 - Database Migration CI 51480235129 SUCCESS; Mini Universe CI 51480235141 SUCCESS.
+
+
+## Lounge visual dan Hub → Hall of Fame — 24 Desember 2026
+- [x] Perbarui warna Lounge menjadi ceria, ringkas header identitas, dan pindahkan Jelajahi Universe ke dropdown.
+- [x] Kartu game ringkas dengan pagination UI; saat ini katalog statis lokal, bukan data Supabase.
+- [x] Hall of Fame menjadi sorotan kolom kanan pada desktop dan kembali satu kolom pada layar kecil.
+- [ ] Sinkronkan kembali paket/soal dari sumber CBT: Production saat audit memiliki 0 paket aktif dan 0 soal aktif.
+- [ ] Isi assignment universe_game_question_assignments untuk game yang sudah memiliki paket valid.
+- [ ] Implementasikan sesi dan validasi jawaban server-side untuk Hub Game; baru setelah itu tulis satu event poin resmi dan tampilkan riwayatnya di Hall of Fame.
+- [ ] E2E alur Hub Game → sesi server → hasil → ledger → Hall of Fame.
