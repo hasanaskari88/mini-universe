@@ -1,5 +1,7 @@
 # Arah Multiplayer Game Tambahan — 24 Desember 2026
 
+Kontrak fondasi website, game HTML, hasil, sinkronisasi room, dan peta modular kini dipusatkan di [Baseline Platform Game](GAME_PLATFORM_BASELINE_2026-12-24.md). Inventaris seluruh jenis permainan ada di [Inventaris Game Fun First](GAME_INVENTORY_FUN_FIRST_2026-12-24.md).
+
 ## Keputusan produk
 
 Grisan Circuit tetap menjadi satu game sederhana di Grisan Universe, bukan seluruh isi pengalaman bermain. Hub Game harus berkembang menjadi kumpulan pengalaman dengan mekanik berbeda agar anak tidak cepat bosan. Game tambahan berikutnya diprioritaskan sebagai co-op/multiplayer, bukan sekadar menambah runner solo lain.
@@ -39,7 +41,7 @@ Versi awal dibuat kecil: satu peta pendek, giliran sederhana, beberapa tantangan
 ## Arsitektur multiplayer paling ringan
 
 - Reuse room Lounge yang sudah ada (racing_rooms, membership, host, leave) dan private topic racing-room:<roomId> yang sudah dipakai.
-- Jangan menambah tabel, migration, Edge Function, vendor multiplayer, atau service baru untuk prototipe ini.
+- Jangan menambah tabel state/log game, Edge Function per aksi, vendor multiplayer, atau service baru. Satu migration policy Broadcast yang sangat terbatas mungkin diperlukan; itu hanya otorisasi, bukan penyimpanan aksi.
 - Room tetap berstatus waiting; jangan memanggil racing-game?action=start_room, karena itu khusus Grisan Circuit.
 - Host mengirim satu event peluncuran game; seluruh anggota room membuka halaman game yang sama.
 - Gunakan Broadcast hanya untuk event diskret: game_start, turn_action, challenge_result, state_sync, game_finish.
