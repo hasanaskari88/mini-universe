@@ -399,7 +399,7 @@ export default function MisiPulauPage() {
         <div className="misi-pulau-status">
           <span>ROOM {roomId.slice(0, 8).toUpperCase()}</span>
           <span>{players.length} PEMAIN</span>
-          <span className={hostOnline ? "is-online" : "is-paused"}>{hostOnline ? "● HOST ONLINE" : "● MENUNGGU HOST"}</span>
+          <span className={isHost || hostOnline ? "is-online" : "is-paused"}>{isHost || hostOnline ? "● HOST ONLINE" : "● MENUNGGU HOST"}</span>
         </div>
         {loading ? <div className="misi-pulau-panel">Menyiapkan peta petualangan…</div> : null}
         {error ? <div className="misi-pulau-error" role="status">{error}</div> : null}
