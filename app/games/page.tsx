@@ -98,8 +98,13 @@ export default function GamesHubPage() {
                     <strong>Petualangan & tantangan</strong>
                     <p>{game.description || "Mainkan tantangan seru di Grisan Universe."}</p>
                     <Link className="games-hub-play" href={playPath}>
-                      MAIN SEKARANG <span>→</span>
+                      {game.slug === "misi-pulau" ? "MAIN BERSAMA" : "MAIN SEKARANG"} <span>→</span>
                     </Link>
+                    {game.slug === "misi-pulau" ? (
+                      <Link className="games-hub-play" href="/games/misi-pulau?solo=1">
+                        JELAJAH SENDIRI <span>→</span>
+                      </Link>
+                    ) : null}
                   </div>
                 </article>
               );
