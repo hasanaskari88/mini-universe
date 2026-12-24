@@ -59,3 +59,14 @@ Detail temuan dan urutan batch: [Audit Terpadu Admin, Lounge, Hub Game, dan Hasi
 - [x] Mini Universe CI run 51471999159 SUCCESS; Code Archive run 51471999039 SUCCESS, artifact 17721975337 untuk source commit 4a95921.
 - [ ] Uji manual dua akun/perangkat untuk keluar room, ganti akun, dan kondisi lobby offline.
 - [ ] Setelah E2E dan sinkronisasi skema/Edge Function disetujui, baru pertimbangkan gerbang rilis. Tidak ada deploy Production/Preview pada batch ini.
+
+
+## Pembaruan 24 Desember 2026 — room siap diuji
+- [x] Lepas pemasangan token Realtime manual; sinkronisasi token mengikuti Supabase Auth client.
+- [x] Refresh snapshot server setelah Realtime tersambung kembali.
+- [x] Aksi room memiliki batas waktu agar UI tidak terkunci.
+- [x] SIAP opsional; syarat mulai disederhanakan menjadi minimal dua pemain dan host, tanpa menghapus validasi server lain.
+- [x] Clean migration CI dan Supabase Functions CI lulus; TypeScript check lulus.
+- [ ] Tunggu hasil production build Mini Universe CI.
+- [ ] E2E dua akun/perangkat: create/join, ready optional, host start, countdown, five-question race, leave/change account, disconnect/reconnect.
+- [ ] Setelah E2E, baru evaluasi penerapan migration dan Edge Function Production.
