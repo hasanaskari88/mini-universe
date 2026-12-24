@@ -20,10 +20,10 @@ const event = (current, actorId, action, overrides = {}) => ({
   ...overrides,
 });
 
-test("requires a valid match and 2–8 unique players", () => {
+test("requires a valid match and 2–15 unique players", () => {
   assert.throws(() => createMissionState("", players), /matchId/);
-  assert.throws(() => createMissionState("match", ["one"]), /2–8/);
-  assert.throws(() => createMissionState("match", Array.from({ length: 9 }, (_, i) => String(i))), /2–8/);
+  assert.throws(() => createMissionState("match", ["one"]), /2–15/);
+  assert.throws(() => createMissionState("match", Array.from({ length: 16 }, (_, i) => String(i))), /2–8/);
   assert.throws(() => createMissionState("match", ["same", "same"]), /pemain/);
 });
 
