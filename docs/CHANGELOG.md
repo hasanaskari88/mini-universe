@@ -855,3 +855,5 @@
 - Presence host tidak lagi menjadi gate untuk mengaktifkan permainan setelah snapshot otoritatif diterima. Guest mengulang permintaan snapshot sampai mendapat state; aksi tertunda dikirim ulang otomatis hingga snapshot mengonfirmasi sequence.
 - ACK broadcast yang terlambat dianggap gangguan sementara, bukan alasan meminta host menyambungkan ulang manual. Snapshot tetap tersimpan pada tab host.
 - Menambahkan regression tests untuk scene 3D, integrasi room/solo, validasi navigasi, serta retry sinkronisasi. Tidak ada perubahan database/Edge Functions atau penulisan DB setiap langkah.
+
+- Memperbaiki bantuan giliran offline: host tidak lagi mengirim identitas pemain lain sebagai actor. Event memakai identitas host yang terautentikasi plus `turnPlayerId`; protocol memverifikasi delegasi host-only dan core memvalidasi pemilik giliran.
