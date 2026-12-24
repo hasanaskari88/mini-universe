@@ -320,3 +320,9 @@ Start dilakukan melalui satu RPC transaksi: validasi host/minimum 2/semua ready/
 - Migration baru: `20261224100000_add_admin_room_management.sql`. Migration belum diterapkan ke Supabase Production; Edge Function belum dideploy. CI dan pemeriksaan SQL masih perlu dikonfirmasi.
 - E2E wajib: admin vs akun player, force close waiting/starting/racing, race attempt aktif ditutup, membership hilang dari current room, Realtime room refresh, riwayat attempt dan poin tetap ada, serta penutupan berulang bersifat idempotent.
 - Sisa pekerjaan berikutnya: kontrol riwayat aktivitas (filter/sort/pagination dan pilihan data), dengan pemisahan data operasional dari hasil attempt/ledger. Penghapusan riwayat skor/poin tetap tidak boleh menjadi aksi massal tanpa kebijakan retensi dan dampak yang jelas.
+
+
+## 2026-12-24 — Retensi riwayat game
+- Keputusan: kontrol admin untuk riwayat mencakup pencarian, filter, pengurutan, dan pagination; tidak menyediakan hapus massal attempt/ledger.
+- Alasan: attempt dan ledger menjadi sumber evaluasi, riwayat, dan klasemen. Penghapusan operasional harus dibedakan dari catatan hasil serta memerlukan kebijakan retensi, audit, dan dampak FK yang jelas.
+- Force close room menutup sesi aktif dan membership, bukan menghapus catatan hasil/poin.
