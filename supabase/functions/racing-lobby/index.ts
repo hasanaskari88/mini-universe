@@ -176,10 +176,11 @@ Deno.serve(async (req: Request) => {
     const code = typeof body.roomCode === "string" ? body.roomCode.trim().toUpperCase() : "";
     if (!/^[A-HJ-NP-Z2-9]{6}$/.test(code)) return reply({ error: "Masukkan kode room 6 karakter." }, 400);
     const { data: room, error } = await admin.from("racing_rooms")
-      .select("id").eq("room_code", code).eq("status", "waiting")
+      .select("id,game_slug").eq("room_code", code).eq("status", "waiting")
       .gt("expires_at", new Date().toISOString()).maybeSingle();
     if (error) return reply({ error: "Room belum dapat diperiksa. Coba lagi." }, 500);
     if (!room) return reply({ error: "Room tidak ditemukan atau sudah ditutup." }, 404);
+    if (!isSelectableRoomGame(room.game_slug)) return reply({ error: "Game pada room ini belum tersedia." }, 409);
     const { data: joined, error: joinError } = await admin.rpc("join_racing_room", {
       p_room_id: room.id, p_player_id: userId,
     });
