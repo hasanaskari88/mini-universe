@@ -27,7 +27,7 @@ Deno.serve(async (req: Request) => {
   const url = Deno.env.get("SUPABASE_URL");
   const anon = Deno.env.get("SUPABASE_ANON_KEY");
   const service = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
-  const token = (req.headers.get("Authorization") || "").replace(/^Bearer\\s+/i, "").trim();
+  const token = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "").trim();
   if (!url || !anon || !service || !token) return reply({ error: "Sesi atau konfigurasi layanan belum tersedia." }, 401);
 
   const auth = createClient(url, anon, { auth: { persistSession: false, autoRefreshToken: false } });
