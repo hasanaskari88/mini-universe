@@ -568,3 +568,13 @@
 - Meluruskan dokumentasi: Hub aktif membaca registry `universe_games` melalui Edge Function, sedangkan paket konten/map statis dimiliki GitHub; `app/games/catalog.ts` bukan sumber aktif Hub saat ini.
 - Belum membuat Map Pack contoh atau loader karena belum ada konten konkret yang perlu dimuat. Tidak ada perubahan Supabase atau deployment.
 - CI dan Code Archive untuk HEAD akhir menunggu verifikasi workflow.
+
+
+## 24 Desember 2026 — Chat Room dan Broadcast Universe
+- Mempertahankan dropdown Chat Room pada room Lounge untuk komunikasi strategi privat anggota room.
+- Mengaudit Production `realtime.messages`: SELECT anggota room dan Presence tersedia, tetapi INSERT Broadcast client untuk anggota room belum tersedia.
+- Menerapkan migration `20261224041659_authorize_room_broadcast_and_universe_announcements`; verifikasi SQL memastikan policy INSERT room-scoped dan SELECT global authenticated terpasang.
+- Menambahkan kanal global privat `universe:announcements`, listener di root layout untuk seluruh route, ikon/panel pengumuman, dan composer admin di Panel Pengelola.
+- Menambahkan Edge Function `universe-broadcast` yang memvalidasi sesi dan role admin, membatasi pesan 160 karakter/tanpa tautan, dan tidak menulis pesan ke tabel.
+- Menambahkan type-check Edge Function baru ke Supabase Functions CI.
+- Belum deploy Edge Function/frontend dan belum menjalankan E2E dua akun/perangkat.
