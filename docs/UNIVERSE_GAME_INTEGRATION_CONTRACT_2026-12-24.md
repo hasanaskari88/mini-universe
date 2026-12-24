@@ -1,56 +1,60 @@
-# Kontrak Integrasi Dinamis Game Universe — 24 Desember 2026
+# Kontrak Integrasi Game Universe — jalur ringan (24 Desember 2026)
 
-## Tujuan
-Menjadi satu pintu integrasi untuk game tambahan Grisan Universe. Game baru tidak perlu membuat Edge Function, mekanisme skor, atau tabel hasil khusus sendiri. Setiap game didaftarkan ke katalog pusat dan memakai kontrak sesi yang sama.
+## Prinsip utama
+Grisan Universe mengutamakan **Fun First**. Permainan tambahan harus tetap responsif dan tidak menunggu Supabase untuk setiap gerakan, soal, pilihan, animasi, atau perubahan skor.
 
-Grisan Circuit tetap memakai alur balapan dan endpoint `racing-game` yang sudah ada. Kontrak ini khusus game tambahan di Hub Game.
+Jalur standar untuk game santai:
+1. Game berjalan sepenuhnya di browser.
+2. Soal, kunci, feedback, efek, skor, dan progres lokal dikelola oleh game itu sendiri.
+3. Saat game selesai, browser mengirim **satu RPC** untuk mencatat ringkasan hasil ke riwayat poin.
+4. Jika jaringan gagal, game tetap selesai; pemain dapat mencoba menyimpan hasil lagi tanpa mengulang permainan.
 
-## Komponen pusat
-- Tabel `universe_games`: identitas game, judul, deskripsi, path HTML, ikon, urutan, status aktif, nilai poin per jawaban benar, dan bank soal JSON.
-- Tabel `universe_game_sessions`: sesi privat per pemain, snapshot bank soal, season saat sesi dimulai, jawaban akhir, hasil validasi, dan poin.
-- Edge Function `universe-games` (JWT wajib): satu API generik untuk katalog, mulai sesi, pemeriksaan jawaban, dan penyelesaian.
-- RPC `complete_universe_game_session`: validasi final dan pencatatan ledger dalam satu transaksi database.
-- Edge Function `admin-player-management`: aksi admin `game-list` dan `game-save` untuk membaca dan mengelola katalog. Aksi ini hanya tersedia setelah pemeriksaan role admin yang sudah ada.
+Tidak ada sesi database per permainan, request per soal, polling, heartbeat, atau validasi jawaban server pada jalur standar.
 
-## Kontrak API
-Semua aksi dikirim sebagai POST JSON ke Edge Function `universe-games`, dengan sesi login pemain.
+Grisan Circuit tetap memakai alur balapan dan sistem attempt-nya sendiri. Jalur ringan ini hanya untuk game tambahan di Hub Game.
 
-| action | Input | Output / perilaku |
-|---|---|---|
-| `catalog` | `{ action }` | Daftar metadata game aktif; tidak mengirim kunci jawaban. |
-| `start` | `{ action, slug }` | Membuat sesi, mengunci snapshot soal dan season aktif; mengembalikan prompt serta pilihan tanpa kunci. |
-| `check` | `{ action, sessionId, questionIndex, selectedIndex }` | Memeriksa jawaban terhadap snapshot server dan mengembalikan benar/salah, pilihan benar, dan penjelasan. Tidak menulis row setiap kali anak menjawab. |
-| `complete` | `{ action, sessionId, answers: number[] }` | Mengirim satu ringkasan pilihan. Server menghitung ulang seluruh jawaban, menutup sesi, dan memberi poin resmi secara idempoten. |
+## Komponen
+- `universe_games`: registry metadata game aktif, judul, deskripsi, path, ikon, urutan, dan bank soal opsional.
+- `universe-game-result`: RPC `record_universe_game_result` yang dipanggil langsung oleh Supabase client saat game selesai.
+- `player_point_events`: satu ledger event per satu putaran game.
+- `universe_game_sessions` dan `complete_universe_game_session`: jalur lama/opsional untuk game khusus yang benar-benar membutuhkan pemeriksaan server. Jangan gunakan untuk game santai secara default.
 
-Sesi berakhir setelah dua jam. Pemain hanya dapat mengakses sesi miliknya. Klien tidak pernah mengirim jumlah benar atau nilai poin sebagai sumber kebenaran.
+## Kontrak jalur ringan
+Game HTML di-embed melalui `/games/play/[slug]`. Saat game berakhir, game mengirim pesan same-origin:
+`grisan-universe:game-complete` berisi slug, runId UUID, poin, skor visual, jumlah benar, dan total soal.
 
-## Format pendaftaran game
-Setiap row `universe_games` menyimpan:
-- `slug`: ID stabil, huruf kecil dan tanda hubung.
-- `title`, `description`, `launch_path`, `icon`, `sort_order`, `is_active`.
-- `points_per_correct`: poin resmi per jawaban benar.
-- `question_pack`: array 1–20 soal; setiap soal memiliki `prompt`, `options` (2–6 pilihan), `answerIndex`, dan `explanation`.
+Wrapper memverifikasi asal pesan dan kecocokan slug, lalu memanggil RPC satu kali:
+`record_universe_game_result(p_game_slug, p_run_id, p_points, p_score, p_correct_count, p_total_questions)`.
 
-Sesi menyimpan salinan bank soal saat mulai. Perubahan bank soal setelahnya tidak mengubah sesi yang sudah berjalan. Game baru tetap perlu membuat HTML/gameplay-nya sendiri, tetapi integrasi hasil menggunakan API pusat yang sama.
+RPC:
+- Mengambil identitas pemain dari `auth.uid()`, bukan dari payload browser.
+- Memastikan profil pemain/admin dan game aktif.
+- Memakai season aktif saat hasil disimpan.
+- Membatasi angka ekstrem agar ledger tetap wajar, tetapi **tidak memeriksa ulang kunci jawaban atau skor gameplay**.
+- Menggunakan `reference_key` unik berbasis pemain dan runId agar retry tidak menggandakan poin.
+- Menyimpan satu event ke `player_point_events`; tidak membuat row sesi atau jawaban.
 
-## Keamanan dan batas beban
-- Kedua tabel RLS aktif, tanpa policy baca/tulis untuk `anon` atau `authenticated`; akses data dilakukan oleh Edge Function melalui service role.
-- RPC penyelesaian hanya dapat dipanggil role `service_role`.
-- Jawaban akhir divalidasi ulang dari snapshot server. Poin berasal dari `correct_count × points_per_correct`, bukan skor visual, koin, atau angka kiriman browser.
-- Penyelesaian mengunci row sesi dan memakai `reference_key` unik `universe-game:<session-id>`; pengiriman ulang tidak menggandakan poin.
-- Aksi check hanya membaca snapshot; tidak membuat satu row log/answer per pilihan. Satu sesi menghasilkan satu insert session dan satu penyelesaian/ledger.
-- Game tambahan tidak dicampur ke klasemen hasil balapan Grisan Circuit. Poinnya masuk ke mode POIN UNIVERSE melalui ledger season aktif.
+Poin dan ringkasan skor bersifat **trust-based / gamifikasi**, bukan bukti ujian resmi. Pengguna teknis dapat memodifikasi nilai dari browser. Ini diterima karena tujuan jalur ini adalah kesenangan, motivasi, dan riwayat aktivitas ringan. Jangan gunakan jalur ini untuk nilai akademik, ujian resmi, hadiah bernilai uang, atau keputusan yang memerlukan integritas skor.
 
-## Status implementasi
-- [x] Registry database dan dua game awal terdaftar: Dikejar Macan, Charlie Sirkus 3D.
-- [x] Sesi privat dan snapshot soal.
-- [x] API generik `catalog/start/check/complete`.
-- [x] Poin dihitung server-side dan masuk ledger season aktif.
-- [x] Aksi admin `game-list/game-save` untuk pengelolaan katalog.
-- [x] Ringkasan statistik season menghitung sesi game Universe.
-- [ ] Hub Game dan Lounge masih menggunakan katalog frontend statis.
-- [ ] HTML dua game belum memakai bridge API untuk memulai sesi, memeriksa jawaban, dan mengirim hasil.
-- [ ] UI admin untuk tambah/edit/nonaktifkan game belum dibuat.
-- [ ] Uji E2E pemain, pengiriman ulang, pergantian season, dan tampilan Hall of Fame menunggu integrasi frontend.
+## Kapan perlu jalur server-validated?
+Hanya jika kelak ada game yang memang membutuhkan hasil berintegritas tinggi. Jalur sesi dan validasi server yang lama dapat dipakai sebagai opsi terpisah, bukan prasyarat seluruh game. Jangan menambahkan validasi server hanya demi konsistensi arsitektur.
 
-Jadi fondasi backend sudah dinamis, tetapi dua game belum boleh disebut terintegrasi penuh sampai bridge frontend dan E2E selesai.
+## Beban Supabase yang ditargetkan
+- Saat bermain: **0 request Supabase**.
+- Saat selesai: **1 RPC / 1 ledger event**.
+- Katalog Hub: 1 permintaan saat halaman dibuka; bukan saat bermain.
+- Tidak ada request berulang per soal, polling, atau penyimpanan posisi/animasi.
+
+## Status
+- [x] Registry metadata dinamis.
+- [x] RPC ringan satu kali untuk mencatat hasil.
+- [x] Idempotensi retry berdasarkan runId.
+- [x] Wrapper iframe same-origin untuk mengirim hasil.
+- [x] Dikejar Macan dan Charlie Sirkus 3D mengirim ringkasan lokal saat game over/finish.
+- [x] Statistik season menghitung event `universe_game` dari ledger.
+- [ ] Browser E2E terautentikasi: permainan selesai dan poin terlihat di Hall of Fame.
+- [ ] Uji jaringan gagal lalu retry simpan.
+- [ ] Deploy frontend setelah CI lulus.
+
+## Catatan kompatibilitas
+Tabel sesi dan RPC validasi lama tidak dihapus agar tidak melakukan perubahan destruktif pada riwayat/schema yang sudah tersedia. Jalur ringan tidak menulis ke tabel sesi tersebut. Game baru cukup mengikuti event wrapper dan RPC ringan di atas.
