@@ -993,3 +993,9 @@ Halaman admin activity saat ini belum memiliki sort/filter/select/delete history
 - Mini Universe CI 51473683161 SUCCESS (TypeScript + production build); Database Migration CI 51473441190 SUCCESS; Supabase Functions CI 51473501497 SUCCESS.
 - Code Archive 51473683224 SUCCESS, artifact 17722171230 untuk source commit e0ac730.
 - E2E browser masih menunggu; tidak ada migration apply, Edge Function deploy, Preview, atau Production deploy.
+
+
+### Catatan autentikasi Realtime — 24 Desember 2026
+- Source commit 606825a melakukan bootstrap sesi pemain dengan getSession() + pemeriksaan user id + realtime.setAuth() sebelum private channel subscribe. Supabase JS tetap memperbarui token Realtime pada event Auth berikutnya.
+- Log Unauthorized terakhir yang ditemukan bertanggal 23 Desember 2026 23:35 UTC. WebSocket HTTP 101 pada 24 Desember 2026 00:16 UTC hanya membuktikan handshake transport, bukan otorisasi channel.
+- Production migration ledger masih sampai 20261223125137; tidak ada migration/deploy Production. Verifikasi private channel tetap memerlukan E2E browser.
