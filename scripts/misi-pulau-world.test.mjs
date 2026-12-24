@@ -53,7 +53,13 @@ test("camera keeps a 2.2-unit dead zone before following the avatar",()=>{
  const state={x:0,z:0,yaw:0};
  const inside=stepCameraFollow(state,{x:1.8,z:0,yaw:0},1/60);
  assert.equal(inside.x,0);assert.equal(inside.z,0);
- assert.equal(CAMERA_FOLLOW_CONFIG.deadZone,2.2);
+ assert.equal(CAMERA_FOLLOW_CONFIG.deadZone,3.5);
+});
+test("camera waits for a wider 3.5-unit dead zone before following",()=>{
+ const state={x:0,z:0,yaw:0};
+ const before=stepCameraFollow(state,{x:3.4,z:0,yaw:0},1/60);
+ assert.deepEqual(before,state);
+ assert.equal(CAMERA_FOLLOW_CONFIG.deadZone,3.5);
 });
 test("camera follows excess distance smoothly and never exceeds its speed cap",()=>{
  const state={x:0,z:0,yaw:0};

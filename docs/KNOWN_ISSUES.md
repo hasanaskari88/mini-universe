@@ -1,3 +1,16 @@
+# Known Issues — pembaruan 24 Desember 2026
+
+## Batch kamera lebih tenang Misi Pulau — 24 Desember 2026
+- Memperlebar dead zone kamera dari 2,2 menjadi 3,5 unit agar avatar dapat bergerak lebih jauh sebelum kamera mulai mengejar.
+- Memperlambat damping dan batas kecepatan follow (maksimum 4,5 unit/detik), serta memperhalus interpolasi posisi kamera 3D. Kecepatan avatar dan kontrol gerak tidak diubah.
+- Tetap memakai kamera third-person, kontrol orbit manual 45 derajat, dan arah gerak berbasis view kamera aktual.
+- Regression test mencakup dead zone 3,5 unit, batas kecepatan, delta waktu, dan interpolasi kamera. Tidak ada Supabase, migration, Edge Function, dependency, atau perubahan alur soal/finish.
+- Status: implementasi di branch `fix/misi-pulau-camera-comfort`; CI, Code Archive, dan rilis Production menunggu gerbang. Uji visual WebGL desktop/HP tetap pending dan tidak diklaim lulus.
+
+## Belum selesai
+
+- [ ] Verifikasi rasa kamera WebGL pada desktop/HP setelah batch kamera lebih tenang; uji dua akun/perangkat dan alur misi penuh tetap terpisah dari CI.
+
 ## Misi Pulau Free-Roam — status verifikasi 24 Desember 2026
 - [x] Gerak continuous dengan animasi avatar, kamera mengikuti, keyboard, dan touch D-pad press-and-hold.
 - [x] Pulau 60×60 dengan 20 soal unik dan portal akhir.

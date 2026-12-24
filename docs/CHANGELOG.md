@@ -1,3 +1,10 @@
+## Batch kamera lebih tenang Misi Pulau — 24 Desember 2026
+- Memperlebar dead zone kamera dari 2,2 menjadi 3,5 unit agar avatar dapat bergerak lebih jauh sebelum kamera mulai mengejar.
+- Memperlambat damping dan batas kecepatan follow (maksimum 4,5 unit/detik), serta memperhalus interpolasi posisi kamera 3D. Kecepatan avatar dan kontrol gerak tidak diubah.
+- Tetap memakai kamera third-person, kontrol orbit manual 45 derajat, dan arah gerak berbasis view kamera aktual.
+- Regression test mencakup dead zone 3,5 unit, batas kecepatan, delta waktu, dan interpolasi kamera. Tidak ada Supabase, migration, Edge Function, dependency, atau perubahan alur soal/finish.
+- Status: implementasi di branch `fix/misi-pulau-camera-comfort`; CI, Code Archive, dan rilis Production menunggu gerbang. Uji visual WebGL desktop/HP tetap pending dan tidak diklaim lulus.
+
 ## Status rilis Production Misi Pulau — 24 Desember 2026
 - Vercel Production READY: `dpl_B6mbEDpdZwaz92tnzR3JLCvi1gJH`, source commit `c0a0dfbadb92830e0bc83de24a6e79e48c51c9de`.
 - Alias Production sudah dipindahkan dan diverifikasi: https://mini-universe.vercel.app dan https://grisan-universe-heins14-6684.vercel.app.

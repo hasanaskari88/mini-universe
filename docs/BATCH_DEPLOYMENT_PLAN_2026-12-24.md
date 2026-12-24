@@ -1,3 +1,9 @@
+## Batch kamera lebih tenang — 24 Desember 2026
+- Scope kecil: tambah ruang dead zone kamera Misi Pulau menjadi 3,5 unit dan turunkan batas kecepatan follow menjadi 4,5 unit/detik; haluskan damping dan interpolasi kamera.
+- Tidak mengubah gerak avatar, kontrol keyboard/sentuh, orbit manual, checkpoint, bank soal, finish, Supabase, atau dependency.
+- Gerbang: `npm run test:games`, Content Pack tests + validator, TypeScript, Production build, Code Archive dari source yang sama; kemudian satu deployment Production jika seluruh CI sukses.
+- Visual WebGL desktop/HP dan E2E dua akun/perangkat tetap diverifikasi terpisah; jangan mengklaim lulus dari CI.
+
 ## Status rilis Production Misi Pulau — 24 Desember 2026
 - Vercel Production READY: `dpl_B6mbEDpdZwaz92tnzR3JLCvi1gJH`, source commit `c0a0dfbadb92830e0bc83de24a6e79e48c51c9de`.
 - Alias Production sudah dipindahkan dan diverifikasi: https://mini-universe.vercel.app dan https://grisan-universe-heins14-6684.vercel.app.
