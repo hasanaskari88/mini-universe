@@ -1,5 +1,6 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
+import { normalizeMessageText } from "../_shared/message-validation.js";
 
 const cors = {
   "Access-Control-Allow-Origin": "*",
