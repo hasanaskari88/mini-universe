@@ -12,6 +12,12 @@ type Announcement = {
   createdAt: string;
 };
 
+function announcementId() {
+  return typeof crypto !== "undefined" && "randomUUID" in crypto
+    ? crypto.randomUUID()
+    : String(Date.now());
+}
+
 export default function UniverseBroadcast() {
   const supabase = useMemo(() => createClient(), []);
   const [open, setOpen] = useState(false);
@@ -23,20 +29,37 @@ export default function UniverseBroadcast() {
     let alive = true;
     let channel: RealtimeChannel | null = null;
     let connecting = false;
+    let activeUserId: string | null = null;
+    let pendingSession: Session | null = null;
+    let authEventSeen = false;
 
     const disconnect = () => {
+      activeUserId = null;
+      pendingSession = null;
       if (channel) void supabase.removeChannel(channel);
       channel = null;
       setConnected(false);
     };
 
     const connect = async (session: Session | null) => {
-      if (!session) { disconnect(); return; }
-      if (channel || connecting) return;
+      if (!session) {
+        disconnect();
+        return;
+      }
+      const userId = session.user.id;
+      if (channel && activeUserId === userId) return;
+      if (connecting) {
+        pendingSession = session;
+        return;
+      }
+      if (channel && activeUserId !== userId) disconnect();
+
       connecting = true;
+      activeUserId = userId;
       try {
         await supabase.realtime.setAuth(session.access_token);
-        if (!alive || channel) return;
+        if (!alive || activeUserId !== userId || channel) return;
+
         const next = supabase.channel("universe:announcements", {
           config: { private: true, broadcast: { self: false } },
         });
@@ -44,12 +67,14 @@ export default function UniverseBroadcast() {
           if (!alive || !payload || typeof payload.text !== "string") return;
           const text = payload.text.trim().slice(0, 160);
           if (!text) return;
+          const rawCreatedAt = typeof payload.createdAt === "string" ? payload.createdAt : "";
+          const createdAt = Number.isFinite(Date.parse(rawCreatedAt)) ? rawCreatedAt : new Date().toISOString();
           const incoming: Announcement = {
-            id: typeof payload.id === "string" ? payload.id : crypto.randomUUID(),
+            id: typeof payload.id === "string" ? payload.id : announcementId(),
             senderId: typeof payload.senderId === "string" ? payload.senderId : "",
             displayName: typeof payload.displayName === "string" ? payload.displayName.slice(0, 40) : "Universe",
             text,
-            createdAt: typeof payload.createdAt === "string" ? payload.createdAt : new Date().toISOString(),
+            createdAt,
           };
           setLatest(incoming);
           setUnread((value) => value + 1);
@@ -57,22 +82,31 @@ export default function UniverseBroadcast() {
         });
         channel = next;
         next.subscribe((status) => {
-          if (!alive) return;
+          if (!alive || channel !== next) return;
+          // Supabase Realtime owns transient reconnect attempts. Keep the channel
+          // reference so auth events cannot accidentally create duplicate topics.
           setConnected(status === "SUBSCRIBED");
-          if (status === "CHANNEL_ERROR" || status === "TIMED_OUT" || status === "CLOSED") {
-            if (channel === next) channel = null;
-          }
         });
+      } catch {
+        if (alive && activeUserId === userId) setConnected(false);
       } finally {
         connecting = false;
+        const pending = pendingSession;
+        pendingSession = null;
+        if (alive && pending && pending.user.id !== activeUserId) void connect(pending);
       }
     };
 
     const { data: authListener } = supabase.auth.onAuthStateChange((_event, session) => {
+      authEventSeen = true;
       if (session) void connect(session);
       else disconnect();
     });
-    void supabase.auth.getSession().then(({ data }) => connect(data.session));
+    void supabase.auth.getSession().then(({ data }) => {
+      if (!authEventSeen) return connect(data.session);
+    }).catch(() => {
+      if (alive) setConnected(false);
+    });
 
     return () => {
       alive = false;
