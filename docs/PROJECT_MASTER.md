@@ -1537,6 +1537,7 @@ Lounge browser memakai warna ceria, header identitas ringkas, dropdown Jelajahi 
 - CI PR #885 dan Main CI #886 SUCCESS. Main: 95/95 game/protocol/regression tests, 4/4 Content Pack tests, Content Pack validator, TypeScript check, dan Production build lulus.
 - Vercel Production READY: `dpl_9Pi5qoxHcqGBg1HGAiQ1VjCSqacc`; alias utama `https://mini-universe.vercel.app` dan alias `https://grisan-universe-heins14-6684.vercel.app`.
 - Code Archive #1304 SUCCESS: artifact `17760501633`, 566,193 bytes, SHA-256 `13f01f7be5cff4bf720af4efb646d3765b8513bd85b6bc38107ed29eb79bc1c4`, source commit sama dengan Production; retensi sampai 24 Maret 2027.
+- Arsip dokumentasi pascarilis #1321 SUCCESS: run `51573040534`, artifact `17761669224`, 573,174 bytes, SHA-256 `0578cdf491b837845160e9e4a0cad553abb22fbc511ba0a6bebcb370d43483a1`, source docs commit `2c393bb000793ad73cd90b4bc992ebf47f7f2368` (retensi sampai 24 Maret 2027).
 - Supabase tidak berubah: tanpa migration, schema, RPC, Edge Function, Realtime, dependency, atau write tambahan.
 - E2E WebGL desktop/HP, rasa orbit kamera, kontrol sentuh, dan siklus misi penuh masih perlu pemeriksaan nyata; tidak diklaim lulus dari CI.
 
