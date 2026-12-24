@@ -293,3 +293,12 @@ Dua migration question-cache/assignment terbukti cocok byte-for-byte dengan SQL 
 - [ ] Selesaikan CI frontend, CI Edge Functions, dan Code Archive pada HEAD dokumentasi terbaru.
 - [ ] Lakukan E2E dua akun/perangkat untuk isolasi chat room, penerimaan broadcast lintas route, role admin/player, dan reconnect.
 - [ ] Setelah gerbang tersebut, lanjutkan Misi Pulau multiplayer co-op dengan private room channel dan Broadcast diskret; jangan menambah backend atau mengubah alur Grisan Circuit.
+
+## Misi Pulau — implementasi bertahap
+- [x] Core reducer deterministik untuk peta, gerakan, giliran, gerbang matematika, artefak, dan kondisi menang.
+- [x] Tes otomatis untuk validasi event, urutan sequence, giliran, batas/tembok, jawaban salah/benar, immutability, dan keterjangkauan layout.
+- [ ] Adapter Realtime pada private room channel yang sudah ada; host saja yang menerapkan aksi dan mengirim snapshot state.
+- [ ] UI permainan minimum dan tombol peluncuran oleh host dari Lounge; seluruh anggota room menerima matchId yang sama.
+- [ ] Penanganan host disconnect/reconnect dengan pause dan snapshot, tanpa host migration.
+- [ ] Satu RPC hasil per pemain saat tim selesai; idempotency memakai matchId.
+- [ ] CI/build/Code Archive untuk seluruh integrasi sebelum aktivasi katalog. E2E dua akun tetap gerbang terpisah.
