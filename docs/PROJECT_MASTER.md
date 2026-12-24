@@ -6,7 +6,7 @@
 - Grisan Circuit solo menampilkan dua rival AI lokal. Mereka bukan akun dummy dan tidak menambah beban Supabase; race room tetap memakai peserta room sungguhan.
 - RPC Supabase di halaman Misi Pulau kini dipanggil dengan konteks client terikat; regression test ditambahkan setelah audit menemukan potensi kegagalan runtime.
 - Mini Universe CI #765 SUCCESS pada source commit 4419df90eb3ea0c20df6cf71f4266c56dbbf1ccd: 45 game/protocol/regression tests, 4 Content Pack tests, TypeScript, dan production build lulus. Code Archive #1027 cocok dengan source commit tersebut.
-- Migration room multi-game dan checkpoint masih belum diterapkan ke Supabase Production; frontend/Edge Function belum dirilis. E2E dua perangkat tetap pending.
+- Batch backend Production telah diterapkan: keenam migration multi-game/Misi Pulau aktif dan tervalidasi lewat query skema; Edge Functions `racing-lobby v8`, `racing-game v14`, `admin-player-management v17`, `universe-games v2`, dan `universe-broadcast v1` ACTIVE. Frontend Production sedang dibangun pada commit `f93d8c5793c4d4ee80cb16ab14e6e7b1ce38cc9b`; E2E dua perangkat tetap pending.
 
 
 ## Arsitektur data terbagi
@@ -30,19 +30,21 @@
 ## Prinsip pengembangan\n- **Fun First:** sederhana, cepat selesai, stabil, dan konsisten dengan tujuan bermain-belajar anak. Hindari scope creep dan fitur yang tidak menambah pengalaman inti.\n- Utamakan permainan bersama/multiplayer bila bisa dilakukan ringan dan stabil; gameplay tidak boleh bergantung pada request Supabase per soal/gerakan.\n- Game santai berjalan di browser dan hanya mengirim satu ringkasan hasil saat selesai. Skor bersifat gamifikasi/trust-based.\n- Setiap perubahan harus menjaga alur inti, memperbarui arsip/dokumentasi, dan menyebutkan status verifikasi secara jujur.\n\n## Alur produk
 Grisan Universe tetap berfokus pada dunia bermain dan belajar: **Login → Lounge/Room → SIAP opsional → host mulai → countdown → lima soal server/BOOST → finish → hasil, riwayat, dan leaderboard**. Hub Game berisi permainan tambahan dan tidak menggantikan Grisan Circuit.
 
-## Status integrasi game ringan — 24 Desember 2026\n- Game tambahan berjalan di browser; Dikejar Macan dan Charlie Sirkus 3D mengirim satu ringkasan akhir melalui RPC idempoten.\n- Hall of Fame Poin Universe menjumlahkan ledger season aktif, termasuk `universe_game`; mode Hasil Balapan tetap terpisah.\n- Rekap admin kini menggabungkan game santai dan attempt Grisan Circuit dalam total sesi, aktivitas terbaru, dan riwayat permainan. Edge Function `admin-player-management` v16 aktif.\n- Skor game santai adalah gamifikasi trust-based, bukan nilai akademik resmi. Browser E2E dan verifikasi tampilan hasil tetap belum dilakukan.\n\n## Status Production
-- Vercel Production: https://grisan-universe-heins14-6684.vercel.app — deployment `dpl_7qq5i4gD6HWXR8QYhNvPBxa6JsXh`, READY.
-- Vercel Production terbaru: `dpl_H9cRpPWdu64ZHKskGG81q3mheMsp` READY, alias `https://grisan-universe-heins14-6684.vercel.app`, source runtime commit `fb6c262b9aa6febed529aa215a5c5497e3e60d4b`. Runtime UX Lounge dan identitas akun aktif tanpa placeholder sudah dirilis.
-- Supabase Production `zkafqrtlobkelyaprncx`: 30 migration di ledger dan 30/30 file source cocok versinya.
-- Edge Functions Production: racing-lobby v7, racing-game v13, leaderboard v9, admin-player-management v16 ACTIVE. Source terbaru sudah diperbarui; cocok persis untuk setiap function perlu dipastikan saat rilis berikutnya.
-- HTTP/SSR smoke test memberi 200 pada route publik yang diperiksa; /admin/rooms tanpa sesi diarahkan ke halaman login. Ini bukan bukti login valid atau interaksi dashboard.
+## Status integrasi game ringan — 24 Desember 2026\n- Game tambahan berjalan di browser; Dikejar Macan dan Charlie Sirkus 3D mengirim satu ringkasan akhir melalui RPC idempoten.\n- Hall of Fame Poin Universe menjumlahkan ledger season aktif, termasuk `universe_game`; mode Hasil Balapan tetap terpisah.\n- Rekap admin kini menggabungkan game santai dan attempt Grisan Circuit dalam total sesi, aktivitas terbaru, dan riwayat permainan. Edge Function `admin-player-management` v16 aktif.\n- Skor game santai adalah gamifikasi trust-based, bukan nilai akademik resmi. Browser E2E dan verifikasi tampilan hasil tetap belum dilakukan.\n\n## Status Production — batch backend Misi Pulau 24 Desember 2026
+- Website: https://grisan-universe-heins14-6684.vercel.app. Deployment frontend terbaru sedang diproses dari source commit `f93d8c5793c4d4ee80cb16ab14e6e7b1ce38cc9b`; perbarui status deployment setelah build selesai.
+- Supabase Production `zkafqrtlobkelyaprncx`: 41 migration tercatat; keenam migration room game, policy Broadcast, registrasi Misi Pulau, active match, checkpoint solo, dan hardening checkpoint telah diterapkan.
+- Verifikasi SQL pasca-migration: kolom `game_slug` dan `active_match_id` tersedia; tabel `misi_pulau_progress` tersedia; Misi Pulau terdaftar aktif; empat policy Broadcast spesifik yang diharapkan tersedia.
+- Edge Functions ACTIVE: `racing-lobby v8`, `racing-game v14`, `admin-player-management v17`, `universe-games v2`, `universe-broadcast v1`, `leaderboard v10`.
+- Regression audit menemukan bahwa policy Broadcast lama yang luas juga dibutuhkan Grisan Circuit untuk `kart_position`. Migration diperbaiki sebelum diterapkan: policy khusus Circuit hanya menerima posisi akun sendiri dari anggota room Circuit aktif; test regresi dan allowlist katalog ditambahkan.
+- Supabase security advisor menampilkan beberapa temuan INFO/WARN yang sudah ada atau disengaja (tabel service-role-only tanpa policy langsung, RPC SECURITY DEFINER dengan pemeriksaan auth, leaked-password protection belum aktif). Tidak ada temuan yang mengharuskan menghentikan rilis batch ini; tindak lanjut dicatat tanpa mengubah izin secara sembarang.
+- E2E browser dua akun/perangkat, reconnect, dan visual HP/desktop belum diverifikasi. Status ini tetap terbuka dan tidak dianggap lulus.
 
 ## Validasi yang sudah lulus
-- Mini Universe CI: TypeScript check dan production build SUCCESS.
-- Database Migration CI: clean local database migration SUCCESS.
-- Supabase Functions CI: Deno check SUCCESS.
-- Code Archive berjalan otomatis pada setiap push ke `main`; artefak mengikuti commit masing-masing. Periksa [riwayat Code Archive](https://github.com/heins14/grisan-universe/actions/workflows/code-archive.yml) untuk artefak sukses terbaru.
-- Detail bukti rilis: [PRODUCTION_RELEASE_GAP_AUDIT_2026-12-24](PRODUCTION_RELEASE_GAP_AUDIT_2026-12-24.md).
+- Mini Universe CI #799 SUCCESS pada source commit `74244ea7e3746d383bac2b60568c637783c698a3`: 56/56 game/protocol/security/checkpoint tests, 4/4 Content Pack tests, validator, TypeScript, dan production build lulus.
+- Database Migration CI #56 SUCCESS pada database disposable kosong untuk migration checkpoint sebelumnya. Enam migration Production di atas juga berhasil diterapkan berurutan; query pasca-migration mengonfirmasi objek dan policy inti.
+- Deployment Edge Functions berhasil membundel dan mengaktifkan kelima fungsi yang berubah/ditambahkan.
+- Code Archive terakhir yang sudah diverifikasi sebelum batch ini: #1147, artifact `17748171720`, source SHA `45a2680256670641771583df9d9bb4cb85a4fe12`. Arsip source terbaru setelah perbaikan batch ini harus diverifikasi terpisah; jangan menganggap arsip #1147 mencakup commit terbaru.
+- Detail rencana rilis: [Batch Deployment Plan](BATCH_DEPLOYMENT_PLAN_2026-12-24.md).
 
 ## Pekerjaan lanjutan tanpa menunggu E2E
 1. UX Lounge batch 24 Desember sudah dirilis ke Production: identitas akun aktif, portal katalog game, scroll natural, dan dua mode Hall of Fame. Detail: [Audit UX Lounge Universe](LOUNGE_UNIVERSE_UX_AUDIT_2026-12-24.md). E2E dua akun/perangkat dan visual fisik tetap menunggu uji lapangan.
