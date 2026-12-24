@@ -15,6 +15,10 @@ Tanggal pembaruan: 24 Desember 2026.
 
 ## Sudah diperbaiki dan dirilis
 
+- [x] Audit UX Lounge: akun aktif terlihat di browser room dan room aktif; portal game dibangun dari katalog; scroll browser room kembali natural.
+- [x] Hall of Fame membedakan poin resmi ledger dari hasil balapan server dan menjelaskan kondisi seluruh poin masih nol.
+- [ ] Runtime UX Lounge di main menunggu CI dan deployment Production; jangan menganggap perubahan sudah tampil di website sampai deployment READY.
+
 - [x] Production Vercel READY pada deployment `dpl_7qq5i4gD6HWXR8QYhNvPBxa6JsXh`.
 - [x] Empat migration room/gameplay/admin/Presence sudah diterapkan; ledger Production dan file source sinkron 30/30.
 - [x] Edge Functions racing-lobby v7, racing-game v13, leaderboard v9, admin-player-management v10 ACTIVE dan source cocok persis.
