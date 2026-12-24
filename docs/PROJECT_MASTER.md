@@ -966,3 +966,7 @@ Halaman admin activity saat ini belum memiliki sort/filter/select/delete history
 - Riwayat game mendukung pencarian peserta, filter status/jenis, sort, dan pagination 20 baris pada source.
 - Force close room disiapkan server-side melalui migration + Edge Function; belum diterapkan/deploy ke Production.
 - Attempt dan ledger poin tidak dihapus. E2E dua akun/perangkat belum dilakukan; tidak ada klaim lulus.
+
+
+## Koreksi panel admin — 24 Desember 2026
+- Pemuatan awal data /admin/activity telah diperbaiki agar otomatis menjalankan permintaan ringkasan/riwayat saat halaman dibuka. Commit 6ee3331. Validasi CI dan browser masih pending.
