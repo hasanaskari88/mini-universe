@@ -482,3 +482,9 @@
 - Menambahkan wrapper `/games/play/[slug]` dan pesan hasil same-origin untuk dua game HTML awal.
 - Statistik Season menghitung game dari event ledger `universe_game`.
 - Jalur sesi/validasi lama dipertahankan sebagai opsi khusus, bukan kewajiban. Skor jalur ringan adalah gamifikasi trust-based.
+
+
+### Verifikasi integrasi ringan — 24 Desember 2026
+- Mini Universe CI #605, Database Migration CI #31, dan Supabase Functions CI #63 SUCCESS.
+- Code Archive #600 dan #601 SUCCESS.
+- Pengujian browser terautentikasi dan deployment frontend masih menunggu gerbang E2E.
