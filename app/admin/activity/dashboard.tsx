@@ -9,20 +9,30 @@ type Payload={error?:string;stats?:{players:number;classes:number;attempts:numbe
 const dateLabel=(v:string|null)=>v?new Date(v).toLocaleString("id-ID",{dateStyle:"medium",timeStyle:"short"}):"Belum ada";
 export default function AdminActivityDashboard(){
  const [seasons,setSeasons]=useState<Season[]>([]),[seasonName,setSeasonName]=useState(""),[seasonBusy,setSeasonBusy]=useState(false),[seasonError,setSeasonError]=useState(""),[seasonMessage,setSeasonMessage]=useState(""),[seasonConfirm,setSeasonConfirm]=useState(false);
- const [data,setData]=useState<Payload|null>(null),[busy,setBusy]=useState(true),[error,setError]=useState(""),[tab,setTab]=useState("ringkasan");
+ const [data,setData]=useState<Payload|null>(null),[busy,setBusy]=useState(true),[error,setError]=useState(""),[tab,setTab]=useState("ringkasan"),[playerSummaryLoaded,setPlayerSummaryLoaded]=useState(false);
  const [historySearch,setHistorySearch]=useState(""),[historyStatus,setHistoryStatus]=useState("all"),[historyType,setHistoryType]=useState("all"),[historySort,setHistorySort]=useState("newest"),[historyPage,setHistoryPage]=useState(0);
+ const loadPlayerSummary=useCallback(async()=>{
+  setBusy(true);setError("");
+  const {data:result,error:invokeError}=await createClient().functions.invoke<Payload>("admin-player-management",{body:{action:"activity-player-standings"}});
+  if(invokeError||result?.error){setError(result?.error??"Rekap peserta dan klasemen belum dapat dimuat.");setBusy(false);return;}
+  setData(current=>({...current,...result}));setPlayerSummaryLoaded(true);setBusy(false);
+ },[]);
  const refreshAll=useCallback(async(page=historyPage)=>{
   setHistoryPage(page);setBusy(true);setError("");
-  const [summary,history]=await Promise.all([
+  const loadStandings=["peserta","kelas","sekolah"].includes(tab);
+  const [summary,history,standings]=await Promise.all([
    createClient().functions.invoke<Payload>("admin-player-management",{body:{action:"activity-summary"}}),
-   createClient().functions.invoke<Payload>("admin-player-management",{body:{action:"activity-history",historyPage:page,historyStatus,historyType,historySort,historySearch:historySearch.trim()}})
+   createClient().functions.invoke<Payload>("admin-player-management",{body:{action:"activity-history",historyPage:page,historyStatus,historyType,historySort,historySearch:historySearch.trim()}}),
+   loadStandings?createClient().functions.invoke<Payload>("admin-player-management",{body:{action:"activity-player-standings"}}):Promise.resolve(null)
   ]);
   if(summary.error||summary.data?.error){setError(summary.data?.error??"Ringkasan belum dapat dimuat. Periksa koneksi dan sesi pengelola.");}
   if(history.error||history.data?.error){setError(history.data?.error??"Riwayat belum dapat dimuat. Periksa koneksi dan sesi pengelola.");}
-  if(summary.data&&!summary.error&&!summary.data.error)setData(summary.data);
+  if(standings&&(standings.error||standings.data?.error)){setError(standings.data?.error??"Rekap peserta dan klasemen belum dapat dimuat.");}
+  if(summary.data&&!summary.error&&!summary.data.error)setData(current=>({...current,...summary.data}));
   if(history.data&&!history.error&&!history.data.error)setData(current=>({...current,...history.data}));
+  if(standings?.data&&!standings.error&&!standings.data.error){setData(current=>({...current,...standings.data}));setPlayerSummaryLoaded(true);}
   setBusy(false);
- },[historyPage,historyStatus,historyType,historySort,historySearch]);
+ },[historyPage,historyStatus,historyType,historySort,historySearch,tab]);
  const loadHistory=useCallback(async(page=historyPage)=>{
   setBusy(true);setError("");
   const {data:result,error:invokeError}=await createClient().functions.invoke<Payload>("admin-player-management",{body:{action:"activity-history",historyPage:page,historyStatus,historyType,historySort,historySearch:historySearch.trim()}});
@@ -31,6 +41,7 @@ export default function AdminActivityDashboard(){
  },[historyPage,historyStatus,historyType,historySort,historySearch]);
  // eslint-disable-next-line react-hooks/exhaustive-deps
  useEffect(()=>{void refreshAll(0);},[]);
+ useEffect(()=>{if(["peserta","kelas","sekolah"].includes(tab)&&!playerSummaryLoaded)void loadPlayerSummary();},[tab,playerSummaryLoaded,loadPlayerSummary]);
  const loadSeasons=useCallback(async()=>{
   setSeasonBusy(true);setSeasonError("");
   const {data:result,error:invokeError}=await createClient().functions.invoke<{error?:string;seasons?:Season[]}>("admin-player-management",{body:{action:"season-list"}});
