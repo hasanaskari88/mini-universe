@@ -1,3 +1,12 @@
+## Status rilis terbaru — penyegaran tampilan Lounge, Admin, dan Profil — 25 Desember 2026
+- PR #24 merged; runtime commit `a725fa0dfa0a2f6b3422fd82e1488ed24b87b61c`.
+- PR CI #917 (run `51678516611`) dan Main CI #918 (run `51678618107`) SUCCESS; seluruh test suite termasuk UI layout, validator, TypeScript, dan Production build lulus.
+- Lounge lebih lebar; portal/Hall of Fame berdampingan di desktop. Panel Pengelola/Rekap memakai workspace lebar. Profil memakai layout dua kolom editor 3D dan riwayat pada desktop, responsif di HP.
+- Vercel Production READY: `dpl_8vdnXtZQDajpr452UsvN7hTLcTQy`; source SHA cocok dengan runtime main; alias `mini-universe.vercel.app` aktif, `aliasError: null`. Smoke check login HTTP 200 dan root menampilkan Lounge.
+- Code Archive #1382 artifact `17806495870`, 596,988 bytes, SHA-256 `051125eba310947edc828174ab460e9edcc128f6c9aeffa50abab6a5ec5124d2`, source runtime commit `a725fa0dfa0a2f6b3422fd82e1488ed24b87b61c`.
+- Tidak ada perubahan database, Supabase, Auth, schema, migration, RPC, RLS, dependency, poin, atau gameplay. Misi Pulau tetap beku.
+- Uji visual browser desktop/HP dan E2E dengan akun admin/pemain terautentikasi belum dilakukan; HTTP smoke check/CI bukan klaim E2E.
+
 ## Status rilis terbaru — dashboard aktivitas admin — 24 Desember 2026
 - PR #23 merged; runtime commit `a0e49691fbe42db7534190e18261eed07b2a2803`.
 - PR CI #914, Main CI #915, Supabase Functions CI #131, dan Main Supabase Functions CI #132 SUCCESS.
