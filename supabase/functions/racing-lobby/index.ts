@@ -223,6 +223,21 @@ Deno.serve(async (req: Request) => {
   if (["get", "ready", "leave"].includes(String(action))) {
     const roomId = typeof body.roomId === "string" ? body.roomId : "";
     if (!/^[0-9a-f-]{36}$/i.test(roomId)) return reply({ error: "Room tidak valid." }, 400);
+
+    // Exit is deliberately independent from the room snapshot. A stale UI,
+    // missing membership row, or already-deleted room must not trap the player.
+    if (action === "leave") {
+      const { data: leaveResult, error: leaveError } = await admin.rpc("leave_racing_room", {
+        p_room_id: roomId, p_player_id: userId,
+      });
+      if (leaveError) return reply({ error: "Belum dapat keluar dari room. Coba lagi." }, 500);
+      const result = String(leaveResult);
+      if (!["left", "room_deleted", "not_member", "not_found"].includes(result)) {
+        return reply({ error: "Status keluar room belum dapat dipastikan. Coba segarkan." }, 409);
+      }
+      return reply({ left: true, alreadyLeft: result === "not_member" || result === "not_found" });
+    }
+
     const room = await getRoom(admin, roomId);
     if (action === "get" && room?.status === "waiting" && Date.parse(room.expiresAt) <= Date.now()) { await cleanupExpiredRooms(admin); return reply({ room: null }); }
     if (!room && action === "get") return reply({ room: null });
@@ -242,15 +257,6 @@ Deno.serve(async (req: Request) => {
       if (!data) return reply({ error: "Keanggotaan room sudah berubah. Muat ulang room." }, 409);
       return reply({ room: await getRoom(admin, roomId) });
     }
-
-    const { data: leaveResult, error: leaveError } = await admin.rpc("leave_racing_room", {
-      p_room_id: roomId, p_player_id: userId,
-    });
-    if (leaveError) return reply({ error: "Belum dapat keluar dari room." }, 500);
-    if (!["left", "room_deleted"].includes(String(leaveResult))) {
-      return reply({ error: "Keanggotaan room sudah berubah. Muat ulang daftar room." }, 409);
-    }
-    return reply({ left: true });
   }
 
   return reply({ error: "Aksi lobby tidak dikenal." }, 400);
