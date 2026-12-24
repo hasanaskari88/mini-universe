@@ -18,7 +18,7 @@ Grisan Universe tetap berfokus pada dunia bermain dan belajar: **Login → Loung
 - Detail bukti rilis: [PRODUCTION_RELEASE_GAP_AUDIT_2026-12-24](PRODUCTION_RELEASE_GAP_AUDIT_2026-12-24.md).
 
 ## Pekerjaan lanjutan tanpa menunggu E2E
-1. Audit dan rapikan alur admin, Lounge, leaderboard, dan pemulihan room berdasarkan source; jangan membuka ulang temuan yang sudah lulus tanpa bukti regresi.
+1. UX Lounge batch 24 Desember: identitas akun aktif, portal katalog game, scroll natural, dan dua mode Hall of Fame. Detail: [Audit UX Lounge Universe](LOUNGE_UNIVERSE_UX_AUDIT_2026-12-24.md). Setelah CI lulus, deploy Production; E2E tetap menunggu uji lapangan.
 2. Pertahankan generator soal server Grisan Circuit sebagai fallback. Assignment paket CBT belum aktif karena endpoint resmi `GET /api/integrations/grisan/questions` belum ditemukan pada branch main repo rekanan.
 3. Pertahankan Dikejar Macan dan Charlie Sirkus 3D sebagai game standalone. Audit reuse membuktikan kontrak `racing_attempts` dan RPC completion saat ini khusus Grisan Circuit; mode mini-game perlu identitas dan validasi server tersendiri. Detail: [Audit Reuse Sesi Server Game HTML](HTML_GAME_SERVER_SESSION_REUSE_AUDIT_2026-12-24.md). Jangan memasukkan skor browser ke ledger.
 4. Lanjutkan audit statis, perbaikan yang terbukti, CI, dokumentasi, dan Code Archive. E2E dua akun/perangkat, reconnect, visual HP/desktop, dan beban 20–100 pemain tetap menunggu hasil uji lapangan, tetapi bukan alasan menghentikan pekerjaan lain.
