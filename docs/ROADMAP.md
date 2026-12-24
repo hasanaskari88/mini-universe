@@ -277,3 +277,12 @@ Dua migration question-cache/assignment terbukti cocok byte-for-byte dengan SQL 
 - [x] Jalankan validasi paket pada Mini Universe CI.
 - [ ] Buat paket Map Pack pertama saat runtime Misi Pulau mulai dikerjakan; tidak membuat fixture konten palsu di production.
 - [ ] Tambahkan loader hanya setelah format paket pertama dan kebutuhan runtime sudah nyata.
+
+
+## Chat dan Broadcast — 24 Desember 2026
+- [x] Audit policy Production `realtime.messages`: SELECT room membership dan Presence tersedia, INSERT Broadcast anggota room sebelumnya belum tersedia.
+- [x] Tambahkan policy INSERT Broadcast terbatas ke anggota room dan policy SELECT untuk topic pengumuman global.
+- [x] Tambahkan listener pengumuman pada root layout agar pesan muncul lintas route dan lintas room.
+- [x] Tambahkan composer broadcast admin melalui Edge Function terproteksi role.
+- [ ] Deploy Edge Function dan frontend setelah pemeriksaan CI serta gerbang deployment.
+- [ ] E2E dua akun/perangkat: chat room privat, pengumuman lintas route, dan isolasi room.
