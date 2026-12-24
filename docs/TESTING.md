@@ -355,3 +355,14 @@ Catatan: validasi source/CI bukan bukti E2E. Tidak ada deployment Production/Pre
 - [ ] Browser E2E Hub dengan akun player belum dilakukan.
 - [ ] Bridge HTML → sesi server → validasi jawaban → penyelesaian → ledger → Hall of Fame belum dilakukan.
 - Tidak ada deployment Vercel Production/Preview pada batch ini. Keberhasilan CI tidak dianggap sebagai E2E.
+
+
+## Fun First lightweight result bridge — 24 Desember 2026
+- [x] RPC `record_universe_game_result` diuji sebagai role `authenticated` dengan claim pemain valid dalam transaksi rollback.
+- [x] Uji retry memakai runId yang sama menghasilkan satu row ledger (count = 1); transaksi dibatalkan agar data uji tidak menetap.
+- [x] RPC mengambil player ID dari `auth.uid()`, bukan dari payload; skor dibatasi maksimum 5.000 poin per run.
+- [x] Tidak ada request server per soal; dua game mengirim satu pesan hasil saat game over/finish.
+- [x] Edge Function `admin-player-management` v15 aktif; statistik Season menghitung ledger `universe_game`.
+- [ ] Mini Universe CI / Functions CI / Migration CI / Archive untuk commit akhir — MENUNGGU.
+- [ ] E2E browser login, game selesai, poin tampil, dan retry simpan — MENUNGGU.
+- Skor game tambahan adalah gamifikasi trust-based; bukan nilai akademik resmi. Tidak ada deploy frontend pada tahap ini.
