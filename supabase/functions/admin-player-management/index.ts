@@ -2,7 +2,7 @@ import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { mapGameHistory, mapRaceHistory, pageActivityHistory, sortActivityHistory } from "./activity-history.mjs";
 import { buildActivityPlayerSummary, countActivePlayers7d } from "./activity-dashboard.mjs";
-import { buildSeasonStats, normalizePlayerListPage, sumPlayerPoints } from "./admin-player-list.mjs";
+import { buildSeasonStats, normalizePlayerListPage, resetPlayerUsernames, sumPlayerPoints } from "./admin-player-list.mjs";
 const cors={"Access-Control-Allow-Origin":"*","Access-Control-Allow-Headers":"authorization, x-client-info, apikey, content-type","Access-Control-Allow-Methods":"POST, OPTIONS"};
 const reply=(body:Record<string,unknown>,status=200)=>new Response(JSON.stringify(body),{status,headers:{...cors,"Content-Type":"application/json"}});
 const makePassword=()=>String(crypto.getRandomValues(new Uint32Array(1))[0]%100000000).padStart(8,"0");
@@ -500,11 +500,14 @@ Deno.serve(async(req:Request)=>{
   if(normalized&&normalized.some((row)=>row.pin&&!/^\d{6,8}$/.test(row.pin)))return reply({error:"PIN khusus harus 6–8 angka."},400);
   const customPins=new Set((normalized??[]).map((row)=>row.pin).filter(Boolean));
   if(normalized&&customPins.size!==normalized.filter((row)=>row.pin).length)return reply({error:"Setiap pemain harus memiliki PIN khusus yang berbeda."},400);
-  const {data:allPlayers,error:listError}=await readAllPages((from,to)=>admin.from("game_profiles").select("id,username,display_name,class_id").eq("role","player").order("username").order("id").range(from,to));
+  const requestedUsernames=resetPlayerUsernames(normalized);
+  const playerQuery=admin.from("game_profiles").select("id,username,display_name,class_id").eq("role","player").order("username").order("id");
+  const {data:allPlayers,error:listError}=requestedUsernames
+   ?await playerQuery.in("username",requestedUsernames)
+   :await readAllPages((from,to)=>playerQuery.range(from,to));
   if(listError)return reply({error:"Daftar pemain belum dapat dimuat."},500);
-  const selected=normalized?new Set(normalized.map((row)=>row.username)):null;
-  const players=(allPlayers??[]).filter((player)=>!selected||selected.has(player.username));
-  if(normalized&&players.length!==normalized.length)return reply({error:"Ada kode pemain yang tidak ditemukan."},400);
+  const players=allPlayers??[];
+  if(requestedUsernames&&players.length!==requestedUsernames.length)return reply({error:"Ada kode pemain yang tidak ditemukan."},400);
   if(!players.length)return reply({error:"Belum ada pemain untuk direset."},404);
   const classIds=[...new Set(players.map((player)=>player.class_id).filter((id):id is string=>typeof id==="string"))];
   const {data:classes,error:classListError}=classIds.length
@@ -515,7 +518,7 @@ Deno.serve(async(req:Request)=>{
   const usedPins=new Set(customPins);
   const credentials:{username:string;displayName:string;password:string;className:string}[]=[],failed:{username:string;reason:string}[]=[];
   for(const player of players){
-   const row=normalized?.find((item)=>item.username===player.username);
+   const row=normalizedByUsername.get(player.username);
    const password=row?.pin||makeUniquePassword(usedPins);
    const {error}=await admin.auth.admin.updateUserById(player.id,{password});
    if(error){failed.push({username:player.username,reason:"PIN gagal diperbarui; coba ulangi peserta ini."});continue}
