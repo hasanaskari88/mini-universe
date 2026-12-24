@@ -17,22 +17,13 @@ export default function AdminActivityDashboard(){
   if(invokeError||result?.error){setError(result?.error??"Rekap peserta dan klasemen belum dapat dimuat.");setBusy(false);return;}
   setData(current=>({...current,...result}));setPlayerSummaryLoaded(true);setBusy(false);
  },[]);
- const refreshAll=useCallback(async(page=historyPage)=>{
-  setHistoryPage(page);setBusy(true);setError("");
-  const loadStandings=["peserta","kelas","sekolah"].includes(tab);
-  const [summary,history,standings]=await Promise.all([
-   createClient().functions.invoke<Payload>("admin-player-management",{body:{action:"activity-summary"}}),
-   createClient().functions.invoke<Payload>("admin-player-management",{body:{action:"activity-history",historyPage:page,historyStatus,historyType,historySort,historySearch:historySearch.trim()}}),
-   loadStandings?createClient().functions.invoke<Payload>("admin-player-management",{body:{action:"activity-player-standings"}}):Promise.resolve(null)
-  ]);
-  if(summary.error||summary.data?.error){setError(summary.data?.error??"Ringkasan belum dapat dimuat. Periksa koneksi dan sesi pengelola.");}
-  if(history.error||history.data?.error){setError(history.data?.error??"Riwayat belum dapat dimuat. Periksa koneksi dan sesi pengelola.");}
-  if(standings&&(standings.error||standings.data?.error)){setError(standings.data?.error??"Rekap peserta dan klasemen belum dapat dimuat.");}
-  if(summary.data&&!summary.error&&!summary.data.error)setData(current=>({...current,...summary.data}));
-  if(history.data&&!history.error&&!history.data.error)setData(current=>({...current,...history.data}));
-  if(standings?.data&&!standings.error&&!standings.data.error){setData(current=>({...current,...standings.data}));setPlayerSummaryLoaded(true);}
+ const refreshAll=useCallback(async()=>{
+  setBusy(true);setError("");
+  const {data:result,error:invokeError}=await createClient().functions.invoke<Payload>("admin-player-management",{body:{action:"activity-summary"}});
+  if(invokeError||result?.error){setError(result?.error??"Ringkasan belum dapat dimuat. Periksa koneksi dan sesi pengelola.");setBusy(false);return;}
+  if(result)setData(current=>({...current,...result}));
   setBusy(false);
- },[historyPage,historyStatus,historyType,historySort,historySearch,tab]);
+ },[]);
  const loadHistory=useCallback(async(page=historyPage)=>{
   setBusy(true);setError("");
   const {data:result,error:invokeError}=await createClient().functions.invoke<Payload>("admin-player-management",{body:{action:"activity-history",historyPage:page,historyStatus,historyType,historySort,historySearch:historySearch.trim()}});
@@ -40,7 +31,7 @@ export default function AdminActivityDashboard(){
   setData(current=>({...current,...result}));setBusy(false);
  },[historyPage,historyStatus,historyType,historySort,historySearch]);
  // eslint-disable-next-line react-hooks/exhaustive-deps
- useEffect(()=>{void refreshAll(0);},[]);
+ useEffect(()=>{void refreshAll();},[]);
  useEffect(()=>{if(["peserta","kelas","sekolah"].includes(tab)&&!playerSummaryLoaded)void loadPlayerSummary();},[tab,playerSummaryLoaded,loadPlayerSummary]);
  const loadSeasons=useCallback(async()=>{
   setSeasonBusy(true);setSeasonError("");
@@ -58,7 +49,7 @@ export default function AdminActivityDashboard(){
  };
  const stats=data?.stats;
  return <section className="admin-activity">
-  <div className="admin-activity-toolbar"><span>{busy?"Memuat data server...":"Data langsung dari database Grisan"}</span><button type="button" className="player-refresh" onClick={()=>void refreshAll()} disabled={busy}>{busy?"Memuat...":"↻ Segarkan"}</button></div>
+  <div className="admin-activity-toolbar"><span>{busy?"Memuat data server...":"Data langsung dari database Grisan"}</span><button type="button" className="player-refresh" onClick={()=>void (tab==="season"?loadSeasons():["peserta","kelas","sekolah"].includes(tab)?loadPlayerSummary():tab==="riwayat"?loadHistory(0):refreshAll())} disabled={busy}>{busy?"Memuat...":"↻ Segarkan"}</button></div>
   {error?<p className="auth-error" role="alert">{error}</p>:null}
   <nav className="admin-activity-tabs">{[{id:"ringkasan",label:"Ringkasan"},{id:"peserta",label:"Peserta"},{id:"kelas",label:"Klasemen kelas"},{id:"sekolah",label:"Klasemen sekolah"},{id:"riwayat",label:"Riwayat game"},{id:"season",label:"🏆 Season"}].map(x=><button type="button" key={x.id} className={tab===x.id?"active":""} onClick={()=>setTab(x.id)}>{x.label}</button>)}</nav>
   {busy&&!data?<p className="player-empty">Mengambil rekap dari database...</p>:null}
