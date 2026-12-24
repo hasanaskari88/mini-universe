@@ -1,3 +1,10 @@
+## Perbaikan navigasi tab Hall of Fame — 24 Desember 2026
+- PR #15 merged ke `main`; merge commit `d37aa6c6a9e63014c1f43885c3cad3fef2edd650`.
+- Menghapus dua karakter literal `\\n` yang tersisip di antara tombol mode Poin Universe, Hasil Balapan, dan Misi Pulau; struktur JSX kini memakai pemisah baris normal.
+- Tidak mengubah logika klasemen, query, sumber data, room, gameplay, Supabase, atau dependency.
+- PR CI run `51581409723` SUCCESS: Content Pack tests, game/protocol/regression tests, validator, TypeScript, dan Production build.
+- Deployment Production dan arsip kode mengikuti verifikasi main setelah merge; E2E browser tetap terpisah.
+
 - PR #14 merged ke `main`; runtime source commit `ab584c5b48db8ce9aa857c97e57c63544db355c2`.
 - Kamera 3D kini memakai interpolasi posisi `2.8` (sebelumnya `3.8`), dengan dead zone 3,5 unit dan batas follow 4,5 unit/detik.
 - Main CI #892 (run `51574093775`) SUCCESS: 98/98 game/protocol/regression tests, 4/4 Content Pack tests, validator, TypeScript, dan Production build.
