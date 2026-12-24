@@ -138,3 +138,11 @@ E2E tetap dicatat sebagai verifikasi lapangan tertunda. Ia akan ditanyakan kemba
 - Database Migration CI run 51473441190 **SUCCESS**: seluruh migration lulus diterapkan pada database lokal disposable yang kosong.
 - Supabase Functions CI run 51473501497 **SUCCESS**: pemeriksaan Edge Function lulus.
 - Code Archive run 51473683224 **SUCCESS**, artifact 17722171230 untuk source commit e0ac730 (berlaku sampai 24 Maret 2027). Sinkronisasi arsip terakhir setelah pembaruan dokumen ini akan dijalankan melalui commit source komentar dokumentasi.
+
+
+## Koreksi audit autentikasi Realtime — 24 Desember 2026
+- Pemeriksaan source Supabase JS 2.120.1 menunjukkan SupabaseClient menyediakan accessToken callback dan juga memperbarui Realtime melalui onAuthStateChange/_handleTokenChanged. Memanggil realtime.setAuth(session.access_token) sebelum subscribe merupakan bootstrap yang kompatibel dengan pembaruan token otomatis; tidak tepat menyebut pemanggilan itu otomatis mematikan pembaruan token.
+- Log Realtime Production menunjukkan penolakan Unauthorized terakhir yang ditemukan terjadi pada 23 Desember 2026 pukul 23:35 UTC. Log WebSocket terbaru pada 24 Desember 2026 pukul 00:16 UTC mendapat HTTP 101, tetapi HTTP 101 hanya membuktikan handshake WebSocket, bukan keberhasilan otorisasi private topic.
+- Source commit 606825a sekarang mengambil sesi, memastikan user id sesuai pemain yang sedang aktif, memasang token dengan realtime.setAuth, lalu membuat dan subscribe channel. SDK tetap menangani pembaruan token berikutnya. Jika sesi tidak ada/tidak cocok, channel tidak dibuat.
+- Production migration ledger masih berhenti pada 20261223125137; migration admin-room dan readiness-optional belum diterapkan. Tidak ada perubahan Production pada audit ini.
+- Mini Universe CI dan Code Archive untuk commit 606825a sedang berjalan saat catatan ini ditulis. Uji browser dua akun/perangkat tetap menjadi bukti yang diperlukan untuk menyatakan private channel stabil.
