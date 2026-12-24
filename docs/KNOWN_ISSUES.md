@@ -452,3 +452,10 @@ Tanggal pembaruan: 24 Desember 2026. Backend Production sudah tersinkron dengan 
 - The previous test run #881 exposed two outdated assertions; updated assertions now check the real camera-view vector and floating-point zero tolerance. CI #882 and #883 pass.
 - Runtime fix addresses checkpoint trigger not resetting after panel deactivation; tests cover correct/incorrect answers and completed checkpoints.
 - Real WebGL camera feel, mobile controls, and a complete 20-station playthrough still require actual browser/device verification.
+
+## Misi Pulau — kamera manual dan arah lateral (batch menunggu verifikasi)
+- Input lateral dibalik berdasarkan laporan uji pengguna; pastikan lagi arah kiri/kanan pada desktop dan sentuh setelah deploy.
+- Tombol kamera kiri/kanan 45° dan reset sudah ditambahkan pada branch batch; transisi kamera dikontrol batas kecepatan agar tidak berputar mendadak.
+- CI dan uji source belum boleh disamakan dengan uji visual WebGL. Desktop, HP, dan E2E dua akun/perangkat tetap harus diperiksa nyata.
+- Checkpoint sebelumnya dilaporkan kembali normal; regresi checkpoint tetap termasuk suite test.
+
