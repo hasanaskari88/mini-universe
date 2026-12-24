@@ -1175,3 +1175,13 @@ html:has(.buto-playing),body:has(.buto-playing){height:100%;overflow:hidden}
 .admin-broadcast-card form button:disabled { opacity:.55; cursor:not-allowed; }
 .admin-broadcast-status { margin:10px 0 0!important; }
 @media (max-width:600px) { .universe-broadcast-widget { right:12px; bottom:12px; }.universe-broadcast-trigger { width:49px; height:49px; } }
+
+
+/* Game-aware room browser */
+.room-game-picker { display:grid; gap:7px; min-width:min(250px,100%); color:#77839f; font-size:.67rem; font-weight:1000; letter-spacing:.08em; }
+.room-game-picker select { min-height:48px; padding:0 15px; border:1.5px solid #dfe7f7; border-radius:14px; color:#34466c; background:#fff; font:inherit; font-size:.88rem; font-weight:900; outline:none; }
+.room-game-picker select:focus { border-color:#7c9ff1; box-shadow:0 0 0 4px #7c9ff122; }
+.room-card-code { margin-top:-9px; color:#8994aa; font-size:.68rem; font-weight:900; letter-spacing:.09em; }
+.room-list-card h2 { min-height:2.6em; }
+.room-card-footer span b { color:#425783; }
+@media(max-width:760px) { .room-game-picker { width:100%; } .room-game-picker select { width:100%; } }
