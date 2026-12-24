@@ -746,3 +746,10 @@
 - Ditambahkan regression test yang memeriksa guard per-run dan mencegah state respons lama diterapkan pada run baru.
 - CI untuk perubahan kode awal berjalan pada commit 551ed318ee4588b0867d7988cc4d1e9142fa601d; hasil final setelah test tambahan harus diverifikasi pada CI commit terbaru sebelum batch dinyatakan lulus.
 - Tidak ada perubahan SQL, RPC, skema, atau alur permainan. Tidak ada deploy Production. Uji browser dua perangkat tetap menunggu.
+
+### Verifikasi final batch hasil per-run — 24 Desember 2026
+- Mini Universe CI #792 (run 51531059125) SUCCESS pada commit 1a6cdb372c8d43de204b42de0b93e10b5a1a104e: 52/52 game/protocol/security/checkpoint regression tests lulus, 4/4 Content Pack tests lulus, validator Content Pack, TypeScript, dan production build lulus.
+- Regression test baru untuk penyimpanan hasil per-run ikut dijalankan dalam CI; 0 gagal.
+- Code Archive #1125 (run 51531059164) SUCCESS, artifact 17745399044, ukuran 502.366 byte, SHA-256 ed809969d663f460f16548dd10d4c3a4a460704b7649519700bd2f44c71de268; source SHA sama dengan commit main 1a6cdb372c8d43de204b42de0b93e10b5a1a104e.
+- Perubahan sesudahnya hanya pembaruan dokumentasi batch; arsip final dibuat kembali dari commit dokumentasi berikutnya.
+- Tidak ada perubahan SQL, tidak ada Production migration/deploy, dan E2E private Realtime dua perangkat tetap tertunda.
