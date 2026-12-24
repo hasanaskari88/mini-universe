@@ -204,3 +204,12 @@ Dua migration question-cache/assignment terbukti cocok byte-for-byte dengan SQL 
 - [ ] Uji retry/idempotensi, sesi kedaluwarsa, dan kepemilikan sesi per pemain.
 - [ ] UI admin sederhana untuk tambah/edit/nonaktifkan game dan bank soal melalui `game-list/game-save`.
 - [ ] Verifikasi E2E game → ledger → Hall of Fame pada akun penguji. Grisan Circuit tetap terpisah dan tidak diubah.
+
+
+### Hasil validasi katalog dinamis — 24 Desember 2026
+- [x] Mini Universe CI run `51495317886` SUCCESS (TypeScript + production build).
+- [x] Database Migration CI run `51495176534` SUCCESS (clean local database, semua migration).
+- [x] Code Archive run `51495317764` SUCCESS, artifact `17730658372`, source commit `4c01d286591c389168d8edc67292da7391f29404`.
+- [ ] Bridge sesi/validasi/penyelesaian untuk game HTML.
+- [ ] UI admin pengelolaan katalog dan bank soal.
+- [ ] E2E autentikasi dan verifikasi poin → Hall of Fame.
