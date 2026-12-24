@@ -3,6 +3,10 @@
 Tanggal: 24 Desember 2026  
 Status: inventaris produk dan arah teknis; bukan klaim bahwa seluruh game sudah dibuat.
 
+## Baseline platform
+
+Kontrak fondasi website, katalog, runtime HTML, multiplayer hemat, dan peta modular ada di [Baseline Platform Game](GAME_PLATFORM_BASELINE_2026-12-24.md). Dokumen ini tetap menjadi bank ide dan urutan prioritas game; bukan daftar komitmen untuk membuat semuanya.
+
 ## Arah utama
 
 Grisan Universe adalah kumpulan pengalaman bermain dan belajar untuk anak SD. Grisan Circuit tetap menjadi satu game balapan edukatif, bukan satu-satunya aktivitas. Setiap game harus punya mekanik inti yang berbeda agar pengalaman terasa bervariasi.
