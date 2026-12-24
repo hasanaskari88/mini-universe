@@ -38,3 +38,10 @@ Detail temuan dan urutan batch: [Audit Terpadu Admin, Lounge, Hub Game, dan Hasi
 - Migration baru: `20261224100000_add_admin_room_management.sql`. Migration belum diterapkan ke Supabase Production; Edge Function belum dideploy. CI dan pemeriksaan SQL masih perlu dikonfirmasi.
 - E2E wajib: admin vs akun player, force close waiting/starting/racing, race attempt aktif ditutup, membership hilang dari current room, Realtime room refresh, riwayat attempt dan poin tetap ada, serta penutupan berulang bersifat idempotent.
 - Sisa pekerjaan berikutnya: kontrol riwayat aktivitas (filter/sort/pagination dan pilihan data), dengan pemisahan data operasional dari hasil attempt/ledger. Penghapusan riwayat skor/poin tetap tidak boleh menjadi aksi massal tanpa kebijakan retensi dan dampak yang jelas.
+
+
+## Pembaruan 24 Desember 2026 — Admin activity
+- [x] Riwayat game admin: pencarian peserta, filter status/jenis, sort waktu/skor, pagination 20 baris.
+- [ ] Validasi CI dan Code Archive untuk batch ini.
+- [ ] E2E admin/player untuk room console dan kontrol riwayat.
+- [ ] Tetapkan kebijakan retensi sebelum merancang penghapusan data historis. Jangan menghapus attempt/ledger sebagai pembersihan operasional.
