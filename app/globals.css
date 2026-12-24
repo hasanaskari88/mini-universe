@@ -1297,3 +1297,113 @@ html:has(.buto-playing),body:has(.buto-playing){height:100%;overflow:hidden}
 @media (prefers-reduced-motion: reduce) {
   .online-lounge::before { animation: none; }
 }
+
+
+/* Lounge visual system v2 — visible starfield, consistent contrast, responsive controls. */
+.online-lounge.room-browser {
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 8% 7%, #fff2a8 0, transparent 25rem),
+    radial-gradient(ellipse at 92% 12%, #a9f0e8 0, transparent 27rem),
+    radial-gradient(ellipse at 48% 100%, #ffd7bd 0, transparent 32rem),
+    linear-gradient(135deg, #bcecff 0%, #d8dcff 48%, #ffe2d4 100%);
+  color: #203e60;
+}
+.online-lounge.room-browser::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  opacity: .92;
+  background-image:
+    radial-gradient(circle, #ffffff 0 2px, #fff7c7 2.5px, transparent 4px),
+    radial-gradient(circle, #ffc83d 0 2.2px, #fff1a8 2.8px, transparent 4.6px),
+    radial-gradient(circle, #496aa0 0 1.1px, transparent 2px),
+    radial-gradient(circle, #ffffff 0 1.2px, transparent 2.3px);
+  background-size: 97px 91px, 173px 157px, 29px 31px, 53px 47px;
+  background-position: 7px 11px, 38px 42px, 0 0, 17px 23px;
+  filter: drop-shadow(0 1px 2px #35557b70);
+  animation: lounge-starfield-drift 46s linear infinite;
+}
+.online-lounge.room-browser > * { position: relative; z-index: 1; }
+@keyframes lounge-starfield-drift {
+  from { background-position: 7px 11px, 38px 42px, 0 0, 17px 23px; }
+  to { background-position: 47px 39px, 2px 82px, 29px 31px, 70px 70px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .online-lounge.room-browser::before { animation: none; }
+}
+.online-lounge.room-browser .lounge-topbar {
+  background: linear-gradient(100deg, #ff895c 0%, #f7ad42 48%, #36bfc4 100%);
+  box-shadow: 0 5px 0 #a46a4a30, 0 10px 24px #315a7c22;
+}
+.room-browser .lounge-brand { color: #fff; text-shadow: 0 2px 3px #783c3c80; }
+.room-browser .lounge-browser-status {
+  border: 1px solid #ffffffb8; background: #fff9; color: #234967;
+  text-shadow: none; font-weight: 1000;
+}
+.room-browser .lounge-online { border-color: #d1f1dc; background: #f2fff5; color: #236342; }
+.room-browser .lounge-account-chip { background: #fff; border-color: #fff; color: #24486b; }
+.room-browser .lounge-account-chip > strong { color: #24486b; }
+.room-browser .lounge-back-rooms { background: #fff; color: #75422f; box-shadow: 0 3px 0 #a94d3a; }
+.room-browser .lounge-admin-link {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 38px;
+  padding: 0 13px; border: 1px solid #ffffffc9; border-radius: 999px;
+  background: #243f68; color: #fff; box-shadow: 0 3px 0 #172c4b;
+  font-size: 10px; font-weight: 1000; letter-spacing: .04em; white-space: nowrap;
+}
+.room-browser .lounge-admin-link:hover { background: #345989; transform: translateY(-1px); }
+.room-browser .room-browser-heading h1 { color: #173d62; text-shadow: 0 2px #ffffffb8; }
+.room-browser .room-browser-heading p { color: #365a78; font-weight: 700; }
+.room-browser .room-browser-actions {
+  display: grid; grid-template-columns: minmax(220px, 1.35fr) auto auto minmax(205px, 1fr);
+  align-items: end; gap: 10px; padding: 16px;
+  border: 2px solid #fff; background: #ffffffed;
+  box-shadow: 0 7px 0 #c5d8e8, 0 15px 28px #345c7d20;
+}
+.room-browser .room-game-picker { min-width: 0; width: 100%; color: #294d70; }
+.room-browser .room-game-picker > span { color: #345b7d; font-size: 10px; letter-spacing: .08em; }
+.room-browser .room-game-picker select {
+  width: 100%; min-height: 46px; border: 2px solid #a9cfe4; border-radius: 13px;
+  background: #f7fcff; color: #173f61; font-size: 13px; font-weight: 900;
+  box-shadow: inset 0 1px 2px #315b7b12;
+}
+.room-browser .room-game-picker select:focus-visible,
+.room-browser .room-code-form input:focus-visible,
+.room-browser .room-browser-actions button:focus-visible {
+  outline: 3px solid #f2b83f; outline-offset: 2px;
+}
+.room-browser .room-game-picker option { background: #fff; color: #173f61; }
+.room-browser .room-create-button,
+.room-browser .room-refresh-button { min-height: 46px; white-space: nowrap; }
+.room-browser .room-create-button { background: linear-gradient(135deg, #ff895c, #ffc04b); color: #552c1d; }
+.room-browser .room-refresh-button { background: #d8f4ff; color: #205777; }
+.room-browser .room-code-form { min-width: 0; width: 100%; }
+.room-browser .room-code-form input { min-height: 46px; border-color: #a9cfe4; background: #fff; color: #173f61; }
+.room-browser .room-code-form input::placeholder { color: #66829a; opacity: 1; }
+.room-browser .room-code-form button { min-height: 46px; background: #55c8bd; color: #124b4c; white-space: nowrap; }
+.room-browser .room-list-heading,
+.room-browser .room-list-heading h2 { color: #234d70; }
+.room-browser .room-list-card,
+.room-browser .room-list-card p,
+.room-browser .room-list-card small { color: #365a78; }
+.room-browser .room-list-card strong,
+.room-browser .room-list-card h2 { color: #1f496d; }
+.room-browser .lounge-room-error,
+.room-browser .room-browser-error { color: #8b2f38; }
+@media (max-width: 760px) {
+  .room-browser .lounge-topbar { gap: 8px; }
+  .room-browser .lounge-admin-link { min-height: 34px; padding: 0 10px; font-size: 9px; }
+  .room-browser .room-browser-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+  .room-browser .room-game-picker, .room-browser .room-code-form { grid-column: 1 / -1; }
+  .room-browser .room-create-button, .room-browser .room-refresh-button { width: 100%; }
+  .room-browser .room-code-form input { width: 100%; }
+}
+@media (max-width: 420px) {
+  .room-browser .lounge-account-chip { flex: 1 1 auto; }
+  .room-browser .lounge-account-chip > strong { max-width: 112px; }
+  .room-browser .lounge-admin-link { flex: 0 0 auto; }
+  .room-browser .room-browser-actions { gap: 8px; padding: 10px; }
+  .room-browser .room-create-button, .room-browser .room-refresh-button { padding: 0 8px; font-size: 10px; }
+}

@@ -186,6 +186,29 @@ Deno.serve(async(req:Request)=>{
   return reply({stats:{players:players.length,classes:(classes??[]).length,attempts:allHistory.length,completedAttempts:allHistory.filter(a=>a.status==="completed").length,activePlayers7d:active},players,classStandings:[...classTotals.values()].sort((a,b)=>b.points-a.points),schoolStandings:[...schoolTotals.values()].sort((a,b)=>b.points-a.points),recentAttempts:latest,historyAttempts,historyTotal,historyPage,historyPageSize});
  }
 
+ if(body.action==="racing-question-list"){
+  const {data:game,error}=await admin.from("universe_games").select("question_pack").eq("slug","grisan-circuit").maybeSingle();
+  if(error||!game||!Array.isArray(game.question_pack))return reply({error:"Bank soal Grisan Circuit belum tersedia."},404);
+  return reply({questionPack:game.question_pack,questionCount:game.question_pack.length});
+ }
+ if(body.action==="racing-question-save"){
+  const pack=body.questionPack;
+  if(!Array.isArray(pack)||pack.length<5||pack.length>20)return reply({error:"Bank soal harus berisi 5–20 soal."},400);
+  const valid=pack.every((raw:unknown)=>{
+   if(!raw||typeof raw!=="object")return false;
+   const q=raw as Record<string,unknown>,options=Array.isArray(q.options)?q.options:[];
+   return typeof q.prompt==="string"&&q.prompt.trim().length>=5&&q.prompt.length<=180
+    &&options.length===4&&options.every((value:unknown)=>typeof value==="string"&&/^\\d{1,3}$/.test(value.trim())&&Number(value)>=0&&Number(value)<=100)
+    &&new Set(options.map((value:unknown)=>String(value).trim())).size===4
+    &&Number.isInteger(q.answerIndex)&&Number(q.answerIndex)>=0&&Number(q.answerIndex)<=3
+    &&typeof q.explanation==="string"&&q.explanation.length<=300;
+  });
+  if(!valid)return reply({error:"Periksa pertanyaan, empat pilihan angka unik (0–100), kunci jawaban, dan penjelasan."},400);
+  const {data:updated,error}=await admin.from("universe_games").update({question_pack:pack,updated_at:new Date().toISOString()})
+   .eq("slug","grisan-circuit").select("slug").maybeSingle();
+  if(error||!updated)return reply({error:"Bank soal belum berhasil disimpan."},500);
+  return reply({ok:true,message:"Bank soal Grisan Circuit berhasil disimpan. Percobaan baru akan memakai pilihan acak terbaru."});
+ }
  if(body.action==="question-list"){
   const [{data:packages,error:packageError},{data:questionRows,error:questionError},{data:runs,error:runError},{data:assignments,error:assignmentError}]=await Promise.all([
    admin.from("universe_question_packages").select("id,source_package_id,title,subtest,activity_type,target_mode,show_results,source_published_at,content_hash,is_active,synced_at").eq("source_key","tka-platform").order("title"),

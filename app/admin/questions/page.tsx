@@ -2,6 +2,7 @@ import Link from "next/link";
 import {redirect} from "next/navigation";
 import {createClient} from "@/lib/supabase/server";
 import AdminQuestionBank from "./question-bank";
+import RacingQuestionBank from "./racing-question-bank";
 export const dynamic="force-dynamic";
 export default async function AdminQuestionsPage(){
  const supabase=await createClient();const {data}=await supabase.auth.getClaims();const userId=data?.claims?.sub;
@@ -13,6 +14,7 @@ export default async function AdminQuestionsPage(){
   <Link className="profile-return-lounge" href="/admin">← Kembali ke Pengelola</Link>
   <span className="eyebrow">UNIVERSE LEARNING</span><h1>Bank Soal Universe</h1>
   <p className="auth-description">Sinkronkan paket soal terbit dari website CBT rekanan ke cache privat Grisan Universe.</p>
+  <RacingQuestionBank/>
   <AdminQuestionBank/>
  </section></main>
 }

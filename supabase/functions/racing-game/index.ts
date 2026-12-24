@@ -1,8 +1,9 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
+import { createAttemptQuestion, nextAttemptQuestion } from "./question-bank.mjs";
 const cors = {"Access-Control-Allow-Origin":"*","Access-Control-Allow-Headers":"authorization, x-client-info, apikey, content-type","Access-Control-Allow-Methods":"POST, OPTIONS"};
 const reply=(body:Record<string,unknown>,status=200)=>new Response(JSON.stringify(body),{status,headers:{...cors,"Content-Type":"application/json"}});
-type StoredQuestion={prompt:string;answer:number;choices:number[];hint:string;grade:number};
+type StoredQuestion={prompt:string;answer:number;choices:number[];hint:string;grade:number;remainingQuestions?:StoredQuestion[]};
 // Solo practice and multiplayer room races use the same five-question pipeline.
 const TOTAL=5;
 function shuffled<T>(items:T[]):T[]{const copy=[...items];for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]];}return copy;}
@@ -85,8 +86,11 @@ Deno.serve(async(req:Request)=>{
   const {data:members,error:membersError}=await admin.from("racing_room_players")
    .select("player_id").eq("room_id",roomId);
   if(membersError||!members?.length)return reply({error:"Daftar pemain room belum dapat dimuat."},500);
-  const questions:Record<string,StoredQuestion>={};
-  for(const member of members)questions[member.player_id]=makeQuestion(room.grade);
+  const {data:bank,error:bankError}=await admin.from("universe_games").select("question_pack").eq("slug","grisan-circuit").eq("is_active",true).maybeSingle();
+  if(bankError||!Array.isArray(bank?.question_pack))return reply({error:"Bank soal balapan belum tersedia. Hubungi pengelola."},503);
+  let questions:Record<string,StoredQuestion>;
+  try { questions={}; for(const member of members)questions[member.player_id]=createAttemptQuestion(bank.question_pack,room.grade); }
+  catch { return reply({error:"Bank soal balapan belum valid. Pengelola perlu memeriksa minimal lima soal."},503); }
   const {data:session,error:startError}=await admin.rpc("start_racing_room",{
    p_room_id:roomId,p_host_player_id:userData.user.id,p_questions:questions,
   });
@@ -104,8 +108,11 @@ Deno.serve(async(req:Request)=>{
    .select("id").eq("player_id",userData.user.id).eq("status","active").limit(1).maybeSingle();
   if(activeError)return reply({error:"Status balapan sebelumnya belum dapat diperiksa."},500);
   if(activeAttempt)return reply({error:"Masih ada balapan aktif. Selesaikan dahulu sebelum memulai yang baru."},409);
+  const {data:bank,error:bankError}=await admin.from("universe_games").select("question_pack").eq("slug","grisan-circuit").eq("is_active",true).maybeSingle();
+  if(bankError||!Array.isArray(bank?.question_pack))return reply({error:"Bank soal balapan belum tersedia. Hubungi pengelola."},503);
+  let question:StoredQuestion;try { question=createAttemptQuestion(bank.question_pack,grade); }
+  catch { return reply({error:"Bank soal balapan belum valid. Pengelola perlu memeriksa minimal lima soal."},503); }
   const now=new Date().toISOString();
-  const question=makeQuestion(grade);
   const attemptRow:Record<string,unknown>={player_id:userData.user.id,question,current_round:1,correct_count:0,boost:0,question_started_at:now,attempt_type:attemptType};
   const {data:attempt,error}=await admin.from("racing_attempts")
    .insert(attemptRow)
@@ -143,7 +150,8 @@ Deno.serve(async(req:Request)=>{
   if(!Array.isArray(q.choices)||!q.choices.includes(choice))return reply({error:"Pilihan jawaban tidak tersedia pada soal ini."},400);
   const right=choice===q.answer,elapsed=Math.max(0,(Date.now()-new Date(attempt.question_started_at).getTime())/1000);
   const gain=right?Math.max(8,Math.round(24-Math.min(elapsed,8)*2)):0,correctCount=attempt.correct_count+(right?1:0),boost=Math.min(100,attempt.boost+gain),finished=attempt.current_round>=TOTAL;
-  const nextQuestion=finished?null:makeQuestion(q.grade),now=new Date().toISOString();
+  const nextQuestion=finished?null:(nextAttemptQuestion(q)??(Array.isArray(q.remainingQuestions)?null:makeQuestion(q.grade))),now=new Date().toISOString();
+  if(!finished&&!nextQuestion)return reply({error:"Snapshot soal tidak lengkap. Muat ulang dan mulai percobaan baru."},409);
   let points:number|null=null;
   if(finished){
    points=attempt.attempt_type==="qualification"?0:correctCount*10+Math.floor(boost/10);

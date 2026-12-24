@@ -1,3 +1,10 @@
+## 24 Desember 2026 — Lounge UX v2 dan bank soal acak Grisan Circuit
+- Meningkatkan kontras starfield dan latar Lounge, menyelaraskan tipografi, tombol, game picker, serta layout responsif desktop/HP.
+- Menampilkan pintasan Pengelola di topbar Lounge untuk akun admin.
+- Menambahkan bank soal Grisan Circuit 20 soal perkalian/pembagian; admin dapat mengelola 5–20 soal melalui halaman Bank Soal.
+- Lima soal dipilih acak tanpa pengulangan per attempt; snapshot tersimpan privat sehingga edit bank hanya memengaruhi attempt baru.
+- Status CI, migration Production, Edge Function, deployment, dan Code Archive akan ditambahkan setelah gerbang rilis selesai.
+
 ## 24 Desember 2026 — Lounge pattern overlay
 - Menambahkan overlay CSS-only untuk suasana Lounge yang lebih hidup: titik bintang halus, kilau, dan glow lembut yang bergerak perlahan.
 - Konten Lounge tetap di atas overlay; lapisan dekoratif tidak menangkap klik/tap dan menghormati pengaturan reduced motion.

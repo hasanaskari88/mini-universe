@@ -1,3 +1,9 @@
+## Pembaruan Lounge dan bank soal Grisan Circuit — 24 Desember 2026
+- Lounge diperbarui dengan starfield kontras tinggi, palet warna konsisten, kontrol room/grid yang lebih rapi, dan layout tombol/game picker responsif untuk layar kecil. Link Pengelola tampil langsung di topbar hanya untuk role admin.
+- Grisan Circuit memakai bank soal privat di `universe_games.question_pack`. Setiap percobaan mengambil lima soal acak tanpa pengulangan dalam percobaan, menyimpan snapshot privat pada attempt, dan tetap memakai snapshot lama jika admin mengedit bank saat permainan berlangsung.
+- Halaman Pengelola > Bank Soal menyediakan editor 5–20 soal numerik dengan empat pilihan, kunci, dan penjelasan. Perubahan dibatasi melalui Edge Function yang memverifikasi role admin.
+- Batch mencakup migration seed bank, Edge Function, frontend, helper murni, regression tests, dan arsip source. E2E lintas perangkat tetap perlu pemeriksaan nyata.
+
 ## Lounge visual refresh — 24 Desember 2026
 - Lounge mendapat overlay pola CSS ringan berupa titik bintang, kilau, dan glow warna hangat. Overlay berada di belakang seluruh konten, tidak menangkap pointer, tidak menambah request aset, dan animasinya nonaktif saat `prefers-reduced-motion`.
 - Perubahan hanya menyentuh lapisan visual Lounge; room, login, game, chat, leaderboard, dan alur multiplayer tidak berubah.

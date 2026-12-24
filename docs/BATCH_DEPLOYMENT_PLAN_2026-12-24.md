@@ -1,3 +1,9 @@
+## Batch Lounge UX + Grisan Circuit question bank — 24 Desember 2026
+- Scope: high-contrast starfield and responsive Lounge controls; admin shortcut in topbar; admin-managed 5–20 question bank for Grisan Circuit; five unique randomized questions snapshotted per attempt.
+- Architecture: existing `universe_games.question_pack`, no new table, no per-question DB write, no question payload/key in browser until question delivery, active attempts retain their original private snapshot.
+- Release gates: regression tests for selection/advance/validation, Supabase migration seed, Edge Function bundle/deploy, GitHub CI and Code Archive, then one Production frontend deployment.
+- Real device visual/E2E verification remains a separate pending check.
+
 ## Batch visual Lounge — 24 Desember 2026
 - Tujuan: menghilangkan kesan latar polos tanpa mengubah layout atau alur Lounge.
 - Implementasi: overlay CSS-only dengan pola titik/konstelasi dan glow lembut; `pointer-events:none`, konten di layer atas, tidak ada dependency atau request gambar baru, reduced-motion dihormati.

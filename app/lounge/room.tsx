@@ -14,7 +14,7 @@ type RoomGameOption = { slug: string; title: string; subtitle: string; emoji: st
 const ROOM_GAME_OPTIONS = roomGameCatalog as RoomGameOption[];
 function getRoomGame(slug: string) { return ROOM_GAME_OPTIONS.find((game) => game.slug === slug) ?? null; }
 
-type RoomPlayer = { username: string; display_name: string; avatar_key: string; avatar_config?: import("../components/three-world-scene").AvatarConfig };
+type RoomPlayer = { username: string; display_name: string; avatar_key: string; role?: string; avatar_config?: import("../components/three-world-scene").AvatarConfig };
 type LobbyPlayer = { playerId: string; displayName: string; avatarKey: string; avatarConfig?: import("../components/three-world-scene").AvatarConfig; isReady: boolean; isHost: boolean };
 type RaceResult = { playerId: string; displayName: string; gridPosition: number | null; status: string; rank: number | null; correctCount: number; boost: number; elapsedMs: number | null };
 type LobbyRoom = { id: string; roomCode: string; hostPlayerId: string; grade: number; gameSlug: string; activeMatchId: string | null; maxPlayers: number; status: string; startedAt: string | null; createdAt: string; expiresAt: string; players: LobbyPlayer[]; raceResults: RaceResult[] };
@@ -141,13 +141,14 @@ export default function LoungeRoom() {
         if (!alive) return;
         setCurrentUserId(auth.user.id);
         const { data: profile } = await supabase.from("game_profiles")
-          .select("username,display_name,avatar_key,avatar_config").eq("id", auth.user.id).maybeSingle();
+          .select("username,display_name,avatar_key,avatar_config,role").eq("id", auth.user.id).maybeSingle();
         if (!alive) return;
         setPlayer({
           username: profile?.username || "",
           display_name: profile?.display_name || "Explorer",
           avatar_key: profile?.avatar_key || "explorer-01",
           avatar_config: profile?.avatar_config as RoomPlayer["avatar_config"],
+          role: profile?.role || "player",
         });
         const data = await lobbyAction("current");
         if (!alive) return;
@@ -428,6 +429,7 @@ export default function LoungeRoom() {
       <div className="lounge-account-chip" title={player?.username ? `Kode pemain: ${player.username}` : "Akun pemain"}><strong>{player?.display_name || player?.username || (loading ? "Memuat…" : "Profil belum tersedia")}</strong></div>
       
       <button type="button" className="lounge-back-rooms" disabled={roomBusy} onClick={() => void switchAccount()}>GANTI AKUN</button>
+      {player?.role === "admin" ? <Link className="lounge-admin-link" href="/admin">⚙ PENGELOLA</Link> : null}
       <Link className="lounge-profile" href="/profile" aria-label="Profil pemain">{player ? <AvatarThumbnail config={player.avatar_config} avatarKey={player.avatar_key} name={player.display_name}/> : "👤"}</Link>
     </header>
     <section className="room-browser-content">
