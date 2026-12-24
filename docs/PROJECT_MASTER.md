@@ -1,5 +1,10 @@
 # STATUS TERKINI — 24 Desember 2026 (Production aktif)
 
+## Arsitektur data terbagi
+- Tanggung jawab data dipisah: Supabase hanya menjadi sumber otoritatif akun, profil, room, season, dan ledger; katalog, aset, soal kasual, dan peta menjadi paket statis berversi di GitHub; state sesi berada di browser.
+- Pengolahan konten dapat dilakukan melalui tool lokal/offline ringan yang impor/validasi/ekspor JSON, tanpa mengakses database Production. Tidak membuat database kedua atau microservice tanpa kebutuhan yang terbukti.
+- Detail: [Arsitektur Data Terbagi](UNIVERSE_DATA_ARCHITECTURE_2026-12-24.md).
+
 ## Baseline platform game
 - Fondasi website ditetapkan untuk banyak game HTML ringan: katalog tunggal, runtime browser, helper hasil opsional, dan adapter room multiplayer tanpa database write per aksi.
 - Peta dirancang sebagai Map Pack/area modular yang dapat disambungkan dan diperluas dari file JSON lokal; bukan peta yang disimpan sebagai log/database state.
