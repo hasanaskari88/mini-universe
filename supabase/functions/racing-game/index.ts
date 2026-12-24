@@ -69,8 +69,9 @@ Deno.serve(async(req:Request)=>{
   const roomId=typeof body.roomId==="string"?body.roomId:"";
   if(!/^[0-9a-f-]{36}$/i.test(roomId))return reply({error:"Room tidak valid."},400);
   const {data:room,error:roomError}=await admin.from("racing_rooms")
-   .select("id,grade,status,expires_at,host_player_id,started_at").eq("id",roomId).maybeSingle();
+   .select("id,grade,game_slug,status,expires_at,host_player_id,started_at").eq("id",roomId).maybeSingle();
   if(roomError||!room)return reply({error:"Room tidak ditemukan."},404);
+  if(room.game_slug!=="grisan-circuit")return reply({error:"Room ini bukan room Grisan Circuit."},409);
   if(room.status==="waiting"&&room.host_player_id!==userData.user.id)return reply({error:"Hanya host yang dapat memulai balapan."},403);
   if(room.status!=="waiting"&&room.status!=="starting"&&room.status!=="racing")return reply({error:"Room belum siap dimulai."},409);
   if(room.status==="starting"||room.status==="racing"){
