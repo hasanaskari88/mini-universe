@@ -111,3 +111,15 @@ Ada celah pemulihan saat snapshot UI tertinggal atau request leave gagal: UI tet
 - Sign-out gagal tidak menghapus sesi dan menampilkan pesan untuk mencoba kembali.
 - Commit source: 4a95921d24c6b2069f6a3f1dc5ad7ac3e23be5b3.
 - Mini Universe CI run 51471999159 **SUCCESS** (TypeScript check + production build); Code Archive run 51471999039 **SUCCESS**, artifact 17721975337 untuk source commit 4a95921d24c6b2069f6a3f1dc5ad7ac3e23be5b3. E2E tetap menunggu.
+
+
+## 2026-12-24 — Investigasi koneksi Realtime dan pemulihan aksi room
+- Project Production `zkafqrtlobkelyaprncx` terdeteksi `ACTIVE_HEALTHY`; health checks tidak menunjukkan warning. Log Realtime memuat penolakan `Unauthorized` pada private topic room. Pada sebagian timestamp yang berdekatan, request Edge Function `racing-lobby` tetap mendapat HTTP 200; pada timestamp lain terdapat 401. Ini memisahkan masalah koneksi WebSocket/private-channel dari request HTTP/Auth.
+- Policy database untuk menerima broadcast dan membership room diperiksa. Uji simulasi policy dengan role authenticated dan user yang memang menjadi anggota menghasilkan true. Karena log Realtime tidak menyediakan klaim `sub` token pada kejadian tersebut, penyebab spesifik mismatch identitas saat join channel belum dapat dipastikan.
+- Lounge sebelumnya memanggil `getSession()` lalu memasang access token secara manual ke Realtime. Source kini mengandalkan sinkronisasi token oleh Supabase Auth client. Saat channel kembali `SUBSCRIBED`, aplikasi langsung mengambil satu snapshot room server-side. Tidak ditambahkan polling berkala atau retry buatan yang berpotensi membentuk loop.
+- Realtime diposisikan sebagai notifikasi pembaruan, bukan syarat aksi. Tombol SIAP, MULAI, KELUAR, dan GANTI AKUN tetap memakai request server terpisah. Pesan koneksi menjelaskan hal ini.
+- Semua pemain tidak lagi wajib menekan SIAP untuk memulai; SIAP menjadi penanda opsional. Host dapat memulai ketika minimal dua pemain ada di room. Pemeriksaan host, kapasitas, attempt aktif, soal dan grid server-side tetap dipertahankan.
+- Ditambahkan timeout request 12 detik untuk aksi lobby dan 10 detik untuk sign-out agar UI tidak terus terkunci. Timeout hanya melepas UI; request yang telah diterima server mungkin masih selesai. Leave dan start menggunakan jalur server idempotent.
+- Migration `20261224120000_make_room_ready_optional.sql` lulus clean migration CI run `51473441190`. Supabase Functions CI run `51473501497` SUCCESS. Mini Universe CI run `51473683161` TypeScript SUCCESS; build masih berjalan saat audit diperbarui. Code Archive run `51473683224` SUCCESS, artifact `17722171230`.
+- Migration ledger Production belum mencatat migration `20261223140000`, `20261224100000`, dan `20261224120000`. Tidak ada migration apply atau deploy Production dalam batch ini.
+- E2E dua akun/perangkat tetap wajib sebelum klaim stabilitas final.
