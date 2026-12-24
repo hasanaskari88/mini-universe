@@ -515,3 +515,13 @@
 - Mini Universe CI #605, Database Migration CI #31, dan Supabase Functions CI #63 SUCCESS.
 - Code Archive #600 dan #601 SUCCESS.
 - Pengujian browser terautentikasi dan deployment frontend masih menunggu gerbang E2E.
+
+
+## 24 Desember 2026 — inventaris game Fun First dan strategi hemat Supabase
+
+- Menambahkan [GAME_INVENTORY_FUN_FIRST_2026-12-24.md](GAME_INVENTORY_FUN_FIRST_2026-12-24.md), berisi inventaris genre yang sudah ada dan kandidat berikutnya: Misi Pulau, Bangun Bersama, Misi Harta Karun, Tantangan Ingatan, Kuis Estafet, Kebun Ajaib, Jelajah Angkasa, Arena Bola Mini, Puzzle Kata, Mini Golf, dan Kreasi Musik/Pola Ritme.
+- Menetapkan prioritas Misi Pulau sebagai multiplayer co-op pertama; game lokal non-runner seperti Tantangan Ingatan/Puzzle Kata dapat menyusul tanpa backend.
+- Menegaskan batas beban: nol operasi database per aksi selama gameplay; Broadcast diskret tetap memakai kuota Realtime; maksimal satu RPC hasil per pemain di akhir jika perlu masuk Hall of Fame.
+- Memperbarui dokumen arah multiplayer, master project, roadmap, known issues, dan testing.
+- Tidak ada perubahan runtime, schema, database Production, Edge Function, atau deployment.
+- Arsip Code Archive untuk commit dokumentasi ini belum diverifikasi; status tetap pending sampai workflow menghasilkan artifact yang cocok dengan HEAD.
