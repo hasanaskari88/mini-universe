@@ -1,3 +1,11 @@
+## Batch optimasi riwayat aktivitas admin — 24 Desember 2026
+- Memisahkan aksi pemuatan ringkasan dashboard (`activity-summary`) dari pemuatan riwayat per halaman/filter (`activity-history`), sehingga navigasi riwayat tidak lagi mengulang seluruh ringkasan ledger.
+- Filter status, jenis permainan, dan pencarian peserta/kelas diterapkan sebelum pengambilan baris riwayat. Urutan terbaru/terlama mengambil kandidat secukupnya dalam potongan maksimal 1.000 baris; urutan “Benar terbanyak” tetap membaca seluruh hasil yang cocok agar urutannya akurat.
+- Memperbaiki parsing riwayat game santai: kolom jawaban benar sebelumnya membaca angka skor dari teks alasan transaksi; kini membaca grup jumlah benar.
+- Regression tests baru mencakup parsing, fallback legacy, formula poin balapan, urutan stabil, pagination, dan batas halaman. Test dimasukkan ke `test:games`; Supabase Functions CI akan memeriksa Edge Function dengan Deno.
+- Tidak ada perubahan schema, migration, RPC, RLS, Auth, atau write database. Misi Pulau tidak disentuh.
+- Browser/E2E belum dijalankan dan tidak diklaim lulus. Status CI, deployment Production, dan arsip final dicatat setelah workflow main berhasil.
+
 - PR #16 merged ke `main`; merge commit `cc12e8cf47d637dc25aaccc0577ce0fdbdf4ded8`. Audit dokumentasi profil/avatar menyelaraskan status implementasi yang sudah aktif dan checklist verifikasi nyata.
 - Code Archive #1347 SUCCESS: run `51589989982`, artifact `17769068589`, 577,510 bytes, SHA-256 `c31f1a7da63c0d8b3093687fe5d6fc5cb685b6bf09d118e3b28598426d0dbf98`; source commit `cc12e8cf47d637dc25aaccc0577ce0fdbdf4ded8`; retensi sampai 24 Maret 2027.
 - Tidak ada perubahan runtime, dependency, Supabase, Auth, schema, migration, atau deployment. Tidak ada CI runtime baru karena PR hanya dokumentasi.
