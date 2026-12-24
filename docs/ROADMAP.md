@@ -233,3 +233,14 @@ Dua migration question-cache/assignment terbukti cocok byte-for-byte dengan SQL 
 - [ ] Browser E2E terautentikasi dan verifikasi tampilan Hall of Fame.
 - [ ] Deploy Production setelah gerbang E2E tersedia.
 \n\n## Fun First — integrasi hasil game ringan dan rekap admin (24 Desember 2026)\n- [x] Game santai berjalan lokal di browser tanpa request Supabase per soal/gerakan.\n- [x] Hasil akhir dicatat satu kali melalui RPC idempoten; retry memakai runId yang sama.\n- [x] Hall of Fame Poin Universe membaca ledger season aktif, termasuk event `universe_game`; mode hasil balapan tetap terpisah.\n- [x] Rekap admin menggabungkan hasil game santai dan attempt Grisan Circuit pada total sesi, aktivitas terbaru, dan riwayat permainan.\n- [ ] Browser E2E terautentikasi: selesai bermain → satu RPC → ledger → Hall of Fame dan riwayat admin.\n- [ ] Multiplayer untuk game tambahan dipertimbangkan hanya dengan mekanisme ringan yang tidak mengubah alur inti atau menambah beban request selama bermain.\n
+
+## Inventaris game dan strategi hemat Supabase — 24 Desember 2026
+
+- [x] Inventaris lintas genre, prioritas, dan gerbang kualitas dicatat di [GAME_INVENTORY_FUN_FIRST_2026-12-24.md](GAME_INVENTORY_FUN_FIRST_2026-12-24.md).
+- [x] Tetapkan HTML/JavaScript lokal sebagai bentuk utama game tambahan; game latihan lokal tidak perlu database.
+- [x] Tetapkan multiplayer turn-based/co-op sebagai pilihan awal: satu private room channel, Broadcast diskret, tanpa penyimpanan per aksi.
+- [ ] Audit izin Broadcast `send` pada private channel anggota room sebelum runtime multiplayer.
+- [ ] Implementasikan Misi Pulau minimum dari Lounge tanpa mengubah status room menjadi racing dan tanpa memanggil racing-game start_room.
+- [ ] Uji dua akun/perangkat, reconnect, host disconnect, dan jumlah pesan Realtime.
+- [ ] Setelah game lokal ringan, tambahkan satu variasi non-runner yang tidak membutuhkan backend (Tantangan Ingatan atau Puzzle Kata).
+- Game gerak kontinu bukan prioritas awal; cari bentuk ronde diskret lebih dahulu.
