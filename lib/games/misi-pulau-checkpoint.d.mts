@@ -14,3 +14,5 @@ export function restoreMissionCheckpoint(
   playerId: string,
   createMissionState: (matchId: string, playerIds: string[]) => MissionState
 ): MissionState;
+
+export function shouldSaveMissionCheckpoint(previous: MissionState | null, next: MissionState): boolean;
