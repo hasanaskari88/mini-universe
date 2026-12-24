@@ -118,3 +118,13 @@ Saat perangkat/akun tersedia, jalankan satu skenario dua pemain: buat room → p
 - Code Archive #220 SUCCESS untuk source kart Realtime; Code Archive #227 SUCCESS setelah pembaruan arsip/dokumentasi.
 - Browser E2E dua akun/perangkat masih belum dilakukan; tetap menunggu perangkat dan tidak diklaim lulus.
 - Production DB/Edge Functions/Vercel tidak diubah; tidak ada Preview deployment.
+
+
+## Addendum indikator online dan layout Lounge — 24 Desember 2026
+Catatan ini melengkapi audit room dan supersedes klaim visual lama yang menganggap badge Production sudah memakai CSS source terbaru.
+- Production deployment aktif masih commit f11ee66b7e27202c3f64bb970a6e7502f0c7be33, sehingga perubahan source main sebelumnya belum terlihat.
+- Badge lama memakai jumlah anggota room dan dot statis, bukan Presence.
+- RLS belum mengizinkan INSERT extension presence; migration baru menambah policy terbatas pada anggota room.
+- Header absolute diganti normal-flow agar action wrap tidak menimpa judul/scene.
+- Lihat audit akar masalah dan batch: LOUNGE_ONLINE_INDICATOR_AND_LAYOUT_AUDIT_2026-12-24.md.
+- Migration CI, Mini Universe CI, E2E, dan Production release tetap harus diverifikasi terpisah.
