@@ -1,3 +1,10 @@
+## Batch dashboard aktivitas admin — 24 Desember 2026
+- Ringkasan awal kini memakai exact counts dan hanya mengambil aktivitas terbaru serta aktivitas 7 hari terakhir; tidak lagi memuat seluruh point ledger/racing attempts untuk membuka dashboard.
+- Rekap peserta, poin seumur hidup, klasemen kelas/sekolah dipisahkan ke aksi `activity-player-standings` dan baru dimuat saat tab terkait dibuka atau disegarkan.
+- Aksi history/filter tetap terpisah. Poin, adjustment, attempt selesai, dan active-player semantics dipertahankan.
+- Helper murni dan regression tests ditambahkan; CI/deploy/archive menunggu verifikasi batch.
+- Tidak ada schema/migration/RPC/RLS/Auth/dependency/write baru. Misi Pulau tetap beku.
+
 ## Batch optimasi daftar pemain dan ringkasan season — 24 Desember 2026
 - Daftar peserta kini dimuat per halaman 50 akun; pencarian nama/kode diproses server-side sebelum pagination.
 - Total poin daftar pemain dihitung hanya dari ledger untuk ID peserta pada halaman aktif. Jumlah seluruh peserta dan peserta tanpa kelas tetap memakai exact count agar ringkasan tidak berubah saat berpindah halaman.
