@@ -1,0 +1,72 @@
+# Arah Multiplayer Game Tambahan — 24 Desember 2026
+
+## Keputusan produk
+
+Grisan Circuit tetap menjadi satu game sederhana di Grisan Universe, bukan seluruh isi pengalaman bermain. Hub Game harus berkembang menjadi kumpulan pengalaman dengan mekanik berbeda agar anak tidak cepat bosan. Game tambahan berikutnya diprioritaskan sebagai co-op/multiplayer, bukan sekadar menambah runner solo lain.
+
+Prinsip wajib:
+- Fun First: permainan harus terasa menyenangkan sebelum menambah fitur belajar.
+- Anak bermain bersama: ada tujuan bersama, giliran/peran yang saling melengkapi, dan kesempatan berdiskusi.
+- Satu mekanik inti yang jelas; variasi jangka panjang berasal dari peta, tantangan, tema, dan materi, bukan sistem teknis yang makin rumit.
+- Gameplay dan animasi di browser. Supabase tidak dipanggil per soal, pilihan, frame, gerakan, atau perubahan skor.
+- Skor game tambahan bersifat gamifikasi/trust-based; bukan nilai akademik resmi.
+- Jangan mengubah alur Grisan Circuit atau membuat backend/room kedua.
+
+## Referensi yang ditinjau
+
+1. Gnomes at Night / cooperative maze — contoh permainan labirin kooperatif untuk 2–4 pemain yang mengandalkan komunikasi dan kerja sama, bukan hanya adu kecepatan. Referensi: REMC Table Top Games for the Classroom, https://sites.google.com/northwested.org/remc2central/table-top-games-for-the-classroom.
+2. Cooperative play — permainan kolaboratif membangun tujuan bersama, komunikasi, mendengar, berbagi, dan pemecahan masalah. Contoh yang mudah diadaptasi antara lain Piece by Piece, Team Tower Building, dan Crossing the River. Referensi: Begin Learning, https://www.beginlearning.com/parent-resources/cooperative-games-for-kids/.
+3. Autowuzzler / real-time multi-user game — referensi teknis menunjukkan multiplayer real-time memerlukan sinkronisasi state dan penanganan host/authority; pendekatan client-first mudah menjadi tidak konsisten ketika host terputus. Kita tidak menyalin kompleksitas Colyseus/physics server karena kebutuhan awal jauh lebih ringan. Referensi: Smashing Magazine, https://www.smashingmagazine.com/2021/10/real-time-multi-user-game/.
+4. Supabase Realtime Broadcast — cocok untuk pesan berlatensi rendah antarpemain dalam channel yang sama; Broadcast dan Presence tidak memerlukan polling database untuk setiap update. Gunakan pesan ringkas, bukan aliran posisi per frame. Referensi: https://supabase.com/docs/guides/realtime/broadcast dan https://supabase.com/docs/guides/realtime/authorization.
+
+## Game tambahan pertama yang direkomendasikan: Misi Pulau (co-op)
+
+Genre: petualangan labirin/puzzle kooperatif.
+
+Tujuan tim: menjelajahi pulau, membuka jalur dengan tantangan ringan, mengumpulkan artefak, lalu mencapai titik pulang bersama.
+
+Loop permainan:
+1. Minimal dua pemain masuk ke room Lounge yang sama.
+2. Host memilih Misi Pulau; semua anggota room menerima peluncuran game yang sama.
+3. Peta dibuat dari satu seed/match ID agar seluruh browser melihat susunan yang sama.
+4. Pemain bergiliran memilih langkah/arah. Satu aksi diskret dikirim melalui Realtime Broadcast; tidak ada stream posisi/frame.
+5. Saat menemukan gerbang/tantangan, pemain yang mendapat giliran menjawab soal. Teman dapat berdiskusi lewat chat room yang sudah ada.
+6. Jawaban benar membuka jalur/bonus. Jawaban salah memberi umpan balik dan kesempatan mencoba strategi lain, bukan hukuman yang membuat pemain tersisih.
+7. Tim menang bersama ketika artefak terkumpul dan tujuan tercapai. Variasi berikutnya dapat berupa peta, rintangan, tema, serta kategori soal.
+
+Versi awal dibuat kecil: satu peta pendek, giliran sederhana, beberapa tantangan perkalian/pembagian dasar, satu kondisi menang. Jangan mulai dengan dunia terbuka, inventori, crafting, toko, avatar baru, atau sistem level yang kompleks.
+
+## Arsitektur multiplayer paling ringan
+
+- Reuse room Lounge yang sudah ada (racing_rooms, membership, host, leave) dan private topic racing-room:<roomId> yang sudah dipakai.
+- Jangan menambah tabel, migration, Edge Function, vendor multiplayer, atau service baru untuk prototipe ini.
+- Room tetap berstatus waiting; jangan memanggil racing-game?action=start_room, karena itu khusus Grisan Circuit.
+- Host mengirim satu event peluncuran game; seluruh anggota room membuka halaman game yang sama.
+- Gunakan Broadcast hanya untuk event diskret: game_start, turn_action, challenge_result, state_sync, game_finish.
+- Payload minimum: matchId, seq, actorId, action. Validasi bentuk, ukuran, room ID, dan urutan event di browser; abaikan event duplikat/lama dan aksi di luar giliran.
+- Host menjadi koordinator state untuk versi awal. Browser lain menggambar state dan mengirim aksi. Ini mode santai/trust-based, bukan sistem anti-cheat.
+- Jika host terputus, game dijeda dan pemain kembali ke room; jangan membuat host migration otomatis pada versi pertama.
+- Reconnect meminta snapshot terbaru dari host. Jika snapshot tidak tersedia, kembali ke room secara aman.
+- Saat selesai, setiap pemain mengirim satu ringkasan akhir melalui RPC idempoten yang sudah tersedia. Gunakan matchId sebagai runId yang sama untuk semua pemain; idempotensi tetap per akun. Tidak ada pencatatan per giliran.
+- Batasi peserta pada kapasitas room yang sudah ada. Uji dua browser/akun dahulu sebelum menguji lebih banyak pemain.
+
+## Mengapa bukan real-time racing/soccer dahulu?
+
+Gerakan kontinu membutuhkan banyak pesan dan sinkronisasi fisika, serta menambah kasus lag, tab tidur, dan host disconnect. Game bergiliran tetap multiplayer nyata karena keputusan satu pemain memengaruhi seluruh tim, tetapi lalu lintasnya hanya satu pesan per aksi. Jika kelak anak menginginkan game aktif berbasis gerakan, audit terpisah dapat menguji batas pesan Realtime dan kemampuan perangkat sebelum diputuskan.
+
+## Tahap pengerjaan
+
+1. [x] Audit katalog, room, private Realtime, dan jalur pencatatan hasil yang sudah ada.
+2. [x] Tetapkan keputusan produk dan arsitektur tanpa migration/backend baru.
+3. [ ] Implementasikan peluncuran dari room Lounge dan halaman Misi Pulau versi minimum.
+4. [ ] Tambahkan sinkronisasi event turn-based, validasi urutan/duplikasi, dan pemulihan snapshot.
+5. [ ] Tambahkan satu RPC hasil per pemain di akhir permainan.
+6. [ ] CI/build dan Code Archive.
+7. [ ] E2E dua akun/perangkat: host mulai, pemain bergiliran, reconnect, host disconnect, hasil masuk ledger dan Hall of Fame.
+8. [ ] Setelah dua pemain stabil, uji bertahap sesuai kapasitas room yang sudah ada.
+
+## Batas perubahan
+
+Grisan Circuit tetap berjalan pada alur saat ini: room → host start → countdown → lima soal server → BOOST → finish → hasil. Misi Pulau adalah pilihan game tambahan di room Lounge dan tidak mengganti atau mengubah alur tersebut.
+
+Status pada tanggal dokumen ini: audit dan keputusan arsitektur selesai; implementasi multiplayer Misi Pulau belum dimulai. Tidak ada klaim E2E atau deployment.
