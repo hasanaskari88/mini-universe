@@ -559,4 +559,12 @@
 - Code Archive run #637 (51503813177) SUCCESS dan menghasilkan artifact 17734588249 (421,672 byte).
 - Log workflow membuktikan archive tersebut dibuat dari commit d08b343beaed7d22281e3fb5e8385edc9f96f158, sedangkan pembaruan inventaris/policy Broadcast setelahnya sudah berada pada HEAD yang lebih baru.
 - Karena itu artifact #637 tidak dinyatakan mencakup pembaruan terakhir. Code Archive #643 (run 51504049087) SUCCESS, artifact 17734987793 (423,863 byte, SHA-256 ff235efbedfa88e5d76454dd8cf56ad4bf6c34e419b8e1d0cc076b80288189ec). Log checkout membuktikan arsip berisi 145 file pada HEAD 78844790686094a4363494d0e9dd068e21d1de4d. Pembaruan status ini memicu arsip berikutnya; cocokkan commit checkout terakhir sebelum menyatakan final sinkron.
-\n\n## 24 Desember 2026 — validator ContentPack offline\n- Menambahkan `scripts/validate-content-packs.mjs` untuk memeriksa metadata ContentPack, versi semantik, timestamp UTC, source, array items, ID stabil, dan duplikasi ID.\n- Menambahkan tes memakai `node:test` bawaan Node; tidak menambah dependency, service, database, atau koneksi Supabase.\n- Mini Universe CI kini menjalankan tes dan validasi paket sebelum TypeScript/build. Folder kosong tetap lolos secara eksplisit sampai paket pertama dibuat.\n- Meluruskan dokumentasi: Hub aktif membaca registry `universe_games` melalui Edge Function, sedangkan paket konten/map statis dimiliki GitHub; `app/games/catalog.ts` bukan sumber aktif Hub saat ini.\n- Belum membuat Map Pack contoh atau loader karena belum ada konten konkret yang perlu dimuat. Tidak ada perubahan Supabase atau deployment.\n- CI dan Code Archive untuk HEAD akhir menunggu verifikasi workflow.\n
+
+
+## 24 Desember 2026 — validator ContentPack offline
+- Menambahkan `scripts/validate-content-packs.mjs` untuk memeriksa metadata ContentPack, versi semantik, timestamp UTC, source, array items, ID stabil, dan duplikasi ID.
+- Menambahkan tes memakai `node:test` bawaan Node; tidak menambah dependency, service, database, atau koneksi Supabase.
+- Mini Universe CI kini menjalankan tes dan validasi paket sebelum TypeScript/build. Folder kosong tetap lolos secara eksplisit sampai paket pertama dibuat.
+- Meluruskan dokumentasi: Hub aktif membaca registry `universe_games` melalui Edge Function, sedangkan paket konten/map statis dimiliki GitHub; `app/games/catalog.ts` bukan sumber aktif Hub saat ini.
+- Belum membuat Map Pack contoh atau loader karena belum ada konten konkret yang perlu dimuat. Tidak ada perubahan Supabase atau deployment.
+- CI dan Code Archive untuk HEAD akhir menunggu verifikasi workflow.
