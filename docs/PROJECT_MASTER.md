@@ -1094,3 +1094,12 @@ Lounge browser memakai warna ceria, header identitas ringkas, dropdown Jelajahi 
 - Edge Function `admin-player-management` v14 mendapat aksi admin `game-list` dan `game-save`; statistik Season juga menghitung sesi game Universe.
 - Database Production sudah memiliki 2 game terdaftar; belum ada sesi atau poin game karena halaman HTML belum dihubungkan ke API. Hub/Lounge masih memakai katalog frontend statis; UI pengelolaan game belum dibuat.
 - Grisan Circuit, tabel attempt balapan, dan rumus poin balapan tidak diubah. Integrasi penuh menunggu bridge HTML, katalog dinamis pada UI, dan E2E.
+
+
+## Pembaruan integrasi Hub Game — 24 Desember 2026
+- Katalog `/games` sekarang mengambil daftar aktif dari Edge Function `universe-games?action=catalog` (POST JSON), bukan lagi konstanta `app/games/catalog.ts`. Metadata judul, deskripsi, ikon, path, dan urutan berasal dari `universe_games`.
+- UI memiliki state memuat/kosong/error dan hanya menerima path relatif lokal untuk tautan game. Katalog memerlukan sesi login yang valid.
+- Sesi gameplay dan pengiriman poin dua game HTML masih menunggu bridge; halaman Hub tidak menyatakan poin resmi sudah aktif.
+- CI TypeScript/build untuk commit `4c01d286591c389168d8edc67292da7391f29404` sedang berjalan saat catatan ini dibuat. Code Archive run `51495176548` SUCCESS untuk commit sebelumnya `f16dc4f`; Code Archive run `51495317764` menunggu untuk commit Hub dinamis.
+- Database Migration CI #29 (`51495176534`) sedang berjalan setelah file migrasi duplikat `20261224040100_restrict_season_rotation_to_service_role.sql` dihapus. Mini Universe CI run `51495317886` sedang berjalan. Jangan menyebut kedua validasi lulus sebelum hasil final.
+- Tidak ada deploy Vercel Production pada batch ini. E2E akun nyata dan alur game → ledger → Hall of Fame belum diverifikasi.
