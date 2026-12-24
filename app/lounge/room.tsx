@@ -6,8 +6,11 @@ import { createClient } from "@/lib/supabase/client";
 import ThreeWorldScene from "../components/three-world-scene";
 import AvatarThumbnail from "../components/avatar-thumbnail";
 import LoungeLeaderboard from "./leaderboard";
+import { universeGames } from "../games/catalog";
 
-type RoomPlayer = { display_name: string; avatar_key: string; avatar_config?: import("../components/three-world-scene").AvatarConfig };
+const loungeGames = universeGames.filter((game) => game.enabled);
+
+type RoomPlayer = { username: string; display_name: string; avatar_key: string; avatar_config?: import("../components/three-world-scene").AvatarConfig };
 type LobbyPlayer = { playerId: string; displayName: string; avatarKey: string; avatarConfig?: import("../components/three-world-scene").AvatarConfig; isReady: boolean; isHost: boolean };
 type RaceResult = { playerId: string; displayName: string; gridPosition: number | null; status: string; rank: number | null; correctCount: number; boost: number; elapsedMs: number | null };
 type LobbyRoom = { id: string; roomCode: string; hostPlayerId: string; grade: number; maxPlayers: number; status: string; startedAt: string | null; createdAt: string; expiresAt: string; players: LobbyPlayer[]; raceResults: RaceResult[] };
@@ -119,9 +122,10 @@ export default function LoungeRoom() {
         if (!alive) return;
         setCurrentUserId(auth.user.id);
         const { data: profile } = await supabase.from("game_profiles")
-          .select("display_name,avatar_key,avatar_config").eq("id", auth.user.id).maybeSingle();
+          .select("username,display_name,avatar_key,avatar_config").eq("id", auth.user.id).maybeSingle();
         if (!alive) return;
         setPlayer({
+          username: profile?.username || "",
           display_name: profile?.display_name || "Explorer",
           avatar_key: profile?.avatar_key || "explorer-01",
           avatar_config: profile?.avatar_config as RoomPlayer["avatar_config"],
@@ -371,22 +375,31 @@ export default function LoungeRoom() {
     <header className="lounge-topbar">
       <Link href="/" className="lounge-brand">✦ GRISAN UNIVERSE</Link>
       <div className="lounge-browser-status">{loading ? "MENGHUBUNGKAN" : "PILIH ROOM"}</div>
+      <div className="lounge-account-chip"><span>AKUN AKTIF</span><strong>{player?.display_name || "Explorer"}</strong><small>{player?.username ? `KODE ${player.username}` : "Profil pemain"}</small></div>
       <Link className="lounge-game-hub" href="/games">🎮 HUB GAME</Link>
       <button type="button" className="lounge-back-rooms" disabled={roomBusy} onClick={() => void switchAccount()}>GANTI AKUN</button>
       <Link className="lounge-profile" href="/profile" aria-label="Profil pemain">{player ? <AvatarThumbnail config={player.avatar_config} avatarKey={player.avatar_key} name={player.display_name}/> : "👤"}</Link>
     </header>
     <section className="room-browser-content">
-      <div className="room-browser-heading"><span>ARENA BERMAIN</span><h1>Pilih Room Balapan</h1><p>Masuk ke room teman atau buat room baru untuk berkumpul.</p></div>
+      <div className="room-browser-heading"><span>SELAMAT DATANG DI GRISAN UNIVERSE</span><h1>Temukan Ruang Bermain</h1><p>Berkumpul bersama teman, jelajahi portal game, dan kumpulkan pengalaman bermain.</p></div>
       <div className="room-browser-actions">
         <small className="room-start-note">POSISI START ACAK OTOMATIS</small>
-        <button className="room-create-button" disabled={roomBusy || loading} onClick={() => void createRoom()}>＋ BUAT ROOM</button>
+        <button className="room-create-button" disabled={roomBusy || loading} onClick={() => void createRoom()}>＋ BUAT ROOM BALAPAN</button>
         <button className="room-refresh-button" disabled={roomBusy} onClick={() => void refreshRooms()}>↻ SEGARKAN</button>
         <form className="room-code-form" onSubmit={(event) => { event.preventDefault(); void joinRoom(roomCode); }}>
           <input value={roomCode} onChange={(event) => setRoomCode(event.target.value.toUpperCase().replace(/[^A-HJ-NP-Z2-9]/g, "").slice(0, 6))} placeholder="KODE ROOM" aria-label="Kode room" maxLength={6}/>
           <button disabled={roomBusy || roomCode.length !== 6}>GABUNG</button>
         </form>
       </div>
-      <div className="room-list-heading"><strong>ROOM TERSEDIA</strong><span>{rooms.length} ROOM</span></div>
+      <section className="lounge-world-portals" aria-label="Portal dunia game">
+        <div className="lounge-world-heading"><span>🪄 JELAJAHI UNIVERSE</span><h2>Pilih dunia permainanmu</h2><p>Setiap portal membawa petualangan yang berbeda.</p></div>
+        <div className="lounge-world-grid">{loungeGames.map((game) => <article className={`lounge-world-card lounge-world-${game.theme}`} key={game.id}>
+          <div className="lounge-world-art" aria-hidden="true"><span>{game.emoji}</span></div>
+          <div className="lounge-world-copy"><small>{game.tag}</small><strong>{game.title}</strong><span>{game.subtitle}</span><Link href={game.href}>MASUK PORTAL <b>→</b></Link></div>
+        </article>)}</div>
+        <p className="lounge-room-mode-note">Room bersama saat ini mendukung Grisan Circuit (balapan multiplayer). Game di Hub Game dapat dimainkan langsung; mode room bersama untuk setiap game akan ditambahkan setelah sesi server game tersebut tersedia.</p>
+      </section>
+      <div className="room-list-heading"><strong>ROOM BALAPAN TERSEDIA</strong><span>{rooms.length} ROOM</span></div>
       {loading ? <div className="room-empty-state">Menghubungkan ke Universe...</div> : rooms.length ? <div className="room-list-grid">
         {rooms.map((item) => <article className="room-list-card" key={item.id}>
           <div className="room-list-card-top"><span className="room-open-dot"/><small>MENUNGGU PEMAIN</small><b>{item.players.length}/{item.maxPlayers}</b></div>
@@ -411,7 +424,7 @@ export default function LoungeRoom() {
       <Link href="/" className="lounge-brand">✦ GRISAN UNIVERSE</Link>
       <div className="lounge-top-actions">
         <span className={roomChannelReady && roomPresenceReady ? "lounge-online is-connected" : "lounge-online is-connecting"} aria-live="polite"><i/> {roomChannelReady ? (roomPresenceReady ? onlineCount + " ONLINE" : "STATUS ONLINE TIDAK TERSEDIA") : "MENYAMBUNG"}</span>
-        <span className="lounge-room-toggle">ROOM {room.roomCode} · {room.players.length}/{room.maxPlayers}</span><button type="button" className="lounge-back-rooms" disabled={roomBusy} onClick={() => void leaveRoom()}>← DAFTAR ROOM</button><button type="button" className="lounge-back-rooms" disabled={roomBusy} onClick={() => void switchAccount()}>GANTI AKUN</button><Link className="lounge-game-hub" href="/games">🎮 HUB GAME</Link>
+        <span className="lounge-room-toggle">ROOM {room.roomCode} · {room.players.length}/{room.maxPlayers}</span><div className="lounge-account-chip"><span>AKUN AKTIF</span><strong>{player?.display_name || "Explorer"}</strong><small>{player?.username ? `KODE ${player.username}` : "Profil pemain"}</small></div><button type="button" className="lounge-back-rooms" disabled={roomBusy} onClick={() => void leaveRoom()}>← DAFTAR ROOM</button><button type="button" className="lounge-back-rooms" disabled={roomBusy} onClick={() => void switchAccount()}>GANTI AKUN</button><Link className="lounge-game-hub" href="/games">🎮 HUB GAME</Link>
       <Link className="lounge-profile" href="/profile" aria-label="Ubah avatar">{player ? <AvatarThumbnail config={player.avatar_config} avatarKey={player.avatar_key} name={player.display_name}/> : "👤"}</Link></div>
     </header>
     {announcement ? <div className="lounge-announcement" role="status"><span>📢</span><div><b>PENGUMUMAN ROOM</b><strong>{announcement}</strong></div></div> : null}
