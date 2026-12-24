@@ -57,6 +57,7 @@ Deno.serve(async (req: Request) => {
     text: validation.text,
     createdAt: new Date().toISOString(),
   };
+  // Private Broadcast is ephemeral; no database persistence or message history is enabled.
   const channel = admin.channel("universe:announcements", {
     config: { private: true, broadcast: { self: false } },
   });
