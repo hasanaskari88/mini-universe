@@ -24,4 +24,9 @@ Membatasi pembacaan ledger yang tidak diperlukan saat pengelola membuka daftar p
 - Uji visual browser, pencarian/pagination dengan sesi admin nyata, serta E2E dua akun/perangkat tetap dicatat terpisah dari CI.
 
 ## Status rilis
-- Batch disiapkan pada branch perf/admin-player-season-ledger; belum dianggap selesai sampai PR, CI, deployment Production (jika runtime berubah), dan arsip berhasil diverifikasi.
+- PR #21 dan koreksi PR #22 merged ke main; final source commit `b30a6803d02d43a177d57810568901161c16dd15`.
+- PR CI #906 dan #908 SUCCESS; Main CI #907 dan #909 SUCCESS: Content Pack tests, seluruh game/protocol/regression tests (termasuk test baru), validator, TypeScript, dan Production build.
+- Supabase Functions CI #124 dan #126 SUCCESS. Edge Function `admin-player-management` ACTIVE versi 20 dengan `verify_jwt:false` yang tetap melakukan validasi bearer token dan role admin di dalam handler.
+- Vercel Production READY: `dpl_2w6WZwcG6jJHVrEhqaRnUig3DtUu`; source commit final cocok; alias `https://mini-universe.vercel.app` aktif. Smoke check login HTTP 200; route admin tanpa sesi diarahkan ke login.
+- Code Archive #1370 SUCCESS: run `51599929770`, artifact `17773467750`, 591,290 bytes, SHA-256 `14db6eaa629e53aab104dbbda81d250eaa3a1c9ead02857958ba6fae866bbda2`, retensi sampai 24 Maret 2027.
+- Tidak ada schema, migration, RPC, RLS, Auth, dependency, atau write database baru. Misi Pulau tidak disentuh. Uji visual browser, interaksi dengan sesi admin nyata, dan E2E dua akun/perangkat masih pending dan tidak diklaim lulus.
