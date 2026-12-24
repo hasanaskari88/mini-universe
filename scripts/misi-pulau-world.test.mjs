@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {fileURLToPath} from "node:url";
 import {CAMERA_FOLLOW_CONFIG,stepCameraFollow} from "../lib/games/misi-pulau-camera.mjs";
-import {cameraRelativeMovement,resumeStartedAt} from "../lib/games/misi-pulau-controls.mjs";
+import {cameraRelativeMovement,cameraViewYaw,resumeStartedAt} from "../lib/games/misi-pulau-controls.mjs";
+import {getMissionCheckpointTrigger,createMissionRun,activateMissionQuestion,answerMissionQuestion} from "../lib/games/misi-pulau-free-roam.mjs";
 const read=p=>readFileSync(fileURLToPath(new URL(p,import.meta.url)),"utf8");
 const world=read("../app/games/misi-pulau/world.tsx"),room=read("../app/games/misi-pulau/client.tsx"),solo=read("../app/games/misi-pulau/solo-client.tsx"),view=read("../app/games/misi-pulau/game-view.tsx"),sql=read("../supabase/migrations/20261224094247_misi_pulau_free_roam_records.sql");
 
@@ -109,4 +110,43 @@ test("audio is generated locally and does not call Supabase or remote media",()=
 test("camera heading stays locked to its initial view while avatar facing changes",()=>{
  assert.match(world,/stepCameraFollow\(cameraFollow,\{x:local\.position\.x,z:local\.position\.z,yaw:cameraFollow\.yaw\},dt\)/);
  assert.match(world,/cameraRelativeMovement\(\{x:mx,y:mz\},cameraFollow\.yaw\)/);
+});
+
+test("movement uses the actual camera view yaw and never reads avatar yaw",()=>{
+ const forward=cameraRelativeMovement({x:0,y:-1},cameraViewYaw({x:0.6,y:0.8,z:0.8}));
+ assert.ok(Math.abs(forward.x-0.6)<1e-9);
+ assert.ok(Math.abs(forward.z-0.8)<1e-9);
+ const right=cameraRelativeMovement({x:1,y:0},cameraViewYaw({x:0,y:0,z:1}));
+ assert.deepEqual(right,{x:1,z:0});
+ assert.match(world,/camera\.getWorldDirection\(viewDirection\);const direction=cameraRelativeMovement/);
+ assert.doesNotMatch(world,/cameraRelativeMovement\(\{x:mx,y:mz\},local\.rotation\.y\)/);
+});
+test("camera follow continues while movement is disabled by pause or question panel",()=>{
+ const follow=world.indexOf("const nextCamera=stepCameraFollow");
+ const remote=world.indexOf("for(const item of remotes.values())");
+ const gate=world.indexOf("if(!disabledRef.current)");
+ assert.ok(follow>gate);
+ assert.ok(follow<remote);
+ assert.match(world,/camera\.lookAt\(look\.set\(cameraFollow\.x/);
+});
+test("checkpoint trigger re-arms after a correct answer and can open the next station",()=>{
+ let run=createMissionRun("checkpoint-trigger","solo",1700000000000);
+ const first=run.questions[0];
+ assert.deepEqual(getMissionCheckpointTrigger(run,{x:first.x,z:first.z},null),{questionId:first.id,resetTriggered:false});
+ run=activateMissionQuestion(run,first.id).run;
+ assert.deepEqual(getMissionCheckpointTrigger(run,{x:first.x,z:first.z},first.id),{questionId:null,resetTriggered:false});
+ run=answerMissionQuestion(run,first.answer).run;
+ assert.deepEqual(getMissionCheckpointTrigger(run,{x:first.x,z:first.z},first.id),{questionId:null,resetTriggered:true});
+ const second=run.questions[1];
+ assert.deepEqual(getMissionCheckpointTrigger(run,{x:second.x,z:second.z},null),{questionId:second.id,resetTriggered:false});
+});
+test("checkpoint trigger does not retrigger on wrong answer or completed station",()=>{
+ let run=createMissionRun("checkpoint-retry","solo",1700000000000);
+ const first=run.questions[0];
+ run=activateMissionQuestion(run,first.id).run;
+ const wrong=answerMissionQuestion(run,(first.answer+1)%101).run;
+ assert.deepEqual(getMissionCheckpointTrigger(wrong,{x:first.x,z:first.z},first.id),{questionId:null,resetTriggered:false});
+ run=answerMissionQuestion(wrong,first.answer).run;
+ assert.equal(getMissionCheckpointTrigger(run,{x:first.x,z:first.z},first.id).resetTriggered,true);
+ assert.equal(getMissionCheckpointTrigger(run,{x:first.x,z:first.z},null).questionId,null);
 });
