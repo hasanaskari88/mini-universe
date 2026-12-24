@@ -43,7 +43,7 @@ Grisan Universe tetap berfokus pada dunia bermain dan belajar: **Login → Loung
 - Mini Universe CI #799 SUCCESS pada source commit `74244ea7e3746d383bac2b60568c637783c698a3`: 56/56 game/protocol/security/checkpoint tests, 4/4 Content Pack tests, validator, TypeScript, dan production build lulus.
 - Database Migration CI #56 SUCCESS pada database disposable kosong untuk migration checkpoint sebelumnya. Enam migration Production di atas juga berhasil diterapkan berurutan; query pasca-migration mengonfirmasi objek dan policy inti.
 - Deployment Edge Functions berhasil membundel dan mengaktifkan kelima fungsi yang berubah/ditambahkan.
-- Code Archive terakhir yang sudah diverifikasi sebelum batch ini: #1147, artifact `17748171720`, source SHA `45a2680256670641771583df9d9bb4cb85a4fe12`. Arsip source terbaru setelah perbaikan batch ini harus diverifikasi terpisah; jangan menganggap arsip #1147 mencakup commit terbaru.
+- Mini Universe CI #807 SUCCESS pada commit `4ccd005e636d05e37184c658a6452a5da6a60859`: 58/58 game/protocol/security/checkpoint/regression tests, 4/4 Content Pack tests, validator, TypeScript, dan production build lulus. Code Archive #1172 SUCCESS untuk commit yang sama; artifact `17750062345`, 516,572 byte, SHA-256 `93a71dab886454693bde15cb354eddf8874feaf0353cd744304d09765e207fb1`.
 - Detail rencana rilis: [Batch Deployment Plan](BATCH_DEPLOYMENT_PLAN_2026-12-24.md).
 
 ## Pekerjaan lanjutan tanpa menunggu E2E
