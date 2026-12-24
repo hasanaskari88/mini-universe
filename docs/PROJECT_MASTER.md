@@ -1171,3 +1171,10 @@ Lounge browser memakai warna ceria, header identitas ringkas, dropdown Jelajahi 
 - Admin dapat memicu pengumuman dari Panel Pengelola; Edge Function memverifikasi role admin, membatasi pesan 160 karakter/tanpa tautan, dan tidak menyimpan pesan ke tabel.
 - Migration Production: `20261224041659_authorize_room_broadcast_and_universe_announcements`, sudah diterapkan dan diverifikasi melalui `pg_policies`.
 - Source Edge Function dan migration tersimpan di repo; deployment Edge Function/frontend belum dilakukan. E2E dua akun/perangkat masih pending.
+
+## Status komunikasi Universe — 24 Desember 2026
+- Chat room tetap berada di dropdown Lounge dan dibatasi ke anggota room; saat ini beroperasi pada fase waiting.
+- Ikon Broadcast global dipasang pada root layout sehingga listener lintas route; composer pengiriman hanya tersedia untuk admin.
+- Pesan bersifat ephemeral, tidak ditulis ke tabel. Validasi pesan menggunakan helper bersama dan diuji otomatis.
+- Jalur komunikasi tidak mengubah alur Grisan Circuit, tabel hasil, atau model biaya gameplay. Multiplayer Misi Pulau tetap menggunakan Broadcast diskret pada private room channel.
+- CI kode sedang diverifikasi; E2E dua akun/perangkat dan deployment fitur komunikasi belum dilakukan.
