@@ -84,3 +84,17 @@ Koreksi penting tentang beban:
 - Jika game hanya latihan lokal dan tidak perlu Hall of Fame, tidak perlu RPC hasil.
 
 Status inventaris: [x] kategori dan prioritas permainan dicatat; [x] target biaya interaksi dicatat; [ ] implementasi Misi Pulau; [ ] audit izin Broadcast send; [ ] E2E dua akun/perangkat.
+
+
+## Koreksi hasil audit izin Broadcast — 24 Desember 2026
+
+Dokumentasi resmi Supabase mengonfirmasi pendekatan yang lebih sederhana daripada relay Edge Function untuk setiap langkah:
+- Client dapat mengirim Broadcast langsung melalui WebSocket.
+- Policy RLS Broadcast/Presence dihitung ketika client bergabung ke private channel; tidak perlu query membership pada setiap pesan.
+- Broadcast client tidak disimpan secara default. Pesan hanya disimpan jika sender mengaktifkan `persist`; Broadcast dari database adalah jalur yang menyimpan row.
+- Dengan policy INSERT yang hanya mengizinkan extension `broadcast` dan memeriksa membership pada topic room, client dapat mengirim event turn tanpa request Edge Function per aksi dan tanpa row log permanen.
+- Jangan memberi izin extension `persistence`, jangan memakai `persist`, dan jangan membuat policy global.
+
+Audit source menemukan migration lama secara eksplisit menghapus policy `room members can send room broadcasts`; migration Presence yang aktif hanya mengizinkan extension `presence`. Maka implementasi Misi Pulau memerlukan satu migration policy yang sempit untuk Broadcast send anggota room. Ini bukan tabel baru dan bukan log game. Uji clean migration dan dua akun harus lulus sebelum dipakai.
+
+Referensi resmi: https://supabase.com/docs/guides/realtime/broadcast dan https://supabase.com/docs/guides/realtime/authorization.
