@@ -11,14 +11,14 @@ export type AvatarConfig = {
   shoeColor: string;
   outfitStyle: "tee" | "hoodie" | "jacket" | "overalls" | "varsity" | "dress" | "spacesuit" | "robe";
   accessory: "none" | "cap" | "beanie" | "headphones" | "glasses" | "bow" | "crown" | "comet" | "leaf" | "star";
-  accessoryColor: string;
+  accessoryColor: string;\n  wearable?: "none" | "scarf" | "backpack" | "wings" | "necklace" | "armband" | "utility-belt";
 };
 
 export const DEFAULT_AVATAR_CONFIG: AvatarConfig = {
   genderStyle: "masculine", skinColor: "#f5c49e", hairStyle: "short",
   hairColor: "#49352e", eyeColor: "#3b5273", shirtColor: "#ff875f",
   pantsColor: "#344b70", shoeColor: "#f7f8ff", outfitStyle: "tee",
-  accessory: "cap", accessoryColor: "#ffd45c",
+  accessory: "cap", accessoryColor: "#ffd45c", wearable: "none",
 };
 
 // Low-poly voxel character: shared by the editor preview and Lounge scene.
@@ -155,7 +155,7 @@ export function buildAvatarModel(c: AvatarConfig, index = 0) {
     arms.push(arm);
   }
 
-  // Accessories sit on the block head and stay inside its silhouette.
+  // Optional second slot: wearable accessories can combine with head/face accessories.\n  const wearable = c.wearable ?? "none";\n  if (wearable === "backpack") {\n    block(0.48, 0.55, 0.2, accent, 0, 1.13, -0.31);\n    block(0.12, 0.62, 0.12, dark, -0.29, 1.13, -0.19);\n    block(0.12, 0.62, 0.12, dark, 0.29, 1.13, -0.19);\n  }\n  if (wearable === "wings") {\n    for (const side of [-1, 1]) {\n      const wing = block(0.42, 0.56, 0.1, accent, side * 0.48, 1.4, -0.29);\n      wing.rotation.z = side * -0.28;\n      block(0.22, 0.22, 0.1, accent, side * 0.62, 1.67, -0.28);\n    }\n  }\n  if (wearable === "scarf") {\n    block(0.5, 0.13, 0.48, accent, 0, 1.58, 0.02);\n    block(0.13, 0.42, 0.08, accent, 0.18, 1.34, 0.25);\n  }\n  if (wearable === "necklace") {\n    block(0.36, 0.06, 0.06, accent, 0, 1.55, 0.25);\n    block(0.1, 0.13, 0.06, accent, 0, 1.43, 0.27);\n  }\n  if (wearable === "armband") {\n    for (const side of [-1, 1]) block(0.27, 0.09, 0.36, accent, side * 0.43, 1.26, 0);\n  }\n  if (wearable === "utility-belt") {\n    block(0.76, 0.12, 0.48, accent, 0, 0.78, 0);\n    block(0.13, 0.16, 0.08, dark, 0.25, 0.78, 0.27);\n  }\n\n  // Accessories sit on the block head and stay inside its silhouette.
   if (c.accessory === "cap") {
     block(0.82, 0.12, 0.76, accent, 0, 2.53, 0);
     block(0.9, 0.08, 0.38, accent, 0, 2.45, 0.29);
