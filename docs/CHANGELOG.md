@@ -601,3 +601,10 @@
 - Pada pemicu `workflow_run`, checkout dan nama artifact memakai SHA commit workflow yang lulus, sehingga isi arsip dapat dicocokkan dengan revision yang diuji.
 - Arsip #704 tetap tercatat sebagai arsip source commit `0c16e197404e11b19ba0774ec50f99bf1a025828`, bukan sebagai arsip dokumentasi/workflow terbaru.
 - Arsip yang mencakup perubahan workflow dan catatan ini masih menunggu workflow berikutnya; jangan menyebut #704 sebagai arsip final HEAD terbaru.
+
+## 24 Desember 2026 — Fondasi core Misi Pulau
+- Menambahkan `lib/games/misi-pulau-core.mjs`: reducer turn-based murni untuk co-op satu pion, dua layout pulau 6×6 deterministik, tiga artefak, tiga gerbang matematika, dan titik pulang.
+- Menambahkan `scripts/misi-pulau-core.test.mjs` untuk menguji validasi input/event, urutan sequence, giliran, gerakan valid/terblokir, tantangan salah/benar, immutability, kemenangan tim, dan keterjangkauan target.
+- Menambahkan perintah `npm run test:misi-pulau` dan `npm run test:games`; Mini Universe CI kini menjalankan tes game core.
+- Belum ada UI, room launch, Broadcast adapter, atau RPC hasil. Grisan Circuit dan katalog aktif tidak berubah.
+- CI dan arsip untuk commit implementasi final masih menunggu hasil workflow setelah batch perubahan ini.
