@@ -129,7 +129,7 @@ test("solo result persistence is scoped to its run and stale responses cannot up
   assert.ok(soloClient.includes('const savedRun=useRef("");'));
   assert.ok(soloClient.includes("savedRun.current===current.matchId"));
   assert.ok(soloClient.includes("savedRun.current=current.matchId"));
-  assert.match(soloClient, /runRef.current\?\.matchId === current\.matchId/);
+  assert.ok(soloClient.includes("runRef.current?.matchId===current.matchId"));
   assert.doesNotMatch(soloClient, /savedResultRef/);
 });
 
@@ -175,7 +175,7 @@ test("Misi Pulau result retry remains scoped to the same match and marks success
   const soloClient = readFileSync(fileURLToPath(new URL("../app/games/misi-pulau/solo-client.tsx", import.meta.url)), "utf8");
   assert.ok(soloClient.includes("p_run_id:current.matchId"));
   assert.ok(soloClient.includes("savedRun.current=current.matchId"));
-  assert.match(soloClient, /if\(error\)throw error/);
+  assert.ok(soloClient.includes("if(error)throw error"));
   const gameView = readFileSync(fileURLToPath(new URL("../app/games/misi-pulau/game-view.tsx", import.meta.url)), "utf8");
   assert.match(gameView, /COBA SIMPAN LAGI/);
 });
