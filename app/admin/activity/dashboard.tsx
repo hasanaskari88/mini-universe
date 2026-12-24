@@ -9,7 +9,7 @@ type Payload={error?:string;stats?:{players:number;classes:number;attempts:numbe
 const dateLabel=(v:string|null)=>v?new Date(v).toLocaleString("id-ID",{dateStyle:"medium",timeStyle:"short"}):"Belum ada";
 export default function AdminActivityDashboard(){
  const [seasons,setSeasons]=useState<Season[]>([]),[seasonName,setSeasonName]=useState(""),[seasonBusy,setSeasonBusy]=useState(false),[seasonError,setSeasonError]=useState(""),[seasonMessage,setSeasonMessage]=useState(""),[seasonConfirm,setSeasonConfirm]=useState(false);
- const [data,setData]=useState<Payload|null>(null),[busy,setBusy]=useState(true),[error,setError]=useState(""),[tab,setTab]=useState("ringkasan"),[playerSummaryLoaded,setPlayerSummaryLoaded]=useState(false);
+ const [data,setData]=useState<Payload|null>(null),[busy,setBusy]=useState(true),[error,setError]=useState(""),[tab,setTab]=useState("ringkasan"),[playerSummaryLoaded,setPlayerSummaryLoaded]=useState(false),[seasonLoaded,setSeasonLoaded]=useState(false);
  const [historySearch,setHistorySearch]=useState(""),[historyStatus,setHistoryStatus]=useState("all"),[historyType,setHistoryType]=useState("all"),[historySort,setHistorySort]=useState("newest"),[historyPage,setHistoryPage]=useState(0);
  const loadPlayerSummary=useCallback(async()=>{
   setBusy(true);setError("");
@@ -46,15 +46,15 @@ export default function AdminActivityDashboard(){
   setSeasonBusy(true);setSeasonError("");
   const {data:result,error:invokeError}=await createClient().functions.invoke<{error?:string;seasons?:Season[]}>("admin-player-management",{body:{action:"season-list"}});
   if(invokeError||result?.error){setSeasonError(result?.error??"Riwayat season belum dapat dimuat.");setSeasonBusy(false);return;}
-  setSeasons(result?.seasons??[]);setSeasonBusy(false);
+  setSeasons(result?.seasons??[]);setSeasonLoaded(true);setSeasonBusy(false);
  },[]);
- useEffect(()=>{if(tab==="season")void loadSeasons();},[tab,loadSeasons]);
+ useEffect(()=>{if(tab==="season"&&!seasonLoaded)void loadSeasons();},[tab,seasonLoaded,loadSeasons]);
  const startSeason=async()=>{
   if(!seasonConfirm){setSeasonConfirm(true);setSeasonMessage("Season aktif akan diarsipkan. Riwayatnya tetap aman; klasemen baru dimulai dari nol.");return;}
   setSeasonBusy(true);setSeasonError("");setSeasonMessage("");
   const {data:result,error:invokeError}=await createClient().functions.invoke<{error?:string;message?:string}>("admin-player-management",{body:{action:"season-create",name:seasonName.trim()}});
   if(invokeError||result?.error){setSeasonError(result?.error??"Season baru belum berhasil dibuat.");setSeasonBusy(false);setSeasonConfirm(false);return;}
-  setSeasonMessage(result?.message??"Season baru berhasil dimulai.");setSeasonName("");setSeasonConfirm(false);await loadSeasons();await refreshAll(0);setSeasonBusy(false);
+  setSeasonMessage(result?.message??"Season baru berhasil dimulai.");setSeasonName("");setSeasonConfirm(false);await loadSeasons();setSeasonBusy(false);
  };
  const stats=data?.stats;
  return <section className="admin-activity">
