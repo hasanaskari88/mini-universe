@@ -461,3 +461,15 @@ Catatan: validasi source/CI bukan bukti E2E. Tidak ada deployment Production/Pre
 - [ ] Akun player ditolak saat mencoba mengirim broadcast global; admin berhasil.
 - [ ] Uji logout, pergantian akun, token refresh, reconnect, rate limit, dan kegagalan jaringan.
 - Catatan: tes unit dan Deno check tidak menggantikan E2E WebSocket dua akun/perangkat. Jangan menyatakan fitur live sampai frontend dan Edge Function dideploy.
+
+## Misi Pulau core — 24 Desember 2026
+- [x] Jumlah pemain 2–8, ID unik, dan matchId valid.
+- [x] Determinisme state/layout dari matchId.
+- [x] Penolakan event malformed, payload >512 karakter, match salah, sequence lama/lompat, dan aktor bukan giliran.
+- [x] Penolakan arah gerak tidak dikenal, gerakan keluar peta, dan gerakan ke tembok tanpa mengubah sequence.
+- [x] Pergantian giliran, tantangan gerbang, gerakan saat tantangan pending, jawaban salah, dan jawaban benar.
+- [x] Transisi state immutable, game selesai, dan target peta tetap terjangkau pada kedua layout.
+- [ ] Uji adapter Realtime dua akun dan isolasi antar-room.
+- [ ] Uji host disconnect/reconnect dan snapshot.
+- [ ] Uji satu kali RPC hasil idempoten per pemain.
+- Catatan: tes core Node tidak menguji WebSocket atau otorisasi RLS; jangan menyamakan keduanya.
