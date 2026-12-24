@@ -345,6 +345,10 @@ export default function LoungeRoom() {
 
   async function leaveRoom() {
     if (!room) return;
+    if (room.gameSlug === "misi-pulau" && room.status === "starting") {
+      setRoomError("Misi Pulau sedang berlangsung. Kembali ke permainan atau tunggu tim menyelesaikannya.");
+      return;
+    }
     setRoomBusy(true); setRoomError("");
     try {
       await lobbyAction("leave", { roomId: room.id });
@@ -356,6 +360,10 @@ export default function LoungeRoom() {
   }
 
   async function switchAccount() {
+    if (room?.gameSlug === "misi-pulau" && room.status === "starting") {
+      setRoomError("Selesaikan Misi Pulau terlebih dahulu sebelum mengganti akun.");
+      return;
+    }
     setRoomBusy(true); setRoomError("");
     // Leaving is best-effort here: an unavailable lobby must not trap the player
     // in the current account. The server-side room expiry/admin recovery remains
