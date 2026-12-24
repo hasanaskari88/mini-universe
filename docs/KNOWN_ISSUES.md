@@ -17,7 +17,7 @@ Tanggal pembaruan: 24 Desember 2026.
 
 - [x] Audit UX Lounge: akun aktif terlihat di browser room dan room aktif; portal game dibangun dari katalog; scroll browser room kembali natural.
 - [x] Hall of Fame membedakan poin resmi ledger dari hasil balapan server dan menjelaskan kondisi seluruh poin masih nol.
-- [x] Runtime UX Lounge sudah dideploy ke Production (`dpl_6Zumoddsm4TkDAjdqrJK3Q753Xa1`); HTTP smoke test `/lounge`, `/games`, `/leaderboard` memberi 200. E2E akun dan visual tetap pending.
+- [x] Runtime UX Lounge sudah dideploy ke Production (`dpl_H9cRpPWdu64ZHKskGG81q3mheMsp`); HTTP smoke test `/lounge`, `/games`, `/leaderboard` memberi 200. E2E akun dan visual tetap pending.
 
 - [x] Production Vercel READY pada deployment `dpl_7qq5i4gD6HWXR8QYhNvPBxa6JsXh`.
 - [x] Empat migration room/gameplay/admin/Presence sudah diterapkan; ledger Production dan file source sinkron 30/30.
