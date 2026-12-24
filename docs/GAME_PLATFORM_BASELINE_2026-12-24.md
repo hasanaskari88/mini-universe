@@ -1,0 +1,155 @@
+# Baseline Platform Game Grisan Universe
+
+Tanggal: 24 Desember 2026  
+Status: kontrak fondasi produk dan runtime; bukan klaim semua game atau multiplayer sudah aktif.
+
+## Tujuan
+
+Menjadikan Grisan Universe sebagai hub untuk banyak game belajar yang ringan, berbeda mekanik, mudah ditambahkan, dan bisa dimainkan sendiri maupun bersama teman. Grisan Circuit tetap satu game dengan alur balapan yang sudah ada. Fondasi baru tidak boleh mengubah alur tersebut.
+
+Prinsip: Fun First, HTML-first, mobile-friendly, mulai cepat, aset ringan, gameplay berjalan di browser, dan Supabase hanya dipakai untuk identitas/room yang memang sudah ada serta pencatatan hasil akhir bila diperlukan.
+
+## Bentuk platform
+
+Satu game tidak harus memakai satu framework. Pilih bentuk paling sederhana sesuai kebutuhan:
+
+1. **Single HTML** — pilihan default untuk game kecil. HTML, CSS, dan JavaScript berjalan di browser; aset lokal seperlunya.
+2. **HTML + shared helper** — gunakan helper lokal bersama untuk hasil, audio, kontrol, atau utilitas yang memang dipakai beberapa game.
+3. **Next.js page + game canvas/DOM** — hanya bila game membutuhkan integrasi UI/akun/room yang tidak praktis dibungkus HTML.
+4. **Room multiplayer** — game HTML tetap menjadi renderer/gameplay; halaman wrapper atau adapter room menangani sinkronisasi event. Jangan menanam Supabase client terpisah di setiap game.
+
+Tidak ada kewajiban memakai engine 3D, framework game, WebGL, atau library multiplayer. Gunakan Canvas/DOM/CSS terlebih dahulu; 3D hanya jika benar-benar menambah kesenangan dan masih ringan.
+
+## Kontrak katalog game
+
+Katalog `app/games/catalog.ts` adalah daftar resmi satu-satunya untuk Hub dan portal Lounge. Setiap game baru perlu metadata yang konsisten:
+
+- `id`: slug stabil, tidak berubah setelah hasil tercatat.
+- `title`, `subtitle`, `description`, `emoji`, `theme`, `tag`: informasi tampilan.
+- `playMode`: solo, cooperative, atau turn-based/team.
+- `launchMode`: standalone atau room.
+- `resultPolicy`: local-only atau record-on-finish.
+- `href`: jalur peluncuran yang aman dan lokal.
+
+Katalog tidak menjadi database. Metadata statis disimpan di GitHub dan dibangun bersama website. Game yang belum siap tidak perlu dipublikasikan sebagai aktif.
+
+## Kontrak runtime game HTML
+
+- Game menerima konfigurasi peluncuran melalui URL/query yang divalidasi wrapper atau melalui pesan awal dari parent.
+- Gameplay, soal, jawaban, skor sementara, timer, animasi, suara, dan progres sesi berada di browser.
+- Game tidak memanggil Supabase langsung.
+- Hasil akhir dikirim lewat `window.GrisanUniverseResult.submit(...)` yang sudah ada; wrapper memvalidasi origin, iframe source, slug, runId, dan ringkasan sebelum memanggil RPC idempoten.
+- `resultPolicy: local-only` berarti tidak mengirim RPC hasil.
+- `resultPolicy: record-on-finish` berarti paling banyak satu RPC per pemain saat sesi selesai; retry memakai runId yang sama.
+- Tidak ada autosave, event analytics, logging per jawaban, per gerakan, atau per frame.
+- Game wajib memiliki tombol kembali/keluar yang jelas dan tidak boleh mengunci navigasi Lounge.
+
+## Kontrak multiplayer hemat
+
+Urutan pilihan:
+1. Solo lokal bila tujuan permainan tidak membutuhkan pemain lain.
+2. Co-op/turn-based bila aksi pemain dapat dibuat diskret.
+3. Sinkronisasi room hanya untuk aksi yang mengubah state bersama.
+4. Hindari gerak kontinu/physics multiplayer sebagai baseline.
+
+Untuk game room:
+- Reuse membership, host, kapasitas, leave, dan private topic `racing-room:<roomId>` yang sudah ada.
+- Jangan membuat room kedua, tabel state game, log aksi, polling, heartbeat, atau koneksi baru per game.
+- Satu private Realtime channel per room/pemain selama berada di room. Presence hanya status online.
+- Event Broadcast kecil dan diskret: launch, action, challenge, turn/state update, snapshot, finish.
+- Payload membawa `matchId`, `seq`, `actorId`, dan action minimum. Batasi ukuran, validasi bentuk, abaikan duplikat/lama.
+- Peta dan state awal dibangun deterministik dari seed/matchId agar tidak perlu mengirim seluruh state berulang kali.
+- Host coordinator untuk prototipe; host putus berarti pause dan kembali ke room. Tidak perlu host migration pada baseline.
+- Tidak ada penulisan database selama giliran berlangsung.
+- Maksimal satu RPC hasil akhir per pemain jika hasil memang masuk Hall of Fame.
+- Broadcast ephemeral tidak menulis row log bila `persist` tidak diaktifkan, tetapi tetap memakai kuota Realtime, bandwidth, dan koneksi WebSocket. Jaga event tetap jarang dan ringkas.
+
+### Catatan otorisasi
+
+Chat room saat ini dikirim melalui Edge Function dengan service role; hal itu tidak membuktikan browser player boleh mengirim Broadcast langsung. Audit source menyatakan policy INSERT untuk extension `broadcast` belum tersedia, sementara policy Presence terpisah. Sebelum client mengirim event game, tambahkan hanya policy sempit yang memeriksa `auth.uid()` sebagai anggota room dan topic `racing-room:<roomId>`; jangan memberi izin `persistence`. Ini dapat memerlukan satu migration policy, tetapi bukan tabel game/log dan tidak menambah write database per aksi. Uji clean migration dan dua akun sebelum digunakan.
+
+## Kontrak peta modular
+
+Game berbasis peta menggunakan **Map Pack** statis, bukan tabel database.
+
+- Satu Map Pack memiliki `mapId`, `version`, ukuran/grid, titik awal/tujuan, dan daftar area/chunk.
+- Area/chunk memiliki ID stabil, koordinat/posisi sambungan, jenis medan, jalur/gerbang, objek, dan referensi tantangan.
+- Peta dapat dikembangkan dengan menambahkan chunk baru di sisi/arah mana pun tanpa mengubah chunk lama.
+- Sambungan antarchunk menggunakan port/edge yang eksplisit agar jalur tidak putus.
+- Seed/matchId memilih variasi dekorasi atau urutan tantangan, tetapi topologi peta dan jawaban harus dapat direproduksi di semua browser.
+- Simpan Map Pack sebagai JSON/JS lokal di `public/games/maps/<game>/<map-pack>.json` atau modul lokal. Versi map disertakan dalam match start.
+- Untuk rilis pertama cukup satu peta kecil yang disusun manual. Generator/procedural map baru ditambahkan bila peta manual sudah terasa terbatas.
+- Peta baru dapat ditambahkan sebagai Map Pack atau chunk baru; tidak memerlukan migration atau row database.
+
+Contoh bentuk konseptual:
+
+```ts
+type MapPack = {
+  mapId: string;
+  version: number;
+  seedMode: "fixed" | "match";
+  chunks: Array<{
+    id: string;
+    x: number;
+    y: number;
+    width: number;
+    height: number;
+    connections: Array<{ edge: "north" | "east" | "south" | "west"; targetChunkId: string }>;
+    cells: Array<{ x: number; y: number; kind: "path" | "wall" | "gate" | "goal" | "artifact" }>;
+  }>;
+};
+```
+
+## Inventaris jenis permainan
+
+Bank ide dan prioritas detail ada di [Inventaris Game Fun First](GAME_INVENTORY_FUN_FIRST_2026-12-24.md). Keluarga mekanik yang perlu ditampung fondasi:
+
+- Balapan edukatif: Grisan Circuit.
+- Runner/arcade lokal: Dikejar Macan, Charlie Sirkus 3D.
+- Peta, labirin, puzzle dan eksplorasi: Misi Pulau, Misi Harta Karun, Jelajah Angkasa.
+- Bangun/konstruksi kooperatif: Bangun Bersama.
+- Memori, kata, cerita, kuis estafet: Tantangan Ingatan, Puzzle Kata, Kuis Estafet.
+- Simulasi ringan/merawat: Kebun Ajaib.
+- Ronde strategi/ketangkasan: Arena Bola Mini, Mini Golf/Lempar Sasaran.
+- Ritme/pola: Kreasi Musik.
+
+Ini inventaris opsi, bukan janji semua dibuat. Game baru boleh ditambahkan bila mekaniknya berbeda, ringan, aman untuk anak, dan tetap sesuai tujuan bermain-belajar.
+
+## Anggaran layanan dan database
+
+| Kegiatan | Target |
+|---|---|
+| Memuat game solo | Aset statis; tidak ada query tambahan |
+| Bermain solo | 0 request Supabase |
+| Memuat room | Memakai alur room yang ada |
+| Multiplayer berjalan | 0 query/insert database per aksi; hanya Broadcast ephemeral yang diperlukan |
+| Presence | Status online saja; tanpa heartbeat buatan |
+| Menyimpan hasil | Maksimal 1 RPC per pemain di akhir; opsional |
+| Latihan lokal tanpa poin | 0 request hasil |
+
+Batas ini adalah target desain, bukan jaminan kapasitas. Ukur penggunaan Realtime sebelum menaikkan jumlah pemain; jangan mengorbankan pengalaman hanya demi menghindari database jika satu event kecil sudah cukup.
+
+## Gerbang penerimaan setiap game
+
+- Mekanik terasa berbeda dari game yang sudah ada.
+- Dapat dimulai cepat dan dipahami anak tanpa tutorial panjang.
+- Sesi singkat, responsif di HP/perangkat sekolah.
+- Tidak membuat request Supabase berulang.
+- Multiplayer tahan terhadap event duplikat/lama dan tab tertunda.
+- Keluar/kembali ke Lounge jelas.
+- Hasil hanya dikirim sekali saat selesai jika diperlukan.
+- Source, katalog, dokumentasi, CI, dan Code Archive diperbarui bersama.
+
+## Urutan fondasi dan implementasi
+
+1. [x] Inventaris jenis game dan prinsip hemat layanan.
+2. [x] Tetapkan kontrak katalog, HTML runtime, hasil, multiplayer, dan Map Pack.
+3. [ ] Selaraskan metadata katalog website dengan kontrak.
+4. [ ] Audit/siapkan policy Broadcast send anggota room.
+5. [ ] Implementasi Misi Pulau minimum: satu Map Pack, satu room, giliran, satu kondisi menang.
+6. [ ] Tambahkan game lokal kecil (Tantangan Ingatan atau Puzzle Kata) tanpa backend.
+7. [ ] CI, archive, dan E2E dua akun sebelum mengaktifkan multiplayer untuk pemain.
+
+## Batas klaim
+
+Dokumen ini adalah baseline arsitektur. Katalog metadata dan kontrak hasil ringan sudah ada sebagian; peluncuran room untuk game tambahan, policy Broadcast send, Map Pack runtime, dan E2E belum dianggap selesai. Tidak ada deployment atau perubahan database pada pembuatan dokumen ini.
