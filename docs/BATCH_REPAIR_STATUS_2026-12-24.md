@@ -99,4 +99,4 @@ E2E tetap dicatat sebagai verifikasi lapangan tertunda. Ia akan ditanyakan kemba
 - Edge Function `activity-summary` mengembalikan riwayat terfilter beserta jumlah total dan metadata halaman. Ringkasan aktivitas terbaru tetap terpisah.
 - Tidak ada aksi hapus. Attempt, hasil, dan ledger poin dipertahankan sebagai rekam evaluasi. Penghapusan hanya dapat dipertimbangkan setelah kebijakan retensi dan dampak relasi disepakati.
 - Perubahan source: UI `29eb9b3`, Edge Function `4a783e8`, CSS `76334cf`, penyempurnaan UI `639169b` dan `b847885`.
-- Validasi CI untuk batch riwayat dan arsip setelah catatan ini: menunggu hasil workflow. E2E browser dua akun/perangkat tetap menunggu. Tidak ada migration apply, Edge Function deploy, atau deploy Preview/Production.
+- Mini Universe CI run `51470890053` **SUCCESS** (TypeScript check + production build); Supabase Functions CI run `51470829739` **SUCCESS** (Deno check); Code Archive run `51470890151` **SUCCESS**. Database Migration CI run `51470364244` **SUCCESS** untuk migration admin room. E2E browser dua akun/perangkat tetap menunggu. Tidak ada migration apply, Edge Function deploy, atau deploy Preview/Production.
