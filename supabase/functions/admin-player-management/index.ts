@@ -26,6 +26,67 @@ Deno.serve(async(req:Request)=>{
  if(profileError||profile?.role!=="admin")return reply({error:"Akses khusus pengelola."},403);
  let body:Record<string,unknown>;try{body=await req.json()}catch{return reply({error:"Data permintaan tidak valid."},400)}
 
+ if(body.action==="room-list"){
+  const page=Math.max(0,Math.min(1000,Number.isInteger(body.page)?Number(body.page):0));
+  const status=typeof body.status==="string"?body.status:"all";
+  const allowedStatuses=["all","waiting","starting","racing","finished","cancelled"];
+  if(!allowedStatuses.includes(status))return reply({error:"Filter status room tidak valid."},400);
+  let roomQuery=admin.from("racing_rooms")
+   .select("id,room_code,host_player_id,grade,max_players,status,created_at,updated_at,expires_at,started_at",{count:"exact"})
+   .order("created_at",{ascending:false}).order("id",{ascending:false})
+   .range(page*50,page*50+49);
+  if(status!=="all")roomQuery=roomQuery.eq("status",status);
+  const {data:rooms,error:roomError,count}=await roomQuery;
+  if(roomError)return reply({error:"Daftar room belum dapat dimuat."},500);
+  const roomIds=(rooms??[]).map(room=>room.id);
+  if(!roomIds.length)return reply({rooms:[],total:count??0,page,pageSize:50});
+  const {data:members,error:memberError}=await admin.from("racing_room_players")
+   .select("room_id,player_id,is_ready,joined_at").in("room_id",roomIds)
+   .order("joined_at",{ascending:true});
+  if(memberError)return reply({error:"Daftar pemain room belum dapat dimuat."},500);
+  const {data:attempts,error:attemptError}=await admin.from("racing_attempts")
+   .select("room_id,player_id,status,attempt_type,correct_count")
+   .in("room_id",roomIds).eq("attempt_type","race");
+  if(attemptError)return reply({error:"Ringkasan balapan room belum dapat dimuat."},500);
+  const profileIds=[...new Set([...(rooms??[]).map(room=>room.host_player_id),...(members??[]).map(member=>member.player_id)])];
+  const {data:profiles,error:profileReadError}=profileIds.length
+   ?await admin.from("game_profiles").select("id,username,display_name").in("id",profileIds)
+   :{data:[],error:null};
+  if(profileReadError)return reply({error:"Profil pemain room belum dapat dimuat."},500);
+  const byId=new Map((profiles??[]).map(profile=>[profile.id,profile]));
+  return reply({
+   rooms:(rooms??[]).map(room=>({
+    ...room,
+    host:byId.get(room.host_player_id)?.display_name??"Pengelola tidak ditemukan",
+    players:(members??[]).filter(member=>member.room_id===room.id).map(member=>({
+     id:member.player_id,
+     name:byId.get(member.player_id)?.display_name??"Pemain",
+     username:byId.get(member.player_id)?.username??"",
+     ready:member.is_ready
+    })),
+    raceAttempts:(attempts??[]).filter(attempt=>attempt.room_id===room.id).length,
+    activeAttempts:(attempts??[]).filter(attempt=>attempt.room_id===room.id&&attempt.status==="active").length
+   })),
+   total:count??0,page,pageSize:50
+  });
+ }
+
+ if(body.action==="room-force-close"){
+  const roomId=typeof body.roomId==="string"?body.roomId:"";
+  const reason=typeof body.reason==="string"?body.reason.trim().slice(0,300):"";
+  if(!validId(roomId))return reply({error:"ID room tidak valid."},400);
+  const {data:result,error}=await admin.rpc("force_close_racing_room",{
+   p_room_id:roomId,p_actor_player_id:userData.user.id,p_reason:reason||null
+  });
+  if(error)return reply({error:error.message?.includes("admin_only")?"Aksi ini khusus administrator.":"Room belum berhasil ditutup. Coba segarkan lalu periksa statusnya."},500);
+  const status=String(result);
+  if(status==="not_found")return reply({error:"Room tidak ditemukan."},404);
+  if(status==="finished")return reply({error:"Balapan sudah selesai. Riwayatnya tetap dipertahankan."},409);
+  if(status==="cancelled")return reply({ok:true,status,message:"Room sudah ditutup sebelumnya."});
+  if(status!=="closed")return reply({error:"Status penutupan room belum dapat dipastikan."},409);
+  return reply({ok:true,status,message:"Room berhasil ditutup. Attempt aktif ditandai gagal; riwayat dan poin tetap tersimpan."});
+ }
+
  if(body.action==="activity-summary"){
   const [profileResult,classResult]=await Promise.all([
    readAllPages((from,to)=>admin.from("game_profiles").select("id,username,display_name,class_id,created_at").eq("role","player").order("display_name").order("id").range(from,to)),
