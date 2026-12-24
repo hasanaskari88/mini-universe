@@ -7,7 +7,7 @@ values (
   'misi-pulau',
   'Misi Pulau',
   'Petualangan kerja sama: kumpulkan artefak dan pecahkan tiga gerbang matematika bersama teman.',
-  '/games/misi-pulau',
+  '/lounge?game=misi-pulau,
   '🏝️',
   true,
   30,
