@@ -6,6 +6,7 @@
   <title>DIKEJAR MACAN - 3D Runner & Kuis</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="/games/universe-result-bridge.js"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap');
     * { box-sizing: border-box; user-select: none; -webkit-user-select: none; }
@@ -910,15 +911,13 @@
     function reportUniverseResult() {
       if (resultReported) return;
       resultReported = true;
-      window.parent.postMessage({
-        type: 'grisan-universe:game-complete',
-        slug: 'dikejar-macan',
-        runId: crypto.randomUUID(),
+      window.GrisanUniverseResult?.submit({
+        slug: "dikejar-macan",
         points: correctAnswers * 10,
         score: Math.floor(score),
         correctCount: correctAnswers,
         totalQuestions: 5
-      }, window.location.origin);
+      });
     }
 
     // UI References
