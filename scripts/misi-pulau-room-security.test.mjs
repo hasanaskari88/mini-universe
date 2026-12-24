@@ -37,3 +37,13 @@ test("only the authenticated room host can publish state snapshots", () => {
   assert.match(migration, /payload ->> 'hostPlayerId' = \(select auth\.uid\(\)\)::text/);
   assert.match(migration, /r\.host_player_id = \(select auth\.uid\(\)\)/);
 });
+
+
+test("Misi Pulau room start accepts one player and caps the roster at fifteen", () => {
+  const lobby = readFileSync(fileURLToPath(new URL("../supabase/functions/racing-lobby/index.ts", import.meta.url)), "utf8");
+  const roomUi = readFileSync(fileURLToPath(new URL("../app/lounge/room.tsx", import.meta.url)), "utf8");
+  assert.match(lobby, /room\.players\.length < 1 \|\| room\.players\.length > 15/);
+  assert.match(lobby, /Misi Pulau mendukung 1–15 pemain/);
+  assert.match(roomUi, /room\.players\.length < 1/);
+  assert.match(roomUi, /MULAI MISI \(1–15 PEMAIN\)/);
+});
