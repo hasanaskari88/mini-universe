@@ -1495,3 +1495,11 @@ Lounge browser memakai warna ceria, header identitas ringkas, dropdown Jelajahi 
 - Manual pause freezes elapsed time and saves solo checkpoint via existing RPC or room state to sessionStorage. Resume shifts startedAt so paused time is excluded.
 - Local synthesized SFX/music use Web Audio API; mute available; no external audio or Supabase dependency.
 - No schema, Edge, Realtime, or dependency changes. See CHANGELOG for batch verification gates.
+
+
+### Production release — Misi Pulau controls/pause/audio
+- Main source `1c83c04d371fd6f0d03e37dfc023b7ceced64987`; PR #8 plus formatting hotfix PR #9.
+- Mini Universe CI #880 SUCCESS: 90/90 game regression tests, 4/4 Content Pack tests, validator, TypeScript, Production build.
+- Production Vercel READY: `dpl_5GJUWrYfxno4YQxLKXatvSGnUMUi`; primary alias `mini-universe.vercel.app`.
+- Code Archive #1292, artifact `17759012072`, 560,964 bytes, SHA-256 `f0669a9b3a8f5f60e4111d29a0ba4a69ee28591129eaf5cf3ca76c851ee2c633`.
+- No Supabase schema/Edge/Realtime changes. Real-device visual/audio and two-device E2E remain pending.
