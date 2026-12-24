@@ -1598,3 +1598,13 @@ Lounge browser memakai warna ceria, header identitas ringkas, dropdown Jelajahi 
 - Tidak ada perubahan Supabase/schema/RLS/RPC/Edge Function/dependency dan tidak ada deploy Production baru dari batch ini.
 - Uji visual browser/WebGL desktop/HP dan konsistensi avatar setelah simpan/muat ulang masih pending; jangan menganggap CI sebagai E2E.
 
+## Avatar Studio — putar preview & aksesori dua slot — 24 Desember 2026
+- PR #18 merged ke `main`; commit `0a8a5de8c6c809e1269a295a9fd26c5fd12df93d`.
+- Preview 3D kini dapat diputar dengan drag horizontal, tombol putar kiri/kanan 45°, dan reset tampak depan; sudut putaran dipertahankan ketika pilihan avatar berubah.
+- Menambah slot aksesori tambahan (syal, ransel, sayap, kalung, gelang lengan, sabuk alat) yang dapat dikombinasikan dengan aksesori kepala/wajah. Editor, builder 3D preview/Lounge, thumbnail SVG, hidden form, dan server allowlist sinkron.
+- Field `wearable` opsional untuk kompatibilitas config lama; form lama tanpa field baru diterima sebagai `none`.
+- Regression test `scripts/avatar-studio.test.mjs` ditambahkan ke `npm run test:games`, memeriksa opsi lintas layer, pointer rotation, dan kompatibilitas data lama.
+- PR CI #901 dan Main CI #902 SUCCESS: Content Pack, game/protocol/regression, validator, TypeScript, Production build.
+- Production READY: `dpl_6ZyajMjJKNuDDWkuLst5wsx5kX4m`, source commit di atas; alias utama aktif.
+- Code Archive #1355: artifact `17772330571`, 581,226 bytes, SHA-256 `27d77a1b9f691880d082208e30678578ac07e9dbb7e514aa73946dcdd62dce4a`.
+- Tidak ada perubahan Supabase/database/schema/RPC/Edge Function/dependency. Browser visual/WebGL, drag mouse/touch, save-reload, dan Lounge desktop/HP masih pending verifikasi nyata.
