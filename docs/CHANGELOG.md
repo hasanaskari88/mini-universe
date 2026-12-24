@@ -4,7 +4,12 @@
 - Ringkasan season membatasi pembacaan point events dan racing attempts ke 30 season terbaru yang ditampilkan; event tanpa season dan season di luar daftar tidak ikut dipindai.
 - Agregasi dipisah ke helper murni dengan regression test untuk pagination, poin per peserta, pemain unik, dan ringkasan season.
 - Tidak ada perubahan database/schema/migration/RPC/RLS/Auth, aturan poin, dependency, atau write baru. Misi Pulau tidak disentuh.
-- CI, deploy Production, dan Code Archive menunggu gerbang batch; uji browser admin dan E2E nyata tetap dicatat terpisah.
+- PR #21 dan koreksi PR #22 merged ke main; commit final `b30a6803d02d43a177d57810568901161c16dd15`.
+- PR CI #906 dan #908 SUCCESS; Main CI #907 dan #909 SUCCESS, termasuk Content Pack, game/protocol/regression, validator, TypeScript, dan Production build. Supabase Functions CI #124 dan #126 SUCCESS.
+- Supabase Edge Function `admin-player-management` aktif versi 20; `verify_jwt:false` dipertahankan karena fungsi memverifikasi bearer token dan role admin di dalam handler.
+- Vercel Production READY: `dpl_2w6WZwcG6jJHVrEhqaRnUig3DtUu`, source commit final sama dengan main; alias `https://mini-universe.vercel.app` aktif. Smoke check login HTTP 200; halaman admin tanpa sesi diarahkan ke login. Ini bukan uji interaksi admin terautentikasi.
+- Code Archive #1370 SUCCESS: run `51599929770`, artifact `17773467750`, 591,290 bytes, SHA-256 `14db6eaa629e53aab104dbbda81d250eaa3a1c9ead02857958ba6fae866bbda2`, source commit final; retensi sampai 24 Maret 2027.
+- Tidak ada perubahan schema, migration, RPC, RLS, Auth, dependency, atau write database baru. Misi Pulau tidak disentuh. Uji visual admin dan E2E dengan sesi admin nyata tetap pending.
 
 ## Batch optimasi riwayat aktivitas admin — 24 Desember 2026
 - PR #20 merged ke `main`; commit `6bf6ac4beb49394c6b2be322e20ca74d3eca0b5e`.
