@@ -1,3 +1,12 @@
+## 24 Desember 2026 — arsitektur data terbagi dan pemrosesan offline
+
+- Menetapkan pemisahan tanggung jawab: Supabase untuk identitas/profil/room/season/ledger; repository untuk katalog, aset, soal kasual, dan Map Pack; browser untuk state sesi; Realtime untuk event sementara.
+- Pengolahan konten dapat dipisah menjadi tool lokal/offline ringan yang impor, validasi, pratinjau, dan ekspor ContentPack JSON berversi tanpa kredensial atau koneksi ke database Production.
+- Tidak menambah database kedua, microservice, broker, tabel, migration, Edge Function, atau deployment. Pemisahan dilakukan melalui domain dan kontrak data terlebih dahulu.
+- Target Supabase tetap: nol query/insert per aksi, maksimal satu RPC hasil per pemain di akhir jika diperlukan. Realtime tetap memakai kuota pesan/koneksi.
+- Status: arsitektur terdokumentasi; validator, content loader, dan tool offline belum diimplementasikan. CI dan Code Archive mengikuti commit dokumentasi ini.
+- Detail: [Arsitektur Data Terbagi](UNIVERSE_DATA_ARCHITECTURE_2026-12-24.md).
+
 ## 24 Desember 2026 — baseline platform multi-game
 
 - Menyatukan inventaris permainan dengan kontrak baseline website: katalog tunggal, HTML-first runtime, hasil opsional satu kali di akhir, sinkronisasi room berbasis event, dan Map Pack modular.
