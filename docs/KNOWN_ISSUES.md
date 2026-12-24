@@ -99,3 +99,11 @@ Status audit pendukung: [Audit Terpadu Admin, Lounge, Hub Game, dan Hasil](UNIVE
 - [x] Supabase Functions CI run 51473501497 SUCCESS.
 - [x] Code Archive run 51473683224 SUCCESS; artifact 17722171230.
 - [ ] E2E dua akun/perangkat dan konfirmasi private-channel authorization pada browser nyata.
+
+
+### Private Realtime channel — koreksi audit 24 Desember 2026
+- [x] Bootstrap token pemain sebelum private channel subscribe dan validasi identitas sesi.
+- [x] Pastikan pembaruan token berikutnya tetap ditangani Supabase Auth SDK.
+- [ ] Buktikan subscribe private topic sukses dari browser nyata; HTTP WebSocket 101 saja belum cukup.
+- [ ] Uji reconnect, perubahan roster, chat, dan leave dengan dua akun/perangkat.
+- [ ] Production migration ledger masih tertinggal dari migration repo; belum ada apply/deploy.
