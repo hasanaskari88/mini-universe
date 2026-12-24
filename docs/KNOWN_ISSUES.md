@@ -7,7 +7,7 @@ Tanggal pembaruan: 24 Desember 2026.
 ## Belum selesai
 
 - [ ] Integrasi assignment paket soal CBT ke runtime: endpoint resmi `GET /api/integrations/grisan/questions` belum ditemukan pada branch main CBT rekanan. Grisan Circuit tetap memakai generator soal server sebagai fallback.
-- [ ] Multiplayer untuk game tambahan Hub. Saat ini Dikejar Macan dan Charlie Sirkus 3D dimainkan mandiri; hasil akhirnya dicatat satu kali ke ledger. Prioritaskan pendekatan ringan yang memakai room/Reatime yang sudah ada bila cocok, tanpa request per soal/gerakan, tanpa polling, dan tanpa tabel baru. Jangan mengubah Grisan Circuit.
+- [ ] Multiplayer untuk game tambahan Hub. Saat ini Dikejar Macan dan Charlie Sirkus 3D dimainkan mandiri; hasil akhirnya dicatat satu kali ke ledger. Prioritaskan pendekatan ringan yang memakai room/Realtime yang sudah ada bila cocok, tanpa request per soal/gerakan, tanpa polling, dan tanpa tabel baru. Jangan mengubah Grisan Circuit.
 - [ ] E2E dua akun/perangkat: create/join room, SIAP opsional, countdown, lima soal, BOOST, finish, hasil, leaderboard, leave, host transfer, force-close admin, dan hasil game santai → ledger → Hall of Fame/riwayat.
 - [ ] Reconnect Realtime dan pemeriksaan visual desktop/mobile.
 - [ ] Uji kapasitas bertahap sampai target awal 20–100 pemain; jangan menganggap kapasitas terbukti dari CI.
