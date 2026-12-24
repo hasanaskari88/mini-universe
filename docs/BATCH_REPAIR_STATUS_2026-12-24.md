@@ -131,3 +131,10 @@ E2E tetap dicatat sebagai verifikasi lapangan tertunda. Ia akan ditanyakan kemba
 - Source commits: `b4a0756` (Realtime token/reconnect snapshot + UI readiness), `a093cc2` (migration), `0a13862` (hapus pesan gate lama), `e0ac730` (timeout request).
 - Supabase Functions CI run `51473501497` **SUCCESS**. Mini Universe CI run `51473683161`: TypeScript check **SUCCESS**, production build masih berjalan pada saat catatan ini ditulis. Code Archive run `51473683224` **SUCCESS**, artifact `17722171230` untuk source commit `e0ac73026882a3444c24e806eb4cb83902e71d10` (berlaku sampai 24 Maret 2027).
 - E2E dua akun/perangkat dan uji langsung tombol SIAP/keluar saat koneksi putus tetap menunggu. Tidak ada deploy Edge Function, migration apply Production, atau deploy Vercel.
+
+
+### Validasi final batch room — 24 Desember 2026
+- Mini Universe CI run 51473683161 **SUCCESS**: TypeScript check dan production build lulus untuk source commit e0ac730.
+- Database Migration CI run 51473441190 **SUCCESS**: seluruh migration lulus diterapkan pada database lokal disposable yang kosong.
+- Supabase Functions CI run 51473501497 **SUCCESS**: pemeriksaan Edge Function lulus.
+- Code Archive run 51473683224 **SUCCESS**, artifact 17722171230 untuk source commit e0ac730 (berlaku sampai 24 Maret 2027). Sinkronisasi arsip terakhir setelah pembaruan dokumen ini akan dijalankan melalui commit source komentar dokumentasi.
