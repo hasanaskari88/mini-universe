@@ -11,7 +11,7 @@
     "validate:content-packs": "node scripts/validate-content-packs.mjs",
     "test:messages": "node --test scripts/message-validation.test.mjs",
     "test:misi-pulau": "node --test scripts/misi-pulau-core.test.mjs",
-    "test:games": "node --test scripts/message-validation.test.mjs scripts/misi-pulau-core.test.mjs scripts/misi-pulau-room-protocol.test.mjs scripts/misi-pulau-room-security.test.mjs scripts/room-catalog.test.mjs"
+    "test:games": "node --test scripts/message-validation.test.mjs scripts/misi-pulau-core.test.mjs scripts/misi-pulau-checkpoint.test.mjs scripts/misi-pulau-room-protocol.test.mjs scripts/misi-pulau-room-security.test.mjs scripts/room-catalog.test.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "0.12.7",
