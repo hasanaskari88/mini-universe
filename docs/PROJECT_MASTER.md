@@ -1155,3 +1155,10 @@ Lounge browser memakai warna ceria, header identitas ringkas, dropdown Jelajahi 
 - Grisan Circuit tetap satu game di antara beragam pengalaman. Prioritas multiplayer pertama adalah Misi Pulau (co-op bergiliran); game lokal HTML seperti Tantangan Ingatan/Puzzle Kata dapat ditambahkan dengan backend nol.
 - Prinsip biaya: nol query/insert database selama gameplay; Broadcast Realtime hanya untuk aksi diskret dan tetap diperhitungkan terhadap kuota Realtime; maksimal satu RPC hasil per pemain di akhir jika hasil perlu masuk Hall of Fame.
 - Tidak membuat tabel/log per aksi, polling, heartbeat, atau streaming posisi. Jangan menganggap private channel mengizinkan client Broadcast send sebelum policy diverifikasi.
+
+
+## ContentPack offline — 24 Desember 2026
+- Validator ContentPack dan tes Node bawaan tersedia di `scripts/validate-content-packs.mjs` dan `scripts/validate-content-packs.test.mjs`.
+- CI menjalankan tes dan pemindaian seluruh JSON di `content-packs/`; tidak ada dependency tambahan, koneksi database, atau perubahan Supabase.
+- Hub aktif memakai registry `universe_games` melalui Edge Function; GitHub menyimpan konten statis dan Map Pack. `app/games/catalog.ts` tidak otomatis menjadi sumber aktif Hub.
+- Belum ada paket JSON aktual, loader runtime, atau Map Pack Misi Pulau. E2E dan deployment tidak berubah status.
