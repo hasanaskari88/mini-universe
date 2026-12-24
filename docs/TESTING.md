@@ -448,3 +448,16 @@ Catatan: validasi source/CI bukan bukti E2E. Tidak ada deployment Production/Pre
 - [ ] Pastikan pemain biasa tidak dapat mengirim broadcast global dan endpoint menolak role selain admin.
 - [ ] Uji batas panjang pesan, larangan tautan, rate limit, logout, dan pembersihan channel.
 - [ ] Belum ada klaim browser E2E atau deploy dari batch ini.
+
+## Pengujian Chat Room dan Broadcast — audit 24 Desember 2026
+- [x] Helper validasi pesan dipakai bersama oleh `racing-lobby` dan `universe-broadcast`.
+- [x] Tes otomatis: input non-string/kosong, normalisasi spasi dan karakter kontrol, batas 120/160 karakter, serta URL dengan variasi huruf.
+- [x] CI Supabase Functions menjalankan tes Node sebelum Deno check.
+- [x] Deno check untuk racing-lobby dan universe-broadcast serta fungsi lain lulus pada CI #75.
+- [x] Audit read-only memastikan kolom profil yang dipakai broadcast tersedia di Production.
+- [ ] Dua akun dalam room sama menerima pesan chat.
+- [ ] Dua room berbeda tidak saling menerima chat.
+- [ ] Broadcast admin diterima pada Lounge, Hub Game, dan route lain yang sedang terbuka.
+- [ ] Akun player ditolak saat mencoba mengirim broadcast global; admin berhasil.
+- [ ] Uji logout, pergantian akun, token refresh, reconnect, rate limit, dan kegagalan jaringan.
+- Catatan: tes unit dan Deno check tidak menggantikan E2E WebSocket dua akun/perangkat. Jangan menyatakan fitur live sampai frontend dan Edge Function dideploy.
