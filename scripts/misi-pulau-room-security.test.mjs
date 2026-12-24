@@ -8,6 +8,12 @@ const migration = readFileSync(fileURLToPath(new URL(
   import.meta.url,
 )), "utf8");
 
+test("room metadata remains read-only and limited to the authenticated member", () => {
+  assert.match(migration, /grant select on public\.racing_rooms to authenticated/);
+  assert.match(migration, /create policy "room members can read own room metadata"/);
+  assert.match(migration, /rp\.player_id = \(select auth\.uid\(\)\)/);
+});
+
 test("removes unrestricted room-member Broadcast writes", () => {
   assert.match(migration, /drop policy if exists "room members can send room broadcasts"/);
   assert.doesNotMatch(migration, /create policy "room members can send room broadcasts"/);
