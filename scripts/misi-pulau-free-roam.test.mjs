@@ -37,5 +37,5 @@ test("speed and wrong-answer penalties are deterministic and bounded",()=>{
  assert.equal(calculateMissionScore(600000,0),150);
  assert.equal(calculateMissionScore(600000,20),50);
  assert.throws(()=>calculateMissionScore(-1),/parameter/);
- assert.equal(finishMissionRun(createMissionRun("bad-time","player-a"),0).reason,"invalid_elapsed_time");
+ let complete=createMissionRun("bad-time","player-a");for(const q of complete.questions){const opened=activateMissionQuestion(complete,q.id);complete=answerMissionQuestion(opened.run,q.answer).run;}assert.equal(finishMissionRun(complete,0).reason,"invalid_elapsed_time");
 });
