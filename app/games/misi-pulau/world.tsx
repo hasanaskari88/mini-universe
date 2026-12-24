@@ -41,7 +41,7 @@ export default function MisiPulauWorld({ state, playerName, onMove, disabled = f
     scene.background = new THREE.Color("#9bdfff");
     scene.fog = new THREE.Fog("#bdeaff", 28, 58);
     const camera = new THREE.PerspectiveCamera(43, mount.clientWidth / mount.clientHeight, 0.1, 100);
-    camera.position.set(10.8, 16.5, 19.5);
+    camera.position.set(9.5, 13.5, 15.5);
     camera.lookAt(0, 1, 0);
     scene.add(new THREE.HemisphereLight("#eafaff", "#497d62", 2.25));
     const sun = new THREE.DirectionalLight("#fff0cf", 2.3);
@@ -114,15 +114,10 @@ export default function MisiPulauWorld({ state, playerName, onMove, disabled = f
     const buildMap = (current: MissionState) => {
       clearMap();
       const walls = new Set(current.walls.map(([x, y]) => x + ":" + y));
+      // Continuous terrain: the 6×6 logical grid is no longer drawn as a visible board.
+      // Navigation remains turn-based; the optional HUD minimap shows the logical map.
       for (let y = 0; y < 6; y++) for (let x = 0; x < 6; x++) {
         const point = worldPoint(x, y);
-        const tile = new THREE.Mesh(
-          new THREE.BoxGeometry(2.18, .22, 2.18),
-          material((x + y) % 2 ? "#8be0a0" : "#a2e8a6"),
-        );
-        tile.position.set(point.x, 1.28, point.z);
-        tile.userData.mapTile = true;
-        mapGroup.add(tile);
         if (walls.has(x + ":" + y)) {
           const trunk = new THREE.Mesh(new THREE.CylinderGeometry(.17, .24, .95, 7), material("#956346"));
           trunk.position.set(point.x, 1.83, point.z);
@@ -176,6 +171,8 @@ export default function MisiPulauWorld({ state, playerName, onMove, disabled = f
 
     let lastSeq = -1;
     const targetPosition = new THREE.Vector3();
+    const cameraTarget = new THREE.Vector3();
+    const lookTarget = new THREE.Vector3();
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let raf = 0;
     const clock = new THREE.Clock();
@@ -209,6 +206,9 @@ export default function MisiPulauWorld({ state, playerName, onMove, disabled = f
       }
       const position = worldPoint(current.position.x, current.position.y);
       avatar.position.lerp(targetPosition.set(position.x, 1.42, position.z), .16);
+      cameraTarget.set(avatar.position.x + 9.5, avatar.position.y + 12.5, avatar.position.z + 13);
+      camera.position.lerp(cameraTarget, .055);
+      camera.lookAt(lookTarget.set(avatar.position.x, 1.1, avatar.position.z));
       if (!reducedMotion) {
         const t = clock.getElapsedTime();
         avatar.position.y += Math.sin(t * 2.8) * .055;

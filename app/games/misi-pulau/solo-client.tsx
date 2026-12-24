@@ -16,6 +16,7 @@ export default function MisiPulauSoloClient() {
   const [gameState, setGameState] = useState<MissionState | null>(null);
   const [loading, setLoading] = useState(true);
   const [answer, setAnswer] = useState("");
+  const [hudPanel, setHudPanel] = useState<"map" | "help" | null>(null);
   const [error, setError] = useState("");
   const [checkpointError, setCheckpointError] = useState("");
   const [saving, setSaving] = useState(false);
@@ -168,90 +169,17 @@ export default function MisiPulauSoloClient() {
   const disabled = loading || !current || current.status !== "playing" || saving;
 
   return (
-    <main className="misi-pulau-page">
-      <header className="misi-pulau-topbar">
-        <Link href="/games">← KEMBALI KE HUB GAME</Link>
-        <strong>🏝️ MISI PULAU</strong>
-        <span>{loading ? "MEMUAT" : won ? "MISI SELESAI" : "MODE SENDIRI"}</span>
-      </header>
-      <section className="misi-pulau-shell">
-        <div className="misi-pulau-heading">
-          <span>🌴 JELAJAH BEBAS</span>
-          <h1>Petualangan Pulau Milikmu!</h1>
-          <p>Jelajahi pulau dengan santai. Kumpulkan tiga artefak, pecahkan gerbang matematika, lalu temukan pintu keluar.</p>
-        </div>
-        <div className="misi-pulau-status">
-          <span>🧑‍🚀 1 PEMAIN</span>
-          <span>PROGRES CHECKPOINT</span>
-          <span>{saving ? "MENYIMPAN…" : "TERSIMPAN SAAT TITIK PENTING"}</span>
-        </div>
-        {loading ? <div className="misi-pulau-panel">Menyiapkan petualanganmu…</div> : null}
-        {error ? <div className="misi-pulau-error" role="status">{error}</div> : null}
-        {checkpointError ? <div className="misi-pulau-error" role="status">{checkpointError} <button type="button" onClick={retryCheckpoint}>SIMPAN LAGI</button></div> : null}
-        {current && layout ? (
-          <>
-            <div className="misi-pulau-players">
-              <div className="misi-player is-turn"><span>🧑‍🚀</span><b>Penjelajah</b><small>GILIRANMU</small></div>
-            </div>
-            <div className="misi-pulau-game-layout">
-              <MisiPulauWorld
-                state={current}
-                playerName="Penjelajah"
-                onMove={(direction) => void submitAction({ type: "move", direction })}
-                disabled={disabled}
-              />
-              <aside className="misi-pulau-side">
-                <div className="misi-pulau-turn"><small>MODE PETUALANGAN</small><strong>Penjelajah Tunggal</strong><span>Semua langkah menjadi giliranmu.</span></div>
-                <div className="misi-pulau-artifacts">
-                  <small>ARTEFAK TERKUMPUL</small>
-                  <strong>{current.artifacts.filter((item) => item.collected).length} / 3</strong>
-                  <div>{current.artifacts.map((item) => <span key={item.id} className={item.collected ? "is-collected" : ""}>{item.id === "bintang" ? "⭐" : item.id === "kompas" ? "🧭" : "🐚"}</span>)}</div>
-                </div>
-                {current.challenge ? (
-                  <form className="misi-pulau-challenge" onSubmit={(event) => {
-                    event.preventDefault();
-                    const value = Number(answer);
-                    if (Number.isInteger(value) && value >= 0 && value <= 1000) {
-                      void submitAction({ type: "answer", value });
-                      setAnswer("");
-                    }
-                  }}>
-                    <small>🔐 PECAHKAN GERBANG</small>
-                    <strong>{current.challenge.question}</strong>
-                    <input value={answer} onChange={(event) => setAnswer(event.target.value.replace(/[^0-9]/g, "").slice(0, 4))} inputMode="numeric" placeholder="Jawabanmu" aria-label="Jawaban matematika" />
-                    <button type="submit" disabled={disabled || answer === ""}>JAWAB</button>
-                  </form>
-                ) : (
-                  <div className="misi-pulau-controls">
-                    <small>KONTROL LANGKAH</small>
-                    <div className="misi-direction-grid">
-                      <button type="button" disabled={disabled} onClick={() => void submitAction({ type: "move", direction: "up" })}>↑</button>
-                      <button type="button" disabled={disabled} onClick={() => void submitAction({ type: "move", direction: "left" })}>←</button>
-                      <button type="button" disabled={disabled} onClick={() => void submitAction({ type: "move", direction: "down" })}>↓</button>
-                      <button type="button" disabled={disabled} onClick={() => void submitAction({ type: "move", direction: "right" })}>→</button>
-                    </div>
-                  </div>
-                )}
-                <div className="misi-pulau-legend"><span>🌳 Rintangan</span><span>🔒 Gerbang</span><span>🚪 Pintu keluar</span></div>
-              </aside>
-            </div>
-            {won ? (
-              <section className="misi-pulau-victory">
-                <span>🎉🏆🎉</span><h2>Hebat! Pulau Berhasil Dijelajahi!</h2>
-                <p>Tiga artefak terkumpul dan semua gerbang matematika terpecahkan.</p>
-                {resultSaved ? <strong>+{resultPoints} Poin Universe tercatat.</strong> : resultError ? <p role="alert">{resultError} <button type="button" onClick={retryResult}>COBA SIMPAN POIN LAGI</button></p> : <small>Menyimpan hasil petualangan…</small>}
-                <button type="button" onClick={() => void startNewJourney()}>JELAJAHI PULAU LAGI</button>
-                <Link href="/games">KEMBALI KE HUB GAME</Link>
-              </section>
-            ) : (
-              <div className="misi-pulau-footer">
-                Progres tersimpan pada checkpoint penting. Kamu bisa kembali lagi kapan saja.
-                <span>BUKAN PENYIMPANAN SETIAP LANGKAH · CHECKPOINT #{checkpointVersion}</span>
-              </div>
-            )}
-          </>
-        ) : null}
-      </section>
+    <main className="misi-pulau-page misi-pulau-fullscreen">
+      <header className="misi-pulau-topbar misi-pulau-floating-topbar"><Link href="/games">← HUB GAME</Link><strong>🏝️ MISI PULAU</strong><span>{loading?"MEMUAT":won?"MISI SELESAI":"JELAJAH BEBAS"}</span></header>
+      {loading?<div className="misi-pulau-loading">Menyiapkan dunia pulau…</div>:null}{error?<div className="misi-pulau-toast" role="status">{error}</div>:null}{checkpointError?<div className="misi-pulau-toast" role="status">{checkpointError} <button type="button" onClick={retryCheckpoint}>SIMPAN LAGI</button></div>:null}
+      {current&&layout?<section className="misi-pulau-fullscreen-stage"><MisiPulauWorld state={current} playerName="Penjelajah" onMove={direction=>void submitAction({type:"move",direction})} disabled={disabled}/>
+        <div className="misi-pulau-hud-top"><div className="misi-pulau-hud-pill">🧑‍🚀 PENJELAJAH SOLO</div><div className="misi-pulau-hud-actions"><button type="button" aria-label="Buka peta mini" onClick={()=>setHudPanel(hudPanel==="map"?null:"map")}>🗺️</button><button type="button" aria-label="Petunjuk permainan" onClick={()=>setHudPanel(hudPanel==="help"?null:"help")}>❔</button></div></div>
+        {hudPanel?<div className="misi-pulau-popup" role="dialog"><button className="misi-pulau-popup-close" type="button" onClick={()=>setHudPanel(null)} aria-label="Tutup">×</button>{hudPanel==="map"?<><strong>🗺️ PETA PULAU</strong><small>Posisi penjelajah dan tujuan</small><div className="misi-pulau-minimap">{Array.from({length:36},(_,i)=>{const x=i%6,y=Math.floor(i/6),wall=current.walls.some(([a,b])=>a===x&&b===y),gem=current.artifacts.some(a=>!a.collected&&a.x===x&&a.y===y),gate=[{x:0,y:2},{x:2,y:0},{x:5,y:3}].some(p=>p.x===x&&p.y===y),here=current.position.x===x&&current.position.y===y,exit=x===2&&y===2;return <span key={i} className={wall?"is-wall":here?"is-here":gem?"has-artifact":gate?"has-gate":exit?"is-exit":""}>{here?"🧑‍🚀":wall?"🌳":gem?"💎":gate?"🔒":exit?"🚪":""}</span>})}</div><small>🧑‍🚀 Kamu · 💎 Artefak · 🔒 Gerbang · 🚪 Keluar</small></>:<><strong>🎮 CARA BERMAIN</strong><p>Gunakan WASD, tombol panah, atau kontrol layar. Kumpulkan tiga artefak, jawab soal di gerbang, lalu temukan pintu keluar.</p></>}</div>:null}
+        <div className="misi-pulau-hud-progress"><span>💎 ARTEFAK</span><b>{current.artifacts.filter(a=>a.collected).length}/3</b><div>{current.artifacts.map(a=><i key={a.id} className={a.collected?"is-collected":""}>{a.id==="bintang"?"⭐":a.id==="kompas"?"🧭":"🐚"}</i>)}</div></div>
+        {current.challenge?<form className="misi-pulau-hud-challenge" onSubmit={e=>{e.preventDefault();const value=Number(answer);if(Number.isInteger(value)&&value>=0&&value<=1000){void submitAction({type:"answer",value});setAnswer("")}}}><small>🔐 GERBANG MATEMATIKA</small><strong>{current.challenge.question}</strong><div><input value={answer} onChange={e=>setAnswer(e.target.value.replace(/[^0-9]/g,"").slice(0,4))} inputMode="numeric" placeholder="Jawaban" aria-label="Jawaban matematika"/><button type="submit" disabled={disabled||!answer}>JAWAB</button></div></form>:<div className="misi-pulau-hud-controls"><button type="button" disabled={disabled} onClick={()=>void submitAction({type:"move",direction:"up"})}>↑</button><div><button type="button" disabled={disabled} onClick={()=>void submitAction({type:"move",direction:"left"})}>←</button><button type="button" disabled={disabled} onClick={()=>void submitAction({type:"move",direction:"down"})}>↓</button><button type="button" disabled={disabled} onClick={()=>void submitAction({type:"move",direction:"right"})}>→</button></div></div>}
+        {won?<section className="misi-pulau-victory misi-pulau-victory-overlay"><span>🎉🏆🎉</span><h2>Hebat! Pulau Berhasil Dijelajahi!</h2><p>Tiga artefak terkumpul dan semua gerbang matematika terpecahkan.</p>{resultSaved?<strong>+{resultPoints} Poin Universe tercatat.</strong>:resultError?<p role="alert">{resultError} <button type="button" onClick={retryResult}>COBA SIMPAN POIN LAGI</button></p>:<small>Menyimpan hasil petualangan…</small>}<button type="button" onClick={()=>void startNewJourney()}>JELAJAHI PULAU LAGI</button><Link href="/games">KEMBALI KE HUB GAME</Link></section>:null}
+        <div className="misi-pulau-hud-bottom"><span>{saving?"💾 MENYIMPAN CHECKPOINT":"🌴 JELAJAHI DAN TEMUKAN JALAN"}</span><span>CHECKPOINT #{checkpointVersion}</span></div>
+      </section>:null}
     </main>
   );
 }
