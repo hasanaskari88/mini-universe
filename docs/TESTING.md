@@ -437,3 +437,14 @@ Catatan: validasi source/CI bukan bukti E2E. Tidak ada deployment Production/Pre
 - [x] CI menjalankan `npm run test:content-packs` dan `npm run validate:content-packs`.
 - [ ] Tambahkan tes referensi aset/struktur Map Pack setelah format paket konkret tersedia.
 - [ ] Belum ada browser E2E atau paket konten produksi pada batch ini.
+
+
+## Chat Room dan Broadcast Universe — 24 Desember 2026
+- [x] Audit policy Production `realtime.messages` sebelum membuka pengiriman client Broadcast.
+- [x] Verifikasi policy global SELECT dan room INSERT terpasang pada Production.
+- [ ] E2E dua akun dalam room sama: pesan chat terlihat oleh anggota room.
+- [ ] E2E dua room: chat room A tidak terlihat di room B.
+- [ ] E2E lintas route: broadcast admin diterima saat halaman Lounge, Hub Game, dan halaman lain terbuka.
+- [ ] Pastikan pemain biasa tidak dapat mengirim broadcast global dan endpoint menolak role selain admin.
+- [ ] Uji batas panjang pesan, larangan tautan, rate limit, logout, dan pembersihan channel.
+- [ ] Belum ada klaim browser E2E atau deploy dari batch ini.
