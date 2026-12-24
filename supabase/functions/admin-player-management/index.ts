@@ -103,8 +103,7 @@ Deno.serve(async(req:Request)=>{
  if(body.action==="season-create"){
   const name=typeof body.name==="string"?body.name.trim():"";
   if(name.length<2||name.length>60)return reply({error:"Nama season harus 2–60 karakter."},400);
-  const actorClient=createClient(url,anon,{global:{headers:{Authorization:"Bearer "+token}},auth:{persistSession:false,autoRefreshToken:false}});
-  const {data:season,error}=await actorClient.rpc("admin_start_universe_season",{p_name:name});
+  const {data:season,error}=await admin.rpc("admin_start_universe_season",{p_name:name,p_actor_id:userData.user.id});
   if(error){
    const message=error.message??"";
    if(message.includes("season_name_already_used"))return reply({error:"Nama season sudah pernah digunakan. Pilih nama yang berbeda."},409);
