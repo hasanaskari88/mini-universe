@@ -1264,3 +1264,36 @@ html:has(.buto-playing),body:has(.buto-playing){height:100%;overflow:hidden}
   .misi-pulau-challenge,.misi-pulau-controls,.misi-pulau-legend { grid-column:1 / -1; }
   .misi-pulau-footer { flex-direction:column; text-align:center; }
 }
+
+
+/* Playful lounge atmosphere — lightweight CSS-only pattern overlay. */
+.online-lounge {
+  isolation: isolate;
+}
+.online-lounge::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  opacity: .62;
+  background-image:
+    radial-gradient(ellipse at 12% 18%, #ffcf8b2b 0, transparent 34%),
+    radial-gradient(ellipse at 88% 28%, #8ce8e02b 0, transparent 36%),
+    radial-gradient(circle at 1px 1px, #ffffff65 1.15px, transparent 1.8px),
+    radial-gradient(circle at 17px 17px, #ffdc9a70 1.25px, transparent 2px);
+  background-size: 520px 420px, 560px 460px, 32px 32px, 96px 96px;
+  background-position: 0 0, 100% 0, 0 0, 16px 16px;
+  animation: lounge-pattern-drift 52s linear infinite;
+}
+.online-lounge > * {
+  position: relative;
+  z-index: 1;
+}
+@keyframes lounge-pattern-drift {
+  0% { background-position: 0 0, 100% 0, 0 0, 16px 16px; }
+  100% { background-position: 42px 26px, calc(100% - 36px) 30px, 32px 32px, 40px 48px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .online-lounge::before { animation: none; }
+}

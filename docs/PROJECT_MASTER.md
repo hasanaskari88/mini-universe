@@ -1,3 +1,9 @@
+## Lounge visual refresh — 24 Desember 2026
+- Lounge mendapat overlay pola CSS ringan berupa titik bintang, kilau, dan glow warna hangat. Overlay berada di belakang seluruh konten, tidak menangkap pointer, tidak menambah request aset, dan animasinya nonaktif saat `prefers-reduced-motion`.
+- Perubahan hanya menyentuh lapisan visual Lounge; room, login, game, chat, leaderboard, dan alur multiplayer tidak berubah.
+- Batch kode: regression test `scripts/lounge-background.test.mjs` ditambahkan ke `npm run test:games`; CI dan arsip source akan diverifikasi pada commit yang sama.
+- Rilis Production dilakukan satu kali setelah CI lulus; verifikasi visual langsung di perangkat tetap dicatat terpisah.
+
 # STATUS TERKINI — 24 Desember 2026 (Production aktif)
 
 ## Pembaruan Misi Pulau — mode solo dan room 1–15 pemain

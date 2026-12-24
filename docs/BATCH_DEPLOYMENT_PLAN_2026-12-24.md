@@ -1,3 +1,10 @@
+## Batch visual Lounge — 24 Desember 2026
+- Tujuan: menghilangkan kesan latar polos tanpa mengubah layout atau alur Lounge.
+- Implementasi: overlay CSS-only dengan pola titik/konstelasi dan glow lembut; `pointer-events:none`, konten di layer atas, tidak ada dependency atau request gambar baru, reduced-motion dihormati.
+- Gerbang: regression test CSS ditambahkan ke `test:games`, lalu Mini Universe CI (tests, validator, TypeScript, production build) dan Code Archive pada source commit yang sama.
+- Deployment: satu deployment Production dari `main` setelah CI sukses; tidak membuat Preview.
+- E2E/visual: desktop dan HP perlu dilihat setelah rilis; ini tidak menghalangi verifikasi kode otomatis.
+
 # Batch Deployment Plan — Grisan Universe
 
 Tanggal pembaruan: 24 Desember 2026  

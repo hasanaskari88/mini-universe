@@ -1,3 +1,9 @@
+## 24 Desember 2026 — Lounge pattern overlay
+- Menambahkan overlay CSS-only untuk suasana Lounge yang lebih hidup: titik bintang halus, kilau, dan glow lembut yang bergerak perlahan.
+- Konten Lounge tetap di atas overlay; lapisan dekoratif tidak menangkap klik/tap dan menghormati pengaturan reduced motion.
+- Tidak menambah gambar eksternal, package, API, Supabase request, atau perubahan gameplay.
+- Regression test overlay dimasukkan ke suite game; status CI, arsip, dan deployment dicatat setelah selesai.
+
 ## 24 Desember 2026 — rilis batch backend Misi Pulau dan sinkronisasi Production
 
 - Keenam migration Misi Pulau/multi-game diterapkan berurutan ke Supabase Production; ledger bertambah menjadi 41 migration.
