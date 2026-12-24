@@ -58,3 +58,10 @@ CSS: `app/globals.css`, commit `0506cb1e03eb8019ecf6c4376f32ddacdd45a548`.
 
 ## Batas makna
 Presence adalah indikator koneksi ke private channel, bukan bukti bahwa pemain sedang aktif menggerakkan avatar. Anggota room dan pemain online adalah dua angka berbeda dan UI harus mempertahankan perbedaan itu.
+
+
+## Koreksi akhir audit responsif — 24 Desember 2026
+- Pemeriksaan setelah patch pertama menemukan satu media query lama di bagian bawah CSS masih menimpa perubahan awal: room browser masih diberi padding-top 100px dan judul scene masih offset top 74px pada layar sempit.
+- Override terakhir itu sudah diperbaiki pada CSS commit 361b09bea566071460c5880b98a4952c97daf546. Sekarang padding browser mengikuti header normal-flow dan judul scene memakai offset relatif 14px.
+- Database Migration CI run 51475186457 selesai SUCCESS, termasuk apply seluruh migration dari database kosong dan teardown stack lokal.
+- Mini Universe CI run 51475534686 dan Code Archive run 51475534420 untuk CSS final sedang berjalan saat catatan ini diperbarui.
