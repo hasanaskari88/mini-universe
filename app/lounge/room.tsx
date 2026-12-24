@@ -15,6 +15,7 @@ type ChatMessage = { id: string; playerId: string; displayName: string; text: st
 
 function messageId() { return typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(36).slice(2); }
 
+// Release the UI wait without retrying: the server may still finish the original idempotent action.
 function withRequestTimeout<T>(request: Promise<T>, message: string, timeoutMs = 12000): Promise<T> {
   return new Promise<T>((resolve, reject) => {
     const timer = setTimeout(() => reject(new Error(message)), timeoutMs);
