@@ -1,3 +1,11 @@
+## Status rilis terbaru — optimasi Hall of Fame kelas/sekolah — 25 Desember 2026
+- PR #25 merged; runtime commit 7bbfb52539f2b71dee55989214669d0056bf2a10.
+- Scope kelas/sekolah memfilter profil serta point events, racing attempts, dan Misi Pulau records ke peserta yang relevan. Scope global tetap penuh agar ranking dan myRank akurat. Query peserta dibagi per 100 ID.
+- PR CI #920 dan Supabase Functions CI #134 SUCCESS; Main CI #921 dan Main Supabase Functions CI #135 SUCCESS. 117 tes game/protokol/regresi, Content Pack, validator, TypeScript, Production build, dan Deno checks lulus.
+- Supabase Production Edge Function leaderboard ACTIVE v12, verify_jwt=true. Vercel Production READY dpl_J5bHgxfCW5zcVABpz6XMy1uP8UYr; source SHA cocok; alias mini-universe.vercel.app aktif, aliasError null.
+- Code Archive #1387 artifact 17806722296, 599,710 bytes, SHA-256 6e433c0aa3a675f734825e95e4f058d4840dbe6b55b1eb2149d0a3db72c8f57a, source runtime commit 7bbfb52539f2b71dee55989214669d0056bf2a10.
+- Tidak ada perubahan schema/migration/RPC/RLS/Auth/dependency/point rules/gameplay. Misi Pulau tetap beku.
+- Smoke check login HTTP 200 dan root memuat Lounge; pengujian ranking dengan akun nyata dan E2E browser tetap pending.
 ## Status rilis terbaru — penyegaran tampilan Lounge, Admin, dan Profil — 25 Desember 2026
 - PR #24 merged; runtime commit `a725fa0dfa0a2f6b3422fd82e1488ed24b87b61c`.
 - PR CI #917 (run `51678516611`) dan Main CI #918 (run `51678618107`) SUCCESS; seluruh test suite termasuk UI layout, validator, TypeScript, dan Production build lulus.
