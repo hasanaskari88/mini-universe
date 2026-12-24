@@ -12,7 +12,7 @@ const fmt=(ms:number)=>{const total=Math.max(0,Math.floor(ms/1000));return Math.
 export default function MisiPulauGameView({run,playerId,playerName,avatarKey,avatarConfig,remotePlayers=[],multiplayer=false,playerCount=1,onlineCount=1,disabled=false,saving=false,resultSaved=false,resultPoints=0,resultError="",answerFeedback="",backHref,onPosition,onCheckpoint,onAnswer,onFinish,onRetrySave,onNewJourney,onPauseSave}:Props){
  const [panel,setPanel]=useState<"map"|"team"|"help"|null>(null);const [answer,setAnswer]=useState("");const [elapsed,setElapsed]=useState(0);const [paused,setPaused]=useState(false);const [musicEnabled,setMusicEnabled]=useState(false);const lastFeedback=useRef(answerFeedback);
  useEffect(()=>{const tick=()=>setElapsed(run.elapsedMs??Math.max(0,Date.now()-run.startedAt));tick();if(run.status==="playing"&&!paused){const timer=setInterval(tick,1000);return()=>clearInterval(timer);}},[run.startedAt,run.elapsedMs,run.status,paused]);
- useEffect(()=>{if(!musicEnabled)return;const stop=startMissionMusic();return()=>stop();},[musicEnabled]);
+ useEffect(()=>{if(!musicEnabled||paused||run.status!=="playing")return;const stop=startMissionMusic();return()=>stop();},[musicEnabled,paused,run.status]);
  useEffect(()=>{if(answerFeedback&&answerFeedback!==lastFeedback.current)playMissionSound(answerFeedback.toLowerCase().startsWith("benar")?"correct":"incorrect");lastFeedback.current=answerFeedback;},[answerFeedback]);
  const active=run.questions.find(q=>q.id===run.activeQuestionId)??null;
  const lastActive=useRef<string|null>(null);
