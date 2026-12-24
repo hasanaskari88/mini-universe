@@ -20,11 +20,20 @@ const event = (current, actorId, action, overrides = {}) => ({
   ...overrides,
 });
 
-test("requires a valid match and 2–15 unique players", () => {
+test("requires a valid match and 1–15 unique players", () => {
   assert.throws(() => createMissionState("", players), /matchId/);
-  assert.throws(() => createMissionState("match", ["one"]), /2–15/);
-  assert.throws(() => createMissionState("match", Array.from({ length: 16 }, (_, i) => String(i))), /2–15/);
+  assert.equal(createMissionState("solo-match", ["one"]).playerIds.length, 1);
+  assert.throws(() => createMissionState("match", Array.from({ length: 16 }, (_, i) => String(i))), /1–15/);
   assert.throws(() => createMissionState("match", ["same", "same"]), /pemain/);
+});
+
+test("a solo player keeps the turn and can complete actions without multiplayer", () => {
+  let current = createMissionState("solo-match", ["pemain-sendiri"]);
+  const first = applyMissionEvent(current, event(current, "pemain-sendiri", { type: "move", direction: "right" }));
+  assert.equal(first.ok, true);
+  assert.equal(first.state.playerIds.length, 1);
+  assert.equal(first.state.playerIds[first.state.turnIndex], "pemain-sendiri");
+  assert.equal(first.state.turnIndex, 0);
 });
 
 test("supports the full 15-player room capacity", () => {
