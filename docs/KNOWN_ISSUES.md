@@ -434,3 +434,9 @@ Tanggal pembaruan: 24 Desember 2026. Backend Production sudah tersinkron dengan 
 - Code Archive #1285 SUCCESS, artifact ID `17756444764`, ukuran 556.419 byte, SHA-256 `0a5aeb2d8100c394b1366ed44705b61087ce230ad6ed3170632b34f78d2b39b2`, retensi sampai 24 Maret 2027. Arsip ini memuat kode hasil merge; pembaruan dokumentasi rilis ini akan memicu arsip dokumentasi terbaru berikutnya.
 - Tidak ada perubahan Supabase, migration, tabel, RPC, Edge Function, atau dependency baru pada batch kamera ini.
 - Uji visual WebGL desktop/HP dan E2E dua akun/perangkat tetap belum dilakukan; jangan disamakan dengan CI/build yang lulus.
+
+
+## Misi Pulau — verification still pending
+- Automated source tests cover camera-relative movement, locked camera heading, pause timing and local audio contract.
+- Actual WebGL camera feel, mobile D-pad, browser audio support/autoplay behavior, and two-account/two-device room behavior still require real-device E2E. Do not mark those as passed based on CI.
+- If a browser does not support Web Audio API, the game remains playable but synthesized audio is unavailable.

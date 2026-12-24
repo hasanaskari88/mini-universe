@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {fileURLToPath} from "node:url";
 import {CAMERA_FOLLOW_CONFIG,stepCameraFollow} from "../lib/games/misi-pulau-camera.mjs";
+import {cameraRelativeMovement,resumeStartedAt} from "../lib/games/misi-pulau-controls.mjs";
 const read=p=>readFileSync(fileURLToPath(new URL(p,import.meta.url)),"utf8");
 const world=read("../app/games/misi-pulau/world.tsx"),room=read("../app/games/misi-pulau/client.tsx"),solo=read("../app/games/misi-pulau/solo-client.tsx"),view=read("../app/games/misi-pulau/game-view.tsx"),sql=read("../supabase/migrations/20261224094247_misi_pulau_free_roam_records.sql");
 
@@ -78,4 +79,34 @@ test("3D camera uses the smoothed anchor and bounded yaw, not raw avatar positio
  assert.match(world,/stepCameraFollow\(cameraFollow/);
  assert.match(world,/cameraFollow\.x-forwardX\*8/);
  assert.match(world,/camera\.position\.lerp\(camTarget,Math\.min\(1,dt\*3\.8\)\)/);
+});
+
+test("WASD movement is camera-relative and cardinal directions remain stable",()=>{
+ const forward=cameraRelativeMovement({x:0,y:-1},0);
+ const right=cameraRelativeMovement({x:1,y:0},0);
+ assert.ok(Math.abs(forward.x)<1e-9);assert.ok(Math.abs(forward.z-1)<1e-9);
+ assert.ok(Math.abs(right.x-1)<1e-9);assert.ok(Math.abs(right.z)<1e-9);
+ const turnedForward=cameraRelativeMovement({x:0,y:-1},Math.PI/2);
+ const turnedRight=cameraRelativeMovement({x:1,y:0},Math.PI/2);
+ assert.ok(Math.abs(turnedForward.x-1)<1e-9);assert.ok(Math.abs(turnedForward.z)<1e-9);
+ assert.ok(Math.abs(turnedRight.x)<1e-9);assert.ok(Math.abs(turnedRight.z+1)<1e-9);
+ assert.deepEqual(cameraRelativeMovement({x:0,y:0},0),{x:0,z:0});
+});
+test("pause/resume preserves elapsed time by shifting the run start timestamp",()=>{
+ assert.equal(resumeStartedAt(12500,50000),37500);
+ assert.throws(()=>resumeStartedAt(-1,50000),/Invalid pause timing/);
+ assert.match(solo,/onPauseSave/);assert.match(room,/onPauseSave/);
+ assert.match(view,/PERMAINAN DIJEDA/);assert.match(view,/startMissionMusic/);assert.match(view,/playMissionSound/);
+ assert.match(solo,/checkpoint\(pausedRun\)/);
+ assert.match(room,/sessionStorage\.setItem\("misi-pulau-room:/);
+});
+test("audio is generated locally and does not call Supabase or remote media",()=>{
+ const audio=read("../lib/games/misi-pulau-audio.mjs");
+ assert.match(audio,/AudioContext/);assert.match(audio,/setInterval/);
+ assert.doesNotMatch(audio,/fetch\(|supabase|https?:\/\//i);
+});
+
+test("camera heading stays locked to its initial view while avatar facing changes",()=>{
+ assert.match(world,/stepCameraFollow\(cameraFollow,\{x:local\.position\.x,z:local\.position\.z,yaw:cameraFollow\.yaw\},dt\)/);
+ assert.match(world,/cameraRelativeMovement\(\{x:mx,y:mz\},cameraFollow\.yaw\)/);
 });

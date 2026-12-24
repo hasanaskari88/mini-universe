@@ -357,3 +357,20 @@ Code Archive #1139: artifact 17746594195, 509.770 byte, SHA-256 50e10253fbf2066d
 - Code Archive #1285 SUCCESS, artifact ID `17756444764`, ukuran 556.419 byte, SHA-256 `0a5aeb2d8100c394b1366ed44705b61087ce230ad6ed3170632b34f78d2b39b2`, retensi sampai 24 Maret 2027. Arsip ini memuat kode hasil merge; pembaruan dokumentasi rilis ini akan memicu arsip dokumentasi terbaru berikutnya.
 - Tidak ada perubahan Supabase, migration, tabel, RPC, Edge Function, atau dependency baru pada batch kamera ini.
 - Uji visual WebGL desktop/HP dan E2E dua akun/perangkat tetap belum dilakukan; jangan disamakan dengan CI/build yang lulus.
+
+
+## Batch kendali arah + jeda + audio — 24 Desember 2026
+
+Scope:
+- Kunci heading kamera ke view awal; kamera hanya melakukan positional follow dengan dead zone yang sudah ada.
+- Gerak keyboard/panah dihitung dalam basis kamera sehingga maju/kiri/kanan konsisten terhadap layar; avatar menghadap arah geraknya.
+- Tambahkan tombol jeda/simpan dan resume. Timer dibekukan; solo memakai RPC checkpoint yang sudah ada, room memakai sessionStorage.
+- Tambahkan SFX dan musik sintetis lokal (Web Audio API) dengan tombol mute; tidak ada media remote atau Supabase traffic.
+- Tidak mengubah 20 soal, skor, room flow, leaderboard, atau mekanik finish.
+
+Gerbang:
+1. Tes helper arah pada beberapa sudut dan input diagonal/netral.
+2. Tes pause timing, checkpoint callback, dan room local persistence.
+3. Tes kontrak audio lokal; seluruh test:games, Content Pack, validator, TypeScript, dan Production build.
+4. Code Archive harus cocok dengan commit yang diuji.
+5. Deploy Production hanya setelah CI dan arsip sukses; visual/audio browser dan dua perangkat tetap dicatat sebagai E2E pending.
