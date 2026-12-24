@@ -112,5 +112,7 @@ test("database rejects oversized, extra-field, and inconsistent victory checkpoi
   assert.match(hardeningMigration, /invalid_checkpoint_victory/);
   assert.match(hardeningMigration, /invalid_checkpoint_finish_state/);
   assert.match(hardeningMigration, /pos->>'x' <> '2'/);
+  assert.ok(hardeningMigration.includes("or coalesce(pos->>'x','') !~ '^[0-5]$'"));
+  assert.ok(hardeningMigration.includes("or coalesce(pos->>'y','') !~ '^[0-5]$'"));
   assert.match(hardeningMigration, /jsonb_array_length\(artifacts\) <> 3/);
 });
