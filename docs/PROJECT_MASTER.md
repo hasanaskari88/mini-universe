@@ -1178,3 +1178,9 @@ Lounge browser memakai warna ceria, header identitas ringkas, dropdown Jelajahi 
 - Pesan bersifat ephemeral, tidak ditulis ke tabel. Validasi pesan menggunakan helper bersama dan diuji otomatis.
 - Jalur komunikasi tidak mengubah alur Grisan Circuit, tabel hasil, atau model biaya gameplay. Multiplayer Misi Pulau tetap menggunakan Broadcast diskret pada private room channel.
 - CI kode sedang diverifikasi; E2E dua akun/perangkat dan deployment fitur komunikasi belum dilakukan.
+
+## Core Misi Pulau — progres implementasi 24 Desember 2026
+- Fondasi aturan turn-based sudah ditulis sebagai modul murni `lib/games/misi-pulau-core.mjs`; belum ada komponen UI atau subscription Realtime.
+- Mekanik minimum: satu pion tim, peta 6×6 deterministik, tiga artefak, tiga gerbang perkalian/pembagian, dan titik pulang. Dua layout diperiksa agar seluruh target tetap terjangkau.
+- Event reducer memakai sequence number dan validasi aktor/giliran untuk menolak duplikasi, event out-of-order, dan aksi yang tidak sah. Ini merupakan validasi logika client, bukan otorisasi server.
+- Lihat [Arah Multiplayer Game Tambahan](MULTIPLAYER_GAME_DIRECTION_2026-12-24.md). Implementasi berikutnya adalah adapter room Broadcast dan UI; jangan aktifkan katalog sampai alur peluncuran, sinkronisasi, hasil, dan CI lengkap.
