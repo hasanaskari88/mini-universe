@@ -377,3 +377,10 @@
 ### Koreksi private Realtime auth — 24 Desember 2026
 - Tambahkan bootstrap JWT pemain dan validasi identitas sebelum subscribe private room channel. Token refresh berikutnya tetap ditangani Supabase Auth SDK.
 - Bedakan keberhasilan WebSocket HTTP 101 dari keberhasilan otorisasi private channel; E2E tetap diperlukan.
+
+
+### Lounge online indicator dan layout — 24 Desember 2026
+- Badge room sebelumnya menghitung membership dan dot hijau statis; diganti dengan online Presence dari private Realtime channel.
+- Ditambahkan migration INSERT policy khusus Presence untuk anggota room; SELECT policy privat yang ada tetap dipakai.
+- Header Lounge dipindah ke normal flow, badge masuk ke action group, dan scene tidak lagi berada di bawah header absolute.
+- Migration dan UI belum diterapkan ke Production; CI/E2E menjadi gerbang sebelum rilis.
