@@ -1527,3 +1527,9 @@ Lounge browser memakai warna ceria, header identitas ringkas, dropdown Jelajahi 
 - Code Archive #1304 SUCCESS: artifact `17760501633`, 566,193 bytes, SHA-256 `13f01f7be5cff4bf720af4efb646d3765b8513bd85b6bc38107ed29eb79bc1c4`, source commit sama dengan Production; retensi sampai 24 Maret 2027.
 - Supabase tidak berubah: tanpa migration, schema, RPC, Edge Function, Realtime, dependency, atau write tambahan.
 - E2E WebGL desktop/HP, rasa orbit kamera, kontrol sentuh, dan siklus misi penuh masih perlu pemeriksaan nyata; tidak diklaim lulus dari CI.
+
+## Misi Pulau — HUD skor sementara dan panduan gerbang
+- Poin sementara tampil selama misi; dihitung di client dari elapsed time dan wrong answers dengan formula yang sama dengan skor akhir/SQL. Hanya preview; tidak disimpan dan tidak memanggil Supabase.
+- Saat 20/20 soal selesai dan run masih playing, tombol panduan membuka minimap dan mengarahkan kamera ke gerbang di koordinat map (0,27). Avatar tetap berjalan manual ke gerbang untuk finish.
+- Backend, room flow, checkpoint, skor akhir, dan kebutuhan koneksi tidak berubah.
+

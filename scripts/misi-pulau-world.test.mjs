@@ -4,7 +4,7 @@ import {readFileSync} from "node:fs";
 import {fileURLToPath} from "node:url";
 import {CAMERA_FOLLOW_CONFIG,stepCameraFollow} from "../lib/games/misi-pulau-camera.mjs";
 import {cameraRelativeMovement,cameraViewYaw,resumeStartedAt} from "../lib/games/misi-pulau-controls.mjs";
-import {getMissionCheckpointTrigger,createMissionRun,activateMissionQuestion,answerMissionQuestion} from "../lib/games/misi-pulau-free-roam.mjs";
+import {getMissionCheckpointTrigger,getMissionExitBearing,calculateMissionScore,createMissionRun,activateMissionQuestion,answerMissionQuestion} from "../lib/games/misi-pulau-free-roam.mjs";
 const read=p=>readFileSync(fileURLToPath(new URL(p,import.meta.url)),"utf8");
 const world=read("../app/games/misi-pulau/world.tsx"),room=read("../app/games/misi-pulau/client.tsx"),solo=read("../app/games/misi-pulau/solo-client.tsx"),view=read("../app/games/misi-pulau/game-view.tsx"),sql=read("../supabase/migrations/20261224094247_misi_pulau_free_roam_records.sql");
 
@@ -162,4 +162,26 @@ test("manual camera buttons rotate in 45-degree steps, reset, and ease without c
  assert.match(world,/cameraOrbit\+=clamp\(orbitDelta,-2\.2\*dt,2\.2\*dt\)/);
  assert.match(world,/const viewYaw=cameraFollow\.yaw\+cameraOrbit/);
  assert.match(world,/Putar kamera ke kiri/);assert.match(world,/Putar kamera ke kanan/);
+});
+
+
+test("provisional HUD score uses the exact final scoring formula without persistence",()=>{
+ assert.equal(calculateMissionScore(0,0),400);
+ assert.equal(calculateMissionScore(10000,2),388);
+ assert.equal(calculateMissionScore(2000000,100),0);
+ assert.match(view,/calculateMissionScore\(elapsed,run\.wrongAnswers\)/);
+ assert.match(view,/POIN SEMENTARA/);assert.match(view,/Jika selesai sekarang/);
+ assert.doesNotMatch(view,/supabase|\.rpc\(/i);
+});
+
+test("exit guide appears only after every question and points camera toward the actual exit",()=>{
+ assert.equal(getMissionExitBearing({x:0,z:0},0),0);
+ const bearing=getMissionExitBearing({x:5,z:0},0);
+ assert.ok(bearing<0);assert.ok(Math.abs(bearing-Math.atan2(-5,27))<1e-9);
+ assert.equal(getMissionExitBearing({x:0,z:27},0),0);
+ assert.throws(()=>getMissionExitBearing({x:NaN,z:0},0),/posisi arah gerbang/);
+ assert.match(view,/allQuestionsComplete&&run\.status==="playing"/);
+ assert.match(view,/TUNJUKKAN ARAH GERBANG/);
+ assert.match(world,/getMissionExitBearing\(local\.position,cameraFollow\.yaw\)/);
+ assert.match(world,/guideExitRef\.current!==lastGuideExitRequest/);
 });
