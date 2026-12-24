@@ -51,6 +51,8 @@ export default function MisiPulauPage() {
   const [saving, setSaving] = useState(false);
   const channelRef = useRef<any>(null);
   const stateRef = useRef<MissionState | null>(null);
+  const currentPlayerIdRef = useRef("");
+  const currentHostIdRef = useRef("");
   const aliveRef = useRef(true);
   const savedRef = useRef(false);
   const savingRef = useRef(false);
@@ -67,7 +69,7 @@ export default function MisiPulauPage() {
   const commitState = useCallback((next: MissionState, currentHostId: string, currentRoomId: string) => {
     stateRef.current = next;
     setGameState(next);
-    if (playerId && playerId === currentHostId && typeof window !== "undefined") {
+    if (currentPlayerIdRef.current && currentPlayerIdRef.current === currentHostId && typeof window !== "undefined") {
       try {
         const snapshot = createMissionSnapshotMessage(currentRoomId, currentHostId, next);
         window.sessionStorage.setItem("misi-pulau:" + currentRoomId + ":" + next.matchId, JSON.stringify(snapshot));
@@ -75,7 +77,7 @@ export default function MisiPulauPage() {
         setError("Penyimpanan sesi browser tidak tersedia. Jangan tutup tab host selama permainan.");
       }
     }
-  }, [playerId]);
+  }, []);
 
   const saveResult = useCallback(async () => {
     if (savedRef.current || savingRef.current || stateRef.current?.status !== "won") return;
@@ -140,6 +142,7 @@ export default function MisiPulauPage() {
         const userId = auth.user.id;
         if (!aliveRef.current) return;
         setPlayerId(userId);
+        currentPlayerIdRef.current = userId;
 
         const { data: lobbyData, error: lobbyError } = await supabase.functions.invoke("racing-lobby", {
           body: { action: "get", roomId },
@@ -162,6 +165,7 @@ export default function MisiPulauPage() {
         if (!aliveRef.current) return;
         setPlayers(room.players);
         setHostPlayerId(room.hostPlayerId);
+        currentHostIdRef.current = room.hostPlayerId;
         setRoomStatus(room.status);
 
         let initial = createMissionState(matchId, ids);
@@ -421,7 +425,7 @@ export default function MisiPulauPage() {
                 <p>Semua artefak terkumpul dan pulau berhasil dijelajahi.</p>
                 {saving ? <small>Menyimpan hasil tim…</small> : resultSaved ? <strong>+{resultPoints} Poin Universe tercatat untuk akunmu.</strong> : null}
                 {resultError ? <p role="alert">{resultError} <button type="button" onClick={retrySave}>COBA SIMPAN LAGI</button></p> : null}
-                {isHost ? <button type="button" onClick={() => void finishRoom()}>SELESAI & KEMBALI KE LOUNGE</button> : <Link href="/lounge">KEMBALI KE LOUNGE</Link>}
+                {isHost ? <><Link href="/lounge">SELESAI & KEMBALI KE LOUNGE</Link>{error ? <button type="button" onClick={() => void finishRoom()}>COBA SELESAIKAN ROOM</button> : null}</> : <Link href="/lounge">KEMBALI KE LOUNGE</Link>}
               </section>
             ) : (
               <div className="misi-pulau-footer">
