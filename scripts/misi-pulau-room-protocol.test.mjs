@@ -113,3 +113,13 @@ test("snapshot size is bounded before accepting remote state", () => {
     roomId, hostPlayerId: hostId, matchId: current.matchId, playerIds: players,
   }), "snapshot_too_large");
 });
+
+
+test("snapshot accepts a one-player room roster", () => {
+  const ids = [hostId];
+  const current = createMissionState("match-solo-room", ids);
+  const message = createMissionSnapshotMessage(roomId, hostId, current);
+  assert.equal(validateMissionSnapshotMessage(message, {
+    roomId, hostPlayerId: hostId, matchId: current.matchId, playerIds: ids,
+  }), null);
+});
