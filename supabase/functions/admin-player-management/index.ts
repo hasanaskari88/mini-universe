@@ -516,6 +516,7 @@ Deno.serve(async(req:Request)=>{
   if(classListError)return reply({error:"Data kelas belum dapat dimuat untuk kartu PIN."},500);
   const classNames=new Map((classes??[]).map((item)=>[item.id,item.name]));
   const usedPins=new Set(customPins);
+  const normalizedByUsername=new Map((normalized??[]).map((row)=>[row.username,row]));
   const credentials:{username:string;displayName:string;password:string;className:string}[]=[],failed:{username:string;reason:string}[]=[];
   for(const player of players){
    const row=normalizedByUsername.get(player.username);
