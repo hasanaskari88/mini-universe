@@ -105,3 +105,8 @@ test("audio is generated locally and does not call Supabase or remote media",()=
  assert.match(audio,/AudioContext/);assert.match(audio,/setInterval/);
  assert.doesNotMatch(audio,/fetch\(|supabase|https?:\/\//i);
 });
+
+test("camera heading stays locked to its initial view while avatar facing changes",()=>{
+ assert.match(world,/stepCameraFollow\(cameraFollow,\{x:local\.position\.x,z:local\.position\.z,yaw:cameraFollow\.yaw\},dt\)/);
+ assert.match(world,/cameraRelativeMovement\(\{x:mx,y:mz\},cameraFollow\.yaw\)/);
+});
