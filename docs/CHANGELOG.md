@@ -339,7 +339,7 @@
 - Daftar room membaca semua status (waiting, starting, racing, finished, cancelled), 50 data per halaman, filter status, pencarian kode/host/pemain pada halaman aktif, ringkasan anggota dan attempt.
 - Force close hanya tersedia untuk room waiting/starting/racing. Edge Function memverifikasi sesi dan role admin; RPC `force_close_racing_room` memverifikasi admin lagi di database, mengunci room, menandai attempt aktif sebagai failed, mengubah status room menjadi cancelled, menghapus membership aktif, dan menyimpan event admin beserta alasan.
 - Riwayat attempt dan ledger poin tidak dihapus. Room cancelled tetap tersimpan untuk pemeriksaan. Room finished tidak dapat dipaksa tutup.
-- Migration baru: `20261224100000_add_admin_room_management.sql`. Migration belum diterapkan ke Supabase Production; Edge Function belum dideploy. CI dan pemeriksaan SQL masih perlu dikonfirmasi.
+- Migration baru: `20261224011035_add_admin_room_management.sql`. Migration belum diterapkan ke Supabase Production; Edge Function belum dideploy. CI dan pemeriksaan SQL masih perlu dikonfirmasi.
 - E2E wajib: admin vs akun player, force close waiting/starting/racing, race attempt aktif ditutup, membership hilang dari current room, Realtime room refresh, riwayat attempt dan poin tetap ada, serta penutupan berulang bersifat idempotent.
 - Sisa pekerjaan berikutnya: kontrol riwayat aktivitas (filter/sort/pagination dan pilihan data), dengan pemisahan data operasional dari hasil attempt/ledger. Penghapusan riwayat skor/poin tetap tidak boleh menjadi aksi massal tanpa kebijakan retensi dan dampak yang jelas.
 
@@ -365,7 +365,7 @@
 - Status koneksi ditampilkan di Lounge. Gangguan Realtime tidak memblokir aksi server SIAP/KELUAR/MULAI.
 - Request lobby dibatasi 12 detik dan sign-out 10 detik untuk mencegah tombol terkunci tanpa batas.
 - Tombol SIAP menjadi opsional; host dapat memulai dengan minimal dua pemain. Validasi host, kapasitas, attempt aktif, dan pembuatan soal/grid server-side tetap dipertahankan.
-- Migration: 20261224120000_make_room_ready_optional.sql. CI migration dan Supabase Functions lulus; Mini Universe TypeScript lulus, production build masih berjalan saat entri ini dibuat. E2E dan deploy Production tetap pending.
+- Migration: 20261224011037_make_room_ready_optional.sql. CI migration dan Supabase Functions lulus; Mini Universe TypeScript lulus, production build masih berjalan saat entri ini dibuat. E2E dan deploy Production tetap pending.
 
 
 ### Validasi otomatis — 24 Desember 2026
@@ -384,3 +384,11 @@
 - Ditambahkan migration INSERT policy khusus Presence untuk anggota room; SELECT policy privat yang ada tetap dipakai.
 - Header Lounge dipindah ke normal flow, badge masuk ke action group, dan scene tidak lagi berada di bawah header absolute.
 - Migration dan UI belum diterapkan ke Production; CI/E2E menjadi gerbang sebelum rilis.
+
+
+## 2026-12-24 — Production release
+- Apply four outstanding Supabase migrations: unified room gameplay, admin room force-close/audit, optional ready marker, and room Presence INSERT policy.
+- Align migration source filenames to the actual Supabase Production ledger versions.
+- Deploy and verify racing-lobby v7, racing-game v13, leaderboard v9, and admin-player-management v10.
+- Deploy Vercel Production from main commit 04717fefa5d1d2b4662cb342c0f8e5968f3802f5; state READY and core routes HTTP 200.
+- E2E two-account and responsive visual checks remain follow-up verification.
