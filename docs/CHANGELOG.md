@@ -1003,3 +1003,12 @@
 - Code Archive #1310 SUCCESS: artifact `17760763150`, 569,534 bytes, SHA-256 `ab6383b8a23744a1f56273a4e41d047ee8721cbd18b95ea6e89427082d409c7d`; source SHA sama dengan commit Production; retensi sampai 24 Maret 2027.
 - Tidak ada perubahan Supabase: fitur poin sementara dan panduan gerbang dihitung/dioperasikan di client; tanpa migration, schema, RPC, Edge Function, Realtime, query/write baru, atau dependency.
 - Verifikasi browser WebGL nyata, layout desktop/HP, arah kamera ke gerbang pada posisi berbeda, dan siklus finish lengkap masih menunggu uji perangkat; tidak diklaim lulus dari CI.
+
+## Perluasan variasi Avatar Studio — 24 Desember 2026
+- PR #17 merged ke `main`; commit `f87ce585ff00bba27587789350a4a7c17eeeab2f`.
+- Menambah empat siluet rambut: Afro, Mohawk, Belah Samping, Dua Sanggul; serta empat bentuk pakaian: Varsity, Gaun, Baju Astronot, Jubah.
+- Editor, model 3D preview/Lounge, thumbnail SVG, dan allowlist server diperbarui bersama. `spiky` tetap diterima sebagai nilai legacy.
+- CI PR #896 SUCCESS: Content Pack tests, game/protocol/regression tests, validator, TypeScript, dan Production build lulus.
+- Tidak mengubah Supabase, database, RLS, RPC, Edge Function, dependency, atau alur save. Tidak ada deploy Production pada batch ini.
+- Verifikasi browser/WebGL dan perangkat nyata tetap pending.
+
