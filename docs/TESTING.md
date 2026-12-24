@@ -146,3 +146,13 @@ Catatan: validasi source/CI bukan bukti E2E. Tidak ada deployment Production/Pre
 
 - [x] Mini Universe CI run 51471428749 SUCCESS: TypeScript check + production build untuk commit 6ee3331.
 - [x] Code Archive run 51471428678 SUCCESS, artifact 17721830406 (source commit 6ee3331).
+
+
+## Ganti akun dari Lounge — 24 Desember 2026
+- [x] Tombol GANTI AKUN tersedia pada header daftar room dan room aktif.
+- [x] Leave server-side dicoba sebelum sign-out; gangguan lobby tidak memblokir perpindahan akun.
+- [ ] Mini Universe CI run 51471999159 — queued saat catatan dibuat.
+- [ ] Code Archive run 51471999039 — queued saat catatan dibuat.
+- [ ] Uji browser/manual ganti akun saat room normal dan saat koneksi lobby gagal.
+- [ ] Pastikan membership yang tertinggal saat outage dapat dipulihkan melalui expiry/admin room console.
+- Tidak ada deployment Preview/Production atau perubahan database.
