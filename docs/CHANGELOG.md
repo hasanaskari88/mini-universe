@@ -1,3 +1,12 @@
+## Rilis Production — kamera Misi Pulau lebih tenang — 24 Desember 2026
+- PR #13 merged ke `main`; runtime source commit `2c325b737e5d45838f9cb0cd6494442bf6b482ea`.
+- Dead zone kamera diperlebar dari 2,2 menjadi 3,5 unit; damping follow diperlambat, batas follow menjadi 4,5 unit/detik, dan interpolasi posisi kamera 3D diturunkan agar gerak lebih lembut.
+- CI PR #889 dan Main CI #890 (run `51572738099`) SUCCESS: 98/98 game/protocol/regression tests, 4/4 Content Pack tests, Content Pack validator, TypeScript, dan Production build lulus.
+- Vercel Production READY: `dpl_2k2iNjYo4SYbLFV24T8Gaf9pq23S`, source SHA sama dengan commit runtime; alias `https://mini-universe.vercel.app` dan `https://grisan-universe-heins14-6684.vercel.app` aktif.
+- Code Archive #1316 SUCCESS: run `51572738094`, artifact `17761614235`, 571,899 bytes, SHA-256 `59a7ac4544ccfdc5c05cc4a09217de9f3d3dcc60d8d5a1c2264287a897bda29e`; source SHA sama dengan Production; retensi sampai 24 Maret 2027.
+- Supabase tidak berubah: tanpa migration, schema, RPC, Edge Function, Realtime, query/write, atau dependency baru.
+- E2E WebGL desktop/HP, rasa kamera setelah tuning, kontrol sentuh, dan siklus misi penuh tetap menunggu verifikasi nyata; CI/build bukan bukti E2E.
+
 ## Batch kamera lebih tenang Misi Pulau — 24 Desember 2026
 - Memperlebar dead zone kamera dari 2,2 menjadi 3,5 unit agar avatar dapat bergerak lebih jauh sebelum kamera mulai mengejar.
 - Memperlambat damping dan batas kecepatan follow (maksimum 4,5 unit/detik), serta memperhalus interpolasi posisi kamera 3D. Kecepatan avatar dan kontrol gerak tidak diubah.
