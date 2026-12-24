@@ -1,3 +1,10 @@
+## Pemeriksaan setelah batch Misi Pulau full-screen — 24 Desember 2026
+- [x] UI Misi Pulau solo/room diubah menjadi dunia 3D full-viewport dengan kamera mengikuti avatar; panel samping dipindah menjadi HUD dan popup.
+- [x] Peta mini dibuka dari ikon; roster tim dan petunjuk juga memakai popup.
+- [x] CI PR #841 lulus 79/79 game tests, 4/4 Content Pack tests, validator, TypeScript, dan production build.
+- [ ] Pemeriksaan visual WebGL desktop/HP dan E2E dua akun/perangkat tetap menunggu uji nyata.
+- Catatan mekanik: gerak masih turn-based pada peta logis 6×6; perubahan ini tidak mengklaim free-roam fisika penuh.
+
 ## Pemeriksaan lanjutan setelah rilis 24 Desember 2026
 - Tampilan Lounge di perangkat desktop/HP, navigasi admin dengan akun admin nyata, pengelolaan bank soal melalui browser, dan balapan dengan dua akun/perangkat perlu diverifikasi secara nyata.
 - CI kode #812, Functions #95, dan Database Migration #60 telah lulus; migration Production dan bank 20 soal sudah diverifikasi melalui query. Status ini tidak menggantikan E2E browser.

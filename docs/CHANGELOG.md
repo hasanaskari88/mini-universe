@@ -1,3 +1,12 @@
+## Batch Misi Pulau — dunia 3D layar penuh dan HUD popup — 24 Desember 2026
+- Source digabung ke `main` melalui PR #4; merge commit `05a802261aceb311c3205158e24789190e96571d`.
+- Misi Pulau solo dan room kini memakai stage 3D full-viewport, bukan layout dua kolom dengan panel samping. Kamera third-person mengikuti avatar; permukaan pulau tidak lagi menggambar grid 6×6 sebagai papan utama.
+- HUD mengambang menampilkan pemain/giliran, progres artefak, kontrol sentuh, dan tantangan gerbang. Ikon membuka popup peta mini, daftar tim, dan petunjuk; popup dapat ditutup tanpa meninggalkan permainan.
+- Aturan inti tetap langkah bergiliran pada grid logis 6×6, tiga artefak, gerbang matematika, pintu keluar, sinkronisasi host, checkpoint solo, dan hasil akhir. Ini presentasi 3D bergaya petualangan Roblox sederhana, bukan free-roam fisika penuh.
+- Tidak ada migration, tabel, Edge Function, atau penulisan database per langkah/frame baru.
+- Mini Universe CI #841 SUCCESS pada source PR commit `9d228410ab22bbe2c8b9d1876e95ad6689fabbc5`: 79/79 game/protocol/regression tests, 4/4 Content Pack tests, validator, TypeScript, dan production build lulus. CI main untuk merge commit berjalan terpisah.
+- Verifikasi browser/WebGL visual desktop dan HP serta E2E dua akun/perangkat masih menunggu uji nyata; tidak diklaim lulus.
+
 ## Rilis Lounge UX v2 dan Bank Soal Grisan Circuit — 24 Desember 2026
 - Production frontend: `dpl_4q8cFMaj3PM3ek9QiVubQdJca9e4` READY pada commit `af58265baa0cfedc77582d9ece7be334b1a0b07a`; alias utama `https://grisan-universe-heins14-6684.vercel.app`.
 - Lounge: starfield kontras tinggi, latar pastel berlapis, kontrol game/pilih room dengan grid responsif, warna teks dan tombol diselaraskan; role admin mendapat shortcut Pengelola di topbar.
