@@ -1,9 +1,11 @@
-## Batch aktif — optimasi riwayat aktivitas admin — 24 Desember 2026
-- Implementasi di branch `perf/admin-activity-history-2026-12-24`; memisahkan ringkasan dan halaman riwayat agar filter/pagination tidak memicu pemindaian ulang semua ringkasan.
-- Memperbaiki bug parsing jumlah jawaban benar game santai.
-- Regression test ditambahkan dan masuk ke `test:games`; menunggu CI PR, Deno check, typecheck, dan Production build.
-- Tidak ada perubahan database/schema/RLS/Auth/RPC; Misi Pulau tetap beku.
-- Deployment Production dan arsip code snapshot menunggu CI main lulus; browser/E2E tetap pending.
+## Batch terbaru — optimasi riwayat aktivitas admin — 24 Desember 2026
+- PR #20 merged ke `main`; commit `6bf6ac4beb49394c6b2be322e20ca74d3eca0b5e`.
+- Pemuatan ringkasan dan riwayat halaman/filter dipisah; bug parsing jawaban benar game santai diperbaiki.
+- Regression tests lokal 5/5 lulus. PR CI, Main CI #905 (run `51597174632`), dan Supabase Functions CI #122 (run `51597174569`) sukses.
+- Supabase Edge Function `admin-player-management` aktif versi 19.
+- Vercel Production READY: `dpl_GgYXSWLqUb97hCdEvPkep2ZYePQv`; alias `mini-universe.vercel.app` cocok dengan commit main. Smoke check login HTTP 200.
+- Code Archive #1361 SUCCESS: artifact `17772207372`, 588,081 bytes, SHA-256 `f72c1e98aeb71f8164ea52f8e49417741a8c64e9c94bac119d3af4973a44a4a9`, retensi sampai 24 Maret 2027.
+- Tidak ada perubahan database/schema/RLS/Auth/RPC; Misi Pulau tetap beku. Browser/E2E dengan sesi admin tetap pending.
 
 - PR #16 merged ke `main`; merge commit `cc12e8cf47d637dc25aaccc0577ce0fdbdf4ded8`. Audit dokumentasi profil/avatar menyelaraskan status implementasi yang sudah aktif dan checklist verifikasi nyata.
 - Code Archive #1347 SUCCESS: run `51589989982`, artifact `17769068589`, 577,510 bytes, SHA-256 `c31f1a7da63c0d8b3093687fe5d6fc5cb685b6bf09d118e3b28598426d0dbf98`; source commit `cc12e8cf47d637dc25aaccc0577ce0fdbdf4ded8`; retensi sampai 24 Maret 2027.
