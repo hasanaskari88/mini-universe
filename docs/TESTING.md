@@ -366,3 +366,11 @@ Catatan: validasi source/CI bukan bukti E2E. Tidak ada deployment Production/Pre
 - [ ] Mini Universe CI / Functions CI / Migration CI / Archive untuk commit akhir — MENUNGGU.
 - [ ] E2E browser login, game selesai, poin tampil, dan retry simpan — MENUNGGU.
 - Skor game tambahan adalah gamifikasi trust-based; bukan nilai akademik resmi. Tidak ada deploy frontend pada tahap ini.
+
+
+### Hasil CI jalur ringan — 24 Desember 2026
+- [x] Mini Universe CI #605 (`51497325383`) SUCCESS: TypeScript check dan production build pada commit `91437c417143d206f21a1522eb47bbb774e31708`.
+- [x] Database Migration CI #31 (`51496749050`) SUCCESS untuk migration `record_universe_game_result_lightweight` dan perbaikan idempotensi.
+- [x] Supabase Functions CI #63 (`51496910497`) SUCCESS setelah pembaruan statistik Season; Edge Function admin v15 aktif.
+- [x] Code Archive #600 artifact `17732271195` dan #601 artifact `17731058214` SUCCESS.
+- [ ] Browser E2E game → RPC → ledger → Hall of Fame belum diuji. Tidak ada deploy Vercel pada batch ini.
