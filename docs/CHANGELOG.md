@@ -733,3 +733,9 @@
 - Pemeriksaan statis mengonfirmasi pembacaan Broadcast dibatasi anggota room; pengiriman aksi hanya anggota yang mengirim sebagai identitas sendiri ke room Misi Pulau aktif; sync request hanya anggota; state snapshot hanya host terautentikasi. Presence memakai policy terpisah.
 - Code Archive #1113 (artifact `17745365974`) berhasil untuk source `ec8666b964bfb19e82a05d19891515569720ef44`.
 - Ini belum menggantikan uji private Realtime dua browser.
+
+### Regression finish dan hasil akhir — 24 Desember 2026
+- Menambahkan test kontrak idempotensi hasil: unique reference per player+run, retry tidak menambah poin kedua, dan response menandai duplikat.
+- Menambahkan test finish room: host-only, update bersyarat, dan retry aman setelah status finished.
+- Mini Universe CI #788 (run `51529764189`) SUCCESS: 51/51 game/protocol/security/checkpoint tests, 4/4 Content Pack tests, validator, TypeScript, production build.
+- Code Archive run `51529764222` SUCCESS, artifact `17743913790`, 499.540 byte, source `ec6ff5fa563227e91fed9a71df642c936ea2d971`.

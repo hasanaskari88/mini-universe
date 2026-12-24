@@ -1303,3 +1303,9 @@ Lounge browser memakai warna ceria, header identitas ringkas, dropdown Jelajahi 
 - Policy statis Broadcast room telah diperiksa: read dibatasi anggota; action, sync request, dan state snapshot memiliki policy insert terpisah dengan pemeriksaan identitas/membership/status. Presence tetap terpisah.
 - E2E private Realtime dua akun/perangkat masih menjadi gerbang sebelum mengaktifkan multiplayer Misi Pulau di Production.
 - Code Archive #1113 artifact `17745365974` tersedia untuk source `ec8666b964bfb19e82a05d19891515569720ef44`.
+
+### Status batch terbaru — 24 Desember 2026
+- Batch A regression finish/idempotency: 51/51 tests lulus, 4/4 Content Pack tests, TypeScript, validator, production build.
+- Batch B clean migration reset: Database Migration CI #56 SUCCESS pada source SQL terbaru; batch test berikutnya tidak mengubah SQL.
+- Code Archive run `51529764222`, artifact `17743913790`, source `ec6ff5fa563227e91fed9a71df642c936ea2d971`.
+- Tidak ada Production migration atau deployment. Private Realtime E2E dua perangkat tetap menjadi gerbang sebelum aktivasi.

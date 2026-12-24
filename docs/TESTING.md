@@ -600,3 +600,10 @@ Catatan: validasi source/CI bukan bukti E2E. Tidak ada deployment Production/Pre
 - Source policy membatasi SELECT Broadcast untuk anggota room; INSERT generik dihapus dan diganti event-specific policy untuk turn_action, sync_request, dan state_sync yang memvalidasi identitas, membership, game slug, serta status room.
 - Presence memiliki policy terpisah. E2E private Realtime dua akun masih belum diverifikasi.
 - Code Archive #1113 artifact `17745365974` cocok dengan source `ec8666b964bfb19e82a05d19891515569720ef44`.
+
+### Hasil regression idempotensi — 24 Desember 2026
+- 51/51 game/protocol/security/checkpoint tests dan 4/4 Content Pack tests lulus pada Mini Universe CI #788 (run `51529764189`).
+- Test baru mengunci kontrak idempotensi RPC hasil akhir per pemain+run serta finish room host-only dan retry-safe.
+- TypeScript, validator Content Pack, dan production build lulus.
+- Code Archive run `51529764222` artifact `17743913790` cocok dengan source `ec6ff5fa563227e91fed9a71df642c936ea2d971`.
+- Database Migration CI #56 sudah lulus untuk migration SQL; tidak ada perubahan SQL pada batch test ini.

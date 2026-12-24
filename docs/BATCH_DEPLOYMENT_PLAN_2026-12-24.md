@@ -145,3 +145,11 @@ Gerbang deployment: Batch A code gate lulus; Batch B menunggu clean reset migrat
 - Code Archive #1113: artifact `17745365974`, 498.246 byte, source `ec8666b964bfb19e82a05d19891515569720ef44`.
 - Arsip setelah commit dokumentasi ini akan diverifikasi kembali terhadap HEAD `main`.
 - Audit ini bersifat source/migration review; perilaku private Realtime antar dua browser masih menunggu E2E.
+
+## Regression result idempotency dan room finish — 24 Desember 2026
+
+- Ditambahkan regression tests yang membaca kontrak migration ledger dan RPC hasil akhir: unique `reference_key`, key per player+run, `ON CONFLICT DO NOTHING`, serta deteksi duplikat melalui row count.
+- Ditambahkan regression tests untuk `finish_misi_pulau`: hanya host, finish retry aman ketika sudah `finished`, dan update bersyarat dari `starting`.
+- Mini Universe CI #788 (run `51529764189`) SUCCESS: 51/51 game/protocol/security/checkpoint tests, 4/4 Content Pack tests, validator, TypeScript, dan production build.
+- Code Archive run `51529764222` SUCCESS, artifact `17743913790`, 499.540 byte, source `ec6ff5fa563227e91fed9a71df642c936ea2d971`.
+- Tidak ada SQL/function code berubah pada batch test ini; DB Migration CI #56 tetap menguji migration SQL terbaru. Tidak ada Production deploy.
