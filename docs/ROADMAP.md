@@ -1,5 +1,12 @@
 # PRIORITAS AKTIF — 24 Desember 2026
 
+## Pemisahan domain data
+- [x] Tentukan sumber otoritatif untuk akun/room/ledger versus konten statis, state sesi, dan event Realtime.
+- [x] Tetapkan ContentPack JSON berversi dan tool pengolahan offline sebagai pilihan awal; belum perlu server/database kedua.
+- [ ] Tambahkan validator paket dan satu contoh Map Pack lokal.
+- [ ] Implementasikan content loader lokal dan adapter game tanpa akses Supabase langsung.
+- Detail: [Arsitektur Data Terbagi](UNIVERSE_DATA_ARCHITECTURE_2026-12-24.md).
+
 ## Baseline platform multi-game
 - [x] Inventaris game Fun First dan fondasi HTML-first.
 - [x] Kontrak katalog: mode bermain, peluncuran, dan kebijakan hasil.
