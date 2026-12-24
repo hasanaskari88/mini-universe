@@ -1,3 +1,10 @@
+## Status kerja terbaru — Lounge Hall of Fame — 24 Desember 2026
+- PR #15 merged ke `main`; merge commit `d37aa6c6a9e63014c1f43885c3cad3fef2edd650`.
+- Perbaikan hanya membersihkan literal `\\n` yang salah di antara tombol tab leaderboard agar UI tidak menampilkan karakter escape.
+- CI PR run `51581409723` SUCCESS: Content Pack tests, game/protocol/regression tests, validator, TypeScript, dan Production build.
+- Tidak ada perubahan Misi Pulau, gameplay, room, Supabase, migration, Edge Function, Realtime, atau dependency.
+- E2E browser/visual dan dua akun/perangkat tetap menunggu verifikasi nyata.
+
 ## Status Production terbaru — Misi Pulau kamera — 24 Desember 2026
 - PR #14 merged ke `main`; runtime source commit `ab584c5b48db8ce9aa857c97e57c63544db355c2`.
 - Kamera 3D kini memakai interpolasi posisi `2.8` (sebelumnya `3.8`), dengan dead zone 3,5 unit dan batas follow 4,5 unit/detik.
