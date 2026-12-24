@@ -493,3 +493,12 @@ Catatan: validasi source/CI bukan bukti E2E. Tidak ada deployment Production/Pre
 - Tes protokol mencakup pengikatan room/match, aktor giliran, batas payload, host snapshot, roster, map deterministik, artefak, gerbang/tantangan, status finish, serta penerimaan snapshot sequence yang sama untuk pemulihan reconnect.
 - Code Archive #777 (run `51512346094`) **SUCCESS**, artifact `17738141191`, 455.385 byte, source commit `c9df036ba764753fe3d591d0d3135e959320df62`.
 - Belum ada adapter Realtime, UI/launch room, result RPC Misi Pulau, perubahan Supabase Production, deployment, atau E2E dua akun. Arsip setelah pembaruan dokumentasi ini harus dicocokkan lagi dengan HEAD terbaru.
+
+## Room berbasis pilihan game — 24 Desember 2026
+- [x] Unit test katalog: slug stabil/unik, game aktif, game mendatang nonaktif, dan slug tidak dikenal.
+- [x] Lobby Edge Function menolak slug yang tidak aktif sebelum membuat room.
+- [x] Room list/get menyertakan `game_slug`; data room lama aman melalui default `grisan-circuit`.
+- [x] Racing Edge Function memeriksa `game_slug` pada start dan activate agar room game lain tidak masuk ke alur balapan.
+- [ ] Clean database migration reset dan Deno type-check untuk import katalog bersama.
+- [ ] E2E dua akun: pilihan game tersimpan, room list menunjukkan game dan host, join code tetap bekerja, room lain terisolasi.
+- Catatan: migration belum diterapkan di Production dan Edge Function/frontend belum dideploy.
