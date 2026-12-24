@@ -6,7 +6,7 @@ insert into public.universe_games (
   'grisan-circuit',
   'Grisan Circuit',
   'Balapan edukatif dengan soal perkalian dan pembagian acak.',
-  '/racing',
+  '/games',
   '🏎️',
   true,
   10,
