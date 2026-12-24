@@ -1,0 +1,437 @@
+"use client";
+
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import { createClient } from "@/lib/supabase/client";
+import {
+  applyMissionEvent,
+  createMissionState,
+  getMissionLayout,
+  type MissionEvent,
+  type MissionState,
+} from "../../../lib/games/misi-pulau-core.mjs";
+import {
+  createMissionActionMessage,
+  createMissionSnapshotMessage,
+  validateMissionActionMessage,
+  validateMissionSnapshotMessage,
+} from "../../../lib/games/misi-pulau-room-protocol.mjs";
+
+type RoomPlayer = { playerId: string; displayName: string };
+type RoomSnapshot = {
+  id: string;
+  gameSlug: string;
+  hostPlayerId: string;
+  status: string;
+  players: RoomPlayer[];
+};
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+const RESULT_POINTS = 50;
+
+export default function MisiPulauPage() {
+  const search = useSearchParams();
+  const roomId = search.get("roomId") ?? "";
+  const matchId = search.get("matchId") ?? "";
+  const supabase = useMemo(() => createClient(), []);
+  const [playerId, setPlayerId] = useState("");
+  const [hostPlayerId, setHostPlayerId] = useState("");
+  const [players, setPlayers] = useState<RoomPlayer[]>([]);
+  const [gameState, setGameState] = useState<MissionState | null>(null);
+  const [roomStatus, setRoomStatus] = useState("starting");
+  const [channelReady, setChannelReady] = useState(false);
+  const [hostOnline, setHostOnline] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [answer, setAnswer] = useState("");
+  const [error, setError] = useState("");
+  const [resultSaved, setResultSaved] = useState(false);
+  const [resultPoints, setResultPoints] = useState(0);
+  const [resultError, setResultError] = useState("");
+  const [saving, setSaving] = useState(false);
+  const channelRef = useRef<any>(null);
+  const stateRef = useRef<MissionState | null>(null);
+  const aliveRef = useRef(true);
+  const savedRef = useRef(false);
+  const savingRef = useRef(false);
+  const finishStartedRef = useRef(false);
+
+  const isHost = Boolean(playerId && hostPlayerId && playerId === hostPlayerId);
+  const playerNames = useMemo(() => new Map(players.map((player) => [player.playerId, player.displayName])), [players]);
+  const currentTurnId = gameState?.playerIds[gameState.turnIndex] ?? "";
+  const currentTurnName = playerNames.get(currentTurnId) ?? "Pemain";
+  const myTurn = Boolean(playerId && currentTurnId === playerId);
+  const canPlay = Boolean(gameState?.status === "playing" && channelReady && hostOnline && myTurn);
+  const layout = useMemo(() => matchId && UUID.test(matchId) ? getMissionLayout(matchId) : null, [matchId]);
+
+  const commitState = useCallback((next: MissionState, currentHostId: string, currentRoomId: string) => {
+    stateRef.current = next;
+    setGameState(next);
+    if (playerId && playerId === currentHostId && typeof window !== "undefined") {
+      try {
+        const snapshot = createMissionSnapshotMessage(currentRoomId, currentHostId, next);
+        window.sessionStorage.setItem("misi-pulau:" + currentRoomId + ":" + next.matchId, JSON.stringify(snapshot));
+      } catch {
+        setError("Penyimpanan sesi browser tidak tersedia. Jangan tutup tab host selama permainan.");
+      }
+    }
+  }, [playerId]);
+
+  const saveResult = useCallback(async () => {
+    if (savedRef.current || savingRef.current || stateRef.current?.status !== "won") return;
+    savingRef.current = true;
+    setSaving(true);
+    setResultError("");
+    try {
+      const rpc = (supabase as unknown as {
+        rpc: (name: string, args: Record<string, unknown>) => PromiseLike<{
+          data: unknown;
+          error: { message: string } | null;
+        }>;
+      }).rpc;
+      const { data, error: rpcError } = await rpc("record_universe_game_result", {
+        p_game_slug: "misi-pulau",
+        p_run_id: matchId,
+        p_points: RESULT_POINTS,
+        p_score: RESULT_POINTS,
+        p_correct_count: 3,
+        p_total_questions: 3,
+      });
+      if (rpcError) throw rpcError;
+      const response = data as { pointsAwarded?: number } | null;
+      savedRef.current = true;
+      setResultSaved(true);
+      setResultPoints(Number(response?.pointsAwarded ?? RESULT_POINTS));
+    } catch {
+      setResultError("Hasil belum tersimpan. Permainan tidak perlu diulang; tekan Coba Simpan Lagi.");
+    } finally {
+      savingRef.current = false;
+      setSaving(false);
+    }
+  }, [matchId, supabase]);
+
+  const finishRoom = useCallback(async () => {
+    if (!isHost || finishStartedRef.current) return;
+    finishStartedRef.current = true;
+    const { data, error: invokeError } = await supabase.functions.invoke("racing-lobby", {
+      body: { action: "finish_misi_pulau", roomId },
+    });
+    if (invokeError || data?.error) {
+      finishStartedRef.current = false;
+      setError(data?.error || invokeError?.message || "Status selesai room belum tersimpan.");
+      return;
+    }
+    setRoomStatus("finished");
+  }, [isHost, roomId, supabase]);
+
+  useEffect(() => {
+    aliveRef.current = true;
+    if (!UUID.test(roomId) || !UUID.test(matchId)) {
+      setError("Tautan permainan tidak valid. Kembali ke Lounge dan masuk melalui room.");
+      setLoading(false);
+      return () => { aliveRef.current = false; };
+    }
+
+    let channel: any = null;
+    const initialize = async () => {
+      try {
+        const { data: auth, error: authError } = await supabase.auth.getUser();
+        if (authError || !auth.user) throw new Error("Silakan masuk kembali ke akun pemain.");
+        const userId = auth.user.id;
+        if (!aliveRef.current) return;
+        setPlayerId(userId);
+
+        const { data: lobbyData, error: lobbyError } = await supabase.functions.invoke("racing-lobby", {
+          body: { action: "get", roomId },
+        });
+        if (lobbyError || lobbyData?.error) throw new Error(lobbyData?.error || lobbyError?.message || "Room belum dapat dimuat.");
+        const room = lobbyData?.room as RoomSnapshot | null;
+        if (!room || room.id !== roomId || room.gameSlug !== "misi-pulau") {
+          throw new Error("Room ini bukan room Misi Pulau yang aktif.");
+        }
+        if (!room.players.some((member) => member.playerId === userId)) {
+          throw new Error("Akun ini bukan anggota room tersebut.");
+        }
+        if (!["starting", "finished"].includes(room.status)) {
+          throw new Error("Misi belum dimulai oleh host. Kembali ke Lounge.");
+        }
+        const ids = room.players.map((member) => member.playerId);
+        if (ids.length < 2 || ids.length > 15 || new Set(ids).size !== ids.length) {
+          throw new Error("Daftar pemain room tidak valid.");
+        }
+        if (!aliveRef.current) return;
+        setPlayers(room.players);
+        setHostPlayerId(room.hostPlayerId);
+        setRoomStatus(room.status);
+
+        let initial = createMissionState(matchId, ids);
+        if (userId === room.hostPlayerId) {
+          try {
+            const stored = window.sessionStorage.getItem("misi-pulau:" + roomId + ":" + matchId);
+            if (stored) {
+              const snapshot = JSON.parse(stored);
+              if (validateMissionSnapshotMessage(snapshot, {
+                roomId, hostPlayerId: room.hostPlayerId, matchId, playerIds: ids,
+              }) === null) initial = snapshot.state as MissionState;
+            }
+          } catch {
+            // A fresh deterministic state is safer than trusting an unreadable snapshot.
+          }
+        }
+        commitState(initial, room.hostPlayerId, roomId);
+
+        const { data: session, error: sessionError } = await supabase.auth.getSession();
+        if (sessionError || !session.session?.access_token || session.session.user.id !== userId) {
+          throw new Error("Sesi login belum siap untuk menghubungkan permainan.");
+        }
+        await supabase.realtime.setAuth(session.session.access_token);
+        if (!aliveRef.current) return;
+
+        channel = supabase.channel("racing-room:" + roomId, {
+          config: {
+            private: true,
+            broadcast: { self: false, ack: true },
+            presence: { key: userId },
+          },
+        });
+        channelRef.current = channel;
+
+        const publishSnapshot = async (snapshotState: MissionState) => {
+          if (userId !== room.hostPlayerId || !channel) return;
+          const payload = createMissionSnapshotMessage(roomId, room.hostPlayerId, snapshotState);
+          const result = await channel.send({ type: "broadcast", event: "state_sync", payload });
+          if (result !== "ok" && aliveRef.current) setError("Sinkronisasi permainan terganggu. Host perlu menyambungkan ulang.");
+        };
+
+        const applyOnHost = async (payload: unknown) => {
+          const current = stateRef.current;
+          if (userId !== room.hostPlayerId || !current) return;
+          const invalid = validateMissionActionMessage(payload, { roomId, state: current });
+          if (invalid) {
+            await publishSnapshot(current);
+            return;
+          }
+          const applied = applyMissionEvent(current, payload as MissionEvent);
+          if (!applied.ok) {
+            await publishSnapshot(current);
+            return;
+          }
+          commitState(applied.state, room.hostPlayerId, roomId);
+          await publishSnapshot(applied.state);
+        };
+
+        channel.on("broadcast", { event: "turn_action" }, ({ payload }: { payload: unknown }) => {
+          if (aliveRef.current && userId === room.hostPlayerId) void applyOnHost(payload);
+        });
+        channel.on("broadcast", { event: "sync_request" }, ({ payload }: { payload: any }) => {
+          if (!aliveRef.current || userId !== room.hostPlayerId || !payload
+            || payload.type !== "sync_request" || payload.roomId !== roomId
+            || !ids.includes(payload.requesterId)) return;
+          const current = stateRef.current;
+          if (current) void publishSnapshot(current);
+        });
+        channel.on("broadcast", { event: "state_sync" }, ({ payload }: { payload: any }) => {
+          if (!aliveRef.current || userId === room.hostPlayerId) return;
+          const current = stateRef.current;
+          const invalid = validateMissionSnapshotMessage(payload, {
+            roomId, hostPlayerId: room.hostPlayerId, matchId, playerIds: ids,
+            lastSeq: current?.seq ?? -1,
+          });
+          if (invalid) return;
+          commitState(payload.state as MissionState, room.hostPlayerId, roomId);
+        });
+        channel.on("presence", { event: "sync" }, () => {
+          if (!aliveRef.current || !channel) return;
+          setHostOnline(Object.prototype.hasOwnProperty.call(channel.presenceState(), room.hostPlayerId));
+        });
+        channel.on("broadcast", { event: "room_changed" }, () => {
+          if (!aliveRef.current) return;
+          void supabase.functions.invoke("racing-lobby", { body: { action: "get", roomId } })
+            .then(({ data }) => { if (aliveRef.current && data?.room?.status) setRoomStatus(data.room.status); });
+        });
+        channel.subscribe(async (status: string) => {
+          if (!aliveRef.current) return;
+          if (status === "SUBSCRIBED") {
+            setChannelReady(true);
+            const tracked = await channel.track({ playerId: userId });
+            if (tracked !== "ok" && aliveRef.current) setError("Status online belum tersedia. Permainan menunggu host.");
+            if (userId === room.hostPlayerId) {
+              const current = stateRef.current;
+              if (current) await publishSnapshot(current);
+            } else {
+              const sent = await channel.send({
+                type: "broadcast",
+                event: "sync_request",
+                payload: { type: "sync_request", roomId, requesterId: userId },
+              });
+              if (sent !== "ok" && aliveRef.current) setError("Belum dapat meminta sinkronisasi dari host.");
+            }
+          } else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT" || status === "CLOSED") {
+            setChannelReady(false);
+            setHostOnline(false);
+            if (aliveRef.current) setError("Koneksi permainan terputus. Permainan dijeda sampai tersambung kembali.");
+          }
+        });
+      } catch (err) {
+        if (aliveRef.current) setError(err instanceof Error ? err.message : "Permainan belum dapat dimuat.");
+      } finally {
+        if (aliveRef.current) setLoading(false);
+      }
+    };
+
+    void initialize();
+    return () => {
+      aliveRef.current = false;
+      channelRef.current = null;
+      setChannelReady(false);
+      if (channel) void supabase.removeChannel(channel);
+    };
+  }, [roomId, matchId, supabase, commitState]);
+
+  useEffect(() => {
+    if (gameState?.status !== "won") return;
+    if (isHost) void finishRoom();
+    if (!savedRef.current && !savingRef.current) void saveResult();
+  }, [gameState?.status, isHost, finishRoom, saveResult]);
+
+  const submitAction = async (action: MissionEvent["action"]) => {
+    const current = stateRef.current;
+    const channel = channelRef.current;
+    if (!current || !channel || !canPlay || !playerId) return;
+    const event: MissionEvent = {
+      matchId,
+      seq: current.seq + 1,
+      actorId: playerId,
+      actionId: crypto.randomUUID(),
+      action,
+    };
+    const payload = createMissionActionMessage(roomId, event);
+    if (isHost) {
+      const applied = applyMissionEvent(current, event);
+      if (!applied.ok) return;
+      commitState(applied.state, hostPlayerId, roomId);
+      const sent = await channel.send({
+        type: "broadcast", event: "state_sync",
+        payload: createMissionSnapshotMessage(roomId, hostPlayerId, applied.state),
+      });
+      if (sent !== "ok") setError("Sinkronisasi gagal. Jangan tutup tab host; coba gerakkan kembali setelah tersambung.");
+    } else {
+      const sent = await channel.send({ type: "broadcast", event: "turn_action", payload });
+      if (sent !== "ok") setError("Aksi belum terkirim. Periksa koneksi sebelum mencoba lagi.");
+    }
+  };
+
+  const retrySave = () => { savedRef.current = false; void saveResult(); };
+  const isWon = gameState?.status === "won";
+  const disabledControls = !canPlay || Boolean(gameState?.challenge) || isWon;
+
+  return (
+    <main className="misi-pulau-page">
+      <header className="misi-pulau-topbar">
+        <Link href="/lounge">← KEMBALI KE LOUNGE</Link>
+        <strong>🏝️ MISI PULAU</strong>
+        <span>{loading ? "MEMUAT" : roomStatus === "finished" ? "SELESAI" : "ROOM BERSAMA"}</span>
+      </header>
+      <section className="misi-pulau-shell">
+        <div className="misi-pulau-heading">
+          <span>🌴 PETUALANGAN TIM</span>
+          <h1>Temukan Harta Pulau!</h1>
+          <p>Kerja sama, kumpulkan tiga artefak, pecahkan gerbang matematika, lalu menuju pintu keluar.</p>
+        </div>
+        <div className="misi-pulau-status">
+          <span>ROOM {roomId.slice(0, 8).toUpperCase()}</span>
+          <span>{players.length} PEMAIN</span>
+          <span className={hostOnline ? "is-online" : "is-paused"}>{hostOnline ? "● HOST ONLINE" : "● MENUNGGU HOST"}</span>
+        </div>
+        {loading ? <div className="misi-pulau-panel">Menyiapkan peta petualangan…</div> : null}
+        {error ? <div className="misi-pulau-error" role="status">{error}</div> : null}
+        {gameState && layout ? (
+          <>
+            <div className="misi-pulau-players">
+              {players.map((player, index) => (
+                <div className={player.playerId === currentTurnId ? "misi-player is-turn" : "misi-player"} key={player.playerId}>
+                  <span>{["🧭", "⭐", "🐚", "🌈"][index % 4]}</span>
+                  <b>{player.displayName}</b>
+                  {player.playerId === hostPlayerId ? <small>HOST</small> : null}
+                  {player.playerId === currentTurnId ? <small>GILIRAN</small> : null}
+                </div>
+              ))}
+            </div>
+            <div className="misi-pulau-game-layout">
+              <section className="misi-pulau-board" aria-label="Peta Misi Pulau">
+                {Array.from({ length: layout.size * layout.size }, (_, index) => {
+                  const x = index % layout.size;
+                  const y = Math.floor(index / layout.size);
+                  const wall = layout.walls.some((point) => point.x === x && point.y === y);
+                  const artifact = gameState.artifacts.find((item) => item.x === x && item.y === y && !item.collected);
+                  const gate = layout.gates.find((item) => item.x === x && item.y === y);
+                  const gateOpen = gate ? gameState.openedGates.includes(gate.id) : false;
+                  const pawn = gameState.position.x === x && gameState.position.y === y;
+                  const exit = layout.exit.x === x && layout.exit.y === y;
+                  const content = pawn ? "🧑‍🚀" : wall ? "🌳" : artifact ? ({ bintang: "⭐", kompas: "🧭", mutiara: "🐚" } as Record<string, string>)[artifact.id] : gate ? (gateOpen ? "🟢" : "🔒") : exit ? "🚪" : "";
+                  const classes = ["misi-tile", wall ? "is-wall" : "", artifact ? "has-artifact" : "", gate && !gateOpen ? "is-gate" : "", pawn ? "has-pawn" : "", exit ? "is-exit" : ""].filter(Boolean).join(" ");
+                  return <div className={classes} key={index} aria-label={"Petak " + (x + 1) + "," + (y + 1)}>{content}</div>;
+                })}
+              </section>
+              <aside className="misi-pulau-side">
+                <div className="misi-pulau-turn">
+                  <small>GILIRAN SEKARANG</small>
+                  <strong>{currentTurnName}</strong>
+                  <span>{myTurn ? "Sekarang giliranmu!" : "Bantu tim menyusun langkah."}</span>
+                </div>
+                <div className="misi-pulau-artifacts">
+                  <small>ARTEFAK TERKUMPUL</small>
+                  <strong>{gameState.artifacts.filter((item) => item.collected).length} / 3</strong>
+                  <div>{gameState.artifacts.map((item) => <span key={item.id} className={item.collected ? "is-collected" : ""}>{item.id === "bintang" ? "⭐" : item.id === "kompas" ? "🧭" : "🐚"}</span>)}</div>
+                </div>
+                {gameState.challenge ? (
+                  <form className="misi-pulau-challenge" onSubmit={(event) => {
+                    event.preventDefault();
+                    const value = Number(answer);
+                    if (Number.isInteger(value) && value >= 0 && value <= 1000) {
+                      void submitAction({ type: "answer", value });
+                      setAnswer("");
+                    }
+                  }}>
+                    <small>🔐 PECAHKAN GERBANG</small>
+                    <strong>{gameState.challenge.question}</strong>
+                    <input value={answer} onChange={(event) => setAnswer(event.target.value.replace(/[^0-9]/g, "").slice(0, 4))} inputMode="numeric" placeholder="Jawabanmu" aria-label="Jawaban matematika" disabled={!canPlay}/>
+                    <button type="submit" disabled={!canPlay || answer === ""}>JAWAB</button>
+                    {!myTurn ? <span>Menunggu giliran {currentTurnName}.</span> : null}
+                  </form>
+                ) : (
+                  <div className="misi-pulau-controls">
+                    <small>KONTROL LANGKAH</small>
+                    <div className="misi-direction-grid">
+                      <button type="button" disabled={disabledControls} onClick={() => void submitAction({ type: "move", direction: "up" })}>↑</button>
+                      <button type="button" disabled={disabledControls} onClick={() => void submitAction({ type: "move", direction: "left" })}>←</button>
+                      <button type="button" disabled={disabledControls} onClick={() => void submitAction({ type: "move", direction: "down" })}>↓</button>
+                      <button type="button" disabled={disabledControls} onClick={() => void submitAction({ type: "move", direction: "right" })}>→</button>
+                    </div>
+                    {!myTurn ? <span>Giliran {currentTurnName}. Semua pemain bekerja sama!</span> : null}
+                  </div>
+                )}
+                <div className="misi-pulau-legend"><span>🌳 Rintangan</span><span>🔒 Gerbang</span><span>🚪 Pintu keluar</span></div>
+              </aside>
+            </div>
+            {isWon ? (
+              <section className="misi-pulau-victory">
+                <span>🎉🏆🎉</span>
+                <h2>Tim Hebat! Misi Berhasil!</h2>
+                <p>Semua artefak terkumpul dan pulau berhasil dijelajahi.</p>
+                {saving ? <small>Menyimpan hasil tim…</small> : resultSaved ? <strong>+{resultPoints} Poin Universe tercatat untuk akunmu.</strong> : null}
+                {resultError ? <p role="alert">{resultError} <button type="button" onClick={retrySave}>COBA SIMPAN LAGI</button></p> : null}
+                {isHost ? <button type="button" onClick={() => void finishRoom()}>SELESAI & KEMBALI KE LOUNGE</button> : <Link href="/lounge">KEMBALI KE LOUNGE</Link>}
+              </section>
+            ) : (
+              <div className="misi-pulau-footer">
+                {hostOnline ? "Host menjaga sinkronisasi permainan." : "Permainan dijeda sementara sampai host tersambung kembali."}
+                <span>SETIAP LANGKAH BERGILIR · HASIL TIM DISIMPAN SAAT SELESAI</span>
+              </div>
+            )}
+          </>
+        ) : null}
+      </section>
+    </main>
+  );
+}
