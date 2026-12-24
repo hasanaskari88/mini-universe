@@ -73,3 +73,9 @@ Ada celah pemulihan saat snapshot UI tertinggal atau request leave gagal: UI tet
 - Tidak menghapus histori/ledger sebagai efek samping force close.
 - Tidak menambah polling, tabel, Edge Function, atau migration sebelum audit membuktikan infrastruktur yang ada tidak cukup.
 - Tidak ada perubahan Production DB, Edge Function Production, Vercel Production, atau Preview pada audit ini.
+
+## 2026-12-24 — Room exit recovery and shortcut order
+- Source audit confirmed the SQL RPC `leave_racing_room` already handles live-attempt closure, host transfer, and room deletion, but the Edge Function previously fetched and validated the room snapshot before invoking the RPC. A stale/missing membership or unavailable room snapshot could therefore block the exit path before its idempotent SQL handling ran.
+- Updated `racing-lobby` so `leave` calls the server RPC directly after validating the room UUID. `left`, `room_deleted`, `not_member`, and `not_found` are now treated as confirmed exit outcomes; transient RPC failures remain errors and do not falsely clear the UI. No score/ledger deletion is performed.
+- Reordered Panel Pengelola shortcuts to follow admin workflow: Rekap & Klasemen → Bank Soal → Hub Game. The room-management console remains planned, not represented by a dead shortcut.
+- Verification still required: Deno check + CI, then manual two-account/two-device E2E for waiting/starting/racing/finished rooms, stale membership, network failure, and account switching. No database migration or deployment was performed in this batch.
