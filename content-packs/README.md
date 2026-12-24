@@ -28,7 +28,7 @@ Direktori subfolder dibuat saat paket pertama benar-benar siap. Tidak perlu mena
 ## Alur kerja
 
 1. Ekspor data yang diizinkan menjadi CSV/JSON.
-2. Jalankan tool validasi lokal/offline (akan ditambahkan saat paket pertama dibutuhkan).
+2. Jalankan `npm run test:content-packs` dan `npm run validate:content-packs` (offline, tanpa kredensial atau koneksi database).
 3. Periksa hasil pratinjau dan referensi aset.
 4. Simpan JSON tervalidasi ke repository.
 5. Jalankan CI dan Code Archive.
