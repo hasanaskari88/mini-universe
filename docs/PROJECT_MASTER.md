@@ -1217,3 +1217,14 @@ Lounge browser memakai warna ceria, header identitas ringkas, dropdown Jelajahi 
 - Code Archive #842 (run `51515658823`) **SUCCESS**, artifact `17738949107`, 459.486 byte, source commit `ecb3fc587952f828355a4b0cd8ceec731ead3539`. SHA arsip cocok dengan `main` saat verifikasi.
 - Tes CI sempat menemukan dan membantu memperbaiki: kolom `game_slug` yang belum diambil oleh query aktivasi race, serta jalur impor katalog JSON yang keliru. Tes katalog dan seluruh pemeriksaan akhir lulus setelah koreksi.
 - Migration belum diterapkan ke Supabase Production; Edge Function dan frontend belum dideploy. E2E dua akun/perangkat masih pending.
+
+## Misi Pulau — integrasi room bersama (24 Desember 2026)
+- Misi Pulau kini menjadi game room aktif dalam katalog bersama `lib/games/room-catalog.json`. Satu Lounge dan satu membership backend dipakai; Hub mengarahkan pemain ke Lounge dengan pilihan Misi Pulau terpilih.
+- Host memulai lewat aksi server `start_misi_pulau`: server memeriksa host, status, kedaluwarsa, dan roster; menyimpan `active_match_id` serta status `starting`; lalu mengirim satu event `game_start` melalui private topic room.
+- `active_match_id` memungkinkan pemain kembali ke pertandingan dari Lounge setelah melewatkan event. Join baru tertutup setelah room berstatus starting.
+- Game memakai satu pawn tim pada peta 6×6, tiga artefak, tiga gerbang perkalian/pembagian, giliran 2–15 pemain. Aksi turn dan snapshot hanya Broadcast; tidak ada write DB per langkah.
+- Host menjadi coordinator. RLS mengikat `turn_action` ke `auth.uid()` anggota yang mengirim, `sync_request` ke anggota room, dan `state_sync` ke host. Akses SELECT metadata room hanya read-only untuk anggota room. Launch dan room_changed dikirim server service-role.
+- Host menyimpan snapshot sesi di sessionStorage untuk pulih dari refresh pada tab yang sama. Jika anggota biasa offline, host dapat membantu giliran mereka. Jika host offline, permainan pause; tidak ada host migration.
+- Saat tim menang, setiap akun memanggil `record_universe_game_result` sekali dengan `runId=matchId`, 50 poin tim, 3/3 gerbang. RPC yang sudah ada menjaga idempotensi.
+- `universe-games` menampilkan Misi Pulau sebagai game aktif, tetapi aksi standalone quiz untuk slug ini ditolak; Hub mengarahkan ke room Lounge.
+- Belum diterapkan ke Supabase Production, belum ada deploy, dan E2E dua akun/perangkat tetap pending.
