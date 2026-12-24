@@ -176,7 +176,8 @@ test("Misi Pulau result retry remains scoped to the same match and marks success
   assert.match(soloClient, /p_run_id: current\.matchId/);
   assert.match(soloClient, /savedRun\.current = current\.matchId/);
   assert.match(soloClient, /if\(error\)throw error/);
-  const gameView = readFileSync(fileURLToPath(new URL("../app/games/misi-pulau/game-view.tsx", import.meta.url)), "utf8");\n  assert.match(gameView, /COBA SIMPAN LAGI/);
+  const gameView = readFileSync(fileURLToPath(new URL("../app/games/misi-pulau/game-view.tsx", import.meta.url)), "utf8");
+  assert.match(gameView, /COBA SIMPAN LAGI/);
 });
 
 test("HTML games report one completion and the wrapper retries the identical pending run", () => {
