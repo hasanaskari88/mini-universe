@@ -206,3 +206,11 @@ Tanggal pembaruan: 24 Desember 2026.
 - Validator memeriksa kontrak metadata umum dan ID item, belum memvalidasi struktur item khusus, gambar/audio, atau sambungan Map Pack. Tambahkan pemeriksaan khusus bersama paket pertama agar tidak menebak skema.
 - Hub aktif membaca `universe_games` dari Edge Function `universe-games`; `app/games/catalog.ts` tidak otomatis menjadi sumber data Hub. Metadata registry dan konten statis GitHub adalah dua domain berbeda yang perlu diselaraskan saat game ditambahkan.
 - Loader konten dan Map Pack Misi Pulau belum dibuat.
+
+
+## Chat Room dan Broadcast Universe — 24 Desember 2026
+- Policy Production sudah mengizinkan anggota room mengirim Broadcast pada topic room miliknya dan semua pengguna terautentikasi menerima topic `universe:announcements`. Policy global tidak memberi hak INSERT kepada client; hanya Edge Function service-role setelah validasi admin yang mengirim.
+- Dropdown Chat Room yang ada hanya tampil saat pemain berada di room Lounge. Pesan chat room tetap dikirim melalui Edge Function `racing-lobby` dan tidak disimpan sebagai riwayat.
+- Komponen Broadcast global sudah dipasang pada root layout, tetapi memerlukan sesi login dan deployment frontend untuk aktif pada website produksi.
+- Edge Function `universe-broadcast` tersedia di source, belum dideploy. E2E dua akun/perangkat belum dilakukan.
+- Pesan global bersifat live-only: pemain yang offline ketika pengumuman dikirim tidak menerima replay atau riwayat.
