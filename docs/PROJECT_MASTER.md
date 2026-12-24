@@ -1397,3 +1397,11 @@ Lounge browser memakai warna ceria, header identitas ringkas, dropdown Jelajahi 
 - Batch visual koreksi menyatukan latar biru-kertas/krim yang lembut, pola titik statis berjarak (tanpa starfield bergerak), header biru tua, kartu putih, dan teks biru tua/hijau tua.
 - Empty-state “Buat room pertama…” kini berada di panel putih dengan teks gelap; tautan avatar/profil menjadi pill putih dengan teks biru tua dan focus ring.
 - Tidak mengubah alur room, identitas, game, atau backend. Regression tests mengunci pola, palet, dan kedua elemen teks.
+
+
+## Status rilis koreksi keterbacaan Lounge — 24 Desember 2026
+- Source runtime: commit df7fe4042c6dedfacd63689ac50ddb124e28bbc2.
+- Production frontend: deployment dpl_GHX5GZzsVidpVc6LmdXCvh4veyRv READY; alias utama https://grisan-universe-heins14-6684.vercel.app.
+- Mini Universe CI #816 SUCCESS: 68/68 game/protocol/regression tests, 4/4 Content Pack tests, validator, TypeScript, dan production build lulus.
+- Code Archive #1200 SUCCESS: artifact 17751312639, 528,534 byte, SHA-256 1d4701bb01cf619ed5d6899fcdffd468a44977ef2eb9c7ee5392adf89051b048. Arsip berisi 186 file pada commit runtime yang sama dengan Production.
+- Tidak ada migration, Edge Function, atau perubahan alur/gameplay pada batch ini. Verifikasi browser visual desktop/HP dan E2E dua akun/perangkat tetap pending.
