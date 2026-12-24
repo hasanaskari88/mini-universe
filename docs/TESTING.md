@@ -19,9 +19,9 @@ Sumber status: [Batch Room/Race](BATCH_REPAIR_STATUS_2026-12-24.md) dan [Audit R
 - [x] Portal Lounge mengambil seluruh game aktif dari katalog `app/games/catalog.ts`, bukan daftar duplikat.
 - [x] Hall of Fame memakai mode `overall` (ledger poin) dan `racing` (attempt balapan selesai); tidak ada skor browser yang dipercaya.
 - [x] Browser room tidak lagi memakai nested scroll container.
-- [x] Mini Universe CI run `51482857002` SUCCESS: TypeScript check + production build.
-- [x] Code Archive run `51483047337` SUCCESS; artifact `17725793988` (377,570 bytes), berlaku sampai 24 Maret 2027.
-- [x] Vercel Production deployment `dpl_6Zumoddsm4TkDAjdqrJK3Q753Xa1` READY dari main `52badae5bb02459e1a6edd1a731a6c1eb97be4f9`.
+- [x] Mini Universe CI run `51483317613` SUCCESS: TypeScript check + production build, termasuk koreksi placeholder akun.
+- [x] Code Archive run `51483317513` SUCCESS; artifact `17726390877` (377,989 bytes), berlaku sampai 24 Maret 2027.
+- [x] Vercel Production deployment `dpl_H9cRpPWdu64ZHKskGG81q3mheMsp` READY dari main runtime commit `fb6c262b9aa6febed529aa215a5c5497e3e60d4b`.
 - [x] HTTP smoke test `/lounge`, `/games`, `/leaderboard`: 200 OK; SSR Lounge memuat markup akun aktif dan portal game. Nilai nama akun di SSR masih placeholder sebelum client mengambil profil; identitas aktual diisi dari sesi Supabase saat hydration.
 
 ## Verifikasi browser yang masih menunggu
