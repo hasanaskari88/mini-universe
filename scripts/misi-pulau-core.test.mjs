@@ -5,6 +5,7 @@ import {
   createMissionState,
   getMissionChallenge,
   getMissionLayout,
+  isMissionAnswerCorrect,
   validateMissionEvent,
 } from "../lib/games/misi-pulau-core.mjs";
 
@@ -100,13 +101,17 @@ test("wrong answer keeps the challenge and correct answer opens gate and passes 
   assert.equal(wrong.ok, false);
   assert.equal(wrong.reason, "invalid_action");
   const answer = getMissionChallenge(current.matchId, current.challenge.gateId);
-  const wrongValue = (answer?.answer ?? 0) + 1;
+  const correctValue = Array.from({ length: 100 }, (_, value) => value).find((value) =>
+    isMissionAnswerCorrect(current.matchId, current.challenge.gateId, value)
+  );
+  assert.ok(Number.isInteger(correctValue));
+  const wrongValue = correctValue + 1;
   const incorrect = applyMissionEvent(current, event(current, players[1], { type: "answer", value: wrongValue }));
   assert.equal(incorrect.ok, true);
   assert.equal(incorrect.event, "challenge_wrong");
   assert.equal(incorrect.state.challenge.gateId, current.challenge.gateId);
   assert.equal(incorrect.state.playerIds[incorrect.state.turnIndex], "pemain-b");
-  const correct = applyMissionEvent(incorrect.state, event(incorrect.state, players[1], { type: "answer", value: answer.answer }));
+  const correct = applyMissionEvent(incorrect.state, event(incorrect.state, players[1], { type: "answer", value: correctValue }));
   assert.equal(correct.ok, true);
   assert.equal(correct.event, "challenge_correct");
   assert.equal(correct.state.openedGates.length, 1);
