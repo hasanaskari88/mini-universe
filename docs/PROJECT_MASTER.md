@@ -30,6 +30,7 @@ Grisan Universe tetap berfokus pada dunia bermain dan belajar: **Login → Loung
 - [Roadmap](ROADMAP.md)
 - [Known Issues](KNOWN_ISSUES.md)
 - [Testing](TESTING.md)
+- [Audit UX Lounge Universe](LOUNGE_UNIVERSE_UX_AUDIT_2026-12-24.md)
 
 Catatan di bawah bagian ini merupakan riwayat batch/audit terdahulu. Jika isinya menyebut Production belum dirilis, ikuti status Production di bagian atas dan dokumen audit rilis terbaru.
 
