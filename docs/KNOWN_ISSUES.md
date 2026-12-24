@@ -199,4 +199,10 @@ Tanggal pembaruan: 24 Desember 2026.
 - Solusi yang disepakati: migration policy INSERT sempit pada `realtime.messages`, hanya `extension='broadcast'`, topic harus cocok dengan room, dan `auth.uid()` harus menjadi anggota room. Tidak memberi akses `persistence`.
 - Client Broadcast tidak disimpan secara default selama `persist` tidak diaktifkan; izin dihitung saat channel join, bukan query membership per event. Tetap perlu memperhitungkan kuota pesan/koneksi Realtime.
 - Tidak perlu Edge Function relay atau query database per langkah jika policy ini sudah diuji. Jangan membuat policy global.
-\n\n## ContentPack dan katalog Hub — 24 Desember 2026\n- Validator ContentPack lokal sudah tersedia dan masuk CI. Saat ini belum ada file paket JSON aktual; folder kosong lolos dengan status informatif.\n- Validator memeriksa kontrak metadata umum dan ID item, belum memvalidasi struktur item khusus, gambar/audio, atau sambungan Map Pack. Tambahkan pemeriksaan khusus bersama paket pertama agar tidak menebak skema.\n- Hub aktif membaca `universe_games` dari Edge Function `universe-games`; `app/games/catalog.ts` tidak otomatis menjadi sumber data Hub. Metadata registry dan konten statis GitHub adalah dua domain berbeda yang perlu diselaraskan saat game ditambahkan.\n- Loader konten dan Map Pack Misi Pulau belum dibuat.\n
+
+
+## ContentPack dan katalog Hub — 24 Desember 2026
+- Validator ContentPack lokal sudah tersedia dan masuk CI. Saat ini belum ada file paket JSON aktual; folder kosong lolos dengan status informatif.
+- Validator memeriksa kontrak metadata umum dan ID item, belum memvalidasi struktur item khusus, gambar/audio, atau sambungan Map Pack. Tambahkan pemeriksaan khusus bersama paket pertama agar tidak menebak skema.
+- Hub aktif membaca `universe_games` dari Edge Function `universe-games`; `app/games/catalog.ts` tidak otomatis menjadi sumber data Hub. Metadata registry dan konten statis GitHub adalah dua domain berbeda yang perlu diselaraskan saat game ditambahkan.
+- Loader konten dan Map Pack Misi Pulau belum dibuat.
