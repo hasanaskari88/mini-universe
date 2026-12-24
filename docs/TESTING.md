@@ -120,7 +120,7 @@ Koneksi repo rekanan saat ini read-only. Tidak ada perubahan pada repo rekanan, 
 - Daftar room membaca semua status (waiting, starting, racing, finished, cancelled), 50 data per halaman, filter status, pencarian kode/host/pemain pada halaman aktif, ringkasan anggota dan attempt.
 - Force close hanya tersedia untuk room waiting/starting/racing. Edge Function memverifikasi sesi dan role admin; RPC `force_close_racing_room` memverifikasi admin lagi di database, mengunci room, menandai attempt aktif sebagai failed, mengubah status room menjadi cancelled, menghapus membership aktif, dan menyimpan event admin beserta alasan.
 - Riwayat attempt dan ledger poin tidak dihapus. Room cancelled tetap tersimpan untuk pemeriksaan. Room finished tidak dapat dipaksa tutup.
-- Migration baru: `20261224100000_add_admin_room_management.sql`. Migration belum diterapkan ke Supabase Production; Edge Function belum dideploy. Validasi otomatis source telah dikonfirmasi: Database Migration CI run 51470364244 SUCCESS (clean migration test), Supabase Functions CI run 51470392866 SUCCESS (Deno check). Mini Universe CI untuk beberapa commit UI perantara sempat cancelled karena ada push berikutnya; validasi penuh source terkini lulus pada run 51471999159. Migration tetap belum diterapkan ke Production dan Edge Function belum dideploy.
+- Migration baru: `20261224011035_add_admin_room_management.sql`. Migration belum diterapkan ke Supabase Production; Edge Function belum dideploy. Validasi otomatis source telah dikonfirmasi: Database Migration CI run 51470364244 SUCCESS (clean migration test), Supabase Functions CI run 51470392866 SUCCESS (Deno check). Mini Universe CI untuk beberapa commit UI perantara sempat cancelled karena ada push berikutnya; validasi penuh source terkini lulus pada run 51471999159. Migration tetap belum diterapkan ke Production dan Edge Function belum dideploy.
 - E2E wajib: admin vs akun player, force close waiting/starting/racing, race attempt aktif ditutup, membership hilang dari current room, Realtime room refresh, riwayat attempt dan poin tetap ada, serta penutupan berulang bersifat idempotent.
 - Sisa pekerjaan berikutnya: kontrol riwayat aktivitas (filter/sort/pagination dan pilihan data), dengan pemisahan data operasional dari hasil attempt/ledger. Penghapusan riwayat skor/poin tetap tidak boleh menjadi aksi massal tanpa kebijakan retensi dan dampak yang jelas.
 
@@ -225,3 +225,13 @@ Catatan: validasi source/CI bukan bukti E2E. Tidak ada deployment Production/Pre
 - [x] Dua migration question-cache/assignment cocok byte-for-byte dengan ledger Production; nama file source sudah diselaraskan tanpa perubahan SQL.
 - [ ] Empat migration room/admin/Presence tetap menunggu gerbang rilis.
 - [ ] Migration CI untuk rename dan clean reset masih berjalan pada run `51476736155`.
+
+
+## Rilis Production — hasil verifikasi 24 Desember 2026
+- [x] Supabase Production menerima empat migration terbaru; start_racing_room tanpa gate SIAP/qualification, minimal dua pemain tetap diwajibkan, force-close function tersedia, dan Presence INSERT policy tersedia.
+- [x] Empat Edge Functions Production ACTIVE dan file terpasang cocok persis dengan source: racing-lobby v7, racing-game v13, leaderboard v9, admin-player-management v10.
+- [x] Vercel Production deployment dpl_Dp59CgQcpe9hyG53GxjuRtKvGib2 READY, commit 04717fefa5d1d2b4662cb342c0f8e5968f3802f5.
+- [x] HTTP 200: /, /login, /games, /leaderboard, /admin/rooms, /lounge.
+- [ ] E2E dua akun/perangkat: room join/leave, presence count, SIAP opsional, host start, countdown, lima soal, BOOST, finish, klasemen, admin force-close.
+- [ ] Visual desktop/mobile dan interaksi browser terautentikasi.
+- Build/HTTP/DB verification tidak disamakan dengan E2E. Detail: [PRODUCTION_RELEASE_GAP_AUDIT_2026-12-24.md](PRODUCTION_RELEASE_GAP_AUDIT_2026-12-24.md).
