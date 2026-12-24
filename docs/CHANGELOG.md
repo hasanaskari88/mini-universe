@@ -3,7 +3,7 @@
 - Menyatukan `PROJECT_MASTER.md`, `ROADMAP.md`, `KNOWN_ISSUES.md`, dan kontrak integrasi agar konsisten dengan jalur Fun First: gameplay browser, satu pencatatan akhir, ledger idempoten, dan skor trust-based.
 - Menghapus instruksi lama yang bertentangan dengan integrasi game ringan; tidak mengubah runtime, database, Edge Function, atau deployment.
 - Multiplayer game tambahan dicatat sebagai pekerjaan lanjutan dengan batas: prioritaskan fondasi room/private Realtime yang ada jika sederhana dan stabil; tidak menambah polling, tabel, atau request per soal/gerakan.
-- Code Archive untuk commit dokumentasi terakhir sedang berjalan; tidak ada klaim arsip selesai sebelum workflow SUCCESS.
+- Code Archive run `51500915606` SUCCESS untuk source commit `b976f00550438d85bf3d555245485c3bf21c33a4`; artifact `17733576475` (411,113 byte). Commit catatan changelog ini sendiri menyusul dalam arsip berikutnya.
 
 ## 24 Desember 2026 — riwayat hasil game selaras dengan Fun First
 - Rekap admin kini menghitung hasil game Universe sebagai satu sesi selesai dari ledger; total peserta, sesi, poin, dan aktivitas terakhir ikut diperbarui.
