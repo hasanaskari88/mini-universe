@@ -5,7 +5,7 @@ Grisan Universe tetap berfokus pada dunia bermain dan belajar: **Login → Loung
 
 ## Status Production
 - Vercel Production: https://grisan-universe-heins14-6684.vercel.app — deployment `dpl_7qq5i4gD6HWXR8QYhNvPBxa6JsXh`, READY.
-- Aplikasi dibangun dari source main commit `8a8cde8a9042dcabde5e4951afdec2bdb0b79c0e`. Audit perbandingan main setelah rilis menunjukkan commit lanjutan hanya memperbarui dokumentasi; tidak ada perubahan runtime yang belum dirilis.
+- Baseline Production saat ini berasal dari source aplikasi commit `8a8cde8a9042dcabde5e4951afdec2bdb0b79c0e`. Batch UX Lounge terbaru mengubah runtime pada `app/lounge/room.tsx`, `app/lounge/leaderboard.tsx`, dan `app/globals.css`; perubahan tersebut menunggu CI dan deployment Production batch berikutnya.
 - Supabase Production `zkafqrtlobkelyaprncx`: 30 migration di ledger dan 30/30 file source cocok versinya.
 - Edge Functions Production ACTIVE dan cocok persis dengan source: racing-lobby v7, racing-game v13, leaderboard v9, admin-player-management v10.
 - HTTP/SSR smoke test memberi 200 pada route publik yang diperiksa; /admin/rooms tanpa sesi diarahkan ke halaman login. Ini bukan bukti login valid atau interaksi dashboard.
