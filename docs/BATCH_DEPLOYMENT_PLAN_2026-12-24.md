@@ -1,3 +1,10 @@
+## Batch Lounge Hall of Fame — selesai CI, 24 Desember 2026
+- PR #15 merged ke `main`; merge commit `d37aa6c6a9e63014c1f43885c3cad3fef2edd650`.
+- Perbaikan satu file: mengganti literal `\\n` di antara tombol mode leaderboard dengan baris JSX sebenarnya.
+- CI PR run `51581409723` SUCCESS: Content Pack tests, game/protocol/regression tests, validator, TypeScript, dan Production build.
+- Tidak ada perubahan Misi Pulau, room, gameplay, Supabase, migration, Edge Function, Realtime, atau dependency.
+- Deployment Production dan Code Archive dicatat setelah status main terverifikasi; E2E visual desktop/HP masih pending.
+
 ## Batch kamera Misi Pulau — selesai Production — 24 Desember 2026
 - PR #14 merged ke `main`; runtime source commit `ab584c5b48db8ce9aa857c97e57c63544db355c2`.
 - Kamera 3D kini memakai interpolasi posisi `2.8` (sebelumnya `3.8`), dengan dead zone 3,5 unit dan batas follow 4,5 unit/detik.
