@@ -1589,3 +1589,12 @@ Lounge browser memakai warna ceria, header identitas ringkas, dropdown Jelajahi 
 - Code Archive #1310 SUCCESS: artifact `17760763150`, 569,534 bytes, SHA-256 `ab6383b8a23744a1f56273a4e41d047ee8721cbd18b95ea6e89427082d409c7d`; source SHA sama dengan commit Production; retensi sampai 24 Maret 2027.
 - Tidak ada perubahan Supabase: fitur poin sementara dan panduan gerbang dihitung/dioperasikan di client; tanpa migration, schema, RPC, Edge Function, Realtime, query/write baru, atau dependency.
 - Verifikasi browser WebGL nyata, layout desktop/HP, arah kamera ke gerbang pada posisi berbeda, dan siklus finish lengkap masih menunggu uji perangkat; tidak diklaim lulus dari CI.
+
+## Avatar Studio — perluasan variasi — 24 Desember 2026
+- PR #17 merged ke `main`; source commit `f87ce585ff00bba27587789350a4a7c17eeeab2f`.
+- Menambah 4 gaya rambut (Afro, Mohawk, Belah Samping, Dua Sanggul) dan 4 gaya pakaian (Varsity, Gaun, Baju Astronot, Jubah).
+- Editor, model 3D bersama untuk preview/Lounge, thumbnail SVG, dan allowlist server diselaraskan; konfigurasi lama tetap kompatibel (`spiky` tetap diterima).
+- CI PR #896 SUCCESS: Content Pack tests, game/protocol/regression tests, validator, TypeScript, dan Production build.
+- Tidak ada perubahan Supabase/schema/RLS/RPC/Edge Function/dependency dan tidak ada deploy Production baru dari batch ini.
+- Uji visual browser/WebGL desktop/HP dan konsistensi avatar setelah simpan/muat ulang masih pending; jangan menganggap CI sebagai E2E.
+
