@@ -42,10 +42,11 @@ Status audit pendukung: [Audit Terpadu Admin, Lounge, Hub Game, dan Hasil](UNIVE
 
 
 
-- [ ] Pemulihan room: Realtime error mempertahankan snapshot lama; jalur leave mensyaratkan membership masih ada sebelum RPC. Saat membership stale/hilang atau leave request gagal, UI dapat tetap menampilkan room lama. Penyebab kejadian akun aktual belum dibuktikan.
-- [ ] Tidak ada logout/ganti akun langsung dari room; logout tidak otomatis membersihkan membership.
-- [ ] Admin activity belum menyediakan sort/filter/select/delete; riwayat yang ditampilkan hanya 40 terbaru. Belum ada konsol semua room atau force close admin.
-- [ ] Rencana batch berikutnya: leave idempotent/recovery UI, ganti akun, room console + force close aman, lalu kontrol riwayat. Detail: [ROOM_RECOVERY_ADMIN_CONTROL_AUDIT_2026-12-24](ROOM_RECOVERY_ADMIN_CONTROL_AUDIT_2026-12-24.md).
+- [x] Leave room memanggil RPC idempotent tanpa bergantung pada snapshot membership; kegagalan jaringan tetap ditampilkan dan UI tidak mengaku berhasil.
+- [x] GANTI AKUN tersedia dari daftar room dan room aktif. Jika leave gagal saat outage, membership dapat tertinggal sampai expiry atau dipulihkan admin.
+- [x] Konsol `/admin/rooms` menyediakan daftar room, filter, pencarian, pagination, dan force-close server-side dengan audit event.
+- [x] Admin activity menyediakan pencarian, filter, sort, dan pagination. Penghapusan attempt/ledger tetap tidak tersedia untuk menjaga rekam evaluasi.
+- [ ] Verifikasi browser dua akun/perangkat untuk leave/recovery, ganti akun, force close, reconnect, dan visual HP/desktop.
 
 ## 2026-12-24 — Room exit recovery and shortcut order
 - Source audit confirmed the SQL RPC `leave_racing_room` already handles live-attempt closure, host transfer, and room deletion, but the Edge Function previously fetched and validated the room snapshot before invoking the RPC. A stale/missing membership or unavailable room snapshot could therefore block the exit path before its idempotent SQL handling ran.
