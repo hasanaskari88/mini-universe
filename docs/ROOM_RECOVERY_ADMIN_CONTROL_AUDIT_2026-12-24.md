@@ -94,3 +94,10 @@ Ada celah pemulihan saat snapshot UI tertinggal atau request leave gagal: UI tet
 - Migration baru: `20261224100000_add_admin_room_management.sql`. Migration belum diterapkan ke Supabase Production; Edge Function belum dideploy. CI dan pemeriksaan SQL masih perlu dikonfirmasi.
 - E2E wajib: admin vs akun player, force close waiting/starting/racing, race attempt aktif ditutup, membership hilang dari current room, Realtime room refresh, riwayat attempt dan poin tetap ada, serta penutupan berulang bersifat idempotent.
 - Sisa pekerjaan berikutnya: kontrol riwayat aktivitas (filter/sort/pagination dan pilihan data), dengan pemisahan data operasional dari hasil attempt/ledger. Penghapusan riwayat skor/poin tetap tidak boleh menjadi aksi massal tanpa kebijakan retensi dan dampak yang jelas.
+
+
+## Status lanjutan — 24 Desember 2026
+- Bagian implementasi konsol room di atas sudah terealisasi pada source: /admin/rooms, room-list, room-force-close, dan RPC transaksional; migration belum diterapkan ke Production dan Edge Function belum dideploy.
+- Riwayat game admin kini memiliki pencarian peserta, filter status/jenis, sort, dan pagination 20 baris. Attempt/ledger tidak dihapus.
+- Audit pasca-implementasi menemukan pemuatan awal /admin/activity tidak berjalan akibat literal escaped newline pada efek React. Source diperbaiki pada commit 6ee3331; CI dan browser check masih pending.
+- Archive run 51470890151 successful untuk source sebelumnya (b847885); archive yang mencakup commit koreksi belum terkonfirmasi.
