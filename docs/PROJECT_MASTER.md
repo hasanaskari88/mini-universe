@@ -1021,3 +1021,7 @@ Halaman admin activity saat ini belum memiliki sort/filter/select/delete history
 - Code Archive 51475613557 SUCCESS, artifact 17722652443 untuk main commit 7cfa5fd, 365,221 byte, expires 24 Maret 2027.
 - Production masih deployment f11ee66; belum ada apply migration atau deploy. E2E dua akun dan uji visual perangkat tetap pending.
 - Audit detail: docs/LOUNGE_ONLINE_INDICATOR_AND_LAYOUT_AUDIT_2026-12-24.md.
+
+
+## Audit rekonsiliasi Supabase Production — 24 Desember 2026
+Source `main` dan Production belum sinkron. Production masih memakai fungsi start room lama; migration admin-room dan policy Presence belum ada. Objek question cache/assignment sudah ada, tetapi versi migration ledger berbeda dari nama versi source, sehingga migration runner tidak boleh dijalankan tanpa rekonsiliasi. Ikuti [Audit Rekonsiliasi Supabase Production](PRODUCTION_RELEASE_GAP_AUDIT_2026-12-24.md). Tidak ada perubahan Production pada audit ini.
