@@ -138,3 +138,23 @@ test("snapshot accepts a one-player room roster", () => {
     roomId, hostPlayerId: hostId, matchId: current.matchId, playerIds: ids,
   }), null);
 });
+
+test("room actions are disabled after finish or whenever the host/channel is unavailable", async () => {
+  const { canPlayMissionRoom } = await import("../lib/games/misi-pulau-room-protocol.mjs");
+  const ready = {
+    gameStatus: "playing",
+    roomStatus: "starting",
+    channelReady: true,
+    hostOnline: true,
+    myTurn: true,
+    offlineTurnAssist: false,
+  };
+  assert.equal(canPlayMissionRoom(ready), true);
+  assert.equal(canPlayMissionRoom({ ...ready, roomStatus: "finished" }), false);
+  assert.equal(canPlayMissionRoom({ ...ready, roomStatus: "waiting" }), false);
+  assert.equal(canPlayMissionRoom({ ...ready, channelReady: false }), false);
+  assert.equal(canPlayMissionRoom({ ...ready, hostOnline: false }), false);
+  assert.equal(canPlayMissionRoom({ ...ready, myTurn: false }), false);
+  assert.equal(canPlayMissionRoom({ ...ready, myTurn: false, offlineTurnAssist: true }), true);
+  assert.equal(canPlayMissionRoom({ ...ready, gameStatus: "won" }), false);
+});

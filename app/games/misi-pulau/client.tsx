@@ -14,6 +14,7 @@ import {
 import {
   createMissionActionMessage,
   createMissionSnapshotMessage,
+  canPlayMissionRoom,
   validateMissionActionMessage,
   validateMissionSnapshotMessage,
 } from "../../../lib/games/misi-pulau-room-protocol.mjs";
@@ -65,7 +66,14 @@ export default function MisiPulauPage() {
   const currentTurnName = playerNames.get(currentTurnId) ?? "Pemain";
   const myTurn = Boolean(playerId && currentTurnId === playerId);
   const offlineTurnAssist = Boolean(isHost && currentTurnId && !onlinePlayerIds.includes(currentTurnId));
-  const canPlay = Boolean(gameState?.status === "playing" && channelReady && hostOnline && (myTurn || offlineTurnAssist));
+  const canPlay = canPlayMissionRoom({
+    gameStatus: gameState?.status,
+    roomStatus,
+    channelReady,
+    hostOnline,
+    myTurn,
+    offlineTurnAssist,
+  });
   const layout = useMemo(() => matchId && UUID.test(matchId) ? getMissionLayout(matchId) : null, [matchId]);
 
   const commitState = useCallback((next: MissionState, currentHostId: string, currentRoomId: string) => {
