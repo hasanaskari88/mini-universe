@@ -2,38 +2,30 @@
 
 Tanggal pembaruan: 24 Desember 2026.
 
-**Status Production sudah dirilis.** Daftar ini hanya memuat pekerjaan yang memang belum terbukti selesai; catatan bertanggal setelah bagian ini dipertahankan sebagai riwayat audit dan implementasi.
+**Production aktif.** Daftar ini hanya memuat pekerjaan yang belum terbukti selesai; catatan historis setelah pemisah tetap dipertahankan sebagai arsip.
 
 ## Belum selesai
 
-- [ ] Integrasi assignment paket soal ke runtime: endpoint resmi `GET /api/integrations/grisan/questions` belum ditemukan pada branch main CBT rekanan. Grisan Circuit tetap memakai generator soal server sebagai fallback.
-- [ ] Dua game HTML masih standalone. Audit reuse menemukan `racing_attempts` dan RPC completion saat ini khusus Grisan Circuit; hasil mini-game memerlukan mode sesi dan validasi server tersendiri. Jangan mengirim skor browser ke ledger atau leaderboard. Detail: [Audit Reuse Sesi Server Game HTML](HTML_GAME_SERVER_SESSION_REUSE_AUDIT_2026-12-24.md).
-- [ ] E2E dua akun/perangkat: create/join, SIAP opsional, countdown, lima soal, BOOST, finish, hasil, leaderboard, leave, host transfer, dan force-close admin.
+- [ ] Integrasi assignment paket soal CBT ke runtime: endpoint resmi `GET /api/integrations/grisan/questions` belum ditemukan pada branch main CBT rekanan. Grisan Circuit tetap memakai generator soal server sebagai fallback.
+- [ ] Multiplayer untuk game tambahan Hub. Saat ini Dikejar Macan dan Charlie Sirkus 3D dimainkan mandiri; hasil akhirnya dicatat satu kali ke ledger. Prioritaskan pendekatan ringan yang memakai room/Reatime yang sudah ada bila cocok, tanpa request per soal/gerakan, tanpa polling, dan tanpa tabel baru. Jangan mengubah Grisan Circuit.
+- [ ] E2E dua akun/perangkat: create/join room, SIAP opsional, countdown, lima soal, BOOST, finish, hasil, leaderboard, leave, host transfer, force-close admin, dan hasil game santai → ledger → Hall of Fame/riwayat.
 - [ ] Reconnect Realtime dan pemeriksaan visual desktop/mobile.
 - [ ] Uji kapasitas bertahap sampai target awal 20–100 pemain; jangan menganggap kapasitas terbukti dari CI.
-- [ ] Integrasi hasil game HTML hanya dilanjutkan setelah ditemukan jalur sesi dan validasi server yang dapat digunakan tanpa menambah layanan/tabel yang tidak perlu.
 
-## Sudah diperbaiki dan dirilis
+## Sudah diperbaiki di source/Production
 
-- [x] Audit UX Lounge: akun aktif terlihat di browser room dan room aktif; portal game dibangun dari katalog; scroll browser room kembali natural.
-- [x] Hall of Fame membedakan poin resmi ledger dari hasil balapan server dan menjelaskan kondisi seluruh poin masih nol.
-- [x] Runtime UX Lounge sudah dideploy ke Production (`dpl_H9cRpPWdu64ZHKskGG81q3mheMsp`); HTTP smoke test `/lounge`, `/games`, `/leaderboard` memberi 200. E2E akun dan visual tetap pending.
-
-- [x] Production Vercel READY pada deployment `dpl_7qq5i4gD6HWXR8QYhNvPBxa6JsXh`.
-- [x] Empat migration room/gameplay/admin/Presence sudah diterapkan; ledger Production dan file source sinkron 30/30.
-- [x] Edge Functions racing-lobby v7, racing-game v13, leaderboard v9, admin-player-management v10 ACTIVE dan source cocok persis.
-- [x] Room baru tidak lagi memakai qualification/solo-best sebagai gerbang; SIAP opsional dan minimal dua pemain tetap dijaga server.
-- [x] Private Realtime bootstrap, Presence, refresh snapshot, leave/recovery, transfer host, dan force-close room tersedia di source/Production.
-- [x] Admin activity, daftar pemain/kelas, reset PIN massal, dan leaderboard membaca profil/kelas/ledger secara bertahap.
-- [x] Riwayat attempt dan ledger poin dipertahankan; tidak ada hard-delete hasil evaluasi.
-- [x] Mini Universe CI, Database Migration CI, dan Supabase Functions CI untuk source aplikasi SUCCESS. Code Archive otomatis aktif pada setiap push `main` dan menghasilkan artefak yang terikat ke commit.
+- [x] Hall of Fame Poin Universe menjumlahkan seluruh event ledger pada season aktif, termasuk `universe_game`; mode Hasil Balapan tetap terpisah.
+- [x] Dikejar Macan dan Charlie Sirkus 3D mengirim satu ringkasan akhir melalui RPC idempoten; retry memakai runId yang sama.
+- [x] Rekap admin menggabungkan hasil game santai dan attempt Grisan Circuit dalam total sesi, aktivitas terbaru, dan riwayat permainan.
+- [x] Edge Function `admin-player-management` v16 ACTIVE; Mini Universe CI #608, Supabase Functions CI, dan Code Archive untuk commit `09b33d105940693159672651e857d0e2a8df1488` SUCCESS.
+- [x] Runtime UX Lounge telah dideploy ke Production; perubahan frontend setelah deployment tersebut belum dirilis.
 
 ## Batas klaim pengujian
 
-- HTTP/SSR smoke test dan auth guard sudah diperiksa; itu bukan login valid atau uji interaksi dashboard.
-- E2E dua akun/perangkat, reconnect, visual HP/desktop, dan beban belum diklaim lulus.
-- Detail bukti dan langkah verifikasi: [Audit Rilis Production](PRODUCTION_RELEASE_GAP_AUDIT_2026-12-24.md), [Audit Terpadu](UNIVERSE_SUPPORT_FLOW_AUDIT_2026-12-24.md), dan [Strategi Pengujian](TESTING.md).
-
+- Skor game santai bersifat trust-based/gamifikasi, bukan nilai ujian resmi atau kompetisi berhadiah.
+- CI, pemeriksaan source, dan HTTP/SSR smoke test bukan pengganti login valid dan E2E.
+- Browser E2E dua akun/perangkat, retry saat jaringan gagal, visual desktop/mobile, dan beban belum diklaim lulus.
+- Detail: [Audit Rilis Production](PRODUCTION_RELEASE_GAP_AUDIT_2026-12-24.md), [Audit Terpadu](UNIVERSE_SUPPORT_FLOW_AUDIT_2026-12-24.md), dan [Kontrak Integrasi Game Universe](UNIVERSE_GAME_INTEGRATION_CONTRACT_2026-12-24.md).
 ---
 
 ## 2026-12-24 — Room exit recovery and shortcut order
