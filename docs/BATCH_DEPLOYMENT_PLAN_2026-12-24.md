@@ -278,3 +278,11 @@ Code Archive #1139: artifact 17746594195, 509.770 byte, SHA-256 50e10253fbf2066d
 - **E2E manual belum diklaim:** perlu desktop/HP WebGL dan dua akun/perangkat untuk uji start, move, challenge, reconnect, dan finish.
 
 - Aksi host untuk giliran offline menggunakan `actorId` host + `turnPlayerId` pemilik giliran; protocol menolak delegasi dari non-host. Pastikan tes core, room protocol, dan RLS/security suite lulus.
+
+
+## Hasil batch Production — Misi Pulau 3D
+- Source runtime: `61e6f3a92dfe1fac2a653710e27582fe14d436a4`.
+- CI #838: SUCCESS, 77/77 game/protocol/regression tests, 4/4 Content Pack tests, validator, TypeScript, Production build.
+- Production: `dpl_5dzV8o8V2DktBcYFPEPJBEoJz1xF` READY; alias utama `mini-universe.vercel.app`.
+- Code Archive #1255: artifact `17752643966`, 536,445 bytes, 188 file.
+- E2E visual dan dua perangkat tetap sebagai pemeriksaan lanjutan; deployment tidak menunggu tes nyata yang tidak tersedia.
