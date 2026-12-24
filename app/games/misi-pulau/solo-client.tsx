@@ -16,6 +16,7 @@ export default function MisiPulauSoloClient() {
   const [gameState, setGameState] = useState<MissionState | null>(null);
   const [loading, setLoading] = useState(true);
   const [answer, setAnswer] = useState("");
+  const [hudPanel, setHudPanel] = useState<"map" | "help" | null>(null);
   const [error, setError] = useState("");
   const [checkpointError, setCheckpointError] = useState("");
   const [saving, setSaving] = useState(false);
