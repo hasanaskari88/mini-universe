@@ -43,6 +43,7 @@ export default function LoungeRoom() {
   const [announcement, setAnnouncement] = useState("");
   const [speakerMode, setSpeakerMode] = useState(false);
   const [roomChannelReady, setRoomChannelReady] = useState(false);
+  const [onlinePlayerKeys, setOnlinePlayerKeys] = useState<string[]>([]);
 
   const lobbyAction = useCallback(async (action: string, payload: Record<string, unknown> = {}) => {
     const { data, error } = await withRequestTimeout(
@@ -160,10 +161,15 @@ export default function LoungeRoom() {
   }, [room?.id, room?.grade, room?.status, room?.raceResults, currentUserId, router]);
 
   useEffect(() => {
-    if (!room?.id) { setRoomChannelReady(false); return; }
+    if (!room?.id || !currentUserId) {
+      setRoomChannelReady(false);
+      setOnlinePlayerKeys([]);
+      return;
+    }
     let alive = true;
     let channel: ReturnType<typeof supabase.channel> | null = null;
     setRoomChannelReady(false);
+    setOnlinePlayerKeys([]);
 
     const connectRoomChannel = async () => {
       // Bootstrap Realtime with the signed-in player's JWT before subscribing.
@@ -178,7 +184,16 @@ export default function LoungeRoom() {
       await supabase.realtime.setAuth(auth.session.access_token);
       if (!alive) return;
 
-      channel = supabase.channel("racing-room:" + room.id, { config: { private: true, broadcast: { self: false } } });
+      channel = supabase.channel("racing-room:" + room.id, {
+        config: {
+          private: true,
+          broadcast: { self: false },
+          presence: { key: currentUserId },
+        },
+      });
+      channel.on("presence", { event: "sync" }, () => {
+        if (alive && channel) setOnlinePlayerKeys(Object.keys(channel.presenceState()));
+      });
       channel.on("broadcast", { event: "room_changed" }, () => { if (alive) void refreshRoom(room.id); });
       channel.on("broadcast", { event: "chat_message" }, ({ payload }) => {
         if (!alive || !payload || typeof payload.text !== "string" || typeof payload.playerId !== "string") return;
@@ -198,14 +213,20 @@ export default function LoungeRoom() {
         if (status === "SUBSCRIBED") {
           setRoomChannelReady(true);
           setRoomError("");
+          // Presence is used only for low-frequency online status, never movement.
+          void channel?.track({ playerId: currentUserId }).catch(() => {
+            if (alive) setRoomError("Status online belum tersinkron. Fitur room tetap dapat digunakan.");
+          });
           // Realtime is an invalidation signal, not the source of truth.
           // Fetch one authoritative snapshot after every successful (re)join.
           void refreshRoom(room.id);
         } else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") {
           setRoomChannelReady(false);
+          setOnlinePlayerKeys([]);
           setRoomError("Koneksi pembaruan room terganggu. Sistem sedang menyambungkan kembali; tombol SIAP dan KELUAR tetap bisa digunakan.");
         } else if (status === "CLOSED") {
           setRoomChannelReady(false);
+          setOnlinePlayerKeys([]);
         }
       });
     };
@@ -213,12 +234,14 @@ export default function LoungeRoom() {
     void connectRoomChannel().catch(() => {
       if (!alive) return;
       setRoomChannelReady(false);
+      setOnlinePlayerKeys([]);
       setRoomError("Sesi Realtime belum siap. Coba segarkan room.");
     });
 
     return () => {
       alive = false;
       setRoomChannelReady(false);
+      setOnlinePlayerKeys([]);
       if (channel) void supabase.removeChannel(channel);
     };
   }, [room?.id, supabase, refreshRoom, currentUserId]);
@@ -332,7 +355,7 @@ export default function LoungeRoom() {
   if (!room) return <main className="online-lounge room-browser">
     <header className="lounge-topbar">
       <Link href="/" className="lounge-brand">✦ GRISAN UNIVERSE</Link>
-      <div className="lounge-online"><i/> {loading ? "MENGHUBUNGKAN" : "PILIH ROOM"}</div>
+      <div className="lounge-browser-status">{loading ? "MENGHUBUNGKAN" : "PILIH ROOM"}</div>
       <Link className="lounge-game-hub" href="/games">🎮 HUB GAME</Link>
       <button type="button" className="lounge-back-rooms" disabled={roomBusy} onClick={() => void switchAccount()}>GANTI AKUN</button>
       <Link className="lounge-profile" href="/profile" aria-label="Profil pemain">{player ? <AvatarThumbnail config={player.avatar_config} avatarKey={player.avatar_key} name={player.display_name}/> : "👤"}</Link>
@@ -367,11 +390,13 @@ export default function LoungeRoom() {
   const myRaceResult = room.raceResults.find((result) => result.playerId === currentUserId);
   const ownRaceFinished = myRaceResult?.status === "completed" || myRaceResult?.status === "failed";
   const readyCount = room.players.filter((member) => member.isReady).length;
+  const onlineCount = room.players.filter((member) => onlinePlayerKeys.includes(member.playerId)).length;
   return <main className="online-lounge">
     <header className="lounge-topbar">
       <Link href="/" className="lounge-brand">✦ GRISAN UNIVERSE</Link>
-      <div className="lounge-online"><i/> {room.players.length} PEMAIN DI ROOM · {roomChannelReady ? "TERHUBUNG" : "MENYAMBUNG"}</div>
-      <div className="lounge-top-actions"><span className="lounge-room-toggle">ROOM {room.roomCode} · {room.players.length}/{room.maxPlayers}</span><button type="button" className="lounge-back-rooms" disabled={roomBusy} onClick={() => void leaveRoom()}>← DAFTAR ROOM</button><button type="button" className="lounge-back-rooms" disabled={roomBusy} onClick={() => void switchAccount()}>GANTI AKUN</button><Link className="lounge-game-hub" href="/games">🎮 HUB GAME</Link>
+      <div className="lounge-top-actions">
+        <span className={roomChannelReady ? "lounge-online is-connected" : "lounge-online is-connecting"} aria-live="polite"><i/> {roomChannelReady ? onlineCount + " ONLINE" : "MENYAMBUNG"}</span>
+        <span className="lounge-room-toggle">ROOM {room.roomCode} · {room.players.length}/{room.maxPlayers}</span><button type="button" className="lounge-back-rooms" disabled={roomBusy} onClick={() => void leaveRoom()}>← DAFTAR ROOM</button><button type="button" className="lounge-back-rooms" disabled={roomBusy} onClick={() => void switchAccount()}>GANTI AKUN</button><Link className="lounge-game-hub" href="/games">🎮 HUB GAME</Link>
       <Link className="lounge-profile" href="/profile" aria-label="Ubah avatar">{player ? <AvatarThumbnail config={player.avatar_config} avatarKey={player.avatar_key} name={player.display_name}/> : "👤"}</Link></div>
     </header>
     {announcement ? <div className="lounge-announcement" role="status"><span>📢</span><div><b>PENGUMUMAN ROOM</b><strong>{announcement}</strong></div></div> : null}
