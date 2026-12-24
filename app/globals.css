@@ -1185,3 +1185,6 @@ html:has(.buto-playing),body:has(.buto-playing){height:100%;overflow:hidden}
 .room-list-card h2 { min-height:2.6em; }
 .room-card-footer span b { color:#425783; }
 @media(max-width:760px) { .room-game-picker { width:100%; } .room-game-picker select { width:100%; } }
+
+.room-browser .room-game-picker { color:#d7e8f4; }
+.room-game-picker select:disabled { cursor:not-allowed; opacity:.75; }
