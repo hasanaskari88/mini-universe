@@ -1,6 +1,7 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
-import { mapGameHistory, mapRaceHistory, pageActivityHistory } from "./activity-history.mjs";
+import { mapGameHistory, mapRaceHistory, pageActivityHistory, sortActivityHistory } from "./activity-history.mjs";
+import { buildActivityPlayerSummary, countActivePlayers7d } from "./activity-dashboard.mjs";
 import { buildSeasonStats, normalizePlayerListPage, sumPlayerPoints } from "./admin-player-list.mjs";
 const cors={"Access-Control-Allow-Origin":"*","Access-Control-Allow-Headers":"authorization, x-client-info, apikey, content-type","Access-Control-Allow-Methods":"POST, OPTIONS"};
 const reply=(body:Record<string,unknown>,status=200)=>new Response(JSON.stringify(body),{status,headers:{...cors,"Content-Type":"application/json"}});
@@ -244,39 +245,76 @@ Deno.serve(async(req:Request)=>{
   return reply({historyAttempts:result.items,historyTotal:raceTotal+gameTotal,historyPage:result.page,historyPageSize:result.pageSize});
  }
  if(body.action==="activity-summary"){
+  const cutoff=new Date(Date.now()-7*24*60*60*1000).toISOString();
+  const [
+   profileCount,classCount,attemptCount,completedCount,gameEventCount,
+   recentAttemptsResult,recentEventsResult,activeAttemptsResult,activeEventsResult
+  ]=await Promise.all([
+   admin.from("game_profiles").select("id",{count:"exact",head:true}).eq("role","player"),
+   admin.from("game_classes").select("id",{count:"exact",head:true}),
+   admin.from("racing_attempts").select("id",{count:"exact",head:true}),
+   admin.from("racing_attempts").select("id",{count:"exact",head:true}).eq("status","completed"),
+   admin.from("player_point_events").select("id",{count:"exact",head:true}).eq("activity_type","universe_game"),
+   admin.from("racing_attempts").select("id,player_id,attempt_type,status,correct_count,boost,elapsed_ms,created_at,completed_at").order("created_at",{ascending:false}).order("id",{ascending:false}).limit(40),
+   admin.from("player_point_events").select("id,player_id,points_delta,activity_type,reason,created_at").eq("activity_type","universe_game").order("created_at",{ascending:false}).order("id",{ascending:false}).limit(40),
+   readAllPages((from,to)=>admin.from("racing_attempts").select("player_id,created_at,completed_at").or("created_at.gte."+cutoff+",completed_at.gte."+cutoff).order("created_at",{ascending:true}).order("id",{ascending:true}).range(from,to)),
+   readAllPages((from,to)=>admin.from("player_point_events").select("player_id,created_at").gte("created_at",cutoff).order("created_at",{ascending:true}).order("id",{ascending:true}).range(from,to))
+  ]);
+  if(profileCount.error||classCount.error||attemptCount.error||completedCount.error||gameEventCount.error
+   ||recentAttemptsResult.error||recentEventsResult.error||activeAttemptsResult.error||activeEventsResult.error)
+   return reply({error:"Ringkasan aktivitas belum dapat dimuat."},500);
+  const attempts=recentAttemptsResult.data??[],events=recentEventsResult.data??[];
+  const activeAttempts=activeAttemptsResult.data??[],activeEvents=activeEventsResult.data??[];
+  const activePlayerIds=[...new Set([...activeAttempts.map(row=>row.player_id),...activeEvents.map(row=>row.player_id)].filter(Boolean))];
+  const activeProfileIds=new Set<string>();
+  for(let from=0;from<activePlayerIds.length;from+=500){
+   const {data:activeProfiles,error:activeProfileError}=await admin.from("game_profiles")
+    .select("id").eq("role","player").in("id",activePlayerIds.slice(from,from+500));
+   if(activeProfileError)return reply({error:"Statistik peserta aktif belum dapat dimuat."},500);
+   for(const profile of activeProfiles??[])activeProfileIds.add(profile.id);
+  }
+  const activePlayers7d=countActivePlayers7d(activeAttempts,activeEvents,Date.now()-7*24*60*60*1000,activeProfileIds);
+  const profileIds=[...new Set([...attempts.map(row=>row.player_id),...events.map(row=>row.player_id)])];
+  const {data:profiles,error:profileError}=profileIds.length
+   ?await admin.from("game_profiles").select("id,username,display_name,class_id").eq("role","player").in("id",profileIds)
+   :{data:[],error:null};
+  if(profileError)return reply({error:"Profil aktivitas terbaru belum dapat dimuat."},500);
+  const classIds=[...new Set((profiles??[]).map(profile=>profile.class_id).filter(Boolean))];
+  const {data:classes,error:classError}=classIds.length
+   ?await admin.from("game_classes").select("id,name,school_name").in("id",classIds)
+   :{data:[],error:null};
+  if(classError)return reply({error:"Kelas aktivitas terbaru belum dapat dimuat."},500);
+  const profileById=new Map((profiles??[]).map(profile=>[profile.id,profile]));
+  const classById=new Map((classes??[]).map(item=>[item.id,item]));
+  const recent=[...attempts.map(row=>{const profile=profileById.get(row.player_id);return mapRaceHistory(row,profile,profile?.class_id?classById.get(profile.class_id):undefined);}),
+   ...events.map(row=>{const profile=profileById.get(row.player_id);return mapGameHistory(row,profile,profile?.class_id?classById.get(profile.class_id):undefined);})];
+  return reply({stats:{
+   players:profileCount.count??0,classes:classCount.count??0,
+   attempts:(attemptCount.count??0)+(gameEventCount.count??0),
+   completedAttempts:(completedCount.count??0)+(gameEventCount.count??0),
+   activePlayers7d
+  },recentAttempts:sortActivityHistory(recent,"newest").slice(0,40)});
+ }
+
+ if(body.action==="activity-player-standings"){
   const [profileResult,classResult]=await Promise.all([
    readAllPages((from,to)=>admin.from("game_profiles").select("id,username,display_name,class_id,created_at").eq("role","player").order("display_name").order("id").range(from,to)),
    readAllPages((from,to)=>admin.from("game_classes").select("id,name,school_name").order("school_name").order("name").order("id").range(from,to))
   ]);
-  if(profileResult.error||classResult.error)return reply({error:"Rekap aktivitas belum dapat dimuat."},500);
-  const profiles=profileResult.data??[],classes=classResult.data??[];
-  const attempts: {id:string;player_id:string;attempt_type:string;status:string;correct_count:number;boost:number;elapsed_ms:number|null;created_at:string;completed_at:string|null}[]=[];
-  for(let from=0;;from+=1000){const {data:page,error}=await admin.from("racing_attempts").select("id,player_id,attempt_type,status,correct_count,boost,elapsed_ms,created_at,completed_at").order("created_at",{ascending:false}).order("id",{ascending:false}).range(from,from+999);if(error)return reply({error:"Riwayat permainan belum dapat dimuat."},500);attempts.push(...(page??[]));if(!page||page.length<1000)break;}
-  const events:{id:string;player_id:string;points_delta:number;activity_type:string;reason:string;created_at:string}[]=[];
-  for(let from=0;;from+=1000){const {data,error}=await admin.from("player_point_events").select("id,player_id,points_delta,activity_type,reason,created_at").order("created_at",{ascending:true}).order("id",{ascending:true}).range(from,from+999);if(error)return reply({error:"Rekap poin belum dapat dimuat."},500);events.push(...(data??[]));if(!data||data.length<1000)break;}
-  const classById=new Map((classes??[]).map(item=>[item.id,item]));
-  const statsByPlayer=new Map<string,{points:number;attempts:number;completed:number;lastActive:string|null}>();
-  for(const event of events){const s=statsByPlayer.get(event.player_id)??{points:0,attempts:0,completed:0,lastActive:null};s.points+=Number(event.points_delta)||0;if(event.activity_type==="universe_game"){s.attempts++;s.completed++;}if(!s.lastActive||new Date(event.created_at).getTime()>new Date(s.lastActive).getTime())s.lastActive=event.created_at;statsByPlayer.set(event.player_id,s);}
-  for(const attempt of attempts??[]){const s=statsByPlayer.get(attempt.player_id)??{points:0,attempts:0,completed:0,lastActive:null};s.attempts++;if(attempt.status==="completed")s.completed++;const active=attempt.completed_at??attempt.created_at;if(!s.lastActive||new Date(active).getTime()>new Date(s.lastActive).getTime())s.lastActive=active;statsByPlayer.set(attempt.player_id,s);}
-  const players=(profiles??[]).map(p=>{const c=p.class_id?classById.get(p.class_id):undefined,s=statsByPlayer.get(p.id)??{points:0,attempts:0,completed:0,lastActive:null};return{id:p.id,username:p.username,display_name:p.display_name,class_name:c?.name??"Belum masuk kelas",school_name:c?.school_name??"Belum ditentukan",points_total:s.points,attempts_total:s.attempts,completed_total:s.completed,last_active:s.lastActive,created_at:p.created_at};}).sort((a,b)=>b.points_total-a.points_total||b.completed_total-a.completed_total||a.display_name.localeCompare(b.display_name,"id"));
-  const classTotals=new Map<string,{class_name:string;school_name:string;players:number;points:number}>(),schoolTotals=new Map<string,{school_name:string;players:number;points:number}>();
-  for(const p of players){if(p.school_name!=="Belum ditentukan"){const s=schoolTotals.get(p.school_name)??{school_name:p.school_name,players:0,points:0};s.players++;s.points+=p.points_total;schoolTotals.set(p.school_name,s);}if(p.class_name!=="Belum masuk kelas"){const k=p.school_name+"::"+p.class_name,c=classTotals.get(k)??{class_name:p.class_name,school_name:p.school_name,players:0,points:0};c.players++;c.points+=p.points_total;classTotals.set(k,c);}}
-  const profileById=new Map((profiles??[]).map(p=>[p.id,p]));
-  const raceHistory=(attempts??[]).map(a=>{const p=profileById.get(a.player_id),c=p?.class_id?classById.get(p.class_id):undefined;return mapRaceHistory(a,p,c);});
-  const casualHistory=events.filter(event=>event.activity_type==="universe_game").map(event=>{const p=profileById.get(event.player_id),c=p?.class_id?classById.get(p.class_id):undefined;return mapGameHistory(event,p,c);});
-  const allHistory=[...raceHistory,...casualHistory].sort((a,b)=>new Date(b.created_at).getTime()-new Date(a.created_at).getTime());
-  const historySearch=typeof body.historySearch==="string"?body.historySearch.trim().toLocaleLowerCase("id"): "";
-  const historyStatus=typeof body.historyStatus==="string"?body.historyStatus:"all";
-  const historyType=typeof body.historyType==="string"?body.historyType:"all";
-  const historySort=typeof body.historySort==="string"?body.historySort:"newest";
-  const historyPage=Math.max(0,Math.min(100000,Number.isInteger(body.historyPage)?Number(body.historyPage):0));
-  const filteredHistory=allHistory.filter(a=>(historyStatus==="all"||a.status===historyStatus)&&(historyType==="all"||a.attempt_type===historyType)&&(!historySearch||[a.username,a.display_name,a.class_name].some(v=>v.toLocaleLowerCase("id").includes(historySearch))));
-  filteredHistory.sort((a,b)=>historySort==="oldest"?new Date(a.created_at).getTime()-new Date(b.created_at).getTime():historySort==="score"?b.correct_count-a.correct_count||new Date(b.created_at).getTime()-new Date(a.created_at).getTime():new Date(b.created_at).getTime()-new Date(a.created_at).getTime());
-  const historyTotal=filteredHistory.length,historyPageSize=20;
-  const historyAttempts=filteredHistory.slice(historyPage*historyPageSize,(historyPage+1)*historyPageSize);
-  const latest=allHistory.slice(0,40);
-  const cutoff=Date.now()-7*24*60*60*1000,active=players.filter(p=>p.last_active&&new Date(p.last_active).getTime()>=cutoff).length;
-  return reply({stats:{players:players.length,classes:(classes??[]).length,attempts:allHistory.length,completedAttempts:allHistory.filter(a=>a.status==="completed").length,activePlayers7d:active},players,classStandings:[...classTotals.values()].sort((a,b)=>b.points-a.points),schoolStandings:[...schoolTotals.values()].sort((a,b)=>b.points-a.points),recentAttempts:latest,historyAttempts,historyTotal,historyPage,historyPageSize});
+  if(profileResult.error||classResult.error)return reply({error:"Rekap peserta dan klasemen belum dapat dimuat."},500);
+  const attempts: {player_id:string;status:string;created_at:string;completed_at:string|null}[]=[];
+  for(let from=0;;from+=1000){
+   const {data:page,error}=await admin.from("racing_attempts").select("player_id,status,created_at,completed_at").order("created_at",{ascending:false}).order("id",{ascending:false}).range(from,from+999);
+   if(error)return reply({error:"Rekap sesi peserta belum dapat dimuat."},500);
+   attempts.push(...(page??[]));if(!page||page.length<1000)break;
+  }
+  const events:{player_id:string;points_delta:number;activity_type:string;created_at:string}[]=[];
+  for(let from=0;;from+=1000){
+   const {data:page,error}=await admin.from("player_point_events").select("player_id,points_delta,activity_type,created_at").order("created_at",{ascending:true}).order("id",{ascending:true}).range(from,from+999);
+   if(error)return reply({error:"Rekap poin peserta belum dapat dimuat."},500);
+   events.push(...(page??[]));if(!page||page.length<1000)break;
+  }
+  return reply(buildActivityPlayerSummary(profileResult.data??[],classResult.data??[],attempts,events));
  }
 
  if(body.action==="racing-question-list"){
