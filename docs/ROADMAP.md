@@ -312,3 +312,8 @@ Dua migration question-cache/assignment terbukti cocok byte-for-byte dengan SQL 
 - [ ] UI peluncuran host dan halaman game kooperatif.
 - [ ] Pause/reconnect host dan satu RPC hasil per pemain setelah menang.
 - [ ] CI dan Code Archive final untuk batch ini; E2E dua akun/perangkat tetap gerbang terpisah.
+
+### Hasil gerbang kode protokol room
+- [x] Mini Universe CI #663 SUCCESS: 23 tes, ContentPack tests/validation, TypeScript, production build.
+- [x] Code Archive #777 SUCCESS pada source commit `c9df036ba764753fe3d591d0d3135e959320df62`.
+- [ ] Adapter Realtime dan UI Misi Pulau belum dibuat; E2E dua akun tetap pending.
