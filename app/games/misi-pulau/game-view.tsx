@@ -14,7 +14,9 @@ export default function MisiPulauGameView({run,playerId,playerName,avatarKey,ava
  useEffect(()=>{const tick=()=>setElapsed(run.elapsedMs??Math.max(0,Date.now()-run.startedAt));tick();if(run.status==="playing"&&!paused){const timer=setInterval(tick,1000);return()=>clearInterval(timer);}},[run.startedAt,run.elapsedMs,run.status,paused]);
  useEffect(()=>{if(!musicEnabled)return;const stop=startMissionMusic();return()=>stop();},[musicEnabled]);
  useEffect(()=>{if(answerFeedback&&answerFeedback!==lastFeedback.current)playMissionSound(answerFeedback.toLowerCase().startsWith("benar")?"correct":"incorrect");lastFeedback.current=answerFeedback;},[answerFeedback]);
- const active=run.questions.find(q=>q.id===run.activeQuestionId)??null;\n const lastActive=useRef<string|null>(null);\n useEffect(()=>{if(active&&lastActive.current!==active.id)playMissionSound("checkpoint");lastActive.current=active?.id??null;},[active?.id]);
+ const active=run.questions.find(q=>q.id===run.activeQuestionId)??null;
+ const lastActive=useRef<string|null>(null);
+ useEffect(()=>{if(active&&lastActive.current!==active.id)playMissionSound("checkpoint");lastActive.current=active?.id??null;},[active?.id]);
  const layout=useMemo(()=>run.questions.map(q=>({id:q.id,index:q.index,x:q.x,z:q.z,done:run.completedQuestionIds.includes(q.id)})),[run.questions,run.completedQuestionIds]);
  const cells=useMemo(()=>Array.from({length:144},(_,i)=>{const x=i%12,z=Math.floor(i/12);const mapX=(x/11)*60-30,mapZ=(z/11)*60-30;const player=Math.hypot(run.position.x-mapX,run.position.z-mapZ)<2.5;const q=layout.find(p=>Math.hypot(p.x-mapX,p.z-mapZ)<2.5);const exit=Math.hypot(mapX,mapZ-27)<2.8;return {i,player,q,exit};}),[run.position.x,run.position.z,layout]);
  const submit=(e:React.FormEvent)=>{e.preventDefault();if(answer.trim()&&Number.isSafeInteger(Number(answer))){onAnswer(Number(answer));setAnswer("");}};
