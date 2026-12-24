@@ -1663,4 +1663,10 @@ html:has(.buto-playing),body:has(.buto-playing){height:100%;overflow:hidden}
 .misi-pulau-pause-panel p { margin: 12px 0 18px; color: #687493; line-height: 1.6; }
 .misi-pulau-pause-panel button { min-height: 46px; padding: 0 20px; border: 0; border-radius: 14px; color: #fff; background: linear-gradient(100deg,#4e8df5,#7e7be7); font: inherit; font-weight: 950; cursor: pointer; }
 .misi-pulau-hud-actions button:disabled { opacity: .45; cursor: not-allowed; }
-\n\n/* Misi Pulau manual camera orbit controls — touch-friendly, independent of movement pad. */\n.misi-pulau-camera-pad{position:absolute;z-index:8;right:20px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:7px;touch-action:manipulation}\n.misi-pulau-camera-pad button{width:46px;height:46px;border:1px solid #ffffffb5;border-radius:15px;background:#173f5dcc;color:#fff;font-size:1.35rem;font-weight:950;box-shadow:0 5px 18px #12334c44;backdrop-filter:blur(10px);cursor:pointer}\n.misi-pulau-camera-pad button:active{background:#ffe16a;color:#26354d;transform:translateY(2px)}\n@media(max-width:700px){.misi-pulau-camera-pad{right:9px;top:50%;gap:4px}.misi-pulau-camera-pad button{width:40px;height:40px;border-radius:13px;font-size:1.15rem}}\n
+
+
+/* Misi Pulau manual camera orbit controls — touch-friendly, independent of movement pad. */
+.misi-pulau-camera-pad{position:absolute;z-index:8;right:20px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:7px;touch-action:manipulation}
+.misi-pulau-camera-pad button{width:46px;height:46px;border:1px solid #ffffffb5;border-radius:15px;background:#173f5dcc;color:#fff;font-size:1.35rem;font-weight:950;box-shadow:0 5px 18px #12334c44;backdrop-filter:blur(10px);cursor:pointer}
+.misi-pulau-camera-pad button:active{background:#ffe16a;color:#26354d;transform:translateY(2px)}
+@media(max-width:700px){.misi-pulau-camera-pad{right:9px;top:50%;gap:4px}.misi-pulau-camera-pad button{width:40px;height:40px;border-radius:13px;font-size:1.15rem}}
