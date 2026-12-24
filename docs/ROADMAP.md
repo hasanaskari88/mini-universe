@@ -94,3 +94,13 @@ Detail temuan dan urutan batch: [Audit Terpadu Admin, Lounge, Hub Game, dan Hasi
 - [x] Pindahkan header ke normal flow; pindahkan badge ke action group; perbaiki ruang scene dan room browser.
 - [ ] Migration CI dan Mini Universe CI harus lulus.
 - [ ] Gerbang rilis: apply migration, deploy Production, lalu E2E dua akun/perangkat + visual desktop/mobile.
+
+
+### Status final batch Lounge online/layout — 24 Desember 2026
+- [x] Presence tracking + policy INSERT terbatas anggota room.
+- [x] Header normal-flow, badge dipindah ke action group, media override mobile lama dibersihkan.
+- [x] Mini Universe CI 51475534686 lulus.
+- [x] Database Migration CI 51475186457 lulus.
+- [x] Code Archive 51475613557 menghasilkan artifact 17722652443.
+- [ ] Apply migration dan deploy Production pada gerbang rilis.
+- [ ] E2E dua akun dan pemeriksaan visual desktop/mobile.
