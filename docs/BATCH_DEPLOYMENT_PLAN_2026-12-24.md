@@ -340,3 +340,11 @@ Code Archive #1139: artifact 17746594195, 509.770 byte, SHA-256 50e10253fbf2066d
 - Vercel Production `dpl_6QyaHi5M55T26Mawt2i2ha979HsK` READY dari commit yang sama; alias utama `https://mini-universe.vercel.app` dan `https://grisan-universe-heins14-6684.vercel.app` sudah terpasang.
 - Tidak ada migration, perubahan tabel, RPC, Edge Function, atau deployment backend Supabase pada batch ini. Gerakan avatar multiplayer sekarang lokal; Realtime hanya untuk presence dan event selesai, sedangkan hasil disimpan melalui RPC idempoten.
 - Uji visual WebGL desktop/HP dan E2E dua akun/perangkat masih menunggu pemeriksaan nyata. CI/build lulus tidak menggantikan E2E.
+
+
+## Batch kamera nyaman Misi Pulau — 24 Desember 2026
+- Mengacu pada prinsip third-person camera Cinemachine: dead zone, soft follow/damping, dan batas gerak kamera. Referensi: Unity Cinemachine Position Composer (https://docs.unity.cn/Packages/com.unity.cinemachine%406.6/manual/CinemachinePositionComposer.html) dan Unreal Engine camera lag (https://www.unrealengine.com/tech-blog/six-ingredients-for-a-dynamic-third-person-camera).
+- Kamera tidak lagi menempel langsung pada koordinat avatar. Anchor kamera memiliki dead zone 2,2 unit; setelah avatar keluar dari area tersebut kamera mengejar bertahap dengan damping dan batas kecepatan 5,5 unit/detik.
+- Rotasi kamera mengejar arah avatar secara bertahap, dengan batas 1,6 radian/detik dan interpolasi posisi kamera lebih lembut. Gerakan avatar, kecepatan, kontrol keyboard/sentuh, checkpoint, dan alur 20 soal tidak diubah.
+- Implementasi memakai helper murni tanpa dependency/layanan baru. Tes mencakup dead zone, batas kecepatan, lintasan sudut terpendek, delta waktu ekstrem, dan integrasi kamera 3D.
+- Pengujian visual WebGL desktop/HP dan E2E dua perangkat tetap perlu verifikasi nyata setelah rilis.
