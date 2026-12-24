@@ -14,7 +14,7 @@ Grisan Universe tetap berfokus pada dunia bermain dan belajar: **Login → Loung
 - Mini Universe CI: TypeScript check dan production build SUCCESS.
 - Database Migration CI: clean local database migration SUCCESS.
 - Supabase Functions CI: Deno check SUCCESS.
-- Code Archive terbaru untuk HEAD dokumentasi: run `51480824164`, artifact `17723978517`, source main `a921282ff7a2f5b17ade4a51b258cd08569b8827`, berlaku sampai 24 Maret 2027.
+- Code Archive berjalan otomatis pada setiap push ke `main`; artefak mengikuti commit masing-masing. Periksa [riwayat Code Archive](https://github.com/heins14/grisan-universe/actions/workflows/code-archive.yml) untuk artefak sukses terbaru.
 - Detail bukti rilis: [PRODUCTION_RELEASE_GAP_AUDIT_2026-12-24](PRODUCTION_RELEASE_GAP_AUDIT_2026-12-24.md).
 
 ## Pekerjaan lanjutan tanpa menunggu E2E
