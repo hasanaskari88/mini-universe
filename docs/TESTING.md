@@ -305,3 +305,11 @@ Catatan: validasi source/CI bukan bukti E2E. Tidak ada deployment Production/Pre
 - Pemeriksaan DB: satu Season 1 aktif; 2 event poin dan 17 attempt historis sudah memiliki season_id; tidak ada event atau attempt tanpa season. RPC rotasi hanya dapat dipanggil service_role (anon/authenticated ditolak).
 - Security linter: peringatan SECURITY DEFINER season RPC sudah tidak muncul. Peringatan tersisa yang tidak terkait fitur season: Leaked Password Protection Auth belum aktif.
 - E2E login admin untuk membuat Season 2 dan verifikasi permainan → ledger → Hall of Fame setelah rotasi belum dijalankan karena tidak tersedia sesi akun penguji; jangan dianggap lulus.
+
+
+## Bank soal mini-game dasar — 24 Desember 2026
+- Memperbarui lima soal pada Dikejar Macan dan lima soal pada Charlie Sirkus 3D agar konsisten dengan materi awal: perkalian dan pembagian dasar, bilangan pengali/pembagi 1–10, hasil maksimal 100.
+- Setiap game berisi campuran tiga soal perkalian dan dua soal pembagian. Teks pilihan, indeks jawaban benar, dan penjelasan diselaraskan; mekanik runner, ring/obstacle, skor lokal, serta alur finish tidak diubah.
+- Commit source: Dikejar Macan `325b2cc761d9324bd290ffbe00990dc0b76eeb4a`; Charlie Sirkus 3D `4d5052ed71ebe763a9f03e2b12077331c0a10f08`.
+- Batasan tetap: skor dua game masih lokal di browser dan belum menjadi poin resmi/riwayat Hall of Fame. Jangan mengirim skor browser ke ledger; integrasi menunggu sesi soal dan validasi server.
+- Verifikasi browser gameplay belum dilakukan. Perubahan konten soal tidak membuktikan E2E, visual, atau integrasi poin.
