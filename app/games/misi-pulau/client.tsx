@@ -42,6 +42,7 @@ export default function MisiPulauPage() {
   const [gameState, setGameState] = useState<MissionState | null>(null);
   const [roomStatus, setRoomStatus] = useState("starting");
   const [channelReady, setChannelReady] = useState(false);
+  const [authoritativeStateReady, setAuthoritativeStateReady] = useState(false);
   const [hostOnline, setHostOnline] = useState(false);
   const [onlinePlayerIds, setOnlinePlayerIds] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
@@ -70,6 +71,7 @@ export default function MisiPulauPage() {
     gameStatus: gameState?.status,
     roomStatus,
     channelReady,
+    authoritativeStateReady,
     hostOnline,
     myTurn,
     offlineTurnAssist,
@@ -193,6 +195,7 @@ export default function MisiPulauPage() {
           }
         }
         commitState(initial, room.hostPlayerId, roomId);
+        setAuthoritativeStateReady(userId === room.hostPlayerId);
 
         const { data: session, error: sessionError } = await supabase.auth.getSession();
         if (sessionError || !session.session?.access_token || session.session.user.id !== userId) {
@@ -253,6 +256,7 @@ export default function MisiPulauPage() {
           });
           if (invalid) return;
           commitState(payload.state as MissionState, room.hostPlayerId, roomId);
+          setAuthoritativeStateReady(true);
         });
         channel.on("presence", { event: "sync" }, () => {
           if (!aliveRef.current || !channel) return;
@@ -268,6 +272,7 @@ export default function MisiPulauPage() {
         channel.subscribe(async (status: string) => {
           if (!aliveRef.current) return;
           if (status === "SUBSCRIBED") {
+            if (userId !== room.hostPlayerId) setAuthoritativeStateReady(false);
             setChannelReady(true);
             const tracked = await channel.track({ playerId: userId });
             if (tracked === "ok" && aliveRef.current) {
@@ -289,6 +294,7 @@ export default function MisiPulauPage() {
           } else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT" || status === "CLOSED") {
             setChannelReady(false);
             setHostOnline(false);
+            if (userId !== room.hostPlayerId) setAuthoritativeStateReady(false);
             if (aliveRef.current) setError("Koneksi permainan terputus. Permainan dijeda sampai tersambung kembali.");
           }
         });

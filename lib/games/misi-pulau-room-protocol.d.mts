@@ -11,6 +11,7 @@ export function canPlayMissionRoom(context: {
   gameStatus: string | undefined;
   roomStatus: string;
   channelReady: boolean;
+  authoritativeStateReady: boolean;
   hostOnline: boolean;
   myTurn: boolean;
   offlineTurnAssist: boolean;

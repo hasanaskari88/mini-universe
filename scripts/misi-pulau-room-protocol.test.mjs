@@ -145,11 +145,13 @@ test("room actions are disabled after finish or whenever the host/channel is una
     gameStatus: "playing",
     roomStatus: "starting",
     channelReady: true,
+    authoritativeStateReady: true,
     hostOnline: true,
     myTurn: true,
     offlineTurnAssist: false,
   };
   assert.equal(canPlayMissionRoom(ready), true);
+  assert.equal(canPlayMissionRoom({ ...ready, authoritativeStateReady: false }), false);
   assert.equal(canPlayMissionRoom({ ...ready, roomStatus: "finished" }), false);
   assert.equal(canPlayMissionRoom({ ...ready, roomStatus: "waiting" }), false);
   assert.equal(canPlayMissionRoom({ ...ready, channelReady: false }), false);
