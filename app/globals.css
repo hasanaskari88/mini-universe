@@ -1117,3 +1117,5 @@ html:has(.buto-playing),body:has(.buto-playing){height:100%;overflow:hidden}
  .lounge-world-grid{grid-template-columns:1fr}
  .room-browser-hall .lounge-leaderboard{padding:14px}
 }
+
+.room-browser .lounge-account-chip:focus-visible,.lounge-world-summary:focus-visible,.lounge-game-pagination button:focus-visible,.lounge-world-copy>a:focus-visible{outline:3px solid #ffb64d;outline-offset:3px}
