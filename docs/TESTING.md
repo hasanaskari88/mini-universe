@@ -11,7 +11,7 @@ Sumber status: [Batch Room/Race](BATCH_REPAIR_STATUS_2026-12-24.md) dan [Audit R
 - [x] Edge Functions Production: racing-lobby v7, racing-game v13, leaderboard v9, admin-player-management v10 ACTIVE dan source cocok persis.
 - [x] Vercel Production deployment `dpl_7qq5i4gD6HWXR8QYhNvPBxa6JsXh` READY; route utama yang diperiksa memberi HTTP 200.
 - [x] Auth guard smoke test: GET `/admin/rooms` tanpa sesi menampilkan login, bukan dashboard admin. Ini bukan login valid.
-- [x] Code Archive terbaru: run `51480824164`, artifact `17723978517`, source main `a921282ff7a2f5b17ade4a51b258cd08569b8827`.
+- [x] Code Archive workflow aktif pada setiap push ke `main`; artefak untuk commit terbaru diperiksa melalui [riwayat workflow](https://github.com/heins14/grisan-universe/actions/workflows/code-archive.yml).
 
 ## Verifikasi browser yang masih menunggu
 
