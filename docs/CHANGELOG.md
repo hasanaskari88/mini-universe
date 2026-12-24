@@ -4,7 +4,7 @@
 - Menjelaskan Room bersama saat ini khusus Grisan Circuit; game HTML tetap standalone sampai sesi multiplayer server tersedia.
 - Hall of Fame membedakan agregasi poin dari ledger dengan hasil balapan server, termasuk penjelasan saat poin semua akun masih nol.
 - Browser room kembali memakai scroll halaman normal, bukan area scroll internal.
-- Mini Universe CI `51483317613` SUCCESS; Code Archive `51483317513` SUCCESS, artifact `17726390877`.
+- Mini Universe CI `51483317613` SUCCESS; Code Archive terbaru `51483601729` SUCCESS, artifact `17725319180` (HEAD dokumentasi).
 - Production deployment `dpl_H9cRpPWdu64ZHKskGG81q3mheMsp` READY; route `/lounge`, `/games`, `/leaderboard` HTTP 200.
 - SSR menampilkan status memuat identitas sampai profil Supabase dibaca; tidak menampilkan nama Explorer palsu sebagai akun aktif.
 - Detail: [Audit UX Lounge Universe](LOUNGE_UNIVERSE_UX_AUDIT_2026-12-24.md).
