@@ -3,7 +3,7 @@ import {useCallback,useEffect,useState} from "react";
 import {createClient} from "@/lib/supabase/client";
 
 type Entry={rank:number;displayName:string;className:string;schoolName:string;points:number;correctCount?:number;totalQuestions?:number;elapsedSeconds?:number};
-type Result={error?:string;scopeLabel?:string;entries?:Entry[];myRank:number|null;myPoints:number;totalPlayers:number;message?:string};
+type Result={error?:string;season?:{id:string;name:string;startsAt:string};scopeLabel?:string;entries?:Entry[];myRank:number|null;myPoints:number;totalPlayers:number;message?:string};
 type Scope="global"|"school"|"class";
 type Mode="overall"|"racing";
 
@@ -23,7 +23,7 @@ export default function LoungeLeaderboard(){
  const entries=result?.entries??[];
  const noRecordedPoints=mode==="overall"&&entries.length>0&&entries.every(entry=>entry.points===0);
  return <section className="lounge-leaderboard">
-  <header><div><span>🏆 HALL OF FAME</span><h2>Klasemen Universe</h2><small>{mode==="overall"?"Total poin resmi dari riwayat aktivitas akun.":"Hasil terbaik dari attempt Grisan Circuit yang selesai."}</small></div><button type="button" onClick={()=>void load(scope,mode)} disabled={busy} aria-label="Segarkan klasemen">↻</button></header>
+  <header><div><span>🏆 HALL OF FAME</span><h2>Klasemen Universe</h2><small className="lounge-season-label">{result?.season?.name??"Season aktif"} · {mode==="overall"?"Total poin resmi dari riwayat aktivitas akun.":"Hasil terbaik dari attempt Grisan Circuit yang selesai."}</small></div><button type="button" onClick={()=>void load(scope,mode)} disabled={busy} aria-label="Segarkan klasemen">↻</button></header>
   <nav className="lounge-leaderboard-modes" aria-label="Jenis klasemen">
    <button type="button" className={mode==="overall"?"active":""} onClick={()=>setMode("overall")}>⭐ POIN UNIVERSE</button>
    <button type="button" className={mode==="racing"?"active":""} onClick={()=>setMode("racing")}>🏁 HASIL BALAPAN</button>
