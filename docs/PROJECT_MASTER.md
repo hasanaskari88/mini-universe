@@ -3,8 +3,11 @@
 - Daftar pemain memakai pagination server-side 50 akun, pencarian nama/kode server-side, dan agregasi poin hanya untuk peserta pada halaman aktif.
 - Ringkasan season hanya membaca point events dan racing attempts untuk 30 season terbaru yang ditampilkan.
 - Ringkasan total peserta dan peserta tanpa kelas tetap akurat melalui exact count; reset PIN massal tetap menjangkau seluruh peserta.
-- Regression test helper ditambahkan ke test:games; CI, Production, dan Code Archive belum dinyatakan sampai diverifikasi.
-- Tidak ada perubahan database/schema/migration/RPC/RLS/Auth/dependency. Misi Pulau tetap beku.
+- PR #21 dan koreksi PR #22 merged; source commit final `b30a6803d02d43a177d57810568901161c16dd15`.
+- PR CI #906/#908, Main CI #907/#909, dan Supabase Functions CI #124/#126 SUCCESS.
+- Supabase `admin-player-management` ACTIVE v20; Vercel Production `dpl_2w6WZwcG6jJHVrEhqaRnUig3DtUu` READY pada commit final; alias `mini-universe.vercel.app` aktif.
+- Code Archive #1370: artifact `17773467750`, 591,290 byte, SHA-256 `14db6eaa629e53aab104dbbda81d250eaa3a1c9ead02857958ba6fae866bbda2`.
+- Tidak ada perubahan database/schema/migration/RPC/RLS/Auth/dependency atau write baru. Misi Pulau tetap beku. Uji admin terautentikasi/E2E nyata tetap pending.
 
 ## Batch terbaru — optimasi riwayat aktivitas admin — 24 Desember 2026
 - PR #20 merged ke `main`; commit `6bf6ac4beb49394c6b2be322e20ca74d3eca0b5e`.
