@@ -623,3 +623,10 @@
 - Memasukkan tes protokol ke perintah CI `npm run test:games`.
 - Belum ada UI, adapter Realtime, migration, perubahan Supabase Production, deployment, atau E2E.
 - CI dan Code Archive untuk HEAD akhir menunggu verifikasi.
+
+### Verifikasi CI protokol room Misi Pulau — 24 Desember 2026
+- Mini Universe CI #663 (run `51512345985`) **SUCCESS** pada source commit `c9df036ba764753fe3d591d0d3135e959320df62`.
+- Seluruh 23 tes gabungan validasi pesan, core Misi Pulau, dan protokol room lulus; Content Pack tests, validasi paket, TypeScript check, dan production build juga SUCCESS.
+- Tes protokol mencakup pengikatan room/match, aktor giliran, batas payload, host snapshot, roster, map deterministik, artefak, gerbang/tantangan, status finish, serta penerimaan snapshot sequence yang sama untuk pemulihan reconnect.
+- Code Archive #777 (run `51512346094`) **SUCCESS**, artifact `17738141191`, 455.385 byte, source commit `c9df036ba764753fe3d591d0d3135e959320df62`.
+- Belum ada adapter Realtime, UI/launch room, result RPC Misi Pulau, perubahan Supabase Production, deployment, atau E2E dua akun. Arsip setelah pembaruan dokumentasi ini harus dicocokkan lagi dengan HEAD terbaru.
