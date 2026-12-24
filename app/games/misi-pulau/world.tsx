@@ -56,10 +56,6 @@ export default function MisiPulauWorld({ state, playerName, onMove, disabled = f
     const leaf = material("#39b879");
     const leafLight = material("#76df91");
     const stone = material("#8da4b1");
-    const gold = material("#ffd05b", 0.42);
-    const purple = material("#a78bfa", 0.38);
-    const blue = material("#54b9f4", 0.38);
-    const dark = material("#3b5c77");
 
     const ocean = new THREE.Mesh(new THREE.CircleGeometry(34, 64), material("#59c7dc"));
     ocean.rotation.x = -Math.PI / 2;
@@ -128,13 +124,13 @@ export default function MisiPulauWorld({ state, playerName, onMove, disabled = f
         tile.userData.mapTile = true;
         mapGroup.add(tile);
         if (walls.has(x + ":" + y)) {
-          const trunk = new THREE.Mesh(new THREE.CylinderGeometry(.17, .24, .95, 7), wood);
+          const trunk = new THREE.Mesh(new THREE.CylinderGeometry(.17, .24, .95, 7), material("#956346"));
           trunk.position.set(point.x, 1.83, point.z);
           mapGroup.add(trunk);
-          const crown = new THREE.Mesh(new THREE.ConeGeometry(.83, 1.7, 7), leaf);
+          const crown = new THREE.Mesh(new THREE.ConeGeometry(.83, 1.7, 7), material("#39b879"));
           crown.position.set(point.x, 2.9, point.z);
           mapGroup.add(crown);
-          const crownTop = new THREE.Mesh(new THREE.SphereGeometry(.52, 8, 7), leafLight);
+          const crownTop = new THREE.Mesh(new THREE.SphereGeometry(.52, 8, 7), material("#76df91"));
           crownTop.position.set(point.x + .12, 3.25, point.z - .1);
           mapGroup.add(crownTop);
         }
@@ -142,11 +138,11 @@ export default function MisiPulauWorld({ state, playerName, onMove, disabled = f
       for (const item of current.artifacts) {
         if (item.collected) continue;
         const point = worldPoint(item.x, item.y);
-        const colors: Record<string, THREE.Material> = { bintang: gold, kompas: blue, mutiara: purple };
-        const gem = new THREE.Mesh(new THREE.OctahedronGeometry(.48, 0), colors[item.id] ?? gold);
+        const colors: Record<string, string> = { bintang: "#ffd05b", kompas: "#54b9f4", mutiara: "#a78bfa" };
+        const gem = new THREE.Mesh(new THREE.OctahedronGeometry(.48, 0), material(colors[item.id] ?? "#ffd05b", .42));
         gem.position.set(point.x, 2.15, point.z);
         mapGroup.add(gem);
-        const halo = new THREE.Mesh(new THREE.TorusGeometry(.68, .07, 8, 24), gold);
+        const halo = new THREE.Mesh(new THREE.TorusGeometry(.68, .07, 8, 24), material("#ffd05b", .42));
         halo.position.set(point.x, 2.05, point.z);
         halo.rotation.x = Math.PI / 2;
         mapGroup.add(halo);
@@ -155,22 +151,22 @@ export default function MisiPulauWorld({ state, playerName, onMove, disabled = f
       for (const gate of gatePoints) {
         const point = worldPoint(gate.x, gate.y);
         const opened = current.openedGates.includes(gate.id);
-        const pillarMaterial = opened ? gold : dark;
+        const pillarMaterial = material(opened ? "#ffd05b" : "#3b5c77");
         for (const offset of [-.62, .62]) {
           const pillar = new THREE.Mesh(new THREE.CylinderGeometry(.12, .16, 1.8, 8), pillarMaterial);
           pillar.position.set(point.x + offset, 2.18, point.z);
           mapGroup.add(pillar);
         }
-        const arch = new THREE.Mesh(new THREE.TorusGeometry(.62, .13, 10, 24, Math.PI), opened ? gold : purple);
+        const arch = new THREE.Mesh(new THREE.TorusGeometry(.62, .13, 10, 24, Math.PI), material(opened ? "#ffd05b" : "#a78bfa", .38));
         arch.position.set(point.x, 2.95, point.z);
         arch.rotation.z = Math.PI;
         mapGroup.add(arch);
       }
       const exit = worldPoint(2, 2);
-      const platform = new THREE.Mesh(new THREE.CylinderGeometry(.9, 1.05, .22, 24), dark);
+      const platform = new THREE.Mesh(new THREE.CylinderGeometry(.9, 1.05, .22, 24), material("#3b5c77"));
       platform.position.set(exit.x, 1.48, exit.z);
       mapGroup.add(platform);
-      const portal = new THREE.Mesh(new THREE.TorusGeometry(.66, .12, 10, 28), blue);
+      const portal = new THREE.Mesh(new THREE.TorusGeometry(.66, .12, 10, 28), material("#54b9f4", .38));
       portal.position.set(exit.x, 2.65, exit.z);
       mapGroup.add(portal);
       const glow = new THREE.Mesh(new THREE.CircleGeometry(.55, 24), new THREE.MeshBasicMaterial({ color: "#a9edff", transparent: true, opacity: .45, side: THREE.DoubleSide }));
@@ -179,6 +175,7 @@ export default function MisiPulauWorld({ state, playerName, onMove, disabled = f
     };
 
     let lastSeq = -1;
+    const targetPosition = new THREE.Vector3();
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let raf = 0;
     const clock = new THREE.Clock();
@@ -211,7 +208,7 @@ export default function MisiPulauWorld({ state, playerName, onMove, disabled = f
         lastSeq = current.seq;
       }
       const position = worldPoint(current.position.x, current.position.y);
-      avatar.position.set(position.x, 1.42, position.z);
+      avatar.position.lerp(targetPosition.set(position.x, 1.42, position.z), .16);
       if (!reducedMotion) {
         const t = clock.getElapsedTime();
         avatar.position.y += Math.sin(t * 2.8) * .055;
