@@ -1191,3 +1191,8 @@ Lounge browser memakai warna ceria, header identitas ringkas, dropdown Jelajahi 
 - Pesan dibatasi ukuran dan divalidasi terhadap room/match/host/roster/sequence serta struktur state dasar sebelum diterapkan oleh adapter.
 - Tes protokol ditambahkan ke `npm run test:games` agar selalu berjalan di Mini Universe CI.
 - Belum mengubah katalog aktif, Grisan Circuit, Supabase schema/Production, Edge Function, dan deployment.
+
+## Verifikasi protokol room Misi Pulau — 24 Desember 2026
+- Mini Universe CI #663 SUCCESS pada commit `c9df036ba764753fe3d591d0d3135e959320df62`: 23 tes, ContentPack tests/validation, TypeScript, production build.
+- Code Archive #777 menghasilkan artifact `17738141191` (455.385 byte) untuk commit yang sama.
+- Ini hanya fondasi validasi pesan; belum ada adapter WebSocket/UI/launch/result RPC dan belum ada deploy atau E2E.
