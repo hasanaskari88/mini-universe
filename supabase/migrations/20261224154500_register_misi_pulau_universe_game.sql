@@ -12,7 +12,7 @@ values (
   true,
   30,
   0,
-  '[]'::jsonb
+  '[{"prompt":"Misi Pulau dimainkan bersama dari Lounge.","options":["Masuk ke Lounge","Kembali"],"answerIndex":0,"explanation":"Pilih Misi Pulau pada daftar game room di Lounge."}]'::jsonb
 )
 on conflict (slug) do update
 set title = excluded.title,
