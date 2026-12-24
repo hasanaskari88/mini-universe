@@ -914,3 +914,16 @@
 - Code Archive #1292 SUCCESS: run `51563533055`, artifact `17759012072`, 560,964 bytes, SHA-256 `f0669a9b3a8f5f60e4111d29a0ba4a69ee28591129eaf5cf3ca76c851ee2c633`, source commit sama dengan Production.
 - Tidak ada perubahan Supabase: tanpa migration, tabel, RPC baru, Edge Function, Realtime event, atau dependency. Pause solo memakai RPC checkpoint lama; pause room hanya sessionStorage. Audio sepenuhnya lokal.
 - E2E visual WebGL, uji audio pada browser/HP, dan dua akun/perangkat belum diuji nyata dan tetap pending.
+
+
+## Batch perbaikan arah pandang, kamera, dan pemicu soal Misi Pulau — 24 Desember 2026
+
+- **Kontrol berbasis kamera aktual:** vektor input horizontal dihitung dari `camera.getWorldDirection()` yang diproyeksikan ke bidang X/Z. Rotasi avatar tidak menjadi basis kontrol. Kamera diinisialisasi ke view awal sebelum frame input pertama agar tidak ada satu frame arah terbalik.
+- **Kamera tidak berhenti saat panel:** pembaruan positional follow berjalan setiap frame, terpisah dari gate input/avatar. Saat soal terbuka atau permainan dijeda, avatar tetap diam tetapi kamera tetap menyelesaikan gerak follow yang tertunda.
+- **Bug soal berhenti setelah pos pertama:** penyebabnya penanda `triggeredQuestion` direset pada blok yang tidak berjalan ketika panel soal menonaktifkan dunia. Helper `getMissionCheckpointTrigger` sekarang menjaga trigger saat jawaban salah, mereset hanya setelah soal berhasil masuk `completedQuestionIds`, lalu memungkinkan pos berikutnya aktif.
+- **Tes regresi:** arah gerak pada view kamera aktual, tidak menggunakan yaw avatar, kamera tetap follow ketika input disabled, checkpoint re-arm setelah jawaban benar, jawaban salah tidak memicu ulang, dan checkpoint selesai tidak dibuka ulang.
+- **Beban Supabase:** tidak ada migration, tabel, RPC, Edge Function, Realtime event, atau penambahan write. Semua perubahan client-side.
+- **Gerbang:** PR #10 CI #882 SUCCESS; main CI #883 SUCCESS: 94/94 game/protocol/regression tests, 4/4 Content Pack tests, validator, TypeScript, dan Production build lulus.
+- **Production:** Vercel READY `dpl_FBYTvmhEu1PTKLBXuSqfn6C2UBuN`, source `8dc39609e9b67135f541d3982d5e4c38ec1a835a`; alias utama `https://mini-universe.vercel.app`.
+- **Code Archive #1298:** artifact `17758464093`, 562,990 bytes, SHA-256 `cbc8c03f4b2c87f3779e69bbc7385e5d00ef6268cbf627d3c555c126fd779717`.
+- **E2E pending:** arah dan rasa kamera, sentuhan mobile, dan siklus semua 20 checkpoint masih perlu konfirmasi visual nyata di browser/perangkat; CI tidak dianggap pengganti E2E.
