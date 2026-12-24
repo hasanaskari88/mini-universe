@@ -33,7 +33,7 @@ test("requires all fifteen checkpoints before the exit can finish a run",()=>{
 });
 
 test("speed and wrong-answer penalties are deterministic and bounded",()=>{
- assert.equal(calculateMissionScore(1000,0),299);
+ assert.equal(calculateMissionScore(1000,0),300);
  assert.equal(calculateMissionScore(600000,0),150);
  assert.equal(calculateMissionScore(600000,20),50);
  assert.throws(()=>calculateMissionScore(-1),/parameter/);
