@@ -375,3 +375,14 @@ Catatan: validasi source/CI bukan bukti E2E. Tidak ada deployment Production/Pre
 - [x] Code Archive #600 artifact `17732271195` dan #601 artifact `17731058214` SUCCESS.
 - [ ] Browser E2E game → RPC → ledger → Hall of Fame belum diuji. Tidak ada deploy Vercel pada batch ini.
 \n\n## Rekap game santai dan Hall of Fame — 24 Desember 2026\n- [x] Pemeriksaan source memastikan mode Poin Universe menjumlahkan `player_point_events` pada season aktif, termasuk `activity_type=universe_game`.\n- [x] Pemeriksaan source memastikan rekap admin menggabungkan event game santai ke total sesi, aktivitas terbaru, dan riwayat game; poin game dibaca dari ledger.\n- [ ] Browser E2E terautentikasi untuk Dikejar Macan dan Charlie Sirkus 3D belum dilakukan.\n- [ ] Tampilan langsung Hall of Fame dan riwayat admin belum diverifikasi di browser.\n- Catatan: hasil game santai bersifat trust-based; ini bukan validasi jawaban akademik.\n
+
+## Kriteria pengujian game Fun First dan beban Supabase — 24 Desember 2026
+
+- [ ] Game lokal HTML dapat dimulai, dimainkan, diulang, dan ditutup tanpa request Supabase selama gameplay.
+- [ ] Jika hasil dicatat, hanya satu RPC hasil di akhir; retry memakai runId sama dan tidak menggandakan ledger.
+- [ ] Game multiplayer memakai satu channel room; uji Broadcast send/receive hanya setelah policy private channel diverifikasi.
+- [ ] Selama gameplay tidak ada insert/update database per soal, giliran, gerakan, timer, atau skor sementara.
+- [ ] Pesan multiplayer diskret, payload kecil, sequence/duplicate guard aktif; tidak ada polling, heartbeat buatan, atau streaming posisi/frame.
+- [ ] Uji reconnect dan host disconnect; kondisi gagal harus jeda/kembali ke Lounge tanpa mengunci akun/room.
+- [ ] Catat jumlah event Realtime pada sesi uji; jangan mengklaim bebas kuota hanya karena tidak menulis row database.
+- Inventaris dan target biaya: [GAME_INVENTORY_FUN_FIRST_2026-12-24.md](GAME_INVENTORY_FUN_FIRST_2026-12-24.md).
