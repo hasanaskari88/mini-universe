@@ -666,3 +666,13 @@
 - Menambahkan regression tests untuk solo core, checkpoint, cadence, SQL security, dan AI Circuit.
 - Circuit solo sudah menggunakan dua AI rival lokal; tidak perlu akun dummy atau beban Supabase tambahan.
 - Belum menerapkan migration ke Production atau melakukan deployment.
+
+
+## 24 Desember 2026 — Misi Pulau solo dan room 1–15 pemain
+- Misi Pulau dapat dimainkan sendiri melalui Hub atau dari room Lounge dengan 1–15 anggota. Satu pemain tetap menggunakan aturan giliran yang sama; tidak perlu room kedua.
+- Checkpoint solo menyimpan satu ringkasan terakhir per akun: matchId, posisi, status, artefak, dan gerbang. Save terjadi pada milestone atau setiap lima aksi valid; tidak ada polling atau write per langkah.
+- Grisan Circuit solo menampilkan dua AI rival lokal. Tidak membuat akun dummy atau operasi Supabase tambahan; AI disembunyikan pada race room.
+- Audit menemukan RPC Supabase terlepas dari konteks client pada halaman solo/multiplayer; kedua pemanggilan diperbaiki dengan binding dan regression test ditambahkan.
+- Room start server dan tombol Lounge diselaraskan ke kapasitas 1–15 pemain.
+- Mini Universe CI #765 SUCCESS (45 tes game/protokol/regresi, 4 Content Pack tests, TypeScript, production build). Code Archive #1027 SUCCESS pada commit 4419df90eb3ea0c20df6cf71f4266c56dbbf1ccd.
+- Migration Production, deployment, dan E2E tetap belum dilakukan.
