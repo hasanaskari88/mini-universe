@@ -27,6 +27,8 @@ jobs:
         run: deno check --node-modules-dir=auto supabase/functions/admin-player-management/index.ts
       - name: Type-check racing lobby
         run: deno check --node-modules-dir=auto supabase/functions/racing-lobby/index.ts
+      - name: Type-check Universe broadcast
+        run: deno check --node-modules-dir=auto supabase/functions/universe-broadcast/index.ts
       - name: Type-check racing game
         run: deno check --node-modules-dir=auto supabase/functions/racing-game/index.ts
       - name: Type-check leaderboard
