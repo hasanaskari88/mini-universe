@@ -28,7 +28,7 @@ Genre: petualangan labirin/puzzle kooperatif.
 Tujuan tim: menjelajahi pulau, membuka jalur dengan tantangan ringan, mengumpulkan artefak, lalu mencapai titik pulang bersama.
 
 Loop permainan:
-1. Minimal dua pemain masuk ke room Lounge yang sama.
+1. Satu sampai lima belas pemain masuk ke room Lounge yang sama; jika hanya satu pemain, core tetap berjalan sebagai solo turn.
 2. Host memilih Misi Pulau; semua anggota room menerima peluncuran game yang sama.
 3. Peta dibuat dari satu seed/match ID agar seluruh browser melihat susunan yang sama.
 4. Pemain bergiliran memilih langkah/arah. Satu aksi diskret dikirim melalui Realtime Broadcast; tidak ada stream posisi/frame.
@@ -151,10 +151,19 @@ Referensi resmi: https://supabase.com/docs/guides/realtime/broadcast dan https:/
 - Mini Universe CI #731 dan Supabase Functions CI #90 SUCCESS; Database Migration CI #44 menunggu hasil clean reset. Belum ada Production migration, deployment, atau E2E dua perangkat.
 
 ## Mode solo dan checkpoint Misi Pulau (24 Desember 2026)
-- Satu core reducer mendukung 1–15 pemain. Mode solo menggunakan satu playerId dan tidak membuat room atau channel Realtime; mode bersama memakai Lounge room 2–15 anggota.
+- Satu core reducer mendukung 1–15 pemain. Mode solo menggunakan satu playerId dan tidak membuat room atau channel Realtime; mode room memakai Lounge room 1–15 anggota.
 - Hub menawarkan dua pilihan eksplisit: MAIN BERSAMA dan JELAJAH SENDIRI.
 - Mode solo menyimpan satu checkpoint terbaru per akun melalui RPC. Payload ringkas: matchId, posisi, artefak terkumpul, gerbang terbuka, dan status. Tidak ada event log, sequence, jawaban, atau riwayat langkah.
 - Save dipanggil saat artefak/gate/win milestone dan setiap lima aksi valid. Jika save sedang berjalan, checkpoint terbaru diantrikan; tidak ada polling atau write per langkah.
 - Saat resume, peta dibangun ulang secara deterministik dari matchId dan state ringkas dipulihkan. Challenge aktif tidak disimpan; checkpoint sebelumnya tetap menjadi titik kembali.
 - Circuit solo sudah mempunyai dua AI rival lokal di Three.js. Mereka berjalan di browser, tidak punya akun, tidak memakai Realtime, dan disembunyikan saat race room memakai pemain sungguhan.
 - Migration checkpoint berada di repo dan sudah lulus clean local reset CI; belum diterapkan ke Production.
+
+
+## Koreksi keputusan: solo dan room satu pemain — 24 Desember 2026
+- Misi Pulau memiliki dua cara masuk: JELAJAH SENDIRI dari Hub tanpa room/Realtime, atau room Lounge yang sama dengan 1–15 anggota.
+- Bila room berisi satu anggota, host tetap dapat memulai; core menerima satu playerId dan giliran otomatis kembali ke pemain tersebut. Dua sampai lima belas anggota bergiliran memakai pawn tim.
+- Checkpoint solo hanya menyimpan satu snapshot terakhir per akun (matchId, posisi, status, artefak, gerbang). Snapshot ditulis saat milestone atau setiap lima aksi valid, bukan setiap gerakan. Tidak ada polling, heartbeat, atau event log.
+- Circuit solo sudah memakai dua rival AI lokal di browser. Mereka hanya visual/gameplay AI, bukan akun palsu; pada race room, AI disembunyikan dan peserta asli digunakan.
+- RPC pada halaman solo dan multiplayer diperbaiki agar konteks Supabase tetap terikat. Tes regresi memastikan kedua jalur menggunakan binding yang benar.
+- Mini Universe CI #765 SUCCESS dan Code Archive #1027 SUCCESS pada commit 4419df90eb3ea0c20df6cf71f4266c56dbbf1ccd. Production migration/deployment dan E2E masih pending.
