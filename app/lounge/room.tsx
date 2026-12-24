@@ -245,6 +245,26 @@ export default function LoungeRoom() {
     } catch (error) { setRoomError(error instanceof Error ? error.message : "Belum dapat keluar dari room."); }
     finally { setRoomBusy(false); }
   }
+
+  async function switchAccount() {
+    setRoomBusy(true); setRoomError("");
+    // Leaving is best-effort here: an unavailable lobby must not trap the player
+    // in the current account. The server-side room expiry/admin recovery remains
+    // responsible for any membership that could not be cleared during an outage.
+    if (room) {
+      try { await lobbyAction("leave", { roomId: room.id }); }
+      catch { /* Continue to sign out so another account can be used. */ }
+    }
+    const { error } = await supabase.auth.signOut();
+    if (error) {
+      setRoomError("Belum dapat mengganti akun. Periksa koneksi lalu coba lagi.");
+      setRoomBusy(false);
+      return;
+    }
+    setSignedOut(true);
+    router.replace("/login");
+    router.refresh();
+  }
   async function sendChat(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const text = chatDraft.trim();
@@ -285,6 +305,7 @@ export default function LoungeRoom() {
       <Link href="/" className="lounge-brand">✦ GRISAN UNIVERSE</Link>
       <div className="lounge-online"><i/> {loading ? "MENGHUBUNGKAN" : "PILIH ROOM"}</div>
       <Link className="lounge-game-hub" href="/games">🎮 HUB GAME</Link>
+      <button type="button" className="lounge-back-rooms" disabled={roomBusy} onClick={() => void switchAccount()}>GANTI AKUN</button>
       <Link className="lounge-profile" href="/profile" aria-label="Profil pemain">{player ? <AvatarThumbnail config={player.avatar_config} avatarKey={player.avatar_key} name={player.display_name}/> : "👤"}</Link>
     </header>
     <section className="room-browser-content">
@@ -321,7 +342,7 @@ export default function LoungeRoom() {
     <header className="lounge-topbar">
       <Link href="/" className="lounge-brand">✦ GRISAN UNIVERSE</Link>
       <div className="lounge-online"><i/> {room.players.length} PEMAIN DI ROOM</div>
-      <div className="lounge-top-actions"><span className="lounge-room-toggle">ROOM {room.roomCode} · {room.players.length}/{room.maxPlayers}</span><button type="button" className="lounge-back-rooms" disabled={roomBusy} onClick={() => void leaveRoom()}>← DAFTAR ROOM</button><Link className="lounge-game-hub" href="/games">🎮 HUB GAME</Link>
+      <div className="lounge-top-actions"><span className="lounge-room-toggle">ROOM {room.roomCode} · {room.players.length}/{room.maxPlayers}</span><button type="button" className="lounge-back-rooms" disabled={roomBusy} onClick={() => void leaveRoom()}>← DAFTAR ROOM</button><button type="button" className="lounge-back-rooms" disabled={roomBusy} onClick={() => void switchAccount()}>GANTI AKUN</button><Link className="lounge-game-hub" href="/games">🎮 HUB GAME</Link>
       <Link className="lounge-profile" href="/profile" aria-label="Ubah avatar">{player ? <AvatarThumbnail config={player.avatar_config} avatarKey={player.avatar_key} name={player.display_name}/> : "👤"}</Link></div>
     </header>
     {announcement ? <div className="lounge-announcement" role="status"><span>📢</span><div><b>PENGUMUMAN ROOM</b><strong>{announcement}</strong></div></div> : null}
