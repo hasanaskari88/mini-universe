@@ -1414,3 +1414,6 @@ Lounge browser memakai warna ceria, header identitas ringkas, dropdown Jelajahi 
 - Aksi yang diterima host tetap divalidasi oleh protocol/core. Snapshot host tetap disimpan pada sessionStorage agar reconnect host tidak menghapus progres tab.
 - Tidak ada migration, tabel baru, Edge Function, atau write per langkah ke database. Hasil tetap dicatat saat misi selesai; solo checkpoint tetap memakai mekanisme lama.
 - Regression test baru: `scripts/misi-pulau-world.test.mjs`; ditambahkan ke `npm run test:games`. Verifikasi browser visual, WebGL pada perangkat HP, dan E2E dua akun masih harus dilakukan setelah batch dirilis.
+
+- Aksi host untuk membantu giliran pemain offline memakai `actorId` milik host dan `turnPlayerId` sebagai pemilik giliran. Protocol hanya menerima delegasi jika `actorId === hostPlayerId`; ini tetap cocok dengan RLS yang mengikat actor ke `auth.uid()` dan mencegah guest menyamar sebagai pemain lain.
+- Presence hanya dipakai untuk status online dan mendeteksi giliran offline, bukan syarat utama semua pemain boleh bergerak. Guest menyimpan satu aksi tertunda dan mengirim ulang hingga sequence dikonfirmasi snapshot host.
