@@ -87,17 +87,57 @@ Deno.serve(async(req:Request)=>{
   return reply({ok:true,status,message:"Room berhasil ditutup. Attempt aktif ditandai gagal; riwayat dan poin tetap tersimpan."});
  }
 
+ if(body.action==="game-list"){
+  const {data:games,error}=await admin.from("universe_games")
+   .select("id,slug,title,description,launch_path,icon,is_active,sort_order,points_per_correct,question_pack,created_at,updated_at")
+   .order("sort_order",{ascending:true}).order("title",{ascending:true});
+  if(error)return reply({error:"Katalog game belum dapat dimuat."},500);
+  return reply({games:(games??[]).map(game=>({...game,questionCount:Array.isArray(game.question_pack)?game.question_pack.length:0}))});
+ }
+ if(body.action==="game-save"){
+  const slug=typeof body.slug==="string"?body.slug.trim():"";
+  const title=typeof body.title==="string"?body.title.trim():"";
+  const description=typeof body.description==="string"?body.description.trim():"";
+  const launchPath=typeof body.launchPath==="string"?body.launchPath.trim():"";
+  const icon=typeof body.icon==="string"?body.icon.trim():"🎮";
+  const sortOrder=Number.isInteger(body.sortOrder)?Number(body.sortOrder):100;
+  const pointsPerCorrect=Number.isInteger(body.pointsPerCorrect)?Number(body.pointsPerCorrect):10;
+  const isActive=body.isActive!==false;
+  const questionPack=body.questionPack;
+  if(!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug))return reply({error:"ID game harus berupa huruf kecil, angka, dan tanda hubung."},400);
+  if(title.length<2||title.length>80||description.length>240||!launchPath.startsWith("/games/")||icon.length>12)return reply({error:"Identitas atau deskripsi game tidak valid."},400);
+  if(sortOrder<0||sortOrder>10000||pointsPerCorrect<0||pointsPerCorrect>100)return reply({error:"Urutan atau nilai poin game tidak valid."},400);
+  if(!Array.isArray(questionPack)||questionPack.length<1||questionPack.length>20)return reply({error:"Bank soal harus berisi 1–20 soal."},400);
+  const validQuestions=questionPack.every((q:unknown)=>{
+   if(!q||typeof q!=="object")return false;
+   const item=q as Record<string,unknown>;
+   return typeof item.prompt==="string"&&item.prompt.trim().length>0&&item.prompt.length<=500
+    &&Array.isArray(item.options)&&item.options.length>=2&&item.options.length<=6
+    &&item.options.every((option:unknown)=>typeof option==="string"&&option.trim().length>0&&option.length<=160)
+    &&Number.isInteger(item.answerIndex)&&Number(item.answerIndex)>=0&&Number(item.answerIndex)<item.options.length
+    &&typeof item.explanation==="string"&&item.explanation.length<=500;
+  });
+  if(!validQuestions)return reply({error:"Isi bank soal, pilihan, kunci, atau penjelasan belum valid."},400);
+  const {data:game,error}=await admin.from("universe_games").upsert({
+   slug,title,description,launch_path:launchPath,icon,is_active:isActive,sort_order:sortOrder,
+   points_per_correct:pointsPerCorrect,question_pack:questionPack,updated_at:new Date().toISOString()
+  },{onConflict:"slug"}).select("id,slug,title,description,launch_path,icon,is_active,sort_order,points_per_correct,question_pack,updated_at").single();
+  if(error||!game)return reply({error:"Perubahan katalog game belum dapat disimpan."},500);
+  return reply({ok:true,game,message:"Katalog game berhasil diperbarui. Sesi yang sedang berjalan tetap memakai bank soal saat dimulai."});
+ }
  if(body.action==="season-list"){
-  const [{data:seasons,error:seasonError},{data:events,error:eventError},{data:attempts,error:attemptError}]=await Promise.all([
+  const [{data:seasons,error:seasonError},{data:events,error:eventError},{data:attempts,error:attemptError},{data:gameSessions,error:gameSessionError}]=await Promise.all([
    admin.from("universe_seasons").select("id,name,status,starts_at,ends_at,created_at").order("starts_at",{ascending:false}).limit(30),
    readAllPages((from,to)=>admin.from("player_point_events").select("season_id,player_id,points_delta").order("created_at",{ascending:true}).order("id",{ascending:true}).range(from,to)),
-   readAllPages((from,to)=>admin.from("racing_attempts").select("season_id,player_id,status").order("created_at",{ascending:true}).order("id",{ascending:true}).range(from,to))
+   readAllPages((from,to)=>admin.from("racing_attempts").select("season_id,player_id,status").order("created_at",{ascending:true}).order("id",{ascending:true}).range(from,to)),
+   readAllPages((from,to)=>admin.from("universe_game_sessions").select("season_id,player_id,status").order("started_at",{ascending:true}).order("id",{ascending:true}).range(from,to))
   ]);
-  if(seasonError||eventError||attemptError)return reply({error:"Riwayat season belum dapat dimuat."},500);
+  if(seasonError||eventError||attemptError||gameSessionError)return reply({error:"Riwayat season belum dapat dimuat."},500);
   const stats=new Map<string,{points:number;pointEvents:number;players:Set<string>;games:number;completedGames:number}>();
   for(const season of seasons??[])stats.set(season.id,{points:0,pointEvents:0,players:new Set(),games:0,completedGames:0});
   for(const event of events??[]){if(!event.season_id)continue;const s=stats.get(event.season_id);if(!s)continue;s.points+=Number(event.points_delta)||0;s.pointEvents++;s.players.add(event.player_id);}
   for(const attempt of attempts??[]){if(!attempt.season_id)continue;const s=stats.get(attempt.season_id);if(!s)continue;s.games++;if(attempt.status==="completed")s.completedGames++;s.players.add(attempt.player_id);}
+  for(const game of gameSessions??[]){if(!game.season_id)continue;const s=stats.get(game.season_id);if(!s)continue;s.games++;if(game.status==="completed")s.completedGames++;s.players.add(game.player_id);}
   return reply({seasons:(seasons??[]).map(season=>({...season,points:stats.get(season.id)?.points??0,pointEvents:stats.get(season.id)?.pointEvents??0,players:stats.get(season.id)?.players.size??0,games:stats.get(season.id)?.games??0,completedGames:stats.get(season.id)?.completedGames??0}))});
  }
  if(body.action==="season-create"){
