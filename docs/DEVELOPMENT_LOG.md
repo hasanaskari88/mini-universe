@@ -624,3 +624,10 @@ Catatan ini **menggantikan status migration yang masih tertulis pending/gagal pa
 - Migration baru: `20261224100000_add_admin_room_management.sql`. Migration belum diterapkan ke Supabase Production; Edge Function belum dideploy. CI dan pemeriksaan SQL masih perlu dikonfirmasi.
 - E2E wajib: admin vs akun player, force close waiting/starting/racing, race attempt aktif ditutup, membership hilang dari current room, Realtime room refresh, riwayat attempt dan poin tetap ada, serta penutupan berulang bersifat idempotent.
 - Sisa pekerjaan berikutnya: kontrol riwayat aktivitas (filter/sort/pagination dan pilihan data), dengan pemisahan data operasional dari hasil attempt/ledger. Penghapusan riwayat skor/poin tetap tidak boleh menjadi aksi massal tanpa kebijakan retensi dan dampak yang jelas.
+
+
+## 2026-12-24 — Admin activity history controls
+- Added server-backed history search, status/type filters, sort by time or correct answers, and 20-row pagination.
+- Preserved the independent recent-activity snapshot and all attempt/points-ledger records.
+- Deletion was intentionally omitted pending an explicit retention policy.
+- CI, Code Archive, and browser E2E for this batch remain pending at the time of this entry.
