@@ -42,10 +42,13 @@ test("room and solo modes both use the 3D world instead of the old 2D tile board
 });
 
 test("room host is not blocked by its own presence propagation and guest sync retries automatically", () => {
-  assert.match(room, /hostOnline: isHost \|\| hostOnline/);
+  const playGate = room.slice(room.indexOf("const canPlay ="), room.indexOf("const layout ="));
+  assert.doesNotMatch(playGate, /hostOnline/);
   assert.match(room, /syncRetryTimer = setInterval/);
   assert.match(room, /authoritativeStateReadyRef\.current/);
   assert.match(room, /clearInterval\(syncRetryTimer\)/);
+  assert.match(room, /pendingActionRetryTimerRef\.current = setInterval/);
+  assert.match(room, /clearInterval\(pendingActionRetryTimerRef\.current\)/);
   assert.doesNotMatch(room, /Sinkronisasi permainan terganggu\. Host perlu menyambungkan ulang\./);
 });
 
