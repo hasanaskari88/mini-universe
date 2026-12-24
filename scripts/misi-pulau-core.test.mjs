@@ -186,3 +186,25 @@ test("both seeded maps keep every artifact and the exit reachable", () => {
     }
   }
 });
+
+
+test("the host can safely delegate an offline player's turn without impersonating that player", () => {
+  const current = { ...state(), turnIndex: 1 };
+  const delegated = {
+    ...event(current, players[0], { type: "move", direction: "right" }),
+    turnPlayerId: players[1],
+  };
+  const result = applyMissionEvent(current, delegated);
+  assert.equal(result.ok, true);
+  assert.equal(result.state.seq, current.seq + 1);
+  assert.equal(result.state.turnIndex, 0);
+});
+
+test("a player cannot act for a different turn owner without explicit host protocol authorization", () => {
+  const current = { ...state(), turnIndex: 1 };
+  const forged = {
+    ...event(current, players[0], { type: "move", direction: "right" }),
+    turnPlayerId: players[1],
+  };
+  assert.equal(validateMissionEvent(forged, current), null);
+});
