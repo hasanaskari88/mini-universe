@@ -542,3 +542,10 @@ Catatan: validasi source/CI bukan bukti E2E. Tidak ada deployment Production/Pre
 - CI #761 sebelumnya gagal karena ekspresi regex regression test tidak valid; diperbaiki dengan pemeriksaan string literal. CI #765 lulus setelah perbaikan.
 - Code Archive #1027 (run 51522490335) SUCCESS, artifact 17741539513, 479.998 byte, source SHA 4419df90eb3ea0c20df6cf71f4266c56dbbf1ccd.
 - Belum ada E2E dua akun/perangkat. Migration checkpoint dan room multi-game belum diterapkan ke Production; tidak ada deployment pada batch ini.
+
+
+### Verifikasi koreksi roster satu pemain — 24 Desember 2026
+- Snapshot Realtime kini menerima roster 1–15 pemain; regression test baru memastikan room satu pemain dapat memulihkan snapshot host.
+- Mini Universe CI #770 (run 51523016788) SUCCESS pada commit c2627d7efcdf97417e1c0318d68e234592cb4a76: 46/46 game/protocol/regression tests, 4/4 Content Pack tests, validasi paket, TypeScript, dan production build lulus.
+- Code Archive #1040 (run 51523016830) SUCCESS, artifact 17741869121, 482.371 byte, source SHA c2627d7efcdf97417e1c0318d68e234592cb4a76.
+- Ini verifikasi kode dan build, bukan E2E. Migration Production, deployment, dan pengujian dua perangkat masih pending.
