@@ -225,3 +225,12 @@ Dua migration question-cache/assignment terbukti cocok byte-for-byte dengan SQL 
 - [ ] Jalankan Mini Universe CI, Supabase Functions CI, Database Migration CI, dan Code Archive pada commit akhir.
 - [ ] E2E browser: hasil satu kali terlihat di Poin Universe/Hall of Fame; retry tidak menggandakan event.
 - [ ] Deploy Production setelah seluruh CI lulus; jangan menunggu E2E sebagai alasan untuk berhenti mengerjakan audit statis.
+
+
+### Validasi jalur ringan selesai — 24 Desember 2026
+- [x] Mini Universe CI #605 SUCCESS (TypeScript + production build).
+- [x] Database Migration CI #31 SUCCESS.
+- [x] Supabase Functions CI #63 SUCCESS; `admin-player-management` v15 aktif.
+- [x] Code Archive #600 dan #601 SUCCESS; artifact terbaru saat catatan ini `17731058214`.
+- [ ] Browser E2E terautentikasi dan verifikasi tampilan Hall of Fame.
+- [ ] Deploy Production setelah gerbang E2E tersedia.
