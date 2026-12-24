@@ -87,9 +87,9 @@ begin
   if caller_id is null then raise exception 'authentication_required'; end if;
   if p_run_id is null
      or p_elapsed_ms is null or p_elapsed_ms < 1000 or p_elapsed_ms > 7200000
-     or p_correct_count <> 20 or p_total_questions <> 20
+     or p_correct_count is null or p_correct_count <> 20 or p_total_questions is null or p_total_questions <> 20
      or p_wrong_answers is null or p_wrong_answers < 0 or p_wrong_answers > 1000
-     or p_mode not in ('solo','room') then
+     or p_mode is null or p_mode not in ('solo','room') then
     raise exception 'invalid_misi_pulau_result';
   end if;
   if not exists (select 1 from public.game_profiles where id=caller_id and role in ('player','admin')) then
@@ -102,7 +102,7 @@ begin
   if active_season_id is null then raise exception 'active_season_required'; end if;
 
   reward_points := greatest(0, least(5000,
-    150 + greatest(0, 150 - floor(p_elapsed_ms::numeric / 4000)::integer) - p_wrong_answers * 5
+    200 + greatest(0, 200 - floor(p_elapsed_ms::numeric / 5000)::integer) - p_wrong_answers * 5
   ));
   event_key := 'misi-pulau:' || caller_id::text || ':' || p_run_id::text;
 
@@ -119,7 +119,7 @@ begin
   if inserted_rows > 0 and saved.points_awarded > 0 then
     insert into public.player_point_events(player_id,points_delta,activity_type,reason,reference_key,season_id)
     values(caller_id,saved.points_awarded,'universe_game',
-      format('Misi Pulau: %s/15 soal, %s detik, %s jawaban salah',
+      format('Misi Pulau: %s/20 soal, %s detik, %s jawaban salah',
         saved.correct_count,round(saved.elapsed_ms::numeric/1000,1),saved.wrong_answers),
       event_key,active_season_id)
     on conflict(reference_key) do nothing;
@@ -160,7 +160,7 @@ begin
        where k not in ('version','matchId','position','completedQuestionIds','wrongAnswers','startedAt')) then
     raise exception 'invalid_checkpoint_shape';
   end if;
-  if p_checkpoint->>'version' <> '2'
+  if coalesce(p_checkpoint->>'version','') <> '2'
      or length(coalesce(p_checkpoint->>'matchId','')) <> 36
      or coalesce(p_checkpoint->>'matchId','') !~* '^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$' then
     raise exception 'invalid_checkpoint_match';
@@ -172,13 +172,13 @@ begin
      or coalesce(jsonb_typeof(pos->'x'),'') <> 'number'
      or coalesce(jsonb_typeof(pos->'z'),'') <> 'number'
      or coalesce(jsonb_typeof(pos->'rotation'),'') <> 'number'
-     or (pos->>'x')::numeric not between -27 and 27
-     or (pos->>'z')::numeric not between -27 and 27
+     or (pos->>'x')::numeric not between -30 and 30
+     or (pos->>'z')::numeric not between -30 and 30
      or (pos->>'rotation')::numeric not between -7 and 7 then
     raise exception 'invalid_checkpoint_position';
   end if;
   question_ids := p_checkpoint->'completedQuestionIds';
-  if jsonb_typeof(question_ids) <> 'array' or jsonb_array_length(question_ids) > 20
+  if coalesce(jsonb_typeof(question_ids),'') <> 'array' or jsonb_array_length(question_ids) > 20
      or exists(select 1 from jsonb_array_elements_text(question_ids) as q(value)
        where q.value !~ '^soal-(0[1-9]|1[0-9]|20)$')
      or jsonb_array_length(question_ids) <>
