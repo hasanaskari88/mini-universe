@@ -1656,3 +1656,10 @@ html:has(.buto-playing),body:has(.buto-playing){height:100%;overflow:hidden}
  .misi-pulau-hud-challenge input{padding:9px}
  .misi-pulau-hud-challenge button{padding:0 11px}
 }
+
+
+/* Misi Pulau pause panel — clear, touch-friendly pause/resume state. */
+.misi-pulau-pause-panel { z-index: 30; width: min(360px, calc(100% - 32px)); text-align: center; }
+.misi-pulau-pause-panel p { margin: 12px 0 18px; color: #687493; line-height: 1.6; }
+.misi-pulau-pause-panel button { min-height: 46px; padding: 0 20px; border: 0; border-radius: 14px; color: #fff; background: linear-gradient(100deg,#4e8df5,#7e7be7); font: inherit; font-weight: 950; cursor: pointer; }
+.misi-pulau-hud-actions button:disabled { opacity: .45; cursor: not-allowed; }
