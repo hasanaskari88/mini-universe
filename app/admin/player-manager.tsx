@@ -30,8 +30,8 @@ export default function PlayerManager(){
  async function createBulk(e:React.FormEvent<HTMLFormElement>){e.preventDefault();if(!rows.length){setError("Masukkan minimal satu baris pemain.");return}if(!classId){setError("Buat atau pilih kelas terlebih dahulu.");return}setBusy(true);setError("");setNotice("");setFailures([]);setCredentials([]);const {data,error:err}=await createClient().functions.invoke<Result>("admin-player-management",{body:{action:"bulk-create",players:rows,classId}});setBusy(false);if(err||data?.error){setError(data?.error??await errorText(err,"Pembuatan akun belum berhasil."));return}setCredentials(data?.credentials??[]);setFailures(data?.failed??[]);setNotice(data?.message??"Proses selesai.");setBulkText("");setSearch("");await loadPlayers(0,"")}
  async function resetPlayer(e:React.FormEvent<HTMLFormElement>){e.preventDefault();setBusy(true);setError("");setNotice("");setFailures([]);setCredentials([]);const {data,error:err}=await createClient().functions.invoke<Result>("admin-player-management",{body:{action:"reset-password",username:resetCode,pin:resetPin}});setBusy(false);if(err||data?.error||!data?.credentials?.length){setError(data?.error??await errorText(err,"PIN belum berhasil diperbarui."));return}setCredentials(data?.credentials??[]);setNotice(data?.message??"PIN berhasil diperbarui.");setResetCode("");setResetPin("")}
  async function resetAllPlayers(){
-   if(!players.length)return;
-   if(!window.confirm("Reset PIN seluruh "+players.length+" peserta? Semua PIN lama langsung tidak berlaku."))return;
+   if(!playerTotal)return;
+   if(!window.confirm("Reset PIN seluruh "+playerTotal+" peserta? Semua PIN lama langsung tidak berlaku."))return;
    setBusy(true);setError("");setNotice("");setFailures([]);setCredentials([]);
    const {data,error:err}=await createClient().functions.invoke<Result>("admin-player-management",{body:{action:"reset-passwords"}});
    setBusy(false);
