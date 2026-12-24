@@ -1,11 +1,59 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { universeGames } from "./catalog";
+import { createClient } from "@/lib/supabase/client";
 
-const games = universeGames.filter((game) => game.enabled);
+type CatalogGame = {
+  slug: string;
+  title: string;
+  description: string | null;
+  launch_path: string;
+  icon: string | null;
+  sort_order: number;
+};
 
 export default function GamesHubPage() {
+  const [games, setGames] = useState<CatalogGame[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    let active = true;
+
+    async function loadCatalog() {
+      try {
+        const supabase = createClient();
+        const { data, error: invokeError } = await supabase.functions.invoke<{
+          games?: CatalogGame[];
+          error?: string;
+        }>("universe-games", { body: { action: "catalog" } });
+
+        if (invokeError) throw invokeError;
+        if (data?.error) throw new Error(data.error);
+        if (!Array.isArray(data?.games)) {
+          throw new Error("Format katalog game belum valid.");
+        }
+        if (active) setGames(data.games);
+      } catch (err) {
+        if (active) {
+          setError(
+            err instanceof Error
+              ? err.message
+              : "Katalog game belum dapat dimuat. Silakan coba lagi."
+          );
+        }
+      } finally {
+        if (active) setLoading(false);
+      }
+    }
+
+    void loadCatalog();
+    return () => {
+      active = false;
+    };
+  }, []);
+
   return (
     <main className="games-hub-page">
       <header className="games-hub-header">
@@ -15,21 +63,50 @@ export default function GamesHubPage() {
       <section className="games-hub-content">
         <div className="games-hub-intro">
           <span>🎮 PLAY ZONE</span><h1>Hub Game</h1>
-          <p>Pilih petualanganmu. Semua permainan bisa dibuka langsung tanpa mengubah room balapan.</p>
+          <p>Pilih petualanganmu. Semua permainan tambahan berada di satu katalog Universe.</p>
         </div>
-        <div className="games-hub-grid">
-          {games.map((game) => (
-            <article className={`games-hub-card games-hub-${game.theme}`} key={game.id}>
-              <div className="games-hub-art" aria-hidden="true"><span>{game.emoji}</span></div>
-              <div className="games-hub-card-body">
-                <span className="games-hub-tag">{game.tag}</span><h2>{game.title}</h2>
-                <strong>{game.subtitle}</strong><p>{game.description}</p>
-                <Link className="games-hub-play" href={game.href}>MAIN SEKARANG <span>→</span></Link>
-              </div>
-            </article>
-          ))}
-        </div>
-        <p className="games-hub-note">Game tambahan ini berjalan mandiri. Skor dan progresnya belum masuk ke riwayat balapan atau leaderboard Grisan Circuit.</p>
+
+        {loading && <p role="status" className="games-hub-note">Memuat katalog permainan…</p>}
+        {!loading && error && (
+          <p role="alert" className="games-hub-note">
+            {error} Pastikan sudah masuk ke akun pemain, lalu muat ulang halaman.
+          </p>
+        )}
+        {!loading && !error && games.length === 0 && (
+          <p className="games-hub-note">Belum ada permainan aktif. Coba lagi nanti.</p>
+        )}
+
+        {!loading && !error && games.length > 0 && (
+          <div className="games-hub-grid">
+            {games.map((game) => {
+              const safePath =
+                game.launch_path.startsWith("/") && !game.launch_path.startsWith("//")
+                  ? game.launch_path
+                  : "/games";
+              const theme = game.slug.includes("sirkus") ? "circus" : "jungle";
+              return (
+                <article className={`games-hub-card games-hub-${theme}`} key={game.slug}>
+                  <div className="games-hub-art" aria-hidden="true">
+                    <span>{game.icon || "🎮"}</span>
+                  </div>
+                  <div className="games-hub-card-body">
+                    <span className="games-hub-tag">GAME UNIVERSE</span>
+                    <h2>{game.title}</h2>
+                    <strong>Petualangan & tantangan</strong>
+                    <p>{game.description || "Mainkan tantangan seru di Grisan Universe."}</p>
+                    <Link className="games-hub-play" href={safePath}>
+                      MAIN SEKARANG <span>→</span>
+                    </Link>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        )}
+        <p className="games-hub-note">
+          Katalog kini dibaca dari registry game server. Sesi soal dan pencatatan poin resmi
+          untuk masing-masing game akan diaktifkan melalui bridge gameplay berikutnya.
+        </p>
       </section>
     </main>
   );
