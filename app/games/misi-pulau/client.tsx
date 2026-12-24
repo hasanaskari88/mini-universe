@@ -429,103 +429,20 @@ export default function MisiPulauPage() {
   const disabledControls = !canPlay || pendingAction || Boolean(gameState?.challenge) || isWon;
 
   return (
-    <main className="misi-pulau-page">
-      <header className="misi-pulau-topbar">
-        <Link href="/lounge">← KEMBALI KE LOUNGE</Link>
-        <strong>🏝️ MISI PULAU</strong>
-        <span>{loading ? "MEMUAT" : roomStatus === "finished" ? "SELESAI" : "ROOM BERSAMA"}</span>
-      </header>
-      <section className="misi-pulau-shell">
-        <div className="misi-pulau-heading">
-          <span>🌴 PETUALANGAN TIM</span>
-          <h1>Temukan Harta Pulau!</h1>
-          <p>Kerja sama, kumpulkan tiga artefak, pecahkan gerbang matematika, lalu menuju pintu keluar.</p>
-        </div>
-        <div className="misi-pulau-status">
-          <span>ROOM {roomId.slice(0, 8).toUpperCase()}</span>
-          <span>{players.length} PEMAIN</span>
-          <span className={isHost || hostOnline ? "is-online" : "is-paused"}>{isHost || hostOnline ? "● HOST ONLINE" : "● MENUNGGU HOST"}</span>
-        </div>
-        {loading ? <div className="misi-pulau-panel">Menyiapkan peta petualangan…</div> : null}
-        {error ? <div className="misi-pulau-error" role="status">{error}</div> : null}
-        {gameState && layout ? (
-          <>
-            <div className="misi-pulau-players">
-              {players.map((player, index) => (
-                <div className={player.playerId === currentTurnId ? "misi-player is-turn" : "misi-player"} key={player.playerId}>
-                  <span>{["🧭", "⭐", "🐚", "🌈"][index % 4]}</span>
-                  <b>{player.displayName}</b>
-                  {player.playerId === hostPlayerId ? <small>HOST</small> : null}
-                  {player.playerId === currentTurnId ? <small>GILIRAN</small> : null}
-                </div>
-              ))}
-            </div>
-            <div className="misi-pulau-game-layout">
-              <MisiPulauWorld
-                state={gameState}
-                playerName={playerNames.get(playerId) ?? "Penjelajah"}
-                onMove={(direction) => void submitAction({ type: "move", direction })}
-                disabled={disabledControls}
-              />
-              <aside className="misi-pulau-side">
-                <div className="misi-pulau-turn">
-                  <small>GILIRAN SEKARANG</small>
-                  <strong>{currentTurnName}</strong>
-                  <span>{pendingAction ? "Mengirim langkah..." : myTurn ? "Sekarang giliranmu!" : offlineTurnAssist ? "Pemain sedang offline. Host dapat membantu giliran ini." : "Bantu tim menyusun langkah."}</span>
-                </div>
-                <div className="misi-pulau-artifacts">
-                  <small>ARTEFAK TERKUMPUL</small>
-                  <strong>{gameState.artifacts.filter((item) => item.collected).length} / 3</strong>
-                  <div>{gameState.artifacts.map((item) => <span key={item.id} className={item.collected ? "is-collected" : ""}>{item.id === "bintang" ? "⭐" : item.id === "kompas" ? "🧭" : "🐚"}</span>)}</div>
-                </div>
-                {gameState.challenge ? (
-                  <form className="misi-pulau-challenge" onSubmit={(event) => {
-                    event.preventDefault();
-                    const value = Number(answer);
-                    if (Number.isInteger(value) && value >= 0 && value <= 1000) {
-                      void submitAction({ type: "answer", value });
-                      setAnswer("");
-                    }
-                  }}>
-                    <small>🔐 PECAHKAN GERBANG</small>
-                    <strong>{gameState.challenge.question}</strong>
-                    <input value={answer} onChange={(event) => setAnswer(event.target.value.replace(/[^0-9]/g, "").slice(0, 4))} inputMode="numeric" placeholder="Jawabanmu" aria-label="Jawaban matematika" disabled={!canPlay}/>
-                    <button type="submit" disabled={!canPlay || answer === ""}>JAWAB</button>
-                    {!myTurn && !offlineTurnAssist ? <span>Menunggu giliran {currentTurnName}.</span> : offlineTurnAssist ? <span>Host membantu giliran pemain yang offline.</span> : null}
-                  </form>
-                ) : (
-                  <div className="misi-pulau-controls">
-                    <small>KONTROL LANGKAH</small>
-                    <div className="misi-direction-grid">
-                      <button type="button" disabled={disabledControls} onClick={() => void submitAction({ type: "move", direction: "up" })}>↑</button>
-                      <button type="button" disabled={disabledControls} onClick={() => void submitAction({ type: "move", direction: "left" })}>←</button>
-                      <button type="button" disabled={disabledControls} onClick={() => void submitAction({ type: "move", direction: "down" })}>↓</button>
-                      <button type="button" disabled={disabledControls} onClick={() => void submitAction({ type: "move", direction: "right" })}>→</button>
-                    </div>
-                    {!myTurn && !offlineTurnAssist ? <span>Giliran {currentTurnName}. Semua pemain bekerja sama!</span> : offlineTurnAssist ? <span>Host dapat membantu karena pemain sedang offline.</span> : null}
-                  </div>
-                )}
-                <div className="misi-pulau-legend"><span>🌳 Rintangan</span><span>🔒 Gerbang</span><span>🚪 Pintu keluar</span></div>
-              </aside>
-            </div>
-            {isWon ? (
-              <section className="misi-pulau-victory">
-                <span>🎉🏆🎉</span>
-                <h2>Tim Hebat! Misi Berhasil!</h2>
-                <p>Semua artefak terkumpul dan pulau berhasil dijelajahi.</p>
-                {saving ? <small>Menyimpan hasil tim…</small> : resultSaved ? <strong>+{resultPoints} Poin Universe tercatat untuk akunmu.</strong> : null}
-                {resultError ? <p role="alert">{resultError} <button type="button" onClick={retrySave}>COBA SIMPAN LAGI</button></p> : null}
-                {isHost ? <><Link href="/lounge">SELESAI & KEMBALI KE LOUNGE</Link>{error ? <button type="button" onClick={() => void finishRoom()}>COBA SELESAIKAN ROOM</button> : null}</> : <Link href="/lounge">KEMBALI KE LOUNGE</Link>}
-              </section>
-            ) : (
-              <div className="misi-pulau-footer">
-                {hostOnline ? "Petualangan tim sedang berlangsung." : "Koneksi host dapat pulih otomatis; langkah tertunda akan dikirim ulang."}
-                <span>SETIAP LANGKAH BERGILIR · HASIL TIM DISIMPAN SAAT SELESAI</span>
-              </div>
-            )}
-          </>
-        ) : null}
-      </section>
+    <main className="misi-pulau-page misi-pulau-fullscreen">
+      <header className="misi-pulau-topbar misi-pulau-floating-topbar"><Link href="/lounge">← LOUNGE</Link><strong>🏝️ MISI PULAU</strong><span>{loading?"MEMUAT":roomStatus==="finished"?"SELESAI":"PETUALANGAN TIM"}</span></header>
+      {loading?<div className="misi-pulau-loading">Menyiapkan dunia pulau…</div>:null}{error?<div className="misi-pulau-toast" role="status">{error}</div>:null}
+      {gameState&&layout?<section className="misi-pulau-fullscreen-stage">
+        <MisiPulauWorld state={gameState} playerName={playerNames.get(playerId)??"Penjelajah"} onMove={direction=>void submitAction({type:"move",direction})} disabled={disabledControls}/>
+        <div className="misi-pulau-hud-top"><div className="misi-pulau-hud-pill">👥 {players.length} PEMAIN · {myTurn?"GILIRANMU":currentTurnName.toUpperCase()}</div><div className="misi-pulau-hud-actions"><button type="button" aria-label="Buka peta mini" onClick={()=>setHudPanel(hudPanel==="map"?null:"map")}>🗺️</button><button type="button" aria-label="Lihat tim" onClick={()=>setHudPanel(hudPanel==="team"?null:"team")}>👥</button><button type="button" aria-label="Petunjuk permainan" onClick={()=>setHudPanel(hudPanel==="help"?null:"help")}>❔</button></div></div>
+        {hudPanel?<div className="misi-pulau-popup" role="dialog"><button className="misi-pulau-popup-close" type="button" onClick={()=>setHudPanel(null)} aria-label="Tutup">×</button>
+          {hudPanel==="map"?<><strong>🗺️ PETA PULAU</strong><small>Posisi tim dan tujuan petualangan</small><div className="misi-pulau-minimap">{Array.from({length:36},(_,i)=>{const x=i%6,y=Math.floor(i/6),wall=gameState.walls.some(([a,b])=>a===x&&b===y),gem=gameState.artifacts.some(a=>!a.collected&&a.x===x&&a.y===y),gate=[{x:0,y:2},{x:2,y:0},{x:5,y:3}].some(p=>p.x===x&&p.y===y),here=gameState.position.x===x&&gameState.position.y===y,exit=x===2&&y===2;return <span key={i} className={wall?"is-wall":here?"is-here":gem?"has-artifact":gate?"has-gate":exit?"is-exit":""}>{here?"🧑‍🚀":wall?"🌳":gem?"💎":gate?"🔒":exit?"🚪":""}</span>})}</div><small>🧑‍🚀 Tim · 💎 Artefak · 🔒 Gerbang · 🚪 Keluar</small></>:hudPanel==="team"?<><strong>👥 TEMAN SATU TIM</strong><div className="misi-pulau-team-list">{players.map((p,i)=><div key={p.playerId}><b>{["🧭","⭐","🐚","🌈"][i%4]} {p.displayName}</b><small>{p.playerId===hostPlayerId?"HOST":p.playerId===currentTurnId?"GILIRAN":"PENJELAJAH"}</small></div>)}</div></>:<><strong>🎮 CARA BERMAIN</strong><p>Gunakan WASD, tombol panah, atau kontrol layar. Kumpulkan tiga artefak, jawab soal di gerbang, lalu temukan pintu keluar.</p></>}
+        </div>:null}
+        <div className="misi-pulau-hud-progress"><span>💎 ARTEFAK</span><b>{gameState.artifacts.filter(a=>a.collected).length}/3</b><div>{gameState.artifacts.map(a=><i key={a.id} className={a.collected?"is-collected":""}>{a.id==="bintang"?"⭐":a.id==="kompas"?"🧭":"🐚"}</i>)}</div></div>
+        {gameState.challenge?<form className="misi-pulau-hud-challenge" onSubmit={e=>{e.preventDefault();const value=Number(answer);if(Number.isInteger(value)&&value>=0&&value<=1000){void submitAction({type:"answer",value});setAnswer("")}}}><small>🔐 GERBANG MATEMATIKA</small><strong>{gameState.challenge.question}</strong><div><input value={answer} onChange={e=>setAnswer(e.target.value.replace(/[^0-9]/g,"").slice(0,4))} inputMode="numeric" placeholder="Jawaban" aria-label="Jawaban matematika" disabled={!canPlay}/><button type="submit" disabled={!canPlay||!answer}>JAWAB</button></div>{!myTurn&&!offlineTurnAssist?<small>Menunggu giliran {currentTurnName}.</small>:null}</form>:<div className="misi-pulau-hud-controls"><button type="button" disabled={disabledControls} onClick={()=>void submitAction({type:"move",direction:"up"})}>↑</button><div><button type="button" disabled={disabledControls} onClick={()=>void submitAction({type:"move",direction:"left"})}>←</button><button type="button" disabled={disabledControls} onClick={()=>void submitAction({type:"move",direction:"down"})}>↓</button><button type="button" disabled={disabledControls} onClick={()=>void submitAction({type:"move",direction:"right"})}>→</button></div></div>}
+        {isWon?<section className="misi-pulau-victory misi-pulau-victory-overlay"><span>🎉🏆🎉</span><h2>Tim Hebat! Misi Berhasil!</h2><p>Semua artefak terkumpul dan pulau berhasil dijelajahi.</p>{saving?<small>Menyimpan hasil tim…</small>:resultSaved?<strong>+{resultPoints} Poin Universe tercatat.</strong>:null}{resultError?<p role="alert">{resultError} <button type="button" onClick={retrySave}>COBA SIMPAN LAGI</button></p>:null}{isHost?<Link href="/lounge">SELESAI & KEMBALI KE LOUNGE</Link>:<Link href="/lounge">KEMBALI KE LOUNGE</Link>}</section>:null}
+        <div className="misi-pulau-hud-bottom"><span>{pendingAction?"⏳ MENYINKRONKAN LANGKAH":hostOnline?"🟢 TIM TERHUBUNG":"🟡 MENYAMBUNGKAN TIM"}</span><span>GILIRAN BERGANTIAN · KERJA SAMA TIM</span></div>
+      </section>:null}
     </main>
   );
 }
