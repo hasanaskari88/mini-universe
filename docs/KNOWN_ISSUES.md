@@ -1,3 +1,9 @@
+## Perbaikan source terbaru — Lounge Hall of Fame — 24 Desember 2026
+- [x] PR #15 merged ke `main` (`d37aa6c6a9e63014c1f43885c3cad3fef2edd650`): literal `\\n` di antara tombol tab dihapus; struktur JSX sudah normal.
+- [x] PR CI run `51581409723` SUCCESS: Content Pack tests, game/protocol/regression tests, validator, TypeScript, dan Production build.
+- [ ] Verifikasi visual Lounge/Hall of Fame pada browser desktop dan HP masih menunggu uji nyata.
+- Tidak ada perubahan backend/Supabase; Misi Pulau dibekukan sementara sesuai prioritas kerja.
+
 # Known Issues — pembaruan 24 Desember 2026
 
 ## Status rilis kamera Misi Pulau terbaru
