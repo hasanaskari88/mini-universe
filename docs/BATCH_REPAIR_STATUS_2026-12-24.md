@@ -89,7 +89,7 @@ E2E tetap dicatat sebagai verifikasi lapangan tertunda. Ia akan ditanyakan kemba
 - Daftar room membaca semua status (waiting, starting, racing, finished, cancelled), 50 data per halaman, filter status, pencarian kode/host/pemain pada halaman aktif, ringkasan anggota dan attempt.
 - Force close hanya tersedia untuk room waiting/starting/racing. Edge Function memverifikasi sesi dan role admin; RPC `force_close_racing_room` memverifikasi admin lagi di database, mengunci room, menandai attempt aktif sebagai failed, mengubah status room menjadi cancelled, menghapus membership aktif, dan menyimpan event admin beserta alasan.
 - Riwayat attempt dan ledger poin tidak dihapus. Room cancelled tetap tersimpan untuk pemeriksaan. Room finished tidak dapat dipaksa tutup.
-- Migration baru: `20261224100000_add_admin_room_management.sql`. Migration belum diterapkan ke Supabase Production; Edge Function belum dideploy. Validasi otomatis source telah dikonfirmasi: Database Migration CI run 51470364244 SUCCESS (clean migration test), Supabase Functions CI run 51470392866 SUCCESS (Deno check). Mini Universe CI untuk beberapa commit UI perantara sempat cancelled karena ada push berikutnya; validasi penuh source terkini lulus pada run 51471999159. Migration tetap belum diterapkan ke Production dan Edge Function belum dideploy.
+- Migration baru: `20261224011035_add_admin_room_management.sql`. Migration belum diterapkan ke Supabase Production; Edge Function belum dideploy. Validasi otomatis source telah dikonfirmasi: Database Migration CI run 51470364244 SUCCESS (clean migration test), Supabase Functions CI run 51470392866 SUCCESS (Deno check). Mini Universe CI untuk beberapa commit UI perantara sempat cancelled karena ada push berikutnya; validasi penuh source terkini lulus pada run 51471999159. Migration tetap belum diterapkan ke Production dan Edge Function belum dideploy.
 - E2E wajib: admin vs akun player, force close waiting/starting/racing, race attempt aktif ditutup, membership hilang dari current room, Realtime room refresh, riwayat attempt dan poin tetap ada, serta penutupan berulang bersifat idempotent.
 - Sisa pekerjaan berikutnya: kontrol riwayat aktivitas (filter/sort/pagination dan pilihan data), dengan pemisahan data operasional dari hasil attempt/ledger. Penghapusan riwayat skor/poin tetap tidak boleh menjadi aksi massal tanpa kebijakan retensi dan dampak yang jelas.
 
@@ -126,7 +126,7 @@ E2E tetap dicatat sebagai verifikasi lapangan tertunda. Ia akan ditanyakan kemba
 - Source Lounge tidak lagi memasang token sesi satu kali secara manual ke Realtime. Supabase Auth client mengelola pembaruan token; setiap status `SUBSCRIBED` (termasuk setelah reconnect) memicu satu pengambilan snapshot room dari server agar event yang terlewat tidak membuat tampilan tertinggal. Tidak ada polling periodik atau retry loop buatan.
 - Status Realtime kini ditampilkan sebagai TERHUBUNG/MENYAMBUNG. Ketika Realtime bermasalah, pesan UI menjelaskan bahwa aksi SIAP dan KELUAR tetap dapat dicoba karena aksi tersebut memakai request server terpisah.
 - Semua pemain tidak lagi diwajibkan menekan SIAP sebelum host memulai. SIAP menjadi penanda opsional; start tetap mensyaratkan host, minimal dua pemain, kapasitas room, dan tidak ada attempt aktif yang bertentangan. Grid dan soal tetap dibuat server-side.
-- Migration baru: `20261224120000_make_room_ready_optional.sql`. Database Migration CI run `51473441190` **SUCCESS** (semua migration diterapkan pada Supabase lokal disposable dari database kosong). Migration belum diterapkan ke Production.
+- Migration baru: `20261224011037_make_room_ready_optional.sql`. Database Migration CI run `51473441190` **SUCCESS** (semua migration diterapkan pada Supabase lokal disposable dari database kosong). Migration belum diterapkan ke Production.
 - Permintaan lobby dibatasi waktu 12 detik dan sign-out 10 detik agar tombol tidak terkunci selamanya saat request menggantung. Timeout tidak membatalkan proses server yang mungkin sudah berjalan; aksi leave/start tetap aman dicoba ulang karena RPC terkait idempotent.
 - Source commits: `b4a0756` (Realtime token/reconnect snapshot + UI readiness), `a093cc2` (migration), `0a13862` (hapus pesan gate lama), `e0ac730` (timeout request).
 - Supabase Functions CI run `51473501497` **SUCCESS**. Mini Universe CI run `51473683161`: TypeScript check **SUCCESS**, production build masih berjalan pada saat catatan ini ditulis. Code Archive run `51473683224` **SUCCESS**, artifact `17722171230` untuk source commit `e0ac73026882a3444c24e806eb4cb83902e71d10` (berlaku sampai 24 Maret 2027).
@@ -153,7 +153,7 @@ Audit akar masalah lengkap: [LOUNGE_ONLINE_INDICATOR_AND_LAYOUT_AUDIT_2026-12-24
 - Production Vercel aktif masih commit f11ee66b7e27202c3f64bb970a6e7502f0c7be33 (23 Desember 2026 12:52 UTC), sehingga perubahan UI/CSS di main belum tampil pada situs aktif.
 - Source sebelumnya menampilkan jumlah membership room sebagai online count dan dot hijau statis. RLS Production hanya memiliki SELECT untuk anggota room, belum ada INSERT Presence.
 - Batch A: Presence pada private topic yang sama; track setelah SUBSCRIBED, sync online keys, hitung irisan dengan roster server, tanpa polling/heartbeat.
-- Batch B: migration 20261224130000_add_room_presence_tracking_policy.sql menambahkan INSERT policy khusus extension presence untuk anggota room. Belum diterapkan ke Production.
+- Batch B: migration 20261224011039_add_room_presence_tracking_policy.sql menambahkan INSERT policy khusus extension presence untuk anggota room. Belum diterapkan ke Production.
 - Batch C: header kembali ke normal flex flow, badge dipindah ke action group, scene tidak lagi tertutup header multi-baris, browser room padding diperbaiki.
 - Source: room.tsx 9b2c657; CSS 0506cb1; migration 670bf9b; audit docs 816a208.
 - Code Archive run 51475186502 SUCCESS, artifact 17722782630 (source 670bf9b). Database Migration CI 51475186457 dan Mini Universe CI 51475186482 masih berjalan saat catatan ini dibuat.
@@ -186,5 +186,15 @@ Audit akar masalah lengkap: [LOUNGE_ONLINE_INDICATOR_AND_LAYOUT_AUDIT_2026-12-24
 ## Koreksi rekonsiliasi migration question-cache — 24 Desember 2026
 - Pemeriksaan membandingkan `statements` yang tersimpan pada `supabase_migrations.schema_migrations` Production dengan isi file source. Kedua migration cocok byte-for-byte (`exactMatch=true`), termasuk seluruh SQL dan privilege.
 - Karena itu, ketidaksamaan sebelumnya hanya pada timestamp/nama file, bukan isi migration. Dua file source telah diganti nama tanpa mengubah SQL agar cocok dengan ledger Production: `20261223124703_universe_question_sync_cache.sql` dan `20261223125137_universe_game_question_assignments.sql`.
-- Kedua migration tersebut bukan gap dan tidak perlu dijalankan ulang. Setelah penyelarasan nama, gap migration aktual yang tersisa adalah `20261223140000_unify_room_gameplay_without_qualification.sql`, `20261224100000_add_admin_room_management.sql`, `20261224120000_make_room_ready_optional.sql`, dan `20261224130000_add_room_presence_tracking_policy.sql`.
+- Kedua migration tersebut bukan gap dan tidak perlu dijalankan ulang. Setelah penyelarasan nama, gap migration aktual yang tersisa adalah `20261224011034_unify_room_gameplay_without_qualification.sql`, `20261224011035_add_admin_room_management.sql`, `20261224011037_make_room_ready_optional.sql`, dan `20261224011039_add_room_presence_tracking_policy.sql`.
 - Production tidak diubah. Database Migration CI `51476736155`, Mini Universe CI `51476736211`, dan Code Archive `51476736057` dipicu untuk commit penyelarasan; hasil masih menunggu.
+
+
+## Rilis Production selesai — 24 Desember 2026
+- Empat migration diterapkan berurutan ke Supabase Production dengan versi ledger aktual 20261224011034, 20261224011035, 20261224011037, 20261224011039.
+- File migration source diganti nama agar timestamp sama dengan ledger; SQL tidak diubah. Question cache/assignment tetap pada versi ledger asli 20261223124703 dan 20261223125137.
+- Verifikasi DB: Presence INSERT policy ditemukan; force_close_racing_room tersedia; start_racing_room tidak memiliki gate ready/qualification dan tetap menjaga minimal dua pemain.
+- Edge Functions Production ACTIVE dan source sama persis: racing-lobby v7, racing-game v13, leaderboard v9, admin-player-management v10.
+- Vercel Production deployment dpl_Dp59CgQcpe9hyG53GxjuRtKvGib2 READY pada commit 04717fefa5d1d2b4662cb342c0f8e5968f3802f5; enam route diperiksa HTTP 200.
+- CI migration run 51476736155 SUCCESS; Mini Universe CI run 51476736211 SUCCESS; Code Archive run 51476832674 SUCCESS (artifact 17723726246).
+- E2E dua akun dan visual desktop/mobile belum dilakukan; rilis tidak ditahan untuk itu. Lihat [audit rilis](PRODUCTION_RELEASE_GAP_AUDIT_2026-12-24.md).
