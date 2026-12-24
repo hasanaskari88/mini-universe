@@ -7,9 +7,12 @@ import ThreeWorldScene from "../components/three-world-scene";
 import AvatarThumbnail from "../components/avatar-thumbnail";
 import LoungeLeaderboard from "./leaderboard";
 import { universeGames } from "../games/catalog";
-import { ROOM_GAME_OPTIONS, getRoomGame } from "../games/room-catalog.mjs";
+import roomGameCatalog from "../games/room-catalog.json";
 
 const loungeGames = universeGames.filter((game) => game.enabled);
+type RoomGameOption = { slug: string; title: string; subtitle: string; emoji: string; enabled: boolean };
+const ROOM_GAME_OPTIONS = roomGameCatalog as RoomGameOption[];
+function getRoomGame(slug: string) { return ROOM_GAME_OPTIONS.find((game) => game.slug === slug) ?? null; }
 
 type RoomPlayer = { username: string; display_name: string; avatar_key: string; avatar_config?: import("../components/three-world-scene").AvatarConfig };
 type LobbyPlayer = { playerId: string; displayName: string; avatarKey: string; avatarConfig?: import("../components/three-world-scene").AvatarConfig; isReady: boolean; isHost: boolean };
