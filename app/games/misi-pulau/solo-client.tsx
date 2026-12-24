@@ -5,6 +5,7 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 import { applyMissionEvent, createMissionState, getMissionLayout, type MissionEvent, type MissionState } from "../../../lib/games/misi-pulau-core.mjs";
 import { createMissionCheckpoint, restoreMissionCheckpoint, shouldSaveMissionCheckpoint } from "../../../lib/games/misi-pulau-checkpoint.mjs";
+import { createSerialSaveQueue } from "../../../lib/games/serial-save-queue.mjs";
 
 const RESULT_POINTS = 50;
 
@@ -22,9 +23,7 @@ export default function MisiPulauSoloClient() {
   const [resultError, setResultError] = useState("");
   const stateRef = useRef<MissionState | null>(null);
   const matchIdRef = useRef("");
-  const saveBusyRef = useRef(false);
-  const pendingCheckpointRef = useRef<MissionState | null>(null);
-  const saveCheckpointRef = useRef<((state: MissionState) => Promise<void>) | null>(null);
+  const saveQueueRef = useRef<((state: MissionState) => Promise<void>) | null>(null);
   const resultBusyRef = useRef(false);
   const savedResultRunIdRef = useRef("");
   // The run ID scopes result retries; stale replies cannot update the active journey.
@@ -46,30 +45,28 @@ export default function MisiPulauSoloClient() {
   }, []);
 
   const saveCheckpoint = useCallback(async (state: MissionState) => {
-    if (saveBusyRef.current) {
-      pendingCheckpointRef.current = state;
-      return;
+    if (!saveQueueRef.current) {
+      saveQueueRef.current = createSerialSaveQueue(async (checkpointState: MissionState) => {
+        if (aliveRef.current) {
+          setSaving(true);
+          setCheckpointError("");
+        }
+        try {
+          const checkpoint = createMissionCheckpoint(checkpointState);
+          const { error: rpcError } = await rpc("save_misi_pulau_checkpoint", { p_checkpoint: checkpoint });
+          if (rpcError) throw rpcError;
+          if (aliveRef.current) setCheckpointVersion((value) => value + 1);
+        } catch {
+          if (aliveRef.current) setCheckpointError("Checkpoint belum tersimpan. Progres permainan tetap berjalan di halaman ini; tekan SIMPAN LAGI.");
+        } finally {
+          if (aliveRef.current) setSaving(false);
+        }
+      });
     }
-    saveBusyRef.current = true;
-    setSaving(true);
-    setCheckpointError("");
-    try {
-      const checkpoint = createMissionCheckpoint(state);
-      const { error: rpcError } = await rpc("save_misi_pulau_checkpoint", { p_checkpoint: checkpoint });
-      if (rpcError) throw rpcError;
-      if (aliveRef.current) setCheckpointVersion((value) => value + 1);
-    } catch {
-      if (aliveRef.current) setCheckpointError("Checkpoint belum tersimpan. Progres permainan tetap berjalan di halaman ini; tekan SIMPAN LAGI.");
-    } finally {
-      saveBusyRef.current = false;
-      if (aliveRef.current) setSaving(false);
-      const pending = pendingCheckpointRef.current;
-      pendingCheckpointRef.current = null;
-      if (pending && aliveRef.current) void saveCheckpointRef.current?.(pending);
-    }
+    // Await this exact save, including earlier queued checkpoints. A caller never
+    // reports completion while its checkpoint is still waiting behind another RPC.
+    await saveQueueRef.current(state);
   }, [supabase]);
-
-  saveCheckpointRef.current = saveCheckpoint;
 
   const saveResult = useCallback(async () => {
     const current = stateRef.current;

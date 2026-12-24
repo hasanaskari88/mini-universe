@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createMissionState } from "../lib/games/misi-pulau-core.mjs";
 import { createMissionCheckpoint, restoreMissionCheckpoint, shouldSaveMissionCheckpoint } from "../lib/games/misi-pulau-checkpoint.mjs";
+import { createSerialSaveQueue } from "../lib/games/serial-save-queue.mjs";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
@@ -130,4 +131,41 @@ test("solo result persistence is scoped to its run and stale responses cannot up
   assert.match(soloClient, /savedResultRunIdRef\.current = current\.matchId/);
   assert.match(soloClient, /stateRef\.current\?\.matchId === current\.matchId/);
   assert.doesNotMatch(soloClient, /savedResultRef/);
+});
+
+
+test("serial checkpoint queue waits for in-flight writes and preserves latest save order", async () => {
+  const writes = [];
+  let releaseFirst;
+  const firstWrite = new Promise((resolve) => { releaseFirst = resolve; });
+  const save = createSerialSaveQueue(async (checkpoint) => {
+    writes.push("start:" + checkpoint);
+    if (checkpoint === "first") await firstWrite;
+    writes.push("done:" + checkpoint);
+  });
+
+  const first = save("first");
+  const second = save("latest");
+  await Promise.resolve();
+  assert.deepEqual(writes, ["start:first"]);
+  let secondFinished = false;
+  void second.then(() => { secondFinished = true; });
+  await Promise.resolve();
+  assert.equal(secondFinished, false);
+
+  releaseFirst();
+  await Promise.all([first, second]);
+  assert.deepEqual(writes, ["start:first", "done:first", "start:latest", "done:latest"]);
+  assert.equal(secondFinished, true);
+});
+
+test("serial checkpoint queue continues after a failed write", async () => {
+  const writes = [];
+  const save = createSerialSaveQueue(async (checkpoint) => {
+    writes.push(checkpoint);
+    if (checkpoint === "bad") throw new Error("temporary failure");
+  });
+  await assert.rejects(save("bad"), /temporary failure/);
+  await save("retry");
+  assert.deepEqual(writes, ["bad", "retry"]);
 });
