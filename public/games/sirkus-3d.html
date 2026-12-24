@@ -6,6 +6,7 @@
   <title>Charlie Sirkus 3D - Perkalian Dasar Kelas 6</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="/games/universe-result-bridge.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
   <style>
     * {
@@ -1419,15 +1420,13 @@
     function reportUniverseResult() {
       if (resultReported) return;
       resultReported = true;
-      window.parent.postMessage({
-        type: 'grisan-universe:game-complete',
-        slug: 'charlie-sirkus-3d',
-        runId: crypto.randomUUID(),
+      window.GrisanUniverseResult?.submit({
+        slug: "charlie-sirkus-3d",
         points: ringsCleared * 10,
         score: Math.floor(score),
         correctCount: ringsCleared,
         totalQuestions: 5
-      }, window.location.origin);
+      });
     }
 
     function triggerGameOver() {
