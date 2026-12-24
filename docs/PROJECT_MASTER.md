@@ -1471,3 +1471,11 @@ Lounge browser memakai warna ceria, header identitas ringkas, dropdown Jelajahi 
 - Checkpoint solo dihemat dari setiap 3 menjadi setiap 5 jawaban benar; checkpoint akhir tidak lagi ditulis terpisah karena RPC hasil akhir sudah mencatat penyelesaian.
 - Tidak ada migration, tabel, Edge Function, atau service baru. Target: menurunkan Realtime messages/egress secara material dan menjaga jalur hasil akhir idempoten.
 - Verifikasi otomatis dan Code Archive dijalankan pada commit batch; uji browser visual dan E2E dua akun tetap dicatat terpisah.
+
+
+## Batch kamera nyaman Misi Pulau — 24 Desember 2026
+- Mengacu pada prinsip third-person camera Cinemachine: dead zone, soft follow/damping, dan batas gerak kamera. Referensi: Unity Cinemachine Position Composer (https://docs.unity.cn/Packages/com.unity.cinemachine%406.6/manual/CinemachinePositionComposer.html) dan Unreal Engine camera lag (https://www.unrealengine.com/tech-blog/six-ingredients-for-a-dynamic-third-person-camera).
+- Kamera tidak lagi menempel langsung pada koordinat avatar. Anchor kamera memiliki dead zone 2,2 unit; setelah avatar keluar dari area tersebut kamera mengejar bertahap dengan damping dan batas kecepatan 5,5 unit/detik.
+- Rotasi kamera mengejar arah avatar secara bertahap, dengan batas 1,6 radian/detik dan interpolasi posisi kamera lebih lembut. Gerakan avatar, kecepatan, kontrol keyboard/sentuh, checkpoint, dan alur 20 soal tidak diubah.
+- Implementasi memakai helper murni tanpa dependency/layanan baru. Tes mencakup dead zone, batas kecepatan, lintasan sudut terpendek, delta waktu ekstrem, dan integrasi kamera 3D.
+- Pengujian visual WebGL desktop/HP dan E2E dua perangkat tetap perlu verifikasi nyata setelah rilis.
