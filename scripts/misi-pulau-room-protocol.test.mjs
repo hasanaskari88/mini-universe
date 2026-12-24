@@ -28,7 +28,7 @@ test("action message preserves the core event and binds it to one room", () => {
 test("action message rejects malformed, oversized, wrong-turn and stale payloads", () => {
   const current = state();
   const base = createMissionActionMessage(roomId, action(current));
-  assert.equal(validateMissionActionMessage(null, { roomId, state: current }), "invalid_message");
+  assert.equal(validateMissionActionMessage(null, { roomId, state: current }), "invalid_message");\n  assert.equal(validateMissionActionMessage(base, { roomId: "not-a-uuid", state: current }), "wrong_room");
   assert.equal(validateMissionActionMessage({ ...base, extra: "x".repeat(1200) }, { roomId, state: current }), "message_too_large");
   assert.equal(validateMissionActionMessage({ ...base, actorId: players[1] }, { roomId, state: current }), "not_your_turn");
   assert.equal(validateMissionActionMessage({ ...base, seq: 4 }, { roomId, state: current }), "stale_or_out_of_order");
@@ -59,7 +59,7 @@ test("snapshot rejects roster drift and malformed state structures", () => {
   const context = { roomId, hostPlayerId: hostId, matchId: current.matchId, playerIds: players };
   assert.equal(validateMissionSnapshotMessage(message, { ...context, playerIds: [...players].reverse() }), "invalid_roster_or_turn");
   assert.equal(validateMissionSnapshotMessage({ ...message, state: { ...current, position: { x: 99, y: 0 } } }, context), "invalid_map");\n  assert.equal(validateMissionSnapshotMessage({ ...message, state: { ...current, walls: [null] } }, context), "invalid_map");
-  assert.equal(validateMissionSnapshotMessage({ ...message, state: { ...current, artifacts: [] } }, context), "invalid_artifacts");
+  assert.equal(validateMissionSnapshotMessage({ ...message, state: { ...current, artifacts: [] } }, context), "invalid_artifacts");\n  assert.equal(validateMissionSnapshotMessage({ ...message, state: { ...current, artifacts: current.artifacts.map((item) => ({ ...item, x: 99 })) } }, context), "invalid_artifacts");
   assert.equal(validateMissionSnapshotMessage({ ...message, state: { ...current, status: "racing" } }, context), "invalid_status");
 });
 
