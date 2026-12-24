@@ -42,7 +42,7 @@ with check (
     join public.racing_room_players rp on rp.room_id = r.id
     where r.id::text = split_part((select realtime.topic()), ':', 2)
       and r.game_slug = 'misi-pulau'
-      and r.status = 'starting'
+      and r.status in ('starting', 'finished')
       and rp.player_id = (select auth.uid())
   )
 );
@@ -64,7 +64,7 @@ with check (
     join public.racing_room_players rp on rp.room_id = r.id
     where r.id::text = split_part((select realtime.topic()), ':', 2)
       and r.game_slug = 'misi-pulau'
-      and r.status = 'starting'
+      and r.status in ('starting', 'finished')
       and r.host_player_id = (select auth.uid())
       and rp.player_id = (select auth.uid())
   )
