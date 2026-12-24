@@ -3,243 +3,85 @@
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { buildAvatarModel, DEFAULT_AVATAR_CONFIG } from "../../components/avatar-model";
-import type { MissionState } from "../../../lib/games/misi-pulau-core.mjs";
+import type { AvatarConfig } from "../../components/avatar-model";
+import type { MissionRun } from "../../../lib/games/misi-pulau-free-roam.mjs";
 
-type Direction = "up" | "down" | "left" | "right";
-type Props = { state: MissionState; playerName: string; onMove: (direction: Direction) => void; disabled?: boolean };
-
-const CELL = 2.35;
-const worldPoint = (x: number, y: number) => ({ x: (x - 2.5) * CELL, z: (y - 2.5) * CELL });
-
-export default function MisiPulauWorld({ state, playerName, onMove, disabled = false }: Props) {
-  const host = useRef<HTMLDivElement>(null);
-  const stateRef = useRef(state);
-  const moveRef = useRef(onMove);
-  const disabledRef = useRef(disabled);
-  const [supported, setSupported] = useState(true);
-  stateRef.current = state;
-  moveRef.current = onMove;
-  disabledRef.current = disabled;
-
-  useEffect(() => {
-    const mount = host.current;
-    if (!mount) return;
-    let renderer: THREE.WebGLRenderer;
-    try {
-      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: "low-power" });
-    } catch {
-      setSupported(false);
-      return;
-    }
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
-    renderer.setSize(mount.clientWidth, mount.clientHeight);
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
-    renderer.shadowMap.enabled = false;
-    mount.appendChild(renderer.domElement);
-
-    const scene = new THREE.Scene();
-    scene.background = new THREE.Color("#9bdfff");
-    scene.fog = new THREE.Fog("#bdeaff", 28, 58);
-    const camera = new THREE.PerspectiveCamera(43, mount.clientWidth / mount.clientHeight, 0.1, 100);
-    camera.position.set(9.5, 13.5, 15.5);
-    camera.lookAt(0, 1, 0);
-    scene.add(new THREE.HemisphereLight("#eafaff", "#497d62", 2.25));
-    const sun = new THREE.DirectionalLight("#fff0cf", 2.3);
-    sun.position.set(-9, 17, 10);
-    scene.add(sun);
-
-    const material = (color: string, roughness = 0.86) => new THREE.MeshStandardMaterial({ color, roughness });
-    const sand = material("#f5d59a");
-    const grass = material("#70d58b");
-    const grassLight = material("#a1e7a2");
-    const wood = material("#956346");
-    const leaf = material("#39b879");
-    const leafLight = material("#76df91");
-    const stone = material("#8da4b1");
-
-    const ocean = new THREE.Mesh(new THREE.CircleGeometry(34, 64), material("#59c7dc"));
-    ocean.rotation.x = -Math.PI / 2;
-    ocean.position.y = -1.45;
-    scene.add(ocean);
-    const islandBase = new THREE.Mesh(new THREE.CylinderGeometry(10.9, 11.6, 1.7, 64), sand);
-    islandBase.position.y = -0.05;
-    scene.add(islandBase);
-    const islandTop = new THREE.Mesh(new THREE.CylinderGeometry(10.55, 10.55, 0.55, 64), grass);
-    islandTop.position.y = 0.92;
-    scene.add(islandTop);
-    const innerRing = new THREE.Mesh(new THREE.CylinderGeometry(9.9, 9.9, 0.08, 64), grassLight);
-    innerRing.position.y = 1.235;
-    scene.add(innerRing);
-
-    const decor = new THREE.Group();
-    scene.add(decor);
-    const tree = (x: number, z: number, scale = 1) => {
-      const trunk = new THREE.Mesh(new THREE.CylinderGeometry(.16 * scale, .24 * scale, 1.15 * scale, 7), wood);
-      trunk.position.set(x, 1.8 * scale, z);
-      decor.add(trunk);
-      const crown = new THREE.Mesh(new THREE.ConeGeometry(.95 * scale, 2.1 * scale, 7), leaf);
-      crown.position.set(x, 2.95 * scale, z);
-      decor.add(crown);
-      const puff = new THREE.Mesh(new THREE.SphereGeometry(.65 * scale, 9, 8), leafLight);
-      puff.position.set(x + .18 * scale, 3.35 * scale, z - .12 * scale);
-      decor.add(puff);
-    };
-    tree(-8.3, -5.7, 1.05); tree(8.2, -5.8, .95); tree(-8.2, 5.8, .9); tree(8.1, 5.9, 1.0);
-    for (const [x, z] of [[-9, 0], [9, 0], [0, -9], [0, 9]] as const) {
-      const rock = new THREE.Mesh(new THREE.DodecahedronGeometry(.55, 0), stone);
-      rock.position.set(x, 1.5, z);
-      rock.scale.set(1.2, .8, 1);
-      decor.add(rock);
-    }
-
-    const mapGroup = new THREE.Group();
-    scene.add(mapGroup);
-    const avatar = buildAvatarModel({ ...DEFAULT_AVATAR_CONFIG, shirtColor: "#ff875f", hairColor: "#49352e", accessory: "cap", accessoryColor: "#ffd45c" }, 0);
-    avatar.scale.setScalar(1.08);
-    scene.add(avatar);
-
-    const clearMap = () => {
-      while (mapGroup.children.length) {
-        const child = mapGroup.children[0];
-        mapGroup.remove(child);
-        child.traverse((object) => {
-          if (object instanceof THREE.Mesh) {
-            object.geometry.dispose();
-            const materials = Array.isArray(object.material) ? object.material : [object.material];
-            materials.forEach((entry) => entry.dispose());
-          }
-        });
-      }
-    };
-    const buildMap = (current: MissionState) => {
-      clearMap();
-      const walls = new Set(current.walls.map(([x, y]) => x + ":" + y));
-      // Continuous terrain: the 6×6 logical grid is no longer drawn as a visible board.
-      // Navigation remains turn-based; the optional HUD minimap shows the logical map.
-      for (let y = 0; y < 6; y++) for (let x = 0; x < 6; x++) {
-        const point = worldPoint(x, y);
-        if (walls.has(x + ":" + y)) {
-          const trunk = new THREE.Mesh(new THREE.CylinderGeometry(.17, .24, .95, 7), material("#956346"));
-          trunk.position.set(point.x, 1.83, point.z);
-          mapGroup.add(trunk);
-          const crown = new THREE.Mesh(new THREE.ConeGeometry(.83, 1.7, 7), material("#39b879"));
-          crown.position.set(point.x, 2.9, point.z);
-          mapGroup.add(crown);
-          const crownTop = new THREE.Mesh(new THREE.SphereGeometry(.52, 8, 7), material("#76df91"));
-          crownTop.position.set(point.x + .12, 3.25, point.z - .1);
-          mapGroup.add(crownTop);
-        }
-      }
-      for (const item of current.artifacts) {
-        if (item.collected) continue;
-        const point = worldPoint(item.x, item.y);
-        const colors: Record<string, string> = { bintang: "#ffd05b", kompas: "#54b9f4", mutiara: "#a78bfa" };
-        const gem = new THREE.Mesh(new THREE.OctahedronGeometry(.48, 0), material(colors[item.id] ?? "#ffd05b", .42));
-        gem.position.set(point.x, 2.15, point.z);
-        mapGroup.add(gem);
-        const halo = new THREE.Mesh(new THREE.TorusGeometry(.68, .07, 8, 24), material("#ffd05b", .42));
-        halo.position.set(point.x, 2.05, point.z);
-        halo.rotation.x = Math.PI / 2;
-        mapGroup.add(halo);
-      }
-      const gatePoints = [{ x: 0, y: 2, id: "gerbang-1" }, { x: 2, y: 0, id: "gerbang-2" }, { x: 5, y: 3, id: "gerbang-3" }];
-      for (const gate of gatePoints) {
-        const point = worldPoint(gate.x, gate.y);
-        const opened = current.openedGates.includes(gate.id);
-        const pillarMaterial = material(opened ? "#ffd05b" : "#3b5c77");
-        for (const offset of [-.62, .62]) {
-          const pillar = new THREE.Mesh(new THREE.CylinderGeometry(.12, .16, 1.8, 8), pillarMaterial);
-          pillar.position.set(point.x + offset, 2.18, point.z);
-          mapGroup.add(pillar);
-        }
-        const arch = new THREE.Mesh(new THREE.TorusGeometry(.62, .13, 10, 24, Math.PI), material(opened ? "#ffd05b" : "#a78bfa", .38));
-        arch.position.set(point.x, 2.95, point.z);
-        arch.rotation.z = Math.PI;
-        mapGroup.add(arch);
-      }
-      const exit = worldPoint(2, 2);
-      const platform = new THREE.Mesh(new THREE.CylinderGeometry(.9, 1.05, .22, 24), material("#3b5c77"));
-      platform.position.set(exit.x, 1.48, exit.z);
-      mapGroup.add(platform);
-      const portal = new THREE.Mesh(new THREE.TorusGeometry(.66, .12, 10, 28), material("#54b9f4", .38));
-      portal.position.set(exit.x, 2.65, exit.z);
-      mapGroup.add(portal);
-      const glow = new THREE.Mesh(new THREE.CircleGeometry(.55, 24), new THREE.MeshBasicMaterial({ color: "#a9edff", transparent: true, opacity: .45, side: THREE.DoubleSide }));
-      glow.position.set(exit.x, 2.65, exit.z);
-      mapGroup.add(glow);
-    };
-
-    let lastSeq = -1;
-    const targetPosition = new THREE.Vector3();
-    const cameraTarget = new THREE.Vector3();
-    const lookTarget = new THREE.Vector3();
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let raf = 0;
-    const clock = new THREE.Clock();
-    const resize = () => {
-      if (!mount.clientWidth || !mount.clientHeight) return;
-      camera.aspect = mount.clientWidth / mount.clientHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(mount.clientWidth, mount.clientHeight);
-    };
-    const observer = new ResizeObserver(resize);
-    observer.observe(mount);
-    const directionForKey: Record<string, Direction> = {
-      arrowup: "up", w: "up", arrowdown: "down", s: "down",
-      arrowleft: "left", a: "left", arrowright: "right", d: "right",
-    };
-    const onKeyDown = (event: KeyboardEvent) => {
-      const target = event.target;
-      if (target instanceof HTMLElement && target.closest("input,textarea,select,button,[contenteditable=true]")) return;
-      const direction = directionForKey[event.key.toLowerCase()];
-      if (!direction || disabledRef.current || event.repeat) return;
-      event.preventDefault();
-      moveRef.current(direction);
-    };
-    window.addEventListener("keydown", onKeyDown);
-    const animate = () => {
-      raf = requestAnimationFrame(animate);
-      const current = stateRef.current;
-      if (current.seq !== lastSeq) {
-        buildMap(current);
-        lastSeq = current.seq;
-      }
-      const position = worldPoint(current.position.x, current.position.y);
-      avatar.position.lerp(targetPosition.set(position.x, 1.42, position.z), .16);
-      cameraTarget.set(avatar.position.x + 9.5, avatar.position.y + 12.5, avatar.position.z + 13);
-      camera.position.lerp(cameraTarget, .055);
-      camera.lookAt(lookTarget.set(avatar.position.x, 1.1, avatar.position.z));
-      if (!reducedMotion) {
-        const t = clock.getElapsedTime();
-        avatar.position.y += Math.sin(t * 2.8) * .055;
-        avatar.rotation.y = Math.sin(t * .5) * .12;
-      }
-      renderer.render(scene, camera);
-    };
-    animate();
-
-    return () => {
-      cancelAnimationFrame(raf);
-      observer.disconnect();
-      window.removeEventListener("keydown", onKeyDown);
-      scene.traverse((object) => {
-        if (object instanceof THREE.Mesh) {
-          object.geometry.dispose();
-          const materials = Array.isArray(object.material) ? object.material : [object.material];
-          materials.forEach((entry) => entry.dispose());
-        }
-      });
-      renderer.dispose();
-      renderer.domElement.remove();
-    };
-  }, []);
-
-  return (
-    <div className="misi-pulau-world-wrap">
-      <div className="misi-pulau-world" ref={host} role="application" aria-label="Dunia Misi Pulau 3D. Gunakan WASD atau tombol panah untuk berjalan.">
-        {!supported ? <div className="misi-pulau-world-fallback">Perangkat ini tidak mendukung WebGL. Gunakan tombol arah di panel kontrol.</div> : null}
-        <div className="misi-pulau-world-caption"><span>🏝️ MISI PULAU</span><b>{playerName || "PENJELAJAH"} · WASD / PANAH</b></div>
-      </div>
-    </div>
-  );
+type RemoteAvatar = { playerId:string; displayName:string; x:number; z:number; rotation:number; avatarKey?:string; avatarConfig?:AvatarConfig };
+type Position = {x:number;z:number;rotation:number};
+type Props = {run:MissionRun;playerId:string;playerName:string;avatarKey?:string;avatarConfig?:AvatarConfig;remotePlayers?:RemoteAvatar[];disabled?:boolean;onPosition?:(position:Position)=>void;onCheckpoint:(id:string)=>void;onFinish:()=>void};
+const clamp=(v:number,min:number,max:number)=>Math.max(min,Math.min(max,v));
+const avatarPreset=(key?:string):Partial<AvatarConfig>=>{
+ const presets:Record<string,Partial<AvatarConfig>>={
+  "explorer-01":{shirtColor:"#ff875f",hairColor:"#49352e",accessory:"cap",accessoryColor:"#ffd45c"},
+  "comet-02":{shirtColor:"#4f9cff",hairColor:"#49352e",accessory:"comet",accessoryColor:"#b7e7ff"},
+  "leaf-03":{shirtColor:"#39bd83",hairColor:"#315b48",accessory:"leaf",accessoryColor:"#a8f06b"},
+  "star-04":{shirtColor:"#a27aff",hairColor:"#40365f",accessory:"star",accessoryColor:"#ffe16b"},
+ };
+ return presets[key??"explorer-01"]??presets["explorer-01"];
+};
+export default function MisiPulauWorld({run,playerId,playerName,avatarKey="explorer-01",avatarConfig,remotePlayers=[],disabled=false,onPosition,onCheckpoint,onFinish}:Props){
+ const host=useRef<HTMLDivElement>(null);
+ const runRef=useRef(run),remoteRef=useRef(remotePlayers),disabledRef=useRef(disabled);
+ const positionCallback=useRef(onPosition),checkpointCallback=useRef(onCheckpoint),finishCallback=useRef(onFinish);
+ const [supported,setSupported]=useState(true);
+ runRef.current=run;remoteRef.current=remotePlayers;disabledRef.current=disabled;
+ positionCallback.current=onPosition;checkpointCallback.current=onCheckpoint;finishCallback.current=onFinish;
+ useEffect(()=>{
+  const mount=host.current;if(!mount)return;
+  let renderer:THREE.WebGLRenderer;
+  try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:"low-power"});}catch{setSupported(false);return;}
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));renderer.setSize(mount.clientWidth,mount.clientHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.shadowMap.enabled=false;mount.appendChild(renderer.domElement);
+  const scene=new THREE.Scene();scene.background=new THREE.Color("#9bdfff");scene.fog=new THREE.Fog("#bdeaff",42,88);
+  const camera=new THREE.PerspectiveCamera(48,mount.clientWidth/mount.clientHeight,.1,180);camera.position.set(0,8,10);
+  scene.add(new THREE.HemisphereLight("#eafaff","#497d62",2.25));const sun=new THREE.DirectionalLight("#fff0cf",2.3);sun.position.set(-18,28,12);scene.add(sun);
+  const mat=(color:string,roughness=.86)=>new THREE.MeshStandardMaterial({color,roughness});
+  const ocean=new THREE.Mesh(new THREE.CircleGeometry(70,80),mat("#4fc5df"));ocean.rotation.x=-Math.PI/2;ocean.position.y=-1.8;scene.add(ocean);
+  const base=new THREE.Mesh(new THREE.CylinderGeometry(31,33,2.2,80),mat("#f2d49a"));base.position.y=-.05;scene.add(base);
+  const grass=new THREE.Mesh(new THREE.CylinderGeometry(30.5,30.5,.62,80),mat("#6fd58a"));grass.position.y=1.08;scene.add(grass);
+  const meadow=new THREE.Mesh(new THREE.CircleGeometry(28.5,80),mat("#91e39a"));meadow.rotation.x=-Math.PI/2;meadow.position.y=1.405;scene.add(meadow);
+  const pathMat=mat("#f3d79b");const paths=[[[0,0],[0,27]],[[0,0],[20,0]],[[0,0],[-20,0]],[[0,0],[0,20]],[[0,-12],[15,-12]],[[-14,10],[10,10]]];
+  for(const [[x1,z1],[x2,z2]] of paths){const dx=x2-x1,dz=z2-z1,len=Math.hypot(dx,dz);const path=new THREE.Mesh(new THREE.BoxGeometry(2.1,.055,len),pathMat);path.position.set((x1+x2)/2,1.46,(z1+z2)/2);path.rotation.y=-Math.atan2(dx,dz);scene.add(path);}
+  const decor=new THREE.Group();scene.add(decor);
+  const tree=(x:number,z:number,s=1)=>{const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.18*s,.26*s,1.25*s,7),mat("#956346"));trunk.position.set(x,1.95*s,z);decor.add(trunk);const crown=new THREE.Mesh(new THREE.ConeGeometry(1.05*s,2.3*s,7),mat("#39b879"));crown.position.set(x,3.25*s,z);decor.add(crown);const puff=new THREE.Mesh(new THREE.SphereGeometry(.7*s,9,8),mat("#76df91"));puff.position.set(x+.2*s,3.7*s,z-.12*s);decor.add(puff);};
+  const layoutTrees=[[-22,-19],[-19,-8],[-21,9],[-13,16],[-9,-15],[-3,-22],[4,-12],[8,-23],[14,-7],[22,7],[21,17],[0,14],[4,5],[-8,3],[-16,1]];
+  layoutTrees.forEach(([x,z],i)=>tree(x,z,.82+(i%3)*.12));
+  for(let i=0;i<12;i++){const flower=new THREE.Mesh(new THREE.SphereGeometry(.16,8,7),mat(i%2?"#ffe16b":"#ff9ac1"));const a=i*Math.PI/6;flower.position.set(Math.cos(a)*18,1.65,Math.sin(a)*18);decor.add(flower);}
+  const stationGroup=new THREE.Group();scene.add(stationGroup);
+  const buildStations=(current:MissionRun)=>{while(stationGroup.children.length){const child=stationGroup.children[0];stationGroup.remove(child);child.traverse(o=>{if(o instanceof THREE.Mesh){o.geometry.dispose();const m=Array.isArray(o.material)?o.material:[o.material];m.forEach(v=>v.dispose());}});}
+   for(const q of current.questions){const done=current.completedQuestionIds.includes(q.id);const pad=new THREE.Mesh(new THREE.CylinderGeometry(1.05,1.15,.22,24),mat(done?"#5ccf8d":"#9b8af1"));pad.position.set(q.x,1.57,q.z);stationGroup.add(pad);const ring=new THREE.Mesh(new THREE.TorusGeometry(.78,.09,8,24),mat(done?"#b8ffcb":"#ffe16b",.42));ring.rotation.x=Math.PI/2;ring.position.set(q.x,1.82,q.z);stationGroup.add(ring);const crystal=new THREE.Mesh(new THREE.OctahedronGeometry(.48,0),mat(done?"#aaffc4":"#fff0a8",.35));crystal.position.set(q.x,2.35,q.z);stationGroup.add(crystal);crystal.userData.questionId=q.id;}
+  };
+  buildStations(runRef.current);
+  const exitGroup=new THREE.Group();scene.add(exitGroup);const exitPad=new THREE.Mesh(new THREE.CylinderGeometry(1.8,2,.3,32),mat("#355b7a"));exitPad.position.set(0,1.62,27);exitGroup.add(exitPad);const exitRing=new THREE.Mesh(new THREE.TorusGeometry(1.18,.18,12,36),mat("#52c9f3",.35));exitRing.position.set(0,3.4,27);exitGroup.add(exitRing);const exitGlow=new THREE.Mesh(new THREE.CircleGeometry(1,32),new THREE.MeshBasicMaterial({color:"#b3f4ff",transparent:true,opacity:.4,side:THREE.DoubleSide}));exitGlow.position.set(0,3.4,27);exitGroup.add(exitGlow);
+  const local=buildAvatarModel({...DEFAULT_AVATAR_CONFIG,...avatarPreset(avatarKey),...avatarConfig},0);local.scale.setScalar(1.08);local.position.set(runRef.current.position.x,1.55,runRef.current.position.z);local.rotation.y=Math.atan2(Math.sin(runRef.current.position.rotation),Math.cos(runRef.current.position.rotation));scene.add(local);
+  const remotes=new Map<string,{avatar:THREE.Group;target:THREE.Vector3;rotation:number;name:string}>();
+  const syncRemoteAvatars=()=>{const incoming=remoteRef.current.filter(p=>p.playerId!==playerId);const ids=new Set(incoming.map(p=>p.playerId));for(const [id,item] of remotes){if(!ids.has(id)){scene.remove(item.avatar);item.avatar.traverse(o=>{if(o instanceof THREE.Mesh){o.geometry.dispose();const m=Array.isArray(o.material)?o.material:[o.material];m.forEach(v=>v.dispose());}});remotes.delete(id);}}
+   for(const p of incoming){let item=remotes.get(p.playerId);if(!item){const avatar=buildAvatarModel({...DEFAULT_AVATAR_CONFIG,...avatarPreset(p.avatarKey),...p.avatarConfig},remotes.size+1);avatar.scale.setScalar(1.02);scene.add(avatar);item={avatar,target:new THREE.Vector3(p.x,1.55,p.z),rotation:p.rotation,name:p.displayName};remotes.set(p.playerId,item);}item.target.set(p.x,1.55,p.z);item.rotation=p.rotation;item.name=p.displayName;}
+  };
+  const held=new Set<string>();const keyMap:Record<string,string>={arrowup:"w",arrowdown:"s",arrowleft:"a",arrowright:"d"};
+  const keyDown=(e:KeyboardEvent)=>{const target=e.target;if(target instanceof HTMLElement&&target.closest("input,textarea,select,button,[contenteditable=true]"))return;const key=keyMap[e.key.toLowerCase()]??e.key.toLowerCase();if(["w","a","s","d"].includes(key)){e.preventDefault();if(!disabledRef.current)held.add(key);}};
+  const keyUp=(e:KeyboardEvent)=>{const key=keyMap[e.key.toLowerCase()]??e.key.toLowerCase();held.delete(key);};
+  const clearHeld=()=>held.clear();window.addEventListener("keydown",keyDown);window.addEventListener("keyup",keyUp);window.addEventListener("blur",clearHeld);
+  const pointerDown=(e:PointerEvent,key:string)=>{e.preventDefault();held.add(key);};const pointerUp=(e:PointerEvent,key:string)=>{e.preventDefault();held.delete(key);};
+  const keys:Record<string,string>={up:"w",down:"s",left:"a",right:"d"};
+  const resize=()=>{if(!mount.clientWidth||!mount.clientHeight)return;camera.aspect=mount.clientWidth/mount.clientHeight;camera.updateProjectionMatrix();renderer.setSize(mount.clientWidth,mount.clientHeight);};const observer=new ResizeObserver(resize);observer.observe(mount);
+  const clock=new THREE.Clock();const camTarget=new THREE.Vector3(),look=new THREE.Vector3();let raf=0,lastBroadcast=0,hasSentInitialPosition=false,lastPosition:Position={x:runRef.current.position.x,z:runRef.current.position.z,rotation:runRef.current.position.rotation},lastQuestionBuild=runRef.current.completedQuestionIds.join("|"),triggeredQuestion:string|null=null,finished=false;
+  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const animate=()=>{raf=requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;syncRemoteAvatars();
+   if(!disabledRef.current){let mx=0,mz=0;if(held.has("a"))mx-=1;if(held.has("d"))mx+=1;if(held.has("w"))mz-=1;if(held.has("s"))mz+=1;const moving=mx!==0||mz!==0;if(moving){const l=Math.hypot(mx,mz);mx/=l;mz/=l;const speed=7.2;const nx=local.position.x+mx*speed*dt,nz=local.position.z+mz*speed*dt;const radius=Math.hypot(nx,nz);if(radius<28.7&&!layoutTrees.some(([tx,tz])=>Math.hypot(nx-tx,nz-tz)<1.25)){local.position.x=nx;local.position.z=nz;}const target=Math.atan2(mx,mz);const diff=Math.atan2(Math.sin(target-local.rotation.y),Math.cos(target-local.rotation.y));local.rotation.y+=diff*Math.min(1,dt*11);local.rotation.y=Math.atan2(Math.sin(local.rotation.y),Math.cos(local.rotation.y));}
+    if(!reduced){const arms=local.userData.arms as THREE.Group[]|undefined,legs=local.userData.legs as THREE.Group[]|undefined;const moving=held.size>0;arms?.forEach((arm,i)=>arm.rotation.x=moving?Math.sin(t*11+i*Math.PI)*.55:Math.sin(t*1.8+i)*.05);legs?.forEach((leg,i)=>leg.rotation.x=moving?Math.sin(t*11+i*Math.PI+Math.PI)*.48:0);local.position.y=1.55+(moving?Math.abs(Math.sin(t*11))*.07:Math.sin(t*2)*.025);}
+    const forwardX=Math.sin(local.rotation.y),forwardZ=Math.cos(local.rotation.y);camTarget.set(local.position.x-forwardX*8,local.position.y+6.1,local.position.z-forwardZ*8);camera.position.lerp(camTarget,Math.min(1,dt*5.5));camera.lookAt(look.set(local.position.x,local.position.y+1.2,local.position.z));
+    const current=runRef.current;const signature=current.completedQuestionIds.join("|");if(signature!==lastQuestionBuild){buildStations(current);lastQuestionBuild=signature;}
+    if(current.activeQuestionId===null&&triggeredQuestion===null){const next=current.questions.find(q=>!current.completedQuestionIds.includes(q.id)&&Math.hypot(local.position.x-q.x,local.position.z-q.z)<2.1);if(next){triggeredQuestion=next.id;checkpointCallback.current(next.id);}}
+    if(current.activeQuestionId!==null)triggeredQuestion=null;
+    if(current.completedQuestionIds.length===current.questions.length&&!finished&&Math.hypot(local.position.x,local.position.z-27)<2.4){finished=true;finishCallback.current();}
+    if(positionCallback.current&&t*1000-lastBroadcast>150&&(!hasSentInitialPosition||Math.hypot(local.position.x-lastPosition.x,local.position.z-lastPosition.z)>.12||Math.abs(local.rotation.y-lastPosition.rotation)>.08)){lastBroadcast=t*1000;hasSentInitialPosition=true;lastPosition={x:local.position.x,z:local.position.z,rotation:local.rotation.y};positionCallback.current(lastPosition);}
+   }
+   for(const item of remotes.values()){item.avatar.position.x=THREE.MathUtils.damp(item.avatar.position.x,item.target.x,10,dt);item.avatar.position.z=THREE.MathUtils.damp(item.avatar.position.z,item.target.z,10,dt);const diff=Math.atan2(Math.sin(item.rotation-item.avatar.rotation.y),Math.cos(item.rotation-item.avatar.rotation.y));item.avatar.rotation.y+=diff*Math.min(1,dt*9);if(!reduced){const arms=item.avatar.userData.arms as THREE.Group[]|undefined;arms?.forEach((arm,i)=>arm.rotation.x=Math.sin(t*2.8+i*Math.PI)*.12);item.avatar.position.y=1.55+Math.sin(t*2.5)*.035;}}
+   exitRing.rotation.y=t*.35;exitRing.rotation.z=Math.sin(t*.8)*.06;renderer.render(scene,camera);
+  };animate();
+  const dpad=mount.parentElement?.querySelectorAll<HTMLButtonElement>("[data-misi-direction]");const onDown=(e:PointerEvent)=>{const el=e.currentTarget as HTMLButtonElement;el.setPointerCapture(e.pointerId);pointerDown(e,keys[el.dataset.misiDirection??""]);};const onUp=(e:PointerEvent)=>{const el=e.currentTarget as HTMLButtonElement;pointerUp(e,keys[el.dataset.misiDirection??""]);if(el.hasPointerCapture(e.pointerId))el.releasePointerCapture(e.pointerId);};
+  dpad?.forEach(el=>{el.addEventListener("pointerdown",onDown);el.addEventListener("pointerup",onUp);el.addEventListener("pointercancel",onUp);el.addEventListener("lostpointercapture",onUp);});
+  return()=>{cancelAnimationFrame(raf);observer.disconnect();window.removeEventListener("keydown",keyDown);window.removeEventListener("keyup",keyUp);window.removeEventListener("blur",clearHeld);dpad?.forEach(el=>{el.removeEventListener("pointerdown",onDown);el.removeEventListener("pointerup",onUp);el.removeEventListener("pointercancel",onUp);el.removeEventListener("lostpointercapture",onUp);});scene.traverse(o=>{if(o instanceof THREE.Mesh){o.geometry.dispose();const m=Array.isArray(o.material)?o.material:[o.material];m.forEach(v=>v.dispose());}});renderer.dispose();renderer.domElement.remove();};
+ },[playerId,avatarKey,avatarConfig]);
+ return <div className="misi-pulau-world-wrap"><div className="misi-pulau-world" ref={host} role="application" aria-label="Dunia Misi Pulau 3D. Gerakkan avatar dengan WASD, panah, atau panel sentuh.">{!supported?<div className="misi-pulau-world-fallback">Perangkat ini tidak mendukung WebGL. Gunakan panel arah di layar.</div>:null}<div className="misi-pulau-world-caption"><span>🏝️ MISI PULAU</span><b>{playerName||"PENJELAJAH"} · JELAJAH BEBAS</b></div></div><div className="misi-pulau-touch-pad" aria-label="Panel gerak sentuh"><button data-misi-direction="up" type="button" aria-label="Maju">↑</button><div><button data-misi-direction="left" type="button" aria-label="Kiri">←</button><button data-misi-direction="down" type="button" aria-label="Mundur">↓</button><button data-misi-direction="right" type="button" aria-label="Kanan">→</button></div></div></div>;
 }
