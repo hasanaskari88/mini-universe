@@ -3,6 +3,22 @@
 -- Presence remains governed by the separate room-presence policy.
 drop policy if exists "room members can send room broadcasts" on realtime.messages;
 
+drop policy if exists "room members can read own room metadata" on public.racing_rooms;
+grant select on public.racing_rooms to authenticated;
+create policy "room members can read own room metadata"
+on public.racing_rooms
+for select
+to authenticated
+using (
+  exists (
+    select 1
+    from public.racing_room_players rp
+    where rp.room_id = racing_rooms.id
+      and rp.player_id = (select auth.uid())
+  )
+);
+
+
 create policy "misi pulau players can send turn actions"
 on realtime.messages
 for insert
