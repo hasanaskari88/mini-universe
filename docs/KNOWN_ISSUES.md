@@ -22,7 +22,7 @@ Tanggal pembaruan: 24 Desember 2026.
 - [x] Private Realtime bootstrap, Presence, refresh snapshot, leave/recovery, transfer host, dan force-close room tersedia di source/Production.
 - [x] Admin activity, daftar pemain/kelas, reset PIN massal, dan leaderboard membaca profil/kelas/ledger secara bertahap.
 - [x] Riwayat attempt dan ledger poin dipertahankan; tidak ada hard-delete hasil evaluasi.
-- [x] Mini Universe CI, Database Migration CI, Supabase Functions CI, dan Code Archive final untuk main terbaru SUCCESS.
+- [x] Mini Universe CI, Database Migration CI, dan Supabase Functions CI untuk source aplikasi SUCCESS. Code Archive otomatis aktif pada setiap push `main` dan menghasilkan artefak yang terikat ke commit.
 
 ## Batas klaim pengujian
 
