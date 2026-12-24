@@ -7,7 +7,7 @@ Grisan Universe tetap berfokus pada dunia bermain dan belajar: **Login → Loung
 - Vercel Production: https://grisan-universe-heins14-6684.vercel.app — deployment `dpl_7qq5i4gD6HWXR8QYhNvPBxa6JsXh`, READY.
 - Vercel Production terbaru: `dpl_H9cRpPWdu64ZHKskGG81q3mheMsp` READY, alias `https://grisan-universe-heins14-6684.vercel.app`, source runtime commit `fb6c262b9aa6febed529aa215a5c5497e3e60d4b`. Runtime UX Lounge dan identitas akun aktif tanpa placeholder sudah dirilis.
 - Supabase Production `zkafqrtlobkelyaprncx`: 30 migration di ledger dan 30/30 file source cocok versinya.
-- Edge Functions Production ACTIVE dan cocok persis dengan source: racing-lobby v7, racing-game v13, leaderboard v9, admin-player-management v10.
+- Edge Functions Production: racing-lobby v7, racing-game v13, leaderboard v9, admin-player-management v16 ACTIVE. Source terbaru sudah diperbarui; cocok persis untuk setiap function perlu dipastikan saat rilis berikutnya.
 - HTTP/SSR smoke test memberi 200 pada route publik yang diperiksa; /admin/rooms tanpa sesi diarahkan ke halaman login. Ini bukan bukti login valid atau interaksi dashboard.
 
 ## Validasi yang sudah lulus
@@ -20,7 +20,7 @@ Grisan Universe tetap berfokus pada dunia bermain dan belajar: **Login → Loung
 ## Pekerjaan lanjutan tanpa menunggu E2E
 1. UX Lounge batch 24 Desember sudah dirilis ke Production: identitas akun aktif, portal katalog game, scroll natural, dan dua mode Hall of Fame. Detail: [Audit UX Lounge Universe](LOUNGE_UNIVERSE_UX_AUDIT_2026-12-24.md). E2E dua akun/perangkat dan visual fisik tetap menunggu uji lapangan.
 2. Pertahankan generator soal server Grisan Circuit sebagai fallback. Assignment paket CBT belum aktif karena endpoint resmi `GET /api/integrations/grisan/questions` belum ditemukan pada branch main repo rekanan.
-3. Pertahankan Dikejar Macan dan Charlie Sirkus 3D sebagai game standalone. Audit reuse membuktikan kontrak `racing_attempts` dan RPC completion saat ini khusus Grisan Circuit; mode mini-game perlu identitas dan validasi server tersendiri. Detail: [Audit Reuse Sesi Server Game HTML](HTML_GAME_SERVER_SESSION_REUSE_AUDIT_2026-12-24.md). Jangan memasukkan skor browser ke ledger.
+3. Dikejar Macan dan Charlie Sirkus 3D memakai jalur game santai: gameplay di browser, satu RPC idempoten pada akhir permainan, dan satu event ledger. Skor bersifat trust-based/gamifikasi. Multiplayer tambahan masih menjadi audit lanjutan; jangan mengubah Grisan Circuit atau menambah request per soal/gerakan.
 4. Lanjutkan audit statis, perbaikan yang terbukti, CI, dokumentasi, dan Code Archive. E2E dua akun/perangkat, reconnect, visual HP/desktop, dan beban 20–100 pemain tetap menunggu hasil uji lapangan, tetapi bukan alasan menghentikan pekerjaan lain.
 
 ## Dokumen status utama
