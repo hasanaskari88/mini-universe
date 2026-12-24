@@ -235,7 +235,7 @@ Deno.serve(async(req:Request)=>{
    ...gameRows.map(row=>{const p=profileById.get(row.player_id);return mapGameHistory(row,p,p?.class??undefined);})
   ];
   const result=pageActivityHistory(history,page,pageSize,sort);
-  return reply({historyAttempts:result.items,historyTotal:sort==="score"?raceTotal+gameTotal:raceTotal+gameTotal,historyPage:result.page,historyPageSize:result.pageSize});
+  return reply({historyAttempts:result.items,historyTotal:raceTotal+gameTotal,historyPage:result.page,historyPageSize:result.pageSize});
  }
  if(body.action==="activity-summary"){
   const [profileResult,classResult]=await Promise.all([
