@@ -214,3 +214,10 @@ Tanggal pembaruan: 24 Desember 2026.
 - Komponen Broadcast global sudah dipasang pada root layout, tetapi memerlukan sesi login dan deployment frontend untuk aktif pada website produksi.
 - Edge Function `universe-broadcast` tersedia di source, belum dideploy. E2E dua akun/perangkat belum dilakukan.
 - Pesan global bersifat live-only: pemain yang offline ketika pengumuman dikirim tidak menerima replay atau riwayat.
+
+## Chat/Broadcast — batasan dan verifikasi tersisa (24 Desember 2026)
+- Chat room saat ini hanya tersedia pada Lounge ketika room berstatus waiting; pesan dikirim lewat Edge Function service-role ke private room channel, tidak disimpan sebagai riwayat permanen.
+- Broadcast global hanya dapat dikirim admin; pemain menerima pengumuman ketika online dan terhubung. Tidak ada replay untuk pemain yang offline saat pesan dikirim.
+- Rate limit di Edge Function bersifat best-effort per instance, bukan penghitung terdistribusi lintas instance. Ini cukup sebagai pagar ringan, bukan jaminan anti-spam global.
+- Unit tests dan Deno type-check telah ditambahkan; verifikasi WebSocket dua akun/perangkat, isolasi room, role player/admin, dan pergantian sesi masih pending.
+- Source belum dideploy setelah audit; jangan menganggap perubahan kode terakhir sudah aktif di website Production.
