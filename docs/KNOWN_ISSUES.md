@@ -7,7 +7,7 @@ Tanggal pembaruan: 24 Desember 2026.
 ## Belum selesai
 
 - [ ] Integrasi assignment paket soal ke runtime: endpoint resmi `GET /api/integrations/grisan/questions` belum ditemukan pada branch main CBT rekanan. Grisan Circuit tetap memakai generator soal server sebagai fallback.
-- [ ] Dua game HTML masih standalone. Skor/hasil dihitung lokal di browser dan belum memiliki sesi/validator server; jangan mengirim skor browser ke ledger atau leaderboard.
+- [ ] Dua game HTML masih standalone. Audit reuse menemukan `racing_attempts` dan RPC completion saat ini khusus Grisan Circuit; hasil mini-game memerlukan mode sesi dan validasi server tersendiri. Jangan mengirim skor browser ke ledger atau leaderboard. Detail: [Audit Reuse Sesi Server Game HTML](HTML_GAME_SERVER_SESSION_REUSE_AUDIT_2026-12-24.md).
 - [ ] E2E dua akun/perangkat: create/join, SIAP opsional, countdown, lima soal, BOOST, finish, hasil, leaderboard, leave, host transfer, dan force-close admin.
 - [ ] Reconnect Realtime dan pemeriksaan visual desktop/mobile.
 - [ ] Uji kapasitas bertahap sampai target awal 20–100 pemain; jangan menganggap kapasitas terbukti dari CI.
