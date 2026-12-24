@@ -320,3 +320,11 @@ Tanggal pembaruan: 24 Desember 2026.
 - Perbaikan source: antrean serial; semua pemanggil menunggu checkpoint miliknya dan antrean pulih setelah kegagalan.
 - Regression tests menguji wait, ordering, dan retry. CI #797 berjalan pada commit 8bfdb6518423fd5a5c37ce3f28260ef610de521b; status akhir dibaca dari workflow.
 - Tidak ada perubahan database/Production. Perilaku browser nyata dan dua perangkat tetap perlu verifikasi.
+
+
+### Verifikasi final batch antrean checkpoint — 24 Desember 2026
+- Mini Universe CI #798 (run 51537425147) SUCCESS pada source commit e5af921be6db8b6c5bdaa911031ce47b9e757b65.
+- 54/54 game/protocol/security/checkpoint tests lulus; 4/4 Content Pack tests lulus; validator Content Pack, TypeScript, dan production build lulus.
+- Code Archive #1142 (run 51537425267) SUCCESS, artifact 17746903986, ukuran 511.303 byte, SHA-256 e51f46151a1226e3303236fe3e04e6f57d67868f56224834949ea922ec81eb03. Arsip source commit e5af921be6db8b6c5bdaa911031ce47b9e757b65.
+- CI #797 sebelumnya menangkap dua masalah integrasi TypeScript (deklarasi .d.mts dan ref nullable); keduanya diperbaiki sebelum CI #798, bukan diabaikan.
+- Tidak ada perubahan SQL/RPC, deploy Production, atau klaim E2E. Uji private Realtime dua perangkat tetap pending.
