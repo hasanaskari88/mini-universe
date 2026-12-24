@@ -38,7 +38,10 @@ begin
     raise exception 'invalid_checkpoint_position';
   end if;
   if (select count(*) from jsonb_object_keys(pos)) <> 2
-     or coalesce(pos->>'x','') !~ '^[0-5]
+     or coalesce(pos->>'x','') !~ '^[0-5]$'
+     or coalesce(pos->>'y','') !~ '^[0-5]$' then
+    raise exception 'invalid_checkpoint_position';
+  end if;
   artifacts := coalesce(p_checkpoint->'collectedArtifacts', '[]'::jsonb);
   gates := coalesce(p_checkpoint->'openedGates', '[]'::jsonb);
   if jsonb_typeof(artifacts) <> 'array' then raise exception 'invalid_checkpoint_artifacts'; end if;
