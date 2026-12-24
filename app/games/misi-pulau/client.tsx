@@ -65,6 +65,8 @@ export default function MisiPulauPage() {
   const finishStartedRef = useRef(false);
   const pendingActionRef = useRef<any>(null);
   const sendPendingActionRef = useRef<(() => Promise<void>) | null>(null);
+  const pendingActionRetryTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const pendingSendBusyRef = useRef(false);
 
   const isHost = Boolean(playerId && hostPlayerId && playerId === hostPlayerId);
   const playerNames = useMemo(() => new Map(players.map((player) => [player.playerId, player.displayName])), [players]);
@@ -241,13 +243,18 @@ export default function MisiPulauPage() {
 
         const sendPendingAction = async () => {
           const pending = pendingActionRef.current;
-          if (!pending || !channel || userId === room.hostPlayerId || !aliveRef.current) return;
+          if (!pending || !channel || userId === room.hostPlayerId || !aliveRef.current || pendingSendBusyRef.current) return;
+          pendingSendBusyRef.current = true;
+          try {
           for (let attempt = 0; attempt < 2; attempt++) {
             const sent = await channel.send({ type: "broadcast", event: "turn_action", payload: pending });
             if (sent === "ok") return;
             if (attempt === 0) await new Promise((resolve) => setTimeout(resolve, 400));
           }
           if (aliveRef.current) setError("Koneksi sedang dipulihkan. Langkah akan dikirim ulang otomatis.");
+          } finally {
+            pendingSendBusyRef.current = false;
+          }
         };
         sendPendingActionRef.current = sendPendingAction;
 
@@ -291,6 +298,10 @@ export default function MisiPulauPage() {
           if (pending && payload.state.seq >= pending.seq) {
             pendingActionRef.current = null;
             setPendingAction(false);
+            if (pendingActionRetryTimerRef.current) {
+              clearInterval(pendingActionRetryTimerRef.current);
+              pendingActionRetryTimerRef.current = null;
+            }
           }
           setAuthoritativeStateReady(true);
           authoritativeStateReadyRef.current = true;
@@ -361,6 +372,10 @@ export default function MisiPulauPage() {
       if (syncRetryTimer) clearInterval(syncRetryTimer);
       channelRef.current = null;
       sendPendingActionRef.current = null;
+      if (pendingActionRetryTimerRef.current) {
+        clearInterval(pendingActionRetryTimerRef.current);
+        pendingActionRetryTimerRef.current = null;
+      }
       setChannelReady(false);
       if (channel) void supabase.removeChannel(channel);
     };
@@ -397,6 +412,11 @@ export default function MisiPulauPage() {
     } else {
       pendingActionRef.current = payload;
       setPendingAction(true);
+      if (!pendingActionRetryTimerRef.current) {
+        pendingActionRetryTimerRef.current = setInterval(() => {
+          void sendPendingActionRef.current?.();
+        }, 2500);
+      }
       setError("");
       await sendPendingActionRef.current?.();
     }
