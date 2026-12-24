@@ -195,3 +195,12 @@ Dua migration question-cache/assignment terbukti cocok byte-for-byte dengan SQL 
 - Edge Function `admin-player-management` v14 mendapat aksi admin `game-list` dan `game-save`; statistik Season juga menghitung sesi game Universe.
 - Database Production sudah memiliki 2 game terdaftar; belum ada sesi atau poin game karena halaman HTML belum dihubungkan ke API. Hub/Lounge masih memakai katalog frontend statis; UI pengelolaan game belum dibuat.
 - Grisan Circuit, tabel attempt balapan, dan rumus poin balapan tidak diubah. Integrasi penuh menunggu bridge HTML, katalog dinamis pada UI, dan E2E.
+
+
+## Langkah lanjutan fondasi game dinamis — 24 Desember 2026
+- [x] Registry `universe_games`, sesi privat, snapshot bank soal, validasi server, dan RPC pencatatan poin idempoten.
+- [x] Hub Game membaca katalog aktif dari Edge Function dan registry database; state loading/error/kosong disediakan.
+- [ ] Bridge reusable untuk dua game HTML: start session, pertanyaan server, check jawaban, dan complete satu kali.
+- [ ] Uji retry/idempotensi, sesi kedaluwarsa, dan kepemilikan sesi per pemain.
+- [ ] UI admin sederhana untuk tambah/edit/nonaktifkan game dan bank soal melalui `game-list/game-save`.
+- [ ] Verifikasi E2E game → ledger → Hall of Fame pada akun penguji. Grisan Circuit tetap terpisah dan tidak diubah.
