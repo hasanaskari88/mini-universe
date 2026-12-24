@@ -6,3 +6,12 @@ export function createMissionSnapshotMessage(roomId: string, hostPlayerId: strin
 export function validateMissionSnapshotMessage(message: unknown, context: {
   roomId: string; hostPlayerId: string; matchId: string; playerIds: string[]; lastSeq?: number;
 }): string | null;
+
+export function canPlayMissionRoom(context: {
+  gameStatus: string | undefined;
+  roomStatus: string;
+  channelReady: boolean;
+  hostOnline: boolean;
+  myTurn: boolean;
+  offlineTurnAssist: boolean;
+}): boolean;
