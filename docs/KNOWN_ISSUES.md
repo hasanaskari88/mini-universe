@@ -188,3 +188,11 @@ Tanggal pembaruan: 24 Desember 2026.
 - Policy private Realtime untuk Broadcast send oleh client belum diverifikasi. Event chat saat ini dikirim melalui Edge Function service-role; jangan menyimpulkan client boleh mengirim event langsung.
 - Broadcast tidak menulis row database, tetapi tetap memakai kuota Realtime. Payload/event harus diskret dan kecil; tidak boleh ada streaming posisi/frame, polling, heartbeat, atau penyimpanan per giliran.
 - Game lokal yang tidak membutuhkan Hall of Fame sebaiknya tidak mengirim hasil ke Supabase. Game yang mencatat poin memakai satu RPC idempoten di akhir.
+
+
+## Broadcast client untuk multiplayer tambahan — 24 Desember 2026
+
+- Private room channel saat ini belum mengizinkan client mengirim Broadcast langsung: migration room hardening menghapus policy send lama; policy yang ada hanya untuk Presence.
+- Solusi yang disepakati: migration policy INSERT sempit pada `realtime.messages`, hanya `extension='broadcast'`, topic harus cocok dengan room, dan `auth.uid()` harus menjadi anggota room. Tidak memberi akses `persistence`.
+- Client Broadcast tidak disimpan secara default selama `persist` tidak diaktifkan; izin dihitung saat channel join, bukan query membership per event. Tetap perlu memperhitungkan kuota pesan/koneksi Realtime.
+- Tidak perlu Edge Function relay atau query database per langkah jika policy ini sudah diuji. Jangan membuat policy global.
