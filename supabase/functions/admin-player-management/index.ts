@@ -1,6 +1,7 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { mapGameHistory, mapRaceHistory, pageActivityHistory } from "./activity-history.mjs";
+import { buildSeasonStats, normalizePlayerListPage, sumPlayerPoints } from "./admin-player-list.mjs";
 const cors={"Access-Control-Allow-Origin":"*","Access-Control-Allow-Headers":"authorization, x-client-info, apikey, content-type","Access-Control-Allow-Methods":"POST, OPTIONS"};
 const reply=(body:Record<string,unknown>,status=200)=>new Response(JSON.stringify(body),{status,headers:{...cors,"Content-Type":"application/json"}});
 const makePassword=()=>String(crypto.getRandomValues(new Uint32Array(1))[0]%100000000).padStart(8,"0");
@@ -138,16 +139,21 @@ Deno.serve(async(req:Request)=>{
   return reply({ok:true,game,message:"Katalog game berhasil diperbarui. Sesi yang sedang berjalan tetap memakai bank soal saat dimulai."});
  }
  if(body.action==="season-list"){
-  const [{data:seasons,error:seasonError},{data:events,error:eventError},{data:attempts,error:attemptError}]=await Promise.all([
-   admin.from("universe_seasons").select("id,name,status,starts_at,ends_at,created_at").order("starts_at",{ascending:false}).limit(30),
-   readAllPages((from,to)=>admin.from("player_point_events").select("season_id,player_id,points_delta,activity_type").order("created_at",{ascending:true}).order("id",{ascending:true}).range(from,to)),
-   readAllPages((from,to)=>admin.from("racing_attempts").select("season_id,player_id,status").order("created_at",{ascending:true}).order("id",{ascending:true}).range(from,to))
-  ]);
-  if(seasonError||eventError||attemptError)return reply({error:"Riwayat season belum dapat dimuat."},500);
-  const stats=new Map<string,{points:number;pointEvents:number;players:Set<string>;games:number;completedGames:number}>();
-  for(const season of seasons??[])stats.set(season.id,{points:0,pointEvents:0,players:new Set(),games:0,completedGames:0});
-  for(const event of events??[]){if(!event.season_id)continue;const s=stats.get(event.season_id);if(!s)continue;s.points+=Number(event.points_delta)||0;s.pointEvents++;s.players.add(event.player_id);if(event.activity_type==="universe_game"){s.games++;s.completedGames++;}}
-  for(const attempt of attempts??[]){if(!attempt.season_id)continue;const s=stats.get(attempt.season_id);if(!s)continue;s.games++;if(attempt.status==="completed")s.completedGames++;s.players.add(attempt.player_id);}
+  const {data:seasons,error:seasonError}=await admin.from("universe_seasons")
+   .select("id,name,status,starts_at,ends_at,created_at")
+   .order("starts_at",{ascending:false}).limit(30);
+  if(seasonError)return reply({error:"Riwayat season belum dapat dimuat."},500);
+  const seasonIds=(seasons??[]).map(season=>season.id);
+  const [eventResult,attemptResult]=seasonIds.length?await Promise.all([
+   readAllPages((from,to)=>admin.from("player_point_events")
+    .select("season_id,player_id,points_delta,activity_type").in("season_id",seasonIds)
+    .order("created_at",{ascending:true}).order("id",{ascending:true}).range(from,to)),
+   readAllPages((from,to)=>admin.from("racing_attempts")
+    .select("season_id,player_id,status").in("season_id",seasonIds)
+    .order("created_at",{ascending:true}).order("id",{ascending:true}).range(from,to))
+  ]):[{data:[],error:null},{data:[],error:null}];
+  if(eventResult.error||attemptResult.error)return reply({error:"Riwayat season belum dapat dimuat."},500);
+  const stats=buildSeasonStats(seasons,eventResult.data,attemptResult.data);
   return reply({seasons:(seasons??[]).map(season=>({...season,points:stats.get(season.id)?.points??0,pointEvents:stats.get(season.id)?.pointEvents??0,players:stats.get(season.id)?.players.size??0,games:stats.get(season.id)?.games??0,completedGames:stats.get(season.id)?.completedGames??0}))});
  }
  if(body.action==="season-create"){
@@ -347,11 +353,34 @@ Deno.serve(async(req:Request)=>{
   return reply({ok:true,sync:syncResult,message:"Bank soal berhasil disinkronkan ke cache privat Grisan."});
  }
  if(body.action==="list"){
+  const page=normalizePlayerListPage(body.page),pageSize=50;
+  const search=typeof body.search==="string"?body.search.trim().slice(0,60).replace(/[,%()\\]/g," "):"";
+  let playerQuery=admin.from("game_profiles")
+   .select("id,username,display_name,avatar_key,created_at,class_id,class:game_classes(name,school_name)",{count:"exact"})
+   .eq("role","player").order("created_at",{ascending:false}).order("id")
+   .range(page*pageSize,page*pageSize+pageSize-1);
+  if(search){const pattern="%"+search.replace(/[%_]/g,"\\ if(body.action==="list"){
   const {data:players,error}=await readAllPages((from,to)=>admin.from("game_profiles").select("id,username,display_name,avatar_key,created_at,class_id,class:game_classes(name,school_name)").eq("role","player").order("created_at",{ascending:false}).order("id").range(from,to));
   if(error)return reply({error:"Daftar pemain gagal dimuat. Silakan muat ulang."},500);
   const totals=new Map<string,number>();
   for(let from=0;;from+=1000){const {data:events,error:eventError}=await admin.from("player_point_events").select("player_id,points_delta").order("created_at",{ascending:true}).order("id",{ascending:true}).range(from,from+999);if(eventError)return reply({error:"Total poin pemain belum dapat dimuat."},500);for(const event of events??[])totals.set(event.player_id,(totals.get(event.player_id)??0)+event.points_delta);if(!events||events.length<1000)break;}
   return reply({players:(players??[]).map(({id,...p})=>({...p,points_total:totals.get(id)??0}))});
+ }")+"%";playerQuery=playerQuery.or("username.ilike."+pattern+",display_name.ilike."+pattern);}
+  const {data:players,error,count}=await playerQuery;
+  if(error)return reply({error:"Daftar pemain gagal dimuat. Silakan muat ulang."},500);
+  const playerIds=(players??[]).map(player=>player.id);
+  const totals=new Map<string,number>();
+  if(playerIds.length){
+   for(let from=0;;from+=1000){
+    const {data:events,error:eventError}=await admin.from("player_point_events")
+     .select("player_id,points_delta").in("player_id",playerIds)
+     .order("created_at",{ascending:true}).order("id",{ascending:true}).range(from,from+999);
+    if(eventError)return reply({error:"Total poin pemain pada halaman ini belum dapat dimuat."},500);
+    for(const [playerId,total] of sumPlayerPoints(events??[]))totals.set(playerId,(totals.get(playerId)??0)+total);
+    if(!events||events.length<1000)break;
+   }
+  }
+  return reply({players:(players??[]).map(({id,...player})=>({...player,points_total:totals.get(id)??0})),total:count??0,page,pageSize});
  }
  if(body.action==="list-classes"){
   const {data,error}=await readAllPages((from,to)=>admin.from("game_classes").select("id,school_name,name,created_at").order("school_name").order("name").order("id").range(from,to));
