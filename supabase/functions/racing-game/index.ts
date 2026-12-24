@@ -86,7 +86,7 @@ Deno.serve(async(req:Request)=>{
   const {data:members,error:membersError}=await admin.from("racing_room_players")
    .select("player_id").eq("room_id",roomId);
   if(membersError||!members?.length)return reply({error:"Daftar pemain room belum dapat dimuat."},500);
-  const {data:bank,error:bankError}=await admin.from("universe_games").select("question_pack").eq("slug","grisan-circuit").eq("is_active",true).maybeSingle();
+  const {data:bank,error:bankError}=await admin.from("universe_games").select("question_pack").eq("slug","grisan-circuit").maybeSingle();
   if(bankError||!Array.isArray(bank?.question_pack))return reply({error:"Bank soal balapan belum tersedia. Hubungi pengelola."},503);
   let questions:Record<string,StoredQuestion>;
   try { questions={}; for(const member of members)questions[member.player_id]=createAttemptQuestion(bank.question_pack,room.grade); }
