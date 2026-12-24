@@ -6,6 +6,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 const migration = readFileSync(fileURLToPath(new URL("../supabase/migrations/20261224170000_add_misi_pulau_solo_checkpoints.sql", import.meta.url)), "utf8");
+const hardeningMigration = readFileSync(fileURLToPath(new URL("../supabase/migrations/20261224180000_harden_misi_pulau_checkpoint_validation.sql", import.meta.url)), "utf8");
 
 test("checkpoint stores only resume-critical progress, not turn/event history", () => {
   const state = createMissionState("123e4567-e89b-42d3-a456-426614174000", ["player"]);
@@ -100,4 +101,16 @@ test("solo and multiplayer clients bind Supabase RPC to its client instance", ()
   const roomClient = readFileSync(fileURLToPath(new URL("../app/games/misi-pulau/client.tsx", import.meta.url)), "utf8");
   assert.ok(soloClient.includes("}).rpc.bind(supabase);"));
   assert.ok(roomClient.includes("}).rpc.bind(supabase);"));
+});
+
+
+test("database rejects oversized, extra-field, and inconsistent victory checkpoints", () => {
+  assert.match(hardeningMigration, /pg_column_size\(p_checkpoint\) > 512/);
+  assert.match(hardeningMigration, /invalid_checkpoint_size/);
+  assert.match(hardeningMigration, /jsonb_object_keys\(p_checkpoint\)/);
+  assert.match(hardeningMigration, /invalid_checkpoint_shape/);
+  assert.match(hardeningMigration, /invalid_checkpoint_victory/);
+  assert.match(hardeningMigration, /invalid_checkpoint_finish_state/);
+  assert.match(hardeningMigration, /pos->>'x' <> '2'/);
+  assert.match(hardeningMigration, /jsonb_array_length\(artifacts\) <> 3/);
 });
