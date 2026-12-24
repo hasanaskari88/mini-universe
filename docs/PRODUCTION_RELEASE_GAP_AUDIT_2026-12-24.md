@@ -7,8 +7,7 @@ Rangkaian rilis yang sebelumnya tertunda kini sudah diterapkan dan diverifikasi 
 - Supabase Production: zkafqrtlobkelyaprncx, status ACTIVE_HEALTHY.
 - Vercel Production: https://grisan-universe-heins14-6684.vercel.app
 - Branch: main.
-- Kode website yang dibangun: commit 04717fefa5d1d2b4662cb342c0f8e5968f3802f5.
-- Setelah deployment tersebut, nama file migration diselaraskan dengan ledger Production pada commit 3c332e55c1121f9680dcefb490f318738b1b3749; perubahan ini hanya rename migration dan tidak mengubah SQL atau kode aplikasi.
+- Kode website dan dokumentasi rilis dibangun dari main commit 8a8cde8a9042dcabde5e4951afdec2bdb0b79c0e. Rename migration agar sama dengan ledger Production berada pada commit 3c332e55c1121f9680dcefb490f318738b1b3749; perubahan setelahnya hanya dokumentasi rilis.
 
 ## 1. Rekonsiliasi migration history
 
@@ -62,12 +61,13 @@ Empat fungsi dideploy dari file main, verify_jwt=true, lalu isi file terpasang d
 
 Deployment:
 
-- ID: dpl_Dp59CgQcpe9hyG53GxjuRtKvGib2
-- URL deployment: https://grisan-universe-1mb4xcug2-heins14-6684.vercel.app
+- ID: dpl_7qq5i4gD6HWXR8QYhNvPBxa6JsXh
+- URL deployment: https://grisan-universe-nezshcukz-heins14-6684.vercel.app
+- Deployment ini dibangun dari HEAD main 8a8cde8a9042dcabde5e4951afdec2bdb0b79c0e dan status READY.
 - Target: production
 - State: READY
 - Branch: main
-- Commit: 04717fefa5d1d2b4662cb342c0f8e5968f3802f5
+- Commit: 8a8cde8a9042dcabde5e4951afdec2bdb0b79c0e
 - Alias Production terpasang: grisan-universe-heins14-6684.vercel.app dan grisan-universe-git-main-heins14-6684.vercel.app.
 
 Build log mengonfirmasi Next.js compile, TypeScript, static generation, dan route optimization selesai. Route yang terdaftar termasuk /admin/rooms, /admin/activity, /games, /leaderboard, /login, /lounge, dan /racing.
@@ -78,7 +78,9 @@ Pemeriksaan HTTP terhadap alias Production memberikan status 200 untuk /, /login
 
 - Database Migration CI run 51476736155: SUCCESS pada disposable local Supabase database.
 - Mini Universe CI run 51476736211: SUCCESS (TypeScript check dan production build).
-- Code Archive run 51476832674: SUCCESS, artifact 17723726246, 369,831 bytes, source commit 04717fefa5d1d2b4662cb342c0f8e5968f3802f5, expires 24 Maret 2027.
+- Code Archive run 51480406250: SUCCESS, artifact 17723879395, 371,277 bytes, source commit 8a8cde8a9042dcabde5e4951afdec2bdb0b79c0e, expires 24 Maret 2027.
+- Database Migration CI run 51480235129: SUCCESS setelah seluruh migration diterapkan pada database lokal kosong dan stack disposable dihentikan.
+- Mini Universe CI run 51480235141: SUCCESS pada commit migration rename 3c332e55c1121f9680dcefb490f318738b1b3749; Vercel Production build untuk HEAD 8a8cde8 juga SUCCESS.
 - Supabase Production migration ledger dan objek terverifikasi setelah apply.
 - Keempat Edge Functions terverifikasi ACTIVE dan source cocok persis.
 - Vercel Production deployment terverifikasi READY dan halaman utama/route publik merespons HTTP 200.
@@ -93,3 +95,10 @@ Belum diklaim lulus: E2E dua akun/perangkat untuk join/leave, presence dua pemai
 4. Tidak perlu membuat Preview deployment untuk alur rilis ini.
 
 Catatan di dokumen lama yang menyebut migration belum diterapkan atau website belum dideploy adalah status historis saat audit tersebut dibuat. Status operasional terkini adalah ringkasan rilis di dokumen ini.
+
+
+### Pembaruan final sinkronisasi rilis — 24 Desember 2026
+- HEAD main untuk rilis: 8a8cde8a9042dcabde5e4951afdec2bdb0b79c0e.
+- Vercel Production deployment dpl_7qq5i4gD6HWXR8QYhNvPBxa6JsXh berstatus READY dan menggunakan alias grisan-universe-heins14-6684.vercel.app.
+- Code Archive run 51480406250 SUCCESS, artifact 17723879395 (371,277 byte), berlaku sampai 24 Maret 2027.
+- Database Migration CI 51480235129 SUCCESS; Mini Universe CI 51480235141 SUCCESS.
