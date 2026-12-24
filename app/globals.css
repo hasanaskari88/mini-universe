@@ -1407,3 +1407,40 @@ html:has(.buto-playing),body:has(.buto-playing){height:100%;overflow:hidden}
   .room-browser .room-browser-actions { gap: 8px; padding: 10px; }
   .room-browser .room-create-button, .room-browser .room-refresh-button { padding: 0 8px; font-size: 10px; }
 }
+
+
+/* Admin editor for the Grisan Circuit question bank. */
+.racing-question-bank{margin:24px 0;padding:20px;border:1px solid #dce8f5;border-radius:20px;background:linear-gradient(145deg,#f2f8ff,#fff9e9);text-align:left;box-shadow:0 6px 0 #e4edf5}
+.racing-question-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.racing-question-heading>div>span{color:#bd7b2a;font-size:10px;font-weight:1000;letter-spacing:.12em}
+.racing-question-heading h2{margin:6px 0;color:#244c70;font-size:1.35rem;letter-spacing:-.035em}
+.racing-question-heading p{max-width:560px;margin:0;color:#526d86;font-size:.82rem;line-height:1.55}
+.racing-question-heading>strong{display:grid;min-width:48px;height:42px;place-items:center;border-radius:13px;background:#e2f4ff;color:#245d7e;font-size:.85rem}
+.racing-question-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:16px 0 10px;color:#496784;font-size:.76rem;font-weight:900}
+.racing-question-list{display:grid;gap:8px;margin-top:12px}
+.racing-question-item{overflow:hidden;border:1px solid #dce8f3;border-radius:13px;background:#fff}
+.racing-question-item>summary{display:flex;align-items:center;gap:10px;padding:12px 13px;cursor:pointer;list-style:none}
+.racing-question-item>summary::-webkit-details-marker{display:none}
+.racing-question-item>summary>span{flex:none;padding:5px 7px;border-radius:7px;background:#fff1c7;color:#8b5a20;font-size:9px;font-weight:1000}
+.racing-question-item>summary>strong{min-width:0;flex:1;overflow:hidden;color:#254b6b;font-size:.8rem;text-overflow:ellipsis;white-space:nowrap}
+.racing-question-item>summary>b{color:#64819b;transition:transform .18s}
+.racing-question-item[open]>summary>b{transform:rotate(180deg)}
+.racing-question-fields{display:grid;gap:10px;padding:12px 13px 14px;border-top:1px solid #e6eef5}
+.racing-question-fields label{display:grid;gap:5px;color:#365a78;font-size:.7rem;font-weight:900}
+.racing-question-fields input,.racing-question-fields select{width:100%;min-width:0;min-height:40px;padding:8px 10px;border:1px solid #cbddeb;border-radius:9px;background:#fbfdff;color:#1f4668;font:inherit;font-size:.82rem}
+.racing-question-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.racing-question-fields input:focus,.racing-question-fields select:focus{outline:2px solid #82bde0;outline-offset:1px}
+.racing-question-delete{justify-self:start;border:1px solid #f0c9c9;border-radius:9px;padding:8px 11px;background:#fff4f2;color:#994c45;font-size:.7rem;font-weight:900;cursor:pointer}
+.racing-question-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+.racing-question-actions button{min-height:43px;border:0;border-radius:11px;padding:0 15px;font-size:.73rem;font-weight:1000;cursor:pointer}
+.racing-question-add{background:#e1f3ff;color:#245a7b}
+.racing-question-save{background:linear-gradient(100deg,#ff9b63,#ffc34e);color:#60351e;box-shadow:0 3px 0 #d98b49}
+.racing-question-actions button:disabled{opacity:.5;cursor:not-allowed}
+.racing-question-note{margin:12px 0 0;color:#607991;font-size:.7rem;line-height:1.55}
+@media(max-width:620px){
+ .racing-question-bank{padding:14px}
+ .racing-question-heading h2{font-size:1.15rem}
+ .racing-question-options{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .racing-question-actions{display:grid;grid-template-columns:1fr}
+ .racing-question-actions button{width:100%}
+}
