@@ -140,3 +140,12 @@ Referensi resmi: https://supabase.com/docs/guides/realtime/broadcast dan https:/
 - Create dan join server menolak game yang belum aktif. Start/activate balapan memiliki guard game slug, sehingga room masa depan tidak salah masuk ke Grisan Circuit.
 - Mini Universe CI #688, Supabase Functions CI #84, dan Database Migration CI #33 lulus. Code Archive #842 cocok dengan commit source yang diuji.
 - Misi Pulau masih disabled sampai adapter/UI/hasil co-op terintegrasi. Migration belum diterapkan Production dan belum ada E2E/deployment.
+
+## Misi Pulau — integrasi room runtime (24 Desember 2026)
+- Tetap memakai Lounge, `racing_rooms`, `racing_room_players`, dan private topic `racing-room:<roomId>`; tidak ada backend room baru atau tabel aksi/game-state.
+- Host memulai lewat Edge Function lobby. Server mengunci room, menulis `active_match_id` sekali, lalu mengirim `game_start`. Anggota yang kembali dapat membuka pertandingan melalui activeMatchId dari room snapshot.
+- Broadcast client: `turn_action` hanya jika actorId = auth.uid() dan akun masih anggota room; `sync_request` hanya anggota; `state_sync` hanya host. RLS menghapus policy insert Broadcast umum. Room metadata mendapat SELECT read-only terbatas anggota untuk pemeriksaan policy.
+- Snapshot host ada di sessionStorage tab host; reconnect meminta snapshot terbaru. Host offline mem-pause permainan, tanpa host migration. Host dapat membantu giliran anggota yang tidak hadir.
+- Hasil kemenangan menggunakan RPC ledger yang sudah ada satu kali per akun, runId = matchId. Tidak ada penulisan DB per langkah.
+- Misi Pulau aktif di katalog room dan Hub, tetapi Hub mengarah ke Lounge, bukan standalone quiz wrapper.
+- Mini Universe CI #731 dan Supabase Functions CI #90 SUCCESS; Database Migration CI #44 menunggu hasil clean reset. Belum ada Production migration, deployment, atau E2E dua perangkat.
