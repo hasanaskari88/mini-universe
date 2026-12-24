@@ -1,3 +1,10 @@
+## 24 Desember 2026 — sinkronisasi prinsip dan status dokumentasi
+
+- Menyatukan `PROJECT_MASTER.md`, `ROADMAP.md`, `KNOWN_ISSUES.md`, dan kontrak integrasi agar konsisten dengan jalur Fun First: gameplay browser, satu pencatatan akhir, ledger idempoten, dan skor trust-based.
+- Menghapus instruksi lama yang bertentangan dengan integrasi game ringan; tidak mengubah runtime, database, Edge Function, atau deployment.
+- Multiplayer game tambahan dicatat sebagai pekerjaan lanjutan dengan batas: prioritaskan fondasi room/private Realtime yang ada jika sederhana dan stabil; tidak menambah polling, tabel, atau request per soal/gerakan.
+- Code Archive untuk commit dokumentasi terakhir sedang berjalan; tidak ada klaim arsip selesai sebelum workflow SUCCESS.
+
 ## 24 Desember 2026 — riwayat hasil game selaras dengan Fun First
 - Rekap admin kini menghitung hasil game Universe sebagai satu sesi selesai dari ledger; total peserta, sesi, poin, dan aktivitas terakhir ikut diperbarui.
 - Tab riwayat permainan menggabungkan attempt Grisan Circuit dan hasil game santai, menampilkan nama game, jumlah benar, poin, dan waktu.
