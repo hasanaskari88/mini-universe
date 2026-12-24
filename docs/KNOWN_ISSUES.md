@@ -440,3 +440,9 @@ Tanggal pembaruan: 24 Desember 2026. Backend Production sudah tersinkron dengan 
 - Automated source tests cover camera-relative movement, locked camera heading, pause timing and local audio contract.
 - Actual WebGL camera feel, mobile D-pad, browser audio support/autoplay behavior, and two-account/two-device room behavior still require real-device E2E. Do not mark those as passed based on CI.
 - If a browser does not support Web Audio API, the game remains playable but synthesized audio is unavailable.
+
+
+## Misi Pulau controls batch — release state
+- The source formatting issue found by CI #877 was fixed in PR #9; CI #879 and main CI #880 pass.
+- Production is READY on commit `1c83c04d371fd6f0d03e37dfc023b7ceced64987`.
+- Still pending: verify actual camera feel and controls in WebGL on desktop/mobile, browser audio behavior (including mute/autoplay restrictions), and room behavior with two accounts/devices. CI does not replace these checks.
