@@ -17,7 +17,7 @@ function getRoomGame(slug: string) { return ROOM_GAME_OPTIONS.find((game) => gam
 type RoomPlayer = { username: string; display_name: string; avatar_key: string; avatar_config?: import("../components/three-world-scene").AvatarConfig };
 type LobbyPlayer = { playerId: string; displayName: string; avatarKey: string; avatarConfig?: import("../components/three-world-scene").AvatarConfig; isReady: boolean; isHost: boolean };
 type RaceResult = { playerId: string; displayName: string; gridPosition: number | null; status: string; rank: number | null; correctCount: number; boost: number; elapsedMs: number | null };
-type LobbyRoom = { id: string; roomCode: string; hostPlayerId: string; grade: number; gameSlug: string; maxPlayers: number; status: string; startedAt: string | null; createdAt: string; expiresAt: string; players: LobbyPlayer[]; raceResults: RaceResult[] };
+type LobbyRoom = { id: string; roomCode: string; hostPlayerId: string; grade: number; gameSlug: string; activeMatchId: string | null; maxPlayers: number; status: string; startedAt: string | null; createdAt: string; expiresAt: string; players: LobbyPlayer[]; raceResults: RaceResult[] };
 type ChatMessage = { id: string; playerId: string; displayName: string; text: string; announcement: boolean };
 
 const matchIdPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -518,6 +518,7 @@ export default function LoungeRoom() {
           {room.status === "waiting" ? <button className="lounge-ready-button" disabled={roomBusy} onClick={() => void toggleReady()}>{myRoomPlayer?.isReady ? "BATAL SIAP" : "SAYA SIAP"}</button> : null}
           {myRoomPlayer?.isHost && room.gameSlug === "grisan-circuit" && room.status === "waiting" ? <button className="lounge-enter" disabled={roomBusy || room.players.length < 2} onClick={() => void startRoomRace()}>MULAI BALAPAN BERSAMA →</button> : null}
           {myRoomPlayer?.isHost && room.gameSlug === "misi-pulau" && room.status === "waiting" ? <button className="lounge-enter" disabled={roomBusy || room.players.length < 2} onClick={() => void startMissionRoom()}>MULAI MISI BERSAMA →</button> : null}
+          {room.gameSlug === "misi-pulau" && room.activeMatchId && (room.status === "starting" || room.status === "finished") ? <button className="lounge-enter" onClick={() => router.push("/games/misi-pulau?roomId=" + room.id + "&matchId=" + room.activeMatchId)}>{room.status === "finished" ? "LIHAT HASIL MISI →" : "LANJUTKAN MISI →"}</button> : null}
           <button className="lounge-leave-button" disabled={roomBusy} onClick={() => void leaveRoom()}>KELUAR & GANTI ROOM</button>
         </div>
       </div>
