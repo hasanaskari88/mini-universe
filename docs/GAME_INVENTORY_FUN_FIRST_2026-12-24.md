@@ -130,3 +130,10 @@ Broadcast dari client melalui WebSocket dapat dikirim langsung ke channel dan se
 Hasil audit source saat ini: migration `20261222041658_harden_room_lifecycle_and_server_broadcasts.sql` secara eksplisit menghapus policy lama `room members can send room broadcasts`, sedangkan migration Presence hanya mengizinkan extension `presence`. Jadi policy Broadcast send belum tersedia dan perlu migration sempit sebelum client multiplayer dapat mengirim aksi langsung. Ini perubahan policy saja, bukan tabel log atau tabel game.
 
 Dokumentasi resmi: [Broadcast](https://supabase.com/docs/guides/realtime/broadcast) dan [Realtime Authorization](https://supabase.com/docs/guides/realtime/authorization). Dokumentasi menyatakan policy authorization dihitung ketika channel di-join; Broadcast client tidak disimpan kecuali persist diminta; policy insert untuk extension broadcast dapat memberi izin kirim tanpa memberi izin persistence.
+
+## Pembaruan inventaris — Misi Pulau (24 Desember 2026)
+- Misi Pulau sudah memiliki runtime room kooperatif dan UI dasar; bukan lagi hanya keputusan arsitektur.
+- Game dipilih saat membuat room dari Lounge, berjalan di room bersama yang sama, dan muncul di Hub sebagai pintu masuk ke Lounge.
+- Roster 2–15 pemain, satu pawn tim, tiga artefak, tiga gerbang matematika. Hasil tim dicatat satu RPC per pemain setelah menang.
+- Broadcast memakai private room topic; RLS membatasi turn action per auth.uid dan snapshot pada host. Tidak ada polling atau write per langkah.
+- Status: kode, TypeScript, test suite, build, dan Deno checks lulus. Clean database migration CI #44 masih menunggu. Belum deploy Production atau E2E dua perangkat.
