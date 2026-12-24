@@ -1,3 +1,11 @@
+## 24 Desember 2026 — UX Lounge dan portal dunia game
+- Menampilkan akun aktif (nama tampilan dan kode pemain) berdampingan dengan tombol Ganti Akun.
+- Menambahkan portal game Lounge otomatis dari katalog aktif: Dikejar Macan dan Charlie Sirkus 3D.
+- Menjelaskan Room bersama saat ini khusus Grisan Circuit; game HTML tetap standalone sampai sesi multiplayer server tersedia.
+- Hall of Fame membedakan agregasi poin dari ledger dengan hasil balapan server, termasuk penjelasan saat poin semua akun masih nol.
+- Browser room kembali memakai scroll halaman normal, bukan area scroll internal.
+- Detail: [Audit UX Lounge Universe](LOUNGE_UNIVERSE_UX_AUDIT_2026-12-24.md). CI dan deployment Production batch ini menunggu.
+
 ## 24 Desember 2026 — audit hasil game HTML
 - Mengonfirmasi dua game HTML masih standalone dan seluruh skor/hasil dihitung di browser.
 - Tidak ditemukan submit server/Supabase; hasil belum masuk profil, ledger, riwayat, atau leaderboard.
