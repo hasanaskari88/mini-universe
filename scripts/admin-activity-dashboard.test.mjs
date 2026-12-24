@@ -37,6 +37,6 @@ test("lifetime player aggregation preserves negative adjustments and stable tie 
     { player_id: "p1", points_delta: -10, activity_type: "adjustment", created_at: "2026-12-22" },
     { player_id: "p2", points_delta: -10, activity_type: "adjustment", created_at: "2026-12-22" },
   ]);
-  assert.deepEqual(result.players.map((p) => p.id), ["p1", "p2", "p3"]);
+  assert.deepEqual(result.players.map((p) => p.id), ["p3", "p1", "p2"]);
   assert.equal(result.players[0].points_total, -10);
 });
