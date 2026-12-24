@@ -123,3 +123,16 @@ Koneksi repo rekanan saat ini read-only. Tidak ada perubahan pada repo rekanan, 
 - Migration baru: `20261224100000_add_admin_room_management.sql`. Migration belum diterapkan ke Supabase Production; Edge Function belum dideploy. CI dan pemeriksaan SQL masih perlu dikonfirmasi.
 - E2E wajib: admin vs akun player, force close waiting/starting/racing, race attempt aktif ditutup, membership hilang dari current room, Realtime room refresh, riwayat attempt dan poin tetap ada, serta penutupan berulang bersifat idempotent.
 - Sisa pekerjaan berikutnya: kontrol riwayat aktivitas (filter/sort/pagination dan pilihan data), dengan pemisahan data operasional dari hasil attempt/ledger. Penghapusan riwayat skor/poin tetap tidak boleh menjadi aksi massal tanpa kebijakan retensi dan dampak yang jelas.
+
+
+## 2026-12-24 — Riwayat aktivitas admin
+- [x] Source menyediakan pencarian nama/kode peserta, filter status dan jenis attempt, urutan terbaru/terlama/benar terbanyak, dan pagination 20 data.
+- [x] Endpoint mengirim total hasil dan halaman aktif; ringkasan terbaru tidak ikut berubah oleh filter.
+- [x] Tidak ada aksi hapus terhadap attempt maupun ledger poin.
+- [ ] CI TypeScript + production build untuk perubahan UI terbaru.
+- [ ] Supabase Functions Deno check untuk endpoint riwayat terbaru.
+- [ ] Code Archive setelah dokumentasi batch ini.
+- [ ] Uji browser filter, pencarian, sort, pagination, lintas halaman, dan sesi admin/player.
+- [ ] E2E room recovery/force close dua akun/perangkat.
+
+Catatan: validasi source/CI bukan bukti E2E. Tidak ada deployment Production/Preview.
