@@ -64,7 +64,27 @@ export function buildAvatarModel(c: AvatarConfig, index = 0) {
     block(0.16, 0.76, 0.055, accent, 0.25, 1.12, 0.23);
     block(0.035, 0.7, 0.035, dark, 0, 1.12, 0.26);
   }
-  if (c.outfitStyle === "varsity") {\n    block(0.18, 0.76, 0.06, accent, -0.25, 1.12, 0.23);\n    block(0.18, 0.76, 0.06, accent, 0.25, 1.12, 0.23);\n    block(0.045, 0.7, 0.04, dark, 0, 1.12, 0.27);\n    block(0.76, 0.08, 0.45, accent, 0, 1.48, 0);\n  }\n  if (c.outfitStyle === "dress") {\n    block(0.82, 0.52, 0.5, shirt, 0, 0.58, 0);\n    block(0.84, 0.08, 0.52, accent, 0, 0.83, 0);\n  }\n  if (c.outfitStyle === "spacesuit") {\n    block(0.5, 0.48, 0.06, accent, 0, 1.12, 0.24);\n    block(0.16, 0.16, 0.04, dark, 0, 1.14, 0.28);\n    for (const side of [-1, 1]) block(0.16, 0.2, 0.46, accent, side * 0.3, 1.42, 0);\n  }\n  if (c.outfitStyle === "robe") {\n    block(0.18, 0.78, 0.08, accent, -0.25, 1.12, 0.23);\n    block(0.18, 0.78, 0.08, accent, 0.25, 1.12, 0.23);\n    block(0.5, 0.1, 0.06, accent, 0, 0.91, 0.25);\n  }\n  if (c.outfitStyle === "overalls") {
+  if (c.outfitStyle === "varsity") {
+    block(0.18, 0.76, 0.06, accent, -0.25, 1.12, 0.23);
+    block(0.18, 0.76, 0.06, accent, 0.25, 1.12, 0.23);
+    block(0.045, 0.7, 0.04, dark, 0, 1.12, 0.27);
+    block(0.76, 0.08, 0.45, accent, 0, 1.48, 0);
+  }
+  if (c.outfitStyle === "dress") {
+    block(0.82, 0.52, 0.5, shirt, 0, 0.58, 0);
+    block(0.84, 0.08, 0.52, accent, 0, 0.83, 0);
+  }
+  if (c.outfitStyle === "spacesuit") {
+    block(0.5, 0.48, 0.06, accent, 0, 1.12, 0.24);
+    block(0.16, 0.16, 0.04, dark, 0, 1.14, 0.28);
+    for (const side of [-1, 1]) block(0.16, 0.2, 0.46, accent, side * 0.3, 1.42, 0);
+  }
+  if (c.outfitStyle === "robe") {
+    block(0.18, 0.78, 0.08, accent, -0.25, 1.12, 0.23);
+    block(0.18, 0.78, 0.08, accent, 0.25, 1.12, 0.23);
+    block(0.5, 0.1, 0.06, accent, 0, 0.91, 0.25);
+  }
+  if (c.outfitStyle === "overalls") {
     block(0.49, 0.43, 0.08, mat("#4c79b9"), 0, 0.96, 0.245);
     block(0.09, 0.34, 0.075, mat("#4c79b9"), -0.19, 1.34, 0.23);
     block(0.09, 0.34, 0.075, mat("#4c79b9"), 0.19, 1.34, 0.23);
@@ -97,7 +117,25 @@ export function buildAvatarModel(c: AvatarConfig, index = 0) {
     block(0.18, 0.48, 0.2, hair, 0.38, 2.03, -0.34);
     block(0.22, 0.2, 0.22, accent, 0.38, 2.27, -0.34);
   }
-  if (c.hairStyle === "bun") block(0.25, 0.22, 0.25, hair, 0, 2.64, -0.22);\n  if (c.hairStyle === "afro") {\n    for (const x of [-0.3, -0.1, 0.1, 0.3]) for (const z of [-0.18, 0.08]) block(0.2, 0.2, 0.2, hair, x, 2.53, z);\n    block(0.76, 0.18, 0.66, hair, 0, 2.45, -0.02);\n  }\n  if (c.hairStyle === "mohawk") {\n    block(0.18, 0.34, 0.62, hair, 0, 2.58, -0.02);\n    block(0.18, 0.18, 0.2, hair, 0, 2.79, -0.02);\n  }\n  if (c.hairStyle === "sidepart") {\n    block(0.42, 0.12, 0.58, hair, -0.17, 2.52, 0.02);\n    block(0.18, 0.1, 0.3, hair, 0.2, 2.48, 0.12);\n  }\n  if (c.hairStyle === "twinbun") {\n    for (const x of [-0.28, 0.28]) {\n      block(0.24, 0.22, 0.24, hair, x, 2.62, -0.16);\n      block(0.12, 0.08, 0.12, accent, x, 2.73, -0.16);\n    }\n  }
+  if (c.hairStyle === "bun") block(0.25, 0.22, 0.25, hair, 0, 2.64, -0.22);
+  if (c.hairStyle === "afro") {
+    for (const x of [-0.3, -0.1, 0.1, 0.3]) for (const z of [-0.18, 0.08]) block(0.2, 0.2, 0.2, hair, x, 2.53, z);
+    block(0.76, 0.18, 0.66, hair, 0, 2.45, -0.02);
+  }
+  if (c.hairStyle === "mohawk") {
+    block(0.18, 0.34, 0.62, hair, 0, 2.58, -0.02);
+    block(0.18, 0.18, 0.2, hair, 0, 2.79, -0.02);
+  }
+  if (c.hairStyle === "sidepart") {
+    block(0.42, 0.12, 0.58, hair, -0.17, 2.52, 0.02);
+    block(0.18, 0.1, 0.3, hair, 0.2, 2.48, 0.12);
+  }
+  if (c.hairStyle === "twinbun") {
+    for (const x of [-0.28, 0.28]) {
+      block(0.24, 0.22, 0.24, hair, x, 2.62, -0.16);
+      block(0.12, 0.08, 0.12, accent, x, 2.73, -0.16);
+    }
+  }
   // "spiky" is deliberately a short block haircut for old saved profiles.
   if (c.hairStyle === "spiky") cap.scale.set(1, 0.8, 1);
 
