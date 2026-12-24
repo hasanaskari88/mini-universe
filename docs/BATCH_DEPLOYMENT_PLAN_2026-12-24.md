@@ -1,3 +1,10 @@
+## Status batch kamera lebih tenang — selesai Production — 24 Desember 2026
+- PR #13 merged; source runtime `2c325b737e5d45838f9cb0cd6494442bf6b482ea`.
+- Main CI #890 run `51572738099` SUCCESS: 98/98 game tests, 4/4 Content Pack tests, validator, TypeScript, Production build.
+- Code Archive #1316 artifact `17761614235` cocok dengan source runtime (571,899 bytes; SHA-256 `59a7ac4544ccfdc5c05cc4a09217de9f3d3dcc60d8d5a1c2264287a897bda29e`).
+- Vercel Production `dpl_2k2iNjYo4SYbLFV24T8Gaf9pq23S` READY pada alias utama. Tidak ada Preview deployment.
+- E2E visual WebGL desktop/HP, kontrol sentuh, dan dua akun/perangkat tetap pending; pengembangan otomatis tidak dihentikan karenanya.
+
 ## Batch kamera lebih tenang — 24 Desember 2026
 - Scope kecil: tambah ruang dead zone kamera Misi Pulau menjadi 3,5 unit dan turunkan batas kecepatan follow menjadi 4,5 unit/detik; haluskan damping dan interpolasi kamera.
 - Tidak mengubah gerak avatar, kontrol keyboard/sentuh, orbit manual, checkpoint, bank soal, finish, Supabase, atau dependency.
