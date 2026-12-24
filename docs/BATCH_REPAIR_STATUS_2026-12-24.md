@@ -146,3 +146,15 @@ E2E tetap dicatat sebagai verifikasi lapangan tertunda. Ia akan ditanyakan kemba
 - Source commit 606825a sekarang mengambil sesi, memastikan user id sesuai pemain yang sedang aktif, memasang token dengan realtime.setAuth, lalu membuat dan subscribe channel. SDK tetap menangani pembaruan token berikutnya. Jika sesi tidak ada/tidak cocok, channel tidak dibuat.
 - Production migration ledger masih berhenti pada 20261223125137; migration admin-room dan readiness-optional belum diterapkan. Tidak ada perubahan Production pada audit ini.
 - Mini Universe CI dan Code Archive untuk commit 606825a sedang berjalan saat catatan ini ditulis. Uji browser dua akun/perangkat tetap menjadi bukti yang diperlukan untuk menyatakan private channel stabil.
+
+
+## Batch indikator online dan layout Lounge — 24 Desember 2026
+Audit akar masalah lengkap: [LOUNGE_ONLINE_INDICATOR_AND_LAYOUT_AUDIT_2026-12-24.md](LOUNGE_ONLINE_INDICATOR_AND_LAYOUT_AUDIT_2026-12-24.md).
+- Production Vercel aktif masih commit f11ee66b7e27202c3f64bb970a6e7502f0c7be33 (23 Desember 2026 12:52 UTC), sehingga perubahan UI/CSS di main belum tampil pada situs aktif.
+- Source sebelumnya menampilkan jumlah membership room sebagai online count dan dot hijau statis. RLS Production hanya memiliki SELECT untuk anggota room, belum ada INSERT Presence.
+- Batch A: Presence pada private topic yang sama; track setelah SUBSCRIBED, sync online keys, hitung irisan dengan roster server, tanpa polling/heartbeat.
+- Batch B: migration 20261224130000_add_room_presence_tracking_policy.sql menambahkan INSERT policy khusus extension presence untuk anggota room. Belum diterapkan ke Production.
+- Batch C: header kembali ke normal flex flow, badge dipindah ke action group, scene tidak lagi tertutup header multi-baris, browser room padding diperbaiki.
+- Source: room.tsx 9b2c657; CSS 0506cb1; migration 670bf9b; audit docs 816a208.
+- Code Archive run 51475186502 SUCCESS, artifact 17722782630 (source 670bf9b). Database Migration CI 51475186457 dan Mini Universe CI 51475186482 masih berjalan saat catatan ini dibuat.
+- Tidak ada Production migration apply/deploy. E2E dua akun/perangkat dan responsive visual test masih pending.
