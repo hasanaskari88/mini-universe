@@ -1,5 +1,7 @@
 "use client";
 
+// The server registry is the single source of truth for active Hub Game entries.
+
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
