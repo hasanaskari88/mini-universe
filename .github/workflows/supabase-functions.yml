@@ -7,6 +7,7 @@ on:
     paths:
       - "supabase/functions/**"
       - "lib/games/room-catalog.mjs"
+      - "lib/games/room-catalog.json"
       - "scripts/message-validation.test.mjs"
       - ".github/workflows/supabase-functions.yml"
   pull_request:
