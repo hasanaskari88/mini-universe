@@ -414,3 +414,13 @@ Gerbang verifikasi:
 - Code Archive #1304 SUCCESS: artifact `17760501633`, 566,193 bytes, SHA-256 `13f01f7be5cff4bf720af4efb646d3765b8513bd85b6bc38107ed29eb79bc1c4`, source commit sama dengan Production; retensi sampai 24 Maret 2027.
 - Supabase tidak berubah: tanpa migration, schema, RPC, Edge Function, Realtime, dependency, atau write tambahan.
 - E2E WebGL desktop/HP, rasa orbit kamera, kontrol sentuh, dan siklus misi penuh masih perlu pemeriksaan nyata; tidak diklaim lulus dari CI.
+
+## Batch HUD poin sementara + panduan gerbang — 24 Desember 2026
+Scope:
+1. Tampilkan preview poin berdasarkan elapsed time + wrong answers, menggunakan helper scoring yang sama dengan hasil akhir dan SQL.
+2. Perbarui preview setiap detik seiring HUD timer; saat pause/win waktu berhenti/final.
+3. Setelah 20/20 benar, tampilkan tombol panduan yang membuka peta dan mengarahkan kamera ke gerbang (0,27); tidak teleport atau menyelesaikan misi otomatis.
+4. Jangan menambah panggilan Supabase, migration, RPC, Edge Function, Realtime, atau dependency.
+
+Gerbang: regression score parity + boundary, exit bearing, UI visibility condition, seluruh game tests, Content Pack tests/validator, TypeScript, Production build, source archive; deploy Production hanya setelah seluruh pemeriksaan otomatis sukses. Visual WebGL desktop/HP dan E2E perangkat tetap dicatat terpisah.
+
