@@ -1,3 +1,15 @@
+## 24 Desember 2026 — rilis batch backend Misi Pulau dan sinkronisasi Production
+
+- Keenam migration Misi Pulau/multi-game diterapkan berurutan ke Supabase Production; ledger bertambah menjadi 41 migration.
+- Edge Functions Production diperbarui: `racing-lobby v8`, `racing-game v14`, `admin-player-management v17`, `universe-games v2`, dan `universe-broadcast v1`; semuanya ACTIVE. `leaderboard v10` tetap aktif.
+- Sebelum migration Broadcast diterapkan, audit menemukan Grisan Circuit juga memakai event `kart_position`. Policy khusus Circuit ditambahkan agar perubahan keamanan Misi Pulau tidak memutus posisi kendaraan.
+- Perbaikan deployability: `racing-lobby` memakai allowlist room game lokal yang diuji tetap sinkron dengan katalog; dependency lintas folder tidak lagi diperlukan untuk helper katalog.
+- Perbaikan parsing Bearer token pada `universe-broadcast`.
+- Deployment frontend Production tunggal dimulai dari commit kode `f93d8c5793c4d4ee80cb16ab14e6e7b1ce38cc9b`; hasil build/alias dicatat setelah status READY.
+- Validasi SQL dan Edge bundling/deploy berhasil. CI #799 sebelumnya lulus 56 game/protocol/security/checkpoint tests, 4 Content Pack tests, validator, TypeScript, dan build; regression test baru menunggu CI berikutnya.
+- E2E dua perangkat, reconnect, visual HP/desktop, dan uji beban tetap pending; tidak diklaim lulus.
+- Source archive #1147 adalah arsip terakhir sebelum batch ini. Arsip baru wajib cocok dengan HEAD terbaru dan tidak boleh digantikan klaim arsip lama.
+
 ## 24 Desember 2026 — arsitektur data terbagi dan pemrosesan offline
 
 - Menetapkan pemisahan tanggung jawab: Supabase untuk identitas/profil/room/season/ledger; repository untuk katalog, aset, soal kasual, dan Map Pack; browser untuk state sesi; Realtime untuk event sementara.
