@@ -374,3 +374,11 @@ Gerbang:
 3. Tes kontrak audio lokal; seluruh test:games, Content Pack, validator, TypeScript, dan Production build.
 4. Code Archive harus cocok dengan commit yang diuji.
 5. Deploy Production hanya setelah CI dan arsip sukses; visual/audio browser dan dua perangkat tetap dicatat sebagai E2E pending.
+
+
+### Hasil deployment batch kendali arah/jeda/audio — 24 Desember 2026
+- PR #8 + hotfix PR #9 merged ke main; source `1c83c04d371fd6f0d03e37dfc023b7ceced64987`.
+- CI #879 (PR hotfix) dan #880 (main) SUCCESS. Main: 90/90 game/protocol/regression tests, 4/4 Content Pack tests, validator, TypeScript, production build.
+- Vercel Production READY `dpl_5GJUWrYfxno4YQxLKXatvSGnUMUi`, alias utama `https://mini-universe.vercel.app`.
+- Code Archive #1292 SUCCESS; artifact `17759012072`, 560,964 bytes, SHA-256 `f0669a9b3a8f5f60e4111d29a0ba4a69ee28591129eaf5cf3ca76c851ee2c633`.
+- No Supabase migration/schema/Edge/Realtime changes. Real-device E2E remains pending.
