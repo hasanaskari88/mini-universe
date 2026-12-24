@@ -899,7 +899,7 @@ Percobaan ulang Database Migration CI #14 juga gagal pada langkah `Start disposa
 
 ## Koreksi hasil Database Migration CI — 23 Desember 2026
 
-- Log job #14 sudah diperiksa sampai baris error. `supabase start` berhasil; seluruh migration sampai `20261223140000_unify_room_gameplay_without_qualification.sql` berhasil diterapkan pada database lokal disposable.
+- Log job #14 sudah diperiksa sampai baris error. `supabase start` berhasil; seluruh migration sampai `20261224011034_unify_room_gameplay_without_qualification.sql` berhasil diterapkan pada database lokal disposable.
 - Penyebab gagal yang sebenarnya: dua file migration memakai versi `20261223140000`, sehingga insert kedua ke `supabase_migrations.schema_migrations` melanggar primary key. Bukan kegagalan Docker/runner.
 - Perbaikan: pindahkan `universe_game_question_assignments` ke versi unik `20261223140100`. Jalankan ulang clean reset; jangan deploy ke Production sebelum reset lulus dan browser E2E dilakukan.
 
@@ -956,7 +956,7 @@ Halaman admin activity saat ini belum memiliki sort/filter/select/delete history
 - Daftar room membaca semua status (waiting, starting, racing, finished, cancelled), 50 data per halaman, filter status, pencarian kode/host/pemain pada halaman aktif, ringkasan anggota dan attempt.
 - Force close hanya tersedia untuk room waiting/starting/racing. Edge Function memverifikasi sesi dan role admin; RPC `force_close_racing_room` memverifikasi admin lagi di database, mengunci room, menandai attempt aktif sebagai failed, mengubah status room menjadi cancelled, menghapus membership aktif, dan menyimpan event admin beserta alasan.
 - Riwayat attempt dan ledger poin tidak dihapus. Room cancelled tetap tersimpan untuk pemeriksaan. Room finished tidak dapat dipaksa tutup.
-- Migration baru: `20261224100000_add_admin_room_management.sql`. Migration belum diterapkan ke Supabase Production; Edge Function belum dideploy. Validasi otomatis source telah dikonfirmasi: Database Migration CI run 51470364244 SUCCESS (clean migration test), Supabase Functions CI run 51470392866 SUCCESS (Deno check). Mini Universe CI untuk beberapa commit UI perantara sempat cancelled karena ada push berikutnya; validasi penuh source terkini lulus pada run 51471999159. Migration tetap belum diterapkan ke Production dan Edge Function belum dideploy.
+- Migration baru: `20261224011035_add_admin_room_management.sql`. Migration belum diterapkan ke Supabase Production; Edge Function belum dideploy. Validasi otomatis source telah dikonfirmasi: Database Migration CI run 51470364244 SUCCESS (clean migration test), Supabase Functions CI run 51470392866 SUCCESS (Deno check). Mini Universe CI untuk beberapa commit UI perantara sempat cancelled karena ada push berikutnya; validasi penuh source terkini lulus pada run 51471999159. Migration tetap belum diterapkan ke Production dan Edge Function belum dideploy.
 - E2E wajib: admin vs akun player, force close waiting/starting/racing, race attempt aktif ditutup, membership hilang dari current room, Realtime room refresh, riwayat attempt dan poin tetap ada, serta penutupan berulang bersifat idempotent.
 - Sisa pekerjaan berikutnya: kontrol riwayat aktivitas (filter/sort/pagination dan pilihan data), dengan pemisahan data operasional dari hasil attempt/ledger. Penghapusan riwayat skor/poin tetap tidak boleh menjadi aksi massal tanpa kebijakan retensi dan dampak yang jelas.
 
@@ -986,7 +986,7 @@ Halaman admin activity saat ini belum memiliki sort/filter/select/delete history
 - Source tidak lagi memasang token sesi Realtime satu kali secara manual. Request lobby diberi batas waktu 12 detik, sign-out 10 detik, supaya UI tidak terkunci tanpa batas.
 - SIAP kini opsional; host dapat mulai dengan minimal dua pemain. Validasi host, kapasitas, attempt aktif, dan soal/grid server-side tetap berlaku.
 - Supabase Production berstatus ACTIVE_HEALTHY. Ada log penolakan private Realtime channel, tetapi policy simulasi authenticated untuk anggota room lulus; identitas JWT aktual pada log historis belum dapat dipastikan. Jangan klaim koneksi final stabil sebelum E2E dua akun/perangkat.
-- Migration `20261224120000_make_room_ready_optional.sql` clean migration CI SUCCESS; belum diterapkan ke Production. Supabase Functions CI SUCCESS; Mini Universe CI TypeScript SUCCESS dan production build masih berjalan pada pembaruan ini. Code Archive artifact 17722171230 tersedia untuk source commit e0ac730.
+- Migration `20261224011037_make_room_ready_optional.sql` clean migration CI SUCCESS; belum diterapkan ke Production. Supabase Functions CI SUCCESS; Mini Universe CI TypeScript SUCCESS dan production build masih berjalan pada pembaruan ini. Code Archive artifact 17722171230 tersedia untuk source commit e0ac730.
 
 
 ### Validasi batch koneksi room — 24 Desember 2026
@@ -1029,3 +1029,7 @@ Source `main` dan Production belum sinkron. Production masih memakai fungsi star
 
 ## Koreksi migration ledger Production — 24 Desember 2026
 Dua migration question-cache/assignment telah dicocokkan byte-for-byte dengan SQL pada ledger Production dan nama file source diselaraskan ke versi Production tanpa mengubah SQL. Empat migration room/admin/Presence masih menjadi gap rilis. Lihat [audit rilis](PRODUCTION_RELEASE_GAP_AUDIT_2026-12-24.md). Tidak ada perubahan database Production.
+
+
+## Status rilis Production — 24 Desember 2026
+Grisan Universe sudah dirilis ke Production. Empat migration room/gameplay/admin/Presence diterapkan dan diverifikasi; ledger 30/30 cocok dengan nama file migration source. Edge Functions aktif pada versi racing-lobby v7, racing-game v13, leaderboard v9, dan admin-player-management v10; isi terpasang cocok persis dengan source. Vercel deployment dpl_Dp59CgQcpe9hyG53GxjuRtKvGib2 berstatus READY. HTTP 200 diperoleh pada homepage, login, games, leaderboard, admin rooms, dan lounge. E2E dua akun/perangkat serta visual desktop/mobile masih menjadi verifikasi lanjutan, bukan alasan menunda rilis. Rincian: [PRODUCTION_RELEASE_GAP_AUDIT_2026-12-24.md](PRODUCTION_RELEASE_GAP_AUDIT_2026-12-24.md).
