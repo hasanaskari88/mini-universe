@@ -927,3 +927,13 @@
 - **Production:** Vercel READY `dpl_FBYTvmhEu1PTKLBXuSqfn6C2UBuN`, source `8dc39609e9b67135f541d3982d5e4c38ec1a835a`; alias utama `https://mini-universe.vercel.app`.
 - **Code Archive #1298:** artifact `17758464093`, 562,990 bytes, SHA-256 `cbc8c03f4b2c87f3779e69bbc7385e5d00ef6268cbf627d3c555c126fd779717`.
 - **E2E pending:** arah dan rasa kamera, sentuhan mobile, dan siklus semua 20 checkpoint masih perlu konfirmasi visual nyata di browser/perangkat; CI tidak dianggap pengganti E2E.
+
+## Batch koreksi kiri-kanan dan kamera manual Misi Pulau — 24 Desember 2026
+
+- Input lateral dibalik pada helper kamera karena hasil uji nyata pengguna menunjukkan tombol kiri/kanan masih tertukar; gerak maju/mundur dan checkpoint tidak disentuh.
+- Ditambahkan kontrol kamera manual di sisi kanan layar: putar kiri/kanan per 45 derajat dengan transisi halus, serta tombol reset ke sudut awal. Kontrol ini terpisah dari D-pad dan tidak mengubah rotasi avatar.
+- Gerak tetap dihitung dari arah pandang kamera aktual; selama kamera berputar, basis gerak mengikuti view yang sedang terlihat.
+- Regression tests diperbarui untuk arah lateral pada sudut kamera dasar/berputar, dan kontrol kamera manual, easing, reset, serta pemisahan dari input avatar.
+- Tidak ada perubahan Supabase, schema, RPC, Edge Function, Realtime, dependency, aturan checkpoint, soal, skor, atau finish.
+- Status saat PR dibuat: CI, Production deployment, dan Code Archive menunggu gerbang batch. Uji WebGL desktop/HP serta E2E nyata tetap dicatat terpisah; tidak diklaim lulus.
+
