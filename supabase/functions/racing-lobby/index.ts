@@ -192,6 +192,67 @@ Deno.serve(async (req: Request) => {
     return reply({ room: await getRoom(admin, room.id) });
   }
 
+  if (action === "start_misi_pulau") {
+    const roomId = typeof body.roomId === "string" ? body.roomId : "";
+    if (!/^[0-9a-f-]{36}$/i.test(roomId)) return reply({ error: "Room tidak valid." }, 400);
+    const room = await getRoom(admin, roomId);
+    if (!room || room.gameSlug !== "misi-pulau") return reply({ error: "Room Misi Pulau tidak ditemukan." }, 404);
+    if (room.hostPlayerId !== userId) return reply({ error: "Hanya host yang dapat memulai Misi Pulau." }, 403);
+    if (room.status !== "waiting") return reply({ error: "Room sudah dimulai atau ditutup." }, 409);
+    if (room.players.length < 2 || room.players.length > 15) return reply({ error: "Misi Pulau membutuhkan 2–15 pemain." }, 409);
+
+    const matchId = crypto.randomUUID();
+    const startedAt = new Date().toISOString();
+    const { data: changed, error: startError } = await admin.from("racing_rooms")
+      .update({ status: "starting", started_at: startedAt, updated_at: startedAt })
+      .eq("id", roomId).eq("status", "waiting").select("id").maybeSingle();
+    if (startError || !changed) return reply({ error: "Room belum dapat dimulai. Segarkan room lalu coba lagi." }, 409);
+
+    const channel = admin.channel("racing-room:" + roomId, {
+      config: { private: true, broadcast: { self: false } },
+    });
+    let sent = "error";
+    try {
+      sent = await channel.send({
+        type: "broadcast",
+        event: "game_start",
+        payload: { type: "game_start", roomId, matchId, hostPlayerId: userId },
+      });
+    } catch {
+      sent = "error";
+    } finally {
+      await admin.removeChannel(channel);
+    }
+    if (sent !== "ok") {
+      await admin.from("racing_rooms")
+        .update({ status: "waiting", started_at: null, updated_at: new Date().toISOString() })
+        .eq("id", roomId).eq("status", "starting");
+      return reply({ error: "Sinyal mulai belum terkirim. Room dikembalikan ke daftar tunggu; coba lagi." }, 503);
+    }
+    return reply({ started: true, roomId, matchId });
+  }
+
+  if (action === "finish_misi_pulau") {
+    const roomId = typeof body.roomId === "string" ? body.roomId : "";
+    if (!/^[0-9a-f-]{36}$/i.test(roomId)) return reply({ error: "Room tidak valid." }, 400);
+    const room = await getRoom(admin, roomId);
+    if (!room || room.gameSlug !== "misi-pulau") return reply({ error: "Room Misi Pulau tidak ditemukan." }, 404);
+    if (room.hostPlayerId !== userId) return reply({ error: "Hanya host yang dapat menutup Misi Pulau." }, 403);
+    if (room.status === "finished") return reply({ finished: true, duplicate: true });
+    if (room.status !== "starting") return reply({ error: "Status permainan tidak sesuai." }, 409);
+    const now = new Date().toISOString();
+    const { data: changed, error: finishError } = await admin.from("racing_rooms")
+      .update({ status: "finished", updated_at: now })
+      .eq("id", roomId).eq("status", "starting").select("id").maybeSingle();
+    if (finishError || !changed) return reply({ error: "Status selesai belum dapat disimpan." }, 409);
+    const channel = admin.channel("racing-room:" + roomId, {
+      config: { private: true, broadcast: { self: false } },
+    });
+    try { await channel.send({ type: "broadcast", event: "room_changed", payload: { roomId } }); }
+    finally { await admin.removeChannel(channel); }
+    return reply({ finished: true });
+  }
+
   if (action === "chat") {
     const roomId = typeof body.roomId === "string" ? body.roomId : "";
     if (!/^[0-9a-f-]{36}$/i.test(roomId)) return reply({ error: "Room tidak valid." }, 400);
