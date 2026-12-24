@@ -26,7 +26,7 @@ Tidak ada kewajiban memakai engine 3D, framework game, WebGL, atau library multi
 
 ## Kontrak katalog game
 
-Katalog `app/games/catalog.ts` adalah daftar resmi satu-satunya untuk Hub dan portal Lounge. Setiap game baru perlu metadata yang konsisten:
+Hub Game saat ini membaca daftar game aktif dari registry `universe_games` melalui Edge Function `universe-games` (satu request saat Hub dibuka). `app/games/catalog.ts` adalah metadata statis di source dan bukan sumber aktif Hub saat ini; jangan menganggap keduanya otomatis tersinkron. Konten permainan, soal kasual, aset, dan Map Pack tetap berada di GitHub sebagai file statis. Setiap entri game perlu metadata yang konsisten:
 
 - `id`: slug stabil, tidak berubah setelah hasil tercatat.
 - `title`, `subtitle`, `description`, `emoji`, `theme`, `tag`: informasi tampilan.
@@ -35,7 +35,7 @@ Katalog `app/games/catalog.ts` adalah daftar resmi satu-satunya untuk Hub dan po
 - `resultPolicy`: local-only atau record-on-finish.
 - `href`: jalur peluncuran yang aman dan lokal.
 
-Katalog tidak menjadi database. Metadata statis disimpan di GitHub dan dibangun bersama website. Game yang belum siap tidak perlu dipublikasikan sebagai aktif.
+Registry runtime menentukan game aktif yang tampil di Hub; paket konten dan aset statis disimpan di GitHub. Perubahan registry dan file source harus diselaraskan secara sengaja. Game yang belum siap tidak perlu dipublikasikan sebagai aktif.
 
 ## Kontrak runtime game HTML
 
@@ -153,11 +153,11 @@ Batas ini adalah target desain, bukan jaminan kapasitas. Ukur penggunaan Realtim
 2. [x] Tetapkan kontrak katalog, HTML runtime, hasil, multiplayer, dan Map Pack.
 3. [x] Selaraskan metadata katalog website dengan kontrak.
 4. [x] Tetapkan pemisahan domain data dan kontrak ContentPack JSON; tool pengolah offline menjadi opsi awal.
-5. [ ] Tambahkan validasi schema/paket dan satu Map Pack contoh saat konten pertama dibuat.
-6. [ ] Audit/siapkan policy Broadcast send anggota room.
-7. [ ] Implementasi Misi Pulau minimum: satu Map Pack, satu room, giliran, satu kondisi menang.
-8. [ ] Tambahkan game lokal kecil (Tantangan Ingatan atau Puzzle Kata) tanpa backend.
-9. [ ] CI, archive, dan E2E dua akun sebelum mengaktifkan multiplayer untuk pemain.
+5. [x] Tambahkan validator ContentPack offline dan tes tanpa dependency tambahan.\n6. [ ] Tambahkan satu Map Pack contoh saat konten pertama dibuat.
+7. [ ] Audit/siapkan policy Broadcast send anggota room.
+8. [ ] Implementasi Misi Pulau minimum: satu Map Pack, satu room, giliran, satu kondisi menang.
+9. [ ] Tambahkan game lokal kecil (Tantangan Ingatan atau Puzzle Kata) tanpa backend.
+10. [ ] CI, archive, dan E2E dua akun sebelum mengaktifkan multiplayer untuk pemain.
 
 ## Batas klaim
 
