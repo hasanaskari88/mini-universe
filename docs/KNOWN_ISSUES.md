@@ -355,3 +355,13 @@ Tanggal pembaruan: 24 Desember 2026. Backend Production sudah tersinkron dengan 
 - [x] Production deployment dpl_GHX5GZzsVidpVc6LmdXCvh4veyRv READY.
 - [ ] Pemeriksaan visual nyata pada desktop dan HP masih menunggu.
 - [ ] E2E dua akun/perangkat dan reconnect room masih menunggu.
+
+ 
+## Misi Pulau — status koreksi 3D dan koneksi — 24 Desember 2026
+- [x] Implementasi scene pulau 3D untuk mode room dan solo; aturan/peta game tidak berubah.
+- [x] Hilangkan keharusan menunggu presence echo host untuk memulai aksi setelah snapshot tersedia.
+- [x] Retry permintaan snapshot dan aksi guest otomatis; tidak lagi menampilkan pesan “Host perlu menyambungkan ulang” pada kegagalan ACK snapshot.
+- [x] Tambah regression test source untuk world 3D dan alur reconnect.
+- [ ] Jalankan seluruh CI dan TypeScript/Production build pada commit batch final.
+- [ ] Verifikasi visual WebGL pada desktop dan HP.
+- [ ] E2E dua akun/perangkat: start, giliran bergantian, gerbang matematika, reconnect host/guest, dan finish.
