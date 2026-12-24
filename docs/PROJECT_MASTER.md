@@ -1,3 +1,11 @@
+
+## Audit lanjutan — Profil Pemain dan Avatar — 24 Desember 2026
+- Audit source `main` pada halaman profil, server action, Avatar Studio, builder model 3D, thumbnail SVG, dan helper login selesai.
+- Alur yang ada konsisten: profil akun sendiri, ubah nama/avatar, preview lokal, simpan sekali melalui server action ter-allowlist, lalu revalidasi profil dan Lounge.
+- Model 3D editor dan Lounge menggunakan builder bersama; thumbnail lokal menghindari request gambar eksternal. Tidak ada perubahan schema, RLS, Auth, Supabase, atau dependency.
+- Nilai rambut `spiky` tetap kompatibilitas akun lama, bukan opsi baru; renderer dan thumbnail menangani nilai legacy.
+- Tidak ada perubahan runtime karena audit source tidak menunjukkan bug yang cukup kuat tanpa verifikasi browser. Pengujian simpan/muat ulang, kesamaan preview-thumbnail-Lounge, fallback WebGL, desktop/HP, dan dua akun/room tetap pending.
+
 ## Status kerja terbaru — Lounge Hall of Fame — 24 Desember 2026
 - PR #15 merged ke `main`; merge commit `d37aa6c6a9e63014c1f43885c3cad3fef2edd650`.
 - Perbaikan hanya membersihkan literal `\\n` yang salah di antara tombol tab leaderboard agar UI tidak menampilkan karakter escape.

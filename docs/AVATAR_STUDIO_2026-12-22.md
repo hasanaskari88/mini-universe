@@ -1,3 +1,14 @@
+
+
+## Status audit ulang di main — 24 Desember 2026
+- Implementasi editor avatar pada dokumen ini sudah menjadi bagian dari `main`; file aktif yang diperiksa: `app/profile/page.tsx`, `app/profile/actions.ts`, `app/components/avatar-customizer.tsx`, `app/components/avatar-model.ts`, dan `app/components/avatar-thumbnail.tsx`. Catatan lama tentang branch audit yang belum digabung adalah status historis per 22 Desember, bukan status saat ini.
+- Alur saat ini tetap: profil akun sendiri → edit nama/konfigurasi avatar → pratinjau 3D lokal → Simpan profil melalui server action dengan allowlist → revalidasi `/profile` dan `/lounge`.
+- Builder avatar 3D digunakan bersama oleh editor dan Lounge; thumbnail SVG dibuat lokal. Tidak ada upload foto atau layanan avatar eksternal.
+- Audit source tidak menemukan mismatch aktif antara opsi rambut di editor dan allowlist server: nilai `spiky` hanya dipertahankan untuk kompatibilitas profil lama dan sengaja tidak ditawarkan sebagai opsi baru. Model dan thumbnail mempertahankan fallback untuk data lama.
+- Riwayat poin saat ini membaca ledger milik akun aktif secara berurutan per 1.000 baris agar total poin tetap akurat; belum diubah karena penggantian dengan agregasi server akan memerlukan perubahan backend yang tidak dibutuhkan untuk batch kecil ini.
+- Tidak ditemukan bug source yang cukup kuat untuk membenarkan perubahan kode atau database tanpa uji browser. Karena itu batch ini hanya menyelaraskan status dokumentasi, bukan mengubah perilaku yang sudah berjalan.
+- Masih perlu uji nyata: simpan/muat ulang profil, avatar tampil sama pada preview/thumbnail/Lounge, fallback WebGL, ukuran layar desktop/HP, serta dua akun di room yang sama. CI tidak menggantikan pemeriksaan tersebut.
+
 # Avatar Studio — implementasi dan status 22 Desember 2026
 
 ## Tujuan dan batas
