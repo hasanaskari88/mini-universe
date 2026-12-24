@@ -1,3 +1,11 @@
+## Penyegaran dashboard admin sesuai tab aktif — 25 Desember 2026
+- PR #30 merged; runtime commit `4a3f01b84772f125ac1ab5088ad5eb68545c38f7`.
+- Dashboard awal hanya memuat `activity-summary`; tombol Segarkan memilih action sesuai tab aktif agar riwayat, klasemen, dan season tidak dibaca tanpa kebutuhan.
+- Regression test baru masuk suite `test:games`. PR CI #928 dan Main CI #929 SUCCESS: Content Pack, game/protocol/regression, validator, TypeScript, Production build.
+- Vercel Production READY `dpl_HjtZNKz35F73VbXDkMPXrD5txrNK`, source SHA cocok, alias `https://mini-universe.vercel.app` aktif. Smoke check login/root/admin activity HTTP 200; bukan uji admin terautentikasi.
+- Code Archive #1405 SUCCESS: run `51689244116`, artifact `17810391297`, 605,369 bytes, SHA-256 `d55f59c45fd30f8b7e30c50256c8e3ad68eaa80d4ed585d1f36117c8fa80f11e`, source commit runtime cocok; retensi sampai 24 Maret 2027.
+- Tidak ada perubahan Supabase, database, schema, migration, RPC, RLS, Auth, dependency, atau write baru. Misi Pulau tetap beku. Browser visual dan E2E admin dengan sesi nyata masih pending.
+
 ## Optimasi permintaan season admin — 25 Desember 2026
 - PR #29 merged; runtime commit `05220b2a207f4a84586aeab0389f9f923bb06cb9`.
 - Daftar season tidak lagi dimuat ulang setiap berpindah tab; tombol Segarkan tetap tersedia untuk fetch manual.
