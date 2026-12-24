@@ -103,3 +103,11 @@ Ada celah pemulihan saat snapshot UI tertinggal atau request leave gagal: UI tet
 - Archive run 51470890151 successful untuk source sebelumnya (b847885); archive yang mencakup commit koreksi belum terkonfirmasi.
 
 - Koreksi source 6ee3331 sudah tervalidasi oleh Mini Universe CI run 51471428749 dan Code Archive run 51471428678 (artifact 17721830406). Pengujian browser awal dan E2E dua akun/perangkat masih pending.
+
+
+## 2026-12-24 — Aksi ganti akun saat koneksi room terganggu
+- Menambahkan tombol GANTI AKUN pada header Lounge, termasuk ketika pemain berada di daftar room.
+- Aksi mencoba leave melalui Edge Function sebelum sign-out. Jika leave gagal karena lobby tidak tersedia, sign-out tetap diperbolehkan sehingga pemain dapat masuk dengan akun lain; room yang masih menyimpan membership akan dibersihkan oleh expiry atau admin room console.
+- Sign-out gagal tidak menghapus sesi dan menampilkan pesan untuk mencoba kembali.
+- Commit source: 4a95921d24c6b2069f6a3f1dc5ad7ac3e23be5b3.
+- CI dan Code Archive masih queued pada pemeriksaan terakhir; belum boleh dianggap lulus. E2E tetap menunggu.
