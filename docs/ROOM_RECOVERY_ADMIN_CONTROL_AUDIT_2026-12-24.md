@@ -110,4 +110,4 @@ Ada celah pemulihan saat snapshot UI tertinggal atau request leave gagal: UI tet
 - Aksi mencoba leave melalui Edge Function sebelum sign-out. Jika leave gagal karena lobby tidak tersedia, sign-out tetap diperbolehkan sehingga pemain dapat masuk dengan akun lain; room yang masih menyimpan membership akan dibersihkan oleh expiry atau admin room console.
 - Sign-out gagal tidak menghapus sesi dan menampilkan pesan untuk mencoba kembali.
 - Commit source: 4a95921d24c6b2069f6a3f1dc5ad7ac3e23be5b3.
-- CI dan Code Archive masih queued pada pemeriksaan terakhir; belum boleh dianggap lulus. E2E tetap menunggu.
+- Mini Universe CI run 51471999159 **SUCCESS** (TypeScript check + production build); Code Archive run 51471999039 **SUCCESS**, artifact 17721975337 untuk source commit 4a95921d24c6b2069f6a3f1dc5ad7ac3e23be5b3. E2E tetap menunggu.
