@@ -170,3 +170,10 @@ Dokumen ini adalah baseline arsitektur. Katalog metadata dan kontrak hasil ringa
 - [x] Ikon Broadcast Universe global tersedia pada root layout lintas halaman; pengumuman muncul saat dipicu.
 - [x] Pengiriman broadcast global dibatasi untuk admin melalui Edge Function, sedangkan pemain terautentikasi hanya dapat menerima.
 - [ ] Verifikasi E2E dua akun/perangkat dan uji perpindahan halaman masih menunggu; belum ada deploy Edge Function/frontend dari batch ini.
+
+## Komunikasi realtime — hasil audit 24 Desember 2026
+- Chat Room memakai Edge Function lobby yang memvalidasi membership, status room, panjang pesan, tautan, dan rate limit ringan sebelum Broadcast ke room.
+- Broadcast global memakai topic privat `universe:announcements`; hanya Edge Function server dengan verifikasi role admin yang dapat mengirim, sedangkan authenticated clients hanya membaca.
+- Listener global menjaga satu subscription untuk sesi aktif dan menampilkan pengumuman terbaru; tidak ada penyimpanan pesan atau replay offline.
+- Validasi teks dipusatkan di `supabase/functions/_shared/message-validation.js`; tes Node berjalan dalam Supabase Functions CI.
+- Policy room Broadcast INSERT yang sudah ada dibatasi pada anggota `racing-room:<uuid>`; policy ini disiapkan untuk aksi multiplayer client-side yang diskret, bukan untuk mengganti chat Edge Function saat ini.
