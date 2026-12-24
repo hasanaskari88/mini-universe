@@ -100,3 +100,10 @@ E2E tetap dicatat sebagai verifikasi lapangan tertunda. Ia akan ditanyakan kemba
 - Tidak ada aksi hapus. Attempt, hasil, dan ledger poin dipertahankan sebagai rekam evaluasi. Penghapusan hanya dapat dipertimbangkan setelah kebijakan retensi dan dampak relasi disepakati.
 - Perubahan source: UI `29eb9b3`, Edge Function `4a783e8`, CSS `76334cf`, penyempurnaan UI `639169b` dan `b847885`.
 - Mini Universe CI run `51470890053` **SUCCESS** (TypeScript check + production build); Supabase Functions CI run `51470829739` **SUCCESS** (Deno check); Code Archive run `51470890151` **SUCCESS**. Database Migration CI run `51470364244` **SUCCESS** untuk migration admin room. E2E browser dua akun/perangkat tetap menunggu. Tidak ada migration apply, Edge Function deploy, atau deploy Preview/Production.
+
+
+## 2026-12-24 — Perbaikan pemuatan awal Rekap & Klasemen
+- Audit ulang source menemukan penanda baris efek React tertulis sebagai karakter literal backslash-n pada baris yang sama. Akibatnya pemanggilan useEffect untuk memuat snapshot awal tidak dieksekusi, walaupun build sebelumnya lulus.
+- Diperbaiki agar pemuatan awal memanggil load(0) pada baris kode sebenarnya. Commit: 6ee333175161d03431b9b5c407f4c909d87623c6.
+- CI untuk commit koreksi ini belum tersedia pada pemeriksaan terakhir; jangan anggap terverifikasi sampai workflow baru selesai. Code Archive terbaru yang sudah terkonfirmasi adalah run 51470890151 untuk commit b847885. Arsip ulang setelah koreksi dan sinkronisasi dokumen masih perlu dikonfirmasi.
+- Tidak ada perubahan database/deploy. E2E tetap menunggu.
