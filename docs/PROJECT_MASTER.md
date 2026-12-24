@@ -1,3 +1,10 @@
+## Batch berjalan — dashboard aktivitas admin — 24 Desember 2026
+- Branch: `perf/admin-activity-lazy-summary`.
+- Dashboard ringkasan awal memakai exact counts, recent activity terbatas, dan aktivitas 7 hari terakhir; tidak memindai seluruh ledger.
+- Rekap peserta/klasemen dipisahkan dan dimuat hanya saat tab terkait dibuka.
+- Riwayat/filter tetap di aksi terpisah. Regression tests untuk kesetaraan angka dan distinct active users ditambahkan.
+- Menunggu PR CI, Main CI, Supabase Functions CI, Production, dan Code Archive. Misi Pulau tetap beku.
+
 ## Batch berjalan — optimasi daftar pemain dan ringkasan season — 24 Desember 2026
 - Branch: perf/admin-player-season-ledger.
 - Daftar pemain memakai pagination server-side 50 akun, pencarian nama/kode server-side, dan agregasi poin hanya untuk peserta pada halaman aktif.
