@@ -250,3 +250,11 @@ Code Archive #1139: artifact 17746594195, 509.770 byte, SHA-256 50e10253fbf2066d
 - 4/4 Content Pack tests, validator, TypeScript, dan production build lulus.
 - Code Archive #1145 (run 51537764805) SUCCESS, artifact 17746884984, 513.105 byte, SHA-256 ba96f29c773aa057b62115b9d5078c665f826c869a872241739c02a51904fd42. Source SHA sama dengan commit kode yang diuji.
 - Belum ada deploy Production atau perubahan DB. E2E private Realtime dua perangkat tetap dicatat sebagai pending, bukan dianggap lulus.
+
+
+## Batch koreksi keterbacaan Lounge — 24 Desember 2026
+- Scope runtime hanya app/globals.css: mengganti pola starfield bergerak menjadi dot texture statis yang jarang; latar biru muda/lavender/krim; header navy-teal; kartu putih; tipografi gelap konsisten.
+- Perbaikan target: empty-state room dan link avatar/profil diberi permukaan putih, teks gelap, ukuran/line-height nyaman, serta focus-visible.
+- Regression test: scripts/lounge-background.test.mjs memeriksa overlay, reduced motion, palet final, empty-state, dan link profil.
+- Tidak ada perubahan gameplay, room protocol, Supabase, Edge Functions, atau struktur database.
+- Gerbang rilis: Mini Universe CI lengkap + Code Archive pada source commit yang sama; satu Production deployment setelah CI sukses. Visual browser desktop/HP dan E2E nyata tetap dicatat terpisah.
