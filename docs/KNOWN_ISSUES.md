@@ -64,6 +64,6 @@ Status audit pendukung: [Audit Terpadu Admin, Lounge, Hub Game, dan Hasil](UNIVE
 
 
 ## 24 Desember 2026 — Batas riwayat aktivitas
-- Riwayat admin sudah memiliki pencarian/filter/sort/pagination di source; CI dan uji browser untuk batch ini masih menunggu.
+- Riwayat admin sudah memiliki pencarian/filter/sort/pagination di source; CI dan Code Archive sukses (run `51470890053`, `51470829739`, `51470890151`), sedangkan uji browser masih menunggu.
 - Penghapusan riwayat belum tersedia dengan sengaja. Attempt dan ledger adalah catatan evaluasi; hapus massal tanpa retensi dan audit dapat merusak rekap/klasemen.
 - Migration admin room dan Edge Function room console masih belum diterapkan/deploy ke Production; verifikasi E2E tetap tertunda.
