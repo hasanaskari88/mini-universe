@@ -158,3 +158,10 @@ Audit akar masalah lengkap: [LOUNGE_ONLINE_INDICATOR_AND_LAYOUT_AUDIT_2026-12-24
 - Source: room.tsx 9b2c657; CSS 0506cb1; migration 670bf9b; audit docs 816a208.
 - Code Archive run 51475186502 SUCCESS, artifact 17722782630 (source 670bf9b). Database Migration CI 51475186457 dan Mini Universe CI 51475186482 masih berjalan saat catatan ini dibuat.
 - Tidak ada Production migration apply/deploy. E2E dua akun/perangkat dan responsive visual test masih pending.
+
+
+### Koreksi media query akhir — 24 Desember 2026
+- Audit pasca-patch menemukan override responsif lama yang masih mengembalikan padding browser 100px dan posisi judul 74px. Sudah diperbaiki pada CSS commit 361b09b.
+- Database Migration CI run 51475186457 SUCCESS (seluruh migration berhasil diterapkan pada database lokal kosong, stack lokal dihentikan).
+- Mini Universe CI 51475534686 dan Code Archive 51475534420 untuk CSS final sedang berjalan.
+- Production masih commit f11ee66; tidak ada apply/deploy Production atau E2E.
