@@ -375,3 +375,10 @@ Dua migration question-cache/assignment terbukti cocok byte-for-byte dengan SQL 
 - [ ] E2E dua perangkat, reconnect, dan uji kapasitas nyata tetap pending; pekerjaan kode tidak dihentikan menunggunya.
 
 Catatan ini menjadi status terbaru dan mengoreksi checklist historis yang masih menyebut room Misi Pulau minimal dua pemain.
+
+
+### Verifikasi koreksi roster satu pemain — 24 Desember 2026
+- Snapshot Realtime kini menerima roster 1–15 pemain; regression test baru memastikan room satu pemain dapat memulihkan snapshot host.
+- Mini Universe CI #770 (run 51523016788) SUCCESS pada commit c2627d7efcdf97417e1c0318d68e234592cb4a76: 46/46 game/protocol/regression tests, 4/4 Content Pack tests, validasi paket, TypeScript, dan production build lulus.
+- Code Archive #1040 (run 51523016830) SUCCESS, artifact 17741869121, 482.371 byte, source SHA c2627d7efcdf97417e1c0318d68e234592cb4a76.
+- Ini verifikasi kode dan build, bukan E2E. Migration Production, deployment, dan pengujian dua perangkat masih pending.
