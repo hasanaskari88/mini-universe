@@ -1,4 +1,4 @@
--- Misi Pulau free-roam: independent player movement, 15-question runs, and durable speed records.
+-- Misi Pulau free-roam: independent player movement, 20-question runs, and durable speed records.
 -- Broadcast movement remains ephemeral; only milestone checkpoints and final results touch Postgres.
 
 drop policy if exists "misi pulau players can send own realtime updates" on realtime.messages;
@@ -47,8 +47,8 @@ create table if not exists public.misi_pulau_records (
   season_id uuid not null references public.universe_seasons(id) on delete restrict,
   mode text not null check (mode in ('solo','room')),
   elapsed_ms integer not null check (elapsed_ms between 1000 and 7200000),
-  correct_count smallint not null check (correct_count between 0 and 15),
-  total_questions smallint not null check (total_questions = 15),
+  correct_count smallint not null check (correct_count between 0 and 20),
+  total_questions smallint not null check (total_questions = 20),
   wrong_answers smallint not null default 0 check (wrong_answers between 0 and 1000),
   points_awarded integer not null check (points_awarded between 0 and 5000),
   completed_at timestamptz not null default now(),
@@ -87,7 +87,7 @@ begin
   if caller_id is null then raise exception 'authentication_required'; end if;
   if p_run_id is null
      or p_elapsed_ms is null or p_elapsed_ms < 1000 or p_elapsed_ms > 7200000
-     or p_correct_count <> 15 or p_total_questions <> 15
+     or p_correct_count <> 20 or p_total_questions <> 20
      or p_wrong_answers is null or p_wrong_answers < 0 or p_wrong_answers > 1000
      or p_mode not in ('solo','room') then
     raise exception 'invalid_misi_pulau_result';
@@ -178,9 +178,9 @@ begin
     raise exception 'invalid_checkpoint_position';
   end if;
   question_ids := p_checkpoint->'completedQuestionIds';
-  if jsonb_typeof(question_ids) <> 'array' or jsonb_array_length(question_ids) > 15
+  if jsonb_typeof(question_ids) <> 'array' or jsonb_array_length(question_ids) > 20
      or exists(select 1 from jsonb_array_elements_text(question_ids) as q(value)
-       where q.value !~ '^soal-(0[1-9]|1[0-5])$')
+       where q.value !~ '^soal-(0[1-9]|1[0-9]|20)$')
      or jsonb_array_length(question_ids) <>
        (select count(distinct q.value) from jsonb_array_elements_text(question_ids) as q(value)) then
     raise exception 'invalid_checkpoint_questions';
