@@ -347,3 +347,7 @@
 ## 2026-12-24
 - Admin activity history: search by participant name/code, filter by status and session type, sort by time or correct answers, and paginate 20 rows.
 - No deletion of attempt history or points ledger.
+
+
+## 2026-12-24
+- Fixed automatic initial data loading on the admin activity page.
