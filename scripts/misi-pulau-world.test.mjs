@@ -107,9 +107,10 @@ test("audio is generated locally and does not call Supabase or remote media",()=
  assert.doesNotMatch(audio,/fetch\(|supabase|https?:\/\//i);
 });
 
-test("camera heading stays locked to its initial view while avatar facing changes",()=>{
+test("camera follow heading is independent from avatar yaw and movement reads the actual view",()=>{
  assert.match(world,/stepCameraFollow\(cameraFollow,\{x:local\.position\.x,z:local\.position\.z,yaw:cameraFollow\.yaw\},dt\)/);
- assert.match(world,/cameraRelativeMovement\(\{x:mx,y:mz\},cameraFollow\.yaw\)/);
+ assert.match(world,/camera\.getWorldDirection\(viewDirection\)/);
+ assert.match(world,/cameraRelativeMovement\(\{x:mx,y:mz\},cameraViewYaw\(viewDirection\)\)/);
 });
 
 test("movement uses the actual camera view yaw and never reads avatar yaw",()=>{
@@ -117,7 +118,7 @@ test("movement uses the actual camera view yaw and never reads avatar yaw",()=>{
  assert.ok(Math.abs(forward.x-0.6)<1e-9);
  assert.ok(Math.abs(forward.z-0.8)<1e-9);
  const right=cameraRelativeMovement({x:1,y:0},cameraViewYaw({x:0,y:0,z:1}));
- assert.deepEqual(right,{x:1,z:0});
+ assert.equal(right.x,1);assert.ok(Math.abs(right.z)<1e-9);
  assert.match(world,/camera\.getWorldDirection\(viewDirection\);const direction=cameraRelativeMovement/);
  assert.doesNotMatch(world,/cameraRelativeMovement\(\{x:mx,y:mz\},local\.rotation\.y\)/);
 });
