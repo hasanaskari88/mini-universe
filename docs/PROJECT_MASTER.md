@@ -6,7 +6,7 @@
 - Grisan Circuit solo menampilkan dua rival AI lokal. Mereka bukan akun dummy dan tidak menambah beban Supabase; race room tetap memakai peserta room sungguhan.
 - RPC Supabase di halaman Misi Pulau kini dipanggil dengan konteks client terikat; regression test ditambahkan setelah audit menemukan potensi kegagalan runtime.
 - Mini Universe CI #765 SUCCESS pada source commit 4419df90eb3ea0c20df6cf71f4266c56dbbf1ccd: 45 game/protocol/regression tests, 4 Content Pack tests, TypeScript, dan production build lulus. Code Archive #1027 cocok dengan source commit tersebut.
-- Batch backend Production telah diterapkan: keenam migration multi-game/Misi Pulau aktif dan tervalidasi lewat query skema; Edge Functions `racing-lobby v8`, `racing-game v14`, `admin-player-management v17`, `universe-games v2`, dan `universe-broadcast v1` ACTIVE. Frontend Production sedang dibangun pada commit `f93d8c5793c4d4ee80cb16ab14e6e7b1ce38cc9b`; E2E dua perangkat tetap pending.
+- Batch backend Production telah diterapkan: keenam migration multi-game/Misi Pulau aktif dan tervalidasi lewat query skema; Edge Functions `racing-lobby v8`, `racing-game v14`, `admin-player-management v17`, `universe-games v2`, dan `universe-broadcast v1` ACTIVE. Frontend Production `dpl_6okXHhcR2zcNCvtF6ae8jYPMYhk6` READY pada commit `f93d8c5793c4d4ee80cb16ab14e6e7b1ce38cc9b`; E2E dua perangkat tetap pending.
 
 
 ## Arsitektur data terbagi
@@ -31,7 +31,7 @@
 Grisan Universe tetap berfokus pada dunia bermain dan belajar: **Login → Lounge/Room → SIAP opsional → host mulai → countdown → lima soal server/BOOST → finish → hasil, riwayat, dan leaderboard**. Hub Game berisi permainan tambahan dan tidak menggantikan Grisan Circuit.
 
 ## Status integrasi game ringan — 24 Desember 2026\n- Game tambahan berjalan di browser; Dikejar Macan dan Charlie Sirkus 3D mengirim satu ringkasan akhir melalui RPC idempoten.\n- Hall of Fame Poin Universe menjumlahkan ledger season aktif, termasuk `universe_game`; mode Hasil Balapan tetap terpisah.\n- Rekap admin kini menggabungkan game santai dan attempt Grisan Circuit dalam total sesi, aktivitas terbaru, dan riwayat permainan. Edge Function `admin-player-management` v16 aktif.\n- Skor game santai adalah gamifikasi trust-based, bukan nilai akademik resmi. Browser E2E dan verifikasi tampilan hasil tetap belum dilakukan.\n\n## Status Production — batch backend Misi Pulau 24 Desember 2026
-- Website: https://grisan-universe-heins14-6684.vercel.app. Deployment frontend terbaru sedang diproses dari source commit `f93d8c5793c4d4ee80cb16ab14e6e7b1ce38cc9b`; perbarui status deployment setelah build selesai.
+- Website: https://grisan-universe-heins14-6684.vercel.app. Deployment Production `dpl_6okXHhcR2zcNCvtF6ae8jYPMYhk6` READY, alias aktif `https://grisan-universe-heins14-6684.vercel.app`, source commit `f93d8c5793c4d4ee80cb16ab14e6e7b1ce38cc9b`.
 - Supabase Production `zkafqrtlobkelyaprncx`: 41 migration tercatat; keenam migration room game, policy Broadcast, registrasi Misi Pulau, active match, checkpoint solo, dan hardening checkpoint telah diterapkan.
 - Verifikasi SQL pasca-migration: kolom `game_slug` dan `active_match_id` tersedia; tabel `misi_pulau_progress` tersedia; Misi Pulau terdaftar aktif; empat policy Broadcast spesifik yang diharapkan tersedia.
 - Edge Functions ACTIVE: `racing-lobby v8`, `racing-game v14`, `admin-player-management v17`, `universe-games v2`, `universe-broadcast v1`, `leaderboard v10`.
