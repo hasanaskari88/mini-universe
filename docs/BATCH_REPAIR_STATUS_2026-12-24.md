@@ -109,3 +109,12 @@ E2E tetap dicatat sebagai verifikasi lapangan tertunda. Ia akan ditanyakan kemba
 - Tidak ada perubahan database/deploy. E2E tetap menunggu.
 
 - Validasi koreksi commit 6ee3331: Mini Universe CI run 51471428749 SUCCESS (TypeScript check + production build); Code Archive run 51471428678 SUCCESS, artifact 17721830406. E2E browser masih menunggu. Archive ini mencakup source yang dikoreksi; perubahan dokumentasi setelahnya menunggu archive berikutnya.
+
+
+## 2026-12-24 — Akses ganti akun dari Lounge
+- Menambahkan aksi **GANTI AKUN** pada header Lounge, baik saat berada di daftar room maupun di dalam room.
+- Jika ada room aktif, aplikasi mencoba menjalankan leave server-side terlebih dahulu. Jika lobby sedang tidak dapat dihubungi, proses sign-out tetap dilanjutkan agar pemain tidak terkunci pada akun tersebut; membership yang gagal dibersihkan bergantung pada expiry room atau pemulihan admin.
+- Setelah sign-out berhasil, pemain diarahkan ke /login. Jika sign-out gagal, sesi tetap ada dan UI menampilkan pesan agar pemain mencoba kembali.
+- Source commit: 4a95921d24c6b2069f6a3f1dc5ad7ac3e23be5b3.
+- Mini Universe CI run 51471999159 dan Code Archive run 51471999039 baru masuk antrean saat catatan ini dibuat; hasil belum dikonfirmasi.
+- Belum ada deploy Preview/Production, perubahan database, atau deploy Edge Function. Uji manual ganti akun dan room recovery tetap menunggu.
