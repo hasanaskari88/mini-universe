@@ -1121,3 +1121,31 @@ html:has(.buto-playing),body:has(.buto-playing){height:100%;overflow:hidden}
 .room-browser .lounge-account-chip:focus-visible,.lounge-world-summary:focus-visible,.lounge-game-pagination button:focus-visible,.lounge-world-copy>a:focus-visible{outline:3px solid #ffb64d;outline-offset:3px}
 
 /* Archive sync: release verification notes recorded on 2026-12-24. */
+
+
+/* Season controls — admin Hall of Fame management */
+.admin-season-panel{display:grid;gap:18px;margin-top:18px}
+.admin-season-intro{padding:18px;border:2px solid #fff;border-radius:20px;background:linear-gradient(120deg,#fff5c9,#e8f8ff);box-shadow:0 5px 0 #e8d38b}
+.admin-season-intro>span{color:#9b6b27;font-size:10px;font-weight:1000;letter-spacing:.09em}
+.admin-season-intro h2{margin:7px 0;color:#294f78}
+.admin-season-intro p{margin:0;color:#607d94;font-size:13px;line-height:1.55}
+.admin-season-create{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;align-items:end;padding:16px;border:1px solid #dcebf2;border-radius:17px;background:#fff}
+.admin-season-create label{grid-column:1/-1;color:#385b79;font-size:12px;font-weight:900}
+.admin-season-create input{min-width:0;padding:11px 12px;border:2px solid #d5e9f0;border-radius:11px;color:#294d6a}
+.admin-season-create button{padding:11px 15px;border:0;border-radius:11px;background:linear-gradient(100deg,#ffbd4c,#ff8e62);color:#693d25;font-size:11px;font-weight:1000}
+.admin-season-create button:disabled{opacity:.5;cursor:not-allowed}
+.admin-season-message{margin:0;padding:11px 13px;border-radius:12px;background:#e5f8ec;color:#276344;font-size:12px}
+.admin-season-history{display:grid;gap:10px}
+.admin-season-history>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.admin-season-history h3{margin:0;color:#315779;font-size:16px}
+.admin-season-history>article{padding:14px;border:1px solid #e0ebf1;border-radius:15px;background:#fff}
+.admin-season-history>article.is-active{border:2px solid #efce72;background:#fffbed}
+.admin-season-title{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.admin-season-title strong{color:#2c5277;font-size:14px}
+.admin-season-title span{padding:5px 8px;border-radius:999px;background:#e4f5ec;color:#2c7657;font-size:9px;font-weight:1000}
+.admin-season-history>article:not(.is-active) .admin-season-title span{background:#edf1f5;color:#65788a}
+.admin-season-history>article>small{display:block;margin-top:5px;color:#71879a;font-size:10px}
+.admin-season-stats{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:11px;color:#6b8194;font-size:10px}
+.admin-season-stats b{color:#315a7b;font-size:13px}
+.lounge-season-label{display:block;margin-top:4px;color:#ed9a42!important;font-size:10px!important;font-weight:900}
+@media(max-width:560px){.admin-season-create{grid-template-columns:1fr}.admin-season-create label{grid-column:auto}.admin-season-create button{width:100%}.admin-season-stats{gap:7px 12px}}
