@@ -48,6 +48,10 @@ export default function LoungeRoom() {
   const [roomChannelReady, setRoomChannelReady] = useState(false);
   const [onlinePlayerKeys, setOnlinePlayerKeys] = useState<string[]>([]);
   const [roomPresenceReady, setRoomPresenceReady] = useState(false);
+  const [gamePage, setGamePage] = useState(0);
+  const gamesPerPage = 4;
+  const gamePageCount = Math.max(1, Math.ceil(loungeGames.length / gamesPerPage));
+  const visibleGames = loungeGames.slice(gamePage * gamesPerPage, (gamePage + 1) * gamesPerPage);
 
   const lobbyAction = useCallback(async (action: string, payload: Record<string, unknown> = {}) => {
     const { data, error } = await withRequestTimeout(
@@ -375,12 +379,13 @@ export default function LoungeRoom() {
     <header className="lounge-topbar">
       <Link href="/" className="lounge-brand">✦ GRISAN UNIVERSE</Link>
       <div className="lounge-browser-status">{loading ? "MENGHUBUNGKAN" : "PILIH ROOM"}</div>
-      <div className="lounge-account-chip"><span>AKUN AKTIF</span><strong>{player?.display_name || (loading ? "Memuat akun…" : "Profil belum tersedia")}</strong><small>{player?.username ? `KODE ${player.username}` : loading ? "Mengambil identitas" : "Kode tidak tersedia"}</small></div>
-      <Link className="lounge-game-hub" href="/games">🎮 HUB GAME</Link>
+      <div className="lounge-account-chip" title={player?.username ? `Kode pemain: ${player.username}` : "Akun pemain"}><strong>{player?.display_name || player?.username || (loading ? "Memuat…" : "Profil belum tersedia")}</strong></div>
+      
       <button type="button" className="lounge-back-rooms" disabled={roomBusy} onClick={() => void switchAccount()}>GANTI AKUN</button>
       <Link className="lounge-profile" href="/profile" aria-label="Profil pemain">{player ? <AvatarThumbnail config={player.avatar_config} avatarKey={player.avatar_key} name={player.display_name}/> : "👤"}</Link>
     </header>
     <section className="room-browser-content">
+      <div className="room-browser-main">
       <div className="room-browser-heading"><span>SELAMAT DATANG DI GRISAN UNIVERSE</span><h1>Temukan Ruang Bermain</h1><p>Berkumpul bersama teman, jelajahi portal game, dan kumpulkan pengalaman bermain.</p></div>
       <div className="room-browser-actions">
         <small className="room-start-note">POSISI START ACAK OTOMATIS</small>
@@ -391,14 +396,18 @@ export default function LoungeRoom() {
           <button disabled={roomBusy || roomCode.length !== 6}>GABUNG</button>
         </form>
       </div>
-      <section className="lounge-world-portals" aria-label="Portal dunia game">
-        <div className="lounge-world-heading"><span>🪄 JELAJAHI UNIVERSE</span><h2>Pilih dunia permainanmu</h2><p>Setiap portal membawa petualangan yang berbeda.</p></div>
-        <div className="lounge-world-grid">{loungeGames.map((game) => <article className={`lounge-world-card lounge-world-${game.theme}`} key={game.id}>
-          <div className="lounge-world-art" aria-hidden="true"><span>{game.emoji}</span></div>
-          <div className="lounge-world-copy"><small>{game.tag}</small><strong>{game.title}</strong><span>{game.subtitle}</span><Link href={game.href}>MASUK PORTAL <b>→</b></Link></div>
-        </article>)}</div>
-        <p className="lounge-room-mode-note">Room bersama saat ini mendukung Grisan Circuit (balapan multiplayer). Game di Hub Game dapat dimainkan langsung; mode room bersama untuk setiap game akan ditambahkan setelah sesi server game tersebut tersedia.</p>
-      </section>
+      <details className="lounge-world-dropdown">
+        <summary className="lounge-world-summary">🪄 JELAJAHI UNIVERSE <span>{loungeGames.length} GAME</span><b>⌄</b></summary>
+        <section className="lounge-world-portals" aria-label="Portal dunia game">
+          <div className="lounge-world-grid">{visibleGames.map((game) => <article className={`lounge-world-card lounge-world-${game.theme}`} key={game.id}>
+            <div className="lounge-world-art" aria-hidden="true"><span>{game.emoji}</span></div>
+            <div className="lounge-world-copy"><small>{game.tag}</small><strong>{game.title}</strong><span>{game.subtitle}</span><Link href={game.href}>MAIN <b>→</b></Link></div>
+          </article>)}</div>
+          {gamePageCount > 1 ? <div className="lounge-game-pagination"><button type="button" disabled={gamePage===0} onClick={()=>setGamePage(page=>Math.max(0,page-1))}>←</button><span>{gamePage+1} / {gamePageCount}</span><button type="button" disabled={gamePage>=gamePageCount-1} onClick={()=>setGamePage(page=>Math.min(gamePageCount-1,page+1))}>→</button></div> : null}
+          <p className="lounge-room-mode-note">Room bersama: Grisan Circuit. Game lain dibuka sebagai permainan mandiri.</p>
+          <Link className="lounge-world-all-games" href="/games">BUKA KATALOG GAME LENGKAP →</Link>
+        </section>
+      </details>
       <div className="room-list-heading"><strong>ROOM BALAPAN TERSEDIA</strong><span>{rooms.length} ROOM</span></div>
       {loading ? <div className="room-empty-state">Menghubungkan ke Universe...</div> : rooms.length ? <div className="room-list-grid">
         {rooms.map((item) => <article className="room-list-card" key={item.id}>
@@ -410,7 +419,8 @@ export default function LoungeRoom() {
       </div> : <div className="room-empty-state"><strong>Belum ada room terbuka.</strong><span>Buat room pertama dan undang teman menggunakan kode room.</span></div>}
       {roomError ? <p className="room-browser-error" role="alert">{roomError}</p> : null}
       <Link className="room-browser-profile-link" href="/profile">Atur avatar dan profil →</Link>
-      <LoungeLeaderboard/>
+      </div>
+      <aside className="room-browser-hall"><LoungeLeaderboard/></aside>
     </section>
   </main>;
 
@@ -424,7 +434,7 @@ export default function LoungeRoom() {
       <Link href="/" className="lounge-brand">✦ GRISAN UNIVERSE</Link>
       <div className="lounge-top-actions">
         <span className={roomChannelReady && roomPresenceReady ? "lounge-online is-connected" : "lounge-online is-connecting"} aria-live="polite"><i/> {roomChannelReady ? (roomPresenceReady ? onlineCount + " ONLINE" : "STATUS ONLINE TIDAK TERSEDIA") : "MENYAMBUNG"}</span>
-        <span className="lounge-room-toggle">ROOM {room.roomCode} · {room.players.length}/{room.maxPlayers}</span><div className="lounge-account-chip"><span>AKUN AKTIF</span><strong>{player?.display_name || (loading ? "Memuat akun…" : "Profil belum tersedia")}</strong><small>{player?.username ? `KODE ${player.username}` : loading ? "Mengambil identitas" : "Kode tidak tersedia"}</small></div><button type="button" className="lounge-back-rooms" disabled={roomBusy} onClick={() => void leaveRoom()}>← DAFTAR ROOM</button><button type="button" className="lounge-back-rooms" disabled={roomBusy} onClick={() => void switchAccount()}>GANTI AKUN</button><Link className="lounge-game-hub" href="/games">🎮 HUB GAME</Link>
+        <span className="lounge-room-toggle">ROOM {room.roomCode} · {room.players.length}/{room.maxPlayers}</span><div className="lounge-account-chip" title={player?.username ? `Kode pemain: ${player.username}` : "Akun pemain"}><strong>{player?.display_name || player?.username || (loading ? "Memuat…" : "Profil belum tersedia")}</strong></div><button type="button" className="lounge-back-rooms" disabled={roomBusy} onClick={() => void leaveRoom()}>← DAFTAR ROOM</button><button type="button" className="lounge-back-rooms" disabled={roomBusy} onClick={() => void switchAccount()}>GANTI AKUN</button>
       <Link className="lounge-profile" href="/profile" aria-label="Ubah avatar">{player ? <AvatarThumbnail config={player.avatar_config} avatarKey={player.avatar_key} name={player.display_name}/> : "👤"}</Link></div>
     </header>
     {announcement ? <div className="lounge-announcement" role="status"><span>📢</span><div><b>PENGUMUMAN ROOM</b><strong>{announcement}</strong></div></div> : null}
