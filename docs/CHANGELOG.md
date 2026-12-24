@@ -1,3 +1,9 @@
+## Penyesuaian lanjutan kamera Misi Pulau — 24 Desember 2026
+- Audit source setelah PR #13 menemukan faktor interpolasi posisi kamera 3D masih `3.8`, walau rencana batch menyebut kamera diperlambat. Faktor diturunkan menjadi `2.8` agar kamera mengejar lebih bertahap; dead zone 3,5 unit dan batas follow 4,5 unit/detik tetap.
+- Nama regression test dead zone diperbarui agar menyebut nilai aktual 3,5 unit; assertion interpolasi disinkronkan dengan `2.8`.
+- Tidak mengubah kecepatan/avatar controls, orbit manual, checkpoint, soal, multiplayer, skor, finish, Supabase, atau dependency.
+- Status: branch `fix/misi-pulau-camera-interpolation-sync`; menunggu CI, merge, deployment Production, dan arsip final. Uji WebGL desktop/HP tetap pending.
+
 ## Rilis Production — kamera Misi Pulau lebih tenang — 24 Desember 2026
 - PR #13 merged ke `main`; runtime source commit `2c325b737e5d45838f9cb0cd6494442bf6b482ea`.
 - Dead zone kamera diperlebar dari 2,2 menjadi 3,5 unit; damping follow diperlambat, batas follow menjadi 4,5 unit/detik, dan interpolasi posisi kamera 3D diturunkan agar gerak lebih lembut.
