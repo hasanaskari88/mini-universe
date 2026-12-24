@@ -1007,3 +1007,9 @@ Halaman admin activity saat ini belum memiliki sort/filter/select/delete history
 - Batch main menambahkan Presence private-channel, policy INSERT khusus extension presence, dan header normal-flow agar badge tidak menutupi scene/teks.
 - Audit detail: docs/LOUNGE_ONLINE_INDICATOR_AND_LAYOUT_AUDIT_2026-12-24.md.
 - Source dan migration ada di main; migration belum diterapkan dan Production belum dideploy. E2E dua akun/perangkat masih pending.
+
+
+### Koreksi akhir media query Lounge — 24 Desember 2026
+- Override mobile lama yang masih memaksa padding browser 100px dan judul scene top 74px telah dibersihkan pada CSS commit 361b09b.
+- Database Migration CI 51475186457 SUCCESS dari database kosong; Mini Universe CI dan Code Archive untuk CSS final sedang berjalan.
+- Audit lengkap tetap di docs/LOUNGE_ONLINE_INDICATOR_AND_LAYOUT_AUDIT_2026-12-24.md.
