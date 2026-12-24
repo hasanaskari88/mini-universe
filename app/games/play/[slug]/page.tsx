@@ -52,7 +52,13 @@ export default function UniverseGamePlayerPage() {
 
     try {
       const supabase = createClient();
-      const { data, error } = await supabase.rpc("record_universe_game_result", {
+      const rpc = (supabase as unknown as {
+        rpc: (name: string, args: Record<string, unknown>) => PromiseLike<{
+          data: unknown;
+          error: { message: string } | null;
+        }>;
+      }).rpc;
+      const { data, error } = await rpc("record_universe_game_result", {
         p_game_slug: slug,
         p_run_id: result.runId,
         p_points: result.points,
