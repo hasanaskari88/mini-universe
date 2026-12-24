@@ -419,3 +419,4 @@ Catatan: validasi source/CI bukan bukti E2E. Tidak ada deployment Production/Pre
 - [ ] Setelah SUBSCRIBED, kirim aksi bergiliran langsung lewat WebSocket tanpa Edge Function/query database per aksi.
 - [ ] Reconnect membuat satu proses authorization/join baru; tidak membuat channel ganda.
 - Referensi perilaku: dokumentasi Supabase Broadcast dan Realtime Authorization.
+\n\n## ContentPack validator — 24 Desember 2026\n- [x] Tes Node bawaan menerima paket valid.\n- [x] Tes menolak metadata wajib yang hilang dan timestamp tidak valid.\n- [x] Tes menolak ID item duplikat dan ID yang tidak sesuai format.\n- [x] Tes menolak source tidak didukung dan `items` bukan array.\n- [x] CI menjalankan `npm run test:content-packs` dan `npm run validate:content-packs`.\n- [ ] Tambahkan tes referensi aset/struktur Map Pack setelah format paket konkret tersedia.\n- [ ] Belum ada browser E2E atau paket konten produksi pada batch ini.\n
