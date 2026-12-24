@@ -630,3 +630,11 @@
 - Tes protokol mencakup pengikatan room/match, aktor giliran, batas payload, host snapshot, roster, map deterministik, artefak, gerbang/tantangan, status finish, serta penerimaan snapshot sequence yang sama untuk pemulihan reconnect.
 - Code Archive #777 (run `51512346094`) **SUCCESS**, artifact `17738141191`, 455.385 byte, source commit `c9df036ba764753fe3d591d0d3135e959320df62`.
 - Belum ada adapter Realtime, UI/launch room, result RPC Misi Pulau, perubahan Supabase Production, deployment, atau E2E dua akun. Arsip setelah pembaruan dokumentasi ini harus dicocokkan lagi dengan HEAD terbaru.
+
+## 24 Desember 2026 — Lounge room memilih game
+- Menambahkan katalog game room terpisah: Grisan Circuit aktif, Misi Pulau tercatat sebagai opsi mendatang yang belum dapat dipilih.
+- Menambahkan pilihan game pada form Buat Room serta menampilkan nama game, kode room, host, jumlah pemain, dan status pada daftar room.
+- Menambahkan kolom `racing_rooms.game_slug` dengan default Grisan Circuit dan RPC create-room versi game-aware; room lama tetap kompatibel.
+- Lobby memvalidasi slug di server; racing-game memeriksa game room sebelum start/activate untuk mencegah room game lain salah masuk ke balapan.
+- Menambahkan tes katalog dan memasukkannya ke `npm run test:games`; CI Supabase Functions ikut memantau katalog bersama.
+- Migration belum diterapkan di Production; belum ada deployment atau E2E. Status CI dan arsip menunggu hasil workflow.
