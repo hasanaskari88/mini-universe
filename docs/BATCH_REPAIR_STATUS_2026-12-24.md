@@ -118,3 +118,16 @@ E2E tetap dicatat sebagai verifikasi lapangan tertunda. Ia akan ditanyakan kemba
 - Source commit: 4a95921d24c6b2069f6a3f1dc5ad7ac3e23be5b3.
 - Mini Universe CI run 51471999159 **SUCCESS**: TypeScript check dan production build lulus. Code Archive run 51471999039 **SUCCESS**, artifact 17721975337 (source commit 4a95921d24c6b2069f6a3f1dc5ad7ac3e23be5b3; tersedia sampai 24 Maret 2027).
 - Belum ada deploy Preview/Production, perubahan database, atau deploy Edge Function. Uji manual ganti akun dan room recovery tetap menunggu.
+
+
+## 2026-12-24 — Stabilitas koneksi room dan penyederhanaan start
+- Audit project Supabase Production menunjukkan status `ACTIVE_HEALTHY`; tidak ada health warning. Log Realtime mencatat penolakan `Unauthorized` pada private topic room, sedangkan beberapa request `racing-lobby` pada waktu lain tetap merespons HTTP 200. Jadi gangguan bukan bukti bahwa seluruh project Supabase sedang down.
+- Policy `room members can receive room broadcasts` dan membership diperiksa. Simulasi read policy dengan role `authenticated`, identitas anggota room, dan topic room yang sama menghasilkan `true`. Namun log Realtime tetap mencatat penolakan join pada kejadian historis; klaim JWT/identitas yang dipakai saat kejadian tidak dapat dikorelasikan dari log yang tersedia. Akar penolakan aktual belum boleh dinyatakan selesai.
+- Source Lounge tidak lagi memasang token sesi satu kali secara manual ke Realtime. Supabase Auth client mengelola pembaruan token; setiap status `SUBSCRIBED` (termasuk setelah reconnect) memicu satu pengambilan snapshot room dari server agar event yang terlewat tidak membuat tampilan tertinggal. Tidak ada polling periodik atau retry loop buatan.
+- Status Realtime kini ditampilkan sebagai TERHUBUNG/MENYAMBUNG. Ketika Realtime bermasalah, pesan UI menjelaskan bahwa aksi SIAP dan KELUAR tetap dapat dicoba karena aksi tersebut memakai request server terpisah.
+- Semua pemain tidak lagi diwajibkan menekan SIAP sebelum host memulai. SIAP menjadi penanda opsional; start tetap mensyaratkan host, minimal dua pemain, kapasitas room, dan tidak ada attempt aktif yang bertentangan. Grid dan soal tetap dibuat server-side.
+- Migration baru: `20261224120000_make_room_ready_optional.sql`. Database Migration CI run `51473441190` **SUCCESS** (semua migration diterapkan pada Supabase lokal disposable dari database kosong). Migration belum diterapkan ke Production.
+- Permintaan lobby dibatasi waktu 12 detik dan sign-out 10 detik agar tombol tidak terkunci selamanya saat request menggantung. Timeout tidak membatalkan proses server yang mungkin sudah berjalan; aksi leave/start tetap aman dicoba ulang karena RPC terkait idempotent.
+- Source commits: `b4a0756` (Realtime token/reconnect snapshot + UI readiness), `a093cc2` (migration), `0a13862` (hapus pesan gate lama), `e0ac730` (timeout request).
+- Supabase Functions CI run `51473501497` **SUCCESS**. Mini Universe CI run `51473683161`: TypeScript check **SUCCESS**, production build masih berjalan pada saat catatan ini ditulis. Code Archive run `51473683224` **SUCCESS**, artifact `17722171230` untuk source commit `e0ac73026882a3444c24e806eb4cb83902e71d10` (berlaku sampai 24 Maret 2027).
+- E2E dua akun/perangkat dan uji langsung tombol SIAP/keluar saat koneksi putus tetap menunggu. Tidak ada deploy Edge Function, migration apply Production, atau deploy Vercel.
