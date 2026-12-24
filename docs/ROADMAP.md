@@ -1,26 +1,24 @@
 # PRIORITAS AKTIF — 24 Desember 2026
 
-**Production sudah aktif. Pekerjaan pengembangan tetap berjalan tanpa menunggu E2E.** Pertahankan alur inti Login → Lounge/Room → countdown → lima soal/BOOST → finish → hasil dan leaderboard.
+**Production aktif; pengembangan tetap berjalan tanpa menunggu E2E.** Prinsip tetap: Fun First, sederhana, stabil, dan konsisten. Jaga alur Login → Lounge/Room → SIAP opsional → host mulai → countdown → lima soal/BOOST → finish → hasil/leaderboard.
 
-1. **UX Lounge (batch aktif 24 Desember):** tampilkan akun aktif, portal dari katalog game, jelaskan sumber Hall of Fame dan bedakan poin Universe dari hasil balapan; hilangkan nested scroll browser room. Setelah CI, deploy Production. Detail: [Audit UX Lounge Universe](LOUNGE_UNIVERSE_UX_AUDIT_2026-12-24.md).
-2. **Bank soal CBT:** endpoint resmi `GET /api/integrations/grisan/questions` belum ditemukan pada branch main repo rekanan. Pertahankan generator soal server sebagai fallback. Setelah endpoint/kontrak snapshot tersedia, validasi payload dan aktifkan assignment untuk tipe soal yang didukung; kunci jawaban tetap privat di server.
-3. **Game HTML:** Dikejar Macan dan Charlie Sirkus 3D tetap standalone. Audit reuse sudah membuktikan kontrak attempt/RPC sekarang khusus Grisan Circuit; jika hasil mini-game harus masuk riwayat, gunakan mode `mini_game` dengan sesi server, kunci privat, dan satu submit pilihan akhir. Jangan memakai tipe `practice/race` atau menerima skor browser. Detail: [Audit Reuse Sesi Server Game HTML](HTML_GAME_SERVER_SESSION_REUSE_AUDIT_2026-12-24.md).
-4. **Verifikasi lapangan:** E2E dua akun/perangkat, reconnect, visual HP/desktop, dan beban 20–100 pemain dilakukan saat perangkat/akun uji tersedia. Status ini menunggu, bukan blocker audit source, CI, dokumentasi, atau arsip.
-5. **Setiap batch:** audit arsip lebih dahulu, lakukan perubahan sekecil mungkin, jalankan CI terkait, perbarui Project Master/Roadmap/Known Issues/Testing, lalu pastikan Code Archive terbaru SUCCESS. Deploy Production hanya bila runtime berubah; perubahan dokumentasi saja tidak perlu deploy.
+1. **Game tambahan:** Dikejar Macan dan Charlie Sirkus 3D sudah terhubung ke pencatatan satu ringkasan akhir melalui RPC idempoten. Gameplay dan jawaban tetap di browser; tidak ada request per soal/gerakan. Skor bersifat gamifikasi/trust-based.
+2. **Multiplayer game tambahan:** masih mandiri. Cari cara paling ringan untuk bermain bersama menggunakan fondasi room/private Realtime yang ada jika benar-benar cocok. Jangan membuat arsitektur room baru, tabel baru, polling, atau validasi per jawaban hanya demi multiplayer. Grisan Circuit tetap dipertahankan.
+3. **Bank soal CBT:** endpoint resmi `GET /api/integrations/grisan/questions` belum ditemukan pada branch main repo rekanan. Pertahankan generator soal server Grisan Circuit sebagai fallback.
+4. **Verifikasi lapangan:** E2E dua akun/perangkat, reconnect, visual HP/desktop, hasil game santai → ledger → Hall of Fame, serta beban 20–100 pemain menunggu uji lapangan. Ini bukan alasan menghentikan audit source, CI, dokumentasi, atau arsip.
+5. **Setiap batch:** periksa arsip lebih dahulu, lakukan perubahan sekecil mungkin, jalankan CI terkait, perbarui dokumen status, dan pastikan Code Archive terbaru SUCCESS. Deploy Production hanya melalui gerbang rilis yang disepakati.
 
-## Status rilis Production
+## Status rilis dan integrasi
 
 - [x] Supabase Production: 30/30 migration ledger cocok dengan file source.
-- [x] Edge Functions Production: racing-lobby v7, racing-game v13, leaderboard v9, admin-player-management v10 ACTIVE; source cocok persis.
-- [x] Vercel Production baseline: `dpl_7qq5i4gD6HWXR8QYhNvPBxa6JsXh` READY pada source aplikasi commit `8a8cde8a9042dcabde5e4951afdec2bdb0b79c0e`.
-- [x] Deploy Production batch UX Lounge: `dpl_H9cRpPWdu64ZHKskGG81q3mheMsp` READY; `/lounge`, `/games`, `/leaderboard` HTTP 200.
-- [x] HTTP/SSR route smoke test dan auth guard anonim diperiksa.
-- [x] Code Archive otomatis aktif pada setiap push ke `main`; artefak terbaru tersedia di [riwayat workflow](https://github.com/heins14/grisan-universe/actions/workflows/code-archive.yml).
+- [x] Edge Functions Production: racing-lobby v7, racing-game v13, leaderboard v9, admin-player-management v16 ACTIVE.
+- [x] Vercel Production baseline dan UX Lounge sebelumnya READY; frontend integrasi game terbaru belum dideploy.
+- [x] Hall of Fame mode Poin Universe membaca ledger season aktif, termasuk game santai; mode Hasil Balapan terpisah.
+- [x] CI Mini Universe #608, Supabase Functions, dan Code Archive untuk commit `09b33d105940693159672651e857d0e2a8df1488` SUCCESS.
 - [ ] E2E dua akun/perangkat dan pemeriksaan visual desktop/mobile.
 - [ ] Uji kapasitas bertahap 20–100 pemain.
 
-Detail: [Audit Rilis Production](PRODUCTION_RELEASE_GAP_AUDIT_2026-12-24.md), [Audit Terpadu](UNIVERSE_SUPPORT_FLOW_AUDIT_2026-12-24.md), dan [Batch Room/Race](BATCH_REPAIR_STATUS_2026-12-24.md).
-
+Detail: [Audit Rilis Production](PRODUCTION_RELEASE_GAP_AUDIT_2026-12-24.md), [Audit Terpadu](UNIVERSE_SUPPORT_FLOW_AUDIT_2026-12-24.md), [Kontrak Integrasi Game Universe](UNIVERSE_GAME_INTEGRATION_CONTRACT_2026-12-24.md), dan [Testing](TESTING.md).
 ---
 
 # Roadmap Grisan Universe
