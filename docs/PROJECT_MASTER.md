@@ -1488,3 +1488,10 @@ Lounge browser memakai warna ceria, header identitas ringkas, dropdown Jelajahi 
 - Code Archive #1285 SUCCESS, artifact ID `17756444764`, ukuran 556.419 byte, SHA-256 `0a5aeb2d8100c394b1366ed44705b61087ce230ad6ed3170632b34f78d2b39b2`, retensi sampai 24 Maret 2027. Arsip ini memuat kode hasil merge; pembaruan dokumentasi rilis ini akan memicu arsip dokumentasi terbaru berikutnya.
 - Tidak ada perubahan Supabase, migration, tabel, RPC, Edge Function, atau dependency baru pada batch kamera ini.
 - Uji visual WebGL desktop/HP dan E2E dua akun/perangkat tetap belum dilakukan; jangan disamakan dengan CI/build yang lulus.
+
+
+### Misi Pulau controls/pause/audio batch
+- Input direction is camera-relative to a locked initial camera heading; avatar rotation no longer feeds back into camera yaw.
+- Manual pause freezes elapsed time and saves solo checkpoint via existing RPC or room state to sessionStorage. Resume shifts startedAt so paused time is excluded.
+- Local synthesized SFX/music use Web Audio API; mute available; no external audio or Supabase dependency.
+- No schema, Edge, Realtime, or dependency changes. See CHANGELOG for batch verification gates.
