@@ -8,7 +8,7 @@ test("creates a deterministic expanded island and twenty math checkpoints",()=>{
  assert.equal(a.mapRadius,30);assert.equal(getMissionWorldLayout("match-expanded").questions.length,20);
  assert.ok(Math.hypot(a.position.x,a.position.z)<=2);assert.notDeepEqual(a.position,b.position);
  assert.ok(a.questions.every(q=>Math.hypot(q.x,q.z)<30&&Number.isInteger(q.answer)&&q.answer>=1&&q.answer<=100));
- assert.equal(new Set(a.questions.map(q=>q.id)).size,20);
+ assert.equal(new Set(a.questions.map(q=>q.id)).size,20);assert.equal(new Set(a.questions.map(q=>q.expression)).size,20);
 });
 
 test("each player answers independently without a turn index or shared movement lock",()=>{
