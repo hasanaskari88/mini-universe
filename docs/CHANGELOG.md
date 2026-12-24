@@ -772,3 +772,10 @@
 - Mini Universe CI #796 (run `51536237246`) SUCCESS pada commit `f5d82f8d23ea570df967e06367498667dfb32232`: 52/52 game/protocol/security/checkpoint tests, 4/4 Content Pack tests, validator, TypeScript, dan production build lulus.
 - Code Archive #1136 (run `51536237271`) SUCCESS untuk source commit yang sama; artifact `17747249803`, ukuran 505.742 byte, SHA-256 `08d970f7f77b5bc11c219662c4962ea97ef7ea322aa7980788f79309ef17b911`.
 - Tidak ada perubahan SQL, RPC, atau frekuensi penyimpanan; tidak ada deploy Production. Private Realtime E2E dua perangkat masih belum diverifikasi.
+
+
+### Batch antrean checkpoint Misi Pulau — 24 Desember 2026
+- Ganti pola checkpoint in-flight + pending yang tidak ditunggu dengan antrean serial Promise.
+- Setiap pemanggil menunggu checkpoint miliknya selesai; urutan write terjaga dan kegagalan tidak merusak antrean retry.
+- Tambah regression tests untuk write tertunda, urutan, dan pemulihan setelah kegagalan.
+- Source commit: 8bfdb6518423fd5a5c37ce3f28260ef610de521b. Code Archive #1139 artifact 17746594195, SHA-256 50e10253fbf2066dd467c6a0a9973e0ed563fed2bb2309253adbebd76e44063b.

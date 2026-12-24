@@ -313,3 +313,10 @@ Tanggal pembaruan: 24 Desember 2026.
 - Mini Universe CI #796 (run `51536237246`) SUCCESS pada commit `f5d82f8d23ea570df967e06367498667dfb32232`: 52/52 game/protocol/security/checkpoint tests, 4/4 Content Pack tests, validator, TypeScript, dan production build lulus.
 - Code Archive #1136 (run `51536237271`) SUCCESS untuk source commit yang sama; artifact `17747249803`, ukuran 505.742 byte, SHA-256 `08d970f7f77b5bc11c219662c4962ea97ef7ea322aa7980788f79309ef17b911`.
 - Tidak ada perubahan SQL, RPC, atau frekuensi penyimpanan; tidak ada deploy Production. Private Realtime E2E dua perangkat masih belum diverifikasi.
+
+
+### Antrean checkpoint solo — 24 Desember 2026
+- Risiko sebelumnya: checkpoint yang datang ketika RPC aktif hanya disimpan sebagai pending dan pemanggil tidak menunggu pending write selesai.
+- Perbaikan source: antrean serial; semua pemanggil menunggu checkpoint miliknya dan antrean pulih setelah kegagalan.
+- Regression tests menguji wait, ordering, dan retry. CI #797 berjalan pada commit 8bfdb6518423fd5a5c37ce3f28260ef610de521b; status akhir dibaca dari workflow.
+- Tidak ada perubahan database/Production. Perilaku browser nyata dan dua perangkat tetap perlu verifikasi.
