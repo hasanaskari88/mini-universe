@@ -58,7 +58,7 @@ test("snapshot rejects roster drift and malformed state structures", () => {
   const message = createMissionSnapshotMessage(roomId, hostId, current);
   const context = { roomId, hostPlayerId: hostId, matchId: current.matchId, playerIds: players };
   assert.equal(validateMissionSnapshotMessage(message, { ...context, playerIds: [...players].reverse() }), "invalid_roster_or_turn");
-  assert.equal(validateMissionSnapshotMessage({ ...message, state: { ...current, position: { x: 99, y: 0 } } }, context), "invalid_map");
+  assert.equal(validateMissionSnapshotMessage({ ...message, state: { ...current, position: { x: 99, y: 0 } } }, context), "invalid_map");\n  assert.equal(validateMissionSnapshotMessage({ ...message, state: { ...current, walls: [null] } }, context), "invalid_map");
   assert.equal(validateMissionSnapshotMessage({ ...message, state: { ...current, artifacts: [] } }, context), "invalid_artifacts");
   assert.equal(validateMissionSnapshotMessage({ ...message, state: { ...current, status: "racing" } }, context), "invalid_status");
 });
