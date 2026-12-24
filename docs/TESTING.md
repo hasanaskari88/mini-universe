@@ -156,3 +156,19 @@ Catatan: validasi source/CI bukan bukti E2E. Tidak ada deployment Production/Pre
 - [ ] Uji browser/manual ganti akun saat room normal dan saat koneksi lobby gagal.
 - [ ] Pastikan membership yang tertinggal saat outage dapat dipulihkan melalui expiry/admin room console.
 - Tidak ada deployment Preview/Production atau perubahan database.
+
+
+## Koneksi room dan start sederhana — 24 Desember 2026
+- [x] Supabase project status ACTIVE_HEALTHY; pemeriksaan health tidak menunjukkan warning.
+- [x] Simulasi policy private room dengan role authenticated, membership yang benar, dan topic room menghasilkan true.
+- [x] Source mengandalkan Supabase Auth untuk sinkronisasi token Realtime; tidak ada setAuth token satu kali dari room component.
+- [x] Status SUBSCRIBED mengambil snapshot room server-side sekali; tidak ada polling berkala.
+- [x] Tombol SIAP menjadi penanda opsional; host dapat memulai jika minimal dua pemain tersedia.
+- [x] Timeout request lobby 12 detik dan sign-out 10 detik.
+- [x] Database Migration CI run 51473441190 SUCCESS (migrasi dari database lokal kosong).
+- [x] Supabase Functions CI run 51473501497 SUCCESS.
+- [x] Mini Universe CI run 51473683161 TypeScript check SUCCESS; production build masih berjalan saat catatan ini ditulis.
+- [x] Code Archive run 51473683224 SUCCESS; artifact 17722171230.
+- [ ] Uji browser dua akun/perangkat dan kondisi jaringan terputus/pulih.
+- [ ] Verifikasi log private Realtime pada sesi browser baru untuk memastikan join authorization berjalan dengan identitas yang benar.
+- Tidak ada deploy Edge Function, migration apply Production, Preview, atau Production.
