@@ -1,3 +1,12 @@
+## Optimasi pembacaan reset PIN peserta terpilih — 25 Desember 2026
+- PR #27 merged; runtime commit `e30bf5aabdba11c3eba705d7a2ea43cf1e73beaf`.
+- Reset PIN peserta terpilih kini membaca profil langsung berdasarkan username pilihan (maksimal 100), bukan membaca seluruh tabel profil lalu memfilter di Edge Function. Reset seluruh peserta tetap memakai pembacaan paginasi penuh.
+- Lookup PIN menggunakan Map; regression test mencakup filter terarah, deduplikasi, dan jalur reset penuh.
+- PR CI #923, PR Supabase Functions CI #137, Main CI #925, dan Main Supabase Functions CI #139 SUCCESS.
+- Supabase Production `admin-player-management` ACTIVE v22; `verify_jwt:false` dipertahankan karena autentikasi dan role admin divalidasi di handler. Tidak ada perubahan schema/migration/RPC/RLS/Auth/dependency.
+- Vercel Production `dpl_7A1PsouotHeq2eKy18mBADEK32k3` READY, source SHA cocok, alias `https://mini-universe.vercel.app` aktif. Smoke check login/root/admin HTTP 200; halaman admin tanpa sesi tetap meminta login, bukan uji admin terautentikasi.
+- Code Archive #1393 SUCCESS: run `51686148832`, artifact `17808587296`, 601,839 bytes, SHA-256 `3acc555d172ea051cf4b3af38d3f6196ec7948eaf92c2060c93321bd27e5f6ad`, source runtime commit cocok; retensi sampai 24 Maret 2027.
+- Uji reset PIN dengan sesi admin nyata, visual browser desktop/HP, dan E2E akun nyata tetap pending. Misi Pulau tetap beku.
 ## Optimasi Hall of Fame kelas/sekolah — 25 Desember 2026
 - PR #25 merged ke main; runtime commit 7bbfb52539f2b71dee55989214669d0056bf2a10.
 - Scope kelas/sekolah kini menyaring profil dan sumber data poin/balapan/rekor berdasarkan ID peserta yang relevan; ID dibaca dalam chunk 100. Scope global tetap membaca seluruh data untuk menjaga ranking dan posisi pribadi tetap akurat.
