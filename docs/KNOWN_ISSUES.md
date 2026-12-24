@@ -1,14 +1,17 @@
 # Known Issues — pembaruan 24 Desember 2026
 
-## Penyesuaian lanjutan kamera Misi Pulau — 24 Desember 2026
-- Audit source setelah PR #13 menemukan faktor interpolasi posisi kamera 3D masih `3.8`, walau rencana batch menyebut kamera diperlambat. Faktor diturunkan menjadi `2.8` agar kamera mengejar lebih bertahap; dead zone 3,5 unit dan batas follow 4,5 unit/detik tetap.
-- Nama regression test dead zone diperbarui agar menyebut nilai aktual 3,5 unit; assertion interpolasi disinkronkan dengan `2.8`.
-- Tidak mengubah kecepatan/avatar controls, orbit manual, checkpoint, soal, multiplayer, skor, finish, Supabase, atau dependency.
-- Status: branch `fix/misi-pulau-camera-interpolation-sync`; menunggu CI, merge, deployment Production, dan arsip final. Uji WebGL desktop/HP tetap pending.
+## Status rilis kamera Misi Pulau terbaru
+- PR #14 merged ke `main`; runtime source commit `ab584c5b48db8ce9aa857c97e57c63544db355c2`.
+- Kamera 3D kini memakai interpolasi posisi `2.8` (sebelumnya `3.8`), dengan dead zone 3,5 unit dan batas follow 4,5 unit/detik.
+- Main CI #892 (run `51574093775`) SUCCESS: 98/98 game/protocol/regression tests, 4/4 Content Pack tests, validator, TypeScript, dan Production build.
+- Vercel Production READY: `dpl_ESkE1mZVZYy4dhUgLxUNGJvxVyF8`; source SHA cocok dengan runtime; alias `https://mini-universe.vercel.app` dan `https://grisan-universe-heins14-6684.vercel.app` aktif.
+- Code Archive #1326 SUCCESS: run `51574093720`, artifact `17762798834`, 573,652 bytes, SHA-256 `7a6d8e1288fcf2b0bbd70ec9a4a0d8c36ccae224793309879da81b7a3079723b`; source SHA cocok dengan runtime; retensi sampai 24 Maret 2027.
+- Tidak ada perubahan Supabase, migration, schema, RPC, Edge Function, Realtime, atau dependency.
+- E2E WebGL desktop/HP, kamera setelah tuning, kontrol sentuh, dan dua akun/perangkat tetap pending; CI/build bukan klaim E2E.
 
 ## Belum selesai
 
-- [ ] Verifikasi visual rasa kamera WebGL desktop/HP setelah penyesuaian interpolasi 2,8; uji dua akun/perangkat dan siklus 20 soal tetap pending.
+- [ ] Verifikasi visual kamera WebGL desktop/HP setelah interpolasi 2,8; uji dua akun/perangkat dan siklus 20 soal tetap pending.
 
 ## Misi Pulau Free-Roam — status verifikasi 24 Desember 2026
 - [x] Gerak continuous dengan animasi avatar, kamera mengikuti, keyboard, dan touch D-pad press-and-hold.
