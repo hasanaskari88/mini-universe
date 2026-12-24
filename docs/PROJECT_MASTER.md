@@ -970,3 +970,5 @@ Halaman admin activity saat ini belum memiliki sort/filter/select/delete history
 
 ## Koreksi panel admin — 24 Desember 2026
 - Pemuatan awal data /admin/activity telah diperbaiki agar otomatis menjalankan permintaan ringkasan/riwayat saat halaman dibuka. Commit 6ee3331. Validasi CI dan browser masih pending.
+
+- Validasi source koreksi: Mini Universe CI dan Code Archive sukses (run 51471428749 dan 51471428678; artifact 17721830406). Uji browser belum dilakukan.
