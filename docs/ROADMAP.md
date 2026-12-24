@@ -13,7 +13,7 @@
 - [x] Supabase Production: 30/30 migration ledger cocok dengan file source.
 - [x] Edge Functions Production: racing-lobby v7, racing-game v13, leaderboard v9, admin-player-management v10 ACTIVE; source cocok persis.
 - [x] Vercel Production baseline: `dpl_7qq5i4gD6HWXR8QYhNvPBxa6JsXh` READY pada source aplikasi commit `8a8cde8a9042dcabde5e4951afdec2bdb0b79c0e`.
-- [x] Deploy Production batch UX Lounge: `dpl_6Zumoddsm4TkDAjdqrJK3Q753Xa1` READY; `/lounge`, `/games`, `/leaderboard` HTTP 200.
+- [x] Deploy Production batch UX Lounge: `dpl_H9cRpPWdu64ZHKskGG81q3mheMsp` READY; `/lounge`, `/games`, `/leaderboard` HTTP 200.
 - [x] HTTP/SSR route smoke test dan auth guard anonim diperiksa.
 - [x] Code Archive otomatis aktif pada setiap push ke `main`; artefak terbaru tersedia di [riwayat workflow](https://github.com/heins14/grisan-universe/actions/workflows/code-archive.yml).
 - [ ] E2E dua akun/perangkat dan pemeriksaan visual desktop/mobile.
