@@ -131,3 +131,10 @@ Ada celah pemulihan saat snapshot UI tertinggal atau request leave gagal: UI tet
 - Supabase Functions CI run 51473501497 **SUCCESS**.
 - Code Archive run 51473683224 **SUCCESS**, artifact 17722171230 untuk source commit e0ac730.
 - Browser E2E dua akun/perangkat belum dilakukan. Belum ada perubahan Production.
+
+
+## Koreksi autentikasi private channel — 24 Desember 2026
+- Source Supabase JS 2.120.1 menegaskan realtime.setAuth tetap diperbarui otomatis oleh event Auth. Bootstrap realtime.setAuth(session.access_token) sebelum subscribe tidak menonaktifkan pembaruan token SDK.
+- Log Unauthorized yang tersedia terakhir pada 23 Desember 2026 pukul 23:35 UTC. WebSocket Production terbaru pada 24 Desember 2026 pukul 00:16 UTC merespons HTTP 101; ini belum membuktikan private channel diotorisasi.
+- Source 606825a mengembalikan bootstrap token sebelum subscribe, memvalidasi kecocokan session.user.id dengan pemain aktif, dan tetap mengandalkan SDK untuk token refresh berikutnya.
+- Migration ledger Production masih sampai 20261223125137. Migration baru belum diterapkan; source belum dideploy. E2E tetap pending.
