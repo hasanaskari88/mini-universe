@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 import { applyMissionEvent, createMissionState, getMissionLayout, type MissionEvent, type MissionState } from "../../../lib/games/misi-pulau-core.mjs";
-import { createMissionCheckpoint, restoreMissionCheckpoint } from "../../../lib/games/misi-pulau-checkpoint.mjs";
+import { createMissionCheckpoint, restoreMissionCheckpoint, shouldSaveMissionCheckpoint } from "../../../lib/games/misi-pulau-checkpoint.mjs";
 
 const RESULT_POINTS = 50;
 
@@ -139,13 +139,7 @@ export default function MisiPulauSoloClient() {
     }
     setState(applied.state);
     setError("");
-    const collectedBefore = current.artifacts.filter((item) => item.collected).length;
-    const collectedAfter = applied.state.artifacts.filter((item) => item.collected).length;
-    const milestone = collectedAfter > collectedBefore
-      || applied.state.openedGates.length > current.openedGates.length
-      || applied.state.status === "won"
-      || applied.state.seq % 5 === 0;
-    if (milestone) await saveCheckpoint(applied.state);
+    if (shouldSaveMissionCheckpoint(current, applied.state)) await saveCheckpoint(applied.state);
   };
 
   const startNewJourney = async () => {
