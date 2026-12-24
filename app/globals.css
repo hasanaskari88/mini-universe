@@ -1444,3 +1444,87 @@ html:has(.buto-playing),body:has(.buto-playing){height:100%;overflow:hidden}
  .racing-question-actions{display:grid;grid-template-columns:1fr}
  .racing-question-actions button{width:100%}
 }
+
+
+/* Lounge visual correction — calm paper/sky palette, restrained dot texture, readable room states. */
+.online-lounge.room-browser {
+  background:
+    radial-gradient(ellipse at 12% 0%, #d9f0ff 0%, transparent 38rem),
+    radial-gradient(ellipse at 92% 14%, #fff0d9 0%, transparent 34rem),
+    linear-gradient(145deg, #edf7ff 0%, #f5f4ff 52%, #fff8ef 100%);
+  color: #203f5b;
+}
+.online-lounge.room-browser::before {
+  background-image: radial-gradient(circle at 1px 1px, #6485a0 1px, transparent 1.7px);
+  background-size: 34px 34px;
+  background-position: 0 0;
+  opacity: .16;
+  filter: none;
+  animation: none;
+}
+.online-lounge.room-browser .lounge-topbar {
+  background: linear-gradient(105deg, #24496b 0%, #286b83 100%);
+  box-shadow: 0 4px 0 #183a5820, 0 10px 24px #24496b18;
+}
+.room-browser .lounge-brand { color: #fff; text-shadow: none; }
+.room-browser .lounge-browser-status {
+  border-color: #c8e6d5; background: #f1fff6; color: #245f43;
+}
+.room-browser .lounge-online { border-color: #c8e6d5; background: #f1fff6; color: #245f43; }
+.room-browser .lounge-account-chip { border-color: #d6e5ef; background: #fff; color: #24486b; }
+.room-browser .lounge-account-chip > span { color: #28765f; }
+.room-browser .lounge-account-chip > strong { color: #24486b; }
+.room-browser .lounge-account-chip > small { color: #58758d; }
+.room-browser .lounge-back-rooms {
+  border-color: #d6e5ef; background: #fff; color: #24496b;
+  box-shadow: 0 3px 0 #cbdce8;
+}
+.room-browser .lounge-admin-link { border-color: #d6e5ef; background: #fff; color: #24496b; box-shadow: 0 3px 0 #cbdce8; }
+.room-browser .lounge-admin-link:hover { background: #eff8ff; }
+.room-browser .room-browser-heading > span { color: #28765f; }
+.room-browser .room-browser-heading h1 { color: #183e5d; text-shadow: none; }
+.room-browser .room-browser-heading p { color: #45647e; font-weight: 650; }
+.room-browser .room-browser-actions {
+  border-color: #fff; border-radius: 20px; background: #ffffff;
+  box-shadow: 0 5px 0 #d9e6ef, 0 12px 26px #24496b12;
+}
+.room-browser .room-list-heading,
+.room-browser .room-list-heading h2 { color: #24496b; }
+.room-browser .room-list-heading span { color: #55738b; }
+.room-browser .room-list-card {
+  border: 1px solid #d9e7ef; border-radius: 17px;
+  background: #ffffff; box-shadow: 0 4px 14px #24496b0d;
+  backdrop-filter: none;
+}
+.room-browser .room-list-card-top { color: #28765f; }
+.room-browser .room-list-card-top small { color: #52748a; }
+.room-browser .room-list-card-top b { color: #24496b; }
+.room-browser .room-list-card h2,
+.room-browser .room-list-card strong { color: #1d4668; }
+.room-browser .room-card-footer { border-top-color: #e3edf3; }
+.room-browser .room-card-footer > span { color: #526e84; }
+.room-browser .room-card-footer button {
+  background: #ffe07a; color: #493514; box-shadow: 0 2px 0 #e7c45d;
+}
+.room-browser .room-empty-state {
+  border: 1px dashed #9bb9cb; border-radius: 18px;
+  background: #ffffffd9; color: #365b76;
+  box-shadow: 0 4px 14px #24496b0b;
+}
+.room-browser .room-empty-state strong { color: #183e5d; font-size: 1rem; }
+.room-browser .room-empty-state span { color: #365b76; font-size: .9rem; line-height: 1.65; }
+.room-browser .room-browser-profile-link {
+  width: fit-content; max-width: 100%; margin: 18px auto 0;
+  padding: 10px 16px; border: 1px solid #b8d3e3; border-radius: 999px;
+  background: #fff; color: #245b80; font-size: .82rem; font-weight: 900;
+  box-shadow: 0 3px 0 #dbe8ef;
+}
+.room-browser .room-browser-profile-link:hover { background: #edf8ff; color: #173e5d; }
+.room-browser .room-browser-profile-link:focus-visible,
+.room-browser .lounge-back-rooms:focus-visible,
+.room-browser .lounge-admin-link:focus-visible {
+  outline: 3px solid #d28c24; outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .online-lounge.room-browser::before { animation: none; }
+}
