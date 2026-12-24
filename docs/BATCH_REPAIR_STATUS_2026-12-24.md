@@ -195,6 +195,13 @@ Audit akar masalah lengkap: [LOUNGE_ONLINE_INDICATOR_AND_LAYOUT_AUDIT_2026-12-24
 - File migration source diganti nama agar timestamp sama dengan ledger; SQL tidak diubah. Question cache/assignment tetap pada versi ledger asli 20261223124703 dan 20261223125137.
 - Verifikasi DB: Presence INSERT policy ditemukan; force_close_racing_room tersedia; start_racing_room tidak memiliki gate ready/qualification dan tetap menjaga minimal dua pemain.
 - Edge Functions Production ACTIVE dan source sama persis: racing-lobby v7, racing-game v13, leaderboard v9, admin-player-management v10.
-- Vercel Production deployment dpl_Dp59CgQcpe9hyG53GxjuRtKvGib2 READY pada commit 04717fefa5d1d2b4662cb342c0f8e5968f3802f5; enam route diperiksa HTTP 200.
+- Vercel Production deployment dpl_7qq5i4gD6HWXR8QYhNvPBxa6JsXh READY pada commit 8a8cde8a9042dcabde5e4951afdec2bdb0b79c0e; enam route diperiksa HTTP 200.
 - CI migration run 51476736155 SUCCESS; Mini Universe CI run 51476736211 SUCCESS; Code Archive run 51476832674 SUCCESS (artifact 17723726246).
 - E2E dua akun dan visual desktop/mobile belum dilakukan; rilis tidak ditahan untuk itu. Lihat [audit rilis](PRODUCTION_RELEASE_GAP_AUDIT_2026-12-24.md).
+
+
+### Pembaruan final sinkronisasi rilis — 24 Desember 2026
+- HEAD main untuk rilis: 8a8cde8a9042dcabde5e4951afdec2bdb0b79c0e.
+- Vercel Production deployment dpl_7qq5i4gD6HWXR8QYhNvPBxa6JsXh berstatus READY dan menggunakan alias grisan-universe-heins14-6684.vercel.app.
+- Code Archive run 51480406250 SUCCESS, artifact 17723879395 (371,277 byte), berlaku sampai 24 Maret 2027.
+- Database Migration CI 51480235129 SUCCESS; Mini Universe CI 51480235141 SUCCESS.
