@@ -1,4 +1,14 @@
 ## Batch dashboard aktivitas admin — 24 Desember 2026
+- PR #23 merged ke main; commit `a0e49691fbe42db7534190e18261eed07b2a2803`.
+- PR CI #914 SUCCESS: Content Pack tests, seluruh game/protocol/regression tests (termasuk dashboard activity tests), validator, TypeScript, dan Production build.
+- Supabase Functions CI #131 dan Main CI #132 SUCCESS; Deno check untuk admin-player-management dan fungsi lain lulus.
+- Main CI #915 SUCCESS: Content Pack, game/protocol/regression, validator, TypeScript, Production build.
+- Supabase Edge Function `admin-player-management` aktif versi 21; `verify_jwt:false` dipertahankan karena bearer token dan role admin divalidasi di dalam handler.
+- Vercel Production READY: deployment `dpl_X4BH38fGmEPmJBnrZo4tABjqztWs`, source commit sama dengan main; alias `https://mini-universe.vercel.app` aktif, aliasError null. Smoke check login HTTP 200; route admin tanpa sesi mengembalikan halaman login. Ini bukan uji admin terautentikasi.
+- Code Archive #1376 SUCCESS: run `51604609287`, artifact `17774804161`, 594,354 bytes, SHA-256 `bf4b80168e2c2df92e59bcd5882090130bbff423146d469cf66bcf64448c7fd0`; source commit `a0e49691fbe42db7534190e18261eed07b2a2803`; retensi sampai 24 Maret 2027.
+- Tidak ada schema, migration, RPC, RLS, Auth, dependency, atau write database baru. Misi Pulau tidak disentuh. Browser visual/admin E2E dengan sesi nyata masih pending dan tidak diklaim lulus.
+
+## Batch dashboard aktivitas admin — 24 Desember 2026
 - Ringkasan awal kini memakai exact counts dan hanya mengambil aktivitas terbaru serta aktivitas 7 hari terakhir; tidak lagi memuat seluruh point ledger/racing attempts untuk membuka dashboard.
 - Rekap peserta, poin seumur hidup, klasemen kelas/sekolah dipisahkan ke aksi `activity-player-standings` dan baru dimuat saat tab terkait dibuka atau disegarkan.
 - Aksi history/filter tetap terpisah. Poin, adjustment, attempt selesai, dan active-player semantics dipertahankan.
