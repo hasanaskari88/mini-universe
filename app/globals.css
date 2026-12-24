@@ -1624,3 +1624,35 @@ html:has(.buto-playing),body:has(.buto-playing){height:100%;overflow:hidden}
 .misi-pulau-loading,.misi-pulau-toast{position:absolute;z-index:20;top:76px;left:50%;transform:translateX(-50%);max-width:min(640px,calc(100% - 32px));padding:12px 18px;border:1px solid #fff;border-radius:16px;background:#fff9;color:#234f6d;font-size:.84rem;font-weight:850;box-shadow:0 8px 30px #173e5c30;backdrop-filter:blur(12px)}.misi-pulau-toast{top:122px;background:#fff1e8f2;color:#8d442e}
 .misi-pulau-victory-overlay{position:absolute;z-index:15;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:min(520px,calc(100% - 32px));margin:0;box-shadow:0 20px 70px #173e5c66}
 @media(max-width:700px){.misi-pulau-page.misi-pulau-fullscreen{min-height:520px}.misi-pulau-floating-topbar{height:54px;padding:0 12px}.misi-pulau-floating-topbar a,.misi-pulau-floating-topbar span{font-size:.6rem}.misi-pulau-floating-topbar strong{font-size:.8rem}.misi-pulau-hud-top{top:62px;left:10px;right:10px}.misi-pulau-hud-pill{padding:8px 10px;font-size:.58rem}.misi-pulau-hud-actions{gap:6px}.misi-pulau-hud-actions button{width:40px;height:40px;border-radius:13px;font-size:1.1rem}.misi-pulau-hud-progress{top:112px;left:10px;padding:9px 11px}.misi-pulau-hud-controls{left:10px;bottom:14px}.misi-pulau-hud-controls>button,.misi-pulau-hud-controls>div button{width:42px;height:42px}.misi-pulau-hud-challenge{bottom:12px;left:auto;right:10px;transform:none;width:min(310px,calc(100% - 120px));padding:12px}.misi-pulau-hud-challenge>strong{font-size:1rem}.misi-pulau-hud-bottom{right:10px;bottom:8px;gap:5px}.misi-pulau-hud-bottom span{font-size:.52rem;padding:6px 8px}.misi-pulau-popup{top:110px;right:10px;width:min(300px,calc(100% - 20px));padding:18px}.misi-pulau-toast{top:108px}}@media(max-width:390px){.misi-pulau-hud-bottom span:last-child{display:none}.misi-pulau-hud-challenge{width:calc(100% - 116px)}}
+
+
+/* Misi Pulau free-roam: held-touch controls, expanded map and responsive speed HUD. */
+.misi-pulau-world-wrap{position:absolute;inset:0;width:100%;height:100%;min-height:0;overflow:hidden}
+.misi-pulau-touch-pad{position:absolute;z-index:7;left:18px;bottom:20px;display:grid;justify-items:center;gap:6px;touch-action:none;user-select:none;-webkit-user-select:none}
+.misi-pulau-touch-pad>div{display:flex;gap:6px}
+.misi-pulau-touch-pad button{width:48px;height:48px;min-width:44px;min-height:44px;border:1px solid #ffffffb5;border-radius:15px;background:#173f5dcc;color:#fff;font-size:1.45rem;font-weight:950;box-shadow:0 5px 18px #12334c44;backdrop-filter:blur(10px);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.misi-pulau-touch-pad button:active{background:#ffe16a;color:#26354d;transform:translateY(2px)}
+.misi-pulau-world-caption{left:165px!important;bottom:22px!important}
+.misi-pulau-popup{width:min(410px,calc(100% - 40px))}
+.misi-pulau-minimap-large{grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;padding:7px;max-height:48vh;overflow:auto}
+.misi-pulau-minimap-large span{min-width:0;aspect-ratio:1;border-radius:4px;font-size:clamp(.42rem,1.6vw,.78rem)}
+.misi-pulau-minimap-large span.has-question{background:#d8c8ff}
+.misi-pulau-minimap-large span.is-complete{background:#a8edc0;color:#176a46;font-weight:1000}
+.misi-pulau-progress-track{grid-column:1/-1;width:100%;height:7px;overflow:hidden;border-radius:99px;background:#ffffff55}
+.misi-pulau-progress-track i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#ffe16b,#75e6a1);transition:width .25s ease}
+.misi-pulau-hud-progress>small{grid-column:1/-1;color:#e6f7ff;font-size:.62rem;font-weight:850}
+.misi-pulau-hud-challenge>small[role=status]{margin-top:5px;color:#8c6125}
+.misi-pulau-waiting-friends{position:absolute;z-index:16;left:50%;bottom:12px;transform:translateX(-50%);max-width:calc(100% - 24px);padding:9px 14px;border:1px solid #ffffff80;border-radius:999px;background:#173f5de8;color:#fff;font-size:.72rem;font-weight:900;text-align:center}
+@media(max-width:700px){
+ .misi-pulau-touch-pad{left:9px;bottom:12px;gap:4px}
+ .misi-pulau-touch-pad>div{gap:4px}
+ .misi-pulau-touch-pad button{width:42px;height:42px;border-radius:13px;font-size:1.2rem}
+ .misi-pulau-world-caption{left:116px!important;bottom:16px!important}
+ .misi-pulau-popup{top:108px;right:10px;width:min(370px,calc(100% - 20px));padding:16px}
+ .misi-pulau-minimap-large{gap:2px;padding:5px}
+ .misi-pulau-minimap-large span{font-size:clamp(.35rem,1.35vw,.62rem)}
+ .misi-pulau-hud-challenge{width:min(300px,calc(100% - 112px));right:8px;bottom:10px;padding:10px}
+ .misi-pulau-hud-challenge>strong{font-size:1rem}
+ .misi-pulau-hud-challenge input{padding:9px}
+ .misi-pulau-hud-challenge button{padding:0 11px}
+}
