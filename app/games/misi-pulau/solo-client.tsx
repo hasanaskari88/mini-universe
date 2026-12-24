@@ -18,6 +18,7 @@ export default function MisiPulauSoloClient() {
   const [checkpointError, setCheckpointError] = useState("");
   const [saving, setSaving] = useState(false);
   const [resultSaved, setResultSaved] = useState(false);
+  const [resultPoints, setResultPoints] = useState(0);
   const [resultError, setResultError] = useState("");
   const stateRef = useRef<MissionState | null>(null);
   const matchIdRef = useRef("");
@@ -70,7 +71,7 @@ export default function MisiPulauSoloClient() {
       savedResultRef.current = true;
       const response = data as { pointsAwarded?: number } | null;
       if (aliveRef.current) setResultSaved(true);
-      if (aliveRef.current) setResultError(Number(response?.pointsAwarded ?? RESULT_POINTS) > 0 ? "" : "");
+      if (aliveRef.current) setResultPoints(Number(response?.pointsAwarded ?? RESULT_POINTS));
     } catch {
       if (aliveRef.current) setResultError("Poin belum tersimpan. Tekan COBA SIMPAN POIN LAGI.");
     } finally {
@@ -237,7 +238,7 @@ export default function MisiPulauSoloClient() {
               <section className="misi-pulau-victory">
                 <span>🎉🏆🎉</span><h2>Hebat! Pulau Berhasil Dijelajahi!</h2>
                 <p>Tiga artefak terkumpul dan semua gerbang matematika terpecahkan.</p>
-                {resultSaved ? <strong>+{RESULT_POINTS} Poin Universe tercatat.</strong> : resultError ? <p role="alert">{resultError} <button type="button" onClick={retryResult}>COBA SIMPAN POIN LAGI</button></p> : <small>Menyimpan hasil petualangan…</small>}
+                {resultSaved ? <strong>+{resultPoints} Poin Universe tercatat.</strong> : resultError ? <p role="alert">{resultError} <button type="button" onClick={retryResult}>COBA SIMPAN POIN LAGI</button></p> : <small>Menyimpan hasil petualangan…</small>}
                 <button type="button" onClick={() => void startNewJourney()}>JELAJAHI PULAU LAGI</button>
                 <Link href="/games">KEMBALI KE HUB GAME</Link>
               </section>
