@@ -1405,3 +1405,12 @@ Lounge browser memakai warna ceria, header identitas ringkas, dropdown Jelajahi 
 - Mini Universe CI #816 SUCCESS: 68/68 game/protocol/regression tests, 4/4 Content Pack tests, validator, TypeScript, dan production build lulus.
 - Code Archive #1200 SUCCESS: artifact 17751312639, 528,534 byte, SHA-256 1d4701bb01cf619ed5d6899fcdffd468a44977ef2eb9c7ee5392adf89051b048. Arsip berisi 186 file pada commit runtime yang sama dengan Production.
 - Tidak ada migration, Edge Function, atau perubahan alur/gameplay pada batch ini. Verifikasi browser visual desktop/HP dan E2E dua akun/perangkat tetap pending.
+
+ 
+## Misi Pulau — 3D world dan ketahanan koneksi — 24 Desember 2026
+- Misi Pulau room dan solo kini memakai komponen Three.js `app/games/misi-pulau/world.tsx`: pulau 3D dengan terrain bertingkat, pohon/rintangan, artefak 3D, gerbang, portal keluar, dan model avatar yang sama dari Lounge. Layout/aturan game tetap 6×6 deterministik, tiga artefak, tiga gerbang matematika, dan finish; hanya presentasi visual yang berubah.
+- Kontrol WASD/panah di dunia 3D mengirim event melalui `submitAction`; validasi core tetap menjadi sumber aturan. Tombol arah yang sudah ada tetap tersedia untuk perangkat sentuh.
+- Sinkronisasi multiplayer: presence host tidak lagi menjadi syarat mutlak tombol bermain; channel dan snapshot otoritatif tetap dipakai. Host tidak terkunci oleh echo presence-nya sendiri. Guest mengulang permintaan snapshot sampai diterima, mengulang broadcast snapshot dua kali bila ACK terlambat, dan mempertahankan satu aksi tertunda untuk retry berkala sampai snapshot host mengonfirmasi sequence.
+- Aksi yang diterima host tetap divalidasi oleh protocol/core. Snapshot host tetap disimpan pada sessionStorage agar reconnect host tidak menghapus progres tab.
+- Tidak ada migration, tabel baru, Edge Function, atau write per langkah ke database. Hasil tetap dicatat saat misi selesai; solo checkpoint tetap memakai mekanisme lama.
+- Regression test baru: `scripts/misi-pulau-world.test.mjs`; ditambahkan ke `npm run test:games`. Verifikasi browser visual, WebGL pada perangkat HP, dan E2E dua akun masih harus dilakukan setelah batch dirilis.
