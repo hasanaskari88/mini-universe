@@ -473,3 +473,8 @@ Catatan: validasi source/CI bukan bukti E2E. Tidak ada deployment Production/Pre
 - [ ] Uji host disconnect/reconnect dan snapshot.
 - [ ] Uji satu kali RPC hasil idempoten per pemain.
 - Catatan: tes core Node tidak menguji WebSocket atau otorisasi RLS; jangan menyamakan keduanya.
+
+### Bukti CI Misi Pulau core
+- Mini Universe CI #650: SUCCESS pada commit `74ef07863c38aace5c3384e5c7b3e3777c1c05ee`; 17 tes gabungan game/chat, Content Pack tests, validasi ContentPack, TypeScript, dan production build lulus.
+- Tes awal menemukan satu mismatch kontrak kunci jawaban; tes diperbaiki agar jawaban benar dicari melalui checker, bukan dibaca dari prompt/state.
+- Code Archive #743 berhasil dan SHA arsip cocok dengan `main` pada saat pemeriksaan. Perubahan dokumentasi setelah pemeriksaan memerlukan arsip ulang.
