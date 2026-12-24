@@ -19,6 +19,13 @@ test("removes unrestricted room-member Broadcast writes", () => {
   assert.doesNotMatch(migration, /create policy "room members can send room broadcasts"/);
 });
 
+test("Grisan Circuit members retain scoped kart-position broadcasts", () => {
+  assert.match(migration, /event = 'kart_position'/);
+  assert.match(migration, /payload ->> 'playerId' = \\(select auth\\.uid\\(\\)\\)::text/);
+  assert.match(migration, /r\\.game_slug = 'grisan-circuit'/);
+  assert.match(migration, /r\\.status in \\('starting', 'racing'\\)/);
+});
+
 test("turn actions must identify the authenticated member and an active Misi Pulau room", () => {
   assert.match(migration, /event = 'turn_action'/);
   assert.match(migration, /payload ->> 'actorId' = \(select auth\.uid\(\)\)::text/);
