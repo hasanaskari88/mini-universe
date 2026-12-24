@@ -608,3 +608,10 @@
 - Menambahkan perintah `npm run test:misi-pulau` dan `npm run test:games`; Mini Universe CI kini menjalankan tes game core.
 - Belum ada UI, room launch, Broadcast adapter, atau RPC hasil. Grisan Circuit dan katalog aktif tidak berubah.
 - CI dan arsip untuk commit implementasi final masih menunggu hasil workflow setelah batch perubahan ini.
+
+### Hasil verifikasi core Misi Pulau — 24 Desember 2026
+- Mini Universe CI #650 (run 51510033439) **SUCCESS** pada commit `74ef07863c38aace5c3384e5c7b3e3777c1c05ee`: 17 tes gabungan chat/game, Content Pack tests, validasi paket, TypeScript check, dan production build lulus.
+- CI awal #648 menemukan satu kegagalan pada tes kunci jawaban; kontrak tes diperbaiki tanpa menaruh jawaban di state yang dibagikan. CI #650 mengonfirmasi perbaikan lulus.
+- Code Archive #743 (run 51510033503) **SUCCESS**, artifact ID `17736522418`, 158 file, 451.888 byte. Log checkout dan generator mengonfirmasi isi arsip dibuat dari commit `74ef07863c38aace5c3384e5c7b3e3777c1c05ee`.
+- Perbandingan GitHub mengonfirmasi commit tersebut identik dengan `main` saat verifikasi. Tidak ada deployment dan tidak ada E2E.
+- Perubahan dokumentasi verifikasi ini sendiri akan memicu Code Archive baru; arsip baru harus diverifikasi kembali terhadap HEAD setelah commit ini.
