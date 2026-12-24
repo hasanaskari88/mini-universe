@@ -86,7 +86,7 @@ export default function GamesHubPage() {
                   ? game.launch_path
                   : "/games";
               const theme = game.slug.includes("sirkus") ? "circus" : "jungle";
-              const playPath = `/games/play/${encodeURIComponent(game.slug)}?launch=${encodeURIComponent(safePath)}`;
+              const playPath = safePath.startsWith("/lounge?") ? safePath : `/games/play/${encodeURIComponent(game.slug)}?launch=${encodeURIComponent(safePath)}`;
               return (
                 <article className={`games-hub-card games-hub-${theme}`} key={game.slug}>
                   <div className="games-hub-art" aria-hidden="true">
