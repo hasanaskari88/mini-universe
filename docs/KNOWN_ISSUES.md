@@ -10,7 +10,7 @@ Tanggal pembaruan: 24 Desember 2026.
 
 - [ ] Integrasi assignment paket soal CBT ke runtime: endpoint resmi `GET /api/integrations/grisan/questions` belum ditemukan pada branch main CBT rekanan. Grisan Circuit tetap memakai generator soal server sebagai fallback.
 - [ ] Implementasi baseline multi-game: adapter room untuk game tambahan, Map Pack runtime, dan peluncuran host. Metadata katalog sudah disiapkan; game baru belum diaktifkan.
-- [ ] Misi Pulau multiplayer co-op: giliran, Broadcast event diskret, snapshot/reconnect, dan pencatatan hasil satu kali per pemain. Policy Broadcast send anggota room belum tersedia dan perlu audit/migration otorisasi sempit; jangan membuat tabel state/log atau Edge Function per aksi. Detail: [Baseline Platform Game](GAME_PLATFORM_BASELINE_2026-12-24.md) dan [Arah Multiplayer Game Tambahan](MULTIPLAYER_GAME_DIRECTION_2026-12-24.md).
+- [x] Misi Pulau solo dan multiplayer room 1–15 pemain sudah tersedia pada source. Checkpoint solo satu row per akun dan save berbasis milestone/lima aksi; multiplayer memakai Broadcast diskret dan satu result RPC saat menang. E2E reconnect/dua perangkat serta Production migration/deployment masih pending. Detail: [Baseline Platform Game](GAME_PLATFORM_BASELINE_2026-12-24.md) dan [Arah Multiplayer Game Tambahan](MULTIPLAYER_GAME_DIRECTION_2026-12-24.md).
 - [ ] E2E dua akun/perangkat: create/join room, SIAP opsional, countdown, lima soal, BOOST, finish, hasil, leaderboard, leave, host transfer, force-close admin, dan hasil game santai → ledger → Hall of Fame/riwayat.
 - [ ] Reconnect Realtime dan pemeriksaan visual desktop/mobile.
 - [ ] Uji kapasitas bertahap sampai target awal 20–100 pemain; jangan menganggap kapasitas terbukti dari CI.
@@ -236,3 +236,10 @@ Tanggal pembaruan: 24 Desember 2026.
 - Hanya satu checkpoint terbaru per akun; memulai perjalanan baru menggantikan checkpoint perjalanan sebelumnya.
 - Jika jaringan gagal saat checkpoint, progres tetap ada di memori halaman dan dapat dicoba simpan lagi; jangan menutup halaman sebelum retry berhasil.
 - Migration checkpoint belum diterapkan ke Production. Solo route belum dapat digunakan di Production sampai migration dan frontend deploy disetujui.
+
+
+## Pembaruan batasan Misi Pulau — 24 Desember 2026
+- Room Misi Pulau mendukung 1–15 anggota; server dan tombol host sudah diselaraskan. Room satu pemain tidak membutuhkan akun dummy.
+- Mode JELAJAH SENDIRI tidak membuka channel Realtime. Checkpoint hanya satu record terakhir per akun; posisi, status, artefak, dan gerbang dibutuhkan untuk memulihkan progres tanpa event log.
+- Circuit solo memiliki dua AI lokal; mereka tidak masuk roster akun dan tidak memerlukan Supabase.
+- CI #765 dan Code Archive #1027 lulus. Migration Production dan E2E nyata tetap pending.
