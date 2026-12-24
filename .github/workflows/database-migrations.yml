@@ -21,8 +21,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: database-migrations-${{ github.ref }}
-  cancel-in-progress: true
+  group: database-migrations-${{ github.sha }}
+  cancel-in-progress: false
 
 jobs:
   migration-reset:
