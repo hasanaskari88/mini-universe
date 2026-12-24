@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent, type PointerEvent as ReactPointerEvent } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import ThreeWorldScene from "../components/three-world-scene";
 import AvatarThumbnail from "../components/avatar-thumbnail";
@@ -38,6 +38,7 @@ function withRequestTimeout<T>(request: Promise<T>, message: string, timeoutMs =
 export default function LoungeRoom() {
   const supabase = useMemo(() => createClient(), []);
   const router = useRouter();
+  const searchParams = useSearchParams();
   const [player, setPlayer] = useState<RoomPlayer | null>(null);
   const [loading, setLoading] = useState(true);
   const [signedOut, setSignedOut] = useState(false);
@@ -59,6 +60,13 @@ export default function LoungeRoom() {
   const gamesPerPage = 4;
   const gamePageCount = Math.max(1, Math.ceil(loungeGames.length / gamesPerPage));
   const visibleGames = loungeGames.slice(gamePage * gamesPerPage, (gamePage + 1) * gamesPerPage);
+
+  useEffect(() => {
+    const requestedGame = searchParams.get("game");
+    if (requestedGame && ROOM_GAME_OPTIONS.some((game) => game.slug === requestedGame && game.enabled)) {
+      setSelectedRoomGameSlug(requestedGame);
+    }
+  }, [searchParams]);
 
   const lobbyAction = useCallback(async (action: string, payload: Record<string, unknown> = {}) => {
     const { data, error } = await withRequestTimeout(
