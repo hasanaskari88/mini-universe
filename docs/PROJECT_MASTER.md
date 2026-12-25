@@ -1,3 +1,9 @@
+## Batch optimasi Misi Pulau: kunci jawaban lokal — 25 Desember 2026
+- Misi Pulau sekarang mengambil paket soal pilihan ganda sekali saat run dimulai; respons mencakup indeks kunci dan pembahasan untuk tujuan latihan.
+- Jawaban solo dan room dinilai langsung di client; tidak ada Edge Function/query Supabase per jawaban. Jawaban salah menampilkan kunci dan pembahasan serta tetap dapat dicoba lagi.
+- Action misi-pulau-answer dihapus. Cache/tabel privat tetap hanya dibaca server; hanya paket terpilih yang dikirim ke pemain yang login.
+- Checkpoint dan pencatatan hasil akhir tetap memakai alur yang sudah ada. Tidak ada perubahan schema, migration, RLS, Auth, atau RPC.
+- Detail, batas keamanan, dan skenario tes: docs/MISI_PULAU_CLIENT_SIDE_ANSWERS_2026-12-25.md. CI dan rilis menunggu gerbang batch; belum ada klaim E2E perangkat nyata.
 ## Hasil rilis — 25 Desember 2026
 - PR #37 merged ke `main` pada commit kode `93115ecb5a691d16c589dbe32d179af631f7e9b4`.
 - PR Mini Universe CI #944 dan Supabase Functions CI #152 lulus; Main CI #945 dan Supabase Functions CI #153 lulus. `test:games`, Content Pack validation, TypeScript, Production build, adapter/security tests, dan Deno typecheck `universe-games` berhasil.
