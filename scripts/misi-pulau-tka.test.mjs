@@ -60,3 +60,9 @@ test("server function binds answer checks to the admin-selected Misi Pulau packa
  assert.match(source,/return reply\(\{ isCorrect: result\.isCorrect \}\)/);
  assert.doesNotMatch(source,/return reply\(\{[^}]*answerKey/);
 });
+
+test("admin can assign a TKA package specifically to Misi Pulau",async()=>{
+ const ui=await readFile(new URL("../app/admin/questions/question-bank.tsx",import.meta.url),"utf8");
+ assert.match(ui,/\{id:"misi-pulau",title:"Misi Pulau"\}/);
+ assert.match(ui,/Didukung saat ini: pilihan ganda/);
+});
