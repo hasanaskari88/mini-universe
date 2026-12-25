@@ -1,18 +1,7 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { safeInternalPath } from "@/lib/auth/safe-redirect.mjs";
-
-function isTkaIdentity(user: {
-  app_metadata?: { provider?: unknown; providers?: unknown };
-  identities?: Array<{ provider?: string }> | null;
-}) {
-  const provider = user.app_metadata?.provider;
-  const providers = user.app_metadata?.providers;
-  const identities = user.identities ?? [];
-  return provider === "custom:tka" ||
-    (Array.isArray(providers) && providers.includes("custom:tka")) ||
-    identities.some((identity) => identity.provider === "custom:tka");
-}
+import { hasTkaIdentity } from "@/lib/auth/tka-identity.mjs";
 
 export async function GET(request: Request) {
   const requestUrl = new URL(request.url);
@@ -29,7 +18,7 @@ export async function GET(request: Request) {
   const { data: userData, error: userError } = await supabase.auth.getUser();
   if (userError || !userData.user) return loginError();
 
-  if (isTkaIdentity(userData.user)) {
+  if (hasTkaIdentity(userData.user)) {
     const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
     if (sessionError || !sessionData.session?.access_token) return loginError();
 

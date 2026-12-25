@@ -1,3 +1,10 @@
+## Batch konsistensi identitas SSO TKA — 25 Desember 2026
+- Callback website dan provisioning server kini memakai satu helper `hasTkaIdentity`; hanya metadata provider Auth `custom:tka` yang diverifikasi, bukan `user_metadata` yang dapat diedit.
+- Tes regresi mencakup provider metadata, identities array, provider lain, input tidak valid, redirect same-origin, serta profil player-only.
+- Tidak mengubah alur login aktif, role/kelas, schema, migration, RLS, RPC, secrets, dependency, atau konfigurasi provider.
+- SSO belum aktif: flag `NEXT_PUBLIC_TKA_SSO_ENABLED` belum tersedia di Vercel Production; TKA consent UI ada tetapi OAuth Server/client belum diaktifkan menurut arsip TKA. Supabase provider settings belum dapat diverifikasi.
+- Detail: `docs/GRISAN_TKA_SSO_IDENTITY_GUARD_2026-12-25.md`. PR/CI/deploy/arsip menunggu gerbang batch.
+
 ## Batch penguncian aktivitas sebelum portal akhir Misi Pulau — 25 Desember 2026
 - Helper domain kini menolak jawaban saat aktivitas selingan masih aktif, termasuk state tidak konsisten yang membawa activeQuestionId.
 - Portal akhir kini secara eksplisit mewajibkan 20/20 jawaban, tanpa soal aktif, dan tiga stage aktivitas selesai.

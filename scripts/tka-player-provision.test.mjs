@@ -11,6 +11,7 @@ test("rejects missing or invalid auth users", () => {
 
 test("rejects users without a verified TKA identity", () => {
   assert.equal(buildTkaPlayerProfile({ id: userId, app_metadata: { provider: "email" } }).reason, "not-tka-identity");
+  assert.equal(buildTkaPlayerProfile({ id: userId, user_metadata: { provider: "custom:tka" } }).reason, "not-tka-identity");
 });
 
 test("creates a deterministic player-only profile for a verified TKA provider", () => {
