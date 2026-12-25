@@ -1161,3 +1161,9 @@
 - Source archive `17822007072` (622,120 bytes), SHA-256 `f1e9b68e205f54644571d59e8c81a263c45bf97b12e3e707c822f739c0c7cdaa`.
 - Login TKA masih disembunyikan sampai OAuth Server TKA, asymmetric signing key, dan Custom OIDC Provider Grisan dikonfigurasi. Tidak ada klaim SSO E2E aktif.
 - Provider bank soal TKA belum Production aktif karena project Supabase/hosting TKA belum terhubung; migration/secrets belum diterapkan.
+
+
+### Pemeriksaan ulang deployment integrasi TKA — 25 Desember 2026
+- Konfirmasi Vercel: Grisan Universe Production READY pada `dpl_A5w4bvK5bt73o3xqZRctnUJ8sPpD` (runtime commit `001072f19ea77f2d264acc0e2b9f106ab173bf60`); TKA Production READY pada `dpl_7A5SFQmXNjLqFLUDg9V2o6HtWf6H` (main commit `3b35d7f6a7d873627f13c4d81ab916aeb4cc9d15`).
+- Pemeriksaan hanya memvalidasi deployment dan alias. Tidak ada klaim HTTP auth, question sync E2E, atau SSO E2E.
+- Belum ada perubahan runtime, database, secrets, atau feature flag. Langkah aktivasi tetap tercatat di `docs/TKA_PRODUCTION_SYNC_VALIDATION_2026-12-25.md`.
