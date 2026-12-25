@@ -27,8 +27,8 @@ Callback `saveResult` memakai satu lock in-flight. Jika run A sedang menunggu RP
 
 ## Rilis
 - PR #44 merged ke `main`, commit `b38f9d9545f14cf40faca63c4d3aba10bbad5e34`.
-- PR Mini Universe CI #966 SUCCESS: 176/176 game/regression tests, Content Pack tests, Content Pack validation, TypeScript, dan Production build lulus.
-- Main Mini Universe CI #968 (run `51778916942`) SUCCESS pada commit yang sama.
+- PR Mini Universe CI #968 SUCCESS: 176/176 game/regression tests, Content Pack tests, Content Pack validation, TypeScript, dan Production build lulus.
+- Main Mini Universe CI #969 (run `51778916942`) SUCCESS pada commit yang sama.
 - Vercel Production READY: deployment `dpl_E5WUzMSJDtStmdWB8bM1aiQKBnVt`, source SHA cocok, alias `https://mini-universe.vercel.app` aktif, `aliasError=null`.
 - Smoke check homepage, login, dan `/games/misi-pulau` merespons HTTP 200. Runtime error scan 1 jam setelah deploy: tidak ditemukan runtime errors. Smoke check bukan E2E interaksi gameplay.
 - Code Archive run `51778916940` SUCCESS, artifact `17845749109`, ukuran 659.993 byte, SHA-256 `089e7a16710a215544ccc322f59dd8c903087c08e82ea5f7aa70f4d5d5a007a3`, retensi sampai 25 Maret 2027.
