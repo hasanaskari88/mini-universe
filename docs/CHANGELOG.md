@@ -1,8 +1,9 @@
-## Integrasi TKA Production — validasi database — 25 Desember 2026
-- Supabase Production TKA (`twjdguiihtettgfwpivg`) berhasil diidentifikasi dan skema tabel diverifikasi sebelum migrasi.
-- Migration `20261225043318_grisan_question_sync_api` berhasil diterapkan; RPC read-only mengembalikan 46 paket/1.783 soal. Seluruh soal memiliki field kunci privat; ACL membatasi EXECUTE ke service_role.
-- Tidak ada perubahan data CBT. Endpoint HTTP belum diaktifkan/diuji karena project Vercel TKA tidak ditemukan pada koneksi deployment dan secret bearer token belum tersedia.
-- SSO tetap nonaktif sampai OAuth Server, signing key asimetris, dan Custom OIDC Provider dikonfigurasi.
+## Integrasi TKA Production — API endpoint dideploy — 25 Desember 2026
+- TKA Supabase Production (`twjdguiihtettgfwpivg`) menjalankan RPC read-only dengan snapshot 46 paket/1.783 soal; kunci privat tersedia dan EXECUTE hanya untuk service_role.
+- TKA PR #20 merged: `10c069c7e437795be1d2c4e49d3dc6f32e7566d2`; CI 26 assertions, TypeScript, ESLint integrasi, dan source archive lulus.
+- Vercel Production TKA READY: `dpl_ASstzdGwQZ5cvRdJ2kLqDqowwBR3`, alias `https://grisan.vercel.app`; route API muncul pada output build.
+- Arsip TKA artifact `17828751580`, SHA-256 `ec18aec5ac0fd67b84d0efe54f8be781a4d7075261a2e440f5d7ac3851adb395`.
+- HTTP auth/sinkronisasi E2E belum diverifikasi karena secret belum disetel dan request publik tidak dapat dijangkau dari lingkungan ini. SSO tetap nonaktif sampai OAuth Server, signing key asimetris, dan Custom OIDC Provider dikonfigurasi.
 - Detail: `docs/TKA_PRODUCTION_SYNC_VALIDATION_2026-12-25.md`.
 
 - Dokumen rancangan SSO TKA ↔ Grisan ditambahkan: `docs/PARTNER_LOGIN_SSO_ARCHITECTURE_2026-12-25.md`. Target OIDC Authorization Code + PKCE; tanpa berbagi password; login lokal tetap fallback. Tidak ada perubahan runtime/Auth pada batch dokumentasi ini.

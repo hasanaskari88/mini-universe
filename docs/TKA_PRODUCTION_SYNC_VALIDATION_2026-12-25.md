@@ -20,16 +20,23 @@ Koneksi Supabase TKA Production berhasil ditemukan. Project yang benar bernama `
 - Edge Function `admin-player-management` Production v24 dan frontend Grisan Production sudah dideploy sebelumnya.
 - Tombol SSO tetap tersembunyi karena provider OIDC belum dikonfigurasi dan feature flag belum aktif.
 
+## Deployment API TKA — 25 Desember 2026
+- Project Vercel terdeteksi pada team `Heins14`: project `grisan`, repository `hasanaskari88/tka-platform`, domain Production `https://grisan.vercel.app`.
+- PR TKA #20 memperbaiki Route Handler agar kompatibel dengan `nextConfig.cacheComponents=true`: segment config `runtime` dan `dynamic` dihapus, request-time execution memakai `await connection()`, Node.js tetap runtime default.
+- PR #20 merged ke `main`, commit `10c069c7e437795be1d2c4e49d3dc6f32e7566d2`.
+- CI PR run `51734128397` SUCCESS: 26 assertion kontrak, TypeScript penuh, ESLint file integrasi, dan source archive.
+- Preview commit PR `e121c0cd384663d7a3b53437baf23b0bb80954b1` READY. Production deployment `dpl_ASstzdGwQZ5cvRdJ2kLqDqowwBR3` READY pada commit merge #20; alias `https://grisan.vercel.app` terpasang.
+- Arsip TKA artifact `17828751580`, 4.754.155 bytes, SHA-256 `ec18aec5ac0fd67b84d0efe54f8be781a4d7075261a2e440f5d7ac3851adb395`.
+- Build mencatat warning prerender `cookies()` pada route admin lama (`/admin/migrasi` dan `/api/admin/ai-usage`) tetapi tetap selesai; dicatat sebagai temuan legacy terpisah.
+
 ## Gerbang yang masih tertunda
-- Vercel project TKA tidak muncul pada koneksi Vercel saat pencarian project `tka` (0 hasil). Belum ada jalur deploy hosting TKA yang terverifikasi.
-- Secret bearer token belum disetel pada hosting TKA dan Grisan.
-- Endpoint HTTP belum diuji; sinkronisasi end-to-end belum dijalankan.
-- OAuth Server TKA, asymmetric ID-token signing key, client registration, dan Custom OIDC Provider Grisan belum dikonfigurasi.
-- Jangan mengaktifkan SSO atau mengklaim endpoint live sebelum pengujian HTTP dan E2E lulus.
+- `GRISAN_QUESTION_SYNC_TOKEN` belum tersedia pada environment Production Vercel TKA.
+- `TKA_QUESTION_SYNC_URL` dan `TKA_QUESTION_SYNC_TOKEN` belum disetel pada Supabase Edge Function Grisan; konektor Supabase yang tersedia tidak menyediakan operasi secrets.
+- HTTP request dari lingkungan pengujian ini gagal dijalankan (URL publik tidak dapat diakses/DNS tidak ter-resolve). Karena itu status 401/200 belum diverifikasi dan tidak diklaim lulus.
+- Sinkronisasi manual belum dijalankan. OAuth Server TKA, asymmetric ID-token signing key, client registration, dan Custom OIDC Provider Grisan juga belum dikonfigurasi.
 
 ## Rencana batch selanjutnya
-1. Hubungkan project hosting/Vercel TKA yang benar.
-2. Atur secret server-to-server dan deploy API endpoint.
-3. Uji token valid/invalid, payload, batas ukuran, serta cache lama saat sumber gagal.
-4. Jalankan sync manual, verifikasi 46 paket/1.783 soal dan tipe soal.
-5. Selesaikan konfigurasi OIDC, lalu uji login dengan dua akun sebelum feature flag diaktifkan.
+1. Set secret acak yang sama pada Vercel TKA `GRISAN_QUESTION_SYNC_TOKEN` dan Supabase Edge Function Grisan `TKA_QUESTION_SYNC_TOKEN`; set `TKA_QUESTION_SYNC_URL=https://grisan.vercel.app/api/integrations/grisan/questions`.
+2. Uji tanpa token/salah token (401) dan token benar (200 + versi 1).
+3. Jalankan sync manual; cocokkan 46 paket/1.783 soal dan pastikan cache lama aman saat sumber gagal.
+4. Setelah API stabil, konfigurasi OIDC dan uji dua akun sebelum mengaktifkan feature flag.
