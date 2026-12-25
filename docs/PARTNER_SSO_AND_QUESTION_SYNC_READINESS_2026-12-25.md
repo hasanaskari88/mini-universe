@@ -73,3 +73,13 @@
 - Supabase Custom OIDC third-party auth: https://supabase.com/docs/guides/auth/third-party/custom-oidc
 - Supabase Auth signInWithOAuth: https://supabase.com/docs/reference/javascript/auth-signinwithoauth
 - Integrasi ini belum diaktifkan. Source audit bukan bukti bahwa endpoint/issuer telah tersedia.
+
+
+## Hasil batch persiapan dan rilis
+- PR #31 merged; runtime commit `29c6e9c9d06fdde1c2087d406d0810f31cab2180`.
+- Pengelola Peserta sekarang memuat daftar kelas sekali per mount. Pencarian, pagination, edit nama, dan assign kelas hanya meminta daftar peserta; daftar kelas dimuat ulang otomatis jika fetch awal gagal. Kelas baru ditambahkan ke cache lokal setelah berhasil dibuat.
+- PR CI #930 dan Main CI #931 SUCCESS: Content Pack, game/protocol/regression suite (termasuk `admin-player-manager-cache`), validator, TypeScript, dan Production build.
+- Vercel Production READY: `dpl_7ynrmh7iYYJ1sPNfwigparwvgNKH`; source SHA cocok; alias `https://mini-universe.vercel.app` aktif, `aliasError:null`. Smoke check login/root/admin HTTP 200; admin tanpa sesi tetap meminta login.
+- Code Archive #1410 SUCCESS: run `51713236407`, artifact `17820132738`, ukuran 609,758 bytes, SHA-256 `4987dbc82cf5ab3759a3f66ea85d9bd4bdb846968435f58fc71f97d07a658f8e`, source commit runtime cocok; retensi sampai 25 Maret 2027.
+- Tidak ada perubahan login/Auth provider, endpoint TKA, Supabase schema/migration/RPC/RLS, secrets, atau dependency. Misi Pulau tidak disentuh.
+- Pengujian CI dan smoke HTTP lulus; browser visual dan admin E2E dengan sesi nyata masih pending. SSO dan endpoint API soal rekanan belum diaktifkan.
