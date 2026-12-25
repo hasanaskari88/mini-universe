@@ -1983,3 +1983,9 @@ Lounge browser memakai warna ceria, header identitas ringkas, dropdown Jelajahi 
 - Pemeriksaan kode terbaru memastikan Misi Pulau sudah memakai adapter cache TKA di Edge Function `universe-games`: hanya tipe `multiple_choice` dipilih dan dipetakan menjadi payload publik; kunci jawaban tetap diproses server-side.
 - Grisan Circuit masih menggunakan `universe_games.question_pack` konfigurasi game sendiri. Penyelarasan Circuit dengan TKA harus melalui adapter server-side terfilter (empat opsi angka), bukan mengganti tabel atau mengirim answer key ke klien.
 - Rincian diperbarui pada `docs/TKA_GRISAN_DATABASE_ALIGNMENT_2026-12-25.md`. Tidak ada perubahan runtime/database.
+
+
+## Batas keamanan kunci jawaban Misi Pulau — 25 Desember 2026
+- Audit tes dan implementasi memastikan adapter Misi Pulau sengaja mengirim `answerIndex` + pembahasan ke browser; jawaban diperiksa lokal, tanpa Edge Function call per jawaban. Ini menjaga latency dan pemakaian Supabase tetap rendah.
+- Cache DB tetap privat, tetapi key untuk paket game yang dipilih dapat dilihat pemain melalui payload browser. Hanya gunakan paket yang disetujui sebagai bahan latihan/game, bukan soal rahasia atau ujian resmi. Nilai ujian resmi tetap di TKA.
+- Jangan mengganti mekanik ini tanpa keputusan dan pengukuran biaya mode server-authoritative. Detail: `docs/TKA_GRISAN_DATABASE_ALIGNMENT_2026-12-25.md`.
