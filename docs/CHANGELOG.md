@@ -1,3 +1,12 @@
+## Pengelola Peserta dan kesiapan SSO/bank soal rekanan — 25 Desember 2026
+- PR #31 merged; runtime commit `29c6e9c9d06fdde1c2087d406d0810f31cab2180`.
+- Pengelola Peserta tidak lagi memuat ulang daftar kelas pada setiap pencarian, pagination, edit nama, atau assign kelas; daftar kelas dicache per mount dan kegagalan fetch tetap bisa dicoba ulang.
+- Regression test `admin-player-manager-cache` masuk suite `test:games`. PR CI #930 dan Main CI #931 SUCCESS: Content Pack, game/protocol/regression, validator, TypeScript, Production build.
+- Audit integrasi: Grisan sudah menyiapkan UI dan server-side snapshot sync token ke endpoint TKA; endpoint dan OIDC issuer belum ada di TKA Platform `main`. Dokumen menetapkan OIDC Authorization Code + PKCE sebagai target dan menjaga login PIN lama sebagai fallback. Belum ada perubahan Auth atau sync aktif.
+- Vercel Production READY `dpl_7ynrmh7iYYJ1sPNfwigparwvgNKH`, source SHA cocok, alias `https://mini-universe.vercel.app` aktif. Smoke check login/root/admin HTTP 200; bukan uji admin terautentikasi.
+- Code Archive #1410 SUCCESS: run `51713236407`, artifact `17820132738`, 609,758 bytes, SHA-256 `4987dbc82cf5ab3759a3f66ea85d9bd4bdb846968435f58fc71f97d07a658f8e`, source runtime commit cocok; retensi sampai 25 Maret 2027.
+- Tidak ada perubahan schema/migration/RPC/RLS/dependency/secret/DB writes atau deployment Supabase. Misi Pulau tetap beku. Browser visual/admin E2E masih pending.
+
 ## Penyegaran dashboard admin sesuai tab aktif — 25 Desember 2026
 - PR #30 merged; runtime commit `4a3f01b84772f125ac1ab5088ad5eb68545c38f7`.
 - Dashboard awal hanya memuat `activity-summary`; tombol Segarkan memilih action sesuai tab aktif agar riwayat, klasemen, dan season tidak dibaca tanpa kebutuhan.
