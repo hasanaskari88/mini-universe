@@ -22,10 +22,11 @@ Tanggal: 25 Desember 2026
 ## Pengujian kode
 - Regression test baru mencakup pemulihan setelah broadcast terlewat/reconnect, roster allowlist, metadata palsu, status belum selesai, dan input malformed.
 - Security/source regression test memastikan client membaca Presence sync serta memakai policy Presence anggota room yang sudah ada.
-- PR CI, Main CI, TypeScript, dan Production build: menunggu hasil gerbang.
+- PR CI #971 (run `51782568838`) SUCCESS; Main CI #972 (run `51782681530`) SUCCESS. Suite game/protocol/security/regression: 178/178 lulus; Content Pack tests: 4/4; validator, TypeScript check, dan Production build lulus. PR CI #970 sempat gagal hanya karena assertion source test tidak cocok dengan `channelRef.current`; assertion disesuaikan, lalu seluruh gerbang ulang lulus.
 
 ## Deployment dan arsip
-- Production deploy dan Code Archive: menunggu PR CI + Main CI lulus.
+- Production READY: `dpl_2ZfrripZbVrRk74vGazyrgb9AQhQ`, source commit `6c03ab4cf9e076fef7c7ac60d2bc9640c4ca5f7b`, alias `https://mini-universe.vercel.app` aktif. Smoke check `/`, `/login`, dan `/games/misi-pulau`: HTTP 200. Runtime error scan 1 jam: tidak ditemukan error.
+- Code Archive #1503 SUCCESS: run `51782681498`, artifact `17847920092`, 662,838 byte, SHA-256 `15444fb4ef2d1998b29e355061b4932a162c38deb86d1c0ad1392c7b10eb3362`, source commit runtime `6c03ab4cf9e076fef7c7ac60d2bc9640c4ca5f7b`, retensi sampai 25 Maret 2027.
 - Pengujian browser dua akun/perangkat: belum dilakukan; tetap menjadi verifikasi E2E terpisah dan tidak dianggap lulus oleh tes kode.
 
 ## Keputusan
