@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
-import {activateMissionQuestion,advanceMissionActivity,answerMissionQuestion,calculateMissionScore,createMissionRun,finishMissionRun,getActiveMissionActivity,getMissionWorldLayout} from "../lib/games/misi-pulau-free-roam.mjs";
+import {activateMissionQuestion,advanceMissionActivity,answerMissionQuestion,calculateMissionScore,createMissionRun,finishMissionRun,getActiveMissionActivity,getMissionCheckpointTrigger,getMissionWorldLayout} from "../lib/games/misi-pulau-free-roam.mjs";
 
 test("creates a deterministic expanded island and twenty math checkpoints",()=>{
  const a=createMissionRun("match-expanded","player-a",1700000000000),b=createMissionRun("match-expanded","player-b",1700000000000);
@@ -45,7 +45,7 @@ test("treasure activity unlocks after five questions and requires all three pick
  let run=createMissionRun("treasure-run","player-a");
  for(const q of run.questions.slice(0,5)){const opened=activateMissionQuestion(run,q.id);assert.equal(opened.ok,true);run=answerMissionQuestion(opened.run,q.answer).run;}
  const activity=getActiveMissionActivity(run);assert.equal(activity.type,"treasure");assert.equal(activity.required,3);assert.equal(activity.progress,0);
- assert.equal(activateMissionQuestion(run,run.questions[5].id).ok,false);
+ assert.equal(activateMissionQuestion(run,run.questions[5].id).ok,false);assert.equal(getMissionCheckpointTrigger(run,{x:0,z:0},null).questionId,null);
  const first=advanceMissionActivity(run,activity.items[0].id);assert.equal(first.ok,true);assert.equal(first.completed,false);
  assert.equal(advanceMissionActivity(first.run,activity.items[0].id).reason,"activity_item_already_collected");
  const second=advanceMissionActivity(first.run,activity.items[1].id);
