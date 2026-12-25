@@ -1,3 +1,10 @@
+## Batch konsistensi pemulihan aktivitas room Misi Pulau — 25 Desember 2026
+- Pemulihan run room sekarang memakai validator snapshot aktivitas yang sama dengan mode solo.
+- Validasi mencakup tahap berurutan, jumlah pickup, ID item, progres gate, duplikasi checkpoint soal, batas jawaban salah, dan hasil akhir.
+- Snapshot yang rusak/tidak cocok tidak dipakai; state aktivitas kembali ke fallback yang diturunkan dari checkpoint soal yang sah.
+- Tidak ada perubahan protokol Realtime, RPC, Edge Function, schema, migration, RLS, Auth, atau jumlah panggilan Supabase.
+- Tes integrasi memastikan room menggunakan helper validasi bersama dan regresi mencakup snapshot valid serta snapshot mustahil. CI menunggu hasil; belum merge/deploy.
+
 ## Batch pemulihan aktivitas solo Misi Pulau — 25 Desember 2026
 - Menyimpan snapshot kecil progres aktivitas (pecahan terkumpul, gerbang berurutan, tahap selesai) di `sessionStorage`, dengan kunci per akun dan `matchId`.
 - Saat halaman dimuat ulang, snapshot hanya dipulihkan jika versi, akun, run, waktu mulai, tahap, ID item, dan urutan progres lolos validasi. Snapshot tidak menggantikan checkpoint soal server.
