@@ -1,3 +1,10 @@
+## Batch paket bawaan, balapan solo, dan bank soal ringkas — 25 Desember 2026
+- Branch feat/default-pack-solo-and-mobile-bank; detail docs/QUESTION_PACKAGE_DEFAULT_SOLO_AND_MOBILE_2026-12-25.md.
+- Admin dapat menghapus override assignment per game untuk kembali ke paket bawaan; paket/soal cache tidak dihapus.
+- Editor Bank Soal Circuit dan pengaturan paket TKA dibungkus accordion responsif. Lounge mendapat pintasan Balapan Solo ke /racing, tanpa membuat room; room multiplayer tetap minimal dua peserta.
+- Assignment paket belum dikonsumsi engine gameplay. Misi Pulau tetap memakai 20 soal lokal; integrasi TKA perlu adapter aman dengan validasi jawaban server-side dan dicatat sebagai batch lanjutan.
+- Regression tests ditambah; CI/merge/Production/Code Archive menunggu gerbang rilis. Browser E2E belum diklaim.
+
 ## Batch pengelolaan paket soal kosong — 25 Desember 2026
 - Branch feat/admin-question-package-filter; detail: docs/ADMIN_QUESTION_PACKAGE_FILTER_2026-12-25.md.
 - Daftar bank soal admin menyembunyikan paket 0 soal secara default; tersedia pencarian, urutan jumlah soal terbanyak/nama A–Z, dan toggle untuk menampilkan paket kosong.
