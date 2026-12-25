@@ -1,3 +1,9 @@
+## Integrasi paket TKA ke Misi Pulau — 25 Desember 2026
+- Tambahkan pilihan Misi Pulau pada pengaturan paket admin.
+- Misi Pulau memuat maksimal 20 soal pilihan ganda dari paket yang dipilih; pos yang tersisa memakai soal bawaan. Urutan deterministik per run menjaga konsistensi pemain dalam room.
+- Kunci jawaban tetap privat dan divalidasi melalui Edge Function. Dukungan jenis soal lain belum aktif.
+- Detail: `docs/MISI_PULAU_TKA_QUESTION_PACK_2026-12-25.md`. CI/merge/Production menunggu gerbang rilis.
+
 ## Paket bawaan, balapan solo, dan bank soal ringkas — 25 Desember 2026
 - Tambah aksi Kembali ke Bawaan yang menghapus hanya override paket per game, bukan cache paket atau bank bawaan.
 - Tambah accordion untuk bank soal di halaman admin dan pintasan Balapan Solo dari browser Lounge ke mode Circuit standalone.

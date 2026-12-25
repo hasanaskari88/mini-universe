@@ -1,3 +1,10 @@
+## Integrasi paket TKA ke Misi Pulau — 25 Desember 2026
+- Branch `feat/misi-pulau-tka-question-pack`; detail `docs/MISI_PULAU_TKA_QUESTION_PACK_2026-12-25.md`.
+- Admin dapat memilih paket untuk Misi Pulau. Tanpa assignment, 20 soal matematika lokal tetap menjadi bawaan.
+- Runtime hanya memakai multiple choice valid (2–6 opsi); maksimal 20 dipilih deterministik dari run ID sehingga semua anggota room menerima urutan sama. Jika kurang dari 20, pos sisanya tetap soal bawaan.
+- Browser menerima teks/opsi saja; Edge Function memeriksa kunci dari cache privat dan mengembalikan boolean benar/salah. Tidak ada schema/RLS/secret baru.
+- CI/merge/deploy menunggu gerbang rilis; browser E2E nyata belum diuji.
+
 ## Batch paket bawaan, balapan solo, dan bank soal ringkas — 25 Desember 2026
 - Branch feat/default-pack-solo-and-mobile-bank; detail docs/QUESTION_PACKAGE_DEFAULT_SOLO_AND_MOBILE_2026-12-25.md.
 - Admin dapat menghapus override assignment per game untuk kembali ke paket bawaan; paket/soal cache tidak dihapus.

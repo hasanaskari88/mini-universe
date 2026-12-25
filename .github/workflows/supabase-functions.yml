@@ -32,6 +32,8 @@ jobs:
         run: node --test scripts/message-validation.test.mjs
       - name: Test TKA profile provisioning safeguards
         run: node --test scripts/tka-player-provision.test.mjs
+      - name: Test Misi Pulau TKA question adapter and key isolation
+        run: node --test scripts/misi-pulau-tka.test.mjs
       - name: Set up Deno
         uses: denoland/setup-deno@v2
         with:
@@ -40,6 +42,8 @@ jobs:
         run: deno check --node-modules-dir=auto supabase/functions/admin-player-management/index.ts
       - name: Type-check racing lobby
         run: deno check --node-modules-dir=auto supabase/functions/racing-lobby/index.ts
+      - name: Type-check Universe games and Misi Pulau TKA adapter
+        run: deno check --node-modules-dir=auto supabase/functions/universe-games/index.ts
       - name: Type-check Universe broadcast
         run: deno check --node-modules-dir=auto supabase/functions/universe-broadcast/index.ts
       - name: Type-check racing game
