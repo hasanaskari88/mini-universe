@@ -1705,3 +1705,14 @@ Lounge browser memakai warna ceria, header identitas ringkas, dropdown Jelajahi 
 - Penerima sinkronisasi memvalidasi versi kontrak 1, UUID paket/soal, metadata, tipe soal, sort order, duplikasi, batas 100 paket/5.000 soal/8 MiB sebelum memanggil RPC cache.
 - Respons error, JSON rusak, versi tak dikenal, atau payload invalid ditolak sebelum database; cache lama tidak disentuh.
 - Tes regresi `scripts/tka-question-snapshot.test.mjs` masuk ke `npm run test:games`; belum diklaim Production aktif atau E2E nyata.
+
+## Integrasi TKA — provider snapshot, receiver, dan kesiapan SSO — 25 Desember 2026
+- TKA PR #18 merged ke `hasanaskari88/tka-platform/main`; merge commit `3e3355e90ebf7be9ae0d8f1abb0a976b32d62b49`. CI `51716544380` SUCCESS (22 assertion kontrak, TypeScript, ESLint file integrasi, arsip); artifact `17820748744`, SHA-256 `1e2417d094beb74418094c8081ecd94bd45639320d750cba86878866949fabd7`.
+- Grisan PR #32 merged ke `main`; commit `bbfaf5020ec7ced1ea83dca7ebdb240b360ad401`. PR CI: Mini Universe `51716799800` dan Supabase Functions `51716799826` SUCCESS. Main CI: `51716932916` dan `51716932875` SUCCESS.
+- Penerima TKA memvalidasi versi, UUID, metadata, duplikasi, batas 100 paket/5.000 soal/8 MiB sebelum cache RPC; tes regresi ada di `scripts/tka-question-snapshot.test.mjs`.
+- Supabase Edge Function `admin-player-management` aktif versi 23; verify_jwt tetap false sesuai konfigurasi sebelumnya, autentikasi internal function tidak diubah. Tidak ada migration/schema/database write baru pada batch ini.
+- Vercel Production READY: deployment `dpl_CRVy9p25E2UtjVf3EoS4o6j33nmd`, source commit di atas; alias `https://mini-universe.vercel.app` dan alias Grisan aktif.
+- Code Archive run `51716932890` SUCCESS; artifact `17820494728`, 615,028 bytes, SHA-256 `f7a37ec44a4e51831c2ccb9c88ce47506de566e18599f245e17f5f0bbe0c288b`; retensi 90 hari.
+- API provider TKA sudah masuk repo `main`, tetapi belum live: project TKA tidak ditemukan pada koneksi Vercel/Supabase yang tersedia. Migration TKA dan secret `GRISAN_QUESTION_SYNC_TOKEN` / `TKA_QUESTION_SYNC_URL` / `TKA_QUESTION_SYNC_TOKEN` belum diterapkan. Tidak ada klaim sinkronisasi E2E.
+- Jalur SSO terkonfirmasi: Supabase Auth TKA mendukung OAuth 2.1/OIDC Authorization Code + PKCE. Memerlukan OAuth Server diaktifkan, consent page, client Grisan, dan signing key asimetris untuk ID token OIDC. Mapping `(iss, sub)` ke profil Grisan dan pemakaian Hall of Fame belum diimplementasikan.
+- Skor, poin, dan riwayat tetap menjadi data Grisan; TKA menjadi sumber identitas dan bank soal setelah aktivasi. Login lokal Grisan tetap fallback.
