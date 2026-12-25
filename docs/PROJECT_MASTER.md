@@ -1,3 +1,11 @@
+## Batch #44 — ketahanan penyimpanan hasil per petualangan Misi Pulau — 25 Desember 2026
+- Menutup race ketika run A masih menunggu RPC dan run B sudah selesai: setelah A selesai, run B yang menang dan belum tersimpan otomatis diproses. Error dari run lama tidak ditampilkan pada UI run baru.
+- Helper `shouldQueueMissionResultSave` dan regresi untuk latest pending run, same run, already-saved run, playing run, dan null.
+- PR #44 merged ke `main` commit `b38f9d9545f14cf40faca63c4d3aba10bbad5e34`. PR CI #966 SUCCESS: 176/176 game/regression tests, Content Pack tests/validation, TypeScript, Production build. Main CI #968 / run `51778916942` SUCCESS.
+- Vercel Production READY: `dpl_E5WUzMSJDtStmdWB8bM1aiQKBnVt`; alias utama `https://mini-universe.vercel.app`. Smoke check homepage, login, dan Misi Pulau HTTP 200; runtime error scan 1 jam bersih.
+- Code Archive run `51778916940`, artifact `17845749109`, 659.993 bytes, SHA-256 `089e7a16710a215544ccc322f59dd8c903087c08e82ea5f7aa70f4d5d5a007a3`.
+- Tidak mengubah skor, mode room, checkpoint/RPC, database/schema/migration/RLS/Auth, Edge Function, Realtime, dependency, atau integrasi SSO. Browser E2E race dan verifikasi database tetap pending.
+
 # Batch #44 — ketahanan penyimpanan hasil per petualangan Misi Pulau
 
 Tanggal: 25 Desember 2026
