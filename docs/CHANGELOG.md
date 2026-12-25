@@ -3,7 +3,11 @@
 - Tes regresi mencakup provider metadata, identities array, provider lain, input tidak valid, redirect same-origin, serta profil player-only.
 - Tidak mengubah alur login aktif, role/kelas, schema, migration, RLS, RPC, secrets, dependency, atau konfigurasi provider.
 - SSO belum aktif: flag `NEXT_PUBLIC_TKA_SSO_ENABLED` belum tersedia di Vercel Production; TKA consent UI ada tetapi OAuth Server/client belum diaktifkan menurut arsip TKA. Supabase provider settings belum dapat diverifikasi.
-- Detail: `docs/GRISAN_TKA_SSO_IDENTITY_GUARD_2026-12-25.md`. PR/CI/deploy/arsip menunggu gerbang batch.
+- Detail: `docs/GRISAN_TKA_SSO_IDENTITY_GUARD_2026-12-25.md`.
+- PR #43 merged ke `main` pada commit `c5be3705fa118ab25c7fc6194abcddfcdd027212`. PR CI #966 dan Supabase Functions CI #158 SUCCESS; 174/174 game/regression tests, Content Pack tests, validation, TypeScript, Production build, provisioning tests, dan Deno checks lulus. Main CI #967 dan Supabase Functions CI #159 SUCCESS.
+- Production deployment `dpl_6m92MDHRXi4XTYpuBc2T6VffZGFU` READY, alias `https://mini-universe.vercel.app`; homepage/login/callback smoke check HTTP 200. Runtime error scan 1 jam bersih; bukan E2E OAuth.
+- Code Archive #51757593115 artifact `17837516628`, 656.477 byte, SHA-256 `51ac46fd1caa833fc410efac6a077697d245aaeedcdc63adaccbe7b0d102a3d8`.
+- E2E dua akun/perangkat, consent allow/deny, konfigurasi provider, dan linking akun lama masih pending; SSO Production tidak diklaim aktif.
 
 ## Batch penguncian aktivitas sebelum portal akhir Misi Pulau — 25 Desember 2026
 - Helper domain kini menolak jawaban saat aktivitas selingan masih aktif, termasuk state tidak konsisten yang membawa activeQuestionId.
