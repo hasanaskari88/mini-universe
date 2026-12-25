@@ -1,3 +1,5 @@
+- Dokumen rancangan SSO TKA ↔ Grisan ditambahkan: `docs/PARTNER_LOGIN_SSO_ARCHITECTURE_2026-12-25.md`. Target OIDC Authorization Code + PKCE; tanpa berbagi password; login lokal tetap fallback. Tidak ada perubahan runtime/Auth pada batch dokumentasi ini.
+
 ## Pengelola Peserta dan kesiapan SSO/bank soal rekanan — 25 Desember 2026
 - PR #31 merged; runtime commit `29c6e9c9d06fdde1c2087d406d0810f31cab2180`.
 - Pengelola Peserta tidak lagi memuat ulang daftar kelas pada setiap pencarian, pagination, edit nama, atau assign kelas; daftar kelas dicache per mount dan kegagalan fetch tetap bisa dicoba ulang.
