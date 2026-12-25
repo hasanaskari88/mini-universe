@@ -3,7 +3,9 @@
 - Validasi mencakup tahap berurutan, jumlah pickup, ID item, progres gate, duplikasi checkpoint soal, batas jawaban salah, dan hasil akhir.
 - Snapshot yang rusak/tidak cocok tidak dipakai; state aktivitas kembali ke fallback yang diturunkan dari checkpoint soal yang sah.
 - Tidak ada perubahan protokol Realtime, RPC, Edge Function, schema, migration, RLS, Auth, atau jumlah panggilan Supabase.
-- Tes integrasi memastikan room menggunakan helper validasi bersama dan regresi mencakup snapshot valid serta snapshot mustahil. CI menunggu hasil; belum merge/deploy.
+- Tes integrasi memastikan room menggunakan helper validasi bersama dan regresi mencakup snapshot valid serta snapshot mustahil. PR CI #961 dan Main CI #962 lulus: 169/169 game/regression, 4/4 Content Pack, validasi, TypeScript, dan Production build.
+- Production deployment `dpl_3GaVfTeyjZDA6XapZ3VbF6PfuXk8` READY, alias `https://mini-universe.vercel.app`; smoke check halaman Misi Pulau HTTP 200. E2E browser dua akun/perangkat tetap pending.
+- Code Archive #1479 artifact `17835972247`, 652.561 byte, SHA-256 `d63c8485c3fc5bbb1bdbe3c2c8b12c566e3b9a5020da0ba489a38472c81adbd9`.
 
 ## Batch pemulihan aktivitas solo Misi Pulau — 25 Desember 2026
 - Menyimpan snapshot kecil progres aktivitas (pecahan terkumpul, gerbang berurutan, tahap selesai) di `sessionStorage`, dengan kunci per akun dan `matchId`.
