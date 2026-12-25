@@ -18,6 +18,6 @@ test("rejects absolute, protocol-relative and backslash external redirects", () 
 test("uses a safe fallback for missing or malformed destinations", () => {
   assert.equal(safeInternalPath(null, origin), "/profile");
   assert.equal(safeInternalPath("profile", origin), "/profile");
-  assert.equal(safeInternalPath("/%zz", origin), "/profile");
+  assert.equal(safeInternalPath("//[::1", origin), "/profile");
   assert.equal(safeInternalPath("/login", origin, "/lounge"), "/login");
 });
