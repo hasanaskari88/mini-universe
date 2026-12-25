@@ -1,56 +1,60 @@
 # Integrasi login TKA ↔ Grisan Universe — rancangan SSO
 
-Status: jalur teknis OIDC terkonfirmasi melalui Supabase Auth; belum diaktifkan dan belum mengubah login yang berjalan.
+Status: pendekatan teknis terkonfirmasi; belum diaktifkan dan belum mengubah login yang berjalan.
 
-## Keputusan arsitektur
-Gunakan Supabase Auth OAuth 2.1 Server milik TKA sebagai issuer OIDC dan Grisan sebagai relying party. Ini menghindari pembuatan identity broker atau token login khusus. Supabase OAuth Server mendukung Authorization Code + PKCE, OIDC ID token, UserInfo, discovery, dan JWKS. Fitur ini berstatus beta dan tersedia di semua paket tanpa biaya terpisah; pengguna yang masuk melalui OAuth tetap dihitung ke MAU project TKA.
+## Keputusan arsitektur paling sederhana
+Gunakan dua kemampuan Supabase Auth yang saling melengkapi:
+- Supabase Auth TKA menjadi OAuth 2.1/OIDC identity provider.
+- Supabase Auth Grisan memakai **Custom OIDC Provider** dengan identifier `custom:tka` untuk masuk ke Grisan.
 
-Dokumentasi:
+Dengan begitu, Supabase Auth Grisan menangani callback OAuth, PKCE, validasi ID token/JWKS, dan pemetaan identitas eksternal ke user Grisan. Tidak perlu membuat server token sendiri, tabel mapping khusus, atau sesi login buatan sendiri. Ini cocok dengan struktur saat ini karena `game_profiles.id` terhubung ke `auth.users.id`, dan Hall of Fame menggunakan profil lokal Grisan.
+
+Dokumentasi resmi:
 - [Supabase OAuth 2.1 Server](https://supabase.com/docs/guides/auth/oauth-server)
-- [Getting Started](https://supabase.com/docs/guides/auth/oauth-server/getting-started)
+- [Getting Started OAuth Server](https://supabase.com/docs/guides/auth/oauth-server/getting-started)
+- [Custom OAuth/OIDC Providers](https://supabase.com/docs/guides/auth/custom-oauth-providers)
 - [OAuth flows](https://supabase.com/docs/guides/auth/oauth-server/oauth-flows)
-- [Token security & RLS](https://supabase.com/docs/guides/auth/oauth-server/token-security)
 
-## Konfigurasi yang dibutuhkan di TKA
-1. Di Supabase project TKA, buka Authentication → OAuth Server dan aktifkan OAuth 2.1 Server.
+## Konfigurasi TKA
+1. Di project Supabase TKA, buka Authentication → OAuth Server dan aktifkan OAuth 2.1 Server.
 2. Set authorization path, misalnya `/oauth/consent`, pada domain website TKA.
-3. Bangun halaman consent yang memakai `getAuthorizationDetails`, `approveAuthorization`, dan `denyAuthorization`; login/password TKA yang sekarang tetap menjadi cara autentikasi pengguna.
-4. Daftarkan Grisan sebagai OAuth client dengan callback URL HTTPS yang exact-match. Matikan dynamic client registration.
-5. Pastikan JWT signing key asimetris (misalnya ES256 atau RS256). OIDC ID token dengan scope `openid` tidak dapat diterbitkan memakai HS256.
-6. Verifikasi endpoint discovery dan JWKS dari project TKA sebelum Grisan diaktifkan.
+3. Halaman `/oauth/consent` TKA menampilkan aplikasi dan scopes; pengguna menyetujui atau menolak.
+4. Daftarkan Grisan sebagai OAuth client. Redirect URI yang didaftarkan adalah callback URL yang diberikan Supabase Auth Grisan saat membuat Custom OIDC Provider (bukan callback halaman Grisan secara langsung).
+5. Pastikan JWT signing key asimetris tersedia; OIDC ID token dengan scope `openid` tidak dapat diterbitkan memakai HS256.
+6. Dynamic client registration tetap nonaktif.
 
-## Alur yang dituju
-1. Peserta masuk ke website TKA seperti biasa.
-2. Peserta memilih permainan Grisan melalui tautan resmi.
-3. Grisan memulai Authorization Code + PKCE dengan `state`, `nonce`, dan callback URI yang telah didaftarkan.
-4. Supabase Auth TKA mengarahkan peserta ke consent page TKA; pengguna menyetujui akses Grisan.
-5. Browser kembali membawa authorization code sekali pakai; backend Grisan menukarnya dengan token menggunakan PKCE dan kredensial client yang disimpan server-side.
-6. Grisan memverifikasi signature melalui JWKS, issuer, audience, expiry, nonce, dan state; lalu memetakan `(issuer, sub)` ke profil pemain.
-7. Grisan membuat sesi aplikasinya sendiri. Password TKA tidak pernah dikirim ke Grisan dan tidak pernah disimpan di sana.
+## Konfigurasi Grisan
+1. Di Supabase Grisan → Authentication → Sign In / Providers → New Provider → Auto-discovery (OIDC).
+2. Identifier: `custom:tka`; issuer: URL Auth TKA; masukkan client ID dan client secret dari OAuth client TKA.
+3. Scopes minimum: `openid profile`; tambahkan `email` hanya bila dibutuhkan. Atur email optional bila provider tidak mengirim email.
+4. Supabase Auth Grisan akan menggunakan discovery dan JWKS dari issuer TKA, serta PKCE untuk alur login.
+5. Website Grisan menampilkan tombol “Masuk dengan akun TKA” melalui `signInWithOAuth({ provider: "custom:tka" })`.
+6. Callback Grisan menukar auth code menjadi session dengan `exchangeCodeForSession`, lalu membuat `game_profiles` lokal bila user baru.
 
-## Identitas dan data profil
-- Identitas primer: `iss + sub`; bukan username atau nama tampilan.
-- Klaim minimum: `sub`, `iss`, `aud`, `iat`, `exp`, `nonce`; nama tampilan hanya bila dibutuhkan.
-- Jangan mempercayai `user_metadata` untuk otorisasi atau penempatan kelas. Nilai nama/kelas yang diperlukan untuk Hall of Fame harus diambil dari sumber profil TKA yang dipercaya melalui server-side API atau dipetakan oleh admin Grisan.
-- Buat unique mapping `(issuer, subject)` ke satu `game_profiles.id`; login ulang dan lintas perangkat harus kembali ke profil yang sama.
-- Skor, poin, riwayat, dan Hall of Fame tetap disimpan di Grisan. TKA hanya menjadi sumber identitas peserta dan bank soal.
+## Identitas, profil, dan Hall of Fame
+- Identitas TKA dikenali oleh Supabase Auth Grisan sebagai external identity; user lokal Grisan memiliki `auth.users.id` sendiri yang stabil untuk login berikutnya.
+- `game_profiles.id` tetap memakai `auth.uid()`; profil baru otomatis dibuat dengan role `player`, username teknis unik, dan nama tampilan dari klaim profil yang sudah diverifikasi.
+- Jangan memakai `user_metadata` untuk role atau izin. Nama tampilan boleh dipakai sebagai label, tetapi kelas tidak boleh dipercaya dari metadata yang dapat diedit pengguna.
+- Penempatan kelas dilakukan oleh admin Grisan atau melalui endpoint profil TKA yang tepercaya setelah skema sumber diverifikasi.
+- Skor, poin, riwayat, dan Hall of Fame tetap disimpan di Grisan. TKA menjadi sumber identitas peserta dan bank soal setelah aktivasi.
 
 ## Keamanan dan fallback
-- Authorization Code + PKCE, redirect URI exact-match, state dan nonce sekali pakai.
-- Simpan client secret hanya di server; jangan taruh access token/refresh token di URL atau log.
-- Validasi issuer, audience, signature/JWKS, expiry, nonce, dan state.
-- Provisioning profil dilakukan server-side dengan unique constraint; jangan membuat akun baru hanya berdasarkan nama.
-- Login lokal Grisan tetap tersedia sebagai fallback sampai uji migrasi, pemulihan akun, dan lintas perangkat lulus.
-- Logout Grisan tidak otomatis menghapus akun TKA; global logout dapat dipertimbangkan setelah alur dasar stabil.
+- Authorization Code + PKCE; callback URL exact-match di TKA.
+- Client secret hanya disimpan di konfigurasi Supabase Grisan, tidak di browser atau repository.
+- Supabase Auth memverifikasi ID token terhadap JWKS issuer TKA; signing key asimetris wajib untuk ID token OIDC.
+- Profil baru dibuat server-side setelah session Grisan sah; role selalu default `player`, tidak mengambil role dari klaim TKA.
+- Login lokal Grisan tetap tersedia sebagai fallback sampai uji dua akun/perangkat dan pemulihan akun lulus.
+- Logout Grisan tidak otomatis menghapus akun TKA; global logout dapat dipertimbangkan kemudian.
 
 ## Tahapan deployment
-A. Bank soal read-only API TKA dan validasi penerima/cache Grisan — kode sudah digabung, aktivasi Production masih menunggu akses project TKA, migration, secret, dan deploy provider.
-B. Aktifkan OAuth Server TKA, pastikan asymmetric signing key, daftarkan Grisan client, dan siapkan consent page.
-C. Implementasikan callback OIDC dan mapping `(iss, sub)` di Grisan tanpa menghapus login lokal.
-D. Uji dua akun dan dua perangkat, token invalid/expired/replay, redirect URI salah, consent deny, kelas, logout, dan fallback.
+A. Bank soal read-only API TKA dan validasi penerima/cache Grisan — kode sudah merged dan receiver deployed; aktivasi provider API TKA masih menunggu project Vercel/Supabase TKA, migration, dan secrets.
+B. Selesaikan consent UI TKA (#19), aktifkan OAuth Server TKA, dan daftarkan OAuth client.
+C. Konfigurasikan Custom OIDC Provider `custom:tka` di Supabase Grisan; implementasikan tombol login dan callback/provisioning profil.
+D. Uji dua akun dan dua perangkat, consent allow/deny, token invalid/expired/replay, callback/redirect salah, kelas, logout, dan fallback.
 E. Aktifkan bertahap setelah CI dan uji staging/production terkontrol lulus.
 
 ## Hal yang masih dibutuhkan
-- Domain Production TKA dan akses ke Supabase project TKA.
-- Konfirmasi OAuth Server sudah bisa diaktifkan dan signing key asimetris tersedia.
-- Sumber profil/kelas TKA yang tepercaya untuk mengisi nama dan kelas di Hall of Fame.
+- Akses ke project Supabase TKA dan hosting Production TKA.
+- Domain Production TKA dan URL issuer project Supabase TKA.
+- Konfirmasi signing key asimetris tersedia.
+- Sumber profil/kelas TKA yang tepercaya untuk pengisian kelas Hall of Fame.
