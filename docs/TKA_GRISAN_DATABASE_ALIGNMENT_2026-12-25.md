@@ -84,8 +84,8 @@ Riwayat sinkronisasi Grisan terakhir yang diperiksa berstatus `success`, dengan 
 
 1. Pertahankan dua database dan kontrak snapshot yang sudah berjalan.
 2. Pakai hanya paket TKA terbit sebagai bank soal game; pilih paket/tipenya di konfigurasi game Grisan.
-3. Untuk Grisan Circuit yang memakai soal aritmetika empat opsi, lakukan adapter/penyaringan di server dari cache TKA; jangan mengubah format sumber TKA dan jangan membuka kunci jawaban ke browser.
-4. Untuk Misi Pulau atau game lain, tambahkan adapter tipe soal secara bertahap dan uji tipe per tipe.
+3. Grisan Circuit saat ini masih memakai `universe_games.question_pack` milik konfigurasi game, bukan langsung memakai seluruh cache TKA. Jika bank soal Circuit diselaraskan, buat adapter/penyaringan server-side dari cache TKA khusus soal aritmetika empat opsi; jangan mengubah format sumber TKA dan jangan membuka kunci jawaban ke browser.
+4. Misi Pulau **sudah** memakai adapter TKA: Edge Function membaca cache privat, menyaring `multiple_choice`, menormalkan payload, dan hanya mengirim prompt + opsi publik ke klien. Pemeriksaan jawaban dilakukan server-side; jangan mengirim answer key saat soal ditampilkan. Pertahankan jalur ini dan uji tiap tipe yang ditambahkan.
 5. Jangan menyatukan akun/riwayat, memindahkan tabel CBT, atau menambah sinkronisasi otomatis/polling tanpa kebutuhan terukur.
 
 **Kesimpulan:** gunakan TKA sebagai master konten akademik dan Grisan sebagai runtime game + cache konten + identitas/riwayat game. Ini sudah sebagian besar diterapkan dan merupakan jalur paling kecil risikonya.
