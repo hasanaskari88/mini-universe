@@ -1742,3 +1742,11 @@ Lounge browser memakai warna ceria, header identitas ringkas, dropdown Jelajahi 
 - Arsip Grisan `17822007072`, SHA-256 `f1e9b68e205f54644571d59e8c81a263c45bf97b12e3e707c822f739c0c7cdaa`.
 - Login TKA belum aktif karena OAuth Server TKA dan Custom OIDC Provider Grisan belum dikonfigurasi; feature flag tetap off. Existing local accounts tidak otomatis digabung; linking aman perlu tahap terpisah.
 - API provider soal TKA PR #18 juga sudah merged, tetapi belum live karena project Supabase/hosting Production TKA belum tersedia pada koneksi; migration dan secrets belum diterapkan. Sinkronisasi E2E belum diklaim.
+
+
+## Pemeriksaan deployment integrasi TKA — 25 Desember 2026
+- Vercel Production Grisan Universe READY: `dpl_A5w4bvK5bt73o3xqZRctnUJ8sPpD`, alias `mini-universe.vercel.app`, runtime commit `001072f19ea77f2d264acc0e2b9f106ab173bf60`.
+- Vercel Production TKA READY: `dpl_7A5SFQmXNjLqFLUDg9V2o6HtWf6H`, alias `grisan.vercel.app`, source main commit `3b35d7f6a7d873627f13c4d81ab916aeb4cc9d15`.
+- Ini konfirmasi deployment dan alias saja; HTTP token tests, manual question sync, dan OIDC E2E belum lulus/belum diverifikasi.
+- Token sync tetap menunggu konfigurasi di Vercel TKA dan Supabase Edge Function Grisan. OIDC tetap menunggu OAuth Server/signing key/client dan Custom OIDC Provider. Feature flag SSO tetap off.
+- Detail gerbang dan langkah aktivasi: `docs/TKA_PRODUCTION_SYNC_VALIDATION_2026-12-25.md`.
