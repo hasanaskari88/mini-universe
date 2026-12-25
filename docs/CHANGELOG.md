@@ -1315,3 +1315,11 @@ Menunggu PR CI dan Main CI. Production deployment hanya dilakukan setelah seluru
 - Helper memvalidasi roster dan kesesuaian presence key/playerId. Tes regresi mencakup missed broadcast/reconnect, outsider, spoof key, dan state malformed.
 - Tidak ada migration, tabel, RPC, Edge Function, RLS, dependency, polling, atau database write baru.
 - Status CI, Production deployment, dan Code Archive menunggu gerbang batch. E2E dua perangkat tetap pending.
+
+
+### Rilis Production — Batch #45 Misi Pulau room finish presence recovery — 25 Desember 2026
+- PR #45 merged ke `main`, commit runtime `6c03ab4cf9e076fef7c7ac60d2bc9640c4ca5f7b`.
+- PR CI #971 dan Main CI #972 SUCCESS: 178/178 game/protocol/security/regression tests, 4/4 Content Pack tests, validator, TypeScript, dan Production build lulus. PR CI #970 pertama kali menangkap mismatch pada assertion test; diperbaiki sebelum merge.
+- Production READY `dpl_2ZfrripZbVrRk74vGazyrgb9AQhQ`; alias utama aktif. Smoke check `/`, `/login`, `/games/misi-pulau` HTTP 200; runtime error scan 1 jam bersih.
+- Code Archive #1503 SUCCESS: artifact `17847920092`, 662,838 byte, SHA-256 `15444fb4ef2d1998b29e355061b4932a162c38deb86d1c0ad1392c7b10eb3362`.
+- Tidak ada migration/schema/RPC/Edge Function/RLS/dependency/database write baru. E2E dua akun/perangkat tetap pending.
