@@ -1,3 +1,11 @@
+## Batch pengelolaan paket soal kosong — 25 Desember 2026
+- Branch feat/admin-question-package-filter; detail: docs/ADMIN_QUESTION_PACKAGE_FILTER_2026-12-25.md.
+- Daftar bank soal admin menyembunyikan paket 0 soal secara default; tersedia pencarian, urutan jumlah soal terbanyak/nama A–Z, dan toggle untuk menampilkan paket kosong.
+- Paket kosong tidak dihapus dan tidak diubah di database. Dropdown game hanya menawarkan paket aktif yang memiliki soal; assignment lama ke paket kosong tetap terlihat tetapi tidak dapat disimpan ulang.
+- Edge Function menolak assignment baru ke paket tanpa soal dengan pemeriksaan count server-side.
+- Regression tests masuk ke npm run test:games. CI, merge, Production, dan Code Archive masih menunggu gerbang batch ini.
+- Tidak ada perubahan schema/migration/RLS/RPC/Auth/dependency, data paket, soal, atau gameplay. Uji browser admin nyata tetap pending.
+
 ## Integrasi TKA Production — database dan API hosting — 25 Desember 2026
 - Project Supabase TKA Production `TKA` (`twjdguiihtettgfwpivg`) ACTIVE_HEALTHY; project test terpisah `tka-platform-test` (`wpwlnfnpxybspkobconj`).
 - Migration `20261225043318_grisan_question_sync_api` berhasil; RPC read-only memvalidasi 46 paket/1.783 soal, seluruh kunci privat tersedia; ACL hanya memberi EXECUTE ke service_role.
