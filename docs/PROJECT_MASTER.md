@@ -1913,5 +1913,13 @@ Lounge browser memakai warna ceria, header identitas ringkas, dropdown Jelajahi 
 ## Batch #46 — pemulihan ringan saat host gagal menutup room — 25 Desember 2026
 - Kegagalan sementara pada `finish_misi_pulau` tidak lagi mengganti layar kemenangan dengan error fatal. Host mendapat tombol manual `COBA TUTUP ROOM LAGI`.
 - Tidak ada retry otomatis/polling. Satu aksi manual = satu pemanggilan Edge Function; penutupan server tetap host-only dan idempotent. Status lokal ikut diperbarui saat sukses.
-- Tidak ada migration/schema/RPC/RLS/Auth/dependency/Reatime tambahan. Hanya jalur update status room yang memang ada.
+- Tidak ada migration/schema/RPC/RLS/Auth/dependency/Realtime tambahan. Hanya jalur update status room yang memang ada.
 - Regression test ditambahkan; CI/deploy/archive menunggu gerbang. E2E dua akun/perangkat tetap pending.
+
+
+### Rilis Production — Batch #46 pemulihan ringan saat host gagal menutup room — 25 Desember 2026
+- PR #46 merged ke `main`, runtime commit `d20245d369bb4c8882c6ac85e4fa509a69950896`.
+- PR CI #973 (run `51784480164`) dan Main CI #974 (run `51784588029`) SUCCESS: 179/179 game/protocol/security/regression tests, Content Pack tests/validation, TypeScript, dan Production build lulus.
+- Production READY `dpl_4waqnQTBbjfELUGZRpY1dtaf3f5q`; alias `https://mini-universe.vercel.app`. Smoke check `/`, `/login`, `/games/misi-pulau` HTTP 200; runtime error scan 1 jam bersih.
+- Code Archive #1508 SUCCESS: run `51784588083`, artifact `17848141665`, 665,009 byte, SHA-256 `c95dcf329f6a6064d90fe3aad85cc20919f794ef720f74c4e1cf2e12ba6a23e5`; retensi sampai 25 Maret 2027.
+- Tidak ada polling/retry otomatis, migration/schema/RPC/RLS/Auth/dependency baru. Tidak ada write Supabase baru selain update status room yang memang sudah ada pada aksi finish. E2E dua akun/perangkat tetap pending.
