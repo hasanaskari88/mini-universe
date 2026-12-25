@@ -70,8 +70,8 @@ test("activity step IDs from another stage or invalid IDs cannot advance progres
  for(const q of run.questions.slice(0,5)){run=answerMissionQuestion(activateMissionQuestion(run,q.id).run,q.answer).run;}
  const activity=getActiveMissionActivity(run);
  assert.equal(advanceMissionActivity(run,"unknown").reason,"invalid_activity_item");
- assert.equal(advanceMissionActivity(run,activity.items[0].id).ok,true);
- assert.equal(advanceMissionActivity(run,activity.items[0].id).reason,"activity_item_already_collected");
+ const first=advanceMissionActivity(run,activity.items[0].id);assert.equal(first.ok,true);
+ assert.equal(advanceMissionActivity(first.run,activity.items[0].id).reason,"activity_item_already_collected");
 });
 
 test("third activity unlocks after fifteen questions and blocks the portal until collected",()=>{
