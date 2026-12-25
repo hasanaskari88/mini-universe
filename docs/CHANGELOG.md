@@ -1329,3 +1329,11 @@ Menunggu PR CI dan Main CI. Production deployment hanya dilakukan setelah seluru
 - Error sementara saat host menutup room tidak lagi menutup layar permainan; tombol manual `COBA TUTUP ROOM LAGI` tersedia.
 - Tidak ada retry otomatis, polling, migration, schema, RPC, RLS, dependency, atau Supabase write tambahan. Aksi finish tetap idempotent.
 - Regression test ditambahkan; CI, Production, dan Code Archive menunggu gerbang batch. E2E dua perangkat belum dilakukan.
+
+
+### Rilis Production — Batch #46 pemulihan ringan saat host gagal menutup room — 25 Desember 2026
+- PR #46 merged ke `main`, commit `d20245d369bb4c8882c6ac85e4fa509a69950896`.
+- PR CI #973 dan Main CI #974 SUCCESS: 179/179 game/protocol/security/regression tests; Content Pack tests/validation, TypeScript, Production build lulus.
+- Production READY `dpl_4waqnQTBbjfELUGZRpY1dtaf3f5q`; alias utama aktif. Smoke check beranda/login/Misi Pulau HTTP 200; runtime error scan 1 jam bersih.
+- Code Archive #1508 SUCCESS: artifact `17848141665`, 665,009 byte, SHA-256 `c95dcf329f6a6064d90fe3aad85cc20919f794ef720f74c4e1cf2e12ba6a23e5`.
+- Tidak ada retry otomatis/polling atau migration/schema/RPC/RLS/dependency baru. E2E dua perangkat tetap pending.
