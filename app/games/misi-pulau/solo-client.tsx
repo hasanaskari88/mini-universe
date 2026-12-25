@@ -33,7 +33,7 @@ export default function MisiPulauSoloClient(){
  useEffect(()=>{if(run?.status==="won")void saveResult();},[run?.status,saveResult]);
  const onPosition=(position:{x:number;z:number;rotation:number})=>{const current=runRef.current;if(current&&current.status==="playing")commit({...current,position});};
  const onCheckpoint=(questionId:string)=>{const current=runRef.current;if(!current||current.status!=="playing")return;const result=activateMissionQuestion(current,questionId);if(result.ok){setAnswerFeedback("");commit(result.run);}};
- const onActivityStep=(itemId:string)=>{const current=runRef.current;if(!current||current.status!=="playing")return;const result=advanceMissionActivity(current,itemId);if(!result.ok)return;commit(result.run);if(result.completed){setAnswerFeedback("Hebat! Aktivitas selesai. Petualangan berlanjut.");void checkpoint(result.run);}};
+ const onActivityStep=(itemId:string)=>{const current=runRef.current;if(!current||current.status!=="playing")return;const result=advanceMissionActivity(current,itemId);if(!result.ok)return;commit(result.run);if(result.completed)setAnswerFeedback("Hebat! Aktivitas selesai. Petualangan berlanjut.");};
  const onAnswer=(value:number)=>{
   const current=runRef.current;if(!current)return;
   const question=current.questions.find(item=>item.id===current.activeQuestionId);if(!question)return;
