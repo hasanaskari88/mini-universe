@@ -1,3 +1,11 @@
+## Keputusan login TKA ↔ Grisan — alternatif sederhana, 25 Desember 2026
+- OAuth/OIDC ditangguhkan sebagai prasyarat rilis; jangan aktifkan flag atau membuat custom token exchange.
+- Jalur operasional aktif: akun native Grisan (kode pemain + PIN), dikelola lewat Panel Pengelola. PlayerManager mendukung bulk-create 100 akun, PIN otomatis/kustom, kartu cetak, edit nama, penempatan kelas, dan reset PIN.
+- Jika sesuai pola, kode peserta/username TKA dapat dipakai sebagai kode pemain Grisan untuk pencocokan administratif; PIN/password tetap terpisah. Ini bukan SSO dan tidak berbagi sesi/password.
+- Riwayat dan poin tetap terkait UUID Auth/`game_profiles.id` Grisan. Akun lama tidak digabung otomatis.
+- Callback dan provisioning `custom:tka` dipertahankan dormant; tombol tetap tersembunyi karena flag Production tidak aktif. Dokumen OIDC lama diberi banner status historis.
+- Detail: `docs/TKA_LOGIN_ALTERNATIVE_DECISION_2026-12-25.md`. E2E dua akun/perangkat belum diklaim; uji operasional akun dummy tetap diperlukan.
+
 ## Audit kesiapan SSO TKA ↔ Grisan — 25 Desember 2026
 - Audit ulang kedua repo memastikan TKA consent UI dan Grisan login/callback/provisioning code tersedia, tetapi TKA OAuth Server dan OAuth client Grisan belum aktif/terdaftar menurut catatan TKA.
 - Pemeriksaan metadata environment Vercel Production tanpa dekripsi secret: hanya URL Supabase dan publishable key terlihat; NEXT_PUBLIC_TKA_SSO_ENABLED belum ada.
