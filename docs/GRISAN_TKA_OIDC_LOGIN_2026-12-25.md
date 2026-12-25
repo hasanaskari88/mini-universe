@@ -1,6 +1,6 @@
 # Login TKA → Grisan via Supabase Custom OIDC — 25 Desember 2026
 
-Status: implementasi aplikasi disiapkan dalam PR #33; belum diaktifkan karena provider dan credential belum dikonfigurasi di Supabase.
+Status: PR #33 sudah merged dan kode sudah Production READY; fitur login TKA tetap tersembunyi sampai provider dan credential dikonfigurasi di Supabase.
 
 ## Arsitektur
 - TKA Supabase Auth OAuth 2.1 Server = OIDC issuer.
@@ -31,3 +31,11 @@ Status: implementasi aplikasi disiapkan dalam PR #33; belum diaktifkan karena pr
 - Profil TKA baru dibuat sebagai player dengan kelas kosong; kelas harus ditetapkan admin atau diambil dari sumber profil TKA tepercaya.
 - Akun lokal Grisan lama tidak otomatis digabung berdasarkan username/email. Pengaitan akun lama harus melalui proses link identity yang membutuhkan autentikasi kedua sisi; jangan melakukan auto-merge yang dapat membuka pengambilalihan akun.
 - Belum ada klaim SSO Production/E2E aktif sebelum konfigurasi Supabase TKA/Grisan dan pengujian nyata selesai.
+
+## Status deployment — 25 Desember 2026
+- PR #33 merged ke `main`; commit `001072f19ea77f2d264acc0e2b9f106ab173bf60`.
+- Mini Universe CI `51718649983` SUCCESS (tes regresi, TypeScript, production build); Supabase Functions CI `51718649953` SUCCESS (tes provisioning dan Deno check).
+- Supabase Edge Function `admin-player-management` aktif versi 24; checksum source `ea45585c9d7094b3da8291d1e55ba3f247b56fdcb19e2fb2cdb67057237d69ee`.
+- Vercel Production READY: `dpl_A5w4bvK5bt73o3xqZRctnUJ8sPpD`; alias live `https://mini-universe.vercel.app`.
+- Arsip source: artifact `17822007072`, SHA-256 `f1e9b68e205f54644571d59e8c81a263c45bf97b12e3e707c822f739c0c7cdaa`, 622,120 bytes, retensi sampai 25 Maret 2027.
+- `NEXT_PUBLIC_TKA_SSO_ENABLED` belum diaktifkan; tombol login TKA tidak tampil. Custom OIDC Provider Grisan dan OAuth Server TKA belum dikonfigurasi. E2E SSO belum dilakukan.
