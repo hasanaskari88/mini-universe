@@ -2,6 +2,7 @@ import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { mapGameHistory, mapRaceHistory, pageActivityHistory, sortActivityHistory } from "./activity-history.mjs";
 import { TKA_SNAPSHOT_LIMITS, validateTkaQuestionSnapshot } from "./question-snapshot.mjs";
+import { buildTkaPlayerProfile } from "./tka-player-provision.mjs";
 import { buildActivityPlayerSummary, countActivePlayers7d } from "./activity-dashboard.mjs";
 import { buildSeasonStats, normalizePlayerListPage, resetPlayerUsernames, sumPlayerPoints } from "./admin-player-list.mjs";
 const cors={"Access-Control-Allow-Origin":"*","Access-Control-Allow-Headers":"authorization, x-client-info, apikey, content-type","Access-Control-Allow-Methods":"POST, OPTIONS"};
@@ -37,9 +38,26 @@ Deno.serve(async(req:Request)=>{
  const {data:userData,error:userError}=await auth.auth.getUser(token);
  if(userError||!userData.user)return reply({error:"Sesi login tidak valid atau sudah berakhir. Silakan masuk kembali."},401);
  const admin=createClient(url,service,{auth:{persistSession:false,autoRefreshToken:false}});
+ let body:Record<string,unknown>;try{body=await req.json()}catch{return reply({error:"Data permintaan tidak valid."},400)}
+
+ if(body.action==="provision-tka-player"){
+  const provision=buildTkaPlayerProfile(userData.user);
+  if(!provision.ok)return reply({error:"Login ini bukan identitas TKA yang terverifikasi."},403);
+  const {data:existing,error:existingError}=await admin.from("game_profiles").select("id").eq("id",userData.user.id).maybeSingle();
+  if(existingError)return reply({error:"Profil pemain belum dapat diperiksa."},500);
+  if(existing)return reply({ok:true,created:false,message:"Profil Grisan sudah tersedia."});
+  const {error:insertError}=await admin.from("game_profiles").insert(provision.profile);
+  if(insertError){
+   const {data:afterInsert}=await admin.from("game_profiles").select("id").eq("id",userData.user.id).maybeSingle();
+   if(afterInsert)return reply({ok:true,created:false,message:"Profil Grisan sudah tersedia."});
+   console.error("[TKA player provisioning] Profile insert failed:",insertError.code);
+   return reply({error:"Profil pemain Grisan belum berhasil dibuat."},500);
+  }
+  return reply({ok:true,created:true,message:"Profil pemain Grisan berhasil disiapkan."});
+ }
+
  const {data:profile,error:profileError}=await admin.from("game_profiles").select("role").eq("id",userData.user.id).maybeSingle();
  if(profileError||profile?.role!=="admin")return reply({error:"Akses khusus pengelola."},403);
- let body:Record<string,unknown>;try{body=await req.json()}catch{return reply({error:"Data permintaan tidak valid."},400)}
 
  if(body.action==="room-list"){
   const page=Math.max(0,Math.min(1000,Number.isInteger(body.page)?Number(body.page):0));
