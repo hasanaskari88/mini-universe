@@ -1129,3 +1129,11 @@
 - Respons HTTP/JSON gagal dan snapshot tidak valid ditolak; cache sebelumnya tetap dipertahankan.
 - Menambahkan regression test untuk valid/invalid payload dan menggabungkannya ke suite `test:games`.
 - Menunggu CI, merge, deploy function, serta aktivasi endpoint TKA; uji E2E live belum dilakukan.
+
+## Integrasi TKA ↔ Grisan — batch API dan receiver — 25 Desember 2026
+- TKA provider API read-only merged (#18), commit `3e3355e`; CI final sukses dan source artifact `17820748744` tersimpan dengan SHA-256 `1e2417d094beb74418094c8081ecd94bd45639320d750cba86878866949fabd7`.
+- Grisan receiver hardening merged (#32), commit `bbfaf50`; kontrak versi 1, UUID, metadata, duplicate, sort-order, 8 MiB, 100 paket, dan 5.000 soal divalidasi sebelum RPC.
+- PR CI dan main CI lulus; Supabase Edge Function `admin-player-management` deployed versi 23; Vercel Production READY pada `dpl_CRVy9p25E2UtjVf3EoS4o6j33nmd`.
+- Arsip Grisan `17820494728` (615,028 bytes), SHA-256 `f7a37ec44a4e51831c2ccb9c88ce47506de566e18599f245e17f5f0bbe0c288b`.
+- Provider API TKA belum aktif di Production karena akses project Vercel/Supabase TKA belum tersedia; migration dan secret belum diterapkan. Sinkronisasi live belum diuji dan tidak diklaim berhasil.
+- SSO diperbarui berdasarkan dokumentasi Supabase: gunakan OAuth 2.1/OIDC Authorization Code + PKCE bawaan Supabase Auth TKA, bukan custom token/broker bila OAuth Server dapat diaktifkan. Asymmetric signing key wajib untuk ID token OIDC. Belum ada perubahan login atau Hall of Fame.
