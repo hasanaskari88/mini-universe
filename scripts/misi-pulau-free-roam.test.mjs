@@ -181,3 +181,38 @@ test("room activity restoration uses the same validated stage and pickup rules a
  assert.deepEqual(invalid.completedActivityStages,[0]);
  assert.equal(invalid.activityGateProgress,0);
 });
+
+
+test("answer handler cannot bypass a currently unlocked activity stage",()=>{
+ let run=completeQuestions(createMissionRun("answer-activity-guard","player-a"),5,false);
+ const activity=getActiveMissionActivity(run);
+ assert.ok(activity);
+ const forged={...run,activeQuestionId:run.questions[5].id};
+ const result=answerMissionQuestion(forged,forged.questions[5].answer);
+ assert.equal(result.ok,false);
+ assert.equal(result.reason,"activity_incomplete");
+ assert.deepEqual(result.run.completedQuestionIds,run.completedQuestionIds);
+});
+
+test("final portal rejects all twenty answers when any required activity stage is missing",()=>{
+ let run=completeQuestions(createMissionRun("finish-activity-guard","player-a"),20,true);
+ assert.deepEqual(run.completedActivityStages,[0,1,2]);
+ for(const missingStage of [0,1,2]){
+  const incomplete={...run,completedActivityStages:run.completedActivityStages.filter(stage=>stage!==missingStage)};
+  const result=finishMissionRun(incomplete,60000);
+  assert.equal(result.ok,false);
+  assert.equal(result.reason,"activities_incomplete");
+  assert.equal(result.run.status,"playing");
+ }
+ const finished=finishMissionRun(run,60000);
+ assert.equal(finished.ok,true);
+ assert.equal(finished.run.status,"won");
+});
+
+test("finish rejects an active activity even when all question IDs are present in a malformed restored run",()=>{
+ const base=completeQuestions(createMissionRun("finish-corrupt-activity","player-a"),20,true);
+ const malformed={...base,completedActivityStages:[0,1],activeQuestionId:null};
+ const result=finishMissionRun(malformed,60000);
+ assert.equal(result.ok,false);
+ assert.equal(result.reason,"activities_incomplete");
+});
