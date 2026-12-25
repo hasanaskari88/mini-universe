@@ -3,7 +3,7 @@
 - Objek aktivitas tampil di dunia 3D dan terdeteksi dari kedekatan pemain; tidak ada tombol/physics baru, Edge Function per interaksi, atau Realtime message tambahan.
 - Room mempertahankan progres lokal per pemain melalui sessionStorage. RPC checkpoint solo tetap memakai enam field lama; reload di tengah aktivitas dapat mengulang aktivitas yang belum tuntas, tanpa menghilangkan progres soal yang sudah tercatat.
 - Tidak ada migration/schema/RLS/Auth/dependency/poin baru. Detail: `docs/MISI_PULAU_ACTIVITY_VARIETY_2026-12-25.md`.
-- PR #39 Mini Universe CI #954 lulus: 4/4 Content Pack tests, 163/163 game/regression tests, Content Pack validation, TypeScript, dan Production build. Main CI menjadi gerbang setelah merge. E2E browser dua akun/perangkat tetap pending; belum merge/deploy.
+- PR #39 Mini Universe CI #954 dan Main CI #957 lulus: 4/4 Content Pack tests, 163/163 game/regression tests, Content Pack validation, TypeScript, dan Production build. Production deployment `dpl_54GQ16rNZFooZs4cAgbvJs9g9GrC` READY dengan alias `https://mini-universe.vercel.app`. Code Archive #1469 artifact `17833904978`, 648.333 byte, SHA-256 `93b02f644fc443b219b22342a936ee1f97cbd15815c3b4d307bf5cb8e661ebad`. Smoke check HTTP 200; E2E browser dua akun/perangkat tetap pending.
 
 ## Batch optimasi Misi Pulau: kunci jawaban lokal — 25 Desember 2026
 - Misi Pulau sekarang mengambil paket soal pilihan ganda sekali saat run dimulai; respons mencakup indeks kunci dan pembahasan untuk tujuan latihan.
