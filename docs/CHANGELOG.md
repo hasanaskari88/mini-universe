@@ -1137,3 +1137,11 @@
 - Arsip Grisan `17820494728` (615,028 bytes), SHA-256 `f7a37ec44a4e51831c2ccb9c88ce47506de566e18599f245e17f5f0bbe0c288b`.
 - Provider API TKA belum aktif di Production karena akses project Vercel/Supabase TKA belum tersedia; migration dan secret belum diterapkan. Sinkronisasi live belum diuji dan tidak diklaim berhasil.
 - SSO diperbarui berdasarkan dokumentasi Supabase: gunakan OAuth 2.1/OIDC Authorization Code + PKCE bawaan Supabase Auth TKA, bukan custom token/broker bila OAuth Server dapat diaktifkan. Asymmetric signing key wajib untuk ID token OIDC. Belum ada perubahan login atau Hall of Fame.
+
+## TKA OIDC login — callback dan provisioning profil — 25 Desember 2026
+- PR #33 disiapkan untuk login TKA opsional melalui Supabase Custom OIDC Provider `custom:tka`; tombol hanya tampil jika `NEXT_PUBLIC_TKA_SSO_ENABLED=true`.
+- Callback `/auth/callback` menukar authorization code dengan session, memverifikasi user melalui Auth, dan membatasi `next` ke path same-origin.
+- Edge Function `admin-player-management` memiliki action `provision-tka-player` yang hanya menerima identity `custom:tka`; profil dibuat idempotent, role selalu `player`, class_id null, nama tampilan dibatasi, username teknis berasal dari UUID.
+- Tes baru: `scripts/tka-player-provision.test.mjs` dan `scripts/tka-oidc-callback.test.mjs`; keduanya masuk `npm run test:games` dan Edge Functions CI.
+- Tidak ada migration/schema baru; login lokal tetap aktif. Existing local profiles tidak otomatis digabung dengan akun TKA; account linking aman disiapkan sebagai tahap terpisah.
+- CI, merge, deploy Edge Function, dan Production deploy masih menunggu hasil PR. OAuth Server TKA dan Custom OIDC Provider Grisan belum dikonfigurasi.
