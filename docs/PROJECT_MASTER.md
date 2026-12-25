@@ -3,7 +3,7 @@
 - Objek aktivitas tampil di dunia 3D dan terdeteksi dari kedekatan pemain; tidak ada tombol/physics baru, Edge Function per interaksi, atau Realtime message tambahan.
 - Room mempertahankan progres lokal per pemain melalui sessionStorage. RPC checkpoint solo tetap memakai enam field lama; reload di tengah aktivitas dapat mengulang aktivitas yang belum tuntas, tanpa menghilangkan progres soal yang sudah tercatat.
 - Tidak ada migration/schema/RLS/Auth/dependency/poin baru. Detail: `docs/MISI_PULAU_ACTIVITY_VARIETY_2026-12-25.md`.
-- PR CI dan Main CI masih menunggu hasil. Belum merge/deploy. E2E browser dua akun/perangkat tetap pending.
+- PR #39 Mini Universe CI #954 lulus: 4/4 Content Pack tests, 163/163 game/regression tests, Content Pack validation, TypeScript, dan Production build. Main CI menjadi gerbang setelah merge. E2E browser dua akun/perangkat tetap pending; belum merge/deploy.
 
 ## Batch optimasi Misi Pulau: kunci jawaban lokal — 25 Desember 2026
 - Misi Pulau sekarang mengambil paket soal pilihan ganda sekali saat run dimulai; respons mencakup indeks kunci dan pembahasan untuk tujuan latihan.
