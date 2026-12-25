@@ -1,3 +1,11 @@
+## Pengelolaan paket soal kosong di Admin — 25 Desember 2026
+- Menyembunyikan paket dengan 0 soal dari daftar utama tanpa menghapus atau mengubah data paket.
+- Menambahkan pencarian, sorting jumlah soal terbanyak/nama A–Z, dan toggle untuk menampilkan kembali paket kosong.
+- Dropdown pemasangan game hanya menawarkan paket aktif dengan minimal satu soal; assignment lama ke paket kosong dipertahankan dan ditandai tidak dapat dipilih ulang.
+- Server menolak assignment baru ke paket tanpa soal. Regression tests dimasukkan ke suite test:games.
+- Tidak ada perubahan schema, migration, RLS, RPC, Auth, data paket/soal, atau gameplay. CI/merge/Production/Code Archive menunggu gerbang rilis.
+- Detail: docs/ADMIN_QUESTION_PACKAGE_FILTER_2026-12-25.md.
+
 ## Integrasi TKA Production — API endpoint dideploy — 25 Desember 2026
 - TKA Supabase Production (`twjdguiihtettgfwpivg`) menjalankan RPC read-only dengan snapshot 46 paket/1.783 soal; kunci privat tersedia dan EXECUTE hanya untuk service_role.
 - TKA PR #20 merged: `10c069c7e437795be1d2c4e49d3dc6f32e7566d2`; CI 26 assertions, TypeScript, ESLint integrasi, dan source archive lulus.
