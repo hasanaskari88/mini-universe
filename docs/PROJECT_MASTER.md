@@ -1,3 +1,10 @@
+## Integrasi TKA Production — validasi database — 25 Desember 2026
+- Project Supabase TKA Production teridentifikasi: `TKA`, ref `twjdguiihtettgfwpivg`, ACTIVE_HEALTHY; project test `tka-platform-test` terpisah.
+- Migration `20261225043318_grisan_question_sync_api` berhasil diterapkan di Production setelah skema diverifikasi.
+- RPC read-only menghasilkan snapshot versi 1 berisi 46 paket dan 1.783 soal; semua soal memiliki field kunci privat. ACL: anon/authenticated ditolak, service_role diizinkan.
+- Tidak ada data CBT yang diubah. API HTTP belum live/teruji karena project Vercel TKA belum ditemukan pada koneksi Vercel; token server belum disetel.
+- OIDC belum dikonfigurasi; tombol SSO tetap tersembunyi. Rincian dan gerbang berikutnya: `docs/TKA_PRODUCTION_SYNC_VALIDATION_2026-12-25.md`.
+
 Rancangan SSO terperinci TKA ↔ Grisan ditambahkan: `docs/PARTNER_LOGIN_SSO_ARCHITECTURE_2026-12-25.md`. Targetnya OIDC Authorization Code + PKCE; password tidak dibagikan, Grisan memetakan identitas melalui (issuer, subject), dan login lokal tetap menjadi fallback sampai uji migrasi lulus. Ini dokumen rancangan saja, belum ada perubahan runtime atau autentikasi.
 
 ## Status rilis terbaru — cache daftar kelas Pengelola Peserta dan kesiapan SSO rekanan — 25 Desember 2026
