@@ -1,3 +1,10 @@
+## Batch penguncian aktivitas sebelum portal akhir Misi Pulau — 25 Desember 2026
+- Helper domain kini menolak jawaban saat aktivitas selingan masih aktif, termasuk state tidak konsisten yang membawa activeQuestionId.
+- Portal akhir kini secara eksplisit mewajibkan 20/20 jawaban, tanpa soal aktif, dan tiga stage aktivitas selesai.
+- Regression tests mencakup bypass aktivitas, tiap stage yang hilang pada state 20/20, state finish malformed, dan jalur finish normal.
+- Tidak ada perubahan gameplay normal, skor, RPC, Supabase, Realtime, Edge Function, schema, migration, RLS, Auth, atau dependency.
+- Detail dan status rilis: `docs/MISI_PULAU_FINISH_ACTIVITY_GUARD_2026-12-25.md`. CI/deploy/archive menunggu gerbang batch.
+
 ## Batch konsistensi pemulihan aktivitas room Misi Pulau — 25 Desember 2026
 - Pemulihan run room sekarang memakai validator snapshot aktivitas yang sama dengan mode solo.
 - Validasi mencakup tahap berurutan, jumlah pickup, ID item, progres gate, duplikasi checkpoint soal, batas jawaban salah, dan hasil akhir.
