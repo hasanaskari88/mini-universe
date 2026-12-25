@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {activateMissionQuestion,answerMissionQuestion,calculateMissionScore,createMissionRun,finishMissionRun,getMissionWorldLayout} from "../lib/games/misi-pulau-free-roam.mjs";
+import {activateMissionQuestion,advanceMissionActivity,answerMissionQuestion,calculateMissionScore,createMissionRun,finishMissionRun,getActiveMissionActivity,getMissionWorldLayout} from "../lib/games/misi-pulau-free-roam.mjs";
 
 test("creates a deterministic expanded island and twenty math checkpoints",()=>{
  const a=createMissionRun("match-expanded","player-a",1700000000000),b=createMissionRun("match-expanded","player-b",1700000000000);
@@ -38,4 +38,37 @@ test("speed and wrong-answer penalties are deterministic and bounded",()=>{
  assert.equal(calculateMissionScore(600000,20),180);
  assert.throws(()=>calculateMissionScore(-1),/parameter/);
  let complete=createMissionRun("bad-time","player-a");for(const q of complete.questions){const opened=activateMissionQuestion(complete,q.id);complete=answerMissionQuestion(opened.run,q.answer).run;}assert.equal(finishMissionRun(complete,0).reason,"invalid_elapsed_time");
+});
+
+test("treasure activity unlocks after five questions and requires all three pickups",()=>{
+ let run=createMissionRun("treasure-run","player-a");
+ for(const q of run.questions.slice(0,5)){const opened=activateMissionQuestion(run,q.id);assert.equal(opened.ok,true);run=answerMissionQuestion(opened.run,q.answer).run;}
+ const activity=getActiveMissionActivity(run);assert.equal(activity.type,"treasure");assert.equal(activity.required,3);assert.equal(activity.progress,0);
+ assert.equal(activateMissionQuestion(run,run.questions[5].id).ok,false);
+ const first=advanceMissionActivity(run,activity.items[0].id);assert.equal(first.ok,true);assert.equal(first.completed,false);
+ assert.equal(advanceMissionActivity(first.run,activity.items[0].id).reason,"activity_item_already_collected");
+ const second=advanceMissionActivity(first.run,activity.items[1].id);
+ const third=advanceMissionActivity(second.run,activity.items[2].id);
+ assert.equal(third.completed,true);assert.deepEqual(third.run.completedActivityStages,[0]);
+ assert.equal(getActiveMissionActivity(third.run),null);
+ assert.equal(activateMissionQuestion(third.run,third.run.questions[5].id).ok,true);
+});
+
+test("obstacle activity requires passing three gates in order before the next question group",()=>{
+ let run=createMissionRun("obstacle-run","player-a");
+ for(const q of run.questions.slice(0,10)){const opened=activateMissionQuestion(run,q.id);assert.equal(opened.ok,true);run=answerMissionQuestion(opened.run,q.answer).run;if(q.index===5){for(const item of getActiveMissionActivity(run).items){run=advanceMissionActivity(run,item.id).run;}}}
+ const activity=getActiveMissionActivity(run);assert.equal(activity.type,"obstacle");assert.equal(activity.progress,0);
+ assert.equal(advanceMissionActivity(run,activity.items[1].id).reason,"activity_gate_out_of_order");
+ const one=advanceMissionActivity(run,activity.items[0].id);const two=advanceMissionActivity(one.run,activity.items[1].id);const three=advanceMissionActivity(two.run,activity.items[2].id);
+ assert.equal(three.completed,true);assert.deepEqual(three.run.completedActivityStages,[0,1]);
+ assert.equal(getActiveMissionActivity(three.run),null);
+});
+
+test("activity step IDs from another stage or invalid IDs cannot advance progress",()=>{
+ let run=createMissionRun("activity-guard","player-a");
+ for(const q of run.questions.slice(0,5)){run=answerMissionQuestion(activateMissionQuestion(run,q.id).run,q.answer).run;}
+ const activity=getActiveMissionActivity(run);
+ assert.equal(advanceMissionActivity(run,"unknown").reason,"invalid_activity_item");
+ assert.equal(advanceMissionActivity(run,activity.items[0].id).ok,true);
+ assert.equal(advanceMissionActivity(run,activity.items[0].id).reason,"activity_item_already_collected");
 });
