@@ -20,7 +20,7 @@ Tata letak aktivitas deterministik dan sama untuk setiap pemain pada sesi yang s
 - Checkpoint soal dan pencatatan hasil akhir tetap menggunakan alur sebelumnya.
 
 ## Pengujian
-Regression tests mencakup unlock setelah kelompok soal, tiga pickup, urutan gerbang, penolakan ID/urutan yang salah, blokir checkpoint soal selama aktivitas, dan integrasi callback world/HUD/solo/room. CI PR dan Main harus lulus sebelum merge/deploy. Pengujian browser dua akun/perangkat tetap dicatat terpisah dan tidak boleh diklaim lulus tanpa verifikasi nyata.
+Regression tests mencakup unlock setelah kelompok soal, tiga pickup, urutan gerbang, penolakan ID/urutan yang salah, blokir checkpoint soal selama aktivitas, dan integrasi callback world/HUD/solo/room. PR #39 Mini Universe CI #954 lulus: 4/4 Content Pack tests, 163/163 game/regression tests, Content Pack validation, TypeScript, dan Production build. Main CI #957 juga lulus. Vercel Production deployment `dpl_54GQ16rNZFooZs4cAgbvJs9g9GrC` berstatus READY, alias `https://mini-universe.vercel.app` aktif. Smoke check halaman `/games/misi-pulau` mengembalikan HTTP 200; ini bukan E2E gameplay. Browser dua akun/perangkat tetap pending dan tidak diklaim lulus.
 
 ## Batas batch
 Tidak menambah mode game, library animasi, jenis soal, sistem poin baru, tabel, atau mekanik fisika. Variasi berikutnya hanya dipertimbangkan setelah batch ini stabil dan sesuai pengalaman nyata.
