@@ -2,14 +2,14 @@
 import {useCallback,useEffect,useMemo,useRef,useState} from "react";
 import {createClient} from "@/lib/supabase/client";
 import MisiPulauGameView from "./game-view";
-import {activateMissionQuestion,answerMissionQuestion,applyTkaMissionQuestionPack,createMissionRun,finishMissionRun,type MissionRun} from "../../../lib/games/misi-pulau-free-roam.mjs";
+import {activateMissionQuestion,advanceMissionActivity,answerMissionQuestion,applyTkaMissionQuestionPack,createMissionRun,finishMissionRun,type MissionRun} from "../../../lib/games/misi-pulau-free-roam.mjs";
 import type {AvatarConfig} from "../../components/avatar-model";
 const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 type Checkpoint={version:2;matchId:string;position:{x:number;z:number;rotation:number};completedQuestionIds:string[];wrongAnswers:number;startedAt:number};
 function restore(saved:unknown,playerId:string):MissionRun|null{
  if(!saved||typeof saved!=="object")return null;const c=saved as Partial<Checkpoint>;
  if(c.version!==2||typeof c.matchId!=="string"||!UUID.test(c.matchId)||!Number.isFinite(c.startedAt)||!c.position||![c.position.x,c.position.z,c.position.rotation].every(Number.isFinite)||Math.hypot(c.position.x!,c.position.z!)>30||Math.abs(c.position.rotation!)>7||!Array.isArray(c.completedQuestionIds)||c.completedQuestionIds.length>20||c.completedQuestionIds.some(id=>typeof id!=="string"||!/^soal-(0[1-9]|1[0-9]|20)$/.test(id))||new Set(c.completedQuestionIds).size!==c.completedQuestionIds.length||!Number.isInteger(c.wrongAnswers)||c.wrongAnswers!<0||c.wrongAnswers!>1000)return null;
- const run=createMissionRun(c.matchId,playerId,c.startedAt!);run.position={...c.position};run.completedQuestionIds=[...c.completedQuestionIds];run.wrongAnswers=c.wrongAnswers!;return run;
+ const run=createMissionRun(c.matchId,playerId,c.startedAt!);run.position={...c.position};run.completedQuestionIds=[...c.completedQuestionIds];run.completedActivityStages=[0,1,2].filter(stage=>c.completedQuestionIds!.length>=(stage+1)*5+1);run.collectedActivityItems=[];run.activityGateProgress=0;run.wrongAnswers=c.wrongAnswers!;return run;
 }
 export default function MisiPulauSoloClient(){
  const supabase=useMemo(()=>createClient(),[]);const [playerId,setPlayerId]=useState("");const [playerName,setPlayerName]=useState("Penjelajah");const [avatarKey,setAvatarKey]=useState("explorer-01");const [avatarConfig,setAvatarConfig]=useState<AvatarConfig|undefined>();
@@ -33,6 +33,7 @@ export default function MisiPulauSoloClient(){
  useEffect(()=>{if(run?.status==="won")void saveResult();},[run?.status,saveResult]);
  const onPosition=(position:{x:number;z:number;rotation:number})=>{const current=runRef.current;if(current&&current.status==="playing")commit({...current,position});};
  const onCheckpoint=(questionId:string)=>{const current=runRef.current;if(!current||current.status!=="playing")return;const result=activateMissionQuestion(current,questionId);if(result.ok){setAnswerFeedback("");commit(result.run);}};
+ const onActivityStep=(itemId:string)=>{const current=runRef.current;if(!current||current.status!=="playing")return;const result=advanceMissionActivity(current,itemId);if(!result.ok)return;commit(result.run);if(result.completed)setAnswerFeedback("Hebat! Aktivitas selesai. Petualangan berlanjut.");};
  const onAnswer=(value:number)=>{
   const current=runRef.current;if(!current)return;
   const question=current.questions.find(item=>item.id===current.activeQuestionId);if(!question)return;
@@ -49,5 +50,5 @@ export default function MisiPulauSoloClient(){
  const onPauseSave=(elapsedMs:number)=>{const current=runRef.current;if(!current||current.status!=="playing")return;const pausedRun={...current,startedAt:Date.now()-Math.max(0,elapsedMs)};commit(pausedRun);void checkpoint(pausedRun);};
  const retrySave=()=>{savedRun.current="";void saveResult();};const newJourney=()=>{if(!playerId)return;setResultSaved(false);setResultPoints(0);setResultError("");setAnswerFeedback("");savedRun.current="";void (async()=>{const fresh=createMissionRun(crypto.randomUUID(),playerId,Date.now());const prepared=await attachQuestionPack(fresh);setQuestionNotice(prepared.notice);commit(prepared.run);void checkpoint(prepared.run);})();};
  const current=run;const active=Boolean(current?.activeQuestionId);const retryCheckpoint=()=>{if(runRef.current)void checkpoint(runRef.current);};
- return <>{checkpointError?<div className="misi-pulau-toast" role="status">{checkpointError} <button type="button" onClick={retryCheckpoint}>SIMPAN LAGI</button></div>:null}{loading||!current?<div className="misi-pulau-loading">Menyiapkan dunia pulau…</div>:<MisiPulauGameView run={current} playerId={playerId} playerName={playerName} avatarKey={avatarKey} avatarConfig={avatarConfig} disabled={loading||active||current.status!=="playing"} saving={saving} resultSaved={resultSaved} resultPoints={resultPoints} resultError={resultError} answerFeedback={answerFeedback} answerPending={false} questionNotice={questionNotice} backHref="/games" onPosition={onPosition} onCheckpoint={onCheckpoint} onAnswer={onAnswer} onFinish={onFinish} onRetrySave={retrySave} onNewJourney={newJourney} onPauseSave={onPauseSave}/>}</>;
+ return <>{checkpointError?<div className="misi-pulau-toast" role="status">{checkpointError} <button type="button" onClick={retryCheckpoint}>SIMPAN LAGI</button></div>:null}{loading||!current?<div className="misi-pulau-loading">Menyiapkan dunia pulau…</div>:<MisiPulauGameView run={current} playerId={playerId} playerName={playerName} avatarKey={avatarKey} avatarConfig={avatarConfig} disabled={loading||active||current.status!=="playing"} saving={saving} resultSaved={resultSaved} resultPoints={resultPoints} resultError={resultError} answerFeedback={answerFeedback} answerPending={false} questionNotice={questionNotice} backHref="/games" onPosition={onPosition} onCheckpoint={onCheckpoint} onActivityStep={onActivityStep} onAnswer={onAnswer} onFinish={onFinish} onRetrySave={retrySave} onNewJourney={newJourney} onPauseSave={onPauseSave}/>}</>;
 }

@@ -4,13 +4,13 @@ import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { buildAvatarModel, DEFAULT_AVATAR_CONFIG } from "../../components/avatar-model";
 import type { AvatarConfig } from "../../components/avatar-model";
-import { getMissionCheckpointTrigger, getMissionExitBearing, type MissionRun } from "../../../lib/games/misi-pulau-free-roam.mjs";
+import { getActiveMissionActivity, getMissionCheckpointTrigger, getMissionExitBearing, type MissionRun } from "../../../lib/games/misi-pulau-free-roam.mjs";
 import { stepCameraFollow } from "../../../lib/games/misi-pulau-camera.mjs";
 import { cameraRelativeMovement, cameraViewYaw } from "../../../lib/games/misi-pulau-controls.mjs";
 
 type RemoteAvatar = { playerId:string; displayName:string; x:number; z:number; rotation:number; avatarKey?:string; avatarConfig?:AvatarConfig };
 type Position = {x:number;z:number;rotation:number};
-type Props = {run:MissionRun;playerId:string;playerName:string;avatarKey?:string;avatarConfig?:AvatarConfig;remotePlayers?:RemoteAvatar[];disabled?:boolean;guideExitRequest?:number;onPosition?:(position:Position)=>void;onCheckpoint:(id:string)=>void;onFinish:()=>void};
+type Props = {run:MissionRun;playerId:string;playerName:string;avatarKey?:string;avatarConfig?:AvatarConfig;remotePlayers?:RemoteAvatar[];disabled?:boolean;guideExitRequest?:number;onPosition?:(position:Position)=>void;onCheckpoint:(id:string)=>void;onActivityStep:(id:string)=>void;onFinish:()=>void};
 const clamp=(v:number,min:number,max:number)=>Math.max(min,Math.min(max,v));
 const avatarPreset=(key?:string):Partial<AvatarConfig>=>{
  const presets:Record<string,Partial<AvatarConfig>>={
@@ -21,14 +21,14 @@ const avatarPreset=(key?:string):Partial<AvatarConfig>=>{
  };
  return presets[key??"explorer-01"]??presets["explorer-01"];
 };
-export default function MisiPulauWorld({run,playerId,playerName,avatarKey="explorer-01",avatarConfig,remotePlayers=[],disabled=false,guideExitRequest=0,onPosition,onCheckpoint,onFinish}:Props){
+export default function MisiPulauWorld({run,playerId,playerName,avatarKey="explorer-01",avatarConfig,remotePlayers=[],disabled=false,guideExitRequest=0,onPosition,onCheckpoint,onActivityStep,onFinish}:Props){
  const host=useRef<HTMLDivElement>(null);
  const runRef=useRef(run),remoteRef=useRef(remotePlayers),disabledRef=useRef(disabled);
- const positionCallback=useRef(onPosition),checkpointCallback=useRef(onCheckpoint),finishCallback=useRef(onFinish);
+ const positionCallback=useRef(onPosition),checkpointCallback=useRef(onCheckpoint),activityCallback=useRef(onActivityStep),finishCallback=useRef(onFinish);
  const cameraOrbitTarget=useRef(0);const guideExitRef=useRef(guideExitRequest);
  const [supported,setSupported]=useState(true);
  runRef.current=run;remoteRef.current=remotePlayers;disabledRef.current=disabled;
- positionCallback.current=onPosition;checkpointCallback.current=onCheckpoint;finishCallback.current=onFinish;guideExitRef.current=guideExitRequest;
+ positionCallback.current=onPosition;checkpointCallback.current=onCheckpoint;activityCallback.current=onActivityStep;finishCallback.current=onFinish;guideExitRef.current=guideExitRequest;
  useEffect(()=>{
   const mount=host.current;if(!mount)return;
   let renderer:THREE.WebGLRenderer;
@@ -49,11 +49,19 @@ export default function MisiPulauWorld({run,playerId,playerName,avatarKey="explo
   const layoutTrees=[[-22,-19],[-19,-8],[-21,9],[-13,16],[-9,-15],[-3,-22],[4,-12],[8,-23],[14,-7],[22,7],[21,17],[0,14],[4,5],[-8,3],[-16,1]];
   layoutTrees.forEach(([x,z],i)=>tree(x,z,.82+(i%3)*.12));
   for(let i=0;i<12;i++){const flower=new THREE.Mesh(new THREE.SphereGeometry(.16,8,7),mat(i%2?"#ffe16b":"#ff9ac1"));const a=i*Math.PI/6;flower.position.set(Math.cos(a)*18,1.65,Math.sin(a)*18);decor.add(flower);}
-  const stationGroup=new THREE.Group();scene.add(stationGroup);
+  const stationGroup=new THREE.Group();scene.add(stationGroup);const activityGroup=new THREE.Group();scene.add(activityGroup);
   const buildStations=(current:MissionRun)=>{while(stationGroup.children.length){const child=stationGroup.children[0];stationGroup.remove(child);child.traverse(o=>{if(o instanceof THREE.Mesh){o.geometry.dispose();const m=Array.isArray(o.material)?o.material:[o.material];m.forEach(v=>v.dispose());}});}
    for(const q of current.questions){const done=current.completedQuestionIds.includes(q.id);const pad=new THREE.Mesh(new THREE.CylinderGeometry(1.05,1.15,.22,24),mat(done?"#5ccf8d":"#9b8af1"));pad.position.set(q.x,1.57,q.z);stationGroup.add(pad);const ring=new THREE.Mesh(new THREE.TorusGeometry(.78,.09,8,24),mat(done?"#b8ffcb":"#ffe16b",.42));ring.rotation.x=Math.PI/2;ring.position.set(q.x,1.82,q.z);stationGroup.add(ring);const crystal=new THREE.Mesh(new THREE.OctahedronGeometry(.48,0),mat(done?"#aaffc4":"#fff0a8",.35));crystal.position.set(q.x,2.35,q.z);stationGroup.add(crystal);crystal.userData.questionId=q.id;}
   };
-  buildStations(runRef.current);
+  const buildActivity=(current:MissionRun)=>{while(activityGroup.children.length){const child=activityGroup.children[0];activityGroup.remove(child);child.traverse(o=>{if(o instanceof THREE.Mesh){o.geometry.dispose();const m=Array.isArray(o.material)?o.material:[o.material];m.forEach(v=>v.dispose());}});}
+   const activity=getActiveMissionActivity(current);if(!activity)return;
+   for(const item of activity.items){const done=activity.type==="treasure"?(current.collectedActivityItems??[]).includes(item.id):activity.items.indexOf(item)<activity.progress;
+    if(done)continue;
+    if(activity.type==="treasure"){const pad=new THREE.Mesh(new THREE.CylinderGeometry(.62,.72,.12,18),mat("#ffd96b"));pad.position.set(item.x,1.52,item.z);activityGroup.add(pad);const ring=new THREE.Mesh(new THREE.TorusGeometry(.52,.075,8,20),mat("#fff1a8",.4));ring.rotation.x=Math.PI/2;ring.position.set(item.x,1.7,item.z);activityGroup.add(ring);const gem=new THREE.Mesh(new THREE.OctahedronGeometry(.38,0),mat("#ff8fe1",.32));gem.position.set(item.x,2.12,item.z);gem.userData.activityStepId=item.id;activityGroup.add(gem);}
+    else{const ring=new THREE.Mesh(new THREE.TorusGeometry(.9,.13,10,28),mat("#65e4ff",.35));ring.position.set(item.x,3.05,item.z);ring.userData.activityStepId=item.id;activityGroup.add(ring);const postMat=mat("#6b9fc8");for(const side of [-1,1]){const post=new THREE.Mesh(new THREE.CylinderGeometry(.12,.16,2.9,8),postMat);post.position.set(item.x+side*.9,1.8,item.z);activityGroup.add(post);}}
+   }
+  };
+  buildStations(runRef.current);buildActivity(runRef.current);
   const exitGroup=new THREE.Group();scene.add(exitGroup);const exitPad=new THREE.Mesh(new THREE.CylinderGeometry(1.8,2,.3,32),mat("#355b7a"));exitPad.position.set(0,1.62,27);exitGroup.add(exitPad);const exitRing=new THREE.Mesh(new THREE.TorusGeometry(1.18,.18,12,36),mat("#52c9f3",.35));exitRing.position.set(0,3.4,27);exitGroup.add(exitRing);const exitGlow=new THREE.Mesh(new THREE.CircleGeometry(1,32),new THREE.MeshBasicMaterial({color:"#b3f4ff",transparent:true,opacity:.4,side:THREE.DoubleSide}));exitGlow.position.set(0,3.4,27);exitGroup.add(exitGlow);
   const local=buildAvatarModel({...DEFAULT_AVATAR_CONFIG,...avatarPreset(avatarKey),...avatarConfig},0);local.scale.setScalar(1.08);local.position.set(runRef.current.position.x,1.55,runRef.current.position.z);local.rotation.y=Math.atan2(Math.sin(runRef.current.position.rotation),Math.cos(runRef.current.position.rotation));scene.add(local);
   const remotes=new Map<string,{avatar:THREE.Group;target:THREE.Vector3;rotation:number;name:string}>();
@@ -67,13 +75,14 @@ export default function MisiPulauWorld({run,playerId,playerName,avatarKey="explo
   const pointerDown=(e:PointerEvent,key:string)=>{e.preventDefault();held.add(key);};const pointerUp=(e:PointerEvent,key:string)=>{e.preventDefault();held.delete(key);};
   const keys:Record<string,string>={up:"w",down:"s",left:"a",right:"d"};
   const resize=()=>{if(!mount.clientWidth||!mount.clientHeight)return;camera.aspect=mount.clientWidth/mount.clientHeight;camera.updateProjectionMatrix();renderer.setSize(mount.clientWidth,mount.clientHeight);};const observer=new ResizeObserver(resize);observer.observe(mount);
-  const clock=new THREE.Clock();const camTarget=new THREE.Vector3(),look=new THREE.Vector3(),viewDirection=new THREE.Vector3();const cameraFollow={x:local.position.x,z:local.position.z,yaw:local.rotation.y};camera.position.set(cameraFollow.x-Math.sin(cameraFollow.yaw)*8,local.position.y+6.1,cameraFollow.z-Math.cos(cameraFollow.yaw)*8);camera.lookAt(look.set(cameraFollow.x,local.position.y+1.2,cameraFollow.z));let raf=0,lastLocalSync=0,cameraOrbit=0,lastGuideExitRequest=guideExitRef.current,hasSentInitialPosition=false,lastPosition:Position={x:runRef.current.position.x,z:runRef.current.position.z,rotation:runRef.current.position.rotation},lastQuestionBuild=runRef.current.completedQuestionIds.join("|"),triggeredQuestion:string|null=null,finished=false;
+  const clock=new THREE.Clock();const camTarget=new THREE.Vector3(),look=new THREE.Vector3(),viewDirection=new THREE.Vector3();const cameraFollow={x:local.position.x,z:local.position.z,yaw:local.rotation.y};camera.position.set(cameraFollow.x-Math.sin(cameraFollow.yaw)*8,local.position.y+6.1,cameraFollow.z-Math.cos(cameraFollow.yaw)*8);camera.lookAt(look.set(cameraFollow.x,local.position.y+1.2,cameraFollow.z));let raf=0,lastLocalSync=0,cameraOrbit=0,lastGuideExitRequest=guideExitRef.current,hasSentInitialPosition=false,lastPosition:Position={x:runRef.current.position.x,z:runRef.current.position.z,rotation:runRef.current.position.rotation},lastQuestionBuild=runRef.current.completedQuestionIds.join("|"),lastActivityBuild="",triggeredQuestion:string|null=null,finished=false;const triggeredActivityItems=new Set<string>();
   const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const animate=()=>{raf=requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;syncRemoteAvatars();
    if(!disabledRef.current){let mx=0,mz=0;if(held.has("a"))mx-=1;if(held.has("d"))mx+=1;if(held.has("w"))mz-=1;if(held.has("s"))mz+=1;const moving=mx!==0||mz!==0;if(moving){const l=Math.hypot(mx,mz);mx/=l;mz/=l;camera.getWorldDirection(viewDirection);const direction=cameraRelativeMovement({x:mx,y:mz},cameraViewYaw(viewDirection));const speed=7.2;const nx=local.position.x+direction.x*speed*dt,nz=local.position.z+direction.z*speed*dt;const radius=Math.hypot(nx,nz);if(radius<28.7&&!layoutTrees.some(([tx,tz])=>Math.hypot(nx-tx,nz-tz)<1.25)){local.position.x=nx;local.position.z=nz;}const target=Math.atan2(direction.x,direction.z);const diff=Math.atan2(Math.sin(target-local.rotation.y),Math.cos(target-local.rotation.y));local.rotation.y+=diff*Math.min(1,dt*11);local.rotation.y=Math.atan2(Math.sin(local.rotation.y),Math.cos(local.rotation.y));}
     if(!reduced){const arms=local.userData.arms as THREE.Group[]|undefined,legs=local.userData.legs as THREE.Group[]|undefined;const moving=held.size>0;arms?.forEach((arm,i)=>arm.rotation.x=moving?Math.sin(t*11+i*Math.PI)*.55:Math.sin(t*1.8+i)*.05);legs?.forEach((leg,i)=>leg.rotation.x=moving?Math.sin(t*11+i*Math.PI+Math.PI)*.48:0);local.position.y=1.55+(moving?Math.abs(Math.sin(t*11))*.07:Math.sin(t*2)*.025);}
     const current=runRef.current;const signature=current.completedQuestionIds.join("|");if(signature!==lastQuestionBuild){buildStations(current);lastQuestionBuild=signature;}
-    if(!disabledRef.current){const trigger=getMissionCheckpointTrigger(current,{x:local.position.x,z:local.position.z},triggeredQuestion);if(trigger.resetTriggered)triggeredQuestion=null;if(trigger.questionId){triggeredQuestion=trigger.questionId;checkpointCallback.current(trigger.questionId);}}
+    const activity=getActiveMissionActivity(current);const activitySignature=activity?activity.id+":"+activity.progress+":"+(current.collectedActivityItems??[]).length:"none";if(activitySignature!==lastActivityBuild){buildActivity(current);lastActivityBuild=activitySignature;triggeredActivityItems.clear();}
+    if(!disabledRef.current){if(activity){if(activity.type==="treasure"){for(const item of activity.items){if(!(current.collectedActivityItems??[]).includes(item.id)&&!triggeredActivityItems.has(item.id)&&Math.hypot(local.position.x-item.x,local.position.z-item.z)<1.65){triggeredActivityItems.add(item.id);activityCallback.current(item.id);}}}else{const next=activity.items[activity.progress];if(next&&!triggeredActivityItems.has(next.id)&&Math.hypot(local.position.x-next.x,local.position.z-next.z)<1.8){triggeredActivityItems.add(next.id);activityCallback.current(next.id);}}}else{const trigger=getMissionCheckpointTrigger(current,{x:local.position.x,z:local.position.z},triggeredQuestion);if(trigger.resetTriggered)triggeredQuestion=null;if(trigger.questionId){triggeredQuestion=trigger.questionId;checkpointCallback.current(trigger.questionId);}}}
     if(current.completedQuestionIds.length===current.questions.length&&!finished&&Math.hypot(local.position.x,local.position.z-27)<2.4){finished=true;finishCallback.current();}
     if(positionCallback.current&&t*1000-lastLocalSync>1000&&(!hasSentInitialPosition||Math.hypot(local.position.x-lastPosition.x,local.position.z-lastPosition.z)>.35||Math.abs(local.rotation.y-lastPosition.rotation)>.2)){lastLocalSync=t*1000;hasSentInitialPosition=true;lastPosition={x:local.position.x,z:local.position.z,rotation:local.rotation.y};positionCallback.current(lastPosition);}
    }
