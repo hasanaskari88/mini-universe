@@ -1,3 +1,9 @@
+## Paket bawaan, balapan solo, dan bank soal ringkas — 25 Desember 2026
+- Tambah aksi Kembali ke Bawaan yang menghapus hanya override paket per game, bukan cache paket atau bank bawaan.
+- Tambah accordion untuk bank soal di halaman admin dan pintasan Balapan Solo dari browser Lounge ke mode Circuit standalone.
+- Room multiplayer tetap mensyaratkan dua peserta. Misi Pulau belum menggunakan paket TKA; integrasi aman membutuhkan validasi jawaban server-side dan akan dikerjakan sebagai batch terpisah.
+- Detail: docs/QUESTION_PACKAGE_DEFAULT_SOLO_AND_MOBILE_2026-12-25.md. CI/merge/Production/Code Archive menunggu gerbang rilis.
+
 ## Pengelolaan paket soal kosong di Admin — 25 Desember 2026
 - Menyembunyikan paket dengan 0 soal dari daftar utama tanpa menghapus atau mengubah data paket.
 - Menambahkan pencarian, sorting jumlah soal terbanyak/nama A–Z, dan toggle untuk menampilkan kembali paket kosong.

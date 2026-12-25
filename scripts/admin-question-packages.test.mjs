@@ -5,6 +5,8 @@ import { filterAndSortQuestionPackages } from "../src/lib/admin-question-package
 
 const uiSource = await readFile(new URL("../app/admin/questions/question-bank.tsx", import.meta.url), "utf8");
 const functionSource = await readFile(new URL("../supabase/functions/admin-player-management/index.ts", import.meta.url), "utf8");
+const pageSource = await readFile(new URL("../app/admin/questions/page.tsx", import.meta.url), "utf8");
+const loungeSource = await readFile(new URL("../app/lounge/room.tsx", import.meta.url), "utf8");
 
 const packages = [
   { id: "b", title: "Bahasa Indonesia", subtest: "Membaca", question_count: 12 },
@@ -53,4 +55,19 @@ test("admin bank exposes search, sorting, and an opt-in empty-package view", () 
 test("game assignments reject active packages that have no active questions", () => {
   assert.match(functionSource, /select\("id",\{count:"exact",head:true\}\)\.eq\("package_id",packageId\)\.eq\("is_active",true\)/);
   assert.match(functionSource, /if\(\(questionCount\?\?0\)<1\)return reply\(\{error:"Paket tanpa soal tidak dapat dipasangkan ke permainan\."\},400\)/);
+});
+
+test("reset removes only the per-game override and leaves cached packages intact", () => {
+  assert.match(functionSource, /body\.action==="reset-game-package"/);
+  assert.match(functionSource, /universe_game_question_assignments"\)\.delete\(\)\.eq\("game_id",gameId\)/);
+  assert.doesNotMatch(functionSource, /reset-game-package[\s\S]{0,700}universe_question_packages"\)\.delete/);
+  assert.match(uiSource, /KEMBALI KE BAWAAN/);
+  assert.match(uiSource, /Gunakan paket bawaan game/);
+});
+
+test("admin question sections are collapsible and solo Circuit has a direct launch", () => {
+  assert.match(pageSource, /<details className="admin-question-accordion"/);
+  assert.match(pageSource, /Bank Soal Balapan Grisan Circuit/);
+  assert.match(pageSource, /Bank Soal TKA dan Pengaturan Paket/);
+  assert.match(loungeSource, /className="room-solo-button" href="\/racing"/);
 });

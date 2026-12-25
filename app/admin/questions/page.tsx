@@ -14,7 +14,7 @@ export default async function AdminQuestionsPage(){
   <Link className="profile-return-lounge" href="/admin">← Kembali ke Pengelola</Link>
   <span className="eyebrow">UNIVERSE LEARNING</span><h1>Bank Soal Universe</h1>
   <p className="auth-description">Sinkronkan paket soal terbit dari website CBT rekanan ke cache privat Grisan Universe.</p>
-  <RacingQuestionBank/>
-  <AdminQuestionBank/>
+  <details className="admin-question-accordion"><summary>🏁 Bank Soal Balapan Grisan Circuit <span>Kelola soal bawaan</span></summary><RacingQuestionBank/></details>
+  <details className="admin-question-accordion"><summary>📚 Bank Soal TKA dan Pengaturan Paket <span>Sinkronisasi, paket, dan pengaturan game</span></summary><AdminQuestionBank/></details>
  </section></main>
 }

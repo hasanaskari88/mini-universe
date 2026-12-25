@@ -383,6 +383,13 @@ Deno.serve(async(req:Request)=>{
   if(error)return reply({error:"Paket soal belum berhasil dipasangkan ke permainan."},500);
   return reply({ok:true,message:"Paket soal berhasil dipasangkan ke permainan."});
  }
+ if(body.action==="reset-game-package"){
+  const gameId=typeof body.gameId==="string"?body.gameId.trim().toLowerCase():"";
+  if(!/^[a-z0-9-]{2,50}$/.test(gameId))return reply({error:"ID permainan tidak valid."},400);
+  const {error}=await admin.from("universe_game_question_assignments").delete().eq("game_id",gameId);
+  if(error)return reply({error:"Pengaturan paket belum berhasil dikembalikan ke bawaan."},500);
+  return reply({ok:true,message:"Pengaturan paket dihapus. Game kembali menggunakan bank soal bawaannya."});
+ }
  if(body.action==="question-sync"){
   const syncUrl=Deno.env.get("TKA_QUESTION_SYNC_URL")?.trim()??"",syncToken=Deno.env.get("TKA_QUESTION_SYNC_TOKEN")??"";
   if(!syncUrl||!syncToken)return reply({error:"Integrasi CBT belum dikonfigurasi. Secret sumber soal belum tersedia di server."},503);
