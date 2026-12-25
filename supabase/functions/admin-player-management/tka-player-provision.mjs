@@ -1,3 +1,5 @@
+import { hasTkaIdentity } from "../../../src/lib/auth/tka-identity.mjs";
+
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
 function firstText(values) {
@@ -12,15 +14,7 @@ export function buildTkaPlayerProfile(user) {
     return { ok: false, reason: "invalid-user" };
   }
 
-  const appMetadata = user.app_metadata && typeof user.app_metadata === "object" ? user.app_metadata : {};
-  const providers = Array.isArray(appMetadata.providers) ? appMetadata.providers : [];
-  const identities = Array.isArray(user.identities) ? user.identities : [];
-  const hasTkaIdentity =
-    appMetadata.provider === "custom:tka" ||
-    providers.includes("custom:tka") ||
-    identities.some((identity) => identity && identity.provider === "custom:tka");
-
-  if (!hasTkaIdentity) return { ok: false, reason: "not-tka-identity" };
+  if (!hasTkaIdentity(user)) return { ok: false, reason: "not-tka-identity" };
 
   const userMetadata = user.user_metadata && typeof user.user_metadata === "object" ? user.user_metadata : {};
   const rawName = firstText([
