@@ -1716,3 +1716,11 @@ Lounge browser memakai warna ceria, header identitas ringkas, dropdown Jelajahi 
 - API provider TKA sudah masuk repo `main`, tetapi belum live: project TKA tidak ditemukan pada koneksi Vercel/Supabase yang tersedia. Migration TKA dan secret `GRISAN_QUESTION_SYNC_TOKEN` / `TKA_QUESTION_SYNC_URL` / `TKA_QUESTION_SYNC_TOKEN` belum diterapkan. Tidak ada klaim sinkronisasi E2E.
 - Jalur SSO terkonfirmasi: Supabase Auth TKA mendukung OAuth 2.1/OIDC Authorization Code + PKCE. Memerlukan OAuth Server diaktifkan, consent page, client Grisan, dan signing key asimetris untuk ID token OIDC. Mapping `(iss, sub)` ke profil Grisan dan pemakaian Hall of Fame belum diimplementasikan.
 - Skor, poin, dan riwayat tetap menjadi data Grisan; TKA menjadi sumber identitas dan bank soal setelah aktivasi. Login lokal Grisan tetap fallback.
+
+## TKA OIDC login — callback dan provisioning profil — 25 Desember 2026
+- PR #33 disiapkan untuk login TKA opsional melalui Supabase Custom OIDC Provider `custom:tka`; tombol hanya tampil jika `NEXT_PUBLIC_TKA_SSO_ENABLED=true`.
+- Callback `/auth/callback` menukar authorization code dengan session, memverifikasi user melalui Auth, dan membatasi `next` ke path same-origin.
+- Edge Function `admin-player-management` memiliki action `provision-tka-player` yang hanya menerima identity `custom:tka`; profil dibuat idempotent, role selalu `player`, class_id null, nama tampilan dibatasi, username teknis berasal dari UUID.
+- Tes baru: `scripts/tka-player-provision.test.mjs` dan `scripts/tka-oidc-callback.test.mjs`; keduanya masuk `npm run test:games` dan Edge Functions CI.
+- Tidak ada migration/schema baru; login lokal tetap aktif. Existing local profiles tidak otomatis digabung dengan akun TKA; account linking aman disiapkan sebagai tahap terpisah.
+- CI, merge, deploy Edge Function, dan Production deploy masih menunggu hasil PR. OAuth Server TKA dan Custom OIDC Provider Grisan belum dikonfigurasi.
