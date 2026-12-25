@@ -9,6 +9,7 @@ on:
       - "lib/games/room-catalog.mjs"
       - "lib/games/room-catalog.json"
       - "scripts/message-validation.test.mjs"
+      - "scripts/tka-player-provision.test.mjs"
       - ".github/workflows/supabase-functions.yml"
   pull_request:
     paths:
@@ -29,6 +30,8 @@ jobs:
           node-version: 24
       - name: Test shared chat and broadcast validation
         run: node --test scripts/message-validation.test.mjs
+      - name: Test TKA profile provisioning safeguards
+        run: node --test scripts/tka-player-provision.test.mjs
       - name: Set up Deno
         uses: denoland/setup-deno@v2
         with:
