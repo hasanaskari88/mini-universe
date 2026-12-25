@@ -23,4 +23,7 @@ Menjaga alur asli Misi Pulau tetap utuh: pemain menyelesaikan 20 checkpoint soal
 - Browser E2E dua akun/perangkat tetap dicatat terpisah dan tidak diklaim lulus oleh tes kode.
 
 ## Rilis
-PR, Main CI, Production deployment, smoke check, dan Code Archive akan dicatat setelah masing-masing gerbang benar-benar selesai.
+- PR #42 merged ke `main` pada commit `0f63f02551249f04bbd104077409f0f6e9f2a0f0`. PR CI #964 dan Main CI #965 SUCCESS: 172/172 game/regression tests, 4/4 Content Pack tests, Content Pack validation, TypeScript, dan Production build lulus. Percobaan PR CI #963 sempat menemukan celah pada guard state aktivitas; helper diperbaiki dan pengujian ulang #964 lulus seluruhnya.
+- Production deployment `dpl_9jHQk9MRUPXep17dtjcbpaZVo8v6` READY, source commit sama, alias utama `https://mini-universe.vercel.app` aktif (`aliasError=null`). Smoke check halaman Misi Pulau dan homepage HTTP 200; ini bukan E2E gameplay.
+- Code Archive #1484 SUCCESS: run `51756105043`, artifact `17837325151`, 654.314 byte, SHA-256 `2198a6a70f35e3ded2a665a370a7e5f6dbda558e07ab41391274f2738ccf1bf8`, retensi sampai 25 Maret 2027.
+- E2E browser dua akun/perangkat dan verifikasi visual WebGL tetap pending; tidak diklaim lulus. Tidak ada perubahan Supabase atau backend.
