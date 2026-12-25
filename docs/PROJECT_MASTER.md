@@ -3,7 +3,13 @@
 - Admin dapat menghapus override assignment per game untuk kembali ke paket bawaan; paket/soal cache tidak dihapus.
 - Editor Bank Soal Circuit dan pengaturan paket TKA dibungkus accordion responsif. Lounge mendapat pintasan Balapan Solo ke /racing, tanpa membuat room; room multiplayer tetap minimal dua peserta.
 - Assignment paket belum dikonsumsi engine gameplay. Misi Pulau tetap memakai 20 soal lokal; integrasi TKA perlu adapter aman dengan validasi jawaban server-side dan dicatat sebagai batch lanjutan.
-- Regression tests ditambah; CI/merge/Production/Code Archive menunggu gerbang rilis. Browser E2E belum diklaim.
+- Regression tests ditambah. ## Hasil rilis — 25 Desember 2026
+- PR #36 merged ke main pada commit bcbc9ceee275ffbb6155232272588b6e1ebbffe4.
+- PR CI #940 dan Supabase Functions CI #149 lulus; Main CI #941 dan Supabase Functions CI #149 lulus. Regression tests, Content Pack validation, TypeScript, Production build, dan Deno type checks berhasil.
+- Supabase Edge Function admin-player-management aktif versi 27, verify_jwt=false tetap seperti konfigurasi sebelumnya.
+- Vercel Production READY: dpl_2hsiwLH4TfP8CiJYYLtsEYYV9CdD, source commit bcbc9ceee275ffbb6155232272588b6e1ebbffe4, alias mini-universe.vercel.app aktif dan aliasError null.
+- Code Archive #1448 SUCCESS: run 51742672495, artifact 17830759640, 634,816 bytes, SHA-256 1e0d14f035af115cb00292ceb10b05fb6c372acf5717e1686d03603bc14218c2, retensi sampai 25 Maret 2027.
+- HTTP smoke check admin dengan sesi admin dan pengujian perangkat nyata belum dilakukan; browser E2E tetap menunggu verifikasi. Browser E2E belum diklaim.
 
 ## Batch pengelolaan paket soal kosong — 25 Desember 2026
 - Branch feat/admin-question-package-filter; detail: docs/ADMIN_QUESTION_PACKAGE_FILTER_2026-12-25.md.
