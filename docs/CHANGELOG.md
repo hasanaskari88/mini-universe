@@ -1377,3 +1377,9 @@ Menunggu PR CI dan Main CI. Production deployment hanya dilakukan setelah seluru
 - Audit kode memperjelas bahwa Misi Pulau sudah memakai cache TKA melalui Edge Function, dengan pemilihan multiple choice dan pemetaan payload publik. Answer key tetap dipakai server-side.
 - Grisan Circuit masih memakai question_pack konfigurasi game sendiri; adapter TKA untuk Circuit belum diimplementasikan dan harus menyaring format empat opsi angka di server.
 - Dokumentasi arsitektur diperbarui; tidak ada perubahan runtime/database atau deployment.
+
+
+## Batas keamanan kunci jawaban Misi Pulau — 25 Desember 2026
+- Koreksi dokumentasi setelah audit kode dan test: payload Misi Pulau memang berisi `answerIndex` + pembahasan; pemeriksaan jawaban lokal di browser dan tidak ada request Edge Function per jawaban.
+- Ini tradeoff disengaja untuk mode latihan/game yang ringan. Cache database tetap privat, tetapi key pada paket game terpilih terlihat di browser; paket wajib layak dipakai untuk latihan dan tidak boleh menjadi soal rahasia/ujian resmi.
+- Penilaian resmi tetap di TKA. Tidak ada perubahan runtime/database atau mekanik game.

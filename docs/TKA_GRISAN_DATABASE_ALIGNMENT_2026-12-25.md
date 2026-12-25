@@ -80,12 +80,20 @@ Riwayat sinkronisasi Grisan terakhir yang diperiksa berstatus `success`, dengan 
 - E2E multiakun/perangkat dan pemeriksaan render setiap tipe soal masih perlu dilakukan pada tahap integrasi game; tidak diklaim lulus.
 - Pengujian kode receiver/snapshot yang sudah ada tetap menjadi bagian CI. Perubahan dokumen ini tidak mengubah runtime.
 
+## Batas keamanan mode latihan Misi Pulau
+
+- Cache database tetap privat (RLS aktif; tabel tidak dapat dibaca langsung oleh anon/authenticated), tetapi endpoint game sengaja mengirim `answerIndex` dan pembahasan pada paket soal yang dipilih.
+- Tes `scripts/misi-pulau-tka.test.mjs` mengunci perilaku ini: payload berisi key index, jawaban diperiksa lokal, dan tidak ada request Edge Function per jawaban.
+- Konsekuensinya, pemain yang memeriksa Network/JavaScript dapat melihat kunci sebelum menjawab. Ini hanya dapat diterima untuk paket yang memang disetujui sebagai bahan latihan/game dan bukan soal rahasia/ujian resmi.
+- Ujian dan penilaian resmi tetap dilakukan di TKA. Jangan menggunakan skor Misi Pulau sebagai nilai ujian resmi.
+- Jika suatu saat perlu melindungi kunci untuk mode kompetitif/penilaian, rancang mode server-authoritative tersendiri dan ukur biaya request/Realtime sebelum mengaktifkannya; jangan mengubah jalur game ringan tanpa keputusan.
+
 ## Langkah implementasi paling sederhana
 
 1. Pertahankan dua database dan kontrak snapshot yang sudah berjalan.
 2. Pakai hanya paket TKA terbit sebagai bank soal game; pilih paket/tipenya di konfigurasi game Grisan.
 3. Grisan Circuit saat ini masih memakai `universe_games.question_pack` milik konfigurasi game, bukan langsung memakai seluruh cache TKA. Jika bank soal Circuit diselaraskan, buat adapter/penyaringan server-side dari cache TKA khusus soal aritmetika empat opsi; jangan mengubah format sumber TKA dan jangan membuka kunci jawaban ke browser.
-4. Misi Pulau **sudah** memakai adapter TKA: Edge Function membaca cache privat, menyaring `multiple_choice`, menormalkan payload, dan hanya mengirim prompt + opsi publik ke klien. Pemeriksaan jawaban dilakukan server-side; jangan mengirim answer key saat soal ditampilkan. Pertahankan jalur ini dan uji tiap tipe yang ditambahkan.
+4. Misi Pulau **sudah** memakai adapter TKA: Edge Function membaca cache privat, menyaring `multiple_choice`, lalu mengirim prompt, opsi, `answerIndex`, dan pembahasan agar jawaban dapat diperiksa lokal tanpa request per soal. Pertahankan batas bahwa paket harus disetujui untuk mode latihan/game; jangan gunakan soal rahasia atau penilaian resmi. Uji tipe baru per tipe.
 5. Jangan menyatukan akun/riwayat, memindahkan tabel CBT, atau menambah sinkronisasi otomatis/polling tanpa kebutuhan terukur.
 
 **Kesimpulan:** gunakan TKA sebagai master konten akademik dan Grisan sebagai runtime game + cache konten + identitas/riwayat game. Ini sudah sebagian besar diterapkan dan merupakan jalur paling kecil risikonya.
