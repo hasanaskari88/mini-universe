@@ -1,3 +1,9 @@
+## Koreksi identitas TKA berdasarkan database Production — 25 Desember 2026
+- TKA menggunakan **Username / NISN + Password**, bukan kode peserta khusus. Gunakan username TKA sebagai identifier Grisan bila roster dibuat.
+- Read-only snapshot TKA Production: 40 profil (31 student, 9 admin), 39 username terisi dan semuanya cocok pola identifier Grisan; 1 profil belum punya username; 3 class_code berbeda.
+- 37/40 profil memiliki nilai pada kolom `plain_password`; audit tidak membaca nilai password. Jangan menyalin password TKA ke Grisan.
+- Roster Grisan dapat dibuat massal dari `username | nama`; password Grisan tetap terpisah dan dibuat otomatis. Tidak ada SSO.
+- Detail dan batas verifikasi: `docs/TKA_CREDENTIAL_BULK_IMPORT_AUDIT_2026-12-25.md`.
 ## Klarifikasi password dan input peserta TKA ↔ Grisan — 25 Desember 2026
 - Audit kode memastikan bulk-create Grisan sudah bisa memakai daftar `kode | nama`; password Grisan dihasilkan otomatis bila kolom ketiga kosong. Tidak perlu mengetik ulang atau menyalin password TKA.
 - Login TKA dan Grisan tetap terpisah tanpa SSO. Password tidak disamakan; kode peserta dapat dipakai untuk pencocokan administratif.
