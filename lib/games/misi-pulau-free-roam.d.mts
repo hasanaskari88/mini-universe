@@ -10,4 +10,4 @@ export function calculateMissionScore(elapsedMs:number,wrongAnswers?:number):num
 export function getMissionCheckpointTrigger(run: MissionRun, position: {x:number;z:number}, triggeredQuestionId: string | null, radius?: number): {questionId:string|null;resetTriggered:boolean};
 
 export function getMissionExitBearing(position:{x:number;z:number},cameraYaw?:number):number;
-export function applyTkaMissionQuestionPack(run:MissionRun,packageId:string,pack:MissionTkaQuestion[]):MissionRun;\n
+export function applyTkaMissionQuestionPack(run:MissionRun,packageId:string,pack:MissionTkaQuestion[]):MissionRun;
