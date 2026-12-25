@@ -1892,3 +1892,11 @@ Lounge browser memakai warna ceria, header identitas ringkas, dropdown Jelajahi 
 - Grisan `admin-player-management` ACTIVE v24; aksi `question-sync` sudah tersedia dan memeriksa URL/token server-side sebelum fetch, validasi snapshot, dan RPC cache. Cache lama dipertahankan jika proses gagal.
 - Konektor tidak menampilkan nilai/keberadaan secret Supabase Edge Function secara langsung; status konfigurasi sisi Grisan perlu dikonfirmasi melalui panel admin atau sync run. Endpoint HTTP publik belum dapat diuji dari jalur pemeriksaan ini. Tidak ada klaim 401/200 atau sinkronisasi berhasil.
 - Berikutnya: admin Grisan menjalankan satu sync manual, mencocokkan paket/soal, memeriksa riwayat run dan cache. Setelah itu lanjutkan OIDC terpisah; SSO tetap off.
+
+
+## Batch #45 — Misi Pulau room finish presence recovery — 25 Desember 2026
+- Menutup celah ketika broadcast `player_finished` terlewat: status selesai kini ikut disimpan pada metadata Presence pemain dan direkonsiliasi host pada event Presence sync/reconnect.
+- Helper `getFinishedRoomPlayerIds` hanya menerima player yang ada di roster room dan presence key yang cocok dengan playerId; broadcast tetap menjadi jalur cepat.
+- Menggunakan policy Presence anggota room yang sudah ada. Tidak ada perubahan database, migration, RPC, Edge Function, RLS, dependency, polling, atau write Supabase baru.
+- Regression tests ditambahkan untuk roster allowlist, metadata palsu, reconnect/missed broadcast, dan integrasi Presence client. CI/deploy/archive menunggu gerbang batch.
+- E2E dua akun/perangkat belum diuji dan tidak diklaim lulus.

@@ -1308,3 +1308,10 @@ Menunggu PR CI dan Main CI. Production deployment hanya dilakukan setelah seluru
 - Nilai secret tidak pernah dibaca atau dicatat. Keberadaan secret Supabase Grisan belum dapat diverifikasi melalui konektor; konfirmasi pengguna diterima, tetapi harus dibuktikan dari status integrasi admin atau sync run.
 - Endpoint tidak dapat diakses oleh pemeriksa web pada percobaan ini. HTTP 401/200 dan sinkronisasi live belum diklaim lulus.
 - Gerbang berikutnya: jalankan sync manual dari admin Grisan, periksa 46 paket/1.783 soal (angka dasar snapshot Production sebelumnya), dan pastikan run sukses. SSO tetap belum dikonfigurasi/aktif.
+
+
+## Batch #45 — Misi Pulau room finish presence recovery — 25 Desember 2026
+- Host kini merekonsiliasi pemain selesai dari metadata Presence; pemain memublikasikan `finished: true` dan memulihkannya saat channel tersambung kembali. Broadcast `player_finished` tetap dipertahankan.
+- Helper memvalidasi roster dan kesesuaian presence key/playerId. Tes regresi mencakup missed broadcast/reconnect, outsider, spoof key, dan state malformed.
+- Tidak ada migration, tabel, RPC, Edge Function, RLS, dependency, polling, atau database write baru.
+- Status CI, Production deployment, dan Code Archive menunggu gerbang batch. E2E dua perangkat tetap pending.

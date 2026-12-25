@@ -7,6 +7,7 @@ import {
   validateMissionActionMessage,
   validateMissionSnapshotMessage,
 } from "../lib/games/misi-pulau-room-protocol.mjs";
+import { getFinishedRoomPlayerIds } from "../lib/games/misi-pulau-room-presence.mjs";
 
 const roomId = "12345678-1234-4234-8234-123456789abc";
 const hostId = "pemain-a";
@@ -174,4 +175,17 @@ test("only the room host may delegate an offline player's turn", () => {
   assert.equal(validateMissionActionMessage(delegated, {
     roomId, state: current, hostPlayerId: players[1],
   }), "delegation_not_host");
+});
+
+
+test("presence sync recovers finished players after a missed broadcast or reconnect", () => {
+  const presence = {
+    [players[0]]: [{ playerId: players[0], finished: true }],
+    [players[1]]: [{ playerId: players[1], finished: false }],
+    outsider: [{ playerId: "outsider", finished: true }],
+    [players[1] + "-spoof"]: [{ playerId: players[1], finished: true }],
+  };
+  assert.deepEqual(getFinishedRoomPlayerIds(presence, players), [players[0]]);
+  assert.deepEqual(getFinishedRoomPlayerIds({}, players), []);
+  assert.deepEqual(getFinishedRoomPlayerIds(null, players), []);
 });

@@ -54,3 +54,15 @@ test("Misi Pulau room finish remains host-only and idempotent",()=>{
  assert.ok(finish.includes('.eq("status", "starting").select("id").maybeSingle()'));
  assert.ok(finish.includes('.update({ status: "finished"'));
 });
+
+
+test("Misi Pulau finished roster reconciles from authenticated room presence",()=>{
+ const client=read("../app/games/misi-pulau/client.tsx");
+ const presence=read("../supabase/migrations/20261224011039_add_room_presence_tracking_policy.sql");
+ assert.ok(client.includes('channel.on("presence",{event:"sync"}'));
+ assert.ok(client.includes("getFinishedRoomPlayerIds(presence,currentRoom.players.map(p=>p.playerId))"));
+ assert.ok(client.includes('channelRef.current?.track({playerId,finished:true})'));
+ assert.ok(client.includes('channel.track({playerId:userId,finished:runRef.current?.status==="won"})'));
+ assert.ok(presence.includes("realtime.messages.extension = 'presence'"));
+ assert.ok(presence.includes("rp.player_id = (SELECT auth.uid())"));
+});
