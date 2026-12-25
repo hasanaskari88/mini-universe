@@ -103,18 +103,17 @@ test("3D world, HUD, solo and room clients all use the same local activity flow"
 });
 
 
-function completeQuestions(run,count){
- for(const q of run.questions.slice(0,count)){
-  run=answerMissionQuestion(activateMissionQuestion(run,q.id).run,q.answer).run;
+function completeQuestions(run,count,completeFinalActivity=true){
+ for(let index=0;index<count;index++){
+  const q=run.questions[index];run=answerMissionQuestion(activateMissionQuestion(run,q.id).run,q.answer).run;
   const activity=getActiveMissionActivity(run);
-  if(activity)for(const item of activity.items)run=advanceMissionActivity(run,item.id).run;
+  if(activity&&(index<count-1||completeFinalActivity))for(const item of activity.items)run=advanceMissionActivity(run,item.id).run;
  }
  return run;
 }
 
 test("solo snapshot restores partial treasure pickups after a reload without a server write",()=>{
- let run=createMissionRun("solo-snapshot-treasure","player-a");
- run=completeQuestions(run,5);
+ let run=completeQuestions(createMissionRun("solo-snapshot-treasure","player-a"),5,false);
  const activity=getActiveMissionActivity(run);
  const first=advanceMissionActivity(run,activity.items[0].id);assert.equal(first.ok,true);
  const snapshot=createMissionActivitySnapshot(first.run);
@@ -137,7 +136,7 @@ test("solo snapshot preserves a completed activity and unlocks the next question
 });
 
 test("solo snapshot restores sequential gate progress and later treasure progress",()=>{
- let run=completeQuestions(createMissionRun("solo-snapshot-gates","player-a"),10);
+ let run=completeQuestions(createMissionRun("solo-snapshot-gates","player-a"),10,false);
  const gate=getActiveMissionActivity(run);
  const first=advanceMissionActivity(run,gate.items[0].id);
  const snapshot=createMissionActivitySnapshot(first.run);
