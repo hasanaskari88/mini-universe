@@ -1167,3 +1167,12 @@
 - Konfirmasi Vercel: Grisan Universe Production READY pada `dpl_A5w4bvK5bt73o3xqZRctnUJ8sPpD` (runtime commit `001072f19ea77f2d264acc0e2b9f106ab173bf60`); TKA Production READY pada `dpl_7A5SFQmXNjLqFLUDg9V2o6HtWf6H` (main commit `3b35d7f6a7d873627f13c4d81ab916aeb4cc9d15`).
 - Pemeriksaan hanya memvalidasi deployment dan alias. Tidak ada klaim HTTP auth, question sync E2E, atau SSO E2E.
 - Belum ada perubahan runtime, database, secrets, atau feature flag. Langkah aktivasi tetap tercatat di `docs/TKA_PRODUCTION_SYNC_VALIDATION_2026-12-25.md`.
+
+
+## Pembaruan integrasi TKA — 25 Desember 2026, 13:20 WIB
+- Pengguna mengonfirmasi token sudah dipasang. Pemeriksaan metadata Vercel (tanpa dekripsi secret) menemukan `GRISAN_QUESTION_SYNC_TOKEN` pada target Production project `grisan` di tim Heins14.
+- Deployment Production terbaru `dpl_BqxvDYtVvJzigu43bdTf3G7SzVMh` READY, commit `e3e990be32ae7b33c4efd532296d7b1fb5b269cb`, alias `https://grisan.vercel.app` aktif.
+- Grisan Edge Function `admin-player-management` ACTIVE v24 dan aksi `question-sync` sudah memvalidasi konfigurasi server, fetch HTTPS dengan bearer token, validasi snapshot versi 1/batas ukuran, lalu memanggil RPC cache. Jalur error mempertahankan cache sebelumnya.
+- Nilai secret tidak pernah dibaca atau dicatat. Keberadaan secret Supabase Grisan belum dapat diverifikasi melalui konektor; konfirmasi pengguna diterima, tetapi harus dibuktikan dari status integrasi admin atau sync run.
+- Endpoint tidak dapat diakses oleh pemeriksa web pada percobaan ini. HTTP 401/200 dan sinkronisasi live belum diklaim lulus.
+- Gerbang berikutnya: jalankan sync manual dari admin Grisan, periksa 46 paket/1.783 soal (angka dasar snapshot Production sebelumnya), dan pastikan run sukses. SSO tetap belum dikonfigurasi/aktif.
