@@ -58,3 +58,9 @@ Koneksi Supabase TKA Production berhasil ditemukan. Project yang benar bernama `
 - Percobaan membuka endpoint HTTP dari pemeriksa web tidak berhasil (endpoint tidak dapat diakses dari jalur pemeriksaan ini). Tidak ada klaim 401/200 dan belum ada hasil sinkronisasi live.
 - Langkah berikut: masuk sebagai admin Grisan, buka pengelolaan bank soal TKA, pastikan status integrasi menunjukkan terkonfigurasi, jalankan sinkronisasi satu kali, lalu verifikasi jumlah paket/soal dan riwayat run. Jika gagal, simpan pesan error tanpa membagikan token; cache lama harus tetap tersedia.
 - SSO tetap terpisah dan nonaktif sampai konfigurasi OIDC serta uji dua akun selesai.
+
+## Pembaruan setelah sinkronisasi berhasil — 25 Desember 2026
+- Pengguna mengonfirmasi sinkronisasi paket TKA ke Grisan berhasil.
+- Pada daftar hasil sinkronisasi terdapat beberapa paket dengan jumlah soal 0. Ini diperlakukan sebagai kebutuhan penyaringan/pengelolaan tampilan, bukan penghapusan data sumber atau cache.
+- Batch pengelolaan paket kosong dicatat pada docs/ADMIN_QUESTION_PACKAGE_FILTER_2026-12-25.md: daftar utama menyembunyikan paket kosong, admin tetap dapat menampilkannya, dan assignment baru ke paket kosong ditolak.
+- Jumlah paket kosong aktual belum dicatat pada pembaruan ini; tidak ada angka yang diasumsikan.

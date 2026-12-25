@@ -376,6 +376,9 @@ Deno.serve(async(req:Request)=>{
   if(!validId(packageId))return reply({error:"Pilih paket soal yang valid."},400);
   const {data:questionPackage,error:packageError}=await admin.from("universe_question_packages").select("id").eq("id",packageId).eq("source_key","tka-platform").eq("is_active",true).maybeSingle();
   if(packageError||!questionPackage)return reply({error:"Paket soal tidak ditemukan atau belum aktif."},404);
+  const {count:questionCount,error:questionCountError}=await admin.from("universe_questions").select("id",{count:"exact",head:true}).eq("package_id",packageId).eq("is_active",true);
+  if(questionCountError)return reply({error:"Jumlah soal paket belum dapat diverifikasi."},500);
+  if((questionCount??0)<1)return reply({error:"Paket tanpa soal tidak dapat dipasangkan ke permainan."},400);
   const {error}=await admin.from("universe_game_question_assignments").upsert({game_id:gameId,package_id:packageId,updated_at:new Date().toISOString()},{onConflict:"game_id"});
   if(error)return reply({error:"Paket soal belum berhasil dipasangkan ke permainan."},500);
   return reply({ok:true,message:"Paket soal berhasil dipasangkan ke permainan."});
