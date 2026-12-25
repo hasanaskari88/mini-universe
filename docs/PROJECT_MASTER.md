@@ -1966,3 +1966,14 @@ Lounge browser memakai warna ceria, header identitas ringkas, dropdown Jelajahi 
 - Production READY `dpl_4waqnQTBbjfELUGZRpY1dtaf3f5q`; alias `https://mini-universe.vercel.app`. Smoke check `/`, `/login`, `/games/misi-pulau` HTTP 200; runtime error scan 1 jam bersih.
 - Code Archive #1508 SUCCESS: run `51784588083`, artifact `17848141665`, 665,009 byte, SHA-256 `c95dcf329f6a6064d90fe3aad85cc20919f794ef720f74c4e1cf2e12ba6a23e5`; retensi sampai 25 Maret 2027.
 - Tidak ada polling/retry otomatis, migration/schema/RPC/RLS/Auth/dependency baru. Tidak ada write Supabase baru selain update status room yang memang sudah ada pada aksi finish. E2E dua akun/perangkat tetap pending.
+
+
+## Penyelarasan database TKA dan Grisan — 25 Desember 2026
+- Keputusan: TKA adalah sumber utama paket/soal terbit; Grisan menyimpan cache snapshot privat untuk game. Tidak melebur dua database atau mengganti tabel domain game dengan tabel CBT.
+- Audit read-only TKA: 46 paket terbit berisi 1.783 soal; 7 paket belum terbit berisi 129 soal. Total tabel questions 1.912. Profil: 31 siswa, 9 admin.
+- Audit read-only Grisan: cache 46 paket/1.783 soal, seluruhnya aktif; sync run terakhir success. Tidak ada payload/hash kosong. Dua pemain dan satu admin tetap pada profile Grisan; dua kelas tetap kelas pemain.
+- TKA `exams/questions/answers/exam_sessions/practice_attempts` tetap domain CBT. Grisan `game_profiles/game_classes`, room, racing, Misi Pulau, season, poin dan game sessions tetap domain Universe.
+- Cache TKA Grisan (`universe_question_packages`, `universe_questions`, `universe_question_sync_runs`) menggunakan snapshot versi 1 dan sinkronisasi atomik. Paket belum terbit tidak disalin.
+- Identitas Auth dan password tetap terpisah; jangan salin jawaban/sesi CBT atau akun admin TKA. VIA/VIB adalah kelompok siswa; GURU adalah kelompok admin, bukan kelas.
+- Dokumen keputusan dan rincian audit: `docs/TKA_GRISAN_DATABASE_ALIGNMENT_2026-12-25.md`.
+- Audit read-only; tidak ada perubahan database, runtime, secret, RLS, migration, atau Production. E2E render tiap tipe soal/multiakun belum diklaim lulus.

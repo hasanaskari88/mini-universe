@@ -1362,3 +1362,12 @@ Menunggu PR CI dan Main CI. Production deployment hanya dilakukan setelah seluru
 - Production READY `dpl_4waqnQTBbjfELUGZRpY1dtaf3f5q`; alias utama aktif. Smoke check beranda/login/Misi Pulau HTTP 200; runtime error scan 1 jam bersih.
 - Code Archive #1508 SUCCESS: artifact `17848141665`, 665,009 byte, SHA-256 `c95dcf329f6a6064d90fe3aad85cc20919f794ef720f74c4e1cf2e12ba6a23e5`.
 - Tidak ada retry otomatis/polling atau migration/schema/RPC/RLS/dependency baru. E2E dua perangkat tetap pending.
+
+
+## Penyelarasan database TKA dan Grisan Universe — 25 Desember 2026
+- Audit Production read-only membuktikan Grisan telah menyimpan snapshot bank soal TKA: 46 paket terbit dan 1.783 soal aktif, sama dengan sumber TKA. TKA juga memiliki 7 paket belum terbit berisi 129 soal yang memang tidak masuk cache.
+- Keputusan arsitektur: TKA menjadi source of truth untuk konten akademik; Grisan memakai snapshot/cache privat untuk game. Jangan menyalin seluruh tabel CBT atau melebur dua database.
+- Akun/Auth/kelas/room/season/ledger/riwayat permainan tetap di Grisan; jawaban dan sesi ujian/latihan CBT tetap di TKA. Username dapat dipakai untuk provisioning setelah rekonsiliasi, tetapi password dan Auth UUID tidak disalin.
+- Menegaskan VIA/VIB sebagai kelompok siswa dan GURU sebagai kelompok admin, bukan kelas.
+- Detail matriks kepemilikan tabel, hasil audit, keamanan cache, dan tahapan adapter tipe soal: `docs/TKA_GRISAN_DATABASE_ALIGNMENT_2026-12-25.md`.
+- Tidak ada database write, migration, RLS, Auth, secret, runtime, dependency, atau deployment. Belum mengklaim E2E visual seluruh tipe soal.
