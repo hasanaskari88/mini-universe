@@ -143,7 +143,8 @@ Deno.serve(async (req: Request) => {
       .eq("question_type", "multiple_choice")
       .eq("is_active", true)
       .maybeSingle();
-    if (questionError || !row) return reply({ error: "Soal tidak ditemukan pada paket aktif." }, 404);
+    if (questionError) return reply({ error: "Soal belum dapat diverifikasi." }, 500);
+    if (!row) return reply({ error: "Soal tidak ditemukan pada paket aktif." }, 404);
     const question = normalizeTkaMissionQuestion(row.payload);
     if (!question) return reply({ error: "Format soal pilihan ganda belum didukung." }, 422);
     const result = checkTkaMissionAnswer(question, selectedIndex);
