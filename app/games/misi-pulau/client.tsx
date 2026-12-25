@@ -22,7 +22,7 @@ export default function MisiPulauPage(){
   if(error||data?.error)return {run:current,notice:"Paket soal TKA belum dapat dimuat. Misi tetap memakai soal bawaan."};
   const response=data as {mode?:string;packageId?:string;packageTitle?:string;questions?:{sourceQuestionId:string;question:string;options:string[]}[];notice?:string};
   if(response.mode==="tka"&&response.packageId&&Array.isArray(response.questions)&&response.questions.length){
-   return {run:applyTkaMissionQuestionPack(current,response.packageId,response.questions),notice:"Paket TKA aktif: "+(response.packageTitle??"Paket pilihan admin")+"."};
+   return {run:applyTkaMissionQuestionPack(current,response.packageId,response.questions),notice:"Paket TKA aktif: "+(response.packageTitle??"Paket pilihan admin")+" · "+response.questions.length+" soal pilihan ganda; sisanya memakai soal bawaan."};
   }
   return {run:current,notice:response.notice??""};
  },[supabase]);
@@ -50,7 +50,7 @@ export default function MisiPulauPage(){
    setAnswerPending(true);
    try{
     const {data,error}=await supabase.functions.invoke("universe-games",{body:{action:"misi-pulau-answer",packageId:current.questionPackageId,questionId:question.sourceQuestionId,selectedIndex:value}});
-    if(error||data?.error){setAnswerFeedback(data?.error??"Jawaban belum dapat diperiksa. Coba lagi.");return;}
+    if(error||data?.error||typeof data?.isCorrect!=="boolean"){setAnswerFeedback(data?.error??"Jawaban belum dapat diperiksa. Coba lagi.");return;}
     if(runRef.current?.activeQuestionId!==question.id)return;
     const result=answerMissionQuestion(current,value,data?.isCorrect===true);if(!result.ok)return;
     commit(result.run);setAnswerFeedback(result.correct?"Benar! Kristal berhasil dikumpulkan.":"Belum tepat. Coba lagi.");
