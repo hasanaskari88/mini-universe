@@ -1,3 +1,32 @@
+## Klarifikasi kredensial dan audit alur massal — 25 Desember 2026
+
+### Jawaban inti: apakah menyamakan password berarti kerja dua kali?
+Ya, tanpa SSO dua aplikasi tetap memiliki dua sesi dan dua password. Menyalin password TKA ke Grisan bukan penyederhanaan yang aman: admin harus mengetahui/menangani password TKA, password tersebar ke sistem kedua, dan perubahan password TKA tidak otomatis tersinkron. Jangan lakukan itu.
+
+Yang dapat disamakan dengan aman adalah **kode peserta** (hanya untuk pencocokan administratif), bukan password. Alur Grisan yang ada sudah menerima daftar massal dua kolom `kode | nama`; kolom ketiga opsional. Jika kolom password/PIN dikosongkan, Edge Function membuat password Grisan acak dan mengembalikannya satu kali untuk dicetak pada kartu. Jadi admin tidak perlu mengetik password TKA atau membuat password Grisan satu per satu. Peserta tetap memakai password TKA di TKA dan password Grisan pada login Grisan.
+
+### Audit implementasi yang diperiksa
+- `app/login/actions.ts` memakai `signInWithPassword` Supabase; input bernama `password` dan menerima string, tidak membatasi ke angka/PIN.
+- `app/login/page.tsx` menerima kode pemain 3–20 karakter dan password bebas; teks UI saat ini menyebut “Password / PIN login”.
+- `app/admin/player-manager.tsx` mem-parsing satu baris `kode | nama | PIN opsional`, menyediakan bulk-create sampai 100 baris, dan memuat ulang daftar sesudah proses.
+- `supabase/functions/admin-player-management/index.ts` menormalisasi kode, menolak kode/nama tidak valid dan duplikat dalam batch, membatasi 100 akun, membuat Auth user dengan password acak bila kolom ketiga kosong, lalu membuat profil player. Jika insert profil gagal, Auth user baru dihapus sebagai kompensasi.
+- Reset kredensial memperbarui password Auth akun Grisan yang dipilih; tidak mengakses atau mengubah password TKA.
+- Poin dan riwayat tetap mengikuti UUID akun Grisan. Jangan menggabungkan akun lama otomatis berdasarkan nama.
+
+### Kesimpulan operasional
+1. Ekspor/salin kode peserta dan nama dari daftar TKA.
+2. Tempel sebagai dua kolom `kode | nama` ke bulk-create Grisan. Tidak perlu menyalin password TKA.
+3. Biarkan kolom ketiga kosong agar Grisan membuat password sendiri; cetak kartu Grisan satu kali.
+4. Siswa tetap login terpisah ke masing-masing website. Tidak ada SSO dan tidak ada sinkronisasi password.
+5. Jika format kode TKA tidak cocok dengan pola Grisan, lakukan normalisasi/pemetaan kode saja; jangan mengubah kredensial TKA.
+
+### Pemeriksaan dan batas klaim
+- Audit kode statis dilakukan pada halaman login, server action login, PlayerManager, dan Edge Function provisioning/reset.
+- Temuan ini tidak membuktikan login nyata, pencetakan kartu pada printer, atau dua perangkat; E2E operasional tetap pending.
+- Tidak ditemukan kebutuhan untuk mengubah runtime pada batch ini: bulk roster dan password Grisan acak sudah tersedia. Mengubah password menjadi sama dengan TKA akan menambah risiko dan pekerjaan.
+- Tidak ada test suite runtime baru yang diklaim dijalankan pada audit dokumentasi ini. Gerbang CI pada PR akan memeriksa bahwa dokumentasi tidak merusak repository; itu bukan pengganti tes fungsional/E2E.
+- Tidak ada perubahan Auth, Supabase, database, migration, RLS, secrets, provider, dependency, atau Production.
+
 # Keputusan alternatif login TKA ↔ Grisan — 25 Desember 2026
 
 ## Keputusan
