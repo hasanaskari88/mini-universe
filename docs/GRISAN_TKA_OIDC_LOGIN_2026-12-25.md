@@ -1,11 +1,12 @@
 # Login TKA → Grisan via Supabase Custom OIDC — 25 Desember 2026
 
-Status: implementasi aplikasi disiapkan dalam PR; belum diaktifkan karena provider dan credential belum dikonfigurasi di Supabase.
+Status: implementasi aplikasi disiapkan dalam PR #33; belum diaktifkan karena provider dan credential belum dikonfigurasi di Supabase.
 
 ## Arsitektur
 - TKA Supabase Auth OAuth 2.1 Server = OIDC issuer.
 - Grisan Supabase Auth = OIDC relying party melalui Custom Provider `custom:tka`.
 - Supabase Auth Grisan menangani PKCE, discovery, JWKS/ID-token validation, dan external identity mapping.
+- Callback website Grisan adalah `/auth/callback`; URL redirect yang didaftarkan pada TKA OAuth client adalah callback URL khusus yang ditampilkan saat membuat Custom OIDC Provider di Supabase Grisan.
 - Setelah callback berhasil, Grisan memanggil Edge Function `admin-player-management` dengan bearer token Grisan untuk provisioning profil.
 - `game_profiles.id` tetap sama dengan `auth.users.id`; Hall of Fame dan skor tetap memakai data lokal Grisan.
 
