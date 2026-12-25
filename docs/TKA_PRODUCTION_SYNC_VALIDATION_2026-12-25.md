@@ -47,3 +47,14 @@ Koneksi Supabase TKA Production berhasil ditemukan. Project yang benar bernama `
 - Pemeriksaan Vercel terbaru juga mengonfirmasi TKA Production alias `https://grisan.vercel.app` READY pada deployment `dpl_7A5SFQmXNjLqFLUDg9V2o6HtWf6H`, source main commit `3b35d7f6a7d873627f13c4d81ab916aeb4cc9d15`.
 - Status READY hanya membuktikan build/deployment dan alias. Ini **bukan** bukti HTTP 401/200, sinkronisasi paket, atau login SSO E2E. Gerbang token dan OIDC tetap sama seperti daftar di atas.
 - Tidak ada perubahan kode runtime, database, secret, feature flag, atau deployment baru yang dilakukan pada pemeriksaan ini.
+
+
+## Pembaruan gerbang token dan deployment — 25 Desember 2026, 13:20 WIB
+- Pengguna mengonfirmasi token sudah dipasang pada kedua sisi.
+- Pemeriksaan metadata Vercel (tanpa membaca/dekripsi nilai secret) menemukan `GRISAN_QUESTION_SYNC_TOKEN` tercatat sebagai environment variable bertipe sensitive pada target Production project TKA.
+- Deployment TKA Production terbaru yang diperiksa: `dpl_BqxvDYtVvJzigu43bdTf3G7SzVMh`, READY, commit `e3e990be32ae7b33c4efd532296d7b1fb5b269cb`, alias `https://grisan.vercel.app` terpasang.
+- Grisan Supabase Edge Function `admin-player-management` masih ACTIVE v24; source code memuat aksi admin `question-sync`, memeriksa `TKA_QUESTION_SYNC_URL` dan `TKA_QUESTION_SYNC_TOKEN`, mengambil snapshot HTTPS, memvalidasi batas/kontrak, lalu menjalankan RPC cache. Kegagalan sumber/validasi/DB tidak mengganti cache lama.
+- Secret Supabase tidak dapat dibaca atau diverifikasi nilainya melalui konektor saat ini. Konfirmasi pengguna dicatat, tetapi keberadaan efektif secret di runtime masih harus dibuktikan melalui status integrasi admin atau hasil sync.
+- Percobaan membuka endpoint HTTP dari pemeriksa web tidak berhasil (endpoint tidak dapat diakses dari jalur pemeriksaan ini). Tidak ada klaim 401/200 dan belum ada hasil sinkronisasi live.
+- Langkah berikut: masuk sebagai admin Grisan, buka pengelolaan bank soal TKA, pastikan status integrasi menunjukkan terkonfigurasi, jalankan sinkronisasi satu kali, lalu verifikasi jumlah paket/soal dan riwayat run. Jika gagal, simpan pesan error tanpa membagikan token; cache lama harus tetap tersedia.
+- SSO tetap terpisah dan nonaktif sampai konfigurasi OIDC serta uji dua akun selesai.
