@@ -1750,3 +1750,11 @@ Lounge browser memakai warna ceria, header identitas ringkas, dropdown Jelajahi 
 - Ini konfirmasi deployment dan alias saja; HTTP token tests, manual question sync, dan OIDC E2E belum lulus/belum diverifikasi.
 - Token sync tetap menunggu konfigurasi di Vercel TKA dan Supabase Edge Function Grisan. OIDC tetap menunggu OAuth Server/signing key/client dan Custom OIDC Provider. Feature flag SSO tetap off.
 - Detail gerbang dan langkah aktivasi: `docs/TKA_PRODUCTION_SYNC_VALIDATION_2026-12-25.md`.
+
+
+## Integrasi TKA — status setelah token dipasang — 25 Desember 2026
+- Pengguna mengonfirmasi token sudah dipasang. Metadata Vercel TKA mengonfirmasi `GRISAN_QUESTION_SYNC_TOKEN` ada pada environment Production (nilai secret tidak dibaca).
+- Deployment terbaru TKA Production `dpl_BqxvDYtVvJzigu43bdTf3G7SzVMh` READY pada commit `e3e990be32ae7b33c4efd532296d7b1fb5b269cb`; alias `grisan.vercel.app` terpasang.
+- Grisan `admin-player-management` ACTIVE v24; aksi `question-sync` sudah tersedia dan memeriksa URL/token server-side sebelum fetch, validasi snapshot, dan RPC cache. Cache lama dipertahankan jika proses gagal.
+- Konektor tidak menampilkan nilai/keberadaan secret Supabase Edge Function secara langsung; status konfigurasi sisi Grisan perlu dikonfirmasi melalui panel admin atau sync run. Endpoint HTTP publik belum dapat diuji dari jalur pemeriksaan ini. Tidak ada klaim 401/200 atau sinkronisasi berhasil.
+- Berikutnya: admin Grisan menjalankan satu sync manual, mencocokkan paket/soal, memeriksa riwayat run dan cache. Setelah itu lanjutkan OIDC terpisah; SSO tetap off.
