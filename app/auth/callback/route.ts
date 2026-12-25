@@ -14,11 +14,14 @@ function safeNextPath(value: string | null, origin: string) {
 
 function isTkaIdentity(user: {
   app_metadata?: { provider?: unknown; providers?: unknown };
+  identities?: Array<{ provider?: string }> | null;
 }) {
   const provider = user.app_metadata?.provider;
   const providers = user.app_metadata?.providers;
+  const identities = user.identities ?? [];
   return provider === "custom:tka" ||
-    (Array.isArray(providers) && providers.includes("custom:tka"));
+    (Array.isArray(providers) && providers.includes("custom:tka")) ||
+    identities.some((identity) => identity.provider === "custom:tka");
 }
 
 export async function GET(request: Request) {
