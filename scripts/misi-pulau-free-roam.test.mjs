@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import {readFile} from "node:fs/promises";
 import {activateMissionQuestion,advanceMissionActivity,answerMissionQuestion,calculateMissionScore,createMissionRun,finishMissionRun,getActiveMissionActivity,getMissionWorldLayout} from "../lib/games/misi-pulau-free-roam.mjs";
 
 test("creates a deterministic expanded island and twenty math checkpoints",()=>{
@@ -71,4 +72,32 @@ test("activity step IDs from another stage or invalid IDs cannot advance progres
  assert.equal(advanceMissionActivity(run,"unknown").reason,"invalid_activity_item");
  assert.equal(advanceMissionActivity(run,activity.items[0].id).ok,true);
  assert.equal(advanceMissionActivity(run,activity.items[0].id).reason,"activity_item_already_collected");
+});
+
+test("third activity unlocks after fifteen questions and blocks the portal until collected",()=>{
+ let run=createMissionRun("final-activity","player-a");
+ for(let index=0;index<15;index++){
+  const q=run.questions[index];run=answerMissionQuestion(activateMissionQuestion(run,q.id).run,q.answer).run;
+  if(q.index===5||q.index===10){const activity=getActiveMissionActivity(run);for(const item of activity.items)run=advanceMissionActivity(run,item.id).run;}
+ }
+ const activity=getActiveMissionActivity(run);assert.equal(activity.stage,2);assert.equal(activity.type,"treasure");
+ assert.equal(finishMissionRun(run,60000).reason,"questions_incomplete");
+ for(const item of activity.items)run=advanceMissionActivity(run,item.id).run;
+ assert.deepEqual(run.completedActivityStages,[0,1,2]);
+ assert.equal(getActiveMissionActivity(run),null);
+});
+
+test("3D world, HUD, solo and room clients all use the same local activity flow",async()=>{
+ const [world,view,solo,room]=await Promise.all([
+  readFile(new URL("../app/games/misi-pulau/world.tsx",import.meta.url),"utf8"),
+  readFile(new URL("../app/games/misi-pulau/game-view.tsx",import.meta.url),"utf8"),
+  readFile(new URL("../app/games/misi-pulau/solo-client.tsx",import.meta.url),"utf8"),
+  readFile(new URL("../app/games/misi-pulau/client.tsx",import.meta.url),"utf8"),
+ ]);
+ assert.match(world,/getActiveMissionActivity/);assert.match(world,/activityCallback\.current\(item\.id\)/);
+ assert.match(world,/TorusGeometry\(\.9/);assert.match(world,/OctahedronGeometry\(\.38/);
+ assert.match(view,/activity\.title/);assert.match(view,/onActivityStep=\{onActivityStep\}/);
+ for(const source of [solo,room]){assert.match(source,/advanceMissionActivity\(current,itemId\)/);assert.match(source,/onActivityStep=\{onActivityStep\}/);}
+ assert.match(solo,/const payload:Checkpoint=\{version:2,matchId:current\.matchId,position:current\.position,completedQuestionIds:current\.completedQuestionIds,wrongAnswers:current\.wrongAnswers,startedAt:current\.startedAt\}/);
+ assert.doesNotMatch(solo,/completedActivityStages:current\.completedActivityStages/);
 });
