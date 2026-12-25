@@ -1,3 +1,5 @@
+> **Status arsitektur diperbarui — 25 Desember 2026:** rancangan OAuth/OIDC di bawah ini ditangguhkan sebagai arsip historis. Untuk rilis Grisan saat ini, gunakan login native kode pemain + PIN dan pengelolaan akun massal di `/admin`. Ini bukan SSO; akun TKA dan Grisan terpisah. Lihat `docs/TKA_LOGIN_ALTERNATIVE_DECISION_2026-12-25.md` untuk alur aktif dan alasan keputusan.
+
 # Integrasi login TKA ↔ Grisan Universe — rancangan SSO
 
 Status: pendekatan teknis terkonfirmasi; belum diaktifkan dan belum mengubah login yang berjalan.
