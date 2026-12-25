@@ -1,3 +1,12 @@
+## Status rilis terbaru — cache daftar kelas Pengelola Peserta dan kesiapan SSO rekanan — 25 Desember 2026
+- PR #31 merged ke `main`; runtime commit `29c6e9c9d06fdde1c2087d406d0810f31cab2180`.
+- Pengelola Peserta memuat daftar kelas sekali per mount; pencarian, pagination, edit nama, dan assign kelas tidak meminta ulang data kelas. Cache hanya ditandai siap setelah fetch berhasil.
+- Audit dua repo: Grisan sudah memiliki server-side bearer-token sync ke endpoint `/api/integrations/grisan/questions`, hash snapshot dan cache privat. TKA Platform `main` saat ini belum memiliki endpoint tersebut atau konfigurasi OIDC. Detail rekomendasi OIDC Authorization Code + PKCE dan kontrak API soal: `docs/PARTNER_SSO_AND_QUESTION_SYNC_READINESS_2026-12-25.md`.
+- PR CI #930 dan Main CI #931 SUCCESS: Content Pack, game/protocol/regression (termasuk player-manager class cache), validator, TypeScript, Production build.
+- Vercel Production READY: `dpl_7ynrmh7iYYJ1sPNfwigparwvgNKH`; source SHA cocok; alias `https://mini-universe.vercel.app` aktif, `aliasError:null`. Smoke check login/root/admin HTTP 200; admin tanpa sesi tetap meminta login.
+- Code Archive #1410: artifact `17820132738`, 609,758 bytes, SHA-256 `4987dbc82cf5ab3759a3f66ea85d9bd4bdb846968435f58fc71f97d07a658f8e`, source runtime commit cocok; retensi sampai 25 Maret 2027.
+- Tidak ada perubahan Auth/login, endpoint rekanan, Supabase schema/migration/RPC/RLS, secrets, atau dependency. Misi Pulau tidak disentuh. Browser visual/admin E2E masih pending. SSO dan sinkronisasi soal belum diaktifkan.
+
 ## Status rilis terbaru — penyegaran dashboard admin sesuai tab aktif — 25 Desember 2026
 - PR #30 merged ke `main`; runtime commit `4a3f01b84772f125ac1ab5088ad5eb68545c38f7`.
 - Dashboard awal hanya meminta `activity-summary`; tombol Segarkan sekarang hanya meminta data tab aktif (ringkasan, peserta/klasemen, riwayat, atau season).
