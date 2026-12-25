@@ -1323,3 +1323,9 @@ Menunggu PR CI dan Main CI. Production deployment hanya dilakukan setelah seluru
 - Production READY `dpl_2ZfrripZbVrRk74vGazyrgb9AQhQ`; alias utama aktif. Smoke check `/`, `/login`, `/games/misi-pulau` HTTP 200; runtime error scan 1 jam bersih.
 - Code Archive #1503 SUCCESS: artifact `17847920092`, 662,838 byte, SHA-256 `15444fb4ef2d1998b29e355061b4932a162c38deb86d1c0ad1392c7b10eb3362`.
 - Tidak ada migration/schema/RPC/Edge Function/RLS/dependency/database write baru. E2E dua akun/perangkat tetap pending.
+
+
+## Batch #46 — pemulihan ringan saat host gagal menutup room — 25 Desember 2026
+- Error sementara saat host menutup room tidak lagi menutup layar permainan; tombol manual `COBA TUTUP ROOM LAGI` tersedia.
+- Tidak ada retry otomatis, polling, migration, schema, RPC, RLS, dependency, atau Supabase write tambahan. Aksi finish tetap idempotent.
+- Regression test ditambahkan; CI, Production, dan Code Archive menunggu gerbang batch. E2E dua perangkat belum dilakukan.

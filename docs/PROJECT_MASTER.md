@@ -1908,3 +1908,10 @@ Lounge browser memakai warna ceria, header identitas ringkas, dropdown Jelajahi 
 - Vercel Production READY: `dpl_2ZfrripZbVrRk74vGazyrgb9AQhQ`, alias `https://mini-universe.vercel.app`. Smoke check `/`, `/login`, `/games/misi-pulau` HTTP 200; runtime error scan 1 jam bersih.
 - Code Archive #1503 SUCCESS: run `51782681498`, artifact `17847920092`, 662,838 byte, SHA-256 `15444fb4ef2d1998b29e355061b4932a162c38deb86d1c0ad1392c7b10eb3362`; retensi sampai 25 Maret 2027.
 - Tidak ada perubahan database/Edge Function/RLS/dependency atau database write tambahan. E2E dua akun/perangkat tetap pending dan tidak diklaim lulus.
+
+
+## Batch #46 — pemulihan ringan saat host gagal menutup room — 25 Desember 2026
+- Kegagalan sementara pada `finish_misi_pulau` tidak lagi mengganti layar kemenangan dengan error fatal. Host mendapat tombol manual `COBA TUTUP ROOM LAGI`.
+- Tidak ada retry otomatis/polling. Satu aksi manual = satu pemanggilan Edge Function; penutupan server tetap host-only dan idempotent. Status lokal ikut diperbarui saat sukses.
+- Tidak ada migration/schema/RPC/RLS/Auth/dependency/Reatime tambahan. Hanya jalur update status room yang memang ada.
+- Regression test ditambahkan; CI/deploy/archive menunggu gerbang. E2E dua akun/perangkat tetap pending.
