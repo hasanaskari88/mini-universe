@@ -1760,3 +1760,13 @@ html:has(.buto-playing),body:has(.buto-playing){height:100%;overflow:hidden}
  .admin-question-assignment-actions button{width:100%}
  .room-solo-button{width:100%;min-height:46px}
 }
+
+
+/* TKA multiple-choice checkpoint UI for Misi Pulau */
+.misi-pulau-tka-options{display:grid;grid-template-columns:1fr;gap:8px;margin-top:12px}
+.misi-pulau-tka-options button{display:flex;align-items:flex-start;gap:9px;width:100%;min-height:44px;padding:11px 13px;border:1px solid #d5e4df;border-radius:12px;background:#f5fbf8;color:#21483f;text-align:left;font:inherit;font-size:13px;line-height:1.45;cursor:pointer}
+.misi-pulau-tka-options button b{flex:0 0 24px;display:grid;place-items:center;width:24px;height:24px;border-radius:8px;background:#dcefe6;color:#23644c}
+.misi-pulau-tka-options button:disabled{opacity:.58;cursor:wait}
+.misi-pulau-tka-options button:not(:disabled):hover{border-color:#48a77b;background:#eaf7f0}
+.misi-pulau-question-notice{position:absolute;top:76px;left:50%;z-index:12;transform:translateX(-50%);max-width:min(92vw,440px);padding:8px 13px;border:1px solid rgba(255,255,255,.75);border-radius:12px;background:rgba(18,67,57,.88);color:#fff;font-size:11px;font-weight:800;text-align:center;box-shadow:0 5px 18px rgba(0,0,0,.16)}
+@media(max-width:640px){.misi-pulau-tka-options button{min-height:48px;font-size:12px}.misi-pulau-question-notice{top:66px;font-size:10px}}
