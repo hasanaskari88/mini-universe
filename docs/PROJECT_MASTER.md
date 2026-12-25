@@ -1724,3 +1724,13 @@ Lounge browser memakai warna ceria, header identitas ringkas, dropdown Jelajahi 
 - Tes baru: `scripts/tka-player-provision.test.mjs` dan `scripts/tka-oidc-callback.test.mjs`; keduanya masuk `npm run test:games` dan Edge Functions CI.
 - Tidak ada migration/schema baru; login lokal tetap aktif. Existing local profiles tidak otomatis digabung dengan akun TKA; account linking aman disiapkan sebagai tahap terpisah.
 - CI, merge, deploy Edge Function, dan Production deploy masih menunggu hasil PR. OAuth Server TKA dan Custom OIDC Provider Grisan belum dikonfigurasi.
+
+## SSO TKA — login Grisan siap kode, belum diaktifkan — 25 Desember 2026
+- TKA OAuth consent UI PR #19 merged di TKA commit `7144a0fa69c82bcc57a98e29b61580faf8f919b8`; CI `51717518848` SUCCESS; artifact `17822140724`, SHA-256 `344669bec8a783575933d6fe5b62c5fb9e2a6eaafb62579ce099a540ec80026b`.
+- Grisan PR #33 merged ke `main` commit `001072f19ea77f2d264acc0e2b9f106ab173bf60`; CI `51718649983` dan `51718649953` SUCCESS.
+- Login Grisan memakai Supabase Custom OIDC Provider `custom:tka`; callback `/auth/callback` menukar code, memvalidasi user, dan membatasi redirect same-origin.
+- Provisioning profil hanya menerima identitas TKA terverifikasi; role selalu player, kelas null, dan operasi idempotent. Tidak ada migration/schema baru.
+- Edge Function `admin-player-management` versi 24 ACTIVE; Vercel Production READY `dpl_A5w4bvK5bt73o3xqZRctnUJ8sPpD`, alias `https://mini-universe.vercel.app`.
+- Arsip Grisan `17822007072`, SHA-256 `f1e9b68e205f54644571d59e8c81a263c45bf97b12e3e707c822f739c0c7cdaa`.
+- Login TKA belum aktif karena OAuth Server TKA dan Custom OIDC Provider Grisan belum dikonfigurasi; feature flag tetap off. Existing local accounts tidak otomatis digabung; linking aman perlu tahap terpisah.
+- API provider soal TKA PR #18 juga sudah merged, tetapi belum live karena project Supabase/hosting Production TKA belum tersedia pada koneksi; migration dan secrets belum diterapkan. Sinkronisasi E2E belum diklaim.
