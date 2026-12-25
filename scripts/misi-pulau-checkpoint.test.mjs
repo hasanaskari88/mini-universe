@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { createMissionState } from "../lib/games/misi-pulau-core.mjs";
 import { createMissionCheckpoint, restoreMissionCheckpoint, shouldSaveMissionCheckpoint } from "../lib/games/misi-pulau-checkpoint.mjs";
 import { createSerialSaveQueue } from "../lib/games/serial-save-queue.mjs";
+import { shouldQueueMissionResultSave } from "../lib/games/misi-pulau-result-save.mjs";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
@@ -196,4 +197,23 @@ test("HTML games report one completion and the wrapper retries the identical pen
   assert.match(wrapper, /saveResult\(pending\)/);
   assert.match(wrapper, /event\.source !== iframeRef\.current\?\.contentWindow/);
   assert.match(wrapper, /event\.origin !== window\.location\.origin/);
+});
+
+
+test("a newer completed solo run is queued after an older result write settles", () => {
+  const older = { matchId: "run-a", status: "won" };
+  const newer = { matchId: "run-b", status: "won" };
+  const playing = { matchId: "run-b", status: "playing" };
+  assert.equal(shouldQueueMissionResultSave(newer, older.matchId, ""), true);
+  assert.equal(shouldQueueMissionResultSave(older, older.matchId, ""), false);
+  assert.equal(shouldQueueMissionResultSave(newer, older.matchId, newer.matchId), false);
+  assert.equal(shouldQueueMissionResultSave(playing, older.matchId, ""), false);
+  assert.equal(shouldQueueMissionResultSave(null, older.matchId, ""), false);
+});
+
+test("solo result callback suppresses stale errors and drains the latest completed run", () => {
+  const soloClient = readFileSync(fileURLToPath(new URL("../app/games/misi-pulau/solo-client.tsx", import.meta.url)), "utf8");
+  assert.match(soloClient, /runRef\.current\?\.matchId===current\.matchId\)setResultError/);
+  assert.match(soloClient, /shouldQueueMissionResultSave\(runRef\.current,current\.matchId,savedRun\.current\)/);
+  assert.match(soloClient, /Promise\.resolve\(\)\.then\(\(\)=>saveResult\(\)\)/);
 });
