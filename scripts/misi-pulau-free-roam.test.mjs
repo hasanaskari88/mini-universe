@@ -28,7 +28,7 @@ test("each player answers independently without a turn index or shared movement 
 test("requires all twenty checkpoints before the exit can finish a run",()=>{
  let run=createMissionRun("complete-run","player-a",Date.now()-60000);
  assert.equal(finishMissionRun(run,60000).reason,"questions_incomplete");
- for(const q of run.questions){const opened=activateMissionQuestion(run,q.id);assert.equal(opened.ok,true);const answered=answerMissionQuestion(opened.run,q.answer);assert.equal(answered.correct,true);run=answered.run;}
+ for(const q of run.questions){const opened=activateMissionQuestion(run,q.id);assert.equal(opened.ok,true);const answered=answerMissionQuestion(opened.run,q.answer);assert.equal(answered.correct,true);run=answered.run;const activity=getActiveMissionActivity(run);if(activity){for(const item of activity.items){const step=advanceMissionActivity(run,item.id);assert.equal(step.ok,true);run=step.run;}}}
  const result=finishMissionRun(run,60000);assert.equal(result.ok,true);assert.equal(result.run.status,"won");
  assert.equal(result.run.elapsedMs,60000);assert.equal(result.run.points,calculateMissionScore(60000,0));
 });
@@ -38,7 +38,7 @@ test("speed and wrong-answer penalties are deterministic and bounded",()=>{
  assert.equal(calculateMissionScore(600000,0),280);
  assert.equal(calculateMissionScore(600000,20),180);
  assert.throws(()=>calculateMissionScore(-1),/parameter/);
- let complete=createMissionRun("bad-time","player-a");for(const q of complete.questions){const opened=activateMissionQuestion(complete,q.id);complete=answerMissionQuestion(opened.run,q.answer).run;}assert.equal(finishMissionRun(complete,0).reason,"invalid_elapsed_time");
+ let complete=createMissionRun("bad-time","player-a");for(const q of complete.questions){const opened=activateMissionQuestion(complete,q.id);complete=answerMissionQuestion(opened.run,q.answer).run;const activity=getActiveMissionActivity(complete);if(activity){for(const item of activity.items)complete=advanceMissionActivity(complete,item.id).run;}}assert.equal(finishMissionRun(complete,0).reason,"invalid_elapsed_time");
 });
 
 test("treasure activity unlocks after five questions and requires all three pickups",()=>{
