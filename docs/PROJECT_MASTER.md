@@ -1,3 +1,10 @@
+## Status rilis — 25 Desember 2026
+- PR #37 merged ke `main` pada commit `93115ecb5a691d16c589dbe32d179af631f7e9b4`.
+- PR Mini Universe CI #944 lulus: Content Pack tests, seluruh `test:games`, Content Pack validation, TypeScript, dan Production build.
+- PR Supabase Functions CI #152 lulus: adapter/security tests dan Deno typecheck termasuk `universe-games/index.ts`.
+- Main CI dan Code Archive untuk commit merge sedang berjalan; Production belum di-deploy sampai gerbang main CI selesai.
+- Browser visual dan E2E dua perangkat belum diverifikasi.
+
 ## Integrasi paket TKA ke Misi Pulau — 25 Desember 2026
 - Branch `feat/misi-pulau-tka-question-pack`; detail `docs/MISI_PULAU_TKA_QUESTION_PACK_2026-12-25.md`.
 - Admin dapat memilih paket untuk Misi Pulau. Tanpa assignment, 20 soal matematika lokal tetap menjadi bawaan.
