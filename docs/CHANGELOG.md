@@ -1,3 +1,11 @@
+## Hasil rilis — 25 Desember 2026
+- PR #37 merged ke `main` pada commit kode `93115ecb5a691d16c589dbe32d179af631f7e9b4`.
+- PR Mini Universe CI #944 dan Supabase Functions CI #152 lulus; Main CI #945 dan Supabase Functions CI #153 lulus. `test:games`, Content Pack validation, TypeScript, Production build, adapter/security tests, dan Deno typecheck `universe-games` berhasil.
+- Supabase Edge Function `universe-games` aktif versi 5, `verify_jwt=true` dipertahankan.
+- Vercel Production READY: deployment `dpl_D2Z3RNV8phkVBzANBz3xEL4xc2ND`, source commit `8a2e94d7cdab0feadd104e30c405b42fcf7113ed`, alias `https://mini-universe.vercel.app` aktif (`aliasError=null`).
+- Code Archive #1461 SUCCESS: run `51744536592`, artifact `17832915031`, 642,229 bytes, SHA-256 `6fd3e634fcf7aeded3738fa4b7d0d62fc4a4a94c1e872935a370df752c8cb65e`, retensi sampai 25 Maret 2027.
+- Smoke test HTTP dari alat browser tidak berhasil menjangkau domain; karena itu halaman admin, pengambilan paket nyata, dan jawaban dua perangkat belum diklaim lulus. Tes kode dan build lulus.
+
 ## Status rilis — 25 Desember 2026
 - PR #37 merged ke `main` pada commit `93115ecb5a691d16c589dbe32d179af631f7e9b4`.
 - PR Mini Universe CI #944 lulus: Content Pack tests, seluruh `test:games`, Content Pack validation, TypeScript, dan Production build.
