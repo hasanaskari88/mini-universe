@@ -66,3 +66,20 @@ test("admin can assign a TKA package specifically to Misi Pulau",async()=>{
  assert.match(ui,/\{id:"misi-pulau",title:"Misi Pulau"\}/);
  assert.match(ui,/Didukung saat ini: pilihan ganda/);
 });
+
+test("solo and room clients both fetch the same server pack and submit TKA choices for validation",async()=>{
+ const [solo,room,view]=await Promise.all([
+  readFile(new URL("../app/games/misi-pulau/solo-client.tsx",import.meta.url),"utf8"),
+  readFile(new URL("../app/games/misi-pulau/client.tsx",import.meta.url),"utf8"),
+  readFile(new URL("../app/games/misi-pulau/game-view.tsx",import.meta.url),"utf8"),
+ ]);
+ for(const source of [solo,room]){
+  assert.match(source,/misi-pulau-question-pack/);
+  assert.match(source,/misi-pulau-answer/);
+  assert.match(source,/applyTkaMissionQuestionPack/);
+  assert.match(source,/typeof data\?\.isCorrect!=="boolean"/);
+  assert.doesNotMatch(source,/correct_option|answerKey/);
+ }
+ assert.match(view,/active\.options\?\.length/);
+ assert.match(view,/onAnswer\(index\)/);
+});
