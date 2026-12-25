@@ -1,3 +1,10 @@
+## Batch aktif — variasi aktivitas Misi Pulau — 25 Desember 2026
+- Setelah setiap lima soal, Misi Pulau menjalankan aktivitas lokal: berburu tiga pecahan bintang, lintasan tiga gerbang berurutan, lalu berburu tiga permata terakhir. Portal akhir dan 20 soal tetap dipertahankan.
+- Objek aktivitas tampil di dunia 3D dan terdeteksi dari kedekatan pemain; tidak ada tombol/physics baru, Edge Function per interaksi, atau Realtime message tambahan.
+- Room mempertahankan progres lokal per pemain melalui sessionStorage. RPC checkpoint solo tetap memakai enam field lama; reload di tengah aktivitas dapat mengulang aktivitas yang belum tuntas, tanpa menghilangkan progres soal yang sudah tercatat.
+- Tidak ada migration/schema/RLS/Auth/dependency/poin baru. Detail: `docs/MISI_PULAU_ACTIVITY_VARIETY_2026-12-25.md`.
+- PR CI dan Main CI masih menunggu hasil. Belum merge/deploy. E2E browser dua akun/perangkat tetap pending.
+
 ## Batch optimasi Misi Pulau: kunci jawaban lokal — 25 Desember 2026
 - Misi Pulau sekarang mengambil paket soal pilihan ganda sekali saat run dimulai; respons mencakup indeks kunci dan pembahasan untuk tujuan latihan.
 - Jawaban solo dan room dinilai langsung di client; tidak ada Edge Function/query Supabase per jawaban. Jawaban salah menampilkan kunci dan pembahasan serta tetap dapat dicoba lagi.
