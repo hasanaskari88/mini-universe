@@ -1699,3 +1699,9 @@ Lounge browser memakai warna ceria, header identitas ringkas, dropdown Jelajahi 
 - Production READY: `dpl_6ZyajMjJKNuDDWkuLst5wsx5kX4m`, source commit di atas; alias utama aktif.
 - Code Archive #1355: artifact `17772330571`, 581,226 bytes, SHA-256 `27d77a1b9f691880d082208e30678578ac07e9dbb7e514aa73946dcdd62dce4a`.
 - Tidak ada perubahan Supabase/database/schema/RPC/Edge Function/dependency. Browser visual/WebGL, drag mouse/touch, save-reload, dan Lounge desktop/HP masih pending verifikasi nyata.
+
+
+## Integrasi bank soal TKA — validasi penerima snapshot — 25 Desember 2026
+- Penerima sinkronisasi memvalidasi versi kontrak 1, UUID paket/soal, metadata, tipe soal, sort order, duplikasi, batas 100 paket/5.000 soal/8 MiB sebelum memanggil RPC cache.
+- Respons error, JSON rusak, versi tak dikenal, atau payload invalid ditolak sebelum database; cache lama tidak disentuh.
+- Tes regresi `scripts/tka-question-snapshot.test.mjs` masuk ke `npm run test:games`; belum diklaim Production aktif atau E2E nyata.
