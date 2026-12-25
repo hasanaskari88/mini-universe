@@ -1,3 +1,26 @@
+## Koreksi berdasarkan pemeriksaan database TKA Production — 25 Desember 2026
+
+**Koreksi penting:** TKA tidak memiliki kolom/identitas khusus bernama kode peserta untuk login. Form login TKA memakai **Username / NISN + Password**. Karena itu, istilah “kode peserta TKA” pada catatan sebelumnya harus dibaca sebagai kekeliruan dan diganti dengan **username TKA**.
+
+### Snapshot database yang diperiksa
+- Project Supabase Production: `TKA` (ref `twjdguiihtettgfwpivg`), status aktif sehat.
+- `public.profiles`: 40 profil; 39 memiliki username; 31 role student dan 9 role admin; 1 profil tanpa username; 1 profil tanpa class_code; terdapat 3 nilai class_code berbeda.
+- Semua 40 profil Auth memiliki akun terkait; seluruhnya memakai identity provider `email`; 40 akun terkonfirmasi.
+- Dari 39 username, 38 hanya huruf dan 1 hanya angka. Panjang 4–9 karakter. Semua 39 cocok dengan pola login Grisan `[a-z0-9_]{3,20}`; tidak ada username berisi spasi atau `@`.
+- 1.094 exam_sessions memiliki user_id; terhubung ke 30 akun unik.
+- Kolom `profiles.plain_password` ada pada skema TKA dan 37 dari 40 profil memiliki nilai nonkosong. Pemeriksaan hanya menghitung keberadaan dan panjang (6–9 karakter); **nilai password tidak dibaca, disalin, atau ditampilkan**. Kolom plaintext ini merupakan risiko keamanan tersendiri dan bukan alasan untuk menduplikasi password ke Grisan.
+
+### Alur sinkronisasi roster yang benar
+1. Gunakan **username TKA** sebagai login identifier/kode akun Grisan, bukan membuat kode peserta baru.
+2. Ambil username, nama siswa, dan class_code dari sumber administrasi TKA. Untuk roster awal, ekspor/siapkan satu kali dan tempel ke bulk-create Grisan dalam format `username | nama`; kelas ditetapkan lewat pengelolaan kelas Grisan.
+3. Biarkan password Grisan dibuat terpisah dan acak. Jangan menyalin `plain_password` TKA atau memakai password yang sama.
+4. Satu profil TKA tanpa username perlu diselesaikan manual sebelum dibuatkan akun Grisan; jangan mengarang username.
+5. Role admin TKA tidak otomatis menjadi admin Grisan. Akun yang dibuat melalui bulk-create Grisan adalah role player; hak admin Grisan harus diberikan lewat alur admin terpisah yang terotorisasi.
+6. Ini masih dua login (bukan SSO). Yang dapat dipakai sama adalah username, bukan sesi/password.
+
+### Batas pemeriksaan
+Snapshot di atas adalah agregat database Production pada saat audit; tidak ada nama siswa, username individual, hash, atau nilai password yang ditampilkan. Tidak ada query tulis, perubahan database, Auth, RLS, migration, secrets, atau deployment. Username cocok secara sintaksis, tetapi belum membuktikan setiap pemilik akun TKA sudah dipetakan secara identik ke akun Grisan yang mungkin telah ada. Hindari auto-link berdasarkan nama saja.
+
 # Audit kredensial massal TKA ↔ Grisan
 
 Tanggal: 25 Desember 2026  
