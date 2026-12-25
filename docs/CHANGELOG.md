@@ -1,3 +1,10 @@
+## Batch pemulihan aktivitas solo Misi Pulau — 25 Desember 2026
+- Menyimpan snapshot kecil progres aktivitas (pecahan terkumpul, gerbang berurutan, tahap selesai) di `sessionStorage`, dengan kunci per akun dan `matchId`.
+- Saat halaman dimuat ulang, snapshot hanya dipulihkan jika versi, akun, run, waktu mulai, tahap, ID item, dan urutan progres lolos validasi. Snapshot tidak menggantikan checkpoint soal server.
+- Tetap memakai RPC checkpoint yang sudah ada dan enam field yang sama. Tidak ada Edge Function, query Supabase, Realtime, migration, schema, RLS, Auth, dependency, atau perubahan gameplay baru.
+- Snapshot hanya ditulis ketika pemain mengaktifkan item/gate, bukan setiap frame atau gerakan. Data sesi lama tidak dapat masuk ke perjalanan baru karena kunci menyertakan `matchId`.
+- Tes regresi baru mencakup pemulihan pickup sebagian, tahap selesai, progres gerbang, serta penolakan snapshot lintas-run dan data yang tidak valid. CI masih menunggu hasil; belum merge/deploy.
+
 ## Batch aktif — variasi aktivitas Misi Pulau — 25 Desember 2026
 - Setelah setiap lima soal, Misi Pulau menjalankan aktivitas lokal: berburu tiga pecahan bintang, lintasan tiga gerbang berurutan, lalu berburu tiga permata terakhir. Portal akhir dan 20 soal tetap dipertahankan.
 - Objek aktivitas tampil di dunia 3D dan terdeteksi dari kedekatan pemain; tidak ada tombol/physics baru, Edge Function per interaksi, atau Realtime message tambahan.

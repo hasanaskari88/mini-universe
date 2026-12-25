@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
-import {activateMissionQuestion,advanceMissionActivity,answerMissionQuestion,calculateMissionScore,createMissionRun,finishMissionRun,getActiveMissionActivity,getMissionCheckpointTrigger,getMissionWorldLayout} from "../lib/games/misi-pulau-free-roam.mjs";
+import {activateMissionQuestion,advanceMissionActivity,answerMissionQuestion,calculateMissionScore,createMissionActivitySnapshot,createMissionRun,finishMissionRun,getActiveMissionActivity,getMissionCheckpointTrigger,getMissionWorldLayout,restoreMissionActivitySnapshot} from "../lib/games/misi-pulau-free-roam.mjs";
 
 test("creates a deterministic expanded island and twenty math checkpoints",()=>{
  const a=createMissionRun("match-expanded","player-a",1700000000000),b=createMissionRun("match-expanded","player-b",1700000000000);
@@ -100,4 +100,68 @@ test("3D world, HUD, solo and room clients all use the same local activity flow"
  for(const source of [solo,room]){assert.match(source,/advanceMissionActivity\(current,itemId\)/);assert.match(source,/onActivityStep=\{onActivityStep\}/);}
  assert.match(solo,/const payload:Checkpoint=\{version:2,matchId:current\.matchId,position:current\.position,completedQuestionIds:current\.completedQuestionIds,wrongAnswers:current\.wrongAnswers,startedAt:current\.startedAt\}/);
  assert.doesNotMatch(solo,/completedActivityStages:current\.completedActivityStages/);
+});
+
+
+function completeQuestions(run,count,completeFinalActivity=true){
+ for(let index=0;index<count;index++){
+  const q=run.questions[index];run=answerMissionQuestion(activateMissionQuestion(run,q.id).run,q.answer).run;
+  const activity=getActiveMissionActivity(run);
+  if(activity&&(index<count-1||completeFinalActivity))for(const item of activity.items)run=advanceMissionActivity(run,item.id).run;
+ }
+ return run;
+}
+
+test("solo snapshot restores partial treasure pickups after a reload without a server write",()=>{
+ let run=completeQuestions(createMissionRun("solo-snapshot-treasure","player-a"),5,false);
+ const activity=getActiveMissionActivity(run);
+ const first=advanceMissionActivity(run,activity.items[0].id);assert.equal(first.ok,true);
+ const snapshot=createMissionActivitySnapshot(first.run);
+ const restoredBase=createMissionRun(run.matchId,run.playerId,run.startedAt);
+ restoredBase.completedQuestionIds=[...first.run.completedQuestionIds];
+ const restored=restoreMissionActivitySnapshot(restoredBase,snapshot);
+ assert.equal(getActiveMissionActivity(restored).progress,1);
+ assert.equal(restored.collectedActivityItems[0],activity.items[0].id);
+});
+
+test("solo snapshot preserves a completed activity and unlocks the next question after reload",()=>{
+ let run=completeQuestions(createMissionRun("solo-snapshot-complete","player-a"),5);
+ const snapshot=createMissionActivitySnapshot(run);
+ const restoredBase=createMissionRun(run.matchId,run.playerId,run.startedAt);
+ restoredBase.completedQuestionIds=[...run.completedQuestionIds];
+ const restored=restoreMissionActivitySnapshot(restoredBase,snapshot);
+ assert.equal(getActiveMissionActivity(restored),null);
+ assert.deepEqual(restored.completedActivityStages,[0]);
+ assert.equal(activateMissionQuestion(restored,restored.questions[5].id).ok,true);
+});
+
+test("solo snapshot restores sequential gate progress and later treasure progress",()=>{
+ let run=completeQuestions(createMissionRun("solo-snapshot-gates","player-a"),10,false);
+ const gate=getActiveMissionActivity(run);
+ const first=advanceMissionActivity(run,gate.items[0].id);
+ const snapshot=createMissionActivitySnapshot(first.run);
+ const restoredBase=createMissionRun(run.matchId,run.playerId,run.startedAt);
+ restoredBase.completedQuestionIds=[...run.completedQuestionIds];
+ restoredBase.completedActivityStages=[0];
+ const restored=restoreMissionActivitySnapshot(restoredBase,snapshot);
+ assert.equal(getActiveMissionActivity(restored).progress,1);
+ assert.equal(advanceMissionActivity(restored,gate.items[1].id).ok,true);
+});
+
+test("solo activity snapshots reject another run, duplicate items, impossible stages and invalid gate order",()=>{
+ const run=completeQuestions(createMissionRun("solo-snapshot-guards","player-a"),5);
+ const snapshot=createMissionActivitySnapshot(run);
+ assert.equal(restoreMissionActivitySnapshot(run,{...snapshot,matchId:"another-run"}),run);
+ assert.equal(restoreMissionActivitySnapshot(run,{...snapshot,collectedActivityItems:["activity-0-item-0","activity-0-item-0"]}),run);
+ assert.equal(restoreMissionActivitySnapshot(run,{...snapshot,completedActivityStages:[1]}),run);
+ assert.equal(restoreMissionActivitySnapshot(run,{...snapshot,activityGateProgress:1}),run);
+});
+
+test("solo client persists activity-only snapshots in sessionStorage, separate from Supabase checkpoint RPC",async()=>{
+ const source=await readFile(new URL("../app/games/misi-pulau/solo-client.tsx",import.meta.url),"utf8");
+ assert.match(source,/sessionStorage\.getItem\(activitySnapshotKey\.current\)/);
+ assert.match(source,/sessionStorage\.setItem\(activitySnapshotKey\.current/);
+ assert.match(source,/restoreMissionActivitySnapshot\(current,JSON\.parse\(raw\)\)/);
+ assert.match(source,/createMissionActivitySnapshot\(result\.run\)/);
+ assert.match(source,/save_misi_pulau_checkpoint/);
 });
