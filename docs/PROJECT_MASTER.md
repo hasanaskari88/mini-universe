@@ -1,9 +1,10 @@
-## Integrasi TKA Production — validasi database — 25 Desember 2026
-- Project Supabase TKA Production teridentifikasi: `TKA`, ref `twjdguiihtettgfwpivg`, ACTIVE_HEALTHY; project test `tka-platform-test` terpisah.
-- Migration `20261225043318_grisan_question_sync_api` berhasil diterapkan di Production setelah skema diverifikasi.
-- RPC read-only menghasilkan snapshot versi 1 berisi 46 paket dan 1.783 soal; semua soal memiliki field kunci privat. ACL: anon/authenticated ditolak, service_role diizinkan.
-- Tidak ada data CBT yang diubah. API HTTP belum live/teruji karena project Vercel TKA belum ditemukan pada koneksi Vercel; token server belum disetel.
-- OIDC belum dikonfigurasi; tombol SSO tetap tersembunyi. Rincian dan gerbang berikutnya: `docs/TKA_PRODUCTION_SYNC_VALIDATION_2026-12-25.md`.
+## Integrasi TKA Production — database dan API hosting — 25 Desember 2026
+- Project Supabase TKA Production `TKA` (`twjdguiihtettgfwpivg`) ACTIVE_HEALTHY; project test terpisah `tka-platform-test` (`wpwlnfnpxybspkobconj`).
+- Migration `20261225043318_grisan_question_sync_api` berhasil; RPC read-only memvalidasi 46 paket/1.783 soal, seluruh kunci privat tersedia; ACL hanya memberi EXECUTE ke service_role.
+- TKA PR #20 merged (`10c069c7e437795be1d2c4e49d3dc6f32e7566d2`); 26 contract assertions, TypeScript, ESLint integrasi, dan source archive CI lulus.
+- TKA Vercel Production READY: `dpl_ASstzdGwQZ5cvRdJ2kLqDqowwBR3`, alias `https://grisan.vercel.app`; API route tercantum pada build output.
+- Arsip TKA artifact `17828751580`, SHA-256 `ec18aec5ac0fd67b84d0efe54f8be781a4d7075261a2e440f5d7ac3851adb395`.
+- HTTP auth/sync E2E belum diuji karena token belum dikonfigurasi dan HTTP endpoint tidak dapat dijangkau dari runtime pemeriksaan. Grisan Edge Function secrets belum dapat diubah melalui konektor Supabase yang tersedia. OIDC belum dikonfigurasi; tombol SSO tetap tersembunyi. Rincian: `docs/TKA_PRODUCTION_SYNC_VALIDATION_2026-12-25.md`.
 
 Rancangan SSO terperinci TKA ↔ Grisan ditambahkan: `docs/PARTNER_LOGIN_SSO_ARCHITECTURE_2026-12-25.md`. Targetnya OIDC Authorization Code + PKCE; password tidak dibagikan, Grisan memetakan identitas melalui (issuer, subject), dan login lokal tetap menjadi fallback sampai uji migrasi lulus. Ini dokumen rancangan saja, belum ada perubahan runtime atau autentikasi.
 
