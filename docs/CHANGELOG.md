@@ -1,3 +1,9 @@
+## Audit kesiapan SSO TKA ↔ Grisan — 25 Desember 2026
+- Audit ulang kedua repo memastikan TKA consent UI dan Grisan login/callback/provisioning code tersedia, tetapi TKA OAuth Server dan OAuth client Grisan belum aktif/terdaftar menurut catatan TKA.
+- Pemeriksaan metadata environment Vercel Production tanpa dekripsi secret: hanya URL Supabase dan publishable key terlihat; NEXT_PUBLIC_TKA_SSO_ENABLED belum ada.
+- Status Custom OIDC Provider Grisan, asymmetric signing key, discovery/JWKS, dan OAuth E2E belum dapat diverifikasi. Tidak ada perubahan runtime/config/secrets/DB atau Production deploy.
+- Rincian urutan aktivasi dan daftar uji: docs/TKA_SSO_READINESS_AUDIT_2026-12-25.md. Flag tetap dimatikan sampai seluruh E2E dua akun/perangkat dan fallback lulus.
+
 ## Batch #44 — ketahanan penyimpanan hasil per petualangan Misi Pulau — 25 Desember 2026
 - Menutup race ketika run A masih menunggu RPC dan run B sudah selesai: setelah A selesai, run B yang menang dan belum tersimpan otomatis diproses. Error dari run lama tidak ditampilkan pada UI run baru.
 - Helper `shouldQueueMissionResultSave` dan regresi untuk latest pending run, same run, already-saved run, playing run, dan null.
