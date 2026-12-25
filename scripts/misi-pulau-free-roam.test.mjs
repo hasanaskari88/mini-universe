@@ -99,6 +99,7 @@ test("3D world, HUD, solo and room clients all use the same local activity flow"
  assert.match(view,/activity\.title/);assert.match(view,/onActivityStep=\{onActivityStep\}/);
  for(const source of [solo,room]){assert.match(source,/advanceMissionActivity\(current,itemId\)/);assert.match(source,/onActivityStep=\{onActivityStep\}/);}
  assert.match(solo,/const payload:Checkpoint=\{version:2,matchId:current\.matchId,position:current\.position,completedQuestionIds:current\.completedQuestionIds,wrongAnswers:current\.wrongAnswers,startedAt:current\.startedAt\}/);
+ assert.match(room,/restoreMissionActivitySnapshot\(run,\{version:1,matchId,playerId,startedAt:saved\.startedAt!/);assert.match(room,/new Set\(saved\.completedQuestionIds\)/);assert.match(room,/saved\.elapsedMs!<=7200000/);
  assert.doesNotMatch(solo,/completedActivityStages:current\.completedActivityStages/);
 });
 
@@ -164,4 +165,19 @@ test("solo client persists activity-only snapshots in sessionStorage, separate f
  assert.match(source,/restoreMissionActivitySnapshot\(current,JSON\.parse\(raw\)\)/);
  assert.match(source,/createMissionActivitySnapshot\(result\.run\)/);
  assert.match(source,/save_misi_pulau_checkpoint/);
+});
+
+test("room activity restoration uses the same validated stage and pickup rules as solo",()=>{
+ let run=completeQuestions(createMissionRun("room-snapshot-restore","player-a"),10,false);
+ const gate=getActiveMissionActivity(run);
+ run=advanceMissionActivity(run,gate.items[0].id).run;
+ const snapshot=createMissionActivitySnapshot(run);
+ const restoredBase=createMissionRun(run.matchId,run.playerId,run.startedAt);
+ restoredBase.completedQuestionIds=[...run.completedQuestionIds];
+ restoredBase.completedActivityStages=[0];
+ const restored=restoreMissionActivitySnapshot(restoredBase,snapshot);
+ assert.equal(getActiveMissionActivity(restored).progress,1);
+ const invalid=restoreMissionActivitySnapshot(restoredBase,{...snapshot,completedActivityStages:[2]});
+ assert.deepEqual(invalid.completedActivityStages,[0]);
+ assert.equal(invalid.activityGateProgress,0);
 });
