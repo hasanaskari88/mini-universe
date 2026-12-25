@@ -29,4 +29,12 @@ Menyamakan keputusan identitas TKA antara callback website Grisan dan provisioni
 - SSO Production/E2E tidak diklaim aktif atau lulus.
 
 ## Hasil batch
-Menunggu PR CI. Setelah merge, tunggu Main CI dan Code Archive; Production deploy hanya jika gerbang rilis lulus.
+- PR #43 merged ke `main` pada commit `c5be3705fa118ab25c7fc6194abcddfcdd027212`.
+- PR Mini Universe CI #966 SUCCESS: 174/174 game/regression tests, Content Pack tests, Content Pack validation, TypeScript, dan Production build lulus.
+- PR Supabase Functions CI #158 SUCCESS: seluruh test provisioning/adapter dan Deno type checks lulus.
+- Main Mini Universe CI #967 dan Supabase Functions CI #159 SUCCESS.
+- Vercel Production READY: deployment `dpl_6m92MDHRXi4XTYpuBc2T6VffZGFU`, source SHA cocok, alias `https://mini-universe.vercel.app` aktif, `aliasError=null`.
+- Smoke check homepage, login, dan callback tanpa authorization code merespons HTTP 200; callback tanpa code diarahkan ke fallback login. Ini bukan E2E OAuth.
+- Runtime error scan 1 jam setelah deploy: tidak ada runtime errors.
+- Code Archive run #51757593115 SUCCESS: artifact `17837516628`, 656.477 byte, SHA-256 `51ac46fd1caa833fc410efac6a077697d245aaeedcdc63adaccbe7b0d102a3d8`, retensi sampai 25 Maret 2027.
+- SSO tetap belum aktif di Production; flag belum tersedia dan provider OIDC TKA/Grisan belum dapat diverifikasi/diaktifkan melalui konektor yang tersedia. E2E dua akun/perangkat, consent allow/deny, dan linking akun lama tetap pending.
