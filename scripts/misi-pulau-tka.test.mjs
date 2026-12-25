@@ -1,11 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
-import {normalizeTkaMissionQuestion,selectTkaMissionQuestionPack,toPublicTkaMissionQuestion,checkTkaMissionAnswer} from "../supabase/functions/universe-games/misi-pulau-tka.mjs";
+import {normalizeTkaMissionQuestion,selectTkaMissionQuestionPack,toPublicTkaMissionQuestion} from "../supabase/functions/universe-games/misi-pulau-tka.mjs";
 import {applyTkaMissionQuestionPack,answerMissionQuestion,createMissionRun,finishMissionRun} from "../lib/games/misi-pulau-free-roam.mjs";
 
 const uuid=(n)=>"00000000-0000-4000-8000-"+String(n).padStart(12,"0");
-const question=(n,extra={})=>({id:uuid(n),question_type:"multiple_choice",question_text:"Pertanyaan "+n,options:[{key:"A",text:"Pilihan A"},{key:"B",text:"Pilihan B"},{key:"C",text:"Pilihan C"},{key:"D",text:"Pilihan D"}],correct_option:"B",explanation:"Pembahasan",...extra});
+const question=(n,extra={})=>({id:uuid(n),question_type:"multiple_choice",question_text:"Pertanyaan "+n,options:[{key:"A",text:"Pilihan A"},{key:"B",text:"Pilihan B"},{key:"C",text:"Pilihan C"},{key:"D",text:"Pilihan D"}],correct_option:"B",explanation:"Pembahasan "+n,...extra});
 
 test("normalizer accepts only bounded multiple-choice questions with a matching private key",()=>{
  const valid=normalizeTkaMissionQuestion(question(1));assert.equal(valid.id,uuid(1));assert.equal(valid.options.length,4);assert.equal(valid.answerKey,"B");
@@ -23,42 +23,45 @@ test("pack order is deterministic, capped at twenty, and invalid rows are skippe
  assert.notDeepEqual(selectTkaMissionQuestionPack(rows,uuid(100)).map(x=>x.id),a.map(x=>x.id));
 });
 
-test("client payload never contains the answer key or explanation",()=>{
+test("learning payload includes only the needed public question, key index, and explanation",()=>{
  const normalized=normalizeTkaMissionQuestion(question(1));const visible=toPublicTkaMissionQuestion(normalized);
- assert.deepEqual(visible,{sourceQuestionId:uuid(1),question:"Pertanyaan 1",options:["Pilihan A","Pilihan B","Pilihan C","Pilihan D"]});
- assert.equal("answerKey" in visible,false);assert.equal("explanation" in visible,false);
+ assert.deepEqual(visible,{sourceQuestionId:uuid(1),question:"Pertanyaan 1",options:["Pilihan A","Pilihan B","Pilihan C","Pilihan D"],answerIndex:1,explanation:"Pembahasan 1"});
+ assert.equal("answerKey" in visible,false);assert.equal("correct_option" in visible,false);
 });
 
-test("server answer check validates index and compares private option key",()=>{
- const normalized=normalizeTkaMissionQuestion(question(1));
- assert.deepEqual(checkTkaMissionAnswer(normalized,1),{ok:true,isCorrect:true,explanation:"Pembahasan"});
- assert.equal(checkTkaMissionAnswer(normalized,0).isCorrect,false);
- assert.equal(checkTkaMissionAnswer(normalized,-1).ok,false);
- assert.equal(checkTkaMissionAnswer(normalized,4).ok,false);
-});
-
-test("TKA questions preserve the twenty checkpoint map and cannot be answered client-side",()=>{
+test("TKA pack validates key index and explanation before attaching",()=>{
  const base=createMissionRun(uuid(70),"player-a",1700000000000);
  const pack=[question(1),question(2)].map(q=>toPublicTkaMissionQuestion(normalizeTkaMissionQuestion(q)));
  const run=applyTkaMissionQuestionPack(base,uuid(90),pack);
  assert.equal(run.questions.length,20);assert.equal(run.questions[0].source,"tka");assert.equal(run.questions[0].sourceQuestionId,uuid(1));
  assert.deepEqual(run.questions[0].options,["Pilihan A","Pilihan B","Pilihan C","Pilihan D"]);
- assert.equal("answer" in run.questions[0],false);assert.equal(run.questions[2].source,undefined);assert.equal(run.questionPackageId,uuid(90));
+ assert.equal(run.questions[0].answerIndex,1);assert.equal(run.questions[0].explanation,"Pembahasan 1");
+ assert.equal(run.questions[2].source,undefined);assert.equal(run.questionPackageId,uuid(90));
+ assert.equal(applyTkaMissionQuestionPack(base,uuid(90),[{...pack[0],answerIndex:9}]),base);
+ assert.equal(applyTkaMissionQuestionPack(base,uuid(90),[{...pack[0],explanation:undefined}]),base);
+});
+
+test("TKA answers are checked locally, wrong attempts remain retryable, and explanations are returned",()=>{
+ const base=createMissionRun(uuid(71),"player-a",1700000000000);
+ const pack=[toPublicTkaMissionQuestion(normalizeTkaMissionQuestion(question(1)))];
+ const run=applyTkaMissionQuestionPack(base,uuid(91),pack);
  const opened={...run,activeQuestionId:run.questions[0].id};
- assert.equal(answerMissionQuestion(opened,1).reason,"server_validation_required");
- const wrong=answerMissionQuestion(opened,0,false);assert.equal(wrong.correct,false);assert.equal(wrong.run.wrongAnswers,1);
- const right=answerMissionQuestion(opened,1,true);assert.equal(right.correct,true);assert.deepEqual(right.run.completedQuestionIds,[run.questions[0].id]);
+ const wrong=answerMissionQuestion(opened,0);assert.equal(wrong.correct,false);assert.equal(wrong.run.wrongAnswers,1);
+ assert.equal(wrong.explanation,"Pembahasan 1");assert.equal(wrong.correctOptionIndex,1);
+ const right=answerMissionQuestion(wrong.run,1);assert.equal(right.correct,true);assert.equal(right.explanation,"Pembahasan 1");
+ assert.deepEqual(right.run.completedQuestionIds,[run.questions[0].id]);
  assert.equal(finishMissionRun(right.run,1000).reason,"questions_incomplete");
 });
 
-test("server function binds answer checks to the admin-selected Misi Pulau package and never returns keys",async()=>{
+test("question-pack endpoint includes learning keys and has no per-answer Edge Function action",async()=>{
  const source=await readFile(new URL("../supabase/functions/universe-games/index.ts",import.meta.url),"utf8");
+ const adapter=await readFile(new URL("../supabase/functions/universe-games/misi-pulau-tka.mjs",import.meta.url),"utf8");
  assert.match(source,/action === "misi-pulau-question-pack"/);
  assert.match(source,/\.eq\("game_id", "misi-pulau"\)/);
- assert.match(source,/action === "misi-pulau-answer"/);
- assert.match(source,/\.eq\("source_question_id", questionId\)/);
- assert.match(source,/return reply\(\{ isCorrect: result\.isCorrect \}\)/);
- assert.doesNotMatch(source,/return reply\(\{[^}]*answerKey/);
+ assert.doesNotMatch(source,/misi-pulau-answer/);
+ assert.match(adapter,/answerIndex:question\.options\.findIndex/);
+ assert.match(adapter,/explanation:question\.explanation/);
+ assert.doesNotMatch(source,/checkTkaMissionAnswer/);
 });
 
 test("admin can assign a TKA package specifically to Misi Pulau",async()=>{
@@ -67,7 +70,7 @@ test("admin can assign a TKA package specifically to Misi Pulau",async()=>{
  assert.match(ui,/Didukung saat ini: pilihan ganda/);
 });
 
-test("solo and room clients both fetch the same server pack and submit TKA choices for validation",async()=>{
+test("solo and room clients load a pack once and never invoke Edge Function per answer",async()=>{
  const [solo,room,view]=await Promise.all([
   readFile(new URL("../app/games/misi-pulau/solo-client.tsx",import.meta.url),"utf8"),
   readFile(new URL("../app/games/misi-pulau/client.tsx",import.meta.url),"utf8"),
@@ -75,10 +78,10 @@ test("solo and room clients both fetch the same server pack and submit TKA choic
  ]);
  for(const source of [solo,room]){
   assert.match(source,/misi-pulau-question-pack/);
-  assert.match(source,/misi-pulau-answer/);
+  assert.doesNotMatch(source,/misi-pulau-answer/);
   assert.match(source,/applyTkaMissionQuestionPack/);
-  assert.match(source,/typeof data\?\.isCorrect!=="boolean"/);
-  assert.doesNotMatch(source,/correct_option|answerKey/);
+  assert.match(source,/answerMissionQuestion\(current,value\)/);
+  assert.match(source,/Kunci:/);
  }
  assert.match(view,/active\.options\?\.length/);
  assert.match(view,/onAnswer\(index\)/);

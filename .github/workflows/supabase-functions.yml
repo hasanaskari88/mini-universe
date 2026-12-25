@@ -32,7 +32,7 @@ jobs:
         run: node --test scripts/message-validation.test.mjs
       - name: Test TKA profile provisioning safeguards
         run: node --test scripts/tka-player-provision.test.mjs
-      - name: Test Misi Pulau TKA question adapter and key isolation
+      - name: Test Misi Pulau TKA client-side answer pack
         run: node --test scripts/misi-pulau-tka.test.mjs
       - name: Set up Deno
         uses: denoland/setup-deno@v2

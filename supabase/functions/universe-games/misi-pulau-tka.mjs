@@ -22,9 +22,5 @@ export function selectTkaMissionQuestionPack(rows,runId,limit=20){
   .slice(0,limit);
 }
 export function toPublicTkaMissionQuestion(question){
- return {sourceQuestionId:question.id,question:question.question,options:question.options.map(option=>option.text)};
-}
-export function checkTkaMissionAnswer(question,selectedIndex){
- if(!question||!Array.isArray(question.options)||!Number.isInteger(selectedIndex)||selectedIndex<0||selectedIndex>=question.options.length)return {ok:false,reason:"invalid-answer"};
- return {ok:true,isCorrect:question.options[selectedIndex].key===question.answerKey,explanation:question.explanation};
+ return {sourceQuestionId:question.id,question:question.question,options:question.options.map(option=>option.text),answerIndex:question.options.findIndex(option=>option.key===question.answerKey),explanation:question.explanation};
 }

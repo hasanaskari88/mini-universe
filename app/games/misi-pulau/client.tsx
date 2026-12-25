@@ -13,14 +13,14 @@ type Remote={playerId:string;displayName:string;x:number;z:number;rotation:numbe
 function restoreRun(value:unknown,matchId:string,playerId:string):MissionRun|null{if(!value||typeof value!=="object")return null;const saved=value as Partial<MissionRun>;if(saved.version!==2||saved.matchId!==matchId||saved.playerId!==playerId||!Number.isFinite(saved.startedAt)||!Array.isArray(saved.completedQuestionIds)||saved.completedQuestionIds.length>20||saved.completedQuestionIds.some(x=>typeof x!=="string"||!/^soal-(0[1-9]|1[0-9]|20)$/.test(x))||!saved.position||![saved.position.x,saved.position.z,saved.position.rotation].every(Number.isFinite)||Math.hypot(saved.position.x!,saved.position.z!)>30||Math.abs(saved.position.rotation!)>7||!Number.isInteger(saved.wrongAnswers)||saved.wrongAnswers!<0||!["playing","won"].includes(saved.status??""))return null;const run=createMissionRun(matchId,playerId,saved.startedAt!);run.completedQuestionIds=[...saved.completedQuestionIds];run.wrongAnswers=saved.wrongAnswers!;run.position={...saved.position};if(saved.status==="won"&&Number.isSafeInteger(saved.elapsedMs)&&Number.isSafeInteger(saved.points)){run.status="won";run.elapsedMs=saved.elapsedMs!;run.points=saved.points!;}return run;}
 export default function MisiPulauPage(){
  const search=useSearchParams();const roomId=search.get("roomId")??"";const matchId=search.get("matchId")??"";const supabase=useMemo(()=>createClient(),[]);
- const [playerId,setPlayerId]=useState("");const [room,setRoom]=useState<Room|null>(null);const [run,setRun]=useState<MissionRun|null>(null);const [remotePlayers,setRemotePlayers]=useState<Remote[]>([]);const [onlineIds,setOnlineIds]=useState<string[]>([]);const [finishedIds,setFinishedIds]=useState<string[]>([]);const [loading,setLoading]=useState(true);const [error,setError]=useState("");const [answerFeedback,setAnswerFeedback]=useState("");const [resultSaved,setResultSaved]=useState(false);const [resultPoints,setResultPoints]=useState(0);const [resultError,setResultError]=useState("");const [saving,setSaving]=useState(false);const [answerPending,setAnswerPending]=useState(false);const [questionNotice,setQuestionNotice]=useState("");
+ const [playerId,setPlayerId]=useState("");const [room,setRoom]=useState<Room|null>(null);const [run,setRun]=useState<MissionRun|null>(null);const [remotePlayers,setRemotePlayers]=useState<Remote[]>([]);const [onlineIds,setOnlineIds]=useState<string[]>([]);const [finishedIds,setFinishedIds]=useState<string[]>([]);const [loading,setLoading]=useState(true);const [error,setError]=useState("");const [answerFeedback,setAnswerFeedback]=useState("");const [resultSaved,setResultSaved]=useState(false);const [resultPoints,setResultPoints]=useState(0);const [resultError,setResultError]=useState("");const [saving,setSaving]=useState(false);const [questionNotice,setQuestionNotice]=useState("");
  const runRef=useRef<MissionRun|null>(null);const channelRef=useRef<any>(null);const alive=useRef(true);const savedRef=useRef("");const savingRef=useRef(false);const finishRoomStarted=useRef(false);const finishSent=useRef(false);
  const isHost=Boolean(playerId&&room?.hostPlayerId===playerId);const myProfile=room?.players.find(p=>p.playerId===playerId);const rpc=(supabase as unknown as {rpc:(name:string,args?:Record<string,unknown>)=>PromiseLike<{data:unknown;error:{message:string}|null}>}).rpc.bind(supabase);
  const commit=useCallback((next:MissionRun)=>{runRef.current=next;setRun(next);},[]);
  const attachQuestionPack=useCallback(async(current:MissionRun)=>{
   const {data,error}=await supabase.functions.invoke("universe-games",{body:{action:"misi-pulau-question-pack",runId:current.matchId}});
   if(error||data?.error)return {run:current,notice:"Paket soal TKA belum dapat dimuat. Misi tetap memakai soal bawaan."};
-  const response=data as {mode?:string;packageId?:string;packageTitle?:string;questions?:{sourceQuestionId:string;question:string;options:string[]}[];notice?:string};
+  const response=data as {mode?:string;packageId?:string;packageTitle?:string;questions?:{sourceQuestionId:string;question:string;options:string[];answerIndex:number;explanation:string}[];notice?:string};
   if(response.mode==="tka"&&response.packageId&&Array.isArray(response.questions)&&response.questions.length){
    return {run:applyTkaMissionQuestionPack(current,response.packageId,response.questions),notice:"Paket TKA aktif: "+(response.packageTitle??"Paket pilihan admin")+" · "+response.questions.length+" soal pilihan ganda; sisanya memakai soal bawaan."};
   }
@@ -42,26 +42,19 @@ export default function MisiPulauPage(){
  useEffect(()=>{if(!run||!playerId||run.status==="won")return;try{sessionStorage.setItem("misi-pulau-room:"+roomId+":"+matchId+":"+playerId,JSON.stringify(run));}catch{}},[run,playerId,roomId,matchId]);
  const onPosition=(position:{x:number;z:number;rotation:number})=>{const current=runRef.current;if(!current||current.status!=="playing")return;commit({...current,position});};
  const onCheckpoint=(questionId:string)=>{const current=runRef.current;if(!current||current.status!=="playing")return;const result=activateMissionQuestion(current,questionId);if(result.ok){setAnswerFeedback("");commit(result.run);}};
- const onAnswer=async(value:number)=>{
-  const current=runRef.current;if(!current||answerPending)return;
+ const onAnswer=(value:number)=>{
+  const current=runRef.current;if(!current)return;
   const question=current.questions.find(item=>item.id===current.activeQuestionId);if(!question)return;
+  const result=answerMissionQuestion(current,value);if(!result.ok)return;
+  commit(result.run);
   if(question.source==="tka"){
-   if(!current.questionPackageId||!question.sourceQuestionId)return;
-   setAnswerPending(true);
-   try{
-    const {data,error}=await supabase.functions.invoke("universe-games",{body:{action:"misi-pulau-answer",packageId:current.questionPackageId,questionId:question.sourceQuestionId,selectedIndex:value}});
-    if(error||data?.error||typeof data?.isCorrect!=="boolean"){setAnswerFeedback(data?.error??"Jawaban belum dapat diperiksa. Coba lagi.");return;}
-    if(runRef.current?.activeQuestionId!==question.id)return;
-    const result=answerMissionQuestion(current,value,data?.isCorrect===true);if(!result.ok)return;
-    commit(result.run);setAnswerFeedback(result.correct?"Benar! Kristal berhasil dikumpulkan.":"Belum tepat. Coba lagi.");
-   }catch{setAnswerFeedback("Koneksi pemeriksaan jawaban terputus. Coba lagi.");}
-   finally{setAnswerPending(false);}
-   return;
-  }
-  const result=answerMissionQuestion(current,value);if(!result.ok)return;commit(result.run);setAnswerFeedback(result.correct?"Benar! Kristal berhasil dikumpulkan.":"Belum tepat. Coba hitung lagi.");
+   const key=String.fromCharCode(65+(question.answerIndex??0));
+   const explanation=question.explanation? " "+question.explanation:"";
+   setAnswerFeedback(result.correct?"Benar! Kunci: "+key+"."+explanation:"Belum tepat. Kunci: "+key+"."+explanation);
+  }else setAnswerFeedback(result.correct?"Benar! Kristal berhasil dikumpulkan.":"Belum tepat. Coba hitung lagi.");
  };
  const onFinish=()=>{const current=runRef.current;if(!current||current.status!=="playing")return;const result=finishMissionRun(current,Math.max(1000,Date.now()-current.startedAt));if(!result.ok)return;commit(result.run);if(!finishSent.current){finishSent.current=true;setFinishedIds(prev=>prev.includes(playerId)?prev:[...prev,playerId]);void channelRef.current?.send({type:"broadcast",event:"player_finished",payload:{type:"player_finished",roomId,playerId}});}};
  const onPauseSave=(elapsedMs:number)=>{const current=runRef.current;if(!current||current.status!=="playing")return;const pausedRun={...current,startedAt:Date.now()-Math.max(0,elapsedMs)};commit(pausedRun);try{sessionStorage.setItem("misi-pulau-room:"+roomId+":"+matchId+":"+playerId,JSON.stringify(pausedRun));}catch{}};
  const retrySave=()=>{savedRef.current="";void saveResult();};const current=run;const onlineCount=onlineIds.length;const currentProfile=myProfile;
- return <>{loading?<div className="misi-pulau-loading">Menyiapkan dunia pulau…</div>:error?<main className="misi-pulau-page"><div className="misi-pulau-error">{error}<Link href="/lounge">Kembali ke Lounge</Link></div></main>:!current||!room?null:<><MisiPulauGameView run={current} playerId={playerId} playerName={currentProfile?.displayName??"Penjelajah"} avatarKey={currentProfile?.avatarKey} avatarConfig={currentProfile?.avatarConfig} remotePlayers={remotePlayers} multiplayer playerCount={room.players.length} onlineCount={onlineCount} disabled={current.status!=="playing"||Boolean(current.activeQuestionId)} saving={saving} resultSaved={resultSaved} resultPoints={resultPoints} resultError={resultError} answerFeedback={answerFeedback} answerPending={answerPending} questionNotice={questionNotice} backHref="/lounge" onPosition={onPosition} onCheckpoint={onCheckpoint} onAnswer={onAnswer} onFinish={onFinish} onRetrySave={retrySave} onPauseSave={onPauseSave}/>{current.status==="won"&&isHost&&finishedIds.length<room.players.length?<div className="misi-pulau-waiting-friends">Menunggu {room.players.length-finishedIds.length} teman menyelesaikan petualangan…</div>:null}</>}</>;
+ return <>{loading?<div className="misi-pulau-loading">Menyiapkan dunia pulau…</div>:error?<main className="misi-pulau-page"><div className="misi-pulau-error">{error}<Link href="/lounge">Kembali ke Lounge</Link></div></main>:!current||!room?null:<><MisiPulauGameView run={current} playerId={playerId} playerName={currentProfile?.displayName??"Penjelajah"} avatarKey={currentProfile?.avatarKey} avatarConfig={currentProfile?.avatarConfig} remotePlayers={remotePlayers} multiplayer playerCount={room.players.length} onlineCount={onlineCount} disabled={current.status!=="playing"||Boolean(current.activeQuestionId)} saving={saving} resultSaved={resultSaved} resultPoints={resultPoints} resultError={resultError} answerFeedback={answerFeedback} answerPending={false} questionNotice={questionNotice} backHref="/lounge" onPosition={onPosition} onCheckpoint={onCheckpoint} onAnswer={onAnswer} onFinish={onFinish} onRetrySave={retrySave} onPauseSave={onPauseSave}/>{current.status==="won"&&isHost&&finishedIds.length<room.players.length?<div className="misi-pulau-waiting-friends">Menunggu {room.players.length-finishedIds.length} teman menyelesaikan petualangan…</div>:null}</>}</>;
 }

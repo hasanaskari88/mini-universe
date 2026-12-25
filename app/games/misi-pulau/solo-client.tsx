@@ -13,14 +13,14 @@ function restore(saved:unknown,playerId:string):MissionRun|null{
 }
 export default function MisiPulauSoloClient(){
  const supabase=useMemo(()=>createClient(),[]);const [playerId,setPlayerId]=useState("");const [playerName,setPlayerName]=useState("Penjelajah");const [avatarKey,setAvatarKey]=useState("explorer-01");const [avatarConfig,setAvatarConfig]=useState<AvatarConfig|undefined>();
- const [run,setRun]=useState<MissionRun|null>(null);const [loading,setLoading]=useState(true);const [saving,setSaving]=useState(false);const [resultSaved,setResultSaved]=useState(false);const [resultPoints,setResultPoints]=useState(0);const [resultError,setResultError]=useState("");const [answerFeedback,setAnswerFeedback]=useState("");const [checkpointError,setCheckpointError]=useState("");const [answerPending,setAnswerPending]=useState(false);const [questionNotice,setQuestionNotice]=useState("");
+ const [run,setRun]=useState<MissionRun|null>(null);const [loading,setLoading]=useState(true);const [saving,setSaving]=useState(false);const [resultSaved,setResultSaved]=useState(false);const [resultPoints,setResultPoints]=useState(0);const [resultError,setResultError]=useState("");const [answerFeedback,setAnswerFeedback]=useState("");const [checkpointError,setCheckpointError]=useState("");const [questionNotice,setQuestionNotice]=useState("");
  const runRef=useRef<MissionRun|null>(null);const alive=useRef(true);const resultBusy=useRef(false);const savedRun=useRef("");const saveBusy=useRef(false);
  const rpc=(supabase as unknown as {rpc:(name:string,args?:Record<string,unknown>)=>PromiseLike<{data:unknown;error:{message:string}|null}>}).rpc.bind(supabase);
  const commit=useCallback((next:MissionRun)=>{runRef.current=next;setRun(next);},[]);
  const attachQuestionPack=useCallback(async(current:MissionRun)=>{
   const {data,error}=await supabase.functions.invoke("universe-games",{body:{action:"misi-pulau-question-pack",runId:current.matchId}});
   if(error||data?.error)return {run:current,notice:"Paket soal TKA belum dapat dimuat. Misi tetap memakai soal bawaan."};
-  const response=data as {mode?:string;packageId?:string;packageTitle?:string;questions?:{sourceQuestionId:string;question:string;options:string[]}[];notice?:string};
+  const response=data as {mode?:string;packageId?:string;packageTitle?:string;questions?:{sourceQuestionId:string;question:string;options:string[];answerIndex:number;explanation:string}[];notice?:string};
   if(response.mode==="tka"&&response.packageId&&Array.isArray(response.questions)&&response.questions.length){
    return {run:applyTkaMissionQuestionPack(current,response.packageId,response.questions),notice:"Paket TKA aktif: "+(response.packageTitle??"Paket pilihan admin")+" · "+response.questions.length+" soal pilihan ganda; sisanya memakai soal bawaan."};
   }
@@ -33,28 +33,21 @@ export default function MisiPulauSoloClient(){
  useEffect(()=>{if(run?.status==="won")void saveResult();},[run?.status,saveResult]);
  const onPosition=(position:{x:number;z:number;rotation:number})=>{const current=runRef.current;if(current&&current.status==="playing")commit({...current,position});};
  const onCheckpoint=(questionId:string)=>{const current=runRef.current;if(!current||current.status!=="playing")return;const result=activateMissionQuestion(current,questionId);if(result.ok){setAnswerFeedback("");commit(result.run);}};
- const onAnswer=async(value:number)=>{
-  const current=runRef.current;if(!current||answerPending)return;
+ const onAnswer=(value:number)=>{
+  const current=runRef.current;if(!current)return;
   const question=current.questions.find(item=>item.id===current.activeQuestionId);if(!question)return;
+  const result=answerMissionQuestion(current,value);if(!result.ok)return;
+  commit(result.run);
   if(question.source==="tka"){
-   if(!current.questionPackageId||!question.sourceQuestionId)return;
-   setAnswerPending(true);
-   try{
-    const {data,error}=await supabase.functions.invoke("universe-games",{body:{action:"misi-pulau-answer",packageId:current.questionPackageId,questionId:question.sourceQuestionId,selectedIndex:value}});
-    if(error||data?.error||typeof data?.isCorrect!=="boolean"){setAnswerFeedback(data?.error??"Jawaban belum dapat diperiksa. Coba lagi.");return;}
-    if(runRef.current?.activeQuestionId!==question.id)return;
-    const result=answerMissionQuestion(current,value,data?.isCorrect===true);if(!result.ok)return;
-    commit(result.run);setAnswerFeedback(result.correct?"Benar! Kristal berhasil dikumpulkan.":"Belum tepat. Coba lagi.");
-    if(result.correct&&result.run.completedQuestionIds.length%5===0&&result.run.completedQuestionIds.length<20)void checkpoint(result.run);
-   }catch{setAnswerFeedback("Koneksi pemeriksaan jawaban terputus. Coba lagi.");}
-   finally{setAnswerPending(false);}
-   return;
-  }
-  const result=answerMissionQuestion(current,value);if(!result.ok)return;commit(result.run);setAnswerFeedback(result.correct?"Benar! Kristal berhasil dikumpulkan.":"Belum tepat. Coba hitung lagi.");if(result.correct&&result.run.completedQuestionIds.length%5===0&&result.run.completedQuestionIds.length<20)void checkpoint(result.run);
+   const key=String.fromCharCode(65+(question.answerIndex??0));
+   const explanation=question.explanation? " "+question.explanation:"";
+   setAnswerFeedback(result.correct?"Benar! Kunci: "+key+"."+explanation:"Belum tepat. Kunci: "+key+"."+explanation);
+  }else setAnswerFeedback(result.correct?"Benar! Kristal berhasil dikumpulkan.":"Belum tepat. Coba hitung lagi.");
+  if(result.correct&&result.run.completedQuestionIds.length%5===0&&result.run.completedQuestionIds.length<20)void checkpoint(result.run);
  };
  const onFinish=()=>{const current=runRef.current;if(!current||current.status!=="playing")return;const result=finishMissionRun(current,Math.max(1000,Date.now()-current.startedAt));if(result.ok){commit(result.run);}};
  const onPauseSave=(elapsedMs:number)=>{const current=runRef.current;if(!current||current.status!=="playing")return;const pausedRun={...current,startedAt:Date.now()-Math.max(0,elapsedMs)};commit(pausedRun);void checkpoint(pausedRun);};
  const retrySave=()=>{savedRun.current="";void saveResult();};const newJourney=()=>{if(!playerId)return;setResultSaved(false);setResultPoints(0);setResultError("");setAnswerFeedback("");savedRun.current="";void (async()=>{const fresh=createMissionRun(crypto.randomUUID(),playerId,Date.now());const prepared=await attachQuestionPack(fresh);setQuestionNotice(prepared.notice);commit(prepared.run);void checkpoint(prepared.run);})();};
  const current=run;const active=Boolean(current?.activeQuestionId);const retryCheckpoint=()=>{if(runRef.current)void checkpoint(runRef.current);};
- return <>{checkpointError?<div className="misi-pulau-toast" role="status">{checkpointError} <button type="button" onClick={retryCheckpoint}>SIMPAN LAGI</button></div>:null}{loading||!current?<div className="misi-pulau-loading">Menyiapkan dunia pulau…</div>:<MisiPulauGameView run={current} playerId={playerId} playerName={playerName} avatarKey={avatarKey} avatarConfig={avatarConfig} disabled={loading||active||current.status!=="playing"} saving={saving} resultSaved={resultSaved} resultPoints={resultPoints} resultError={resultError} answerFeedback={answerFeedback} answerPending={answerPending} questionNotice={questionNotice} backHref="/games" onPosition={onPosition} onCheckpoint={onCheckpoint} onAnswer={onAnswer} onFinish={onFinish} onRetrySave={retrySave} onNewJourney={newJourney} onPauseSave={onPauseSave}/>}</>;
+ return <>{checkpointError?<div className="misi-pulau-toast" role="status">{checkpointError} <button type="button" onClick={retryCheckpoint}>SIMPAN LAGI</button></div>:null}{loading||!current?<div className="misi-pulau-loading">Menyiapkan dunia pulau…</div>:<MisiPulauGameView run={current} playerId={playerId} playerName={playerName} avatarKey={avatarKey} avatarConfig={avatarConfig} disabled={loading||active||current.status!=="playing"} saving={saving} resultSaved={resultSaved} resultPoints={resultPoints} resultError={resultError} answerFeedback={answerFeedback} answerPending={false} questionNotice={questionNotice} backHref="/games" onPosition={onPosition} onCheckpoint={onCheckpoint} onAnswer={onAnswer} onFinish={onFinish} onRetrySave={retrySave} onNewJourney={newJourney} onPauseSave={onPauseSave}/>}</>;
 }
