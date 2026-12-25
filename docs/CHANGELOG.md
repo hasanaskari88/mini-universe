@@ -3,7 +3,7 @@
 - Menambahkan pencarian, sorting jumlah soal terbanyak/nama A–Z, dan toggle untuk menampilkan kembali paket kosong.
 - Dropdown pemasangan game hanya menawarkan paket aktif dengan minimal satu soal; assignment lama ke paket kosong dipertahankan dan ditandai tidak dapat dipilih ulang.
 - Server menolak assignment baru ke paket tanpa soal. Regression tests dimasukkan ke suite test:games.
-- Tidak ada perubahan schema, migration, RLS, RPC, Auth, data paket/soal, atau gameplay. CI/merge/Production/Code Archive menunggu gerbang rilis.
+- Tidak ada perubahan schema, migration, RLS, RPC, Auth, data paket/soal, atau gameplay. PR #35 merged ke main pada commit 9e3d3f0a5dbb1377b0719efbb7014a816d690389. PR CI #938 dan Supabase Functions CI #146 SUCCESS; Main CI #939 dan Supabase Functions CI #147 SUCCESS. Test suite, TypeScript, Production build, serta seluruh Deno checks lulus. Vercel Production READY: dpl_CHzgKQC12mSahNRK36NwvkMZz3Vi, alias mini-universe.vercel.app aktif dan aliasError null. Code Archive #1442 SUCCESS: run 51740786823, artifact 17830518199, 631486 bytes, SHA-256 277c9119fbeae30c3ef268ac3d790552c00fc7e12c31178efc42a4514b4e10be. HTTP/browser smoke check admin dengan sesi nyata belum dapat diverifikasi; E2E visual/admin tetap pending.
 - Detail: docs/ADMIN_QUESTION_PACKAGE_FILTER_2026-12-25.md.
 
 ## Integrasi TKA Production — API endpoint dideploy — 25 Desember 2026
