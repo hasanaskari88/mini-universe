@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { loginPlayer } from "./actions";
+import TkaLoginButton from "./tka-login-button";
 
 type LoginPageProps = {
   searchParams: Promise<{ error?: string }>;
@@ -25,7 +26,11 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
           <p className="auth-error" role="alert">
             {error === "invalid"
               ? "Periksa kembali kode pemain dan password."
-              : "Kode pemain atau password belum sesuai. Silakan coba lagi."}
+              : error === "oauth"
+                ? "Login dengan akun TKA belum berhasil. Silakan coba lagi atau gunakan login Grisan."
+                : error === "provision"
+                  ? "Akun TKA terverifikasi, tetapi profil Grisan belum berhasil disiapkan. Silakan coba kembali."
+                  : "Kode pemain atau password belum sesuai. Silakan coba lagi."}
           </p>
         ) : null}
 
@@ -54,6 +59,7 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
           />
           <button className="auth-submit" type="submit">Masuk dan mulai bermain <span aria-hidden="true">➜</span></button>
         </form>
+        {process.env.NEXT_PUBLIC_TKA_SSO_ENABLED === "true" ? <TkaLoginButton /> : null}
         <p className="auth-help">Akun pemain dibuat oleh pengelola. Jika belum memiliki kode pemain, hubungi pengelola Grisan Universe.</p>
         <Link className="auth-back" href="/">← Kembali ke beranda</Link>
       </div>
