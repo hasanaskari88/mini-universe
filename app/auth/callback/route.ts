@@ -1,16 +1,6 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
-
-function safeNextPath(value: string | null, origin: string) {
-  if (!value || !value.startsWith("/")) return "/profile";
-  try {
-    const target = new URL(value, origin);
-    if (target.origin !== origin) return "/profile";
-    return target.pathname + target.search + target.hash;
-  } catch {
-    return "/profile";
-  }
-}
+import { safeInternalPath } from "@/lib/auth/safe-redirect.mjs";
 
 function isTkaIdentity(user: {
   app_metadata?: { provider?: unknown; providers?: unknown };
@@ -26,7 +16,7 @@ function isTkaIdentity(user: {
 
 export async function GET(request: Request) {
   const requestUrl = new URL(request.url);
-  const destination = safeNextPath(requestUrl.searchParams.get("next"), requestUrl.origin);
+  const destination = safeInternalPath(requestUrl.searchParams.get("next"), requestUrl.origin);
   const loginError = () => NextResponse.redirect(new URL("/login?error=oauth", requestUrl.origin));
   const code = requestUrl.searchParams.get("code");
 
