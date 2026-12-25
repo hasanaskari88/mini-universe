@@ -42,7 +42,7 @@ Deno.serve(async(req:Request)=>{
 
  if(body.action==="provision-tka-player"){
   const provision=buildTkaPlayerProfile(userData.user);
-  if(provision.ok===false)return reply({error:"Login ini bukan identitas TKA yang terverifikasi."},403);
+  if(provision.ok===false||!provision.profile)return reply({error:"Login ini bukan identitas TKA yang terverifikasi."},403);
   const {data:existing,error:existingError}=await admin.from("game_profiles").select("id").eq("id",userData.user.id).maybeSingle();
   if(existingError)return reply({error:"Profil pemain belum dapat diperiksa."},500);
   if(existing)return reply({ok:true,created:false,message:"Profil Grisan sudah tersedia."});
