@@ -1977,3 +1977,9 @@ Lounge browser memakai warna ceria, header identitas ringkas, dropdown Jelajahi 
 - Identitas Auth dan password tetap terpisah; jangan salin jawaban/sesi CBT atau akun admin TKA. VIA/VIB adalah kelompok siswa; GURU adalah kelompok admin, bukan kelas.
 - Dokumen keputusan dan rincian audit: `docs/TKA_GRISAN_DATABASE_ALIGNMENT_2026-12-25.md`.
 - Audit read-only; tidak ada perubahan database, runtime, secret, RLS, migration, atau Production. E2E render tiap tipe soal/multiakun belum diklaim lulus.
+
+
+## Koreksi audit adapter soal game — 25 Desember 2026
+- Pemeriksaan kode terbaru memastikan Misi Pulau sudah memakai adapter cache TKA di Edge Function `universe-games`: hanya tipe `multiple_choice` dipilih dan dipetakan menjadi payload publik; kunci jawaban tetap diproses server-side.
+- Grisan Circuit masih menggunakan `universe_games.question_pack` konfigurasi game sendiri. Penyelarasan Circuit dengan TKA harus melalui adapter server-side terfilter (empat opsi angka), bukan mengganti tabel atau mengirim answer key ke klien.
+- Rincian diperbarui pada `docs/TKA_GRISAN_DATABASE_ALIGNMENT_2026-12-25.md`. Tidak ada perubahan runtime/database.

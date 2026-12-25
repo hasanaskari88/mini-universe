@@ -1371,3 +1371,9 @@ Menunggu PR CI dan Main CI. Production deployment hanya dilakukan setelah seluru
 - Menegaskan VIA/VIB sebagai kelompok siswa dan GURU sebagai kelompok admin, bukan kelas.
 - Detail matriks kepemilikan tabel, hasil audit, keamanan cache, dan tahapan adapter tipe soal: `docs/TKA_GRISAN_DATABASE_ALIGNMENT_2026-12-25.md`.
 - Tidak ada database write, migration, RLS, Auth, secret, runtime, dependency, atau deployment. Belum mengklaim E2E visual seluruh tipe soal.
+
+
+## Koreksi adapter TKA untuk game — 25 Desember 2026
+- Audit kode memperjelas bahwa Misi Pulau sudah memakai cache TKA melalui Edge Function, dengan pemilihan multiple choice dan pemetaan payload publik. Answer key tetap dipakai server-side.
+- Grisan Circuit masih memakai question_pack konfigurasi game sendiri; adapter TKA untuk Circuit belum diimplementasikan dan harus menyaring format empat opsi angka di server.
+- Dokumentasi arsitektur diperbarui; tidak ada perubahan runtime/database atau deployment.
