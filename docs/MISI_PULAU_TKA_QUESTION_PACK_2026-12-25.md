@@ -28,7 +28,9 @@ Menggunakan paket soal yang dipilih admin di Misi Pulau tanpa mengubah inti petu
 - Test integrasi statis: action server terikat pada assignment `misi-pulau` dan ID soal di paket aktif.
 - PR CI harus menjalankan `test:games`, TypeScript, Content Pack validation, Production build, dan Supabase Functions Deno checks.
 
-## Rilis
-- Branch: `feat/misi-pulau-tka-question-pack`.
-- Belum merge / deploy. Menunggu CI. Jangan mengaktifkan di Production sebelum semua CI lulus.
-- Verifikasi dua perangkat / browser nyata masih menunggu dan tidak boleh diklaim lulus dari tes kode.
+## Status rilis — 25 Desember 2026
+- PR #37 merged ke `main` pada commit `93115ecb5a691d16c589dbe32d179af631f7e9b4`.
+- PR Mini Universe CI #944 lulus: Content Pack tests, seluruh `test:games`, Content Pack validation, TypeScript, dan Production build.
+- PR Supabase Functions CI #152 lulus: adapter/security tests dan Deno typecheck termasuk `universe-games/index.ts`.
+- Main CI dan Code Archive untuk commit merge sedang berjalan; Production belum di-deploy sampai gerbang main CI selesai.
+- Browser visual dan E2E dua perangkat belum diverifikasi.
