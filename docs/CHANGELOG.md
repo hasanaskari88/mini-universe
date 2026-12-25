@@ -1,3 +1,10 @@
+## Integrasi TKA Production — validasi database — 25 Desember 2026
+- Supabase Production TKA (`twjdguiihtettgfwpivg`) berhasil diidentifikasi dan skema tabel diverifikasi sebelum migrasi.
+- Migration `20261225043318_grisan_question_sync_api` berhasil diterapkan; RPC read-only mengembalikan 46 paket/1.783 soal. Seluruh soal memiliki field kunci privat; ACL membatasi EXECUTE ke service_role.
+- Tidak ada perubahan data CBT. Endpoint HTTP belum diaktifkan/diuji karena project Vercel TKA tidak ditemukan pada koneksi deployment dan secret bearer token belum tersedia.
+- SSO tetap nonaktif sampai OAuth Server, signing key asimetris, dan Custom OIDC Provider dikonfigurasi.
+- Detail: `docs/TKA_PRODUCTION_SYNC_VALIDATION_2026-12-25.md`.
+
 - Dokumen rancangan SSO TKA ↔ Grisan ditambahkan: `docs/PARTNER_LOGIN_SSO_ARCHITECTURE_2026-12-25.md`. Target OIDC Authorization Code + PKCE; tanpa berbagi password; login lokal tetap fallback. Tidak ada perubahan runtime/Auth pada batch dokumentasi ini.
 
 ## Pengelola Peserta dan kesiapan SSO/bank soal rekanan — 25 Desember 2026
