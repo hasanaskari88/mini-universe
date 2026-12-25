@@ -18,7 +18,9 @@ Jika pemanggilan `finish_misi_pulau` gagal sementara, client sebelumnya mengisi 
 
 ## Pengujian
 - Regression/source test memastikan kegagalan sementara tidak mengubah layar menjadi fatal, tombol retry tersedia, dan sukses memperbarui status lokal.
-- PR CI, Main CI, TypeScript, seluruh game regression suite, Content Pack validation, dan Production build menunggu gerbang.
+- PR CI #973 (run `51784480164`) SUCCESS; Main CI #974 (run `51784588029`) SUCCESS. Game/protocol/security/regression: 179/179 lulus; Content Pack tests/validation, TypeScript, dan Production build lulus.
+- Production READY: `dpl_4waqnQTBbjfELUGZRpY1dtaf3f5q`, commit `d20245d369bb4c8882c6ac85e4fa509a69950896`, alias `https://mini-universe.vercel.app`. Smoke check `/`, `/login`, `/games/misi-pulau`: HTTP 200; runtime error scan 1 jam tidak menemukan error.
+- Code Archive #1508 SUCCESS: run `51784588083`, artifact `17848141665`, 665,009 byte, SHA-256 `c95dcf329f6a6064d90fe3aad85cc20919f794ef720f74c4e1cf2e12ba6a23e5`, retensi sampai 25 Maret 2027.
 - Browser E2E dua akun/perangkat tetap pending dan tidak diklaim lulus.
 
 ## Tujuan
