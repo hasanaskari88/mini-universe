@@ -1383,3 +1383,11 @@ Menunggu PR CI dan Main CI. Production deployment hanya dilakukan setelah seluru
 - Koreksi dokumentasi setelah audit kode dan test: payload Misi Pulau memang berisi `answerIndex` + pembahasan; pemeriksaan jawaban lokal di browser dan tidak ada request Edge Function per jawaban.
 - Ini tradeoff disengaja untuk mode latihan/game yang ringan. Cache database tetap privat, tetapi key pada paket game terpilih terlihat di browser; paket wajib layak dipakai untuk latihan dan tidak boleh menjadi soal rahasia/ujian resmi.
 - Penilaian resmi tetap di TKA. Tidak ada perubahan runtime/database atau mekanik game.
+
+
+## Penyelarasan profil TKA ↔ Grisan Universe — 26 Desember 2026
+- Memperjelas bahwa hanya profil administrasi siswa yang diselaraskan: username, nama, dan kelas VIA/VIB. Domain soal/ujian TKA serta domain game Grisan tetap terpisah.
+- Mengunci kebijakan: hanya role student yang masuk roster; GURU/admin tidak diimpor sebagai siswa; Auth UUID/password TKA tidak disalin; avatar, role internal, poin, sesi, room, dan riwayat tetap milik Grisan.
+- Audit struktur dan kode bulk-create: sudah mendukung pembuatan per kelas maksimal 100 akun, username unik, password Grisan acak, dan rollback Auth bila insert profil gagal.
+- Tidak ada perubahan runtime, database, Auth, RLS, secret, atau Production. Tidak ada siswa nyata yang diimpor. Rekonsiliasi dua pemain lama dan E2E dummy dua kelas masih pending.
+- Detail: docs/TKA_GRISAN_PROFILE_ALIGNMENT_2026-12-26.md.

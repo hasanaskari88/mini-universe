@@ -1989,3 +1989,10 @@ Lounge browser memakai warna ceria, header identitas ringkas, dropdown Jelajahi 
 - Audit tes dan implementasi memastikan adapter Misi Pulau sengaja mengirim `answerIndex` + pembahasan ke browser; jawaban diperiksa lokal, tanpa Edge Function call per jawaban. Ini menjaga latency dan pemakaian Supabase tetap rendah.
 - Cache DB tetap privat, tetapi key untuk paket game yang dipilih dapat dilihat pemain melalui payload browser. Hanya gunakan paket yang disetujui sebagai bahan latihan/game, bukan soal rahasia atau ujian resmi. Nilai ujian resmi tetap di TKA.
 - Jangan mengganti mekanik ini tanpa keputusan dan pengukuran biaya mode server-authoritative. Detail: `docs/TKA_GRISAN_DATABASE_ALIGNMENT_2026-12-25.md`.
+
+
+## Keputusan penyelarasan profil TKA ↔ Grisan — 26 Desember 2026
+- Ruang lingkup dibatasi pada profil siswa: TKA username → Grisan username; nama siswa → display_name; class_code VIA/VIB → game_classes/game_profiles.class_id. Hanya role student yang masuk roster; GURU/admin TKA tidak menjadi kelas atau pemain otomatis.
+- Auth UUID, password, role admin, avatar, poin, room, sesi dan riwayat game tetap terpisah. Tidak ada penyatuan database atau penyalinan data CBT.
+- Panel Pengelola Grisan sudah mendukung bulk-create per kelas (maksimal 100 baris) dengan password Grisan terpisah. Rekonsiliasi dua pemain lama wajib sebelum impor; jangan duplikasi akun atau menggabungkan berdasarkan nama.
+- Audit kode dan prosedur: docs/TKA_GRISAN_PROFILE_ALIGNMENT_2026-12-26.md. Tidak ada perubahan runtime/database/Production pada batch ini; impor dan E2E dummy masih menjadi gerbang operasional.
