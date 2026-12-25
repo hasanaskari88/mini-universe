@@ -3,7 +3,7 @@
 - Daftar bank soal admin menyembunyikan paket 0 soal secara default; tersedia pencarian, urutan jumlah soal terbanyak/nama A–Z, dan toggle untuk menampilkan paket kosong.
 - Paket kosong tidak dihapus dan tidak diubah di database. Dropdown game hanya menawarkan paket aktif yang memiliki soal; assignment lama ke paket kosong tetap terlihat tetapi tidak dapat disimpan ulang.
 - Edge Function menolak assignment baru ke paket tanpa soal dengan pemeriksaan count server-side.
-- Regression tests masuk ke npm run test:games. CI, merge, Production, dan Code Archive masih menunggu gerbang batch ini.
+- Regression tests masuk ke npm run test:games. PR #35 merged ke main pada commit 9e3d3f0a5dbb1377b0719efbb7014a816d690389. PR CI #938 dan Supabase Functions CI #146 SUCCESS; Main CI #939 dan Supabase Functions CI #147 SUCCESS. Test suite, TypeScript, Production build, serta seluruh Deno checks lulus. Vercel Production READY: dpl_CHzgKQC12mSahNRK36NwvkMZz3Vi, alias mini-universe.vercel.app aktif dan aliasError null. Code Archive #1442 SUCCESS: run 51740786823, artifact 17830518199, 631486 bytes, SHA-256 277c9119fbeae30c3ef268ac3d790552c00fc7e12c31178efc42a4514b4e10be. HTTP/browser smoke check admin dengan sesi nyata belum dapat diverifikasi; E2E visual/admin tetap pending.
 - Tidak ada perubahan schema/migration/RLS/RPC/Auth/dependency, data paket, soal, atau gameplay. Uji browser admin nyata tetap pending.
 
 ## Integrasi TKA Production — database dan API hosting — 25 Desember 2026
