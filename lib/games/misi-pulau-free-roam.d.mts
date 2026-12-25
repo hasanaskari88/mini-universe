@@ -13,3 +13,7 @@ export function getMissionCheckpointTrigger(run: MissionRun, position: {x:number
 
 export function getMissionExitBearing(position:{x:number;z:number},cameraYaw?:number):number;
 export function applyTkaMissionQuestionPack(run:MissionRun,packageId:string,pack:MissionTkaQuestion[]):MissionRun;
+
+export type MissionActivitySnapshot = {version:1;matchId:string;playerId:string;startedAt:number;completedActivityStages:number[];collectedActivityItems:string[];activityGateProgress:number};
+export function createMissionActivitySnapshot(run:MissionRun):MissionActivitySnapshot|null;
+export function restoreMissionActivitySnapshot(run:MissionRun,snapshot:unknown):MissionRun;
