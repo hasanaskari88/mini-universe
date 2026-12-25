@@ -1,3 +1,9 @@
+## Klarifikasi alur akun TKA ↔ Grisan — 25 Desember 2026
+- Tidak perlu membuat/menyalin password TKA ke Grisan. Tanpa SSO, login tetap terpisah; password yang sama justru harus dikelola dua kali dan memperluas paparan kredensial.
+- Bulk-create Grisan sudah menerima daftar dua kolom `kode | nama` (maksimal 100 baris/proses); password Grisan dibuat acak bila kolom ketiga dikosongkan. Kartu login bisa dicetak sekaligus.
+- Kode peserta boleh disamakan untuk pencocokan administratif, jika sesuai pola Grisan. Password tetap independen; perubahan password TKA tidak memengaruhi Grisan.
+- Login Grisan secara teknis menerima password string biasa melalui Supabase Auth; istilah PIN pada kartu/UI hanya label credential Grisan, bukan integrasi dengan PIN TKA.
+- Audit statis login action, login page, PlayerManager, bulk-create dan reset password; detail: `docs/TKA_LOGIN_ALTERNATIVE_DECISION_2026-12-25.md`. E2E dua perangkat masih pending. Tidak ada runtime/DB/Auth/deployment berubah.
 ## Keputusan login TKA ↔ Grisan — alternatif sederhana, 25 Desember 2026
 - OAuth/OIDC ditangguhkan sebagai prasyarat rilis; jangan aktifkan flag atau membuat custom token exchange.
 - Jalur operasional aktif: akun native Grisan (kode pemain + PIN), dikelola lewat Panel Pengelola. PlayerManager mendukung bulk-create 100 akun, PIN otomatis/kustom, kartu cetak, edit nama, penempatan kelas, dan reset PIN.
