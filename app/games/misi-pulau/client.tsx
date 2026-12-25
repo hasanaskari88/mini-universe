@@ -42,23 +42,16 @@ export default function MisiPulauPage(){
  useEffect(()=>{if(!run||!playerId||run.status==="won")return;try{sessionStorage.setItem("misi-pulau-room:"+roomId+":"+matchId+":"+playerId,JSON.stringify(run));}catch{}},[run,playerId,roomId,matchId]);
  const onPosition=(position:{x:number;z:number;rotation:number})=>{const current=runRef.current;if(!current||current.status!=="playing")return;commit({...current,position});};
  const onCheckpoint=(questionId:string)=>{const current=runRef.current;if(!current||current.status!=="playing")return;const result=activateMissionQuestion(current,questionId);if(result.ok){setAnswerFeedback("");commit(result.run);}};
- const onAnswer=async(value:number)=>{
-  const current=runRef.current;if(!current||answerPending)return;
+ const onAnswer=(value:number)=>{
+  const current=runRef.current;if(!current)return;
   const question=current.questions.find(item=>item.id===current.activeQuestionId);if(!question)return;
+  const result=answerMissionQuestion(current,value);if(!result.ok)return;
+  commit(result.run);
   if(question.source==="tka"){
-   if(!current.questionPackageId||!question.sourceQuestionId)return;
-   setAnswerPending(true);
-   try{
-    const {data,error}=await supabase.functions.invoke("universe-games",{body:{action:"misi-pulau-answer",packageId:current.questionPackageId,questionId:question.sourceQuestionId,selectedIndex:value}});
-    if(error||data?.error||typeof data?.isCorrect!=="boolean"){setAnswerFeedback(data?.error??"Jawaban belum dapat diperiksa. Coba lagi.");return;}
-    if(runRef.current?.activeQuestionId!==question.id)return;
-    const result=answerMissionQuestion(current,value,data?.isCorrect===true);if(!result.ok)return;
-    commit(result.run);setAnswerFeedback(result.correct?"Benar! Kristal berhasil dikumpulkan.":"Belum tepat. Coba lagi.");
-   }catch{setAnswerFeedback("Koneksi pemeriksaan jawaban terputus. Coba lagi.");}
-   finally{setAnswerPending(false);}
-   return;
-  }
-  const result=answerMissionQuestion(current,value);if(!result.ok)return;commit(result.run);setAnswerFeedback(result.correct?"Benar! Kristal berhasil dikumpulkan.":"Belum tepat. Coba hitung lagi.");
+   const key=String.fromCharCode(65+(question.answerIndex??0));
+   const explanation=question.explanation? " "+question.explanation:"";
+   setAnswerFeedback(result.correct?"Benar! Kunci: "+key+"."+explanation:"Belum tepat. Kunci: "+key+"."+explanation);
+  }else setAnswerFeedback(result.correct?"Benar! Kristal berhasil dikumpulkan.":"Belum tepat. Coba hitung lagi.");
  };
  const onFinish=()=>{const current=runRef.current;if(!current||current.status!=="playing")return;const result=finishMissionRun(current,Math.max(1000,Date.now()-current.startedAt));if(!result.ok)return;commit(result.run);if(!finishSent.current){finishSent.current=true;setFinishedIds(prev=>prev.includes(playerId)?prev:[...prev,playerId]);void channelRef.current?.send({type:"broadcast",event:"player_finished",payload:{type:"player_finished",roomId,playerId}});}};
  const onPauseSave=(elapsedMs:number)=>{const current=runRef.current;if(!current||current.status!=="playing")return;const pausedRun={...current,startedAt:Date.now()-Math.max(0,elapsedMs)};commit(pausedRun);try{sessionStorage.setItem("misi-pulau-room:"+roomId+":"+matchId+":"+playerId,JSON.stringify(pausedRun));}catch{}};
