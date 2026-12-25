@@ -22,4 +22,6 @@ Mencegah aktivitas pulau yang sudah atau sedang dikerjakan terulang tanpa perlu 
 - Pemulihan progres gerbang berurutan.
 - Penolakan snapshot milik run/akun lain, duplikasi item, tahap mustahil, dan progres gerbang tidak valid.
 - Pemeriksaan integrasi bahwa snapshot aktivitas dipisahkan dari RPC Supabase.
-- CI PR dan Main harus lulus sebelum merge/deploy. Uji browser dua akun/perangkat tetap dicatat terpisah dan tidak diklaim lulus tanpa verifikasi nyata.
+- PR #40 Mini Universe CI #959 lulus: 4/4 Content Pack tests, 168/168 game/regression tests, Content Pack validation, TypeScript, dan Production build. Main CI #960 juga lulus.
+- Production Vercel deployment `dpl_8hisb8phCo7TJ212cg1HrSn5YPuT` READY pada commit `474ebe9e6f2ec618a4bc972d81eae9471bba8951`, alias `https://mini-universe.vercel.app` aktif. Smoke check `/games/misi-pulau` HTTP 200; ini bukan E2E gameplay.
+- Code Archive #1474 artifact `17836047109`, 651.130 byte, SHA-256 `b9c803ffa0fded9cd4c4b8f26c44e56c84ee3f13e69434c5ac5898784697b8b9`. Uji browser dua akun/perangkat tetap pending dan tidak diklaim lulus.
