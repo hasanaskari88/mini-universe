@@ -3,7 +3,9 @@
 - Saat halaman dimuat ulang, snapshot hanya dipulihkan jika versi, akun, run, waktu mulai, tahap, ID item, dan urutan progres lolos validasi. Snapshot tidak menggantikan checkpoint soal server.
 - Tetap memakai RPC checkpoint yang sudah ada dan enam field yang sama. Tidak ada Edge Function, query Supabase, Realtime, migration, schema, RLS, Auth, dependency, atau perubahan gameplay baru.
 - Snapshot hanya ditulis ketika pemain mengaktifkan item/gate, bukan setiap frame atau gerakan. Data sesi lama tidak dapat masuk ke perjalanan baru karena kunci menyertakan `matchId`.
-- Tes regresi baru mencakup pemulihan pickup sebagian, tahap selesai, progres gerbang, serta penolakan snapshot lintas-run dan data yang tidak valid. CI masih menunggu hasil; belum merge/deploy.
+- Tes regresi baru mencakup pemulihan pickup sebagian, tahap selesai, progres gerbang, serta penolakan snapshot lintas-run dan data yang tidak valid. PR CI #959 dan Main CI #960 lulus: 168/168 game/regression, 4/4 Content Pack, validasi, TypeScript, dan Production build.
+- Production deployment `dpl_8hisb8phCo7TJ212cg1HrSn5YPuT` READY, alias `https://mini-universe.vercel.app`; smoke check halaman Misi Pulau HTTP 200. E2E browser dua akun/perangkat tetap pending.
+- Code Archive #1474 artifact `17836047109`, 651.130 byte, SHA-256 `b9c803ffa0fded9cd4c4b8f26c44e56c84ee3f13e69434c5ac5898784697b8b9`.
 
 ## Batch aktif — variasi aktivitas Misi Pulau — 25 Desember 2026
 - Setelah setiap lima soal, Misi Pulau menjalankan aktivitas lokal: berburu tiga pecahan bintang, lintasan tiga gerbang berurutan, lalu berburu tiga permata terakhir. Portal akhir dan 20 soal tetap dipertahankan.
