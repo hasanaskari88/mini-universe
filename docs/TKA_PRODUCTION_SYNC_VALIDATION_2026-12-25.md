@@ -40,3 +40,10 @@ Koneksi Supabase TKA Production berhasil ditemukan. Project yang benar bernama `
 2. Uji tanpa token/salah token (401) dan token benar (200 + versi 1).
 3. Jalankan sync manual; cocokkan 46 paket/1.783 soal dan pastikan cache lama aman saat sumber gagal.
 4. Setelah API stabil, konfigurasi OIDC dan uji dua akun sebelum mengaktifkan feature flag.
+
+## Pemeriksaan ulang deployment Production — 25 Desember 2026
+- Pemeriksaan Vercel terbaru mengonfirmasi Grisan Universe Production berstatus READY pada deployment `dpl_A5w4bvK5bt73o3xqZRctnUJ8sPpD`, alias `https://mini-universe.vercel.app` terpasang tanpa alias error.
+- Deployment runtime Grisan berasal dari commit `001072f19ea77f2d264acc0e2b9f106ab173bf60` (PR #33). Perubahan setelahnya yang tercatat di main adalah dokumentasi, bukan runtime.
+- Pemeriksaan Vercel terbaru juga mengonfirmasi TKA Production alias `https://grisan.vercel.app` READY pada deployment `dpl_7A5SFQmXNjLqFLUDg9V2o6HtWf6H`, source main commit `3b35d7f6a7d873627f13c4d81ab916aeb4cc9d15`.
+- Status READY hanya membuktikan build/deployment dan alias. Ini **bukan** bukti HTTP 401/200, sinkronisasi paket, atau login SSO E2E. Gerbang token dan OIDC tetap sama seperti daftar di atas.
+- Tidak ada perubahan kode runtime, database, secret, feature flag, atau deployment baru yang dilakukan pada pemeriksaan ini.
