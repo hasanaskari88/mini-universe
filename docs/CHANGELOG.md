@@ -1122,3 +1122,10 @@
 - Code Archive #1355 SUCCESS: artifact `17772330571`, 581,226 bytes, SHA-256 `27d77a1b9f691880d082208e30678578ac07e9dbb7e514aa73946dcdd62dce4a`.
 - Tidak ada perubahan Supabase, schema, migration, RPC, Edge Function, dependency, atau frekuensi save.
 - Uji browser/WebGL, drag mouse/touch, save-reload, dan konsistensi Lounge desktop/HP tetap pending; tidak diklaim lulus.
+
+
+## Integrasi bank soal TKA — hardening receiver Grisan — 25 Desember 2026
+- Menambahkan validasi kontrak versi 1, UUID, metadata, duplikasi, sort order, dan batas payload sebelum snapshot masuk ke RPC cache.
+- Respons HTTP/JSON gagal dan snapshot tidak valid ditolak; cache sebelumnya tetap dipertahankan.
+- Menambahkan regression test untuk valid/invalid payload dan menggabungkannya ke suite `test:games`.
+- Menunggu CI, merge, deploy function, serta aktivasi endpoint TKA; uji E2E live belum dilakukan.

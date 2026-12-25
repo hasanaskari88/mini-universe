@@ -1,6 +1,7 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { mapGameHistory, mapRaceHistory, pageActivityHistory, sortActivityHistory } from "./activity-history.mjs";
+import { TKA_SNAPSHOT_LIMITS, validateTkaQuestionSnapshot } from "./question-snapshot.mjs";
 import { buildActivityPlayerSummary, countActivePlayers7d } from "./activity-dashboard.mjs";
 import { buildSeasonStats, normalizePlayerListPage, resetPlayerUsernames, sumPlayerPoints } from "./admin-player-list.mjs";
 const cors={"Access-Control-Allow-Origin":"*","Access-Control-Allow-Headers":"authorization, x-client-info, apikey, content-type","Access-Control-Allow-Methods":"POST, OPTIONS"};
@@ -366,21 +367,35 @@ Deno.serve(async(req:Request)=>{
   if(!syncUrl||!syncToken)return reply({error:"Integrasi CBT belum dikonfigurasi. Secret sumber soal belum tersedia di server."},503);
   let endpoint:URL;try{endpoint=new URL(syncUrl)}catch{return reply({error:"Alamat integrasi soal tidak valid."},500)}
   if(endpoint.protocol!=="https:"||endpoint.pathname!=="/api/integrations/grisan/questions")return reply({error:"Alamat integrasi harus HTTPS dan memakai endpoint resmi Grisan."},500);
-  let snapshot:Record<string,unknown>;
+  let response:Response;
   try{
-   const response=await fetch(endpoint,{method:"GET",headers:{Authorization:"Bearer "+syncToken,Accept:"application/json"},cache:"no-store",signal:AbortSignal.timeout(30000)});
-   snapshot=await response.json() as Record<string,unknown>;
-   if(!response.ok)throw new Error("Sumber soal menolak sinkronisasi.");
+   response=await fetch(endpoint,{method:"GET",headers:{Authorization:"Bearer "+syncToken,Accept:"application/json"},cache:"no-store",signal:AbortSignal.timeout(30000)});
   }catch(error){
-   await admin.from("universe_question_sync_runs").insert({source_key:"tka-platform",status:"failed",message:"Sumber soal tidak dapat dihubungi atau menolak permintaan."});
+   await admin.from("universe_question_sync_runs").insert({source_key:"tka-platform",status:"failed",message:"Sumber soal tidak dapat dihubungi."});
    return reply({error:error instanceof Error?error.message:"Sumber soal gagal dihubungi."},502);
   }
-  const packages=Array.isArray(snapshot.packages)?snapshot.packages as Record<string,unknown>[]:[];
-  const totalQuestions=packages.reduce((sum,p)=>sum+(Array.isArray(p.questions)?p.questions.length:0),0);
-  if(!packages.length||packages.length>100||totalQuestions<1||totalQuestions>5000||packages.some(p=>typeof p.id!=="string"||typeof p.title!=="string"||!Array.isArray(p.questions)||p.questions.length===0)){
-   await admin.from("universe_question_sync_runs").insert({source_key:"tka-platform",status:"failed",package_count:packages.length,question_count:totalQuestions,message:"Snapshot sumber tidak sesuai format atau batas sinkronisasi."});
-   return reply({error:"Snapshot soal kosong, tidak lengkap, atau melebihi batas aman."},422);
+  if(!response.ok){
+   await admin.from("universe_question_sync_runs").insert({source_key:"tka-platform",status:"failed",message:"Sumber soal menolak sinkronisasi."});
+   return reply({error:"Sumber soal menolak sinkronisasi."},502);
   }
+  let snapshot:Record<string,unknown>;
+  try{
+   const contentLength=Number(response.headers.get("content-length")??0);
+   if(contentLength>TKA_SNAPSHOT_LIMITS.bytes)throw new Error("Snapshot melebihi batas ukuran.");
+   const raw=await response.text();
+   if(new TextEncoder().encode(raw).byteLength>TKA_SNAPSHOT_LIMITS.bytes)throw new Error("Snapshot melebihi batas ukuran.");
+   snapshot=JSON.parse(raw) as Record<string,unknown>;
+  }catch{
+   await admin.from("universe_question_sync_runs").insert({source_key:"tka-platform",status:"failed",message:"Snapshot sumber bukan JSON valid atau melewati batas ukuran."});
+   return reply({error:"Snapshot sumber bukan JSON valid atau melewati batas ukuran."},422);
+  }
+  const validation=validateTkaQuestionSnapshot(snapshot);
+  if(!validation.ok){
+   await admin.from("universe_question_sync_runs").insert({source_key:"tka-platform",status:"failed",package_count:Array.isArray(snapshot.packages)?snapshot.packages.length:0,message:"Snapshot sumber tidak sesuai kontrak versi 1: "+validation.reason});
+   return reply({error:"Snapshot soal tidak sesuai kontrak atau batas aman: "+validation.reason},422);
+  }
+  const packages=snapshot.packages as Record<string,unknown>[];
+  const totalQuestions=validation.questionCount;
   const digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(JSON.stringify(packages)));
   const contentHash=Array.from(new Uint8Array(digest)).map(byte=>byte.toString(16).padStart(2,"0")).join("");
   const {data:syncResult,error:syncError}=await admin.rpc("sync_universe_question_snapshot",{p_packages:packages,p_content_hash:contentHash});
