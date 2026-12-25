@@ -1900,3 +1900,11 @@ Lounge browser memakai warna ceria, header identitas ringkas, dropdown Jelajahi 
 - Menggunakan policy Presence anggota room yang sudah ada. Tidak ada perubahan database, migration, RPC, Edge Function, RLS, dependency, polling, atau write Supabase baru.
 - Regression tests ditambahkan untuk roster allowlist, metadata palsu, reconnect/missed broadcast, dan integrasi Presence client. CI/deploy/archive menunggu gerbang batch.
 - E2E dua akun/perangkat belum diuji dan tidak diklaim lulus.
+
+
+### Rilis Production — Batch #45 Misi Pulau room finish presence recovery — 25 Desember 2026
+- PR #45 merged; source runtime commit `6c03ab4cf9e076fef7c7ac60d2bc9640c4ca5f7b`.
+- PR CI #971 (run `51782568838`) SUCCESS; Main CI #972 (run `51782681530`) SUCCESS. Game/protocol/security/regression 178/178, Content Pack tests 4/4, validator, TypeScript, dan Production build lulus. PR CI #970 awalnya menangkap assertion test yang tidak sesuai jalur `channelRef.current`; diperbaiki dan seluruh CI ulang lulus.
+- Vercel Production READY: `dpl_2ZfrripZbVrRk74vGazyrgb9AQhQ`, alias `https://mini-universe.vercel.app`. Smoke check `/`, `/login`, `/games/misi-pulau` HTTP 200; runtime error scan 1 jam bersih.
+- Code Archive #1503 SUCCESS: run `51782681498`, artifact `17847920092`, 662,838 byte, SHA-256 `15444fb4ef2d1998b29e355061b4932a162c38deb86d1c0ad1392c7b10eb3362`; retensi sampai 25 Maret 2027.
+- Tidak ada perubahan database/Edge Function/RLS/dependency atau database write tambahan. E2E dua akun/perangkat tetap pending dan tidak diklaim lulus.
