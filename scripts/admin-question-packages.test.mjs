@@ -1,6 +1,10 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { readFile } from "node:fs/promises";
 import { filterAndSortQuestionPackages } from "../src/lib/admin-question-packages.mjs";
+
+const uiSource = await readFile(new URL("../app/admin/questions/question-bank.tsx", import.meta.url), "utf8");
+const functionSource = await readFile(new URL("../supabase/functions/admin-player-management/index.ts", import.meta.url), "utf8");
 
 const packages = [
   { id: "b", title: "Bahasa Indonesia", subtest: "Membaca", question_count: 12 },
@@ -37,4 +41,16 @@ test("empty and invalid question counts are hidden unless explicitly requested",
     { id: "bad", title: "Bad", question_count: null },
   ]);
   assert.deepEqual(result.map((item) => item.id), ["valid"]);
+});
+
+test("admin bank exposes search, sorting, and an opt-in empty-package view", () => {
+  assert.match(uiSource, /aria-label="Cari paket soal"/);
+  assert.match(uiSource, /aria-label="Urutkan paket soal"/);
+  assert.match(uiSource, /Tampilkan paket 0 soal/);
+  assert.match(uiSource, /filterAndSortQuestionPackages/);
+});
+
+test("game assignments reject active packages that have no active questions", () => {
+  assert.match(functionSource, /select\("id",\{count:"exact",head:true\}\)\.eq\("package_id",packageId\)\.eq\("is_active",true\)/);
+  assert.match(functionSource, /if\(\(questionCount\?\?0\)<1\)return reply\(\{error:"Paket tanpa soal tidak dapat dipasangkan ke permainan\."\},400\)/);
 });
