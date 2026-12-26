@@ -1,14 +1,15 @@
+## Batch #110 — Tarik Tambang 3D Rebutan Kuis (26 Desember 2026)
+- Menambahkan arena 3D dua tim (Merah/Biru) untuk dimainkan pada satu layar/proyektor. Tim berebut tombol; tim tercepat menjawab soal matematika, jawaban benar menarik tali satu langkah.
+- Jawaban salah memberi satu kesempatan mencuri kepada tim lawan. Tim menang saat penanda mencapai garis akhir.
+- Kontrol sentuh dan keyboard (A/L). Mode local-only/cooperative satu perangkat; tidak mengirim skor ke Supabase atau ledger resmi.
+- Detail desain, cakupan tes, dan batas verifikasi: [laporan Batch #110](docs/TARIK_TAMBANG_3D_2026-12-26.md).
+
 ## Batch #109 — Serpentine 3D Edukasi (26 Desember 2026)
 - Menambahkan game ular 3D Three.js: arena taman perspektif, ular bertumbuh, apel kuis matematika, efek partikel, skor/rekor lokal, pause/restart, keyboard dan joystick layar sentuh.
 - Soal perkalian/pembagian dijawab melalui tiga pilihan. Jawaban benar memberi poin dan pertumbuhan ular. Skor bersifat local-only; tidak menambah beban Supabase atau nilai resmi.
 - PR #109 merged ke main pada commit `a08dc1cc6df14930d5e2b5f2b71443bf231b7500`. PR CI #51932109520 SUCCESS; Main CI #51932232066 SUCCESS (269/269 game/regression tests, Content Pack tests/validation, TypeScript check, Production build).
 - Vercel Production deployment final `dpl_E4wrtcqu4KxC4iYdDEqyPhZmSNez` READY pada commit `2299afec16f657d3e7ca1dfd562fb15df637dde3`; alias `https://mini-universe.vercel.app`. Tidak ada Preview atau perubahan Supabase.
 - Detail implementasi dan batas verifikasi: [laporan Batch #109](docs/SERPENTINE_3D_2026-12-26.md). Browser smoke test visual pada desktop/HP tetap menunggu verifikasi nyata.
-
-## Batch #109 — Serpentine 3D Edukasi (26 Desember 2026)
-- Menambahkan game ular 3D Three.js: arena taman perspektif, ular bertumbuh, apel kuis matematika, efek partikel, skor/rekor lokal, pause/restart, keyboard dan joystick layar sentuh.
-- Soal perkalian/pembagian dijawab melalui tiga pilihan. Jawaban benar memberi poin dan pertumbuhan ular. Skor bersifat local-only; tidak menambah beban Supabase atau nilai resmi.
-- Logika inti diuji terpisah; detail implementasi dan batas verifikasi: [laporan Batch #109](docs/SERPENTINE_3D_2026-12-26.md).
 
 ## Batch #104 — Guard aktivasi room Circuit (26 Desember 2026)
 - Menangani race condition ketika status room berubah dari `starting` sebelum conditional activation update berhasil. Handler sebelumnya tetap menjawab sukses meski update mengubah nol baris.
