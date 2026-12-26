@@ -1,4 +1,4 @@
-# Batch Hub Game — hasil server-authoritative — 26 Desember 2026
+# Batch Hub Game — hasil dihitung server — 26 Desember 2026
 
 ## Tujuan
 Menyambungkan hasil dua game HTML di Hub Game ke riwayat Poin Universe tanpa mempercayai nilai poin yang dikirim browser. Tetap memakai satu sesi server, satu pencatatan saat selesai, dan ledger `player_point_events` yang sudah ada.
