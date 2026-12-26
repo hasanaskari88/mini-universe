@@ -1,14 +1,14 @@
+## Batch #110 — Tarik Tambang 3D Rebutan Kuis (26 Desember 2026)
+- Menambahkan permainan 3D dua tim pada satu layar dengan rebutan tombol, soal matematika, pergerakan tali, kesempatan mencuri, dan kondisi menang.
+- Menambahkan modul state murni dan regression tests ke `test:games`; katalog menandai mode cooperative/local-only.
+- Detail dan batas verifikasi: [laporan Batch #110](TARIK_TAMBANG_3D_2026-12-26.md).
+
 ## Batch #109 — Serpentine 3D Edukasi (26 Desember 2026)
 - Menambahkan game Serpentine 3D dengan Three.js, ular tumbuh, apel kuis matematika, partikel, skor/rekor lokal, pause/restart, keyboard dan joystick sentuh.
 - Menambahkan modul logika murni dan regression tests ke `test:games`; game didaftarkan pada katalog dengan kebijakan `local-only`.
 - PR #109 merged pada commit `a08dc1cc6df14930d5e2b5f2b71443bf231b7500`. PR CI #51932109520 dan Main CI #51932232066 SUCCESS; seluruh 269 game/regression tests, Content Pack validation, TypeScript, dan Production build lulus.
 - Vercel Production deployment `dpl_Hrbh6nhKDM7XzPeTYm3HFYMnV6oh` READY. Tidak ada Preview atau perubahan Supabase.
 - Detail dan batas verifikasi: [laporan Batch #109](SERPENTINE_3D_2026-12-26.md).
-
-## Batch #109 — Serpentine 3D Edukasi (26 Desember 2026)
-- Menambahkan game Serpentine 3D dengan Three.js, ular tumbuh, apel kuis matematika, partikel, skor/reko r lokal, pause/restart, keyboard dan joystick sentuh.
-- Menambahkan modul logika murni dan regression tests ke `test:games`; game didaftarkan pada katalog dengan kebijakan `local-only`.
-- Tidak ada perubahan Supabase/backend. Detail dan batas verifikasi: [laporan Batch #109](SERPENTINE_3D_2026-12-26.md).
 
 ## Batch #102 — Pengaman rollback start Misi Pulau (26 Desember 2026)
 - Audit room lifecycle menemukan rollback ketika broadcast game_start Misi Pulau gagal hanya difilter oleh room_id dan status starting. Filter itu belum mengikat rollback ke active_match_id dan host yang memulai sesi.
