@@ -138,5 +138,7 @@ test("solo exit failures remain visible outside the quiz panel", async () => {
   const roomExitError = page.indexOf('{roomExitError ? <div className="buto-room-exit-error" role="alert">');
   const header = page.indexOf('<header className="racing-header">');
   assert.ok(roomExitError >= 0 && header > roomExitError);
-  assert.doesNotMatch(page.slice(page.indexOf('{roomId ? ('), header), /roomExitError/);
+  const roomBranch = page.indexOf('{roomId ? (');
+  const soloExitLink = page.indexOf('aria-label="Kembali ke Lounge">← Lounge</Link>}', roomBranch);
+  assert.ok(soloExitLink > roomBranch && roomExitError > soloExitLink && header > roomExitError);
 });
