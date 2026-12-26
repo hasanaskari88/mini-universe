@@ -233,3 +233,38 @@ test("room status reconciliation is conditional, terminal-only, and reports data
   assert.match(sync, /\.eq\("id",roomId\)\.in\("status",\["starting","racing"\]\)/);
   assert.match(sync, /if\(finishError\)throw new Error\("room_finish_sync_failed"\)/);
 });
+
+
+test("expired-room cleanup deletes only expired waiting rooms and never active room states", () => {
+  const start = lobby.indexOf("async function cleanupExpiredRooms");
+  const end = lobby.indexOf("\n// Best-effort per Edge Function instance", start);
+  assert.ok(start >= 0 && end > start, "cleanup helper remains isolated");
+  const cleanup = lobby.slice(start, end);
+  assert.match(cleanup, /from\("racing_rooms"\)\.delete\(\)/);
+  assert.match(cleanup, /\.eq\("status", "waiting"\)/);
+  assert.match(cleanup, /\.lte\("expires_at", new Date\(\)\.toISOString\(\)\)/);
+  assert.doesNotMatch(cleanup, /\.in\("status"|\.eq\("status", "(starting|racing|finished)"/);
+  assert.match(lobby, /if \(\["create", "current"\]\.includes\(String\(action\)\)\) await cleanupExpiredRooms\(admin\)/);
+});
+
+test("room join and atomic race start serialize against expiry deletion on the room row", () => {
+  const membership = read("../supabase/migrations/20261222035508_prevent_multiple_racing_room_memberships.sql");
+  const join = sqlFunction(membership, "join_racing_room");
+  const start = sqlFunction(optionalReadySql, "start_racing_room");
+  const joinLock = join.indexOf("from public.racing_rooms where id = p_room_id for update");
+  const joinExpiry = join.indexOf("target_room.expires_at <= now()");
+  const startLock = start.indexOf("from public.racing_rooms");
+  const startExpiry = start.indexOf("target_room.expires_at <= now()");
+  assert.ok(joinLock >= 0 && joinExpiry > joinLock, "join locks the room before checking expiry and inserting membership");
+  assert.match(join, /target_room\.status <> 'waiting'/i);
+  assert.ok(startLock >= 0 && start.indexOf("for update", startLock) > startLock);
+  assert.ok(startExpiry > startLock, "start locks the room before expiry/status checks and race creation");
+  assert.match(start, /perform 1[\s\S]*?from public\.racing_room_players[\s\S]*?for update/i);
+});
+
+test("expiry deletion preserves attempt history by detaching room context and cascades only room memberships", () => {
+  const attemptContext = read("../supabase/migrations/20261223023000_add_room_context_to_racing_attempts.sql");
+  const roomSchema = read("../supabase/migrations/20261222005827_create_racing_rooms_and_lobby_membership.sql");
+  assert.match(attemptContext, /room_id uuid references public\.racing_rooms\(id\) on delete set null/i);
+  assert.match(roomSchema, /room_id uuid not null references public\.racing_rooms\(id\) on delete cascade/i);
+});
