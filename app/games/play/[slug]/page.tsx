@@ -120,7 +120,7 @@ export default function UniverseGamePlayerPage() {
       if (!value || value.type !== "grisan-universe:game-complete") return;
       if (value.slug !== slug || value.sessionId !== sessionId) return;
       if (!Array.isArray(value.answers) || value.answers.length !== 5 ||
-          value.answers.some(answer => !Number.isInteger(answer) || answer < 0 || answer > 5)) return;
+          value.answers.some(answer => !Number.isInteger(answer) || answer < 0 || answer > 3)) return;
       if (value.score !== undefined && !Number.isInteger(value.score)) return;
       void saveResult(value as GameResult);
     };
