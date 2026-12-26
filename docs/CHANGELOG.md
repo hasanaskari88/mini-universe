@@ -1,3 +1,10 @@
+## Circuit stale-attempt recovery — 26 Desember 2026
+- PR #93 menutup attempt solo/room yang idle lebih dari 2 jam melalui RPC failure yang sudah ada, mempertahankan histori tanpa memberi poin. Cleanup berjalan saat request relevan; tidak ada polling, tabel, migration, atau perubahan Auth/RLS.
+- PR #94 memperbaiki dan mengunci owner scoping untuk jalur answer/resume agar hanya attempt milik user aktif yang dapat dibersihkan.
+- Final commit `48c658b0b03ded34bc554640492657f5ad434379`; PR CI, Main CI, dan Supabase Functions CI SUCCESS. Edge Function `racing-game` Production ACTIVE v23.
+- Code Archive run #51909764006, artifact `17896902937`, 745,316 bytes, SHA-256 `7e4617126627bb962368a4774aa130aea4899ff038c6bd63baa9942bf9136b9b`, retensi sampai 26 Maret 2027.
+- Tidak perlu Vercel deploy (frontend tidak berubah). E2E browser-close/dua perangkat masih pending.
+
 ## Panduan integrasi game HTML mandiri — 26 Desember 2026
 - Menambahkan panduan onboarding game HTML yang sudah ada agar dapat masuk Hub Game tanpa rewrite Next.js: registry, aset publik, allowlist wrapper, sesi server, kontrak postMessage, submit hasil, replay, dan pengujian.
 - Memisahkan game kuis yang dapat memakai snapshot soal server dari game arcade dengan skor bebas yang memerlukan aturan reward terverifikasi; skor browser tidak dipercaya.
