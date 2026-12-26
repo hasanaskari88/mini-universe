@@ -1477,3 +1477,10 @@ Menunggu PR CI dan Main CI. Production deployment hanya dilakukan setelah seluru
 - Code Archive #51877779427 SUCCESS; artifact `17884546735`, 701.779 bytes, SHA-256 `ac62e94d0ddea2d1c177797e8e0730932804f3c8a221c575846ce5c5c8730ccc`, retensi sampai 26 Maret 2027.
 - Batas: E2E browser dengan dua akun/perangkat dan simulasi respons jaringan hilang secara live belum dilakukan. Keduanya tetap pending dan tidak diklaim lulus.
 - Detail: `docs/CIRCUIT_ANSWER_RECOVERY_2026-12-26.md`.
+
+
+## Audit siklus room multiplayer — 26 Desember 2026
+- Tambah regression tests untuk safe room exit, host succession, room finish, idempotent start/readiness policy, Realtime reconnect snapshot, dan kart position resync.
+- Audit memastikan safe-exit dan pergantian host sudah ditangani migration yang ada; tidak ada perubahan runtime atau database.
+- Circuit tetap nonaktif; PostgreSQL integration test dan E2E dua perangkat pending.
+- Detail: `docs/RACING_ROOM_LIFECYCLE_AUDIT_2026-12-26.md`.
