@@ -1,3 +1,13 @@
+## Rilis batch #71 — 26 Desember 2026
+- PR #71 merged, commit `cd782acb291c27d4d48e8f062f6f6f37a0687491`.
+- CI PR dan main lulus: 218 game/regression tests, TypeScript, Production build, Supabase Functions CI, dan clean migration reset.
+- Migration Production tercatat sebagai `20261226045746_enable_html_hub_games_in_rooms`; nama file repo diselaraskan ke versi aktual.
+- Supabase `racing-lobby` aktif versi 12. Constraint room Production memuat dua HTML games; keduanya `is_active=true`.
+- Vercel Production READY `dpl_2YrH96Zd6CkFteqyrZT313XKSjaV`, commit `cd782ac`; smoke utama, Hub Game, dua game HTML, route player, Login HTTP 200. Runtime error scan satu jam bersih.
+- Catatan smoke menemukan return link salah ke `/lounge/room`; PR #72 memperbaikinya ke route nyata `/lounge`. Sampai PR #72 dirilis, gunakan tombol kembali setelah update.
+- Code Archive run #51899852458, artifact `17893645467` (715,184 bytes), SHA-256 `50435b4adce6d67c159c7359111e5588cfe5518d28d517deaeb3f7daa709a06a`, retained until 26 March 2027.
+- Multiplayer yang dirilis adalah shared room/simultaneous start; setiap pemain memainkan ronde masing-masing dan mendapat poin di ledger normal. Bukan sinkronisasi gerakan realtime. E2E dua perangkat tetap pending.
+
 ## Batch #71 — jembatan multiplayer ringan Hub Game HTML — 26 Desember 2026
 - Room Lounge kini dapat memilih Dikejar Macan dan Charlie Sirkus 3D. Host mengirim satu sinyal mulai; anggota membuka game yang sama dengan match ID bersama.
 - Setiap pemain tetap menjalankan ronde sendiri. Poin memakai jalur sesi/ledger yang sudah ada, satu kali saat ronde selesai; boleh diulang. Tidak ada tabel atau polling per soal.
