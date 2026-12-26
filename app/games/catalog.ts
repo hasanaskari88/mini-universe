@@ -49,4 +49,18 @@ export const universeGames: UniverseGame[] = [
     resultPolicy: "record-on-finish",
     enabled: true,
   },
+  {
+    id: "tantangan-ingatan",
+    href: "/games/tantangan-ingatan.html",
+    title: "Tantangan Ingatan",
+    subtitle: "Pasangkan Perkalian & Pembagian",
+    description: "Buka kartu dan cocokkan operasi matematika dengan hasilnya dalam permainan ingatan yang santai.",
+    emoji: "🧠",
+    theme: "school",
+    tag: "MATEMATIKA",
+    playMode: "solo",
+    launchMode: "standalone",
+    resultPolicy: "local-only",
+    enabled: true,
+  },
 ];

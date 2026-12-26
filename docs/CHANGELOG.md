@@ -1742,3 +1742,9 @@ Arah alternatif paling ringan bila kelak diminta: tambahkan konteks room/match o
 - Audit pembersihan room expired dan potensi race dengan join/start; tidak ditemukan bug runtime yang terbukti.
 - Tambah tiga regression tests; tidak ada perubahan runtime, schema, Supabase, frontend, atau deployment.
 - Laporan: `docs/ROOM_EXPIRY_CLEANUP_AUDIT_2026-12-26.md`.
+
+
+## Batch #108 — Tantangan Ingatan (26 Desember 2026)
+- Tambah game lokal baru untuk mencocokkan delapan pasangan fakta perkalian/pembagian dasar.
+- Tambah logika deck teruji, timer/langkah/progres, tombol acak ulang, dan tautan portal Lounge.
+- Game tidak menulis ke Supabase atau Poin Universe. Detail: `docs/TANTANGAN_INGATAN_2026-12-26.md`.

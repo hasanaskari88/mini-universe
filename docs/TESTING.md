@@ -744,3 +744,8 @@ Audit statis dan query Production read-only bukan bukti uji transaksi paralel at
 ## Batch #107 — room expiry cleanup
 - Regression coverage memeriksa cleanup hanya menghapus room waiting yang expired, join/start mengunci row room sebelum memproses expiry, dan penghapusan room mempertahankan attempt history melalui `ON DELETE SET NULL`.
 - Tes ini memeriksa kontrak source/migration; bukan simulasi transaksi paralel PostgreSQL atau E2E dua perangkat.
+
+
+## Batch #108 — Tantangan Ingatan
+- `scripts/tantangan-ingatan.test.mjs` memeriksa jumlah/keunikan kartu, hasil operasi, rentang operand/hasil, shuffle deterministik, validasi pasangan, format timer, integrasi katalog Lounge, dan tidak adanya panggilan backend.
+- Tes dijalankan sebagai bagian `npm run test:games`; browser visual/E2E tetap perlu diperiksa manual.

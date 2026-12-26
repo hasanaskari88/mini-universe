@@ -2374,3 +2374,9 @@ Arah alternatif paling ringan bila kelak diminta: tambahkan konteks room/match o
 - Audit menemukan cleanup hanya menghapus room `waiting` yang `expires_at`-nya sudah lewat. RPC join dan start mengunci row room sebelum perubahan; foreign key Production memastikan membership cascade tetapi attempt history dipertahankan melalui `ON DELETE SET NULL`.
 - Tidak ditemukan race condition yang terbukti. Ditambahkan regression tests untuk filter cleanup, serialisasi join/start terhadap expiry, dan preservasi histori attempt. Tidak ada runtime/DB/deployment changes.
 - Detail: [laporan Batch #107](ROOM_EXPIRY_CLEANUP_AUDIT_2026-12-26.md).
+
+
+## Batch #108 — Tantangan Ingatan (26 Desember 2026)
+- Menambahkan mini-game lokal Tantangan Ingatan pada portal Lounge. Delapan pasangan fakta perkalian/pembagian dasar, langkah, timer, acak ulang, dan layar selesai.
+- Logika murni dipisahkan pada `public/games/tantangan-ingatan-core.mjs`; game tidak memanggil Supabase/Realtime dan tidak menyimpan hasil akun. Katalog menandai `resultPolicy: local-only`.
+- Regression suite ditambahkan ke `test:games`. Detail: [laporan Batch #108](TANTANGAN_INGATAN_2026-12-26.md).
