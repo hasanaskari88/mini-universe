@@ -21,13 +21,13 @@ type SavedResult = {
 };
 
 const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+const launchBySlug: Record<string, string> = { "dikejar-macan": "/games/dikejar-macan.html", "charlie-sirkus-3d": "/games/sirkus-3d.html" };
 
 export default function UniverseGamePlayerPage() {
   const params = useParams<{ slug: string }>();
   const slug = String(params.slug ?? "");
   const [launch, setLaunch] = useState("");
   const [roomReturnUrl, setRoomReturnUrl] = useState("/games");
-  const launchBySlug: Record<string, string> = { "dikejar-macan": "/games/dikejar-macan.html", "charlie-sirkus-3d": "/games/sirkus-3d.html" };
   const safeLaunch = launchBySlug[slug] === launch ? launch : "";
 
   useEffect(() => {
@@ -35,7 +35,7 @@ export default function UniverseGamePlayerPage() {
     setLaunch(params.get("launch") || launchBySlug[slug] || "");
     const roomId = params.get("roomId") ?? "";
     if (uuidPattern.test(roomId)) setRoomReturnUrl("/lounge/room");
-  }, []);
+  }, [slug]);
 
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const savingRef = useRef(false);
