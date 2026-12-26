@@ -68,6 +68,8 @@ test("HTML games record partial or zero-answer rounds when the player is caught 
   assert.match(migration, /if answer_value is not null then/);
   assert.match(migration, /reward_points := correct_total \* target\.points_per_correct/);
   assert.match(migration, /if target\.status = 'completed' then/);
+  assert.match(migration, /'duplicate', true/);
+  assert.match(migration, /'duplicate', false/);
 });
 
 test("partial answer arrays still preserve the five-question denominator and idempotent session completion", async () => {
