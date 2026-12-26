@@ -1,3 +1,9 @@
+## Batch #111 — Penyegaran visual Serpentine 3D dan Tantangan Ingatan 3D (26 Desember 2026)
+- Serpentine: kepala ular dengan mata, moncong, lidah, badan bersegmen, apel berpedestal/marker, dan detail taman 3D.
+- Tantangan Ingatan: papan 3D Three.js, ubin 3D bertekstur canvas, raycaster untuk pointer, animasi reveal, dan efek gerak ringan. Core permainan tidak berubah.
+- Regression tests visual/integrasi diperluas; tidak ada backend/Supabase atau perubahan katalog game.
+- Detail: [laporan Batch #111](3D_VISUAL_REFRESH_2026-12-26.md).
+
 ## Batch #110 — Tarik Tambang 3D Rebutan Kuis (26 Desember 2026)
 - Menambahkan permainan 3D dua tim pada satu layar dengan rebutan tombol, soal matematika, pergerakan tali, kesempatan mencuri, dan kondisi menang.
 - Menambahkan modul state murni dan regression tests ke `test:games`; katalog menandai mode cooperative/local-only.
