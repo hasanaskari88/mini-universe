@@ -136,6 +136,8 @@ Deno.serve(async(req:Request)=>{
   if(roomError||!room)return reply({error:"Room tidak ditemukan."},404);
   if(room.game_slug!=="grisan-circuit")return reply({error:"Room ini bukan room Grisan Circuit."},409);
   const inactive=await requireActiveCircuit(admin);if(inactive)return inactive;
+  const {data:ownMembership,error:ownMemberError}=await admin.from("racing_room_players").select("player_id").eq("room_id",roomId).eq("player_id",userData.user.id).maybeSingle();
+  if(ownMemberError||!ownMembership)return reply({error:"Kamu bukan anggota room ini."},403);
   if(room.status==="starting"||room.status==="racing"){
    try { await expireStaleAttempts(admin,{roomId}); }
    catch { return reply({error:"Status attempt lama belum dapat dibersihkan. Coba lagi."},503); }
@@ -152,8 +154,6 @@ Deno.serve(async(req:Request)=>{
    if(existingAttemptError)return reply({error:"Status balapan belum dapat diperiksa."},500);
    if(existingAttempt&&existingAttempt.status!=="active")return reply({attemptFinished:true});
   }
-  const {data:ownMembership,error:ownMemberError}=await admin.from("racing_room_players").select("player_id").eq("room_id",roomId).eq("player_id",userData.user.id).maybeSingle();
-  if(ownMemberError||!ownMembership)return reply({error:"Kamu bukan anggota room ini."},403);
   const {data:members,error:membersError}=await admin.from("racing_room_players")
    .select("player_id").eq("room_id",roomId);
   if(membersError||!members?.length)return reply({error:"Daftar pemain room belum dapat dimuat."},500);
