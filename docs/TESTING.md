@@ -3,6 +3,10 @@
 - [x] Integration source test katalog, renderer Three.js, kontrol sentuh/keyboard, dan ketiadaan backend calls.
 - [ ] Browser smoke test visual desktop/HP, WebGL, dan interaksi dua tim satu perangkat.
 - [ ] E2E lintas perangkat tidak termasuk cakupan game local-only.
+- [x] PR CI #51933344568 SUCCESS; Main CI #51933467824 SUCCESS: 277/277 tests, Content Pack validation, TypeScript, dan Production build.
+- [x] Vercel Production deployment `dpl_ZXZQEvY5uV1NWeSRNY97d6H1dXzB` READY.
+- [x] Code Archive run #51933467818 SUCCESS; artifact `17906571272`, SHA-256 `ba7b3a9751c4b08161fa60c99aa8536be164f59acfaffd98a1703a2d9794175e`.
+
 
 Detail: [laporan Tarik Tambang 3D](TARIK_TAMBANG_3D_2026-12-26.md).
 
