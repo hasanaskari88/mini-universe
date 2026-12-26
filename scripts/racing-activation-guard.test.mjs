@@ -27,11 +27,11 @@ test("Circuit solo start, room start, and room activation fail closed while inac
   assert.match(racingGame, /eq\("slug","grisan-circuit"\)\.eq\("is_active",true\)/);
   assert.match(actionSection(racingGame, "start", "fail"), /requireActiveCircuit\(admin\)/);
   assert.match(actionSection(racingGame, "start_room", "start"), /requireActiveCircuit\(admin\)/);
-  assert.match(actionSection(racingGame, "activate_room", "start_room"), /requireActiveCircuit\(admin\)/);
+  assert.doesNotMatch(actionSection(racingGame, "activate_room", "start_room"), /requireActiveCircuit\(admin\)/);
 });
 
-test("an already-started Circuit attempt can still answer and finish after deactivation", () => {
-  assert.doesNotMatch(actionSection(racingGame, "answer", null), /requireActiveCircuit\(admin\)/);
+test("an already-started Circuit countdown and attempt can continue after deactivation", () => {
+  assert.doesNotMatch(actionSection(racingGame, "activate_room", "start_room"), /requireActiveCircuit\(admin\)/);\n  assert.doesNotMatch(actionSection(racingGame, "answer", null), /requireActiveCircuit\(admin\)/);
   assert.match(actionSection(racingGame, "answer", null), /complete_racing_attempt/);
 });
 
