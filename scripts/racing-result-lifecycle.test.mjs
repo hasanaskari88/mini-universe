@@ -142,3 +142,26 @@ test("solo exit failures remain visible outside the quiz panel", async () => {
   const soloExitLink = page.indexOf('aria-label="Kembali ke Lounge">← Lounge</Link>}', roomBranch);
   assert.ok(soloExitLink > roomBranch && roomExitError > soloExitLink && header > roomExitError);
 });
+
+
+test("room sync failures do not turn an already committed Circuit result into a failed answer response", async () => {
+  const handler = await read("../supabase/functions/racing-game/index.ts");
+  const syncStart = handler.indexOf("async function syncRoomRaceStatus");
+  const syncEnd = handler.indexOf("\nDeno.serve", syncStart);
+  const sync = handler.slice(syncStart, syncEnd);
+  assert.match(sync, /if\(roomError\)throw new Error\("room_status_lookup_failed"\)/);
+  assert.match(sync, /if\(updateError\)throw new Error\("room_start_sync_failed"\)/);
+  assert.match(sync, /if\(attemptError\)throw new Error\("room_attempt_lookup_failed"\)/);
+  assert.match(sync, /if\(finishError\)throw new Error\("room_finish_sync_failed"\)/);
+
+  const answerStart = handler.indexOf('if(body.action==="answer")');
+  const answer = handler.slice(answerStart);
+  assert.match(answer, /if\(finished\)\{[\s\S]*?complete_racing_attempt/);
+  assert.match(answer, /let roomSyncPending=false;[\s\S]*?try \{ await syncRoomRaceStatus\(admin,attempt\.room_id\); \}[\s\S]*?catch \{ roomSyncPending=true; \}/);
+  assert.match(answer, /nextQuestion:next,roomSyncPending/);
+});
+
+test("completed room status can be reconciled on the next room reconnect even when no attempt is stale", async () => {
+  const handler = await read("../supabase/functions/racing-game/index.ts");
+  assert.match(handler, /if\(filters\.roomId\)affectedRooms\.add\(filters\.roomId\);\s*for\(const roomId of affectedRooms\)await syncRoomRaceStatus\(admin,roomId\)/);
+});

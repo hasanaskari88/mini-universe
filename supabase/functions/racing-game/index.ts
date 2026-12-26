@@ -84,6 +84,7 @@ async function expireStaleAttempts(
   expired.push(attempt.id);
   if(attempt.room_id)affectedRooms.add(attempt.room_id);
  }
+ if(filters.roomId)affectedRooms.add(filters.roomId);
  for(const roomId of affectedRooms)await syncRoomRaceStatus(admin,roomId);
  if(closeFailed)throw new Error("stale_attempt_close_failed");
  return expired;
@@ -91,16 +92,20 @@ async function expireStaleAttempts(
 async function syncRoomRaceStatus(admin: any, roomId: string) {
  const {data:room,error:roomError}=await admin.from("racing_rooms")
   .select("id,game_slug,status,started_at").eq("id",roomId).maybeSingle();
- if(roomError||!room)return;
+ if(roomError)throw new Error("room_status_lookup_failed");
+ if(!room)return;
  if(room.status==="starting"&&room.started_at&&Date.parse(room.started_at)<=Date.now()){
-  await admin.from("racing_rooms").update({status:"racing",updated_at:new Date().toISOString()})
+  const {error:updateError}=await admin.from("racing_rooms").update({status:"racing",updated_at:new Date().toISOString()})
    .eq("id",roomId).eq("status","starting");
+  if(updateError)throw new Error("room_start_sync_failed");
  }
- const {data:attempts}=await admin.from("racing_attempts")
+ const {data:attempts,error:attemptError}=await admin.from("racing_attempts")
   .select("status").eq("room_id",roomId).eq("attempt_type","race");
+ if(attemptError)throw new Error("room_attempt_lookup_failed");
  if(attempts?.length>=2&&attempts.every((item:{status:string})=>["completed","failed"].includes(item.status))){
-  await admin.from("racing_rooms").update({status:"finished",updated_at:new Date().toISOString()})
+  const {error:finishError}=await admin.from("racing_rooms").update({status:"finished",updated_at:new Date().toISOString()})
    .eq("id",roomId).in("status",["starting","racing"]);
+  if(finishError)throw new Error("room_finish_sync_failed");
  }
 }
 Deno.serve(async(req:Request)=>{
@@ -214,11 +219,12 @@ Deno.serve(async(req:Request)=>{
   const {data:failedAttempt,error:failedAttemptError}=await admin.from("racing_attempts")
    .select("room_id,attempt_type").eq("id",attemptId).eq("player_id",userData.user.id).maybeSingle();
   if(failedAttemptError)return reply({error:"Data room petualangan belum dapat dimuat."},500);
-  if(failedAttempt?.room_id){
-   if(failedAttempt.attempt_type==="race")await syncRoomRaceStatus(admin,failedAttempt.room_id);
-   else await notifyRoomChanged(admin,failedAttempt.room_id);
-  }
-  return reply({failed:true});
+  let roomSyncPending=false;
+  if(failedAttempt?.room_id&&failedAttempt.attempt_type==="race"){
+   try { await syncRoomRaceStatus(admin,failedAttempt.room_id); }
+   catch { roomSyncPending=true; }
+  }else if(failedAttempt?.room_id)await notifyRoomChanged(admin,failedAttempt.room_id);
+  return reply({failed:true,roomSyncPending});
  }
  if(body.action==="resume"){
   const attemptId=typeof body.attemptId==="string"?body.attemptId:"";
@@ -259,10 +265,13 @@ Deno.serve(async(req:Request)=>{
    });
    if(completeError)return reply({error:"Hasil balapan belum dapat disimpan. Coba lagi."},500);
    if(!completed)return reply({error:"Jawaban sudah diproses atau permainan berubah. Muat ulang permainan."},409);
-   if(attempt.room_id){
-    if(attempt.attempt_type==="race")await syncRoomRaceStatus(admin,attempt.room_id);
-    else await notifyRoomChanged(admin,attempt.room_id);
-   }
+   let roomSyncPending=false;
+   if(attempt.room_id&&attempt.attempt_type==="race"){
+    try { await syncRoomRaceStatus(admin,attempt.room_id); }
+    catch { roomSyncPending=true; }
+   }else if(attempt.room_id)await notifyRoomChanged(admin,attempt.room_id);
+   const next=finished||!nextQuestion?null:publicQuestion(nextQuestion,attempt.current_round+1);
+   return reply({correct:right,gain,correctCount,boost,finished,points,hint:q.hint,nextQuestion:next,roomSyncPending});
   }else{
    const update={current_round:attempt.current_round+1,correct_count:correctCount,boost,question:nextQuestion,updated_at:now,question_started_at:now};
    const {data:changed,error:updateError}=await admin.from("racing_attempts").update(update).eq("id",attempt.id).eq("player_id",userData.user.id).eq("current_round",expectedRound).eq("status","active").select("id").maybeSingle();
