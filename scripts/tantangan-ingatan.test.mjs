@@ -14,3 +14,16 @@ test("restarting during a mismatch clears the pending reveal timer", async () =>
   assert.match(html, /if\(mismatchTimer!==null\)\{clearTimeout\(mismatchTimer\);mismatchTimer=null;\}/);
   assert.match(html, /mismatchTimer=setTimeout\(\(\)=>\{mismatchTimer=null;/);
 });
+
+test("3D memory board renders real Three.js tiles with raycast interaction and animated reveal", async () => {
+ const html=await readFile(new URL("../public/games/tantangan-ingatan.html",import.meta.url),"utf8");
+ assert.match(html,/THREE\.WebGLRenderer/);
+ assert.match(html,/new THREE\.BoxGeometry/);
+ assert.match(html,/new THREE\.CanvasTexture/);
+ assert.match(html,/new THREE\.Raycaster/);
+ assert.match(html,/canvas\.addEventListener\("pointerdown",onPointer\)/);
+ assert.match(html,/tile\.scale\.y=\.18\+Math\.sin\(d\.flip\*Math\.PI\)\*\.82/);
+ assert.match(html,/d\.face\.visible=d\.flip>\.5/);
+ assert.match(html,/mismatchTimer=setTimeout/);
+ assert.doesNotMatch(html,/supabase|fetch\(|XMLHttpRequest|GrisanUniverseResult/);
+});

@@ -29,16 +29,66 @@ function init3D(){
  camera=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,.1,100);camera.position.set(0,15,17);camera.lookAt(0,0,0);
  renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;
  scene.add(new THREE.HemisphereLight(0xeaffff,0x39705a,2));const sun=new THREE.DirectionalLight(0xffffff,2.1);sun.position.set(-7,14,9);sun.castShadow=true;scene.add(sun);
- const ground=new THREE.Mesh(new THREE.PlaneGeometry(GRID_SIZE,GRID_SIZE),new THREE.MeshStandardMaterial({color:0x45b879,roughness:.95}));ground.rotation.x=-Math.PI/2;ground.position.y=-.06;ground.receiveShadow=true;scene.add(ground);
+ const ground=new THREE.Mesh(new THREE.PlaneGeometry(30,30),new THREE.MeshStandardMaterial({color:0x45b879,roughness:.95}));ground.rotation.x=-Math.PI/2;ground.position.y=-.06;ground.receiveShadow=true;scene.add(ground);
  const grid=new THREE.GridHelper(GRID_SIZE,GRID_SIZE,0x267a62,0x69c990);grid.position.y=-.035;scene.add(grid);
+ const pathMat=new THREE.MeshStandardMaterial({color:0xf4d98b,roughness:.9});
+ const path=new THREE.Mesh(new THREE.PlaneGeometry(GRID_SIZE-1,GRID_SIZE-1),new THREE.MeshStandardMaterial({color:0x57c783,roughness:1}));path.rotation.x=-Math.PI/2;path.position.y=-.045;scene.add(path);
+ const treePositions=[[-12,-11],[-4,-12],[4,-12],[12,-11],[-12,0],[12,0],[-12,11],[-4,12],[4,12],[12,11]];
+ treePositions.forEach(([x,z],i)=>{const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.12,.18,1.1,8),new THREE.MeshStandardMaterial({color:0x95613b}));trunk.position.set(x,.5,z);scene.add(trunk);const crown=new THREE.Mesh(new THREE.SphereGeometry(.75,14,12),new THREE.MeshStandardMaterial({color:[0x42a96b,0x57bd75,0x32965e][i%3]}));crown.position.set(x,1.35,z);crown.scale.set(1.2,1,.95);crown.castShadow=true;scene.add(crown)});
+ for(let i=0;i<8;i++){const stone=new THREE.Mesh(new THREE.CylinderGeometry(.16,.2,.22,10),pathMat);stone.position.set(i%2?half+.65:-half-.65,.08,(i-4)*2);scene.add(stone)}
  const borderMat=new THREE.MeshStandardMaterial({color:0x176b63});for(let i=0;i<4;i++){const wall=new THREE.Mesh(new THREE.BoxGeometry(GRID_SIZE+.3,.5,.35),borderMat);wall.position.set(0,.2,i<2?(i===0?-half-.5:half+.5):0);if(i>=2){wall.rotation.y=Math.PI/2;wall.position.set(i===2?-half-.5:half+.5,.2,0)}scene.add(wall)}
  for(let i=0;i<28;i++){const flower=new THREE.Mesh(new THREE.SphereGeometry(.12,8,6),new THREE.MeshStandardMaterial({color:[0xffe66d,0xff7aa2,0xffffff][i%3]}));flower.position.set((Math.random()-.5)*GRID_SIZE,.12,(Math.random()-.5)*GRID_SIZE);scene.add(flower)}
  clock=new THREE.Clock();window.addEventListener("resize",resize);animate();
 }
 function resize(){if(!renderer)return;camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.7))}
 function clearSnake(){for(const m of segments)scene.remove(m);segments=[]}
-function drawSnake(){while(segments.length<snake.length){const mesh=new THREE.Mesh(new THREE.SphereGeometry(.42,18,14),segments.length===0?materials.head:materials.body);mesh.castShadow=true;scene.add(mesh);segments.push(mesh)}while(segments.length>snake.length)scene.remove(segments.pop());snake.forEach((p,i)=>{segments[i].position.copy(world(p));segments[i].scale.setScalar(i===0?1.05:Math.max(.72,1-i*.012));if(i===0){segments[i].rotation.y=Math.atan2(direction.x,direction.z)}})}
-function placeApple(){if(apple){scene.remove(apple);if(apple.userData.stem)scene.remove(apple.userData.stem)}if(appleLabel)scene.remove(appleLabel);const occupied=new Set(snake.map(p=>p.x+","+p.z)),free=[];for(let x=1;x<GRID_SIZE-1;x++)for(let z=1;z<GRID_SIZE-1;z++)if(!occupied.has(x+","+z))free.push({x,z});if(!free.length){finish(true);return}const p=free[Math.floor(Math.random()*free.length)];apple=new THREE.Mesh(new THREE.SphereGeometry(.34,18,14),materials.apple);apple.position.copy(world(p));apple.position.y=.65;apple.castShadow=true;scene.add(apple);apple.userData.grid=p;const stem=new THREE.Mesh(new THREE.CylinderGeometry(.035,.045,.2,7),materials.gold);stem.position.set(apple.position.x,.99,apple.position.z);scene.add(stem);apple.userData.stem=stem}
+function makeSnakeSegment(index){
+ const group=new THREE.Group();
+ const bodyColor=index===0?0x20a77e:(index%2?0x27c98e:0x19b77f);
+ const bodyMat=new THREE.MeshStandardMaterial({color:bodyColor,roughness:.38});
+ const bellyMat=new THREE.MeshStandardMaterial({color:0xffdca0,roughness:.62});
+ const orb=(geo,mat,x,y,z)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=true;group.add(m);return m};
+ if(index===0){
+  orb(new THREE.SphereGeometry(.48,24,18),bodyMat,0,0,0).scale.set(1.12,.88,1.08);
+  orb(new THREE.SphereGeometry(.27,18,12),bodyMat,0,-.12,.34).scale.set(1.15,.72,1.05);
+  orb(new THREE.SphereGeometry(.29,18,12),bellyMat,0,-.29,.12).scale.set(1.05,.36,1.2);
+  for(const side of [-1,1]){
+   orb(new THREE.SphereGeometry(.145,16,12),new THREE.MeshStandardMaterial({color:0xffffff}),side*.28,.28,.18);
+   orb(new THREE.SphereGeometry(.075,12,10),new THREE.MeshStandardMaterial({color:0x152d39}),side*.3,.28,.29);
+   orb(new THREE.SphereGeometry(.025,8,6),new THREE.MeshBasicMaterial({color:0xffffff}),side*.315,.31,.35);
+   orb(new THREE.SphereGeometry(.035,8,6),new THREE.MeshStandardMaterial({color:0x174c3d}),side*.12,-.02,.57);
+  }
+  const tongue=new THREE.Mesh(new THREE.CylinderGeometry(.025,.035,.35,8),new THREE.MeshStandardMaterial({color:0xff456b}));tongue.rotation.x=Math.PI/2;tongue.position.set(0,-.12,.72);group.add(tongue);
+  for(const side of [-1,1]){const fork=new THREE.Mesh(new THREE.CylinderGeometry(.012,.02,.17,6),tongue.material);fork.rotation.x=Math.PI/2-.45;fork.position.set(side*.045,-.13,.88);group.add(fork)}
+ }else{
+  orb(new THREE.SphereGeometry(.39,20,16),bodyMat,0,0,0).scale.set(1,.88,1.05);
+  orb(new THREE.SphereGeometry(.27,16,12),bellyMat,0,-.23,.04).scale.set(1,.32,1.12);
+  const ridge=orb(new THREE.SphereGeometry(.12,12,8),new THREE.MeshStandardMaterial({color:0x8af0b5}),0,.31,-.02);ridge.scale.set(.75,.45,1.2);
+ }
+ return group;
+}
+function drawSnake(){
+ while(segments.length<snake.length){const group=makeSnakeSegment(segments.length);scene.add(group);segments.push(group)}
+ while(segments.length>snake.length)scene.remove(segments.pop());
+ snake.forEach((p,i)=>{const mesh=segments[i];mesh.position.copy(world(p));mesh.position.y=.55+Math.sin(performance.now()*.006-i*.65)*.025;mesh.scale.setScalar(i===0?1.04:Math.max(.72,1-i*.009));mesh.rotation.y=Math.atan2(direction.x,direction.z)});
+}
+function placeApple(){
+ if(apple){scene.remove(apple);if(apple.userData.stem)scene.remove(apple.userData.stem);if(apple.userData.leaf)scene.remove(apple.userData.leaf);if(apple.userData.marker)scene.remove(apple.userData.marker)}
+ if(appleLabel)scene.remove(appleLabel);
+ const occupied=new Set(snake.map(p=>p.x+","+p.z)),free=[];
+ for(let x=1;x<GRID_SIZE-1;x++)for(let z=1;z<GRID_SIZE-1;z++)if(!occupied.has(x+","+z))free.push({x,z});
+ if(!free.length){finish(true);return}
+ const p=free[Math.floor(Math.random()*free.length)],pos=world(p);
+ apple=new THREE.Group();apple.userData.grid=p;apple.position.set(pos.x,.62,pos.z);
+ const red=new THREE.MeshStandardMaterial({color:0xef3f4d,roughness:.27}),green=new THREE.MeshStandardMaterial({color:0x42b95d,roughness:.4});
+ for(const side of [-1,1]){const fruit=new THREE.Mesh(new THREE.SphereGeometry(.24,20,16),red);fruit.position.set(side*.13,0,0);fruit.scale.set(1,.9,1);fruit.castShadow=true;apple.add(fruit)}
+ const stem=new THREE.Mesh(new THREE.CylinderGeometry(.025,.035,.18,8),new THREE.MeshStandardMaterial({color:0x754526}));stem.position.set(0,.28,0);apple.add(stem);
+ const leaf=new THREE.Mesh(new THREE.SphereGeometry(.11,12,8),green);leaf.position.set(.12,.32,0);leaf.scale.set(1.6,.45,.7);leaf.rotation.z=.35;apple.add(leaf);
+ const pedestal=new THREE.Mesh(new THREE.CylinderGeometry(.48,.58,.12,32),new THREE.MeshStandardMaterial({color:0xffd45c,metalness:.2,roughness:.35}));pedestal.position.set(0,-.49,0);apple.add(pedestal);
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(.62,.035,8,32),new THREE.MeshBasicMaterial({color:0xfff19a}));ring.rotation.x=Math.PI/2;ring.position.y=-.4;apple.add(ring);
+ apple.castShadow=true;scene.add(apple);
+ const marker=new THREE.Mesh(new THREE.ConeGeometry(.12,.28,12),new THREE.MeshBasicMaterial({color:0xfff1a8}));marker.position.set(pos.x,1.6,pos.z);scene.add(marker);apple.userData.marker=marker;
+}
 function setHud(){$("score").textContent=score;$("best").textContent=best}
 function startGame(){score=0;questionIndex=0;snake=createInitialSnake();direction={x:1,z:0};queuedDirection={x:1,z:0};stepClock=0;stepDelay=.22;growNext=false;paused=false;running=true;quizOpen=false;ended=false;clearSnake();drawSnake();placeApple();$("start").classList.add("hidden");$("end").classList.add("hidden");$("quiz").classList.add("hidden");$("pause").textContent="Ⅱ";$("hint").textContent="Ambil apel untuk membuka soal. Jawaban benar membuat ular bertambah panjang!";setHud()}
 function requestDirection(next){if(!running||paused||quizOpen||ended||isOppositeDirection(direction,next))return;queuedDirection=next}
@@ -48,7 +98,7 @@ function step(){direction=queuedDirection;const next=nextHeadPosition(snake[0],d
 function burst(pos){if(!pos)return;for(let i=0;i<12;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(.07,6,5),materials.gold);m.position.copy(pos);m.userData.velocity=new THREE.Vector3((Math.random()-.5)*.16,Math.random()*.15,(Math.random()-.5)*.16);scene.add(m);particles.push({mesh:m,life:1})}}
 function finish(won){running=false;ended=true;best=Math.max(best,score);try{localStorage.setItem("grisan-serpentine-best",String(best))}catch{}$("endTitle").textContent=won?"Papan Penuh! Hebat!":"Ups, Ular Menabrak!";$("finalScore").textContent=score;$("finalBest").textContent=best;$("end").classList.remove("hidden");setHud()}
 function togglePause(){if(ended||quizOpen||!snake.length)return;paused=!paused;running=!paused;$("pause").textContent=paused?"▶":"Ⅱ";$("hint").textContent=paused?"Permainan dijeda. Tekan ▶ untuk lanjut.":"Ayo lanjutkan!";if(!paused)stepClock=0}
-function animate(){requestAnimationFrame(animate);const dt=Math.min(clock?.getDelta?.()||0,.05);if(running&&!paused&&!quizOpen&&!ended){stepClock+=dt;if(stepClock>=stepDelay){stepClock=0;step()}}for(let i=particles.length-1;i>=0;i--){const p=particles[i];p.life-=dt*1.8;p.mesh.position.addScaledVector(p.mesh.userData.velocity,dt*60);p.mesh.scale.setScalar(Math.max(.01,p.life));if(p.life<=0){scene.remove(p.mesh);particles.splice(i,1)}}if(apple){apple.rotation.y+=dt*1.4;apple.position.y=.65+Math.sin(performance.now()*.003)*.08;if(apple.userData.stem)apple.userData.stem.position.y=apple.position.y+.34}renderer.render(scene,camera)}
+function animate(){requestAnimationFrame(animate);const dt=Math.min(clock?.getDelta?.()||0,.05);if(running&&!paused&&!quizOpen&&!ended){stepClock+=dt;if(stepClock>=stepDelay){stepClock=0;step()}}for(let i=particles.length-1;i>=0;i--){const p=particles[i];p.life-=dt*1.8;p.mesh.position.addScaledVector(p.mesh.userData.velocity,dt*60);p.mesh.scale.setScalar(Math.max(.01,p.life));if(p.life<=0){scene.remove(p.mesh);particles.splice(i,1)}}if(apple){apple.rotation.y+=dt*.8;apple.position.y=.62+Math.sin(performance.now()*.003)*.09;if(apple.userData.marker){apple.userData.marker.position.y=1.62+Math.sin(performance.now()*.004)*.12}}renderer.render(scene,camera)}
 function key(e){const map={ArrowUp:{x:0,z:-1},w:{x:0,z:-1},ArrowDown:{x:0,z:1},s:{x:0,z:1},ArrowLeft:{x:-1,z:0},a:{x:-1,z:0},ArrowRight:{x:1,z:0},d:{x:1,z:0}};const next=map[e.key]||map[e.key.toLowerCase()];if(next){e.preventDefault();requestDirection(next)}if(e.key===" "){e.preventDefault();togglePause()}}
 document.addEventListener("keydown",key);document.querySelectorAll(".joy").forEach(b=>{const move=()=>{const dirs={up:{x:0,z:-1},down:{x:0,z:1},left:{x:-1,z:0},right:{x:1,z:0}};requestDirection(dirs[b.dataset.dir])};b.addEventListener("pointerdown",e=>{e.preventDefault();move()})});
 $("startBtn").addEventListener("click",startGame);$("again").addEventListener("click",startGame);$("pause").addEventListener("click",togglePause);

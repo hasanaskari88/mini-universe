@@ -64,3 +64,17 @@ test("3D game is registered, touch accessible, local-only and has no backend cal
   assert.match(html, /hitsSnake\(next,snake,growNext\)/);
   assert.doesNotMatch(html, /supabase|fetch\(|XMLHttpRequest|GrisanUniverseResult/);
 });
+
+test("Serpentine 3D uses recognizable snake character parts and a clear floating apple target", async () => {
+ const html=await readFile(new URL("../public/games/serpentine-3d.html",import.meta.url),"utf8");
+ assert.match(html,/function makeSnakeSegment/);
+ assert.match(html,/SphereGeometry\(\.145/);
+ assert.match(html,/SphereGeometry\(\.075/);
+ assert.match(html,/MeshStandardMaterial\(\{color:0xff456b\}\)/);
+ assert.match(html,/function placeApple/);
+ assert.match(html,/new THREE\.Group\(\);apple\.userData\.grid=p/);
+ assert.match(html,/TorusGeometry\(\.62/);
+ assert.match(html,/userData\.marker/);
+ assert.match(html,/mesh\.position\.y=\.55\+Math\.sin/);
+ assert.doesNotMatch(html,/supabase|fetch\(|XMLHttpRequest|GrisanUniverseResult/);
+});

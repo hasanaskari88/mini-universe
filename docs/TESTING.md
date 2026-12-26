@@ -1,3 +1,11 @@
+## Batch #111 — Visual refresh Serpentine dan Tantangan Ingatan 3D
+- [x] Serpentine: soal, pilihan, gerak, batas, tabrakan, pertumbuhan, skor, karakter kepala/mata/lidah, tubuh bersegmen, apel, pedestal, marker, dan local-only.
+- [x] Tantangan Ingatan: deck 8 pasangan, aritmetika, shuffle, matching, timer, mismatch timer cleanup, Three.js renderer, BoxGeometry, CanvasTexture, raycaster, pointer interaction, animasi reveal, dan local-only.
+- [x] Kedua test terdaftar di `npm run test:games`.
+- [ ] Browser visual/WebGL smoke test desktop dan HP masih pending; tidak diklaim lulus.
+- [ ] CI PR/Main, Content Pack validation, TypeScript, Production build, archive dan Production deploy dicatat setelah hasil tersedia.
+- Detail: [laporan Batch #111](3D_VISUAL_REFRESH_2026-12-26.md).
+
 ## Tarik Tambang 3D — Batch #110
 - [x] Unit tests bank soal, aritmetika, pilihan unik, state ronde, rebutan, validasi tim, jawaban benar/salah, kesempatan mencuri, perpindahan tali, dan kondisi menang.
 - [x] Integration source test katalog, renderer Three.js, kontrol sentuh/keyboard, dan ketiadaan backend calls.
