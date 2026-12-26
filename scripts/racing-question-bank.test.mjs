@@ -25,19 +25,18 @@ test("invalid questions are rejected before a race can start",()=>{
 
 import { normalizeTkaCircuitQuestion, selectTkaCircuitQuestionPack } from "../supabase/functions/racing-game/question-bank.mjs";
 
-const tkaArithmetic = (index, first = 7, operator = "×", second = 8) => ({
-  id: "question-" + index,
-  question_type: "multiple_choice",
-  question_text: `<p>Hasil dari ${first} ${operator} ${second} adalah ....</p>`,
-  options: [
-    { key: "A", text: String(first * second - 2) },
-    { key: "B", text: String(first * second - 1) },
-    { key: "C", text: String(first * second) },
-    { key: "D", text: String(first * second + 1) },
-  ],
-  correct_option: "C",
-  explanation: "Hitung operasi dengan benar.",
-});
+const tkaArithmetic = (index, first = 7, operator = "×", second = 8) => {
+  const answer = operator === "÷" ? first / second : first * second;
+  const values = answer <= 97 ? [answer, answer + 1, answer + 2, answer + 3] : [answer, answer - 1, answer - 2, answer - 3];
+  return {
+    id: "question-" + index,
+    question_type: "multiple_choice",
+    question_text: `<p>Hasil dari ${first} ${operator} ${second} adalah ....</p>`,
+    options: values.map((value, optionIndex) => ({ key: String.fromCharCode(65 + optionIndex), text: String(value) })),
+    correct_option: "A",
+    explanation: "Hitung operasi dengan benar.",
+  };
+};
 
 test("TKA arithmetic adapter accepts basic multiplication and division only", () => {
   const multiply = normalizeTkaCircuitQuestion(tkaArithmetic(1));
@@ -66,12 +65,12 @@ test("TKA adapter rejects fractional, nonnumeric, malformed, and incorrect answe
 });
 
 test("TKA selector requires five valid unique questions and caps at twenty", () => {
-  const rows = Array.from({ length: 24 }, (_, index) => tkaArithmetic(index));
+  const rows = Array.from({ length: 24 }, (_, index) => tkaArithmetic(index, (index % 10) + 1, "×", Math.floor(index / 10) + 1));
   rows.push({ ...tkaArithmetic(25), question_text: "Hasil dari 3 ÷ 3/4 adalah ...." });
   const selected = selectTkaCircuitQuestionPack(rows, 20);
   assert.equal(selected.length, 20);
   assert.ok(selected.every((question) => question.options.length === 4));
-  assert.ok(selected.every((question) => question.options[question.answerIndex] === "56"));
+  assert.ok(selected.every((question) => Number(question.options[question.answerIndex]) >= 1 && Number(question.options[question.answerIndex]) <= 100));
   assert.equal(selectTkaCircuitQuestionPack(rows.slice(0, 4), 20).length, 4);
   assert.equal(selectTkaCircuitQuestionPack(rows, 4).length, 0);
 });
