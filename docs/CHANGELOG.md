@@ -1415,3 +1415,9 @@ Menunggu PR CI dan Main CI. Production deployment hanya dilakukan setelah seluru
 - Vercel Production deployment `dpl_5ZxQHizeZjdGbLfnPRbr24PR6Pe9` READY untuk commit yang sama; alias `https://mini-universe.vercel.app` aktif (`aliasError=null`). Build Vercel selesai, TypeScript selesai, seluruh halaman statis terbangun.
 - Smoke check Production: `/`, `/login`, dan `/admin` mengembalikan HTTP 200; tanpa sesi, `/admin` diarahkan ke login. Runtime error scan 1 jam: tidak ditemukan error.
 - Batas: admin UI terautentikasi, submit batch akun dummy, verifikasi kartu PIN, login siswa, dan uji riwayat lintas perangkat belum dilakukan. E2E tersebut tetap pending dan tidak diklaim lulus.
+
+## Adapter aritmetika TKA untuk Grisan Circuit — 26 Desember 2026
+- Circuit kini dapat memakai paket TKA yang dipasangkan admin melalui cache privat Grisan, dengan filter ketat untuk perkalian 1–10/pembagian bulat dan empat opsi angka 0–100.
+- Jika paket tidak memiliki minimal lima soal yang cocok, Circuit otomatis memakai bank soal lokal yang sudah dikurasi; soal pecahan/nonaritmetika tidak masuk ke balapan.
+- Solo dan room memakai loader server yang sama; kunci tetap privat di snapshot attempt. Tidak ada perubahan schema, assignment, akun, poin, atau gameplay.
+- Detail dan batas verifikasi: docs/GRISAN_CIRCUIT_TKA_ADAPTER_2026-12-26.md.
