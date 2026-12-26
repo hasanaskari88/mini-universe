@@ -48,3 +48,34 @@ test("room catalog exposes both HTML games as playable shared-room choices", asy
     assert.equal(catalog.find((game) => game.slug === slug)?.enabled, true);
   }
 });
+
+test("HTML games record partial or zero-answer rounds when the player is caught before finishing all quiz stops", async () => {
+  const [macan, circus, bridge, page, edge, migration] = await Promise.all([
+    read("../public/games/dikejar-macan.html"),
+    read("../public/games/sirkus-3d.html"),
+    read("../public/games/universe-result-bridge.js"),
+    read("../app/games/play/[slug]/page.tsx"),
+    read("../supabase/functions/universe-games/index.ts"),
+    read("../supabase/migrations/20261226052000_allow_partial_html_game_results.sql"),
+  ]);
+
+  assert.match(macan, /function reportUniverseResult\(\) \{\s*if \(resultReported\) return;/);
+  assert.match(circus, /function reportUniverseResult\(\) \{\s*if \(resultReported\) return;/);
+  assert.match(bridge, /result\.answers\.length > 5/);
+  assert.match(page, /value\.answers\.length > 5/);
+  assert.match(edge, /answers\.length > 20/);
+  assert.match(migration, /jsonb_array_length\(p_answers\) > target\.total_questions/);
+  assert.match(migration, /if answer_value is not null then/);
+  assert.match(migration, /reward_points := correct_total \* target\.points_per_correct/);
+  assert.match(migration, /if target\.status = 'completed' then/);
+  assert.match(migration, /'duplicate', true/);
+  assert.match(migration, /'duplicate', false/);
+});
+
+test("partial answer arrays still preserve the five-question denominator and idempotent session completion", async () => {
+  const migration = await read("../supabase/migrations/20261226052000_allow_partial_html_game_results.sql");
+  assert.match(migration, /'totalQuestions', target\.total_questions/);
+  assert.match(migration, /'universe-game:' \|\| target\.id::text/);
+  assert.match(migration, /on conflict \(reference_key\) do nothing/);
+  assert.match(migration, /for update/);
+});

@@ -208,7 +208,7 @@ Deno.serve(async (req: Request) => {
     const sessionId = typeof body.sessionId === "string" ? body.sessionId : "";
     const answers = body.answers;
     if (!/^[0-9a-f-]{36}$/i.test(sessionId) || !Array.isArray(answers) ||
-        answers.length < 1 || answers.length > 20 ||
+        answers.length > 20 ||
         answers.some((value) => !Number.isInteger(value))) {
       return reply({ error: "Ringkasan jawaban tidak valid." }, 400);
     }
