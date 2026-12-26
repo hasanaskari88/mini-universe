@@ -1,3 +1,12 @@
+## Hasil CI, rilis Production & Code Archive Batch #112
+
+- PR [#112](https://github.com/heins14/grisan-universe/pull/112) merged; merge commit `2d1d007f591f3dfe0dcb46b7c93523d981aa155f`.
+- PR CI [#51938938390](https://github.com/heins14/grisan-universe/actions/runs/51938938390) SUCCESS: 281/281 game/regression tests, 4/4 Content Pack tests, Content Pack validation, TypeScript check, dan Production build lulus.
+- Main CI [#51939056527](https://github.com/heins14/grisan-universe/actions/runs/51939056527) SUCCESS; semua gerbang sama lulus.
+- Vercel deployment `dpl_4rddTGJz8NyxuKtX5z6FsAzDi8B3` READY, target Production, alias `https://mini-universe.vercel.app`; bukan Preview.
+- Perubahan tidak menyentuh Supabase/backend/database/Auth/RLS/dependency dan tidak menghapus game lain.
+- Browser visual/WebGL langsung di desktop dan HP belum diuji; status ini tetap dicatat sebagai pending meskipun CI dan deploy berhasil.
+
 ## Batch #112 — Serpentine Snow Course & Memory Render Fix (26 Desember 2026)
 - Serpentine: tema arena salju pegunungan, lintasan es, grid gelap, pinus bersalju, dekorasi 3D dan ular jingga kontras.
 - Tantangan Ingatan: perbaiki urutan inisialisasi deck penyebab layar hitam dan tambahkan error state bila Three.js/WebGL tidak tersedia.
