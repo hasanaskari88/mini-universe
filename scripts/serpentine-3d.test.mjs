@@ -36,7 +36,8 @@ test("movement, bounds and collision handle tail movement correctly", () => {
   assert.equal(isInsideGrid({x:GRID_SIZE,z:0}), false);
   assert.equal(hitsSnake({x:1,z:1}, snake, false), false);
   assert.equal(hitsSnake({x:1,z:1}, snake, true), true);
-  assert.deepEqual(applySnakeStep(snake,{x:2,z:3}), [{x:2,z:3},{x:2,z:2}]);
+  assert.deepEqual(applySnakeStep(snake,{x:2,z:3}), [{x:2,z:3},{x:2,z:2},{x:1,z:2}]);
+  assert.equal(applySnakeStep(snake,{x:2,z:3},true).length, 4);
   assert.equal(applySnakeStep([], {x:1,z:1}).length, 0);
 });
 test("answer and local best score validation are safe", () => {
