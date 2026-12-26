@@ -122,8 +122,8 @@ test("Circuit room start/reconnect is membership-scoped and returns only the cal
   assert.doesNotMatch(action, /return reply\(\{[^}]*attempts:session\.attempts/);
 
   const rpc = sqlFunction(optionalReadySql, "start_racing_room");
-  assert.match(rpc, /revoke all on function public\.start_racing_room\(uuid, uuid, jsonb\) from public, anon, authenticated/i);
-  assert.match(rpc, /grant execute on function public\.start_racing_room\(uuid, uuid, jsonb\) to service_role/i);
+  assert.ok(optionalReadySql.includes("revoke all on function public.start_racing_room(uuid, uuid, jsonb) from public, anon, authenticated;"));
+  assert.ok(optionalReadySql.includes("grant execute on function public.start_racing_room(uuid, uuid, jsonb) to service_role;"));
 });
 
 test("Circuit room standings rank completed attempts only with deterministic tie-breaks", () => {
