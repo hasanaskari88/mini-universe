@@ -2087,3 +2087,13 @@ Lounge browser memakai warna ceria, header identitas ringkas, dropdown Jelajahi 
 - Ditambahkan `scripts/racing-room-lifecycle.test.mjs` ke `npm run test:games` untuk mencegah regresi kontrak tersebut.
 - Batch test/docs only: tidak ada deployment, schema, RPC, RLS, Auth, secret, dependency, atau data change. Circuit tetap nonaktif. PostgreSQL integration dan E2E dua perangkat masih pending.
 - Detail: `docs/RACING_ROOM_LIFECYCLE_AUDIT_2026-12-26.md`.
+
+
+## Rilis audit siklus room multiplayer — 26 Desember 2026
+- PR #67 merged, commit `e001601dc17bf58a04d24b1188a8be7741ca5951`; audit/test batch hanya menambah regression tests dan dokumentasi.
+- PR CI #51886704477 SUCCESS dan Main CI #51886803788 SUCCESS: Content Pack tests, seluruh `test:games` (termasuk enam kontrak room lifecycle), Content Pack validation, TypeScript, dan Production build lulus.
+- Code Archive #51886803801 SUCCESS; artifact `17886919521`, 705.099 bytes, SHA-256 `7c094c171b4a3090554668b32021bae980b4d931f9eac20bb88e836caded6a84`, retensi sampai 26 Maret 2027.
+- Tidak ada runtime code, Edge Function, schema, migration, RPC, RLS, Auth, secret, dependency, atau data yang diubah. Karena itu tidak diperlukan Vercel Production deploy atau Supabase redeploy; website live tetap pada deployment sebelumnya.
+- Audit read-only mengonfirmasi `grisan-circuit=false` dan `misi-pulau=true`. Circuit tetap nonaktif.
+- PostgreSQL integration test dan E2E dua akun/perangkat belum dilakukan; tidak diklaim lulus. Regression tests ini memverifikasi kontrak migration/source secara statis.
+- Detail: `docs/RACING_ROOM_LIFECYCLE_AUDIT_2026-12-26.md`.
