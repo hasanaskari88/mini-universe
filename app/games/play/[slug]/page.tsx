@@ -34,7 +34,7 @@ export default function UniverseGamePlayerPage() {
     const params = new URLSearchParams(window.location.search);
     setLaunch(params.get("launch") || launchBySlug[slug] || "");
     const roomId = params.get("roomId") ?? "";
-    if (uuidPattern.test(roomId)) setRoomReturnUrl("/lounge/room");
+    if (uuidPattern.test(roomId)) setRoomReturnUrl("/lounge");
   }, [slug]);
 
   const iframeRef = useRef<HTMLIFrameElement>(null);
