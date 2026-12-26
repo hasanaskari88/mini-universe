@@ -5,7 +5,7 @@ import { readFile } from "node:fs/promises";
 const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
 
 test("HTML Hub Game room migration permits only the existing two games plus current room games", async () => {
-  const sql = await read("../supabase/migrations/20261226130000_enable_html_hub_games_in_rooms.sql");
+  const sql = await read("../supabase/migrations/20261226045746_enable_html_hub_games_in_rooms.sql");
   assert.match(sql, /game_slug in \('grisan-circuit', 'misi-pulau', 'dikejar-macan', 'charlie-sirkus-3d'\)/);
   assert.match(sql, /p_game_slug not in \('grisan-circuit', 'misi-pulau', 'dikejar-macan', 'charlie-sirkus-3d'\)/);
   assert.match(sql, /grant execute on function public\.create_racing_room\(text, uuid, smallint, text\)\s+to service_role/i);
