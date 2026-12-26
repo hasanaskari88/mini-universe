@@ -38,3 +38,14 @@ Diperbarui: 26 Desember 2026.
 - E2E dua akun/perangkat (buat room, join, countdown, lima soal, finish, leaderboard, keluar) belum dilakukan secara nyata.
 - Visual QA WebGL lintas perangkat/browser belum dilakukan. Tidak mengklaim keduanya lulus.
 - Jika uji nyata menemukan masalah, perbaiki sebagai batch kecil dan simpan hasilnya; jangan mengubah database atau akun tanpa kebutuhan.
+
+
+## Klarifikasi batas multiplayer HTML Hub Game — 26 Desember 2026
+Audit lanjutan terhadap kode dan schema Production memastikan:
+- Room HTML mengirim satu broadcast `game_start` dengan `roomId` dan `matchId` yang sama ke seluruh anggota.
+- Halaman `/games/play/[slug]` saat ini hanya memakai `roomId` untuk menampilkan jalur kembali ke Lounge. `matchId` tidak diteruskan ke aksi `universe-games start`.
+- Tabel `universe_game_sessions` belum memiliki kolom `room_id` atau `match_id`. Completion RPC menyimpan hasil per pemain dan memberi poin ke akun masing-masing; belum ada agregasi hasil per room.
+- Room HTML tidak otomatis berubah ke status `finished` ketika semua sesi individual selesai. Anggota dapat kembali ke Lounge lalu keluar dari room; host terakhir yang keluar akan menghapus room.
+- Jadi fitur ini adalah **shared-start + sesi individual + poin akun**, bukan multiplayer real-time atau klasemen hasil per room. Ini batas yang disengaja/tercatat, bukan sesuatu yang boleh diklaim sudah selesai.
+
+Arah alternatif paling ringan bila kelak diminta: tambahkan konteks room/match opsional hanya saat start, simpan satu hasil per pemain saat game selesai, lalu hitung status/rekap room satu kali. Tetap tanpa sinkronisasi per soal, tanpa polling, dan tanpa networking gerakan pemain. Jangan menambah schema atau beban Supabase sebelum benar-benar dibutuhkan.
