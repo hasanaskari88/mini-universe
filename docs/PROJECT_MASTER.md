@@ -2380,3 +2380,12 @@ Arah alternatif paling ringan bila kelak diminta: tambahkan konteks room/match o
 - Menambahkan mini-game lokal Tantangan Ingatan pada portal Lounge. Delapan pasangan fakta perkalian/pembagian dasar, langkah, timer, acak ulang, dan layar selesai.
 - Logika murni dipisahkan pada `public/games/tantangan-ingatan-core.mjs`; game tidak memanggil Supabase/Realtime dan tidak menyimpan hasil akun. Katalog menandai `resultPolicy: local-only`.
 - Regression suite ditambahkan ke `test:games`. Detail: [laporan Batch #108](TANTANGAN_INGATAN_2026-12-26.md).
+
+## Rilis Batch #108 — 26 Desember 2026
+- PR [#108](https://github.com/heins14/grisan-universe/pull/108) merged ke `main`, commit `6a0d88f663106b91262f57c232a5852b879f5173`.
+- PR CI [#51925378639](https://github.com/heins14/grisan-universe/actions/runs/51925378639) SUCCESS; Main CI [#51925513595](https://github.com/heins14/grisan-universe/actions/runs/51925513595) SUCCESS. Game/regression suite 262/262 lulus; Content Pack tests 4/4, validasi Content Pack, TypeScript, dan Production build lulus.
+- Code Archive [#51925513613](https://github.com/heins14/grisan-universe/actions/runs/51925513613) SUCCESS; artifact `17903556113`, 780.484 byte, SHA-256 `b81d8de35d30ab88b247ffd003616b4b2f62ebf5c29a7d52ab10a6fea2425a60`, retensi sampai 26 Maret 2027.
+- Vercel Production READY: deployment `dpl_B6ZwPaeHewNqK1FGbWNNwaqA6fxN`, commit sama, alias `https://mini-universe.vercel.app`. Tidak membuat Preview deployment.
+- Tidak ada Supabase deployment, schema/migration/RPC/Auth/RLS, data, atau dependency baru. Game ini lokal-only dan tidak masuk Poin Universe/Hall of Fame.
+- E2E visual/browser pada perangkat nyata belum dilakukan; CI dan build bukan pengganti uji manual. Tidak diklaim lulus.
+- Detail: [laporan Batch #108](TANTANGAN_INGATAN_2026-12-26.md).
