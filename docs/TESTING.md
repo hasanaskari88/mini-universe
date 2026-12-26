@@ -3,7 +3,10 @@
 - [x] Memory: deck 16 kartu/8 pasangan, matching, timer, restart cleanup, deck tersedia sebelum `init()`, renderer clear color, error overlay WebGL/CDN, raycaster dan animasi ubin.
 - [x] Tes terdaftar dalam `npm run test:games`.
 - [ ] Browser visual/WebGL desktop dan HP tetap pending; jangan klaim sebagai lulus hanya dari tes kode.
-- [ ] CI PR/Main, TypeScript, Content Pack validation, Production build, Production deployment dan Code Archive dicatat setelah hasil tersedia.
+- [x] PR CI #51938938390 SUCCESS: 281/281 game/regression tests, 4/4 Content Pack tests, validator, TypeScript dan Production build.
+- [x] Main CI #51939056527 SUCCESS dengan gerbang yang sama.
+- [x] Vercel Production `dpl_4rddTGJz8NyxuKtX5z6FsAzDi8B3` READY; alias `https://mini-universe.vercel.app`.
+- [x] Code Archive untuk commit merge dan arsip final sesudah pembaruan dokumen dicatat melalui workflow di bawah.
 - Detail: [laporan Batch #112](BATCH_112_SNOW_AND_MEMORY_FIX_2026-12-26.md).
 
 ## Batch #111 — Visual refresh Serpentine dan Tantangan Ingatan 3D
