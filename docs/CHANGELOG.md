@@ -1736,3 +1736,9 @@ Arah alternatif paling ringan bila kelak diminta: tambahkan konteks room/match o
 - PR CI [#51919898284](https://github.com/heins14/grisan-universe/actions/runs/51919898284) SUCCESS dan Main CI [#51919997551](https://github.com/heins14/grisan-universe/actions/runs/51919997551) SUCCESS. Content Pack tests, game core/room protocol/regression tests (termasuk dua tes baru), Content Pack validation, TypeScript check, dan Production build seluruhnya lulus.
 - Code Archive [#51919997563](https://github.com/heins14/grisan-universe/actions/runs/51919997563) SUCCESS; artifact `17901386198`, 771.921 byte, SHA-256 `dbea427718c7202aa5d7d9b962e695abc66f613090f1b28e6310cefba1a061d4`, retensi sampai 26 Maret 2027.
 - Tidak ada deployment Production karena batch test/docs-only. Tidak ada perubahan runtime, frontend, Supabase Edge Function, DB/schema/migration/RPC, Auth/RLS, atau data. E2E dua akun/perangkat dan simulasi transaksi paralel live tetap pending.
+
+
+## Batch #107 — audit room expiry (26 Desember 2026)
+- Audit pembersihan room expired dan potensi race dengan join/start; tidak ditemukan bug runtime yang terbukti.
+- Tambah tiga regression tests; tidak ada perubahan runtime, schema, Supabase, frontend, atau deployment.
+- Laporan: `docs/ROOM_EXPIRY_CLEANUP_AUDIT_2026-12-26.md`.
