@@ -38,3 +38,14 @@ Pengujian dua akun/perangkat sungguhan, kondisi reconnect Realtime nyata, dan ve
 - Migration `20261226052000_allow_partial_html_game_results.sql` mengubah batas array jawaban menjadi maksimal jumlah soal dan melewati indeks yang belum dijawab. Edge Function, iframe bridge, dan kedua HTML game menerima hasil parsial.
 - Regression tests menutup early Game Over, array kosong/parsial, batas lima soal, idempotensi sesi, dan denominator total lima soal. CI/clean migration reset menunggu hasil PR.
 - Production belum diubah; deployment hanya setelah seluruh CI PR dan main lulus.
+
+## Batch #75 — rekap hasil parsial HTML Hub Game — 26 Desember 2026
+- PR #75 merged, commit `7d6d317983bb1785718b61c5f26cd9af1b746253`.
+- Root cause: kedua game HTML hanya mengirim hasil jika semua lima soal dijawab. Sekarang Game Over/Victory selalu mengirim prefix jawaban yang sudah dikerjakan, termasuk array kosong; jawaban benar yang sudah dijawab tetap mendapat poin, soal yang belum dijawab tidak mendapat poin.
+- `complete_universe_game_session` tetap memeriksa kepemilikan sesi, mengunci row, menghitung poin dari snapshot server, dan menghindari duplikasi. Response sekarang memberi penanda `duplicate` true/false agar UI tidak memberi kesan poin baru saat retry.
+- Migration `20261226052000_allow_partial_html_game_results.sql` diterapkan di Supabase Production. Query verifikasi: fungsi menerima array parsial, mengembalikan duplicate marker, `service_role` dapat execute, `authenticated` tidak dapat execute.
+- Edge Function `universe-games` aktif versi 7, `verify_jwt=true`; perubahan mempertahankan konfigurasi sebelumnya.
+- CI PR dan main lulus: 214 game/regression tests, TypeScript, Production build, Supabase Functions CI, dan clean migration reset.
+- Vercel Production READY: `dpl_FyMjcCqDZWSGxoSoQjcMuRP18KLs`, commit `7d6d317`; alias `https://mini-universe.vercel.app`. Smoke `/`, `/games`, `/lounge`, dua player route, dua file HTML, `/login`: HTTP 200. Runtime error scan satu jam bersih.
+- Code Archive run #51902296512, artifact `17893288935`, 719,811 bytes, SHA-256 `47913f6b4e5f4112ca14873fc1f5031daaeeeab6de65a7594bd6a9794aba7d71`, retensi sampai 26 Maret 2027.
+- Pengujian dua akun/perangkat nyata masih belum dilakukan; batch ini tidak mengklaim E2E multiplayer lulus. Tidak ada perubahan tabel, RLS, Auth, atau data pemain.
