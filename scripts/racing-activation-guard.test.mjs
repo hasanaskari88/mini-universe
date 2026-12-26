@@ -22,7 +22,7 @@ function lobbyActionSection(source, action, nextAction) {
   return source.slice(start, end < 0 ? source.length : end);
 }
 
-test("Circuit solo start, room start, and room activation fail closed while inactive", () => {
+test("Circuit solo and room starts fail closed while inactive", () => {
   assert.match(racingGame, /async function requireActiveCircuit\(admin: any\)/);
   assert.match(racingGame, /eq\("slug","grisan-circuit"\)\.eq\("is_active",true\)/);
   assert.match(actionSection(racingGame, "start", "fail"), /requireActiveCircuit\(admin\)/);
