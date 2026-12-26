@@ -1,3 +1,9 @@
+## Batch #111 — Penyegaran visual Serpentine 3D dan Tantangan Ingatan 3D (26 Desember 2026)
+- Serpentine kini memakai karakter ular yang lebih terbaca (kepala, mata, lidah, badan bersegmen) dan target apel yang jelas dengan penanda; taman diberi detail 3D.
+- Tantangan Ingatan diperbarui menjadi papan 3D Three.js dengan ubin bertekstur, raycasting sentuh/klik, animasi reveal, timer dan aturan pasangan yang tetap sama.
+- Tidak menghapus game lain, tidak mengubah alur soal, tidak menambah backend/Supabase.
+- Detail dan status verifikasi: [laporan Batch #111](docs/3D_VISUAL_REFRESH_2026-12-26.md).
+
 ## Batch #110 — Tarik Tambang 3D Rebutan Kuis (26 Desember 2026)
 - Menambahkan arena 3D dua tim (Merah/Biru) untuk dimainkan pada satu layar/proyektor. Tim berebut tombol; tim tercepat menjawab soal matematika, jawaban benar menarik tali satu langkah.
 - Jawaban salah memberi satu kesempatan mencuri kepada tim lawan. Tim menang saat penanda mencapai garis akhir.
