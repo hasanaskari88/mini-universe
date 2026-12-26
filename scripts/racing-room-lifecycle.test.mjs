@@ -99,7 +99,7 @@ test("Misi Pulau finish re-checks current host atomically with the starting-to-f
   const end = lobby.indexOf('if (action === "chat")', start);
   assert.ok(start >= 0 && end > start);
   const finish = lobby.slice(start, end);
-  const update = finish.match(/\.update\(\{ status: "finished"[\\s\\S]*?\.maybeSingle\(\);/);
+  const update = finish.match(/\.update\(\{ status: "finished"[\s\S]*?\.maybeSingle\(\);/);
   assert.ok(update, "finish handler must conditionally update the room");
   assert.match(update[0], /\.eq\("status", "starting"\)/);
   assert.match(update[0], /\.eq\("host_player_id", userId\)/);
