@@ -152,7 +152,7 @@ export default function UniverseGamePlayerPage() {
         />
       ) : (
         <section role={sessionError ? "alert" : "status"} style={{ padding: 24 }}>
-          <p>{sessionError || (starting ? "Menyiapkan sesi permainan…" : "Alamat permainan tidak valid.")}</p>
+          <p>{sessionError || (safeLaunch ? (starting ? "Menyiapkan sesi permainan…" : "Sesi game belum tersedia.") : "Alamat permainan tidak valid.")}</p>
           {sessionError ? <button onClick={() => window.location.reload()} style={{ padding: "8px 12px", borderRadius: 10 }}>Coba lagi</button> : null}
           <p><Link href="/games" style={{ color: "#fcd34d" }}>Kembali ke Hub Game</Link></p>
         </section>
