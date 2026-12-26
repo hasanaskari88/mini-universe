@@ -1398,3 +1398,10 @@ Menunggu PR CI dan Main CI. Production deployment hanya dilakukan setelah seluru
 - Informasi sekolah disembunyikan dari UI dan proyeksi API sementara. Kolom DB dipertahankan untuk pengembangan multi-sekolah mendatang.
 - Kelas tetap dipilih sebelum membuat satu batch; daftar akun, reset PIN, edit nama/kelas, dan riwayat yang sudah ada tidak diubah.
 - Tes regresi ditambahkan untuk format input tab/pipe dan memastikan field sekolah tidak muncul pada UI/API. Detail: docs/PLAYER_MANAGER_BULK_SIMPLIFICATION_2026-12-26.md.
+
+
+## Batch penyederhanaan Pengelola Peserta — 26 Desember 2026
+- Tambah massal kini dapat menerima dua kolom hasil copy spreadsheet (username dan nama) dengan pemisah tab, atau format pipe lama. PIN otomatis unik 8 digit dibuat server dan ditampilkan pada kartu login; PIN khusus kolom ketiga tetap opsional.
+- Field sekolah disembunyikan dari UI dan API list. Kolom database tetap dipertahankan; kelas baru memakai konteks school_name yang sudah ada agar tidak membuat duplikasi kelas placeholder.
+- Tes regresi UI/API ditambahkan. Tidak ada migration, perubahan RLS/Auth policy, secrets, dependency, impor roster TKA, atau perubahan progres game.
+- Detail: docs/PLAYER_MANAGER_BULK_SIMPLIFICATION_2026-12-26.md. PR CI, Main CI, dan deployment harus diverifikasi sebelum batch dinyatakan rilis.
