@@ -16,7 +16,7 @@ Menyambungkan hasil dua game HTML di Hub Game ke riwayat Poin Universe tanpa mem
 - Halaman parent memvalidasi sumber pesan, origin, slug, session ID, jumlah jawaban, dan rentang indeks; lalu memanggil Edge Function `universe-games/complete`.
 - Reward dihitung server dari snapshot sesi dan ditulis ke ledger dengan reference key idempotent.
 - Batas kejujuran: indeks pilihan tetap berasal dari browser, sehingga ini mencegah pengiriman angka poin bebas tetapi belum merupakan anti-cheat yang dapat membuktikan setiap aksi bermain. Poin Universe dipakai untuk motivasi/ranking game, bukan sebagai nilai ujian resmi.
-- Parser riwayat aktivitas admin diperbarui agar format alasan baru (`Game: 3/5 jawaban benar`) menampilkan judul game, jumlah benar, total soal, dan poin dengan benar. Leaderboard overall sudah menjumlahkan semua event pada ledger yang sama.
+- Parser riwayat aktivitas admin diperbarui agar format alasan baru (`Game: 3/5 jawaban benar`) dan hasil Misi Pulau (`Misi Pulau: 20/20 soal, ...`) menampilkan judul game, jumlah benar, total soal, dan poin dengan benar. Leaderboard overall sudah menjumlahkan semua event pada ledger yang sama.
 - RPC legacy `record_universe_game_result` dicabut hak eksekusinya untuk semua role; jalur lama tidak lagi menjadi API reward browser.
 - Tidak ada tabel baru, tidak ada polling, dan tidak ada pencatatan gerakan/frame. Satu start dan satu complete per sesi normal.
 - Audit daftar migration Production menemukan delapan file migration yang sudah diterapkan memiliki timestamp repo berbeda dari versi yang tercatat di database. Nama file diselaraskan kembali ke versi Production agar `supabase db push` tidak menganggap migration lama sebagai migration baru dan mengulang perubahan yang sudah ada.
