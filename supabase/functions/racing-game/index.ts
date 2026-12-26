@@ -61,12 +61,12 @@ async function notifyRoomChanged(admin: any, roomId: string | null | undefined) 
 }
 async function expireStaleAttempts(
  admin: any,
- filters: { playerIds?: string[]; roomId?: string; attemptId?: string },
+ filters: { playerIds?: string[]; roomId?: string; attemptId?: string; playerId?: string },
 ): Promise<string[]> {
  const cutoff=getStaleAttemptCutoff();
  let query=admin.from("racing_attempts").select("id,player_id,room_id")
   .eq("status","active").lt("updated_at",cutoff);
- if(filters.attemptId)query=query.eq("id",filters.attemptId);
+ if(filters.attemptId)query=query.eq("id",filters.attemptId).eq("player_id",filters.playerId);
  else if(filters.roomId)query=query.eq("room_id",filters.roomId).eq("attempt_type","race");
  else if(filters.playerIds?.length)query=query.in("player_id",filters.playerIds).is("room_id",null).eq("attempt_type","practice");
  else return [];
@@ -221,7 +221,7 @@ Deno.serve(async(req:Request)=>{
  if(body.action==="resume"){
   const attemptId=typeof body.attemptId==="string"?body.attemptId:"";
   if(!/^[0-9a-f-]{36}$/i.test(attemptId))return reply({error:"Petualangan tidak valid."},400);
-  try { await expireStaleAttempts(admin,{attemptId}); }
+  try { await expireStaleAttempts(admin,{attemptId,playerId:userData.user.id}); }
   catch { return reply({error:"Status percobaan belum dapat diperiksa."},503); }
   const {data:attempt,error}=await admin.from("racing_attempts")
    .select("id,player_id,attempt_type,current_round,correct_count,boost,question,status")
