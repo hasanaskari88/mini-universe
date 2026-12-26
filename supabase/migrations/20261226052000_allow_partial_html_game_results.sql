@@ -35,6 +35,7 @@ begin
       'correctCount', target.correct_count,
       'totalQuestions', target.total_questions,
       'pointsAwarded', target.points_awarded,
+      'duplicate', true,
       'completedAt', target.completed_at
     );
   end if;
@@ -99,6 +100,7 @@ begin
     'correctCount', correct_total,
     'totalQuestions', target.total_questions,
     'pointsAwarded', reward_points,
+    'duplicate', false,
     'completedAt', p_completed_at
   );
 end;
