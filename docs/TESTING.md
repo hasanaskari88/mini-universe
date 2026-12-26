@@ -703,3 +703,11 @@ Audit statis dan query Production read-only bukan bukti uji transaksi paralel at
 - [x] Supabase Production racing-lobby versi 17 ACTIVE; source pascadeploy diverifikasi memuat host guard dan match ID pada rollback Hub Game. Bundle SHA-256 `5617e4c571b1eab102553544e90ce1945b5de08f6e7c44ef7b62acfe4fe373a1`.
 - [x] Code Archive #51918025340 artifact `17900775711`, 762.521 byte, SHA-256 `c57a21cd8253cd349c3194a9fa9f4b2cca433009f2e019162849bd3fb4cb059f`.
 - [ ] E2E dua akun/perangkat, broadcast gagal nyata, host handoff bersamaan, browser close, dan reconnect tetap pending.
+
+
+## Batch #104 — Guard aktivasi room Circuit
+- [x] Regression test memastikan conditional update status starting wajib mengembalikan row sebelum handler melaporkan activated.
+- [ ] PR CI dan Main CI: game/room regression suite, Content Pack tests/validation, TypeScript, Production build.
+- [ ] Supabase Functions CI dan deploy racing-game setelah seluruh CI lulus.
+- [ ] Code Archive commit main setelah merge.
+- [ ] E2E dua akun/perangkat dan simulasi leave/finish bersamaan dengan aktivasi tetap pending.
