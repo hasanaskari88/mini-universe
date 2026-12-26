@@ -19,6 +19,25 @@ test("game history parses correct answers separately from score", () => {
   assert.equal(row.status, "completed");
 });
 
+
+test("new server-session game results appear with title and correct answer totals", () => {
+  const row = mapGameHistory({
+    id: "game-session-1",
+    player_id: "player-1",
+    points_delta: 30,
+    activity_type: "universe_game",
+    reason: "Dikejar Macan: 3/5 jawaban benar",
+    created_at: "2026-12-26T04:00:00.000Z",
+  }, { username: "andi01", display_name: "Andi" }, { name: "6A", school_name: "SD Contoh" });
+
+  assert.equal(row.points, 30);
+  assert.equal(row.correct_count, 3);
+  assert.equal(row.total_questions, 5);
+  assert.equal(row.game_title, "Dikejar Macan");
+  assert.equal(row.attempt_type, "game");
+  assert.equal(row.status, "completed");
+});
+
 test("game history keeps safe fallbacks for legacy reason text", () => {
   const row = mapGameHistory({
     id: "game-legacy",
