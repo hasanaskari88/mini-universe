@@ -694,3 +694,12 @@ Audit statis dan query Production read-only bukan bukti uji transaksi paralel at
 - [x] Supabase Production racing-lobby versi 16 ACTIVE; source guard active_match_id + host diverifikasi.
 - [x] Code Archive #51917385252 artifact 17898899997, 760.402 byte, SHA-256 4bbcb6754ad6f530fdc8d92e34212ed59ccae9e7f99937a5c19ce3c79dca8e04.
 - [ ] E2E dua akun/perangkat, broadcast nyata, perpindahan host bersamaan, browser close, dan reconnect tetap pending.
+
+
+## Batch #103 — Pengaman rollback start Hub Game (26 Desember 2026)
+- [x] Regression test memeriksa rollback gagal broadcast mengunci room, status starting, active_match_id, dan host pemulai.
+- [ ] PR CI dan Main CI: seluruh game/room regressions, Content Pack tests/validation, TypeScript, dan Production build.
+- [ ] Supabase Functions CI: Deno type-check Edge Functions.
+- [ ] Supabase Production racing-lobby deploy dan verifikasi source.
+- [ ] Code Archive untuk commit main setelah merge.
+- [ ] E2E dua akun/perangkat, kegagalan broadcast nyata, dan host handoff bersamaan tetap pending; tidak diklaim lulus.
