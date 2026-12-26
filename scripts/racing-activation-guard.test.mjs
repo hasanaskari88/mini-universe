@@ -53,6 +53,6 @@ test("Circuit stays disabled in the room selector and the default chooses an ena
   assert.equal(roomCatalog.find((game) => game.slug === "grisan-circuit")?.enabled, false);
   assert.equal(roomCatalog.find((game) => game.slug === "misi-pulau")?.enabled, true);
   assert.match(roomPage, /useState\(\(\) => ROOM_GAME_OPTIONS\.find\(\(game\) => game\.enabled\)\?\.slug \?\? ""\)/);
-  assert.match(roomPage, /getRoomGame\("grisan-circuit"\)\?\.enabled \? <Link className="room-solo-button" href="\\/racing">/);
+  assert.match(roomPage, /getRoomGame\("grisan-circuit"\)\?\.enabled \? <Link className="room-solo-button" href="\/racing">/);
   assert.match(roomPage, /aria-disabled="true">🏎️ BALAPAN SOLO · SEGERA HADIR/);
 });
