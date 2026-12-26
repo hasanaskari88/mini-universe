@@ -1,3 +1,10 @@
+## Batch #103 — Pengaman rollback start Hub Game (26 Desember 2026)
+- Audit menemukan rollback saat broadcast `game_start` Hub Game gagal belum mengunci `host_player_id`, tidak seperti rollback Misi Pulau yang diperbaiki pada Batch #102.
+- Jika host berpindah ketika broadcast sedang diproses, respons gagal dari host lama masih dapat mengembalikan room ke waiting walau host sudah berubah.
+- Perbaikan menambahkan `.eq("host_player_id", userId)` ke conditional rollback yang sudah memeriksa room, status starting, dan active_match_id.
+- Regression test baru memastikan rollback mengikat room, status, match ID, dan host pemulai yang sama. Tidak ada perubahan UI/gameplay, schema/migration, RPC, Auth/RLS, atau data.
+- Detail: [laporan Batch #103](docs/HUB_GAME_START_ROLLBACK_HOST_GUARD_2026-12-26.md).
+
 ## Batch #102 — Pengaman rollback start Misi Pulau (26 Desember 2026)
 - Audit room lifecycle menemukan rollback ketika broadcast game_start Misi Pulau gagal hanya difilter oleh room_id dan status starting. Filter itu belum mengikat rollback ke active_match_id dan host yang memulai sesi.
 - Perbaikan: rollback mensyaratkan room_id, status=starting, active_match_id=matchId, dan host_player_id=userId.
