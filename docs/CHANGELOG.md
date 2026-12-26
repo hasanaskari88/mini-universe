@@ -1434,3 +1434,10 @@ Menunggu PR CI dan Main CI. Production deployment hanya dilakukan setelah seluru
 - Parser adapter TKA kini juga menerima format “Berapakah hasil 7 × 8?” yang digunakan bank lokal; variasi “Hasil 9 × 9 adalah …” dan ekspresi langsung ikut diuji.
 - Filter TKA tetap ketat. Tidak ada perubahan database, assignment, status aktif game, atau deployment sebelum CI.
 - Detail: `docs/CIRCUIT_ARITHMETIC_PROMPT_COMPATIBILITY_2026-12-26.md`.
+
+## Rilis parser aritmetika Circuit — 26 Desember 2026
+- PR #60 merged; PR CI dan Main CI seluruhnya SUCCESS untuk game regressions, Content Pack, TypeScript, Production build, dan Deno checks.
+- Parser adapter TKA diperbaiki untuk menerima format prompt bank lokal. Audit read-only mengonfirmasi 20/20 soal lokal valid dengan empat opsi angka unik dan kunci yang benar.
+- Supabase `racing-game` ACTIVE versi 19; Code Archive artifact `17881641992`, SHA-256 `19f4a00f7cdd0b74c5b50c55a1183ecf8d9898ca164214e487fedf07bd67acbc`.
+- Tidak ada Vercel deploy atau perubahan DB. Circuit tetap nonaktif dan assignment TKA belum ada; E2E browser/dua perangkat pending.
+- Detail: `docs/CIRCUIT_ARITHMETIC_PROMPT_COMPATIBILITY_2026-12-26.md`.
