@@ -119,6 +119,14 @@ export default function UniverseGamePlayerPage() {
     }
   }, []);
 
+  const trackSave = useCallback((result: GameResult) => {
+    const save = saveResult(result);
+    activeSaveRef.current = save;
+    void save.finally(() => {
+      if (activeSaveRef.current === save) activeSaveRef.current = null;
+    });
+  }, [saveResult]);
+
   useEffect(() => {
     if (!sessionId) return;
     const onMessage = (event: MessageEvent) => {
@@ -169,15 +177,11 @@ export default function UniverseGamePlayerPage() {
       if (!Array.isArray(value.answers) || value.answers.length > 5 ||
           value.answers.some(answer => !Number.isInteger(answer) || answer < 0 || answer > 3)) return;
       if (value.score !== undefined && !Number.isInteger(value.score)) return;
-      const save = saveResult(value as GameResult);
-      activeSaveRef.current = save;
-      void save.finally(() => {
-        if (activeSaveRef.current === save) activeSaveRef.current = null;
-      });
+      trackSave(value as GameResult);
     };
     window.addEventListener("message", onMessage);
     return () => window.removeEventListener("message", onMessage);
-  }, [slug, sessionId, saveResult]);
+  }, [slug, sessionId, trackSave]);
 
   const sendSessionToGame = () => {
     iframeRef.current?.contentWindow?.postMessage(
@@ -214,7 +218,7 @@ export default function UniverseGamePlayerPage() {
           <strong>{notice}</strong>
           {saved && <p style={{ margin: "6px 0 0" }}>+{saved.pointsAwarded} Poin Universe · {saved.correctCount}/{saved.totalQuestions} benar{saved.duplicate ? " · hasil sebelumnya sudah tercatat" : ""}</p>}
           {pending && !saving && !saved && (
-            <button onClick={() => void saveResult(pending)} style={{ marginTop: 10, padding: "8px 12px", borderRadius: 10, background: "#fff", color: "#7c2d12", fontWeight: 800 }}>
+            <button onClick={() => trackSave(pending)} style={{ marginTop: 10, padding: "8px 12px", borderRadius: 10, background: "#fff", color: "#7c2d12", fontWeight: 800 }}>
               Coba Simpan Lagi
             </button>
           )}
