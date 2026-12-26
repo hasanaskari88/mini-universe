@@ -18,7 +18,8 @@ test("Circuit server closes stale solo and room attempts through the existing fa
   assert.match(handler, /await syncRoomRaceStatus\(admin,roomId\)/);
   assert.match(handler, /expireStaleAttempts\(admin,\{playerIds:\[userData\.user\.id\]\}\)/);
   assert.match(handler, /expireStaleAttempts\(admin,\{roomId\}\)/);
-  assert.match(handler, /expireStaleAttempts\(admin,\{attemptId,playerId:userData\.user\.id\}\)/);
+  assert.equal((handler.match(/expireStaleAttempts\(admin,\{attemptId,playerId:userData\.user\.id\}\)/g) || []).length, 2);
+  assert.doesNotMatch(handler, /expireStaleAttempts\(admin,\{attemptId\}\)/);
   assert.match(handler, /if\(filters\.attemptId\)\{if\(!filters\.playerId\)return \[\];query=query\.eq\("id",filters\.attemptId\)\.eq\("player_id",filters\.playerId\);\}/);
   assert.match(handler, /for\(const roomId of affectedRooms\)await syncRoomRaceStatus\(admin,roomId\);\s*if\(closeFailed\)throw new Error/);
   assert.match(handler, /Sesi balapan berakhir karena tidak ada aktivitas selama 2 jam/);
