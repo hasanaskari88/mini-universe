@@ -30,3 +30,11 @@ CI PR dan main lulus: 218 game/regression tests (218 lulus, 0 gagal), TypeScript
 
 ## Belum diklaim
 Pengujian dua akun/perangkat sungguhan, kondisi reconnect Realtime nyata, dan verifikasi poin di akun siswa masih menunggu uji lapangan. CI statis bukan pengganti E2E tersebut.
+
+## Batch berikutnya — rekap ronde HTML yang berakhir lebih awal — 26 Desember 2026
+- Audit menemukan kedua HTML game hanya mengirim hasil jika kelima soal terjawab. Ronde yang berakhir Game Over lebih awal tidak tercatat sama sekali.
+- Perbaikan mempertahankan satu sesi per ronde dan satu pemanggilan `complete_universe_game_session`. Jawaban yang sudah dikerjakan tetap dihitung; soal yang belum dijawab tidak menambah poin. Ronde tanpa jawaban tetap ditutup sebagai sesi 0 poin.
+- Tidak ada tabel baru, polling, atau anti-cheat tambahan. RPC tetap mengunci sesi milik pemain, mengembalikan hasil jika dipanggil ulang, dan hanya memberi poin dari jawaban benar.
+- Migration `20261226052000_allow_partial_html_game_results.sql` mengubah batas array jawaban menjadi maksimal jumlah soal dan melewati indeks yang belum dijawab. Edge Function, iframe bridge, dan kedua HTML game menerima hasil parsial.
+- Regression tests menutup early Game Over, array kosong/parsial, batas lima soal, idempotensi sesi, dan denominator total lima soal. CI/clean migration reset menunggu hasil PR.
+- Production belum diubah; deployment hanya setelah seluruh CI PR dan main lulus.
