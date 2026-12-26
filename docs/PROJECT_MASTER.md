@@ -1996,3 +1996,9 @@ Lounge browser memakai warna ceria, header identitas ringkas, dropdown Jelajahi 
 - Auth UUID, password, role admin, avatar, poin, room, sesi dan riwayat game tetap terpisah. Tidak ada penyatuan database atau penyalinan data CBT.
 - Panel Pengelola Grisan sudah mendukung bulk-create per kelas (maksimal 100 baris) dengan password Grisan terpisah. Rekonsiliasi dua pemain lama wajib sebelum impor; jangan duplikasi akun atau menggabungkan berdasarkan nama.
 - Audit kode dan prosedur: docs/TKA_GRISAN_PROFILE_ALIGNMENT_2026-12-26.md. Tidak ada perubahan runtime/database/Production pada batch ini; impor dan E2E dummy masih menjadi gerbang operasional.
+
+
+## Batch penyederhanaan Pengelola Peserta — 26 Desember 2026
+- Tambah massal mendukung paste spreadsheet dua kolom username/nama (tab atau pipe); PIN otomatis 8 digit unik dibuat server dan tersedia dalam kartu login cetak/salin. Kolom ketiga PIN khusus tetap kompatibel.
+- Sekolah disembunyikan dari UI dan proyeksi API. Kolom DB tetap ada; kelas baru mewarisi school_name internal dari kelas tertua (fallback hanya jika belum ada kelas), sehingga data SD NEGERI GETASAN yang ada tetap konsisten.
+- Detail dan gerbang test/deployment: docs/PLAYER_MANAGER_BULK_SIMPLIFICATION_2026-12-26.md.
