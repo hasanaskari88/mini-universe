@@ -19,6 +19,14 @@ function makeQuestion(grade:number):StoredQuestion{
 }
 function publicQuestion(q:StoredQuestion,round:number){return {prompt:q.prompt,choices:q.choices,round,total:TOTAL};}
 
+async function requireActiveCircuit(admin: any): Promise<Response | null> {
+ const {data:game,error}=await admin.from("universe_games").select("slug")
+  .eq("slug","grisan-circuit").eq("is_active",true).maybeSingle();
+ if(error)return reply({error:"Status Grisan Circuit belum dapat diperiksa. Coba lagi."},503);
+ if(!game)return reply({error:"Grisan Circuit belum tersedia untuk dimainkan."},409);
+ return null;
+}
+
 async function loadCircuitQuestionPack(admin: any): Promise<unknown[] | null> {
  const {data:assignment,error:assignmentError}=await admin.from("universe_game_question_assignments")
   .select("package_id").eq("game_id","grisan-circuit").maybeSingle();
@@ -98,6 +106,7 @@ Deno.serve(async(req:Request)=>{
    .select("id,grade,game_slug,status,expires_at,host_player_id,started_at").eq("id",roomId).maybeSingle();
   if(roomError||!room)return reply({error:"Room tidak ditemukan."},404);
   if(room.game_slug!=="grisan-circuit")return reply({error:"Room ini bukan room Grisan Circuit."},409);
+  const inactive=await requireActiveCircuit(admin);if(inactive)return inactive;
   if(room.status==="waiting"&&room.host_player_id!==userData.user.id)return reply({error:"Hanya host yang dapat memulai balapan."},403);
   if(room.status!=="waiting"&&room.status!=="starting"&&room.status!=="racing")return reply({error:"Room belum siap dimulai."},409);
   if(room.status==="starting"||room.status==="racing"){
@@ -127,6 +136,7 @@ Deno.serve(async(req:Request)=>{
  if(body.action==="start"){
   const grade=Number(body.grade);if(![3,4,5,6].includes(grade))return reply({error:"Pilih kelas 3, 4, 5, atau 6."},400);
   if(typeof body.roomId==="string"&&body.roomId)return reply({error:"Mulai balapan room melalui Lounge."},410);
+  const inactive=await requireActiveCircuit(admin);if(inactive)return inactive;
   const attemptType="practice";
   const {data:activeAttempt,error:activeError}=await admin.from("racing_attempts")
    .select("id").eq("player_id",userData.user.id).eq("status","active").limit(1).maybeSingle();

@@ -1441,3 +1441,12 @@ Menunggu PR CI dan Main CI. Production deployment hanya dilakukan setelah seluru
 - Supabase `racing-game` ACTIVE versi 19; Code Archive artifact `17881641992`, SHA-256 `19f4a00f7cdd0b74c5b50c55a1183ecf8d9898ca164214e487fedf07bd67acbc`.
 - Tidak ada Vercel deploy atau perubahan DB. Circuit tetap nonaktif dan assignment TKA belum ada; E2E browser/dua perangkat pending.
 - Detail: `docs/CIRCUIT_ARITHMETIC_PROMPT_COMPATIBILITY_2026-12-26.md`.
+
+## Batch penguncian aktivasi game room — 26 Desember 2026
+- Audit read-only Production: `grisan-circuit.is_active=false`, `misi-pulau.is_active=true`. Sebelumnya room catalog/allowlist masih mengaktifkan Circuit dan Edge Function belum menolak start ketika flag nonaktif.
+- `racing-game` kini menolak start solo, start room, dan activate room Circuit bila status DB bukan aktif (503 saat query gagal, 409 saat nonaktif). Answer/fail attempt berjalan tetap boleh agar pemain bisa menyelesaikan/menutup riwayat.
+- `racing-lobby` memeriksa status aktif sebelum create/join room dan start Misi Pulau; daftar room menyaring game yang tidak selectable. Circuit dinonaktifkan di katalog UI; pilihan default otomatis ke game aktif pertama (Misi Pulau).
+- Misi Pulau tetap aktif. Tidak ada perubahan DB/schema/RLS/Auth/grants/RPC/data/secret/dependency.
+- Tes regresi baru memeriksa jalur start, fail-closed, penyelesaian attempt lama, create/join/start Misi, filter room, dan sinkronisasi katalog/allowlist.
+- Detail: `docs/ROOM_GAME_ACTIVATION_GUARD_2026-12-26.md`. Catatan Circuit disegarkan di `docs/GRISAN_CIRCUIT.md`. E2E browser dua perangkat tetap pending.
+- Penyempurnaan batas: flag aktif hanya mengunci pembuatan attempt baru (solo/room), bukan aktivasi countdown atau jawaban attempt yang sudah dibuat. Ini mencegah perubahan status game memutus pemain yang sedang berlomba.
