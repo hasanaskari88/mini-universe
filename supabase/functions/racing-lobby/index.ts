@@ -233,7 +233,7 @@ Deno.serve(async (req: Request) => {
     const startedAt = new Date().toISOString();
     const { data: changed, error: startError } = await admin.from("racing_rooms")
       .update({ status: "starting", started_at: startedAt, active_match_id: matchId, updated_at: startedAt })
-      .eq("id", roomId).eq("status", "waiting").select("id").maybeSingle();
+      .eq("id", roomId).eq("status", "waiting").eq("host_player_id", userId).select("id").maybeSingle();
     if (startError || !changed) return reply({ error: "Room belum dapat dimulai. Segarkan room lalu coba lagi." }, 409);
 
     const channel = admin.channel("racing-room:" + roomId, {
@@ -275,7 +275,7 @@ Deno.serve(async (req: Request) => {
     const startedAt = new Date().toISOString();
     const { data: changed, error: startError } = await admin.from("racing_rooms")
       .update({ status: "starting", started_at: startedAt, active_match_id: matchId, updated_at: startedAt })
-      .eq("id", roomId).eq("status", "waiting").select("id").maybeSingle();
+      .eq("id", roomId).eq("status", "waiting").eq("host_player_id", userId).select("id").maybeSingle();
     if (startError || !changed) return reply({ error: "Room belum dapat dimulai. Segarkan room lalu coba lagi." }, 409);
 
     const channel = admin.channel("racing-room:" + roomId, {
