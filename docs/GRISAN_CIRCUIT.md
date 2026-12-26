@@ -1,6 +1,15 @@
 # Grisan Circuit — rancangan dan kontrak implementasi
 
-Diperbarui: 23 Desember 2026.
+Diperbarui: 26 Desember 2026.
+
+## Status implementasi terkini — 26 Desember 2026
+- Grisan Circuit sudah memiliki mode solo dan alur room multiplayer di kode: host memulai room, server membuat lima-question snapshot per pemain, countdown/aktivasi, broadcast posisi kart, penyelesaian attempt, dan ringkasan hasil room. Ini status implementasi kode, bukan klaim E2E dua perangkat lulus.
+- Bank soal lokal Production berisi 20 soal perkalian/pembagian dasar. Audit read-only memvalidasi 20/20 prompt, empat opsi angka unik, kunci cocok dengan hasil hitung, dan prompt unik.
+- Adapter TKA membaca cache privat Grisan hanya dari paket yang dipasangkan admin dan hanya menerima soal yang lolos filter aritmetika; belum ada assignment TKA untuk Circuit, sehingga bank lokal tetap dipakai.
+- Status Production `universe_games.is_active` untuk Grisan Circuit saat audit adalah `false`. Katalog room dan backend kini diselaraskan untuk menyembunyikan/menolak start saat nonaktif. Misi Pulau tetap aktif dan dapat dipilih.
+- Jawaban/penutupan attempt yang sudah berjalan tetap diizinkan agar riwayat tidak tertinggal saat flag game berubah.
+- Browser E2E dua akun/perangkat, visual QA WebGL, dan uji alur create/join/start/finish lintas perangkat masih perlu verifikasi nyata.
+
 
 ## Perbaikan gameplay — 23 Desember 2026
 - Kontak kart dengan rival AI adalah efek visual/gerak rival saja; tidak boleh mengurangi nyawa/pelindung pemain yang tersenggol. Kart remote di multiplayer juga tidak saling memberi damage.
@@ -33,8 +42,8 @@ Balapan kart edukatif: hindari rintangan, kumpulkan koin, jawab lima soal, isi B
 - Private channel `racing-room:<uuid>` hanya untuk anggota; event `room_changed` hanya sinyal refresh.
 - Host berpindah ke anggota berikutnya saat keluar; room dihapus saat kosong.
 
-## Belum termasuk
-Belum ada start/countdown serentak, race session, attempt terhubung room, sinkronisasi posisi kart, finish lintas perangkat, atau reconnect. Room/ready adalah fondasi waiting room, bukan multiplayer race yang sudah berfungsi. Tombol Masuk Balapan tetap mode solo.
+## Catatan historis fondasi room — 22 Desember 2026 (sudah diperbarui)
+Pada tanggal catatan awal, room/ready baru fondasi waiting room. Sejak itu, race session, countdown, attempt room, broadcast posisi kart, dan ringkasan hasil room sudah ditambahkan. Verifikasi E2E lintas perangkat tetap pending.
 
 ## Kontrak Racing
 - `racing-game.start`: membuat attempt privat dan mengirim soal publik.
@@ -60,7 +69,7 @@ Migration room telah diterapkan dan tabel/RLS/grants/RPC diperiksa. CI/Productio
 - Rival AI tidak lagi teleport ke belakang. Kecepatan memakai baseline pemain dengan variasi kecil dan rubber-banding terbatas.
 - AI mendeteksi rintangan di depan, mencoba pindah ke lajur aman, dan kehilangan satu dari tiga kesempatan serta melambat jika gagal menghindar.
 - HUD, audio, tombol BOOST, dan kontrol arah dipisahkan agar tidak saling menutupi; tata letak ponsel disesuaikan.
-- Batas: ini tetap mode solo dengan AI lokal. Room/ready sudah ada, tetapi countdown serentak, sinkronisasi kart lintas perangkat, dan balapan online belum dibuat. Broadcast direncanakan sebagai transport awal, bukan fisika server-authoritative.
+- Batas pada saat catatan 22 Desember dibuat: mode ini masih solo dengan AI lokal. Implementasi room race dan broadcast posisi ditambahkan setelah revisi ini; lihat Status implementasi terkini di bagian atas.
 - Tidak ada perubahan Edge Function soal, attempt, poin, ledger, database, atau CBT sumber.
 
 
@@ -82,7 +91,7 @@ Database memastikan satu akun hanya tercatat di satu room pada satu waktu. Uniqu
 - Create/join membuka lounge 3D room dengan roster, kode, ready/unready, dan leave.
 - Avatar UI memakai DiceBear SVG via URL untuk empat gaya; key profil lama tetap digunakan.
 - Chat sementara memakai private Realtime Broadcast; pesan tidak ditulis ke database. Ikon speaker menampilkan pesan sebagai ticker di bagian atas.
-- Tombol masuk balapan tetap mode solo. Room belum memulai race lintas perangkat.
+- Pada saat catatan ini dibuat, tombol masuk balapan masih mode solo dan room belum memulai race lintas perangkat. Status terbaru dijelaskan di bagian atas.
 - Batas: chat belum dimoderasi server-side; avatar eksternal bergantung pada DiceBear API. Avatar 3D dalam scene masih model low-poly generik dengan variasi warna.
 
 
