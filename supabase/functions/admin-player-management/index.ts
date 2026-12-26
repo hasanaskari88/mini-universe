@@ -437,7 +437,7 @@ Deno.serve(async(req:Request)=>{
   const page=normalizePlayerListPage(body.page),pageSize=50;
   const search=typeof body.search==="string"?body.search.trim().slice(0,60).replace(/[,%()\\]/g," "):"";
   let playerQuery=admin.from("game_profiles")
-   .select("id,username,display_name,avatar_key,created_at,class_id,class:game_classes(name,school_name)",{count:"exact"})
+   .select("id,username,display_name,avatar_key,created_at,class_id,class:game_classes(name)",{count:"exact"})
    .eq("role","player").order("created_at",{ascending:false}).order("id")
    .range(page*pageSize,page*pageSize+pageSize-1);
   if(search){
@@ -471,15 +471,14 @@ Deno.serve(async(req:Request)=>{
   return reply({players:(players??[]).map(({id,...player})=>({...player,points_total:totals.get(id)??0})),total:totalPlayers,filteredTotal:count??0,unassignedTotal:unassignedCount??0,page,pageSize});
  }
  if(body.action==="list-classes"){
-  const {data,error}=await readAllPages((from,to)=>admin.from("game_classes").select("id,school_name,name,created_at").order("school_name").order("name").order("id").range(from,to));
+  const {data,error}=await readAllPages((from,to)=>admin.from("game_classes").select("id,name,created_at").order("name").order("id").range(from,to));
   if(error)return reply({error:"Daftar kelas belum dapat dimuat."},500);
   return reply({classes:data??[]});
  }
  if(body.action==="create-class"){
-  const schoolName=typeof body.schoolName==="string"?body.schoolName.trim():"",className=typeof body.className==="string"?body.className.trim():"";
-  if(schoolName.length<2||schoolName.length>80)return reply({error:"Nama sekolah harus 2–80 karakter."},400);
+  const schoolName="Sekolah Utama",className=typeof body.className==="string"?body.className.trim():"";
   if(className.length<1||className.length>40)return reply({error:"Nama kelas harus 1–40 karakter."},400);
-  const {data,error}=await admin.from("game_classes").insert({school_name:schoolName,name:className}).select("id,school_name,name,created_at").single();
+  const {data,error}=await admin.from("game_classes").insert({school_name:schoolName,name:className}).select("id,name,created_at").single();
   if(error)return reply({error:error.code==="23505"?"Kelas tersebut sudah terdaftar.":"Kelas belum berhasil ditambahkan."},400);
   return reply({ok:true,class:data,message:"Kelas berhasil ditambahkan."});
  }
@@ -509,7 +508,7 @@ Deno.serve(async(req:Request)=>{
   if(!Array.isArray(rows)||rows.length<1)return reply({error:"Isi minimal satu pemain."},400);
   if(rows.length>100)return reply({error:"Maksimal 100 pemain untuk sekali proses."},400);
   if(!validId(classId))return reply({error:"Pilih kelas terlebih dahulu sebelum membuat akun."},400);
-  const {data:room}=await admin.from("game_classes").select("id,name,school_name").eq("id",classId).maybeSingle();
+  const {data:room}=await admin.from("game_classes").select("id,name").eq("id",classId).maybeSingle();
   if(!room)return reply({error:"Kelas yang dipilih tidak ditemukan."},404);
   const credentials:{username:string;displayName:string;password:string;className:string}[]=[],failed:{username:string;reason:string}[]=[],seen=new Set<string>(),usedPins=new Set<string>();
   for(const row of rows){
