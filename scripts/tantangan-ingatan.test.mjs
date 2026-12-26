@@ -27,3 +27,16 @@ test("3D memory board renders real Three.js tiles with raycast interaction and a
  assert.match(html,/mismatchTimer=setTimeout/);
  assert.doesNotMatch(html,/supabase|fetch\(|XMLHttpRequest|GrisanUniverseResult/);
 });
+
+test("memory game builds its deck before init and reports renderer failures instead of leaving a black screen", async () => {
+ const html=await readFile(new URL("../public/games/tantangan-ingatan.html",import.meta.url),"utf8");
+ assert.match(html,/deck=createMemoryDeck\(Date\.now\(\)\)/);
+ assert.match(html,/function init\(\)\{if\(!window\.THREE\)throw new Error/);
+ assert.match(html,/try\{init\(\);reset\(\)\}catch\(error\)/);
+ assert.match(html,/id="renderError"/);
+ assert.match(html,/Mesin grafis 3D belum berhasil dimuat/);
+ assert.match(html,/new THREE\.WebGLRenderer\(\{canvas,antialias:true,alpha:false\}\)/);
+ assert.match(html,/renderer\.setClearColor\(0x91e1e8,1\)/);
+ assert.match(html,/function animate\(\)\{requestAnimationFrame\(animate\)/);
+ assert.doesNotMatch(html,/for\(let i=0;i<16;i\+\+\)\{const card=deck\[i\];makeTile\(card,i\)\}function init/);
+});
