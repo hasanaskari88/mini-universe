@@ -1,3 +1,17 @@
+# Batch #69 — integrasi hasil Hub Game dan jalur multiplayer — 26 Desember 2026
+
+- PR #69 merged ke `main`, merge commit `faa270630d8c8a0409014a5c4c7e0fcecfbfd9e4`.
+- Hasil `Dikejar Macan` dan `Charlie Sirkus 3D` kini memakai sesi `universe_game_sessions` melalui Edge Function `universe-games/start|complete`. Browser mengirim indeks pilihan, bukan angka poin; server menghitung jumlah benar dan reward dari snapshot soal. Reference key tetap idempotent.
+- `Misi Pulau` tetap memakai jalur room/hasilnya yang sudah ada. Parser riwayat admin sekarang mengenali format hasil Misi Pulau, game session baru, dan format legacy; leaderboard overall memakai ledger `player_point_events` yang sama.
+- RPC legacy `record_universe_game_result` dicabut EXECUTE untuk public, anon, authenticated, dan service_role. Verifikasi Production: seluruh role tersebut tidak dapat mengeksekusi RPC; policy broadcast Misi Pulau tetap membatasi `game_slug='misi-pulau'`.
+- Production migrations tercatat: `20261226043754_misi_pulau_room_broadcast_game_scope` dan `20261226043801_revoke_untrusted_universe_game_result`. Nama file repo diselaraskan ke versi ini agar tidak dianggap pending oleh `supabase db push`.
+- Vercel Production READY: `dpl_M8Vqdy5LQsVPZFiDygQpsagcDGcD`, commit `faa270630d8c8a0409014a5c4c7e0fcecfbfd9e4`; alias utama `https://mini-universe.vercel.app`. Smoke `/`, `/games`, dua route game, `/lounge`, `/racing`, `/login`: HTTP 200. Runtime error scan satu jam: bersih.
+- CI PR dan Main lulus: seluruh game/regression tests, Content Pack tests/validation, TypeScript, Production build, Supabase Functions CI, dan clean Supabase migration reset.
+- Code Archive run #51897557453; artifact `17892715658` (710,160 bytes), SHA-256 `60983504a0f038a32f7910f62bd6c4e80d9333723040fb4864ace847c4081785`, retained until 26 March 2027.
+- Tidak ada tabel baru, tidak ada polling per soal, dan tidak ada perubahan akun/Auth/RLS/data pemain atau database TKA. Hasil game masuk ke Poin Universe/riwayat Grisan; bukan nilai ujian resmi TKA.
+- Batas integritas: server menghitung reward dari answer key tersimpan, tetapi indeks pilihan tetap dikirim browser; ini mencegah reward bebas, bukan anti-cheat penuh. Poin Universe tetap untuk motivasi/ranking game.
+- Multiplayer: Misi Pulau sudah multiplayer via room Lounge/Realtime. Dua game HTML masih solo. Jembatan untuk keduanya feasible dengan memperluas allowlist/constraint `racing_rooms` dan memakai `active_match_id`/channel yang ada; belum diaktifkan sampai start, finish, exit/disconnect, dan pengumpulan hasil diuji satu alur.
+- Grisan Circuit tetap nonaktif. Real E2E dua akun/perangkat dan uji browser hasil akun pemain tetap pending; tidak diklaim lulus oleh CI.
 ## Koreksi berdasarkan pemeriksaan database TKA Production — 25 Desember 2026
 
 **Koreksi penting:** TKA tidak memiliki kolom/identitas khusus bernama kode peserta untuk login. Form login TKA memakai **Username / NISN + Password**. Karena itu, istilah “kode peserta TKA” pada catatan sebelumnya harus dibaca sebagai kekeliruan dan diganti dengan **username TKA**.
