@@ -30,6 +30,7 @@ test("class-list failures remain retryable instead of marking the cache loaded",
 test("bulk player input accepts spreadsheet tabs and legacy pipe separators", () => {
   assert.ok(source.includes("line.split(/[|\\t]/)"));
   assert.match(source, /PIN otomatis 8 angka/);
+  assert.match(source, /filter\(row=>!\(\["username","kode","kode_pemain"\]/);
   assert.match(source, /Cetak atau salin kartu sebelum menutup halaman/);
 });
 
