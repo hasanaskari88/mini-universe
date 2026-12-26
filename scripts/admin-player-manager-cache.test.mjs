@@ -2,6 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
+const backend = await readFile(new URL("../supabase/functions/admin-player-management/index.ts", import.meta.url), "utf8");
+
 const source = await readFile(new URL("../app/admin/player-manager.tsx", import.meta.url), "utf8");
 const loadStart = source.indexOf("const loadPlayers=useCallback");
 const loadEnd = source.indexOf("useEffect(()=>{void loadPlayers()", loadStart);
@@ -26,13 +28,16 @@ test("class-list failures remain retryable instead of marking the cache loaded",
 
 
 test("bulk player input accepts spreadsheet tabs and legacy pipe separators", () => {
-  assert.match(source, /line\.split\(\/[|\\\\t]\/\)/);
+  assert.ok(source.includes("line.split(/[|\\t]/)"));
   assert.match(source, /PIN otomatis 8 angka/);
   assert.match(source, /Cetak atau salin kartu sebelum menutup halaman/);
 });
 
 test("school metadata is hidden from player manager and class API projections", () => {
-  assert.doesNotMatch(source, /school_name/);
-  assert.doesNotMatch(source, /school-name/);
+  assert.doesNotMatch(source, /school_name|school-name|schoolName/);
   assert.match(source, /body:\{action:"create-class",className\}/);
+  assert.match(backend, /select\("id,name,created_at"\)\.order\("name"\)/);
+  assert.match(backend, /class:game_classes\(name\)/);
+  assert.match(backend, /select\("school_name"\)\.order\("created_at",\{ascending:true\}\)/);
+  assert.match(backend, /const schoolName=existingClass\?\.school_name\?\?"Sekolah Utama"/);
 });
