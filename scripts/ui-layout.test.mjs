@@ -42,9 +42,9 @@ test("room tools are grouped into one compact toolbar with concise player, chat,
   const room = await read("../app/lounge/room.tsx");
   const css = await read("../app/globals.css");
   assert.match(room, /className="lounge-room-tools" aria-label="Panel room"/);
-  assert.match(room, /aria-label="Lihat pemain room">👥 \\{room\\.players\\.length\\}/);
-  assert.match(room, /aria-label="Buka chat room">💬 \\{chatMessages\\.length\\}/);
+  assert.ok(room.includes('aria-label="Lihat pemain room">👥 {room.players.length}'));
+  assert.ok(room.includes('aria-label="Buka chat room">💬 {chatMessages.length}'));
   assert.match(room, /aria-label="Buka klasemen Universe">🏆 POIN/);
-  assert.match(css, /\\.lounge-room-tools\\{position:absolute/);
-  assert.match(css, /\\.lounge-room-tools>details\\{position:relative/);
+  assert.ok(css.includes(".lounge-room-tools{position:absolute"));
+  assert.ok(css.includes(".lounge-room-tools>details{position:relative"));
 });
