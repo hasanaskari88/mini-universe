@@ -1,0 +1,35 @@
+# Batch Hub Game — hasil server-authoritative — 26 Desember 2026
+
+## Tujuan
+Menyambungkan hasil dua game HTML di Hub Game ke riwayat Poin Universe tanpa mempercayai nilai poin yang dikirim browser. Tetap memakai satu sesi server, satu pencatatan saat selesai, dan ledger `player_point_events` yang sudah ada.
+
+## Temuan audit
+- Hub Game menampilkan `Dikejar Macan` dan `Charlie Sirkus 3D` dari katalog aktif.
+- Kedua game sebelumnya mengirim jumlah poin dan jumlah benar dari iframe ke halaman induk. Halaman induk memanggil RPC `record_universe_game_result`, yang menerima nilai poin dari klien. Walaupun idempotent, jalur ini memungkinkan klien terautentikasi mengajukan reward yang tidak dihitung dari snapshot soal server.
+- Fondasi lebih aman sudah tersedia: Edge Function `universe-games` membuat `universe_game_sessions`, menyimpan snapshot paket soal server, dan menyelesaikan sesi melalui `complete_universe_game_session`. RPC tersebut menghitung jawaban benar dan reward dari snapshot, bukan menerima nilai poin dari browser.
+- Data Production read-only: dua game HTML aktif; sesi generik sebelumnya belum ada; RPC lama masih memiliki EXECUTE untuk authenticated. Tidak ada data pemain yang diubah saat audit.
+
+## Perubahan
+- Halaman game membuat sesi server sebelum memuat iframe.
+- Bridge iframe hanya menerima identitas sesi dari parent pada origin yang sama, lalu mengirim lima indeks jawaban; tidak lagi mengirim nilai reward.
+- `Dikejar Macan` menyimpan pilihan tiap pos kuis; `Charlie Sirkus 3D` menyimpan pilihan terakhir pada tiap pos (karena ring yang gagal dapat dicoba lagi).
+- Halaman parent memvalidasi sumber pesan, origin, slug, session ID, jumlah jawaban, dan rentang indeks; lalu memanggil Edge Function `universe-games/complete`.
+- Reward dihitung server dari snapshot sesi dan ditulis ke ledger dengan reference key idempotent.
+- RPC legacy `record_universe_game_result` dicabut hak eksekusinya untuk semua role; jalur lama tidak lagi menjadi API reward browser.
+- Tidak ada tabel baru, tidak ada polling, dan tidak ada pencatatan gerakan/frame. Satu start dan satu complete per sesi normal.
+
+## Multiplayer
+- Misi Pulau sudah memakai room Lounge/Realtime yang sama untuk petualangan bersama; tiap pemain menjalankan sesi lokal dan hasilnya dibandingkan di room.
+- Dua game HTML saat ini tetap mode solo. Jembatan multiplayer yang paling sederhana adalah memakai `racing_rooms`, `active_match_id`, dan channel `racing-room:<id>` yang sudah ada: host memulai match, tiap pemain memainkan sesi sendiri, lalu hasil server masing-masing dikumpulkan dan room ditutup setelah semua selesai. Tidak perlu backend room baru.
+- Batch ini belum mengaktifkan dua game HTML sebagai room game. Hal itu ditahan sampai kontrak start/finish, exit/disconnect, dan pengumpulan hasil dapat diuji sebagai satu alur; tidak mengubah perilaku game live menjadi setengah-multiplayer.
+
+## Pengujian
+- Regression tests mengunci sesi server, validasi iframe/origin, pengiriman indeks jawaban, penggunaan Edge Function completion, dan pencabutan RPC lama.
+- CI juga menjalankan seluruh game tests, validasi Content Pack, TypeScript, dan Production build.
+- Tes source tidak menggantikan uji browser nyata. E2E dua akun/perangkat dan verifikasi hasil pada akun pemain tetap pending.
+
+## Batas rilis
+- Production DB migration hanya boleh diterapkan setelah PR dan CI lulus, melalui workflow Production Database Migration (dry-run terlebih dahulu).
+- Supabase Edge Function `universe-games` tidak diubah; memakai kontrak start/complete yang sudah ada.
+- Vercel Production deployment diperlukan karena halaman parent dan game HTML berubah; hanya setelah merge dan CI lulus.
+- Grisan Circuit tetap nonaktif. Tidak ada perubahan akun, Auth, RLS, kelas, profil, atau histori pemain.
