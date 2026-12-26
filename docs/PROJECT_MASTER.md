@@ -2025,3 +2025,9 @@ Lounge browser memakai warna ceria, header identitas ringkas, dropdown Jelajahi 
 - Tidak ada Vercel deployment (frontend tidak berubah), migration, schema, RLS, Auth, secrets, dependency, assignment, atau aktivasi game.
 - Assignment TKA Circuit belum ada dan status game masih nonaktif; paket TKA yang tersedia belum memenuhi syarat lima soal aritmetika dasar. Bank lokal tetap fallback. E2E browser/dua perangkat masih pending.
 - Detail: docs/GRISAN_CIRCUIT_TKA_ADAPTER_2026-12-26.md.
+
+## Batch kompatibilitas format soal aritmetika Circuit — 26 Desember 2026
+- Audit read-only Production menemukan bank lokal Circuit memiliki 20 soal. Seluruh 20 prompt aritmetika, empat opsi angka unik, indeks kunci, dan hasil hitung valid; tidak ada baris invalid atau prompt duplikat.
+- Ditemukan ketidaksesuaian parser TKA: format “Berapakah hasil 7 × 8?” belum diterima karena parser mengharuskan kata “dari”. Parser diperluas tanpa melonggarkan batas operasi/opsi/kunci.
+- Regression tests mencakup format prompt yang benar-benar digunakan bank lokal. Tidak ada perubahan DB/assignment/status game; Circuit tetap nonaktif sampai gerbang aktivasi dipenuhi.
+- Detail: `docs/CIRCUIT_ARITHMETIC_PROMPT_COMPATIBILITY_2026-12-26.md`.
