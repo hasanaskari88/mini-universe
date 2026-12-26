@@ -162,3 +162,13 @@ test("Hub Game failed-start rollback is scoped to the exact match and original h
   assert.match(rollback[0], /\.eq\("active_match_id", matchId\)/);
   assert.match(rollback[0], /\.eq\("host_player_id", userId\)/);
 });
+
+
+test("Circuit room activation never reports success when the conditional status update changes no row", () => {
+  const start = racingGame.indexOf('if(body.action==="activate_room")');
+  const end = racingGame.indexOf('if(body.action==="start_room")', start);
+  assert.ok(start >= 0 && end > start, "activate_room handler remains bounded before start_room");
+  const handler = racingGame.slice(start, end);
+  assert.match(handler, /\.eq\("status","starting"\)\.select\("id"\)\.maybeSingle\(\)/);
+  assert.match(handler, /if\(updateError\)return reply\(\{error:"Status balapan belum dapat diperbarui\."\},500\);\s*if\(!updated\)return reply\(\{error:"Room sudah berubah atau balapan telah selesai\. Kembali ke Lounge\."/\},409\);\s*return reply\(\{activated:true\}\);/);
+});
