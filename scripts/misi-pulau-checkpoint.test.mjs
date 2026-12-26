@@ -7,7 +7,7 @@ import { shouldQueueMissionResultSave } from "../lib/games/misi-pulau-result-sav
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
-const migration = readFileSync(fileURLToPath(new URL("../supabase/migrations/20261224170000_add_misi_pulau_solo_checkpoints.sql", import.meta.url)), "utf8");
+const migration = readFileSync(fileURLToPath(new URL("../supabase/migrations/20261224080234_add_misi_pulau_solo_checkpoints.sql", import.meta.url)), "utf8");
 const hardeningMigration = readFileSync(fileURLToPath(new URL("../supabase/migrations/20261224180000_harden_misi_pulau_checkpoint_validation.sql", import.meta.url)), "utf8");
 
 test("checkpoint stores only resume-critical progress, not turn/event history", () => {
