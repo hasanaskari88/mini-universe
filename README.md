@@ -1,3 +1,8 @@
+## Batch #109 — Serpentine 3D Edukasi (26 Desember 2026)
+- Menambahkan game ular 3D Three.js: arena taman perspektif, ular bertumbuh, apel kuis matematika, efek partikel, skor/rekor lokal, pause/restart, keyboard dan joystick layar sentuh.
+- Soal perkalian/pembagian dijawab melalui tiga pilihan. Jawaban benar memberi poin dan pertumbuhan ular. Skor bersifat local-only; tidak menambah beban Supabase atau nilai resmi.
+- Logika inti diuji terpisah; detail implementasi dan batas verifikasi: [laporan Batch #109](docs/SERPENTINE_3D_2026-12-26.md).
+
 ## Batch #104 — Guard aktivasi room Circuit (26 Desember 2026)
 - Menangani race condition ketika status room berubah dari `starting` sebelum conditional activation update berhasil. Handler sebelumnya tetap menjawab sukses meski update mengubah nol baris.
 - Handler sekarang mensyaratkan row hasil update ada; jika tidak, ia mengembalikan HTTP 409 agar browser tidak memulai balapan pada room yang sudah berubah/selesai.

@@ -1,3 +1,8 @@
+## Batch #109 — Serpentine 3D Edukasi (26 Desember 2026)
+- Menambahkan game Serpentine 3D dengan Three.js, ular tumbuh, apel kuis matematika, partikel, skor/reko r lokal, pause/restart, keyboard dan joystick sentuh.
+- Menambahkan modul logika murni dan regression tests ke `test:games`; game didaftarkan pada katalog dengan kebijakan `local-only`.
+- Tidak ada perubahan Supabase/backend. Detail dan batas verifikasi: [laporan Batch #109](SERPENTINE_3D_2026-12-26.md).
+
 ## Batch #102 — Pengaman rollback start Misi Pulau (26 Desember 2026)
 - Audit room lifecycle menemukan rollback ketika broadcast game_start Misi Pulau gagal hanya difilter oleh room_id dan status starting. Filter itu belum mengikat rollback ke active_match_id dan host yang memulai sesi.
 - Perbaikan: rollback mensyaratkan room_id, status=starting, active_match_id=matchId, dan host_player_id=userId.

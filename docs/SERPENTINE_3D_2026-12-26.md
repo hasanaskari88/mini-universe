@@ -1,0 +1,29 @@
+# Batch #109 — Serpentine 3D Edukasi
+
+Tanggal: 26 Desember 2026
+
+## Hasil
+- Game baru **Serpentine 3D** berbasis Three.js dalam satu halaman HTML, tersedia dari Hub Game.
+- Arena taman 3D, ular yang tumbuh, apel bergerak/berdenyut, efek partikel saat jawaban benar, kamera perspektif yang mengikuti pemain, skor, rekor lokal, jeda, dan mulai ulang.
+- Tantangan matematika perkalian/pembagian dengan tiga pilihan jawaban. Jawaban benar memberi 10 poin dan menambah panjang ular.
+- Kontrol keyboard (WASD/tombol panah) dan tombol arah layar sentuh.
+- Logika inti dipisahkan ke modul JavaScript murni agar dapat diuji tanpa browser.
+- Kebijakan hasil `local-only`: skor/reko r disimpan di localStorage perangkat; tidak menulis ke Supabase dan tidak masuk nilai resmi/leaderboard.
+
+## Cakupan pengujian otomatis
+- Bank soal, aritmetika, pilihan unik, dan rotasi soal.
+- Posisi awal, larangan putar balik, batas arena, tabrakan badan/ekor, serta pertumbuhan ular.
+- Validasi jawaban dan skor rekor lokal.
+- Integrasi katalog, Three.js, kontrol sentuh/keyboard, serta ketiadaan pemanggilan backend.
+
+## Batas verifikasi
+- CI PR dan Main wajib menjalankan seluruh game regression suite, TypeScript, Content Pack validation, dan Production build.
+- Browser visual smoke test pada HP/perangkat nyata dan WebGL fallback masih perlu diverifikasi; tidak diklaim lulus dari tes source.
+- Tidak ada perubahan Supabase, schema, migration, RPC, Auth, RLS, atau data.
+- Vercel Production hanya dilakukan setelah CI Main sukses; tidak membuat Preview.
+
+## File
+- `public/games/serpentine-3d.html`
+- `public/games/serpentine-3d-core.mjs`
+- `scripts/serpentine-3d.test.mjs`
+- `app/games/catalog.ts`

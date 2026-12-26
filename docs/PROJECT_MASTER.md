@@ -1,3 +1,9 @@
+## Batch #109 — Serpentine 3D Edukasi (26 Desember 2026)
+- Game baru 3D Three.js tersedia dari katalog Hub Game. Kontrol keyboard dan joystick sentuh; kuis matematika muncul saat apel dimakan; jawaban benar memberi skor dan menumbuhkan ular.
+- Skor/reko r hanya tersimpan lokal, tidak dicatat ke Supabase/leaderboard. Tidak ada perubahan backend atau skema.
+- Source: `public/games/serpentine-3d.html`, `public/games/serpentine-3d-core.mjs`; regression test `scripts/serpentine-3d.test.mjs`.
+- Detail: [laporan Batch #109](SERPENTINE_3D_2026-12-26.md). CI/deploy/archive dicatat setelah gerbang rilis selesai.
+
 ## Batch #104 — Guard aktivasi room Circuit (26 Desember 2026)
 - Menangani race condition ketika status room berubah dari `starting` sebelum conditional activation update berhasil. Handler sebelumnya tetap menjawab sukses meski update mengubah nol baris.
 - Handler sekarang mensyaratkan row hasil update ada; jika tidak, ia mengembalikan HTTP 409 agar browser tidak memulai balapan pada room yang sudah berubah/selesai.
