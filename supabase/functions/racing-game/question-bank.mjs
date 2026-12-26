@@ -108,5 +108,5 @@ export function selectTkaCircuitQuestionPack(rows, limit = 20) {
     selected.push(question);
     if (selected.length === limit) break;
   }
-  return selected;
+  return selected.length >= 5 ? selected : [];
 }
