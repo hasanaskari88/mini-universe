@@ -1709,3 +1709,11 @@ Arah alternatif paling ringan bila kelak diminta: tambahkan konteks room/match o
 - Menangani race condition ketika status room berubah dari `starting` sebelum conditional activation update berhasil. Handler sebelumnya tetap menjawab sukses meski update mengubah nol baris.
 - Handler sekarang mensyaratkan row hasil update ada; jika tidak, ia mengembalikan HTTP 409 agar browser tidak memulai balapan pada room yang sudah berubah/selesai.
 - Regression test baru mengunci cabang no-row. Detail: [laporan Batch #104](docs/CIRCUIT_ROOM_ACTIVATION_RACE_GUARD_2026-12-26.md).
+
+
+## Batch #105 — Validasi attempt sebelum aktivasi room Circuit (26 Desember 2026)
+- Audit menemukan jalur `activate_room` idempoten mengembalikan sukses ketika room sudah `racing` tanpa memeriksa apakah attempt milik pemanggil masih aktif.
+- Handler kini memuat attempt berdasarkan `room_id`, `player_id` terautentikasi, dan `attempt_type = race`; hanya attempt berstatus `active` yang boleh melewati aktivasi atau retry idempoten. Lookup error menghasilkan 500; attempt hilang/terminal menghasilkan 409 dan klien tidak memulai game lokal.
+- Regression test baru mengunci scope lookup dan memastikan validasi berjalan sebelum kedua jalur sukses.
+- Tidak ada perubahan UI, gameplay, schema/migration/RPC, Auth/RLS, atau data. Tidak ada Vercel deployment yang diperlukan.
+- Pengujian CI dan status deployment Supabase dicatat setelah gerbang CI lulus. E2E dua akun/perangkat tetap pending.

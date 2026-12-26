@@ -170,3 +170,6 @@ Mode starting grid dirancang fleksibel: kualifikasi khusus, hasil solo terbaik, 
 Rancangan room, tiga mode starting grid, attempt tunggal, countdown, Realtime, sinkronisasi kart, dan rilis telah disatukan dalam satu audit arsitektur. Audit read-only Production menemukan schema masih pada 18 migration, kapasitas room 8, dan belum memiliki konteks attempt room. Jangan deploy source audit sebelum migration dan Edge Function dirilis terkoordinasi. Lihat [ROOM_ARCHITECTURE_RECONCILIATION_2026-12-23.md](docs/ROOM_ARCHITECTURE_RECONCILIATION_2026-12-23.md).
 
 > **Status terkini 23 Desember 2026 (menggantikan snapshot lama di bawah):** Mode grid qualification/solo-best/random, atomic host start, countdown, remote kart, standings, refresh manual, roster locking, dan penanganan pemain keluar saat race sudah tersedia di source audit. CI #447 dan Supabase Functions CI #29 SUCCESS. Migration masih belum diuji/dijalankan. Satu-satunya Supabase project yang terhubung adalah Production; development branch dikutip US$0.01344/jam dan belum dibuat tanpa persetujuan biaya. Belum ada browser test dua akun/15 akun, reconnect visual penuh, atau deploy Production.
+
+
+Pengembangan terbaru: [Batch #105 — validasi attempt aktivasi room Circuit](docs/CIRCUIT_ROOM_ACTIVATION_ATTEMPT_GUARD_2026-12-26.md).

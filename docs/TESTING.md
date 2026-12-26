@@ -712,3 +712,11 @@ Audit statis dan query Production read-only bukan bukti uji transaksi paralel at
 - [x] Supabase Production racing-game ACTIVE v25; source pascadeploy diverifikasi memuat pemeriksaan `!updated` dan HTTP 409. Bundle SHA-256 `3a0f710d9d0a9fc3d95faf4b1e1c10378dea70a54134e2f6e0210d74710bbbf1`.
 - [x] Code Archive merge commit run #51918705901 SUCCESS, artifact `17899464750`, 765.007 byte, SHA-256 `64eb54c301a1893f178c473fca7e3d581ec68d2ac50ddd22887dd41891d74025`.
 - [ ] E2E dua akun/perangkat dan simulasi leave/finish bersamaan dengan aktivasi tetap pending.
+
+
+## Batch #105 — Validasi attempt sebelum aktivasi room Circuit (26 Desember 2026)
+- Audit menemukan jalur `activate_room` idempoten mengembalikan sukses ketika room sudah `racing` tanpa memeriksa apakah attempt milik pemanggil masih aktif.
+- Handler kini memuat attempt berdasarkan `room_id`, `player_id` terautentikasi, dan `attempt_type = race`; hanya attempt berstatus `active` yang boleh melewati aktivasi atau retry idempoten. Lookup error menghasilkan 500; attempt hilang/terminal menghasilkan 409 dan klien tidak memulai game lokal.
+- Regression test baru mengunci scope lookup dan memastikan validasi berjalan sebelum kedua jalur sukses.
+- Tidak ada perubahan UI, gameplay, schema/migration/RPC, Auth/RLS, atau data. Tidak ada Vercel deployment yang diperlukan.
+- Pengujian CI dan status deployment Supabase dicatat setelah gerbang CI lulus. E2E dua akun/perangkat tetap pending.
