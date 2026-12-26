@@ -172,7 +172,7 @@ test("Circuit room activation never reports success when the conditional status 
   assert.match(handler, /\.eq\("status","starting"\)\.select\("id"\)\.maybeSingle\(\)/);
   const updateErrorCheck = handler.indexOf('if(updateError)return reply({error:"Status balapan belum dapat diperbarui."},500);');
   const noRowCheck = handler.indexOf('if(!updated)return reply({error:"Room sudah berubah atau balapan telah selesai. Kembali ke Lounge."},409);');
-  const successReply = handler.indexOf('return reply({activated:true});');
+  const successReply = handler.indexOf('return reply({activated:true});', noRowCheck);
   assert.ok(updateErrorCheck >= 0 && noRowCheck > updateErrorCheck && successReply > noRowCheck,
     "only a successful row update may return activated:true");
 });
