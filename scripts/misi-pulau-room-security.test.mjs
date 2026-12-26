@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 const read = (path) => readFileSync(fileURLToPath(new URL(path, import.meta.url)), "utf8");
 const migration = read("../supabase/migrations/20261224080228_secure_misi_pulau_room_broadcasts.sql");
-const freeRoam = read("../supabase/migrations/20261224120500_misi_pulau_room_broadcast_game_scope.sql");
+const freeRoam = read("../supabase/migrations/20261226043754_misi_pulau_room_broadcast_game_scope.sql");
 const lobby = read("../supabase/functions/racing-lobby/index.ts");
 test("room metadata remains read-only and scoped to authenticated room members",()=>{
  assert.ok(migration.includes("grant select on public.racing_rooms to authenticated"));

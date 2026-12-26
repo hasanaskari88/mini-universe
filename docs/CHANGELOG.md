@@ -1,3 +1,11 @@
+## Batch #69 — integrasi hasil Hub Game — 26 Desember 2026
+- PR #69 merged (`faa270630d8c8a0409014a5c4c7e0fcecfbfd9e4`). Dikejar Macan dan Charlie Sirkus 3D beralih ke sesi server; reward dihitung dari snapshot soal dan hasil masuk ke ledger Poin Universe. Misi Pulau tetap memakai room/hasil yang ada.
+- Riwayat admin kini mengenali hasil game session baru, Misi Pulau, dan format legacy. RPC lama yang menerima poin dari browser dicabut EXECUTE untuk semua role.
+- Production migrations: `20261226043754` (policy room Misi Pulau) dan `20261226043801` (revoke RPC). Versi file repo disamakan dengan riwayat Production.
+- Vercel Production READY `dpl_M8Vqdy5LQsVPZFiDygQpsagcDGcD`; `https://mini-universe.vercel.app`. Smoke tujuh route HTTP 200; runtime errors 1 jam bersih.
+- CI lengkap lulus termasuk clean migration reset. Code Archive run #51897557453; artifact `17892715658` (710,160 bytes), SHA-256 `60983504a0f038a32f7910f62bd6c4e80d9333723040fb4864ace847c4081785`, retained until 26 March 2027.
+- Tanpa tabel baru/polling/ubah data pemain atau nilai resmi TKA. Hasil game hanya Poin Universe Grisan. E2E dua akun/perangkat pending.
+- Misi Pulau tetap multiplayer. Dikejar Macan dan Charlie Sirkus 3D masih solo; bridge multiplayer akan memakai room/Realtime yang sudah ada setelah kontrak room selesai diuji. Grisan Circuit tetap nonaktif.
 ## Koreksi identitas TKA berdasarkan database Production — 25 Desember 2026
 - TKA menggunakan **Username / NISN + Password**, bukan kode peserta khusus. Gunakan username TKA sebagai identifier Grisan bila roster dibuat.
 - Read-only snapshot TKA Production: 40 profil (31 student, 9 admin), 39 username terisi dan semuanya cocok pola identifier Grisan; 1 profil belum punya username; 3 class_code berbeda.

@@ -54,7 +54,7 @@ test("server validates answers against the session snapshot and records through 
 });
 
 test("legacy browser-callable arbitrary-points RPC is revoked", async () => {
-  const migration = await read("../supabase/migrations/20261226120000_revoke_untrusted_universe_game_result.sql");
+  const migration = await read("../supabase/migrations/20261226043801_revoke_untrusted_universe_game_result.sql");
   assert.match(migration, /revoke all on function public\.record_universe_game_result/);
   assert.match(migration, /from public, anon, authenticated, service_role/i);
 });

@@ -34,6 +34,12 @@ Menyambungkan hasil dua game HTML di Hub Game ke riwayat Poin Universe tanpa mem
 - Jembatan multiplayer yang paling sederhana tetap memakai `racing_rooms`, `active_match_id`, dan channel `racing-room:<id>` yang sudah ada: perluas allowlist/constraint secara eksplisit, host memulai match, tiap pemain memainkan sesi sendiri, hasil sesi masing-masing dikumpulkan, lalu room ditutup setelah semua selesai. Tidak perlu backend room baru.
 - Batch ini belum mengaktifkan dua game HTML sebagai room game. Hal itu ditahan sampai kontrak start/finish, exit/disconnect, dan pengumpulan hasil dapat diuji sebagai satu alur; tidak mengubah perilaku game live menjadi setengah-multiplayer.
 
+## Rilis Production
+- PR #69 merged; Production Vercel READY pada `dpl_M8Vqdy5LQsVPZFiDygQpsagcDGcD` (`https://mini-universe.vercel.app`). Smoke tujuh route HTTP 200 dan runtime error scan satu jam bersih.
+- Production migrations diterapkan dan diverifikasi: `20261226043754_misi_pulau_room_broadcast_game_scope` serta `20261226043801_revoke_untrusted_universe_game_result`. Nama file repo disamakan ke versi aktual yang tercatat.
+- Code Archive run #51897557453; artifact `17892715658` (710,160 bytes), SHA-256 `60983504a0f038a32f7910f62bd6c4e80d9333723040fb4864ace847c4081785`, retained until 26 March 2027.
+- Hasil E2E akun pemain/two-device tetap pending.
+
 ## Pengujian
 - Regression tests mengunci sesi server, validasi iframe/origin, pengiriman indeks jawaban, penggunaan Edge Function completion, dan pencabutan RPC lama.
 - CI juga menjalankan seluruh game tests, validasi Content Pack, TypeScript, dan Production build.
