@@ -61,5 +61,6 @@ test("3D game is registered, touch accessible, local-only and has no backend cal
   assert.match(html, /pointerdown/);
   assert.match(html, /ArrowUp/);
   assert.match(html, /localStorage/);
+  assert.match(html, /hitsSnake\(next,snake,growNext\)/);
   assert.doesNotMatch(html, /supabase|fetch\(|XMLHttpRequest|GrisanUniverseResult/);
 });
