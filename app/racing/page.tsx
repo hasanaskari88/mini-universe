@@ -323,12 +323,12 @@ export default function RacingPage() {
       const confirmed = window.confirm("Keluar dari balapan ini? Progres yang belum selesai akan dicatat sebagai belum selesai.");
       if (!confirmed) return;
       setLeavingRoom(true);
-      setError("");
+      setRoomExitError("");
       const { data, error: invokeError } = await supabase.functions.invoke("racing-game", {
         body: { action: "fail", attemptId },
       });
       if (invokeError || data?.error) {
-        setError(data?.error || invokeError?.message || "Balapan belum dapat ditutup. Coba lagi.");
+        setRoomExitError(data?.error || invokeError?.message || "Balapan belum dapat ditutup. Coba lagi.");
         setLeavingRoom(false);
         return;
       }
@@ -390,9 +390,9 @@ export default function RacingPage() {
           <button type="button" className="buto-exit buto-room-exit" onClick={() => void leaveCurrentRoom()} disabled={leavingRoom}>
             {leavingRoom ? "KELUAR..." : "↩ KELUAR ROOM"}
           </button>
-          {roomExitError ? <div className="buto-room-exit-error" role="alert">{roomExitError}</div> : null}
         </>
       ) : <Link className="buto-exit" href="/lounge" onClick={event => { event.preventDefault(); void navigateToLounge(); }} aria-label="Kembali ke Lounge">← Lounge</Link>}
+      {roomExitError ? <div className="buto-room-exit-error" role="alert">{roomExitError}</div> : null}
       <header className="racing-header">
         <Link className="brand" href="/lounge" onClick={event => { event.preventDefault(); void navigateToLounge(); }}><span className="brand-mark">✦</span><span>grisan universe<span className="brand-period">.</span></span></Link>
         <Link className="racing-back" href="/lounge" onClick={event => { event.preventDefault(); void navigateToLounge(); }}>← Kembali ke Lounge</Link>
