@@ -1,3 +1,9 @@
+## Batch #71 — HTML Hub Game room bridge — 26 Desember 2026
+- Menambahkan Dikejar Macan dan Charlie Sirkus 3D ke room Lounge yang sama dengan Misi Pulau/Grisan Circuit; host memulai satu match dan semua pemain diarahkan ke game yang sama.
+- Setiap pemain tetap bermain ronde masing-masing; penyelesaian memakai sesi dan ledger Poin Universe yang sudah ada. Ronde dapat diulang dan setiap ronde dicatat satu kali. Tidak ada tabel baru, polling per soal, atau anti-cheat tambahan.
+- Multiplayer batch ini adalah shared-room/simultaneous-start, bukan sinkronisasi gerakan realtime dalam dunia HTML. E2E dua akun/perangkat tetap pending. Grisan Circuit tetap nonaktif.
+- Detail: `docs/HTML_HUB_GAME_ROOM_MULTIPLAYER_2026-12-26.md`.
+
 # Batch #69 — integrasi hasil Hub Game dan jalur multiplayer — 26 Desember 2026
 
 - PR #69 merged ke `main`, merge commit `faa270630d8c8a0409014a5c4c7e0fcecfbfd9e4`.

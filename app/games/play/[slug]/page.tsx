@@ -21,18 +21,21 @@ type SavedResult = {
 };
 
 const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+const launchBySlug: Record<string, string> = { "dikejar-macan": "/games/dikejar-macan.html", "charlie-sirkus-3d": "/games/sirkus-3d.html" };
 
 export default function UniverseGamePlayerPage() {
   const params = useParams<{ slug: string }>();
   const slug = String(params.slug ?? "");
   const [launch, setLaunch] = useState("");
-  const launchBySlug: Record<string, string> = { "dikejar-macan": "/games/dikejar-macan.html", "charlie-sirkus-3d": "/games/sirkus-3d.html" };
+  const [roomReturnUrl, setRoomReturnUrl] = useState("/games");
   const safeLaunch = launchBySlug[slug] === launch ? launch : "";
 
   useEffect(() => {
-    const value = new URLSearchParams(window.location.search).get("launch") ?? "";
-    setLaunch(value);
-  }, []);
+    const params = new URLSearchParams(window.location.search);
+    setLaunch(params.get("launch") || launchBySlug[slug] || "");
+    const roomId = params.get("roomId") ?? "";
+    if (uuidPattern.test(roomId)) setRoomReturnUrl("/lounge/room");
+  }, [slug]);
 
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const savingRef = useRef(false);
@@ -103,7 +106,7 @@ export default function UniverseGamePlayerPage() {
         correctCount: Number(response?.correctCount ?? 0),
         totalQuestions: Number(response?.totalQuestions ?? result.answers.length),
       });
-      setNotice("Hasil permainan berhasil diverifikasi dan dicatat. Lanjutkan petualanganmu!");
+      setNotice("Poin permainan berhasil dicatat! Mau main lagi?");
     } catch {
       setNotice("Hasil belum tersimpan. Tekan Coba Simpan Lagi; permainan tidak perlu diulang.");
     } finally {
@@ -139,7 +142,7 @@ export default function UniverseGamePlayerPage() {
   return (
     <main style={{ minHeight: "100vh", background: "#10172b", color: "#fff", display: "flex", flexDirection: "column" }}>
       <header style={{ height: 52, flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 16px", background: "#182441", gap: 12 }}>
-        <Link href="/games" style={{ color: "#fff", fontWeight: 800, textDecoration: "none" }}>← HUB GAME</Link>
+        <Link href={roomReturnUrl} style={{ color: "#fff", fontWeight: 800, textDecoration: "none" }}>{roomReturnUrl === "/games" ? "← HUB GAME" : "← KEMBALI KE ROOM"}</Link>
         <strong style={{ color: "#fcd34d", letterSpacing: 1 }}>GRISAN UNIVERSE</strong>
       </header>
       {safeLaunch && sessionId ? (

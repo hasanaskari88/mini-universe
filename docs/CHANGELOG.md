@@ -1,3 +1,9 @@
+## Batch #71 — jembatan multiplayer ringan Hub Game HTML — 26 Desember 2026
+- Room Lounge kini dapat memilih Dikejar Macan dan Charlie Sirkus 3D. Host mengirim satu sinyal mulai; anggota membuka game yang sama dengan match ID bersama.
+- Setiap pemain tetap menjalankan ronde sendiri. Poin memakai jalur sesi/ledger yang sudah ada, satu kali saat ronde selesai; boleh diulang. Tidak ada tabel atau polling per soal.
+- Ini shared-room simultaneous start, bukan sinkronisasi dunia/gerakan realtime. E2E dua akun/perangkat belum diklaim.
+- Detail audit: `docs/HTML_HUB_GAME_ROOM_MULTIPLAYER_2026-12-26.md`.
+
 ## Batch #69 — integrasi hasil Hub Game — 26 Desember 2026
 - PR #69 merged (`faa270630d8c8a0409014a5c4c7e0fcecfbfd9e4`). Dikejar Macan dan Charlie Sirkus 3D beralih ke sesi server; reward dihitung dari snapshot soal dan hasil masuk ke ledger Poin Universe. Misi Pulau tetap memakai room/hasil yang ada.
 - Riwayat admin kini mengenali hasil game session baru, Misi Pulau, dan format legacy. RPC lama yang menerima poin dari browser dicabut EXECUTE untuk semua role.

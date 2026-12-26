@@ -12,5 +12,19 @@
     "subtitle": "Petualangan kerja sama",
     "emoji": "🏝️",
     "enabled": true
+  },
+  {
+    "slug": "dikejar-macan",
+    "title": "Dikejar Macan",
+    "subtitle": "Lari dan kumpulkan poin bersama",
+    "emoji": "🐯",
+    "enabled": true
+  },
+  {
+    "slug": "charlie-sirkus-3d",
+    "title": "Charlie Sirkus 3D",
+    "subtitle": "Tantangan sirkus bersama",
+    "emoji": "🎪",
+    "enabled": true
   }
 ]
