@@ -2,6 +2,7 @@ import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { createAttemptQuestion, nextAttemptQuestion, selectTkaCircuitQuestionPack } from "./question-bank.mjs";
 import { buildAttemptRecovery } from "./attempt-recovery.mjs";
+import { getStaleAttemptCutoff } from "./attempt-expiry.mjs";
 const cors = {"Access-Control-Allow-Origin":"*","Access-Control-Allow-Headers":"authorization, x-client-info, apikey, content-type","Access-Control-Allow-Methods":"POST, OPTIONS"};
 const reply=(body:Record<string,unknown>,status=200)=>new Response(JSON.stringify(body),{status,headers:{...cors,"Content-Type":"application/json"}});
 type StoredQuestion={prompt:string;answer:number;choices:number[];hint:string;grade:number;remainingQuestions?:StoredQuestion[]};
@@ -58,6 +59,35 @@ async function notifyRoomChanged(admin: any, roomId: string | null | undefined) 
  catch { /* Room refresh is best-effort; the saved attempt remains authoritative. */ }
  finally { await admin.removeChannel(channel); }
 }
+async function expireStaleAttempts(
+ admin: any,
+ filters: { playerIds?: string[]; roomId?: string; attemptId?: string; playerId?: string },
+): Promise<string[]> {
+ const cutoff=getStaleAttemptCutoff();
+ let query=admin.from("racing_attempts").select("id,player_id,room_id")
+  .eq("status","active").lt("updated_at",cutoff);
+ if(filters.attemptId){if(!filters.playerId)return [];query=query.eq("id",filters.attemptId).eq("player_id",filters.playerId);}
+ else if(filters.roomId)query=query.eq("room_id",filters.roomId).eq("attempt_type","race");
+ else if(filters.playerIds?.length)query=query.in("player_id",filters.playerIds).is("room_id",null).eq("attempt_type","practice");
+ else return [];
+ const {data:stale,error}=await query;
+ if(error)throw new Error("stale_attempt_lookup_failed");
+ const expired:string[]=[];
+ const affectedRooms=new Set<string>();
+ let closeFailed=false;
+ for(const attempt of stale??[]){
+  const {data:failed,error:failError}=await admin.rpc("fail_racing_attempt",{
+   p_attempt_id:attempt.id,p_player_id:attempt.player_id,p_failed_at:new Date().toISOString(),
+  });
+  if(failError){closeFailed=true;continue;}
+  if(!failed)continue;
+  expired.push(attempt.id);
+  if(attempt.room_id)affectedRooms.add(attempt.room_id);
+ }
+ for(const roomId of affectedRooms)await syncRoomRaceStatus(admin,roomId);
+ if(closeFailed)throw new Error("stale_attempt_close_failed");
+ return expired;
+}
 async function syncRoomRaceStatus(admin: any, roomId: string) {
  const {data:room,error:roomError}=await admin.from("racing_rooms")
   .select("id,game_slug,status,started_at").eq("id",roomId).maybeSingle();
@@ -103,11 +133,22 @@ Deno.serve(async(req:Request)=>{
  if(body.action==="start_room"){
   const roomId=typeof body.roomId==="string"?body.roomId:"";
   if(!/^[0-9a-f-]{36}$/i.test(roomId))return reply({error:"Room tidak valid."},400);
-  const {data:room,error:roomError}=await admin.from("racing_rooms")
+  let {data:room,error:roomError}=await admin.from("racing_rooms")
    .select("id,grade,game_slug,status,expires_at,host_player_id,started_at").eq("id",roomId).maybeSingle();
   if(roomError||!room)return reply({error:"Room tidak ditemukan."},404);
   if(room.game_slug!=="grisan-circuit")return reply({error:"Room ini bukan room Grisan Circuit."},409);
   const inactive=await requireActiveCircuit(admin);if(inactive)return inactive;
+  const {data:ownMembership,error:ownMemberError}=await admin.from("racing_room_players").select("player_id").eq("room_id",roomId).eq("player_id",userData.user.id).maybeSingle();
+  if(ownMemberError||!ownMembership)return reply({error:"Kamu bukan anggota room ini."},403);
+  if(room.status==="starting"||room.status==="racing"){
+   try { await expireStaleAttempts(admin,{roomId}); }
+   catch { return reply({error:"Status attempt lama belum dapat dibersihkan. Coba lagi."},503); }
+   const refreshed=await admin.from("racing_rooms")
+    .select("id,grade,game_slug,status,expires_at,host_player_id,started_at").eq("id",roomId).maybeSingle();
+   if(refreshed.error||!refreshed.data)return reply({error:"Status room belum dapat dipulihkan."},503);
+   room=refreshed.data;
+   if(room.status==="finished")return reply({attemptFinished:true});
+  }
   if(room.status==="waiting"&&room.host_player_id!==userData.user.id)return reply({error:"Hanya host yang dapat memulai balapan."},403);
   if(room.status!=="waiting"&&room.status!=="starting"&&room.status!=="racing")return reply({error:"Room belum siap dimulai."},409);
   if(room.status==="starting"||room.status==="racing"){
@@ -115,11 +156,13 @@ Deno.serve(async(req:Request)=>{
    if(existingAttemptError)return reply({error:"Status balapan belum dapat diperiksa."},500);
    if(existingAttempt&&existingAttempt.status!=="active")return reply({attemptFinished:true});
   }
-  const {data:ownMembership,error:ownMemberError}=await admin.from("racing_room_players").select("player_id").eq("room_id",roomId).eq("player_id",userData.user.id).maybeSingle();
-  if(ownMemberError||!ownMembership)return reply({error:"Kamu bukan anggota room ini."},403);
   const {data:members,error:membersError}=await admin.from("racing_room_players")
    .select("player_id").eq("room_id",roomId);
   if(membersError||!members?.length)return reply({error:"Daftar pemain room belum dapat dimuat."},500);
+  if(room.status==="waiting"){
+   try { await expireStaleAttempts(admin,{playerIds:members.map((member:any)=>member.player_id)}); }
+   catch { return reply({error:"Percobaan lama pemain belum dapat dibersihkan. Coba lagi."},503); }
+  }
   const questionPack=await loadCircuitQuestionPack(admin);
   if(!questionPack)return reply({error:"Bank soal balapan belum tersedia. Hubungi pengelola."},503);
   let questions:Record<string,StoredQuestion>;
@@ -139,6 +182,8 @@ Deno.serve(async(req:Request)=>{
   if(typeof body.roomId==="string"&&body.roomId)return reply({error:"Mulai balapan room melalui Lounge."},410);
   const inactive=await requireActiveCircuit(admin);if(inactive)return inactive;
   const attemptType="practice";
+  try { await expireStaleAttempts(admin,{playerIds:[userData.user.id]}); }
+  catch { return reply({error:"Percobaan lama belum dapat ditutup. Coba lagi."},503); }
   const {data:activeAttempt,error:activeError}=await admin.from("racing_attempts")
    .select("id").eq("player_id",userData.user.id).eq("status","active").limit(1).maybeSingle();
   if(activeError)return reply({error:"Status balapan sebelumnya belum dapat diperiksa."},500);
@@ -178,6 +223,8 @@ Deno.serve(async(req:Request)=>{
  if(body.action==="resume"){
   const attemptId=typeof body.attemptId==="string"?body.attemptId:"";
   if(!/^[0-9a-f-]{36}$/i.test(attemptId))return reply({error:"Petualangan tidak valid."},400);
+  try { await expireStaleAttempts(admin,{attemptId,playerId:userData.user.id}); }
+  catch { return reply({error:"Status percobaan belum dapat diperiksa."},503); }
   const {data:attempt,error}=await admin.from("racing_attempts")
    .select("id,player_id,attempt_type,current_round,correct_count,boost,question,status")
    .eq("id",attemptId).eq("player_id",userData.user.id).maybeSingle();
@@ -190,6 +237,10 @@ Deno.serve(async(req:Request)=>{
  if(body.action==="answer"){
   const attemptId=typeof body.attemptId==="string"?body.attemptId:"",choice=Number(body.choice),expectedRound=Number(body.round);
   if(!/^[0-9a-f-]{36}$/i.test(attemptId)||!Number.isInteger(choice)||!Number.isInteger(expectedRound))return reply({error:"Jawaban tidak valid."},400);
+  let expired:string[]=[];
+  try { expired=await expireStaleAttempts(admin,{attemptId}); }
+  catch { return reply({error:"Status percobaan belum dapat diperiksa."},503); }
+  if(expired.includes(attemptId))return reply({error:"Sesi balapan berakhir karena tidak ada aktivitas selama 2 jam. Mulai lagi dari Lounge."},409);
   const {data:attempt,error}=await admin.from("racing_attempts").select("id,player_id,room_id,attempt_type,current_round,correct_count,boost,question,status,updated_at,question_started_at").eq("id",attemptId).eq("player_id",userData.user.id).maybeSingle();
   if(error||!attempt||attempt.status!=="active")return reply({error:"Petualangan tidak ditemukan atau sudah selesai."},404);
   if(attempt.current_round!==expectedRound)return reply({error:"Jawaban ronde ini sudah dikirim. Lanjutkan ke soal berikutnya."},409);
