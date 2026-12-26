@@ -46,7 +46,7 @@ export default function LoungeRoom() {
   const [room, setRoom] = useState<LobbyRoom | null>(null);
   const [rooms, setRooms] = useState<LobbyRoom[]>([]);
   const [roomCode, setRoomCode] = useState("");
-  const [selectedRoomGameSlug, setSelectedRoomGameSlug] = useState("grisan-circuit");
+  const [selectedRoomGameSlug, setSelectedRoomGameSlug] = useState(() => ROOM_GAME_OPTIONS.find((game) => game.enabled)?.slug ?? "");
   const [roomBusy, setRoomBusy] = useState(false);
   const [roomError, setRoomError] = useState("");
   const [chatDraft, setChatDraft] = useState("");
