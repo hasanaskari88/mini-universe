@@ -130,3 +130,15 @@ test("all Circuit header exits use the same cleanup path and completed room resu
   assert.match(page, /onClick=\{event => \{ event\.preventDefault\(\); void navigateToLounge\(\); \}\}/);
   assert.equal((page.match(/void navigateToLounge\(\)/g) || []).length, 3);
 });
+
+
+test("solo exit failures remain visible outside the quiz panel", async () => {
+  const page = await read("../app/racing/page.tsx");
+  assert.match(page, /setRoomExitError\(data\?\.error \|\| invokeError\?\.message \|\| "Balapan belum dapat ditutup\. Coba lagi\."\)/);
+  const roomExitError = page.indexOf('{roomExitError ? <div className="buto-room-exit-error" role="alert">');
+  const header = page.indexOf('<header className="racing-header">');
+  assert.ok(roomExitError >= 0 && header > roomExitError);
+  const roomBranch = page.indexOf('{roomId ? (');
+  const soloExitLink = page.indexOf('aria-label="Kembali ke Lounge">← Lounge</Link>}', roomBranch);
+  assert.ok(soloExitLink > roomBranch && roomExitError > soloExitLink && header > roomExitError);
+});
