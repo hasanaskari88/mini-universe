@@ -21,3 +21,11 @@ Regression tests memeriksa delapan pasangan unik, kebenaran operasi, batas angka
 
 ## Deployment
 Perubahan frontend statis; setelah PR dan seluruh CI lulus, deploy ke Vercel Production saja. Tidak ada Supabase deployment. E2E browser dan visual QA lintas perangkat masih perlu verifikasi manual; tidak diklaim lulus.
+
+
+## Hasil rilis
+- PR #108 merged, commit `6a0d88f663106b91262f57c232a5852b879f5173`.
+- PR CI #51925378639 dan Main CI #51925513595 SUCCESS; 262/262 game/regression tests, Content Pack tests 4/4, validation, TypeScript, dan Production build lulus.
+- Vercel Production READY: `dpl_B6ZwPaeHewNqK1FGbWNNwaqA6fxN`, alias `https://mini-universe.vercel.app`.
+- Code Archive #51925513613 SUCCESS; artifact `17903556113`, 780.484 byte, SHA-256 `b81d8de35d30ab88b247ffd003616b4b2f62ebf5c29a7d52ab10a6fea2425a60`, retensi sampai 26 Maret 2027.
+- E2E browser/visual QA masih pending. Game tidak menyimpan hasil ke akun.
