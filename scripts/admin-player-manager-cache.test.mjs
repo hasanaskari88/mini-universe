@@ -23,3 +23,16 @@ test("class-list failures remain retryable instead of marking the cache loaded",
   assert.match(loadPlayers, /if\(c&&\(c\.error\|\|c\.data\?\.error\)\)/);
   assert.ok(!/classesLoaded\.current=true/.test(loadPlayers.slice(0, loadPlayers.indexOf("if(c){"))));
 });
+
+
+test("bulk player input accepts spreadsheet tabs and legacy pipe separators", () => {
+  assert.match(source, /line\.split\(\/[|\\\\t]\/\)/);
+  assert.match(source, /PIN otomatis 8 angka/);
+  assert.match(source, /Cetak atau salin kartu sebelum menutup halaman/);
+});
+
+test("school metadata is hidden from player manager and class API projections", () => {
+  assert.doesNotMatch(source, /school_name/);
+  assert.doesNotMatch(source, /school-name/);
+  assert.match(source, /body:\{action:"create-class",className\}/);
+});
