@@ -1,3 +1,13 @@
+## Audit finalisasi room dan retry rekonsiliasi — 26 Desember 2026
+- Temuan: `syncRoomRaceStatus` mengabaikan error dari lookup room/attempt dan update status. Ketika jawaban kelima sudah committed namun sinkronisasi room gagal, response dapat tampak gagal padahal poin sudah tercatat, dan status room dapat tertinggal.
+- PR #95: setiap query/update pada helper sinkronisasi memeriksa error. Jawaban terakhir yang sudah committed tetap mengembalikan payload sukses dan `roomSyncPending` jika perlu retry. Action fail juga mempertahankan hasil fail yang sudah committed.
+- Request `start_room` saat pemain membuka kembali room selalu menjalankan rekonsiliasi status room, termasuk saat tidak ada attempt stale. Jika semua attempt selesai/gagal, status room disetel `finished`.
+- Regression tests: query/update errors, hasil pemain yang committed, dan reconnect tanpa attempt stale.
+- PR CI #51910472883 + Supabase Functions CI #51910472881 SUCCESS; Main CI #51910590602 + Supabase Functions CI #51910590641 SUCCESS. Final main commit `fd5f63986cbe4f30de040bd8557636bf53676d46`.
+- Supabase Edge Function `racing-game` Production ACTIVE v24; source deployment diverifikasi memuat semua guard di atas.
+- Code Archive run #51910590636, artifact `17896419379`, 747,798 bytes, SHA-256 `46293a7923b978509111d7fe37aa48aaaa8396425a234575f729761a9190318f`, retensi sampai 26 Maret 2027.
+- Tidak ada perubahan DB/schema/migration, Auth/RLS, data pemain, atau Vercel frontend. E2E browser-close, reconnect dan dua perangkat tetap pending; jangan disamakan dengan CI.
+
 ## Audit dan perbaikan attempt idle Circuit — 26 Desember 2026
 - Audit menemukan browser close/network drop sebelum leave dapat meninggalkan attempt aktif tanpa batas. Attempt solo bisa memblokir start berikutnya; attempt room dapat menahan status room dan hasil.
 - PR #93 menambahkan TTL inactivity 2 jam berdasarkan `updated_at` (timestamp diperbarui pada setiap jawaban yang diterima). Attempt stale ditutup memakai RPC `fail_racing_attempt`; histori tetap ada, tidak ada reward, dan room status disinkronkan jika attempt room ikut ditutup.

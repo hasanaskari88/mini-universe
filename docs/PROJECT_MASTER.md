@@ -1,3 +1,12 @@
+## Rekonsiliasi hasil room Circuit — 26 Desember 2026
+- Audit menemukan `syncRoomRaceStatus` sebelumnya mengabaikan error baca attempt dan update status room. Dalam gangguan sementara, jawaban kelima bisa sudah commit sementara room tertinggal pada status `racing`.
+- PR #95 memeriksa seluruh error query/update pada sinkronisasi; hasil yang sudah commit tetap dikembalikan sebagai sukses dengan penanda `roomSyncPending` jika status room belum tersinkron.
+- Pemanggilan `start_room` saat anggota kembali ke room sekarang selalu merekonsiliasi status room target, walau tidak ada attempt stale. Jalur `fail` juga tidak membatalkan hasil gagal yang sudah tersimpan hanya karena sinkronisasi room gagal.
+- PR #95 merged pada commit `fd5f63986cbe4f30de040bd8557636bf53676d46`. PR CI #51910472883 dan Supabase Functions CI #51910472881 SUCCESS; Main CI #51910590602 dan Supabase Functions CI #51910590641 SUCCESS.
+- Supabase Edge Function `racing-game` Production ACTIVE v24; verifikasi source setelah deploy memastikan pemeriksaan error, rekonsiliasi saat reconnect, dan penanda `roomSyncPending` sudah aktif.
+- Code Archive run #51910590636, artifact `17896419379`, 747,798 bytes, SHA-256 `46293a7923b978509111d7fe37aa48aaaa8396425a234575f729761a9190318f`, retensi sampai 26 Maret 2027.
+- Tidak ada perubahan Vercel/frontend, schema/migration, Auth/RLS, atau data pemain. E2E browser-close/reconnect dan dua perangkat tetap pending; ini bukan klaim pengujian lapangan.
+
 ## Audit attempt Circuit yang tertinggal saat disconnect — 26 Desember 2026
 - Audit lifecycle menemukan attempt solo/room dapat tetap `active` tanpa batas jika browser ditutup atau koneksi hilang sebelum aksi leave/finish. Ini berpotensi memblokir latihan berikutnya atau menahan status room/hasil.
 - PR #93 menambahkan inactivity timeout 2 jam (selaras masa sesi game Universe) melalui RPC `fail_racing_attempt` yang sudah ada. Riwayat dipertahankan dan tidak ada reward completion untuk attempt yang ditutup.
