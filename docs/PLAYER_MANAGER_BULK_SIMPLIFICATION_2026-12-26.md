@@ -5,7 +5,7 @@ Memudahkan admin membuat banyak akun siswa tanpa mengetik PIN satu per satu, sek
 
 ## Perubahan UI
 - Form tambah massal menerima tempelan dua kolom dari Excel/Google Sheets: username dan nama siswa.
-- Pemisah yang didukung: tab (hasil copy spreadsheet) dan karakter `|` (format lama).
+- Pemisah yang didukung: tab (hasil copy spreadsheet) dan karakter `|` (format lama). Baris judul seperti `username | nama` atau `username<TAB>Nama Lengkap` dilewati otomatis.
 - Satu batch tetap ditujukan ke satu kelas yang dipilih sebelum submit, maksimal 100 akun.
 - Server membuat PIN numerik 8 digit yang unik dalam batch untuk setiap akun; kartu login menampilkan username, nama, PIN, dan kelas. Admin dapat mencetak semua kartu atau menyalin seluruh data login.
 - Kolom ketiga opsional masih dapat digunakan untuk PIN khusus 6–8 digit agar alur lama tidak rusak; PIN khusus harus unik dalam batch.
