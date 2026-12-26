@@ -1,3 +1,9 @@
+## Batch #112 — Serpentine Snow Course & Memory Render Fix (26 Desember 2026)
+- Serpentine: tema arena salju pegunungan, lintasan es, grid gelap, pinus bersalju, dekorasi 3D dan ular jingga kontras.
+- Tantangan Ingatan: perbaiki urutan inisialisasi deck penyebab layar hitam dan tambahkan error state bila Three.js/WebGL tidak tersedia.
+- Perluasan regression tests; alur gameplay dan local-only dipertahankan. Tidak ada perubahan backend/Supabase.
+- Detail: [laporan Batch #112](BATCH_112_SNOW_AND_MEMORY_FIX_2026-12-26.md).
+
 ## Hasil rilis Batch #111 — 26 Desember 2026
 
 - PR [#111](https://github.com/heins14/grisan-universe/pull/111) merged ke main; merge commit `f44c35af4a03a46fddb946258534ffcdf41ffe33`.

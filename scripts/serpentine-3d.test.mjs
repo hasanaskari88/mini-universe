@@ -78,3 +78,19 @@ test("Serpentine 3D uses recognizable snake character parts and a clear floating
  assert.match(html,/mesh\.position\.y=\.55\+Math\.sin/);
  assert.doesNotMatch(html,/supabase|fetch\(|XMLHttpRequest|GrisanUniverseResult/);
 });
+
+test("Serpentine winter course has strong snake-to-snow contrast and 3D alpine scenery", async () => {
+ const html=await readFile(new URL("../public/games/serpentine-3d.html",import.meta.url),"utf8");
+ assert.match(html,/color:0xff7a24/);
+ assert.match(html,/color:0xf05228/);
+ assert.match(html,/new THREE\.PlaneGeometry\(36,36\)/);
+ assert.match(html,/color:0xeaf6ff/);
+ assert.match(html,/new THREE\.ConeGeometry\(h\*\.75,h\*1\.8,7\)/);
+ assert.match(html,/snowCap/);
+ assert.match(html,/mountainMat/);
+ assert.match(html,/const driftPositions=\[\[-14,-3\],\[-13,5\]/);
+ assert.doesNotMatch(html,/drift\.position\.set\(\(Math\.random\(\)-\.5\)\*30/);
+ assert.match(html,/GridHelper\(GRID_SIZE,GRID_SIZE,0x17476d,0x6b9fbe\)/);
+ assert.match(html,/arena salju 3D/);
+ assert.doesNotMatch(html,/Jelajahi taman 3D/);
+});
