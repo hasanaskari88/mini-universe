@@ -2003,3 +2003,9 @@ Lounge browser memakai warna ceria, header identitas ringkas, dropdown Jelajahi 
 - Kolom/label sekolah disembunyikan dari panel dan proyeksi API. Kolom database `game_classes.school_name` tidak dihapus; sementara backend memakai nilai internal tetap agar skema siap untuk pengembangan multi-sekolah di masa depan.
 - Struktur akun, Auth, PIN individual, kelas, poin, room, dan riwayat tetap dipisahkan seperti sebelumnya. Tidak ada sinkronisasi password TKA.
 - Detail batch: docs/PLAYER_MANAGER_BULK_SIMPLIFICATION_2026-12-26.md.
+
+
+## Batch penyederhanaan Pengelola Peserta — 26 Desember 2026
+- Tambah massal mendukung paste spreadsheet dua kolom username/nama (tab atau pipe); PIN otomatis 8 digit unik dibuat server dan tersedia dalam kartu login cetak/salin. Kolom ketiga PIN khusus tetap kompatibel.
+- Sekolah disembunyikan dari UI dan proyeksi API. Kolom DB tetap ada; kelas baru mewarisi school_name internal dari kelas tertua (fallback hanya jika belum ada kelas), sehingga data SD NEGERI GETASAN yang ada tetap konsisten.
+- Detail dan gerbang test/deployment: docs/PLAYER_MANAGER_BULK_SIMPLIFICATION_2026-12-26.md.
