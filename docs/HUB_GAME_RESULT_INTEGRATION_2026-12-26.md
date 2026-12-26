@@ -15,6 +15,7 @@ Menyambungkan hasil dua game HTML di Hub Game ke riwayat Poin Universe tanpa mem
 - `Dikejar Macan` menyimpan pilihan tiap pos kuis; `Charlie Sirkus 3D` menyimpan pilihan terakhir pada tiap pos (karena ring yang gagal dapat dicoba lagi). Kedua buffer jawaban direset saat pemain mengulang game setelah Game Over.
 - Halaman parent memvalidasi sumber pesan, origin, slug, session ID, jumlah jawaban, dan rentang indeks; lalu memanggil Edge Function `universe-games/complete`.
 - Reward dihitung server dari snapshot sesi dan ditulis ke ledger dengan reference key idempotent.
+- Parser riwayat aktivitas admin diperbarui agar format alasan baru (`Game: 3/5 jawaban benar`) menampilkan judul game, jumlah benar, total soal, dan poin dengan benar. Leaderboard overall sudah menjumlahkan semua event pada ledger yang sama.
 - RPC legacy `record_universe_game_result` dicabut hak eksekusinya untuk semua role; jalur lama tidak lagi menjadi API reward browser.
 - Tidak ada tabel baru, tidak ada polling, dan tidak ada pencatatan gerakan/frame. Satu start dan satu complete per sesi normal.
 - Saat clean-reset CI dijalankan, satu policy Realtime lama perlu menyebut kolom `realtime.messages.extension` secara eksplisit agar resolusi kolom konsisten; perubahan hanya memperbaiki sumber migration untuk reset bersih. Migration itu sudah tercatat di Production, sehingga tidak mengubah schema/data Production.
