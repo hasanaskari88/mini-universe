@@ -22,3 +22,9 @@ Ditambahkan regression tests untuk mengunci membership check, pembatasan hasil k
 - PostgreSQL concurrency/integration: belum dijalankan.
 - E2E dua akun/perangkat, reconnect jaringan, browser close, dan visual WebGL: tetap menunggu uji nyata; tidak diklaim lulus.
 - Deployment: tidak diperlukan karena tidak ada runtime/frontend/DB change. Code Archive dijalankan setelah perubahan docs/test digabung ke main.
+
+## Hasil CI dan arsip
+- PR #101 merged ke main pada commit d1cf468eb77213c6f344f77e99185645ae1a440c.
+- PR CI #51915461766 SUCCESS dan Main CI #51915553338 SUCCESS: 247 game/regression tests, Content Pack tests/validation, TypeScript check, dan Production build lulus.
+- Code Archive run #51915553311 untuk commit merge berhasil; artifact 17898749719 (757,711 bytes), SHA-256 5fb3e8c211a7ef72bdf320d3d507e933adee7d24a7afe86b3b584042d74950b7, retensi sampai 26 Maret 2027.
+- Tidak ada runtime/frontend/DB change; tidak ada Supabase atau Vercel deployment. PostgreSQL concurrency dan E2E dua perangkat tetap pending.
