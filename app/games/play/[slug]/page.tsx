@@ -42,6 +42,7 @@ export default function UniverseGamePlayerPage() {
   const handledSessionsRef = useRef<Set<string>>(new Set());
   const pendingRef = useRef<GameResult | null>(null);
   const activeSaveRef = useRef<Promise<boolean> | null>(null);
+  const roundRequestsRef = useRef<Set<string>>(new Set());
   const [sessionId, setSessionId] = useState("");
   const [starting, setStarting] = useState(true);
   const [sessionError, setSessionError] = useState("");
@@ -132,12 +133,13 @@ export default function UniverseGamePlayerPage() {
     const onMessage = (event: MessageEvent) => {
       if (event.origin !== window.location.origin) return;
       if (event.source !== iframeRef.current?.contentWindow) return;
-      const value = event.data as (Partial<GameResult> & { requestId?: string }) | null;
+      const value = event.data as { type?: string; slug?: string; sessionId?: string; answers?: unknown; score?: unknown; requestId?: string } | null;
       if (!value || typeof value !== "object") return;
 
       if (value.type === "grisan-universe:game-next-round") {
         if (value.slug !== slug || value.sessionId !== sessionId ||
-            typeof value.requestId !== "string" || value.requestId.length > 100) return;
+            typeof value.requestId !== "string" || value.requestId.length > 100 || roundRequestsRef.current.has(value.requestId)) return;
+        roundRequestsRef.current.add(value.requestId);
         void (async () => {
           try {
             const previousSave = activeSaveRef.current;
@@ -167,6 +169,8 @@ export default function UniverseGamePlayerPage() {
               requestId: value.requestId,
             }, window.location.origin);
             setNotice("Ronde baru belum tersedia. Pastikan hasil sebelumnya tersimpan, lalu coba lagi.");
+          } finally {
+            roundRequestsRef.current.delete(value.requestId!);
           }
         })();
         return;
