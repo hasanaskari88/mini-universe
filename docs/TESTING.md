@@ -698,8 +698,8 @@ Audit statis dan query Production read-only bukan bukti uji transaksi paralel at
 
 ## Batch #103 — Pengaman rollback start Hub Game (26 Desember 2026)
 - [x] Regression test memeriksa rollback gagal broadcast mengunci room, status starting, active_match_id, dan host pemulai.
-- [ ] PR CI dan Main CI: seluruh game/room regressions, Content Pack tests/validation, TypeScript, dan Production build.
-- [ ] Supabase Functions CI: Deno type-check Edge Functions.
-- [ ] Supabase Production racing-lobby deploy dan verifikasi source.
-- [ ] Code Archive untuk commit main setelah merge.
-- [ ] E2E dua akun/perangkat, kegagalan broadcast nyata, dan host handoff bersamaan tetap pending; tidak diklaim lulus.
+- [x] PR Mini Universe CI #51917940805 SUCCESS dan Supabase Functions CI #51917940737 SUCCESS.
+- [x] Main Mini Universe CI #51918025293 SUCCESS dan Supabase Functions CI #51918025414 SUCCESS: game/room regression tests, Content Pack tests/validation, TypeScript, Production build, dan Deno checks.
+- [x] Supabase Production racing-lobby versi 17 ACTIVE; source pascadeploy diverifikasi memuat host guard dan match ID pada rollback Hub Game. Bundle SHA-256 `5617e4c571b1eab102553544e90ce1945b5de08f6e7c44ef7b62acfe4fe373a1`.
+- [x] Code Archive #51918025340 artifact `17900775711`, 762.521 byte, SHA-256 `c57a21cd8253cd349c3194a9fa9f4b2cca433009f2e019162849bd3fb4cb059f`.
+- [ ] E2E dua akun/perangkat, broadcast gagal nyata, host handoff bersamaan, browser close, dan reconnect tetap pending.
