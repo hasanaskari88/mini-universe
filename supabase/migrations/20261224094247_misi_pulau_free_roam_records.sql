@@ -7,7 +7,7 @@ on realtime.messages
 for insert
 to authenticated
 with check (
-  extension = 'broadcast'
+  realtime.messages.extension = 'broadcast'
   and (select realtime.topic()) ~ '^racing-room:[0-9a-f-]{36}$'
   and payload ->> 'roomId' = split_part((select realtime.topic()), ':', 2)
   and payload ->> 'playerId' = (select auth.uid())::text
