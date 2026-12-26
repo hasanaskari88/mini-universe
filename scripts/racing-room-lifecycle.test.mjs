@@ -92,3 +92,15 @@ test("Hub Game and Misi Pulau starts re-check current host atomically with the w
     assert.match(update[0], /\.eq\("host_player_id", userId\)/);
   }
 });
+
+
+test("Misi Pulau finish re-checks current host atomically with the starting-to-finished transition", () => {
+  const start = lobby.indexOf('if (action === "finish_misi_pulau")');
+  const end = lobby.indexOf('if (action === "chat")', start);
+  assert.ok(start >= 0 && end > start);
+  const finish = lobby.slice(start, end);
+  const update = finish.match(/\.update\(\{ status: "finished"[\\s\\S]*?\.maybeSingle\(\);/);
+  assert.ok(update, "finish handler must conditionally update the room");
+  assert.match(update[0], /\.eq\("status", "starting"\)/);
+  assert.match(update[0], /\.eq\("host_player_id", userId\)/);
+});
