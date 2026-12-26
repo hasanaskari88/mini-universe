@@ -910,7 +910,7 @@
     let finishGate = null;
 
     function reportUniverseResult() {
-      if (resultReported || selectedAnswers.length !== 5) return;
+      if (resultReported) return;
       resultReported = true;
       window.GrisanUniverseResult?.submit({
         slug: "dikejar-macan",
