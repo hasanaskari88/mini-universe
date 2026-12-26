@@ -895,6 +895,7 @@
     let lives = 3;
     let quizIndex = 0;
     let correctAnswers = 0;
+    const selectedAnswers = [];
     let resultReported = false;
     let boostTimer = 0;
     let gateTimer = 0;
@@ -909,14 +910,12 @@
     let finishGate = null;
 
     function reportUniverseResult() {
-      if (resultReported) return;
+      if (resultReported || selectedAnswers.length !== 5) return;
       resultReported = true;
       window.GrisanUniverseResult?.submit({
         slug: "dikejar-macan",
-        points: correctAnswers * 10,
-        score: Math.floor(score),
-        correctCount: correctAnswers,
-        totalQuestions: 5
+        answers: selectedAnswers,
+        score: Math.floor(score)
       });
     }
 
@@ -973,6 +972,7 @@
       lives = 3;
       quizIndex = 0;
       correctAnswers = 0;
+      selectedAnswers.length = 0;
       resultReported = false;
       boostTimer = 0;
       gateTimer = 0;
@@ -1091,6 +1091,7 @@
         btn.innerHTML = `<span class="w-8 h-8 rounded-xl bg-blue-500 text-white flex items-center justify-center font-bold shrink-0">${labels[idx]}</span><span>${opt}</span>`;
         btn.addEventListener('click', () => {
           Array.from(optBox.children).forEach(b => b.disabled = true);
+          selectedAnswers.push(idx);
           const isCorrect = idx === q.answer;
           if (isCorrect) {
             sfx.playCorrect();

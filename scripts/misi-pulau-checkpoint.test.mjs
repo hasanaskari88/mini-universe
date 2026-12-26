@@ -7,8 +7,8 @@ import { shouldQueueMissionResultSave } from "../lib/games/misi-pulau-result-sav
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
-const migration = readFileSync(fileURLToPath(new URL("../supabase/migrations/20261224170000_add_misi_pulau_solo_checkpoints.sql", import.meta.url)), "utf8");
-const hardeningMigration = readFileSync(fileURLToPath(new URL("../supabase/migrations/20261224180000_harden_misi_pulau_checkpoint_validation.sql", import.meta.url)), "utf8");
+const migration = readFileSync(fileURLToPath(new URL("../supabase/migrations/20261224080234_add_misi_pulau_solo_checkpoints.sql", import.meta.url)), "utf8");
+const hardeningMigration = readFileSync(fileURLToPath(new URL("../supabase/migrations/20261224080236_harden_misi_pulau_checkpoint_validation.sql", import.meta.url)), "utf8");
 
 test("checkpoint stores only resume-critical progress, not turn/event history", () => {
   const state = createMissionState("123e4567-e89b-42d3-a456-426614174000", ["player"]);
@@ -187,13 +187,13 @@ test("HTML games report one completion and the wrapper retries the identical pen
   const wrapper = readFileSync(fileURLToPath(new URL("../app/games/play/[slug]/page.tsx", import.meta.url)), "utf8");
   const bridge = readFileSync(fileURLToPath(new URL("../public/games/universe-result-bridge.js", import.meta.url)), "utf8");
   for (const game of [macan, circus]) {
-    assert.match(game, /if \(resultReported\) return/);
+    assert.match(game, /if \(resultReported \|\| selectedAnswers\.length !== 5\) return/);
     assert.match(game, /resultReported = true/);
     assert.equal((game.match(/GrisanUniverseResult\?\.submit\(\{/g) ?? []).length, 1);
   }
-  assert.match(bridge, /const runId = crypto\.randomUUID\(\)/);
+  assert.match(bridge, /activeSession = \{ slug: value\.slug, sessionId: value\.sessionId \}/);
   assert.match(wrapper, /pendingRef\.current = result/);
-  assert.match(wrapper, /handledRunsRef\.current\.add\(result\.runId\)/);
+  assert.match(wrapper, /handledSessionsRef\.current\.add\(result\.sessionId\)/);
   assert.match(wrapper, /saveResult\(pending\)/);
   assert.match(wrapper, /event\.source !== iframeRef\.current\?\.contentWindow/);
   assert.match(wrapper, /event\.origin !== window\.location\.origin/);

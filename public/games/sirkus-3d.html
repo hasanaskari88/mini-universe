@@ -541,6 +541,7 @@
     // Quiz / Ring tracking
     let nextQuizIndex = 0;
     let ringsCleared = 0;
+    const selectedAnswers = [];
     let resultReported = false;
     let currentQuizCorrect = false;
     let activeRingSpawned = false;
@@ -1260,6 +1261,7 @@
       shakeTimer = 0;
       nextQuizIndex = 0;
       ringsCleared = 0;
+      selectedAnswers.length = 0;
       resultReported = false;
       activeRingSpawned = false;
       finishSpawned = false;
@@ -1329,6 +1331,7 @@
 
     function selectAnswer(selectedIdx, clickedBtn) {
       const q = QUIZ_DATA[nextQuizIndex];
+      selectedAnswers[nextQuizIndex] = selectedIdx;
       const buttons = document.getElementById('quiz-options').querySelectorAll('button');
       buttons.forEach((b, i) => {
         b.disabled = true;
@@ -1418,14 +1421,12 @@
     }
 
     function reportUniverseResult() {
-      if (resultReported) return;
+      if (resultReported || selectedAnswers.length !== 5) return;
       resultReported = true;
       window.GrisanUniverseResult?.submit({
         slug: "charlie-sirkus-3d",
-        points: ringsCleared * 10,
-        score: Math.floor(score),
-        correctCount: ringsCleared,
-        totalQuestions: 5
+        answers: selectedAnswers,
+        score: Math.floor(score)
       });
     }
 

@@ -18,7 +18,7 @@ export function mapRaceHistory(attempt, profile, classInfo) {
 }
 
 export function mapGameHistory(event, profile, classInfo) {
-  const match = String(event.reason ?? "").match(/^(.*): skor (\d+), benar (\d+)[/](\d+)$/);
+  const match = String(event.reason ?? "").match(/^(.*): (?:skor \d+, benar )?(\d+)[/](\d+)(?: jawaban benar| soal,.*)?$/);
   return {
     id: event.id,
     username: profile?.username ?? "akun tidak ditemukan",
@@ -27,7 +27,8 @@ export function mapGameHistory(event, profile, classInfo) {
     school_name: classInfo?.school_name ?? "—",
     attempt_type: "game",
     status: "completed",
-    correct_count: Number(match?.[3] ?? 0),
+    correct_count: Number(match?.[2] ?? 0),
+    total_questions: Number(match?.[3] ?? 0),
     boost: 0,
     points: Number(event.points_delta) || 0,
     game_title: match?.[1] ?? "Game Universe",
