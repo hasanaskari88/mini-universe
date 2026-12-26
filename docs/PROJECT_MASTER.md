@@ -2,13 +2,13 @@
 - Game baru 3D Three.js tersedia dari katalog Hub Game. Kontrol keyboard dan joystick sentuh; kuis matematika muncul saat apel dimakan; jawaban benar memberi skor dan menumbuhkan ular.
 - Skor/rekor hanya tersimpan lokal, tidak dicatat ke Supabase/leaderboard. Tidak ada perubahan backend atau skema.
 - PR #109 merged ke main pada commit `a08dc1cc6df14930d5e2b5f2b71443bf231b7500`; Main CI #51932232066 SUCCESS (269/269 game/regression tests, Content Pack tests/validation, TypeScript, Production build).
-- Vercel Production `dpl_Hrbh6nhKDM7XzPeTYm3HFYMnV6oh` READY pada alias `https://mini-universe.vercel.app`.
+- Vercel Production final `dpl_E4wrtcqu4KxC4iYdDEqyPhZmSNez` READY pada commit `2299afec16f657d3e7ca1dfd562fb15df637dde3`; alias `https://mini-universe.vercel.app`.
 - Source: `public/games/serpentine-3d.html`, `public/games/serpentine-3d-core.mjs`; regression test `scripts/serpentine-3d.test.mjs`.
 - Detail: [laporan Batch #109](SERPENTINE_3D_2026-12-26.md). Browser smoke test desktop/HP masih pending.
 
 ## Batch #109 — Serpentine 3D Edukasi (26 Desember 2026)
 - Game baru 3D Three.js tersedia dari katalog Hub Game. Kontrol keyboard dan joystick sentuh; kuis matematika muncul saat apel dimakan; jawaban benar memberi skor dan menumbuhkan ular.
-- Skor/reko r hanya tersimpan lokal, tidak dicatat ke Supabase/leaderboard. Tidak ada perubahan backend atau skema.
+- Skor/rekor hanya tersimpan lokal, tidak dicatat ke Supabase/leaderboard. Tidak ada perubahan backend atau skema.
 - Source: `public/games/serpentine-3d.html`, `public/games/serpentine-3d-core.mjs`; regression test `scripts/serpentine-3d.test.mjs`.
 - Detail: [laporan Batch #109](SERPENTINE_3D_2026-12-26.md). CI/deploy/archive dicatat setelah gerbang rilis selesai.
 
