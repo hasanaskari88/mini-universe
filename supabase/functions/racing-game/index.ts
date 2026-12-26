@@ -19,6 +19,106 @@ function makeQuestion(grade:number):StoredQuestion{
 }
 function publicQuestion(q:StoredQuestion,round:number){return {prompt:q.prompt,choices:q.choices,round,total:TOTAL};}
 
+async function requireActiveCircuit(admin: any): Promise<Response | null> {
+ const {data:game,error}=await admin.from("universe_games").select("slug")
+  .eq("slug","grisan-circuit").eq("is_active",true).maybeSingle();
+ if(error)return reply({error:"Status Grisan Circuit belum dapat diperiksa. Coba lagi."},503);
+ if(!game)return reply({error:"Grisan Circuit belum tersedia untuk dimainkan."},409);
+ return null;
+}
+
+async function loadCircuitQuestionPack(admin: any): Promise<unknown[] | null> {
+ const {data:assignment,error:assignmentError}=await admin.from("universe_game_question_assignments")
+  .select("package_id").eq("game_id","grisan-circuit").maybeSingle();
+ if(!assignmentError&&assignment?.package_id){
+  const {data:questionPackage,error:packageError}=await admin.from("universe_question_packages")
+   .select("id").eq("id",assignment.package_id).eq("source_key","tka-platform").eq("is_active",true).maybeSingle();
+  if(!packageError&&questionPackage){
+   const {data:rows,error:rowsError}=await admin.from("universe_questions")
+    .select("payload").eq("package_id",questionPackage.id).eq("is_active",true)
+    .eq("question_type","multiple_choice").order("sort_order",{ascending:true}).range(0,4999);
+   if(!rowsError){
+    const adapted=selectTkaCircuitQuestionPack((rows??[]).map((row:any)=>row.payload),20);
+    if(adapted.length>=5)return adapted;
+   }
+  }
+ }
+ // TKA is preferred only when an explicitly assigned package contains at least
+ // five verified elementary arithmetic questions; otherwise retain the curated bank.
+ const {data:bank,error:bankError}=await admin.from("universe_games")
+  .select("question_pack").eq("slug","grisan-circuit").maybeSingle();
+ if(bankError||!Array.isArray(bank?.question_pack))return null;
+ return bank.question_pack;
+}
+async function notifyRoomChanged(admin: any, roomId: string | null | undefined) {
+ if(!roomId)return;
+ const channel=admin.channel("racing-room:"+roomId,{config:{private:true,broadcast:{self:false}}});
+ try { await channel.send({type:"broadcast",event:"room_changed",payload:{roomId}}); }
+ catch { /* Room refresh is best-effort; the saved attempt remains authoritative. */ }
+ finally { await admin.removeChannel(channel); }
+}
+async function syncRoomRaceStatus(admin: any, roomId: string) {
+ const {data:room,error:roomError}=await admin.from("racing_rooms")
+  .select("id,game_slug,status,started_at").eq("id",roomId).maybeSingle();
+ if(roomError||!room)return;
+ if(room.status==="starting"&&room.started_at&&Date.parse(room.started_at)<=Date.now()){
+  await admin.from("racing_rooms").update({status:"racing",updated_at:new Date().toISOString()})
+   .eq("id",roomId).eq("status","starting");
+ }
+ const {data:attempts}=await admin.from("racing_attempts")
+  .select("status").eq("room_id",roomId).eq("attempt_type","race");
+ if(attempts?.length>=2&&attempts.every((item:{status:string})=>["completed","failed"].includes(item.status))){
+  await admin.from("racing_rooms").update({status:"finished",updated_at:new Date().toISOString()})
+   .eq("id",roomId).in("status",["starting","racing"]);
+ }
+}
+Deno.serve(async(req:Request)=>{
+ if(req.method==="OPTIONS")return new Response("ok",{headers:cors});
+ if(req.method!=="POST")return reply({error:"Metode tidak diizinkan."},405);
+ const url=Deno.env.get("SUPABASE_URL"),anon=Deno.env.get("SUPABASE_ANON_KEY"),service=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY"),authHeader=req.headers.get("Authorization");
+ if(!url||!anon||!service||!authHeader)return reply({error:"Konfigurasi layanan belum lengkap."},500);
+ const token=authHeader.replace(/^Bearer\s+/i,"").trim();if(!token)return reply({error:"Silakan masuk terlebih dahulu."},401);
+ const auth=createClient(url,anon,{auth:{persistSession:false,autoRefreshToken:false}});
+ const {data:userData,error:userError}=await auth.auth.getUser(token);
+ if(userError||!userData.user)return reply({error:"Sesi login tidak valid. Silakan masuk kembali."},401);
+ const admin=createClient(url,service,{auth:{persistSession:false,autoRefreshToken:false}});
+ const {data:profile,error:profileError}=await admin.from("game_profiles").select("role").eq("id",userData.user.id).maybeSingle();
+ if(profileError||!profile||!["player","admin"].includes(profile.role))return reply({error:"Akun ini belum memiliki izin bermain."},403);
+ let body:Record<string,unknown>;try{body=await req.json();}catch{return reply({error:"Permintaan tidak valid."},400);}
+ if(body.action==="activate_room"){
+  const roomId=typeof body.roomId==="string"?body.roomId:"";
+  if(!/^[0-9a-f-]{36}$/i.test(roomId))return reply({error:"Room tidak valid."},400);
+  const {data:room,error:roomError}=await admin.from("racing_rooms").select("id,game_slug,status,started_at").eq("id",roomId).maybeSingle();
+  if(roomError||!room)return reply({error:"Room tidak ditemukan."},404);
+import "jsr:@supabase/functions-js/edge-runtime.d.ts";
+import { createClient } from "npm:@supabase/supabase-js@2";
+import { createAttemptQuestion, nextAttemptQuestion, selectTkaCircuitQuestionPack } from "./question-bank.mjs";
+const cors = {"Access-Control-Allow-Origin":"*","Access-Control-Allow-Headers":"authorization, x-client-info, apikey, content-type","Access-Control-Allow-Methods":"POST, OPTIONS"};
+const reply=(body:Record<string,unknown>,status=200)=>new Response(JSON.stringify(body),{status,headers:{...cors,"Content-Type":"application/json"}});
+type StoredQuestion={prompt:string;answer:number;choices:number[];hint:string;grade:number;remainingQuestions?:StoredQuestion[]};
+// Solo practice and multiplayer room races use the same five-question pipeline.
+const TOTAL=5;
+function shuffled<T>(items:T[]):T[]{const copy=[...items];for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]];}return copy;}
+function makeQuestion(grade:number):StoredQuestion{
+ const max=10,min=1;
+ const first=min+Math.floor(Math.random()*(max-min+1)),second=min+Math.floor(Math.random()*(max-min+1));
+ const division=Math.random()<.5,answer=division?first:first*second;
+ const prompt=division?`${first*second} ÷ ${second} = ?`:`${first} × ${second} = ?`;
+ const candidates=new Set<number>([answer]);
+ while(candidates.size<4){const delta=1+Math.floor(Math.random()*Math.max(8,Math.round(max*2)));const option=Math.random()>.5?answer+delta:Math.max(1,answer-delta);if(option!==answer)candidates.add(option);}
+ const hint=division?`${first*second} dibagi menjadi kelompok berisi ${second}. Setiap kelompok berisi ${answer}.`:`${first} kelompok, masing-masing berisi ${second}. Jadi ${first} × ${second} = ${answer}.`;
+ return {prompt,answer,choices:shuffled([...candidates]),hint,grade};
+}
+function publicQuestion(q:StoredQuestion,round:number){return {prompt:q.prompt,choices:q.choices,round,total:TOTAL};}
+
+async function requireActiveCircuit(admin: any): Promise<Response | null> {
+ const {data:game,error}=await admin.from("universe_games").select("slug")
+  .eq("slug","grisan-circuit").eq("is_active",true).maybeSingle();
+ if(error)return reply({error:"Status Grisan Circuit belum dapat diperiksa. Coba lagi."},503);
+ if(!game)return reply({error:"Grisan Circuit belum tersedia untuk dimainkan."},409);
+ return null;
+}
+
 async function loadCircuitQuestionPack(admin: any): Promise<unknown[] | null> {
  const {data:assignment,error:assignmentError}=await admin.from("universe_game_question_assignments")
   .select("package_id").eq("game_id","grisan-circuit").maybeSingle();
@@ -83,6 +183,8 @@ Deno.serve(async(req:Request)=>{
   const {data:room,error:roomError}=await admin.from("racing_rooms").select("id,game_slug,status,started_at").eq("id",roomId).maybeSingle();
   if(roomError||!room)return reply({error:"Room tidak ditemukan."},404);
   if(room.game_slug!=="grisan-circuit")return reply({error:"Room ini bukan room Grisan Circuit."},409);
+  const inactive=await requireActiveCircuit(admin);if(inactive)return inactive;
+  const inactive=await requireActiveCircuit(admin);if(inactive)return inactive;
   const {data:member,error:memberError}=await admin.from("racing_room_players").select("player_id").eq("room_id",roomId).eq("player_id",userData.user.id).maybeSingle();
   if(memberError||!member)return reply({error:"Kamu bukan anggota room ini."},403);
   if(room.status==="racing")return reply({activated:true});
@@ -127,6 +229,7 @@ Deno.serve(async(req:Request)=>{
  if(body.action==="start"){
   const grade=Number(body.grade);if(![3,4,5,6].includes(grade))return reply({error:"Pilih kelas 3, 4, 5, atau 6."},400);
   if(typeof body.roomId==="string"&&body.roomId)return reply({error:"Mulai balapan room melalui Lounge."},410);
+  const inactive=await requireActiveCircuit(admin);if(inactive)return inactive;
   const attemptType="practice";
   const {data:activeAttempt,error:activeError}=await admin.from("racing_attempts")
    .select("id").eq("player_id",userData.user.id).eq("status","active").limit(1).maybeSingle();
