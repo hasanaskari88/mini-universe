@@ -2361,3 +2361,10 @@ Arah alternatif paling ringan bila kelak diminta: tambahkan konteks room/match o
 - Tidak ditemukan race condition baru yang terbukti pada jalur finish/fail/leave. Karena itu tidak mengubah runtime, SQL, schema, RPC, Edge Function, frontend, Auth/RLS, atau data. Batch ini memperkuat regression tests untuk mengunci urutan lock, idempotensi ledger, dan conditional status reconciliation.
 - Audit read-only Production tidak menemukan room pada saat pemeriksaan; hasil query agregasi kosong. Tidak ada simulasi transaksi paralel live dan E2E dua perangkat masih pending.
 - PR/CI dan Code Archive dicatat setelah pemeriksaan selesai. Tidak ada deployment Production yang diperlukan untuk batch test/docs-only.
+
+
+## Batch #106 — hasil CI dan arsip
+- PR #106 merged ke `main`, commit `1fb58566e075bd0dd7ae5a9581d940063a4b3bf0`; [PR #106](https://github.com/heins14/grisan-universe/pull/106).
+- PR CI [#51919898284](https://github.com/heins14/grisan-universe/actions/runs/51919898284) SUCCESS dan Main CI [#51919997551](https://github.com/heins14/grisan-universe/actions/runs/51919997551) SUCCESS. Content Pack tests, game core/room protocol/regression tests (termasuk dua tes baru), Content Pack validation, TypeScript check, dan Production build seluruhnya lulus.
+- Code Archive [#51919997563](https://github.com/heins14/grisan-universe/actions/runs/51919997563) SUCCESS; artifact `17901386198`, 771.921 byte, SHA-256 `dbea427718c7202aa5d7d9b962e695abc66f613090f1b28e6310cefba1a061d4`, retensi sampai 26 Maret 2027.
+- Tidak ada deployment Production karena batch test/docs-only. Tidak ada perubahan runtime, frontend, Supabase Edge Function, DB/schema/migration/RPC, Auth/RLS, atau data. E2E dua akun/perangkat dan simulasi transaksi paralel live tetap pending.
