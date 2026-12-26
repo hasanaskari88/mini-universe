@@ -6,8 +6,8 @@
 - RPC `create_racing_room` dan `join_racing_room` hanya dapat dieksekusi oleh `service_role`; anon dan authenticated tidak memiliki EXECUTE. Karena itu guard dipasang pada Edge Function tepercaya, tanpa mengubah grant/RPC.
 
 ## Perbaikan
-- `racing-game` kini memeriksa `grisan-circuit.is_active` sebelum start solo, start room, dan aktivasi countdown. Query error ditolak dengan 503; status nonaktif ditolak dengan 409.
-- Action `answer` dan `fail` sengaja tidak memeriksa flag aktif agar attempt yang sudah dimulai tetap dapat diselesaikan atau ditutup dan riwayatnya tidak tertinggal.
+- `racing-game` kini memeriksa `grisan-circuit.is_active` sebelum start solo dan start room. Query error ditolak dengan 503; status nonaktif ditolak dengan 409.
+- Action `activate_room`, `answer`, dan `fail` sengaja tidak memeriksa flag aktif: countdown/attempt yang sudah dibuat sebelum game dinonaktifkan tetap dapat berjalan, diselesaikan, atau ditutup agar riwayatnya tidak tertinggal.
 - `racing-lobby` memeriksa status aktif sebelum create room, join room, dan start Misi Pulau. Misi Pulau tetap bisa digunakan karena status Production-nya aktif.
 - Daftar room menyaring slug yang tidak selectable. Circuit dinonaktifkan di katalog room; pilihan awal otomatis memakai game aktif pertama (Misi Pulau).
 - Allowlist Edge Function dan katalog statis tetap diuji agar tidak berbeda.
