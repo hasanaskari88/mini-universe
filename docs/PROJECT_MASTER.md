@@ -2049,3 +2049,12 @@ Lounge browser memakai warna ceria, header identitas ringkas, dropdown Jelajahi 
 - Detail: `docs/ROOM_GAME_ACTIVATION_GUARD_2026-12-26.md`. Catatan Circuit disegarkan di `docs/GRISAN_CIRCUIT.md`. E2E browser dua perangkat tetap pending.
 - Penyempurnaan batas: flag aktif hanya mengunci pembuatan attempt baru (solo/room), bukan aktivasi countdown atau jawaban attempt yang sudah dibuat. Ini mencegah perubahan status game memutus pemain yang sedang berlomba.
 - Pemeriksaan live menemukan tautan BALAPAN SOLO masih tampil saat Circuit nonaktif; tautan kini diganti label non-link `SEGERA HADIR` dan dilindungi regression test. Tidak ada perubahan backend/DB pada perbaikan kecil ini.
+
+## Rilis penguncian aktivasi Grisan Circuit — 26 Desember 2026
+- PR #62 merged; server kini menolak start solo/room Circuit saat `is_active=false`, create/join room memeriksa status aktif, room non-selectable disaring, dan Misi Pulau tetap aktif. Attempt/countdown yang sudah berjalan tidak diputus.
+- PR #63 merged; tautan BALAPAN SOLO berubah menjadi label SEGERA HADIR saat Circuit nonaktif.
+- CI PR/Main lulus; Supabase `racing-game` ACTIVE v20 dan `racing-lobby` ACTIVE v11; Vercel Production READY deployment `dpl_EkCUymsjyrwAHf44BKv8vtwRRGH7` pada commit `8d451f02b0331013faead890f0db622a0e2e41a8`.
+- Smoke: `/`, `/lounge`, `/racing`, `/login` HTTP 200; HTML lounge memastikan Circuit solo tidak memiliki link aktif. Runtime error scan 1 jam bersih.
+- Code Archive #51873034269 artifact `17883060114`, SHA-256 `a36750584e8749d65a58759b59500ca04b5cdccbe2f9effb1d2d1c617299aba1`.
+- Circuit tetap nonaktif; Misi Pulau aktif. E2E browser dua akun/perangkat masih pending.
+- Detail: `docs/ROOM_GAME_ACTIVATION_GUARD_2026-12-26.md`.
