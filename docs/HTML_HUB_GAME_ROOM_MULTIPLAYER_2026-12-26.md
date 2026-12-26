@@ -5,7 +5,7 @@ Menghubungkan Dikejar Macan dan Charlie Sirkus 3D ke room Lounge yang sudah ada.
 
 ## Perubahan batch
 - Room catalog menampilkan dua game HTML sebagai pilihan room.
-- Migration `20261226130000_enable_html_hub_games_in_rooms.sql` memperluas constraint `racing_rooms.game_slug` dan validasi RPC room yang sudah ada; tidak membuat tabel atau backend room baru.
+- Migration `20261226045746_enable_html_hub_games_in_rooms.sql` memperluas constraint `racing_rooms.game_slug` dan validasi RPC room yang sudah ada; tidak membuat tabel atau backend room baru.
 - Edge Function `racing-lobby` menambahkan aksi `start_hub_game_room`: host memulai room, server menetapkan `active_match_id`, lalu broadcast satu event `game_start`.
 - Anggota room menerima event dan diarahkan ke route game yang sama. Jika event terlewat, tombol `MAIN SEKARANG` pada room memakai `active_match_id` yang sama.
 - Route HTML tetap membuat sesi game biasa per pemain. Ketika selesai, satu ringkasan lima indeks jawaban dikirim ke Edge Function `universe-games`; RPC yang ada menghitung poin dan menulis ledger. Tidak ada request per soal tambahan.
@@ -23,7 +23,10 @@ Ini adalah **shared-room / simultaneous-start multiplayer**: pemain berkumpul di
 
 ## Pengujian kode
 Regression tests mengunci migration allowlist, otorisasi host, jumlah pemain, broadcast match ID, route semua pemain, fallback jika broadcast terlewat, pemakaian sesi/ledger yang sama, tombol kembali ke room, dan ketersediaan kedua game pada picker.
-CI wajib menjalankan seluruh `test:games`, TypeScript, Production build, Supabase Functions CI, dan clean migration reset.
+CI PR dan main lulus: 218 game/regression tests, TypeScript, Production build, Supabase Functions CI, dan clean migration reset. Migration Production diterapkan dan diverifikasi; `racing-lobby` aktif versi 12. Vercel Production READY pada `dpl_2YrH96Zd6CkFteqyrZT313XKSjaV`; smoke route utama dan dua game HTML HTTP 200, runtime error scan satu jam bersih. Code Archive run #51899852458, artifact `17893645467` (715,184 bytes), SHA-256 `50435b4adce6d67c159c7359111e5588cfe5518d28d517deaeb3f7daa709a06a`, retained until 26 March 2027.
+
+## Catatan smoke test
+- Pemeriksaan Production menemukan route kembali ke `/lounge/room` tidak tersedia; PR #72 mengubahnya ke `/lounge`. Deployment perbaikan akan dicatat setelah CI dan rilis.
 
 ## Belum diklaim
 Pengujian dua akun/perangkat sungguhan, kondisi reconnect Realtime nyata, dan verifikasi poin di akun siswa masih menunggu uji lapangan. CI statis bukan pengganti E2E tersebut.
