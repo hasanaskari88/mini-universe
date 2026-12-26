@@ -1,3 +1,10 @@
+## Pemulihan attempt idle setelah browser tertutup — 26 Desember 2026
+- Attempt aktif yang tidak mendapat aktivitas selama 2 jam sekarang dapat ditutup sebagai `failed` melalui `fail_racing_attempt`; tidak ada poin completion dan baris histori tetap dipertahankan.
+- Cleanup dipicu saat pemain memulai latihan, saat host/anggota memulai atau membuka ulang room, dan saat attempt di-resume/dijawab. Jika attempt room stale ditutup, status room disinkronkan ketika semua attempt sudah selesai/gagal.
+- PR #93 menambahkan TTL; PR #94 memastikan semua cleanup berbasis attempt ID selalu dibatasi oleh `player_id` user yang sudah diverifikasi. Pemeriksaan anggota dilakukan sebelum cleanup room.
+- Edge Function `racing-game` Production ACTIVE v23; Supabase Functions CI dan Main CI SUCCESS pada commit `48c658b0b03ded34bc554640492657f5ad434379`.
+- Tidak ada migration/schema, Auth/RLS, polling, atau perubahan frontend. Timeout bersifat request-triggered, bukan background cron; jika tak ada request baru, room stale tidak akan dibersihkan sampai ada aktivitas. Uji browser close dan dua perangkat tetap pending.
+
 # Grisan Circuit — rancangan dan kontrak implementasi
 
 Diperbarui: 26 Desember 2026.
