@@ -176,3 +176,9 @@ Pengembangan terbaru: [Batch #105 — validasi attempt aktivasi room Circuit](do
 
 
 Pengembangan terbaru: [Batch #106 — audit konsistensi finish/fail/leave room](docs/ROOM_FINISH_CONCURRENCY_AUDIT_2026-12-26.md).
+
+
+## Batch #108 — Tantangan Ingatan (26 Desember 2026)
+- Menambahkan mini-game lokal baru di portal Lounge: cocokkan delapan pasangan operasi perkalian/pembagian dasar dengan hasilnya.
+- Game berjalan di browser tanpa Supabase/Realtime, tidak mengirim hasil ke Poin Universe, dan tidak menambah tabel/dependency.
+- Detail fitur: [Tantangan Ingatan](docs/TANTANGAN_INGATAN_2026-12-26.md).
