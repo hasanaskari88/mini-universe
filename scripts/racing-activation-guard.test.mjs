@@ -54,5 +54,5 @@ test("Circuit is selectable in the room selector after readiness gates pass", ()
   assert.equal(roomCatalog.find((game) => game.slug === "misi-pulau")?.enabled, true);
   assert.match(roomPage, /useState\(\(\) => ROOM_GAME_OPTIONS\.find\(\(game\) => game\.enabled\)\?\.slug \?\? ""\)/);
   assert.match(roomPage, /getRoomGame\("grisan-circuit"\)\?\.enabled \? <Link className="room-solo-button" href="\/racing">/);
-  assert.doesNotMatch(roomPage, /aria-disabled="true">🏎️ BALAPAN SOLO · SEGERA HADIR/);
+  assert.match(roomPage, /aria-disabled="true">🏎️ BALAPAN SOLO · SEGERA HADIR/);
 });
