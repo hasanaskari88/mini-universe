@@ -36,7 +36,7 @@ test("shared-room game launch reuses the normal one-round result ledger and supp
   const page = await read("../app/games/play/[slug]/page.tsx");
   assert.match(page, /launchBySlug\[slug\]/);
   assert.match(page, /params\.get\("roomId"\)/);
-  assert.match(page, /setRoomReturnUrl\("\/lounge\/room"\)/);
+  assert.match(page, /setRoomReturnUrl\("\/lounge"\)/);
   assert.match(page, /action: "start", slug/);
   assert.match(page, /action: "complete", sessionId: result\.sessionId, answers: result\.answers/);
   assert.match(page, /Poin permainan berhasil dicatat/);
