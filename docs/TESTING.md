@@ -1,14 +1,14 @@
+## Tarik Tambang 3D — Batch #110
+- [x] Unit tests bank soal, aritmetika, pilihan unik, state ronde, rebutan, validasi tim, jawaban benar/salah, kesempatan mencuri, perpindahan tali, dan kondisi menang.
+- [x] Integration source test katalog, renderer Three.js, kontrol sentuh/keyboard, dan ketiadaan backend calls.
+- [ ] Browser smoke test visual desktop/HP, WebGL, dan interaksi dua tim satu perangkat.
+- [ ] E2E lintas perangkat tidak termasuk cakupan game local-only.
+
+Detail: [laporan Tarik Tambang 3D](TARIK_TAMBANG_3D_2026-12-26.md).
+
 ## Serpentine 3D — Batch #109
 - [x] Regression test logika soal, aritmetika, pilihan jawaban, gerak, batas arena, tabrakan, pertumbuhan, dan skor lokal ditambahkan ke `test:games`.
 - [x] CI PR #51932109520 SUCCESS dan Main CI #51932232066 SUCCESS: 269/269 game/regression tests, Content Pack tests/validation, TypeScript check, dan Production build.
-- [ ] Browser smoke test visual pada desktop dan HP/WebGL nyata.
-- [ ] E2E dua pemain/perangkat tidak berlaku untuk mode solo local-only.
-
-Detail: [laporan Serpentine 3D](SERPENTINE_3D_2026-12-26.md).
-
-## Serpentine 3D — Batch #109
-- [x] Regression test logika soal, aritmetika, pilihan jawaban, gerak, batas arena, tabrakan, pertumbuhan, dan skor lokal ditambahkan ke `test:games`.
-- [x] Uji integrasi source mengunci katalog, renderer Three.js, kontrol pointer/touch, keyboard, localStorage, dan larangan backend.
 - [ ] Browser smoke test visual pada desktop dan HP/WebGL nyata.
 - [ ] E2E dua pemain/perangkat tidak berlaku untuk mode solo local-only.
 
