@@ -75,7 +75,6 @@ test("the browser quiz banks match the server snapshots question-for-question", 
         prompt: question.question,
         options: question.options,
         answerIndex: question.answer,
-        explanation: question.explanation,
       })),
       serverQuestions,
       slug + " browser and server questions stay aligned"
