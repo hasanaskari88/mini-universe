@@ -108,3 +108,25 @@ test("room result panel shows interim and final outcomes without ranking unfinis
   assert.match(room, /result\.correctCount\}\/5 benar/);
   assert.match(room, /result\.status === "failed" \? "Belum menyelesaikan balapan" : "Sedang balapan"/);
 });
+
+
+test("leaving an unfinished solo Circuit closes its attempt before navigating to Lounge", async () => {
+  const page = await read("../app/racing/page.tsx");
+  assert.match(page, /async function navigateToLounge\(\)/);
+  assert.match(page, /if \(attemptId && started && !finished\)/);
+  assert.match(page, /body: \{ action: "fail", attemptId \}/);
+  assert.match(page, /if \(invokeError \|\| data\?\.error\)/);
+  assert.match(page, /setError\(data\?\.error \|\| invokeError\?\.message/);
+  assert.match(page, /router\.push\("\/lounge"\)/);
+});
+
+test("all Circuit header exits use the same cleanup path and completed room results stay available", async () => {
+  const page = await read("../app/racing/page.tsx");
+  const navigation = page.slice(page.indexOf("async function navigateToLounge"), page.indexOf("const openQuizGate"));
+  assert.match(navigation, /if \(roomId\)/);
+  assert.match(navigation, /if \(finished\) \{ router\.push\("\/lounge"\); return; \}/);
+  assert.match(navigation, /await leaveCurrentRoom\(\)/);
+  assert.match(navigation, /body: \{ action: "fail", attemptId \}/);
+  assert.match(page, /onClick=\{event => \{ event\.preventDefault\(\); void navigateToLounge\(\); \}\}/);
+  assert.equal((page.match(/void navigateToLounge\(\)/g) || []).length, 3);
+});
