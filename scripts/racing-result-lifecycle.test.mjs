@@ -80,6 +80,6 @@ test("room exits use the safe lobby leave action and keep an actionable error st
   assert.match(page, /body: \{ action: "leave", roomId \}/);
   assert.match(page, /data\?\.left !== true/);
   assert.match(page, /setRoomExitError\(data\?\.error/);
-  assert.match(page, /className="buto-room-exit"/);
+  assert.match(page, /className="buto-exit buto-room-exit"/);
   assert.match(page, /onClick=\{\(\) => void leaveCurrentRoom\(\)\}/);
 });
