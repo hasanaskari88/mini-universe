@@ -1,7 +1,7 @@
 # Batch Hub Game — hasil dihitung server — 26 Desember 2026
 
 ## Tujuan
-Menyambungkan hasil dua game HTML di Hub Game ke riwayat Poin Universe tanpa mempercayai nilai poin yang dikirim browser. Tetap memakai satu sesi server, satu pencatatan saat selesai, dan ledger `player_point_events` yang sudah ada.
+Menyambungkan hasil dua game HTML di Hub Game ke riwayat Poin Universe tanpa mempercayai nilai poin yang dikirim browser. Tetap memakai satu sesi server, satu pencatatan saat selesai, dan ledger `player_point_events` yang sudah ada. Hasil masuk ke riwayat akun Grisan, total Poin Universe, leaderboard overall, dan riwayat aktivitas admin; tidak mengubah nilai/rekap ujian resmi di database TKA yang tetap menjadi sumber soal read-only.
 
 ## Temuan audit
 - Hub Game menampilkan `Dikejar Macan` dan `Charlie Sirkus 3D` dari katalog aktif.
