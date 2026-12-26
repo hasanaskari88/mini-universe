@@ -7,3 +7,10 @@ test("memory deck shuffle is deterministic for a seed and changes with another s
 test("only distinct equation and answer cards from the same fact form a match",()=>{const deck=createMemoryDeck(1),equation=deck.find(card=>card.kind==="equation"),answer=deck.find(card=>card.pairId===equation.pairId&&card.kind==="answer"),otherAnswer=deck.find(card=>card.kind==="answer"&&card.pairId!==equation.pairId);assert.equal(isMatchingPair(equation,answer),true);assert.equal(isMatchingPair(equation,equation),false);assert.equal(isMatchingPair(equation,otherAnswer),false);assert.equal(isMatchingPair(null,answer),false);});
 test("elapsed time is formatted safely",()=>{assert.equal(formatElapsed(0),"00:00");assert.equal(formatElapsed(59999),"00:59");assert.equal(formatElapsed(61000),"01:01");assert.equal(formatElapsed(-10),"00:00");assert.equal(formatElapsed(Number.NaN),"00:00");});
 test("standalone memory game is linked from Lounge and does not call backend services",async()=>{const [catalog,html]=await Promise.all([readFile(new URL("../app/games/catalog.ts",import.meta.url),"utf8"),readFile(new URL("../public/games/tantangan-ingatan.html",import.meta.url),"utf8")]);assert.match(catalog,/id: "tantangan-ingatan"/);assert.match(catalog,/href: "\/games\/tantangan-ingatan\.html"/);assert.match(catalog,/resultPolicy: "local-only"/);assert.match(html,/import \{ createMemoryDeck, isMatchingPair, formatElapsed \}/);assert.doesNotMatch(html,/supabase|fetch\(|XMLHttpRequest|GrisanUniverseResult/);assert.match(html,/Tantangan Ingatan/);});
+
+test("restarting during a mismatch clears the pending reveal timer", async () => {
+  const html = await readFile(new URL("../public/games/tantangan-ingatan.html", import.meta.url), "utf8");
+  assert.match(html, /let mismatchTimer=null/);
+  assert.match(html, /if\(mismatchTimer!==null\)\{clearTimeout\(mismatchTimer\);mismatchTimer=null;\}/);
+  assert.match(html, /mismatchTimer=setTimeout\(\(\)=>\{mismatchTimer=null;/);
+});
