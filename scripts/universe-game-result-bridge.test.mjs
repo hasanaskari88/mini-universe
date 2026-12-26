@@ -66,9 +66,8 @@ test("the browser quiz banks match the server snapshots question-for-question", 
     const html = await read(file);
     const quizMatch = html.match(/const QUIZ_DATA = (\\[[\\s\\S]*?\\]);/);
     assert.ok(quizMatch, slug + " quiz data exists");
-    const browserQuestions = vm.runInNewContext("(" + quizMatch[1] + ")");
-    const escapedSlug = slug.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\$&");
-    const seedMatch = migration.match(new RegExp("'" + escapedSlug + "'[\\s\\S]*?(\\[\\s*\\{[\\s\\S]*?\\}\\s*\\])'::jsonb"));
+    const browserQuestions = JSON.parse(JSON.stringify(vm.runInNewContext("(" + quizMatch[1] + ")")));
+    const seedMatch = migration.match(new RegExp("'" + slug + "'[\\s\\S]*?(\\[\\s*\\{[\\s\\S]*?\\}\\s*\\])'::jsonb"));
     assert.ok(seedMatch, slug + " server question snapshot exists");
     const serverQuestions = JSON.parse(seedMatch[1]);
     assert.deepEqual(
