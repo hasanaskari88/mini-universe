@@ -18,7 +18,7 @@ export function mapRaceHistory(attempt, profile, classInfo) {
 }
 
 export function mapGameHistory(event, profile, classInfo) {
-  const match = String(event.reason ?? "").match(/^(.*): skor (\d+), benar (\d+)[/](\d+)$/);
+  const match = String(event.reason ?? "").match(/^(.*): (?:skor \d+, benar )?(\d+)[/](\d+)(?: jawaban benar)?$/);
   return {
     id: event.id,
     username: profile?.username ?? "akun tidak ditemukan",
