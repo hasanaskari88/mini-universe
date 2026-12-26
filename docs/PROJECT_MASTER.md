@@ -3,6 +3,10 @@
 - Mode `cooperative` lokal satu perangkat dan hasil `local-only`; tidak mengubah backend, database, Auth, RLS, atau ledger.
 - Source: `public/games/tarik-tambang-3d.html`, `public/games/tarik-tambang-3d-core.mjs`; tes `scripts/tarik-tambang-3d.test.mjs`.
 - Detail: [laporan Batch #110](TARIK_TAMBANG_3D_2026-12-26.md). CI/deploy/archive dicatat setelah gerbang rilis.
+- PR #110 merged pada commit `a9438362252daef93de12b1d5d60d68b34e53c44`; PR CI #51933344568 dan Main CI #51933467824 SUCCESS: 277/277 tests, Content Pack validation, TypeScript, Production build.
+- Vercel Production `dpl_ZXZQEvY5uV1NWeSRNY97d6H1dXzB` READY pada alias `https://mini-universe.vercel.app`; tanpa Preview dan tanpa perubahan Supabase.
+- Code Archive run #51933467818 SUCCESS, artifact `17906571272`, 797.704 byte, SHA-256 `ba7b3a9751c4b08161fa60c99aa8536be164f59acfaffd98a1703a2d9794175e`, retensi sampai 26 Maret 2027.
+
 
 ## Batch #109 — Serpentine 3D Edukasi (26 Desember 2026)
 - Game baru 3D Three.js tersedia dari katalog Hub Game. Kontrol keyboard dan joystick sentuh; kuis matematika muncul saat apel dimakan; jawaban benar memberi skor dan menumbuhkan ular.
