@@ -38,3 +38,75 @@ export function nextAttemptQuestion(current) {
   const [next, ...remaining] = current.remainingQuestions;
   return { ...next, remainingQuestions: remaining };
 }
+
+function plainText(value) {
+  return String(value ?? "")
+    .replace(/<[^>]*>/g, " ")
+    .replace(/&times;|&#215;|&#xD7;/gi, "×")
+    .replace(/&divide;|&#247;|&#xF7;/gi, "÷")
+    .replace(/&nbsp;/gi, " ")
+    .replace(/&amp;/gi, "&")
+    .replace(/&#39;|&apos;/gi, "'")
+    .replace(/&quot;/gi, '"')
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function parseBasicArithmeticPrompt(value) {
+  const prompt = plainText(value);
+  const match = prompt.match(/^(?:(?:berapakah|berapa)\s+)?hasil\s+dari\s+(\d{1,3})\s*([×x*÷])\s*(\d{1,2})(?:\s+adalah)?\s*(?:\.{2,}|[?.!]*)$/i)
+    ?? prompt.match(/^(\d{1,3})\s*([×x*÷])\s*(\d{1,2})\s*(?:=\s*\?|[?.!]*)$/i);
+  if (!match) return null;
+  const first = Number(match[1]);
+  const operator = match[2] === "x" || match[2] === "*" ? "×" : match[2];
+  const second = Number(match[3]);
+  if (!Number.isInteger(first) || !Number.isInteger(second)) return null;
+  if (operator === "×") {
+    if (first < 1 || first > 10 || second < 1 || second > 10) return null;
+    const answer = first * second;
+    return answer <= 100 ? { prompt, answer } : null;
+  }
+  if (first < 1 || first > 100 || second < 1 || second > 10 || first % second !== 0) return null;
+  const answer = first / second;
+  return answer <= 100 ? { prompt, answer } : null;
+}
+
+export function normalizeTkaCircuitQuestion(payload) {
+  if (!payload || typeof payload !== "object" || payload.question_type && payload.question_type !== "multiple_choice") return null;
+  const arithmetic = parseBasicArithmeticPrompt(payload.question_text);
+  if (!arithmetic || !Array.isArray(payload.options) || payload.options.length !== 4) return null;
+  const options = [];
+  const seen = new Set();
+  for (const item of payload.options) {
+    const value = plainText(item?.text);
+    if (!/^\d{1,3}$/.test(value)) return null;
+    const number = Number(value);
+    if (number < 0 || number > 100 || seen.has(number)) return null;
+    seen.add(number);
+    options.push({ key: String(item?.key ?? "").trim().toUpperCase(), value: number });
+  }
+  const answerKey = String(payload.correct_option ?? "").trim().toUpperCase();
+  const answer = options.find((option) => option.key === answerKey);
+  if (!answer || answer.value !== arithmetic.answer) return null;
+  const explanation = plainText(payload.explanation).slice(0, 300) || `Jawaban yang benar adalah ${arithmetic.answer}.`;
+  return {
+    prompt: arithmetic.prompt,
+    options: options.map((option) => String(option.value)),
+    answerIndex: options.findIndex((option) => option.key === answerKey),
+    explanation,
+  };
+}
+
+export function selectTkaCircuitQuestionPack(rows, limit = 20) {
+  if (!Array.isArray(rows) || !Number.isInteger(limit) || limit < 5 || limit > 20) return [];
+  const selected = [];
+  const seen = new Set();
+  for (const row of rows) {
+    const question = normalizeTkaCircuitQuestion(row);
+    if (!question || seen.has(question.prompt.toLocaleLowerCase("id"))) continue;
+    seen.add(question.prompt.toLocaleLowerCase("id"));
+    selected.push(question);
+    if (selected.length === limit) break;
+  }
+  return selected;
+}
