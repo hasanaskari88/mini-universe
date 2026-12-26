@@ -1,3 +1,12 @@
+## Audit attempt Circuit yang tertinggal saat disconnect — 26 Desember 2026
+- Audit lifecycle menemukan attempt solo/room dapat tetap `active` tanpa batas jika browser ditutup atau koneksi hilang sebelum aksi leave/finish. Ini berpotensi memblokir latihan berikutnya atau menahan status room/hasil.
+- PR #93 menambahkan inactivity timeout 2 jam (selaras masa sesi game Universe) melalui RPC `fail_racing_attempt` yang sudah ada. Riwayat dipertahankan dan tidak ada reward completion untuk attempt yang ditutup.
+- PR #94 memperketat owner scoping pada kedua jalur `resume` dan `answer`; cleanup berbasis attempt ID hanya dapat menutup attempt milik user yang terautentikasi. Room cleanup tetap mensyaratkan keanggotaan room.
+- Cleanup dipicu saat ada request relevan (start solo, start/reconnect room, resume, answer); ini bukan cron/background job. Tidak ada polling, tabel, migration, schema, Auth/RLS, atau data pemain yang diubah.
+- PR #93/#94 merged; final main commit `48c658b0b03ded34bc554640492657f5ad434379`. PR CI, Main CI, dan Supabase Functions CI sukses. Supabase Edge Function `racing-game` aktif versi 23, `verify_jwt=false` (autentikasi internal tetap memvalidasi token dan profil).
+- Code Archive final: run #51909764006, artifact `17896902937`, 745,316 bytes, SHA-256 `7e4617126627bb962368a4774aa130aea4899ff038c6bd63baa9942bf9136b9b`, retensi sampai 26 Maret 2027.
+- Tidak ada Vercel deployment karena tidak ada perubahan frontend. Browser-close/two-device E2E tetap menunggu uji nyata; timeout 2 jam adalah recovery server saat request berikutnya datang, bukan pengganti pengujian lapangan.
+
 ## Jalur onboarding game HTML mandiri — 26 Desember 2026
 - Game HTML tunggal dapat diintegrasikan tanpa ditulis ulang menjadi Next.js. Gunakan katalog `universe_games`, aset di `public/games/`, allowlist slug/path di `app/games/play/[slug]/page.tsx`, wrapper iframe, sesi `universe-games`, dan RPC ledger yang sudah dipakai game HTML saat ini.
 - Game kuis dengan jawaban pilihan cocok dengan kontrak yang tersedia: server menyimpan snapshot soal/kunci, browser mengirim indeks jawaban, dan parent menyelesaikan sesi satu kali. Hasil parsial/0 jawaban dan replay memakai session ID baru.
