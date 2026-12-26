@@ -14,7 +14,9 @@ Tanggal: 26 Desember 2026
 - PR #109 merged ke main pada commit `a08dc1cc6df14930d5e2b5f2b71443bf231b7500`.
 - PR CI #51932109520 SUCCESS dan Main CI #51932232066 SUCCESS.
 - Main CI: 269/269 game/regression tests lulus, Content Pack tests/validation, TypeScript check, dan Production build lulus.
-- Vercel Production deployment `dpl_Hrbh6nhKDM7XzPeTYm3HFYMnV6oh` READY; alias `https://mini-universe.vercel.app`. Tidak membuat Preview.
+- Regression guard tambahan memastikan tabrakan badan ular ikut menghitung segmen ekor ketika pertumbuhan sedang menunggu langkah berikutnya.
+- CI final Main #51932516644 SUCCESS setelah regression guard tersebut.
+- Vercel Production deployment final `dpl_E4wrtcqu4KxC4iYdDEqyPhZmSNez` READY pada commit `2299afec16f657d3e7ca1dfd562fb15df637dde3`; alias `https://mini-universe.vercel.app`. Tidak membuat Preview.
 - Tidak ada perubahan Supabase, schema, migration, RPC, Auth, RLS, atau data.
 
 ## Batas verifikasi
@@ -36,7 +38,7 @@ Tanggal: 26 Desember 2026
 - Tantangan matematika perkalian/pembagian dengan tiga pilihan jawaban. Jawaban benar memberi 10 poin dan menambah panjang ular.
 - Kontrol keyboard (WASD/tombol panah) dan tombol arah layar sentuh.
 - Logika inti dipisahkan ke modul JavaScript murni agar dapat diuji tanpa browser.
-- Kebijakan hasil `local-only`: skor/reko r disimpan di localStorage perangkat; tidak menulis ke Supabase dan tidak masuk nilai resmi/leaderboard.
+- Kebijakan hasil `local-only`: skor/rekor disimpan di localStorage perangkat; tidak menulis ke Supabase dan tidak masuk nilai resmi/leaderboard.
 
 ## Cakupan pengujian otomatis
 - Bank soal, aritmetika, pilihan unik, dan rotasi soal.
