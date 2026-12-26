@@ -1391,3 +1391,10 @@ Menunggu PR CI dan Main CI. Production deployment hanya dilakukan setelah seluru
 - Audit struktur dan kode bulk-create: sudah mendukung pembuatan per kelas maksimal 100 akun, username unik, password Grisan acak, dan rollback Auth bila insert profil gagal.
 - Tidak ada perubahan runtime, database, Auth, RLS, secret, atau Production. Tidak ada siswa nyata yang diimpor. Rekonsiliasi dua pemain lama dan E2E dummy dua kelas masih pending.
 - Detail: docs/TKA_GRISAN_PROFILE_ALIGNMENT_2026-12-26.md.
+
+
+## Batch pengelolaan peserta lebih sederhana — 26 Desember 2026
+- Input akun massal menerima dua kolom yang dapat ditempel langsung dari spreadsheet: username dan nama. PIN otomatis unik dibuat per akun dan ditampilkan di kartu login hasil batch; tidak perlu mengisi PIN manual untuk tiap siswa.
+- Informasi sekolah disembunyikan dari UI dan proyeksi API sementara. Kolom DB dipertahankan untuk pengembangan multi-sekolah mendatang.
+- Kelas tetap dipilih sebelum membuat satu batch; daftar akun, reset PIN, edit nama/kelas, dan riwayat yang sudah ada tidak diubah.
+- Tes regresi ditambahkan untuk format input tab/pipe dan memastikan field sekolah tidak muncul pada UI/API. Detail: docs/PLAYER_MANAGER_BULK_SIMPLIFICATION_2026-12-26.md.
