@@ -22,7 +22,8 @@ Menyambungkan hasil dua game HTML di Hub Game ke riwayat Poin Universe tanpa mem
 
 ## Multiplayer
 - Misi Pulau sudah memakai room Lounge/Realtime yang sama untuk petualangan bersama; tiap pemain menjalankan sesi lokal dan hasilnya dibandingkan di room.
-- Dua game HTML saat ini tetap mode solo. Jembatan multiplayer yang paling sederhana adalah memakai `racing_rooms`, `active_match_id`, dan channel `racing-room:<id>` yang sudah ada: host memulai match, tiap pemain memainkan sesi sendiri, lalu hasil server masing-masing dikumpulkan dan room ditutup setelah semua selesai. Tidak perlu backend room baru.
+- Dua game HTML saat ini tetap mode solo. Constraint `racing_rooms.game_slug` dan allowlist Edge `racing-lobby` saat ini baru mengizinkan Grisan Circuit/Misi Pulau, jadi kedua slug HTML belum boleh masuk room.
+- Jembatan multiplayer yang paling sederhana tetap memakai `racing_rooms`, `active_match_id`, dan channel `racing-room:<id>` yang sudah ada: perluas allowlist/constraint secara eksplisit, host memulai match, tiap pemain memainkan sesi sendiri, hasil sesi masing-masing dikumpulkan, lalu room ditutup setelah semua selesai. Tidak perlu backend room baru.
 - Batch ini belum mengaktifkan dua game HTML sebagai room game. Hal itu ditahan sampai kontrak start/finish, exit/disconnect, dan pengumpulan hasil dapat diuji sebagai satu alur; tidak mengubah perilaku game live menjadi setengah-multiplayer.
 
 ## Pengujian
