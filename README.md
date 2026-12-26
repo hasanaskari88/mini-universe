@@ -2,7 +2,7 @@
 - Menambahkan game ular 3D Three.js: arena taman perspektif, ular bertumbuh, apel kuis matematika, efek partikel, skor/rekor lokal, pause/restart, keyboard dan joystick layar sentuh.
 - Soal perkalian/pembagian dijawab melalui tiga pilihan. Jawaban benar memberi poin dan pertumbuhan ular. Skor bersifat local-only; tidak menambah beban Supabase atau nilai resmi.
 - PR #109 merged ke main pada commit `a08dc1cc6df14930d5e2b5f2b71443bf231b7500`. PR CI #51932109520 SUCCESS; Main CI #51932232066 SUCCESS (269/269 game/regression tests, Content Pack tests/validation, TypeScript check, Production build).
-- Vercel Production deployment `dpl_Hrbh6nhKDM7XzPeTYm3HFYMnV6oh` READY; alias `https://mini-universe.vercel.app`. Tidak ada Preview atau perubahan Supabase.
+- Vercel Production deployment final `dpl_E4wrtcqu4KxC4iYdDEqyPhZmSNez` READY pada commit `2299afec16f657d3e7ca1dfd562fb15df637dde3`; alias `https://mini-universe.vercel.app`. Tidak ada Preview atau perubahan Supabase.
 - Detail implementasi dan batas verifikasi: [laporan Batch #109](docs/SERPENTINE_3D_2026-12-26.md). Browser smoke test visual pada desktop/HP tetap menunggu verifikasi nyata.
 
 ## Batch #109 — Serpentine 3D Edukasi (26 Desember 2026)
