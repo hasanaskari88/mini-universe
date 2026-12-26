@@ -19,10 +19,18 @@ Menambah permainan kelas berbasis 3D yang dapat dimainkan dua tim pada satu laya
 - Tidak ada perubahan schema, migration, RPC, Auth, RLS, atau data. Tidak menambah polling/backend.
 - Three.js r128 dari CDN; perlu koneksi internet saat memuat library. Pengujian browser/WebGL nyata tetap dicatat terpisah.
 
-## Pengujian
-- Unit test bank soal, aritmetika, pilihan, siklus ronde, rebutan pertama, validasi tim, jawaban benar/salah, kesempatan mencuri, perpindahan tali, batas kemenangan.
-- Integration source test katalog, renderer Three.js, keyboard/touch control, dan tidak adanya backend calls.
-- CI PR/Main, typecheck, content validation, dan production build dicatat setelah selesai.
+## Pengujian dan rilis
+- PR #110 merged ke main pada commit `a9438362252daef93de12b1d5d60d68b34e53c44`.
+- PR CI #51933344568 SUCCESS; Main CI #51933467824 SUCCESS.
+- 277/277 automated tests lulus; Content Pack validation, TypeScript check, dan Production build lulus.
+- Vercel Production deployment `dpl_ZXZQEvY5uV1NWeSRNY97d6H1dXzB` READY pada alias `https://mini-universe.vercel.app`; tidak membuat Preview.
+- Code Archive run #51933467818 SUCCESS; artifact `17906571272`, ukuran 797.704 byte, SHA-256 `ba7b3a9751c4b08161fa60c99aa8536be164f59acfaffd98a1703a2d9794175e`, retensi sampai 26 Maret 2027.
+- Tidak ada perubahan Supabase, schema, migration, RPC, Auth, RLS, atau data.
+
+## Batas verifikasi
+- Browser smoke test visual pada desktop/HP, WebGL, dan interaksi dua tim nyata masih perlu diverifikasi; tidak diklaim lulus dari CI.
+- Game local-only satu perangkat tidak membutuhkan E2E lintas perangkat.
+
 
 ## File
 - `public/games/tarik-tambang-3d.html`
