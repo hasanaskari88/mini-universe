@@ -1,6 +1,6 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
-import { createAttemptQuestion, nextAttemptQuestion } from "./question-bank.mjs";
+import { createAttemptQuestion, nextAttemptQuestion, selectTkaCircuitQuestionPack } from "./question-bank.mjs";
 const cors = {"Access-Control-Allow-Origin":"*","Access-Control-Allow-Headers":"authorization, x-client-info, apikey, content-type","Access-Control-Allow-Methods":"POST, OPTIONS"};
 const reply=(body:Record<string,unknown>,status=200)=>new Response(JSON.stringify(body),{status,headers:{...cors,"Content-Type":"application/json"}});
 type StoredQuestion={prompt:string;answer:number;choices:number[];hint:string;grade:number;remainingQuestions?:StoredQuestion[]};
@@ -18,6 +18,30 @@ function makeQuestion(grade:number):StoredQuestion{
  return {prompt,answer,choices:shuffled([...candidates]),hint,grade};
 }
 function publicQuestion(q:StoredQuestion,round:number){return {prompt:q.prompt,choices:q.choices,round,total:TOTAL};}
+
+async function loadCircuitQuestionPack(admin: any): Promise<unknown[] | null> {
+ const {data:assignment,error:assignmentError}=await admin.from("universe_game_question_assignments")
+  .select("package_id").eq("game_id","grisan-circuit").maybeSingle();
+ if(!assignmentError&&assignment?.package_id){
+  const {data:questionPackage,error:packageError}=await admin.from("universe_question_packages")
+   .select("id").eq("id",assignment.package_id).eq("source_key","tka-platform").eq("is_active",true).maybeSingle();
+  if(!packageError&&questionPackage){
+   const {data:rows,error:rowsError}=await admin.from("universe_questions")
+    .select("payload").eq("package_id",questionPackage.id).eq("is_active",true)
+    .eq("question_type","multiple_choice").order("sort_order",{ascending:true}).range(0,4999);
+   if(!rowsError){
+    const adapted=selectTkaCircuitQuestionPack((rows??[]).map((row:any)=>row.payload),20);
+    if(adapted.length>=5)return adapted;
+   }
+  }
+ }
+ // TKA is preferred only when an explicitly assigned package contains at least
+ // five verified elementary arithmetic questions; otherwise retain the curated bank.
+ const {data:bank,error:bankError}=await admin.from("universe_games")
+  .select("question_pack").eq("slug","grisan-circuit").maybeSingle();
+ if(bankError||!Array.isArray(bank?.question_pack))return null;
+ return bank.question_pack;
+}
 async function notifyRoomChanged(admin: any, roomId: string | null | undefined) {
  if(!roomId)return;
  const channel=admin.channel("racing-room:"+roomId,{config:{private:true,broadcast:{self:false}}});
@@ -86,10 +110,10 @@ Deno.serve(async(req:Request)=>{
   const {data:members,error:membersError}=await admin.from("racing_room_players")
    .select("player_id").eq("room_id",roomId);
   if(membersError||!members?.length)return reply({error:"Daftar pemain room belum dapat dimuat."},500);
-  const {data:bank,error:bankError}=await admin.from("universe_games").select("question_pack").eq("slug","grisan-circuit").maybeSingle();
-  if(bankError||!Array.isArray(bank?.question_pack))return reply({error:"Bank soal balapan belum tersedia. Hubungi pengelola."},503);
+  const questionPack=await loadCircuitQuestionPack(admin);
+  if(!questionPack)return reply({error:"Bank soal balapan belum tersedia. Hubungi pengelola."},503);
   let questions:Record<string,StoredQuestion>;
-  try { questions={}; for(const member of members)questions[member.player_id]=createAttemptQuestion(bank.question_pack,room.grade); }
+  try { questions={}; for(const member of members)questions[member.player_id]=createAttemptQuestion(questionPack,room.grade); }
   catch { return reply({error:"Bank soal balapan belum valid. Pengelola perlu memeriksa minimal lima soal."},503); }
   const {data:session,error:startError}=await admin.rpc("start_racing_room",{
    p_room_id:roomId,p_host_player_id:userData.user.id,p_questions:questions,
@@ -108,9 +132,9 @@ Deno.serve(async(req:Request)=>{
    .select("id").eq("player_id",userData.user.id).eq("status","active").limit(1).maybeSingle();
   if(activeError)return reply({error:"Status balapan sebelumnya belum dapat diperiksa."},500);
   if(activeAttempt)return reply({error:"Masih ada balapan aktif. Selesaikan dahulu sebelum memulai yang baru."},409);
-  const {data:bank,error:bankError}=await admin.from("universe_games").select("question_pack").eq("slug","grisan-circuit").eq("is_active",true).maybeSingle();
-  if(bankError||!Array.isArray(bank?.question_pack))return reply({error:"Bank soal balapan belum tersedia. Hubungi pengelola."},503);
-  let question:StoredQuestion;try { question=createAttemptQuestion(bank.question_pack,grade); }
+  const questionPack=await loadCircuitQuestionPack(admin);
+  if(!questionPack)return reply({error:"Bank soal balapan belum tersedia. Hubungi pengelola."},503);
+  let question:StoredQuestion;try { question=createAttemptQuestion(questionPack,grade); }
   catch { return reply({error:"Bank soal balapan belum valid. Pengelola perlu memeriksa minimal lima soal."},503); }
   const now=new Date().toISOString();
   const attemptRow:Record<string,unknown>={player_id:userData.user.id,question,current_round:1,correct_count:0,boost:0,question_started_at:now,attempt_type:attemptType};

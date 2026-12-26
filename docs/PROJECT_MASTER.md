@@ -2010,3 +2010,10 @@ Lounge browser memakai warna ceria, header identitas ringkas, dropdown Jelajahi 
 - Code Archive #51869598968 artifact `17879804906`, SHA-256 `8fcd38f0d9f0d49c42b6cb0228cefeeeac2628bac4db45695a691a0cafb8ef79`.
 - E2E admin terautentikasi, pembuatan akun dummy, cetak kartu PIN, login siswa, dan verifikasi riwayat lintas perangkat masih pending.
 - Detail: docs/PLAYER_MANAGER_BULK_SIMPLIFICATION_2026-12-26.md.
+
+## Batch adapter soal aritmetika TKA Grisan Circuit — 26 Desember 2026
+- Adapter server-side membaca paket TKA dari cache privat Grisan hanya jika admin memasangkannya untuk grisan-circuit.
+- Hanya MCQ empat opsi numerik dengan perkalian 1–10 atau pembagian bulat 1–10 dan hasil maksimal 100 yang diterima; kunci diverifikasi terhadap hasil operasi.
+- Audit cache menemukan kandidat Matematika yang menyerupai aritmetika masih berupa soal pecahan, sehingga tidak otomatis digunakan. Bank Circuit yang dikurasi admin tetap fallback sampai ada minimal lima soal TKA yang sesuai.
+- Solo dan room memakai loader bersama; snapshot/kunci tetap server-side. Tidak ada perubahan schema, cache, assignment, akun, poin, mekanik, atau status aktif game.
+- Detail: docs/GRISAN_CIRCUIT_TKA_ADAPTER_2026-12-26.md. CI dan gerbang rilis menunggu verifikasi PR; E2E nyata tetap terpisah.
