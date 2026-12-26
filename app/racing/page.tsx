@@ -312,6 +312,31 @@ export default function RacingPage() {
     router.replace("/lounge");
   }
 
+  async function navigateToLounge() {
+    if (leavingRoom) return;
+    if (roomId) {
+      if (finished) { router.push("/lounge"); return; }
+      await leaveCurrentRoom();
+      return;
+    }
+    if (attemptId && started && !finished) {
+      const confirmed = window.confirm("Keluar dari balapan ini? Progres yang belum selesai akan dicatat sebagai belum selesai.");
+      if (!confirmed) return;
+      setLeavingRoom(true);
+      setError("");
+      const { data, error: invokeError } = await supabase.functions.invoke("racing-game", {
+        body: { action: "fail", attemptId },
+      });
+      if (invokeError || data?.error) {
+        setError(data?.error || invokeError?.message || "Balapan belum dapat ditutup. Coba lagi.");
+        setLeavingRoom(false);
+        return;
+      }
+      setLeavingRoom(false);
+    }
+    router.push("/lounge");
+  }
+
   const openQuizGate = useCallback(() => {
     if (!finished && !gameOver && !quizOpen) { audio.play("gate"); setQuizOpen(true); setPaused(true); }
   }, [audio, finished, gameOver, quizOpen]);
@@ -367,10 +392,10 @@ export default function RacingPage() {
           </button>
           {roomExitError ? <div className="buto-room-exit-error" role="alert">{roomExitError}</div> : null}
         </>
-      ) : <Link className="buto-exit" href="/lounge" aria-label="Kembali ke Lounge">← Lounge</Link>}
+      ) : <Link className="buto-exit" href="/lounge" onClick={event => { event.preventDefault(); void navigateToLounge(); }} aria-label="Kembali ke Lounge">← Lounge</Link>}
       <header className="racing-header">
-        <Link className="brand" href="/lounge"><span className="brand-mark">✦</span><span>grisan universe<span className="brand-period">.</span></span></Link>
-        <Link className="racing-back" href="/lounge">← Kembali ke Lounge</Link>
+        <Link className="brand" href="/lounge" onClick={event => { event.preventDefault(); void navigateToLounge(); }}><span className="brand-mark">✦</span><span>grisan universe<span className="brand-period">.</span></span></Link>
+        <Link className="racing-back" href="/lounge" onClick={event => { event.preventDefault(); void navigateToLounge(); }}>← Kembali ke Lounge</Link>
       </header>
       <section className="racing-wrap buto-wrap">
         <div className="racing-title">
