@@ -22,3 +22,56 @@ test("invalid questions are rejected before a race can start",()=>{
  assert.throws(()=>normalizeRacingQuestion({prompt:"bad",options:["1","1","2","3"],answerIndex:0},3));
  assert.throws(()=>createAttemptQuestion(pack.slice(0,4),3));
 });
+
+import { normalizeTkaCircuitQuestion, selectTkaCircuitQuestionPack } from "../supabase/functions/racing-game/question-bank.mjs";
+
+const tkaArithmetic = (index, first = 7, operator = "×", second = 8) => ({
+  id: "question-" + index,
+  question_type: "multiple_choice",
+  question_text: `<p>Hasil dari ${first} ${operator} ${second} adalah ....</p>`,
+  options: [
+    { key: "A", text: String(first * second - 2) },
+    { key: "B", text: String(first * second - 1) },
+    { key: "C", text: String(first * second) },
+    { key: "D", text: String(first * second + 1) },
+  ],
+  correct_option: "C",
+  explanation: "Hitung operasi dengan benar.",
+});
+
+test("TKA arithmetic adapter accepts basic multiplication and division only", () => {
+  const multiply = normalizeTkaCircuitQuestion(tkaArithmetic(1));
+  const divide = normalizeTkaCircuitQuestion(tkaArithmetic(2, 72, "÷", 8));
+  assert.equal(multiply?.answerIndex, 2);
+  assert.equal(multiply?.options[multiply.answerIndex], "56");
+  assert.equal(divide?.options[divide.answerIndex], "9");
+  assert.equal(normalizeTkaCircuitQuestion(tkaArithmetic(3, 2, "×", 11)), null);
+  assert.equal(normalizeTkaCircuitQuestion(tkaArithmetic(4, 3, "÷", 4)), null);
+});
+
+test("TKA adapter rejects fractional, nonnumeric, malformed, and incorrect answer payloads", () => {
+  assert.equal(normalizeTkaCircuitQuestion(tkaArithmetic(1, 3, "÷", 3)), null);
+  const wrongAnswer = tkaArithmetic(2);
+  wrongAnswer.correct_option = "A";
+  assert.equal(normalizeTkaCircuitQuestion(wrongAnswer), null);
+  const htmlOption = tkaArithmetic(3);
+  htmlOption.options[0].text = "<p>54</p>";
+  assert.equal(normalizeTkaCircuitQuestion(htmlOption), null);
+  const duplicateKey = tkaArithmetic(4);
+  duplicateKey.options[3].key = "C";
+  assert.equal(normalizeTkaCircuitQuestion(duplicateKey), null);
+  const nonInteger = tkaArithmetic(5);
+  nonInteger.options[0].text = "54,5";
+  assert.equal(normalizeTkaCircuitQuestion(nonInteger), null);
+});
+
+test("TKA selector requires five valid unique questions and caps at twenty", () => {
+  const rows = Array.from({ length: 24 }, (_, index) => tkaArithmetic(index));
+  rows.push({ ...tkaArithmetic(25), question_text: "Hasil dari 3 ÷ 3/4 adalah ...." });
+  const selected = selectTkaCircuitQuestionPack(rows, 20);
+  assert.equal(selected.length, 20);
+  assert.ok(selected.every((question) => question.options.length === 4));
+  assert.ok(selected.every((question) => question.options[question.answerIndex] === "56"));
+  assert.equal(selectTkaCircuitQuestionPack(rows.slice(0, 4), 20).length, 4);
+  assert.equal(selectTkaCircuitQuestionPack(rows, 4).length, 0);
+});
