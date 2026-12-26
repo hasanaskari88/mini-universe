@@ -1,0 +1,29 @@
+# HTML Hub Game Room Bridge — 26 Desember 2026
+
+## Tujuan
+Menghubungkan Dikejar Macan dan Charlie Sirkus 3D ke room Lounge yang sudah ada. Prinsipnya Fun First: host memulai sekali, semua anggota menerima sinyal mulai yang sama, lalu setiap pemain memainkan ronde game HTML masing-masing. Setiap ronde tetap memakai jalur hasil game yang sudah ada dan mencatat Poin Universe sekali saat selesai. Pemain boleh mengulang game; setiap ronde baru menghasilkan sesi dan rekap poin tersendiri.
+
+## Perubahan batch
+- Room catalog menampilkan dua game HTML sebagai pilihan room.
+- Migration `20261226130000_enable_html_hub_games_in_rooms.sql` memperluas constraint `racing_rooms.game_slug` dan validasi RPC room yang sudah ada; tidak membuat tabel atau backend room baru.
+- Edge Function `racing-lobby` menambahkan aksi `start_hub_game_room`: host memulai room, server menetapkan `active_match_id`, lalu broadcast satu event `game_start`.
+- Anggota room menerima event dan diarahkan ke route game yang sama. Jika event terlewat, tombol `MAIN SEKARANG` pada room memakai `active_match_id` yang sama.
+- Route HTML tetap membuat sesi game biasa per pemain. Ketika selesai, satu ringkasan lima indeks jawaban dikirim ke Edge Function `universe-games`; RPC yang ada menghitung poin dan menulis ledger. Tidak ada request per soal tambahan.
+- Setelah ronde, pemain dapat kembali ke room. Ronde ulang membuat sesi baru dan poinnya kembali direkap.
+
+## Makna multiplayer pada batch ini
+Ini adalah **shared-room / simultaneous-start multiplayer**: pemain berkumpul di room yang sama, mulai game yang sama bersama, dan poin masing-masing masuk ke akun/leaderboard. Gerakan, rintangan, dan keadaan dunia game HTML tidak disinkronkan antar-pemain; setiap pemain mengendalikan ronde sendiri. Ini sengaja dipilih sebagai jembatan paling ringan dan stabil tanpa mengubah game HTML menjadi game realtime penuh.
+
+## Batas dan penanganan
+- Host memulai room dengan minimal 2 dan maksimal 15 pemain; readiness tetap bukan gerbang wajib.
+- Tidak menambah tabel, channel baru, polling per soal, atau validasi anti-cheat tambahan.
+- Hasil game tetap poin motivasi Grisan, bukan nilai resmi TKA.
+- Room dan poin tidak bergantung pada pemain harus menuntaskan pada waktu yang sama. Pemain yang terlambat dapat memakai tombol `MAIN SEKARANG` selama room masih memiliki `active_match_id`.
+- Grisan Circuit tetap nonaktif dan tidak disentuh oleh batch ini.
+
+## Pengujian kode
+Regression tests mengunci migration allowlist, otorisasi host, jumlah pemain, broadcast match ID, route semua pemain, fallback jika broadcast terlewat, pemakaian sesi/ledger yang sama, tombol kembali ke room, dan ketersediaan kedua game pada picker.
+CI wajib menjalankan seluruh `test:games`, TypeScript, Production build, Supabase Functions CI, dan clean migration reset.
+
+## Belum diklaim
+Pengujian dua akun/perangkat sungguhan, kondisi reconnect Realtime nyata, dan verifikasi poin di akun siswa masih menunggu uji lapangan. CI statis bukan pengganti E2E tersebut.
