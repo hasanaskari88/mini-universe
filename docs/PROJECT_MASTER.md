@@ -2017,3 +2017,11 @@ Lounge browser memakai warna ceria, header identitas ringkas, dropdown Jelajahi 
 - Audit cache menemukan kandidat Matematika yang menyerupai aritmetika masih berupa soal pecahan, sehingga tidak otomatis digunakan. Bank Circuit yang dikurasi admin tetap fallback sampai ada minimal lima soal TKA yang sesuai.
 - Solo dan room memakai loader bersama; snapshot/kunci tetap server-side. Tidak ada perubahan schema, cache, assignment, akun, poin, mekanik, atau status aktif game.
 - Detail: docs/GRISAN_CIRCUIT_TKA_ADAPTER_2026-12-26.md. CI dan gerbang rilis menunggu verifikasi PR; E2E nyata tetap terpisah.
+
+## Rilis adapter TKA aritmetika Grisan Circuit — 26 Desember 2026
+- PR #58 merged, commit `ccd544085a533ad591b97d4321babbdccc713f26`; PR CI dan Main CI untuk Mini Universe serta Supabase Functions lulus, termasuk game regressions, Content Pack validation, TypeScript, build, dan Deno check.
+- Supabase Edge Function `racing-game` ACTIVE versi 18; source deploy diverifikasi cocok dengan main. `verify_jwt=false` dipertahankan dan autentikasi internal handler tetap berlaku.
+- Code Archive #51870665765 artifact `17880962890`, 690.379 bytes, SHA-256 `a8ae569b0333037710c8a881e7ff8212d6fb251f2f6e0c7360b38d9f43a623c7`.
+- Tidak ada Vercel deployment (frontend tidak berubah), migration, schema, RLS, Auth, secrets, dependency, assignment, atau aktivasi game.
+- Assignment TKA Circuit belum ada dan status game masih nonaktif; paket TKA yang tersedia belum memenuhi syarat lima soal aritmetika dasar. Bank lokal tetap fallback. E2E browser/dua perangkat masih pending.
+- Detail: docs/GRISAN_CIRCUIT_TKA_ADAPTER_2026-12-26.md.
