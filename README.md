@@ -3,6 +3,10 @@
 - Jawaban salah memberi satu kesempatan mencuri kepada tim lawan. Tim menang saat penanda mencapai garis akhir.
 - Kontrol sentuh dan keyboard (A/L). Mode local-only/cooperative satu perangkat; tidak mengirim skor ke Supabase atau ledger resmi.
 - Detail desain, cakupan tes, dan batas verifikasi: [laporan Batch #110](docs/TARIK_TAMBANG_3D_2026-12-26.md).
+- PR #110 merged ke main pada commit `a9438362252daef93de12b1d5d60d68b34e53c44`. PR CI #51933344568 dan Main CI #51933467824 SUCCESS; 277/277 tests, Content Pack validation, TypeScript, dan Production build lulus.
+- Vercel Production deployment `dpl_ZXZQEvY5uV1NWeSRNY97d6H1dXzB` READY pada alias `https://mini-universe.vercel.app`; tidak membuat Preview dan tidak mengubah Supabase.
+- Code Archive run #51933467818 SUCCESS; artifact `17906571272`, 797.704 byte, SHA-256 `ba7b3a9751c4b08161fa60c99aa8536be164f59acfaffd98a1703a2d9794175e`, retensi sampai 26 Maret 2027.
+
 
 ## Batch #109 — Serpentine 3D Edukasi (26 Desember 2026)
 - Menambahkan game ular 3D Three.js: arena taman perspektif, ular bertumbuh, apel kuis matematika, efek partikel, skor/rekor lokal, pause/restart, keyboard dan joystick layar sentuh.
