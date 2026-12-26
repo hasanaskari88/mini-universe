@@ -54,7 +54,7 @@ function plainText(value) {
 
 function parseBasicArithmeticPrompt(value) {
   const prompt = plainText(value);
-  const match = prompt.match(/^(?:(?:berapakah|berapa)\s+)?hasil\s+dari\s+(\d{1,3})\s*([×x*÷])\s*(\d{1,2})(?:\s+adalah)?\s*(?:\.{2,}|[?.!]*)$/i)
+  const match = prompt.match(/^(?:(?:berapakah|berapa)\s+)?hasil(?:\s+dari)?\s+(\d{1,3})\s*([×x*÷])\s*(\d{1,2})(?:\s+adalah)?\s*(?:\.{2,}|[?.!]*)$/i)
     ?? prompt.match(/^(\d{1,3})\s*([×x*÷])\s*(\d{1,2})\s*(?:=\s*\?|[?.!]*)$/i);
   if (!match) return null;
   const first = Number(match[1]);

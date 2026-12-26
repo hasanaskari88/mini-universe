@@ -1428,3 +1428,9 @@ Menunggu PR CI dan Main CI. Production deployment hanya dilakukan setelah seluru
 - Tidak ada Vercel deployment karena frontend tidak berubah. Tidak ada migration/schema/RLS/Auth/secrets/dependency atau perubahan data.
 - Game tetap nonaktif dan belum ada assignment TKA Circuit; bank lokal tetap fallback sampai tersedia minimal lima soal TKA yang sesuai. E2E browser/dua perangkat belum dilakukan.
 - Detail: docs/GRISAN_CIRCUIT_TKA_ADAPTER_2026-12-26.md.
+
+## Kompatibilitas prompt aritmetika Circuit — 26 Desember 2026
+- Audit SQL read-only memvalidasi 20/20 soal bank lokal Circuit: empat opsi angka unik, kunci sesuai hasil hitung, dan prompt unik.
+- Parser adapter TKA kini juga menerima format “Berapakah hasil 7 × 8?” yang digunakan bank lokal; variasi “Hasil 9 × 9 adalah …” dan ekspresi langsung ikut diuji.
+- Filter TKA tetap ketat. Tidak ada perubahan database, assignment, status aktif game, atau deployment sebelum CI.
+- Detail: `docs/CIRCUIT_ARITHMETIC_PROMPT_COMPATIBILITY_2026-12-26.md`.
