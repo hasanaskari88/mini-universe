@@ -8,7 +8,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 const migration = readFileSync(fileURLToPath(new URL("../supabase/migrations/20261224080234_add_misi_pulau_solo_checkpoints.sql", import.meta.url)), "utf8");
-const hardeningMigration = readFileSync(fileURLToPath(new URL("../supabase/migrations/20261224180000_harden_misi_pulau_checkpoint_validation.sql", import.meta.url)), "utf8");
+const hardeningMigration = readFileSync(fileURLToPath(new URL("../supabase/migrations/20261224080236_harden_misi_pulau_checkpoint_validation.sql", import.meta.url)), "utf8");
 
 test("checkpoint stores only resume-critical progress, not turn/event history", () => {
   const state = createMissionState("123e4567-e89b-42d3-a456-426614174000", ["player"]);
