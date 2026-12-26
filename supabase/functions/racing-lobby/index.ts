@@ -3,7 +3,7 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 import { normalizeMessageText } from "../_shared/message-validation.js";
 
 // Keep this server-side allowlist aligned with lib/games/room-catalog.json.
-const SELECTABLE_ROOM_GAME_SLUGS = new Set(["misi-pulau"]);
+const SELECTABLE_ROOM_GAME_SLUGS = new Set(["misi-pulau", "dikejar-macan", "charlie-sirkus-3d"]);
 function isSelectableRoomGame(slug: string) {
   return SELECTABLE_ROOM_GAME_SLUGS.has(slug);
 }
@@ -208,6 +208,56 @@ Deno.serve(async (req: Request) => {
     if (result === "already_in_room") return reply({ error: "Keluar dari room sebelumnya terlebih dahulu." }, 409);
     if (result === "closed" || result === "not_found") return reply({ error: "Room sudah tidak menerima pemain." }, 409);
     return reply({ room: await getRoom(admin, room.id) });
+  }
+
+  if (action === "start_hub_game_room") {
+    const roomId = typeof body.roomId === "string" ? body.roomId : "";
+    if (!/^[0-9a-f-]{36}$/i.test(roomId)) return reply({ error: "Room tidak valid." }, 400);
+    const room = await getRoom(admin, roomId);
+    if (!room || !["dikejar-macan", "charlie-sirkus-3d"].includes(room.gameSlug)) {
+      return reply({ error: "Room Hub Game tidak ditemukan." }, 404);
+    }
+    const inactiveGame = await requireActiveRoomGame(admin, room.gameSlug);
+    if (inactiveGame) return inactiveGame;
+    if (room.hostPlayerId !== userId || !room.players.some((member) => member.playerId === userId)) {
+      return reply({ error: "Hanya host room yang dapat memulai game." }, 403);
+    }
+    if (room.status !== "waiting" || Date.parse(room.expiresAt) <= Date.now()) {
+      return reply({ error: "Room sudah dimulai, kedaluwarsa, atau ditutup." }, 409);
+    }
+    if (room.players.length < 2 || room.players.length > 15) {
+      return reply({ error: "Game bersama membutuhkan 2–15 pemain." }, 409);
+    }
+
+    const matchId = crypto.randomUUID();
+    const startedAt = new Date().toISOString();
+    const { data: changed, error: startError } = await admin.from("racing_rooms")
+      .update({ status: "starting", started_at: startedAt, active_match_id: matchId, updated_at: startedAt })
+      .eq("id", roomId).eq("status", "waiting").select("id").maybeSingle();
+    if (startError || !changed) return reply({ error: "Room belum dapat dimulai. Segarkan room lalu coba lagi." }, 409);
+
+    const channel = admin.channel("racing-room:" + roomId, {
+      config: { private: true, broadcast: { self: false } },
+    });
+    let sent = "error";
+    try {
+      sent = await channel.send({
+        type: "broadcast",
+        event: "game_start",
+        payload: { type: "game_start", roomId, matchId, hostPlayerId: userId, gameSlug: room.gameSlug },
+      });
+    } catch {
+      sent = "error";
+    } finally {
+      await admin.removeChannel(channel);
+    }
+    if (sent !== "ok") {
+      await admin.from("racing_rooms")
+        .update({ status: "waiting", started_at: null, active_match_id: null, updated_at: new Date().toISOString() })
+        .eq("id", roomId).eq("status", "starting").eq("active_match_id", matchId);
+      return reply({ error: "Sinyal mulai belum terkirim. Room dikembalikan ke daftar tunggu; coba lagi." }, 503);
+    }
+    return reply({ started: true, roomId, matchId, gameSlug: room.gameSlug });
   }
 
   if (action === "start_misi_pulau") {
