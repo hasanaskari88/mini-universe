@@ -170,5 +170,9 @@ test("Circuit room activation never reports success when the conditional status 
   assert.ok(start >= 0 && end > start, "activate_room handler remains bounded before start_room");
   const handler = racingGame.slice(start, end);
   assert.match(handler, /\.eq\("status","starting"\)\.select\("id"\)\.maybeSingle\(\)/);
-  assert.match(handler, /if\(updateError\)return reply\(\{error:"Status balapan belum dapat diperbarui\."\},500\);\s*if\(!updated\)return reply\(\{error:"Room sudah berubah atau balapan telah selesai\. Kembali ke Lounge\."/\},409\);\s*return reply\(\{activated:true\}\);/);
+  const updateErrorCheck = handler.indexOf('if(updateError)return reply({error:"Status balapan belum dapat diperbarui."},500);');
+  const noRowCheck = handler.indexOf('if(!updated)return reply({error:"Room sudah berubah atau balapan telah selesai. Kembali ke Lounge."},409);');
+  const successReply = handler.indexOf('return reply({activated:true});');
+  assert.ok(updateErrorCheck >= 0 && noRowCheck > updateErrorCheck && successReply > noRowCheck,
+    "only a successful row update may return activated:true");
 });
