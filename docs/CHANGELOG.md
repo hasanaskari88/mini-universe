@@ -1,10 +1,16 @@
 ## Audit akses reconnect dan hasil room Circuit — 26 Desember 2026
 - Pemeriksaan read-only pada source dan Supabase Production memastikan aksi start_room memverifikasi membership pemanggil; hanya host dapat memulai room waiting; reconnect pada room aktif hanya mengembalikan attempt milik pemanggil.
-- RPC start_racing_room memiliki cabang idempoten yang membaca seluruh attempt untuk kebutuhan server, tetapi EXECUTE Production hanya untuk service_role dan owner database; PUBLIC, anon, dan authenticated tidak memiliki akses.
+- RPC start_racing_room memiliki cabang idempoten yang membaca seluruh attempt untuk kebutuhan server, tetapi EXECUTE Production hanya diberikan ke service_role dan owner database; PUBLIC, anon, dan authenticated tidak memiliki akses.
 - Ranking hanya untuk attempt completed: benar terbanyak, skor, elapsed, lalu nama sebagai pemutus seri deterministik. Attempt failed tetap terlihat tanpa rank. Room finish menunggu seluruh attempt race berstatus completed/failed; leave menutup attempt sebelum membership dihapus.
 - Unique indexes Production menjaga satu attempt aktif per pemain dan satu attempt per pemain/jenis di room yang sama.
-- Tidak ditemukan bug runtime yang terbukti pada cakupan ini. Regression tests ditambahkan untuk membership, respons attempt sendiri, privilege RPC, dan tie-break ranking. Audit lengkap: ROOM_RESULT_ACCESS_AUDIT_2026-12-26.md.
-- Tidak ada perubahan runtime, schema/migration, Auth/RLS, Supabase deployment, atau Vercel deployment. CI dan Code Archive menunggu PR; E2E dua perangkat dan PostgreSQL concurrency tetap pending.
+- Tidak ditemukan bug runtime yang terbukti pada cakupan ini. Regression tests mengunci membership, respons attempt sendiri, privilege RPC, dan tie-break ranking. Audit lengkap: ROOM_RESULT_ACCESS_AUDIT_2026-12-26.md.
+- PR #101 merged ke main pada commit d1cf468eb77213c6f344f77e99185645ae1a440c.
+- PR CI #51915461766 SUCCESS dan Main CI #51915553338 SUCCESS: 247 game/regression tests, Content Pack tests/validation, TypeScript check, dan Production build lulus.
+- Code Archive run #51915553311 untuk commit merge berhasil; artifact 17898749719 (757,711 bytes), SHA-256 5fb3e8c211a7ef72bdf320d3d507e933adee7d24a7afe86b3b584042d74950b7, retensi sampai 26 Maret 2027.
+- Tidak ada runtime/frontend/DB change; tidak ada Supabase atau Vercel deployment. PostgreSQL concurrency dan E2E dua perangkat tetap pending.
+- Tidak ada perubahan runtime, schema/migration, Auth/RLS, Supabase deployment, atau Vercel deployment. E2E dua perangkat dan PostgreSQL concurrency tetap pending.
+
+
 
 ## Misi Pulau finish host guard — 26 Desember 2026
 - Audit lanjutan setelah PR #97 menemukan aksi `finish_misi_pulau` masih memeriksa host hanya pada snapshot awal; update `starting → finished` belum mengunci kepemilikan host terkini.
