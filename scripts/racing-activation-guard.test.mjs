@@ -31,7 +31,8 @@ test("Circuit solo and room starts fail closed while inactive", () => {
 });
 
 test("an already-started Circuit countdown and attempt can continue after deactivation", () => {
-  assert.doesNotMatch(actionSection(racingGame, "activate_room", "start_room"), /requireActiveCircuit\(admin\)/);\n  assert.doesNotMatch(actionSection(racingGame, "answer", null), /requireActiveCircuit\(admin\)/);
+  assert.doesNotMatch(actionSection(racingGame, "activate_room", "start_room"), /requireActiveCircuit\(admin\)/);
+  assert.doesNotMatch(actionSection(racingGame, "answer", null), /requireActiveCircuit\(admin\)/);
   assert.match(actionSection(racingGame, "answer", null), /complete_racing_attempt/);
 });
 
