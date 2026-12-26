@@ -442,7 +442,7 @@ export default function LoungeRoom() {
             {ROOM_GAME_OPTIONS.map((game) => <option key={game.slug} value={game.slug} disabled={!game.enabled}>{game.emoji} {game.title}{game.enabled ? "" : " · SEGERA HADIR"}</option>)}
           </select>
         </label>
-        <Link className="room-solo-button" href="/racing">🏎️ BALAPAN SOLO</Link>
+        {getRoomGame("grisan-circuit")?.enabled ? <Link className="room-solo-button" href="/racing">🏎️ BALAPAN SOLO</Link> : <span className="room-solo-button" aria-disabled="true">🏎️ BALAPAN SOLO · SEGERA HADIR</span>}
         <button className="room-create-button" disabled={roomBusy || loading} onClick={() => void createRoom()}>＋ BUAT ROOM</button>
         <button className="room-refresh-button" disabled={roomBusy} onClick={() => void refreshRooms()}>↻ SEGARKAN</button>
         <form className="room-code-form" onSubmit={(event) => { event.preventDefault(); void joinRoom(roomCode); }}>

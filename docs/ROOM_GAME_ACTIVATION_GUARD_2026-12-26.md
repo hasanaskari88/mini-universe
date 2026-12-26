@@ -9,7 +9,7 @@
 - `racing-game` kini memeriksa `grisan-circuit.is_active` sebelum start solo dan start room. Query error ditolak dengan 503; status nonaktif ditolak dengan 409.
 - Action `activate_room`, `answer`, dan `fail` sengaja tidak memeriksa flag aktif: countdown/attempt yang sudah dibuat sebelum game dinonaktifkan tetap dapat berjalan, diselesaikan, atau ditutup agar riwayatnya tidak tertinggal.
 - `racing-lobby` memeriksa status aktif sebelum create room, join room, dan start Misi Pulau. Misi Pulau tetap bisa digunakan karena status Production-nya aktif.
-- Daftar room menyaring slug yang tidak selectable. Circuit dinonaktifkan di katalog room; pilihan awal otomatis memakai game aktif pertama (Misi Pulau).
+- Daftar room menyaring slug yang tidak selectable. Circuit dinonaktifkan di katalog room; pilihan awal otomatis memakai game aktif pertama (Misi Pulau). Tautan BALAPAN SOLO juga berubah menjadi label non-link “SEGERA HADIR” saat Circuit nonaktif.
 - Allowlist Edge Function dan katalog statis tetap diuji agar tidak berbeda.
 
 ## Pengujian
