@@ -26,7 +26,8 @@ export default function UniverseGamePlayerPage() {
   const params = useParams<{ slug: string }>();
   const slug = String(params.slug ?? "");
   const [launch, setLaunch] = useState("");
-  const safeLaunch = /^\/games\/[a-z0-9-]+\.html$/.test(launch) ? launch : "";
+  const launchBySlug: Record<string, string> = { "dikejar-macan": "/games/dikejar-macan.html", "charlie-sirkus-3d": "/games/sirkus-3d.html" };
+  const safeLaunch = launchBySlug[slug] === launch ? launch : "";
 
   useEffect(() => {
     const value = new URLSearchParams(window.location.search).get("launch") ?? "";
