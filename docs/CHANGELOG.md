@@ -1421,3 +1421,10 @@ Menunggu PR CI dan Main CI. Production deployment hanya dilakukan setelah seluru
 - Jika paket tidak memiliki minimal lima soal yang cocok, Circuit otomatis memakai bank soal lokal yang sudah dikurasi; soal pecahan/nonaritmetika tidak masuk ke balapan.
 - Solo dan room memakai loader server yang sama; kunci tetap privat di snapshot attempt. Tidak ada perubahan schema, assignment, akun, poin, atau gameplay.
 - Detail dan batas verifikasi: docs/GRISAN_CIRCUIT_TKA_ADAPTER_2026-12-26.md.
+
+## Rilis adapter TKA aritmetika Grisan Circuit — 26 Desember 2026
+- PR #58 merged; PR CI dan Main CI seluruhnya SUCCESS, termasuk game regressions, Content Pack tests/validation, TypeScript, Production build, dan Deno type-check.
+- Supabase Edge Function `racing-game` ACTIVE versi 18; source deploy diverifikasi cocok dengan main. Code Archive #51870665765 artifact `17880962890`, SHA-256 `a8ae569b0333037710c8a881e7ff8212d6fb251f2f6e0c7360b38d9f43a623c7`.
+- Tidak ada Vercel deployment karena frontend tidak berubah. Tidak ada migration/schema/RLS/Auth/secrets/dependency atau perubahan data.
+- Game tetap nonaktif dan belum ada assignment TKA Circuit; bank lokal tetap fallback sampai tersedia minimal lima soal TKA yang sesuai. E2E browser/dua perangkat belum dilakukan.
+- Detail: docs/GRISAN_CIRCUIT_TKA_ADAPTER_2026-12-26.md.
