@@ -83,3 +83,28 @@ test("room exits use the safe lobby leave action and keep an actionable error st
   assert.match(page, /className="buto-exit buto-room-exit"/);
   assert.match(page, /onClick=\{\(\) => void leaveCurrentRoom\(\)\}/);
 });
+
+
+test("room results rank completed racers by correct answers, points, then elapsed time", async () => {
+  const lobby = await read("../supabase/functions/racing-lobby/index.ts");
+  assert.match(lobby, /const score = \(a: RaceAttemptRow\) => a\.correct_count \* 10 \+ Math\.floor\(a\.boost \/ 10\)/);
+  assert.match(lobby, /const ranked = raceAttempts\.filter\(a=>a\.status==="completed"\)\.sort\(\(a,b\)=>b\.correct_count-a\.correct_count\|\|score\(b\)-score\(a\)\|\|elapsed\(a\)-elapsed\(b\)/);
+  assert.match(lobby, /const rank = new Map\(ranked\.map\(\(a,i\)=>\[a\.player_id,i\+1\]\)\)/);
+  assert.match(lobby, /rank:rank\.get\(a\.player_id\)\?\?null/);
+});
+
+test("room is marked finished only when every started race attempt is completed or failed", async () => {
+  const game = await read("../supabase/functions/racing-game/index.ts");
+  assert.match(game, /attempts\?\.length>=2&&attempts\.every\(\(item:\{status:string\}\)=>\["completed","failed"\]\.includes\(item\.status\)\)/);
+  assert.match(game, /update\(\{status:"finished",updated_at:new Date\(\)\.toISOString\(\)\}\)/);
+  assert.match(game, /\.eq\("id",roomId\)\.in\("status",\["starting","racing"\]\)/);
+});
+
+test("room result panel shows interim and final outcomes without ranking unfinished players", async () => {
+  const room = await read("../app/lounge/room.tsx");
+  assert.match(room, /const ownRaceFinished = myRaceResult\?\.status === "completed" \|\| myRaceResult\?\.status === "failed"/);
+  assert.match(room, /room\.status === "finished" \? "HASIL BALAPAN" : "HASIL SEMENTARA"/);
+  assert.match(room, /result\.rank \? `#\$\{result\.rank\}` : "—"/);
+  assert.match(room, /result\.correctCount\}\/5 benar/);
+  assert.match(room, /result\.status === "failed" \? "Belum menyelesaikan balapan" : "Sedang balapan"/);
+});
