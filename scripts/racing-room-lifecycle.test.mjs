@@ -10,6 +10,7 @@ const lobby = read("../supabase/functions/racing-lobby/index.ts");
 const lounge = read("../app/lounge/room.tsx");
 const racing = read("../app/racing/page.tsx");
 const racingGame = read("../supabase/functions/racing-game/index.ts");
+const racingLobby = read("../supabase/functions/racing-lobby/index.ts");
 
 function sqlFunction(source, name) {
   const start = source.toLowerCase().indexOf("create or replace function public." + name);
@@ -116,7 +117,7 @@ test("Circuit room start/reconnect is membership-scoped and returns only the cal
   assert.match(action, /if\(ownMemberError\|\|!ownMembership\)return reply\(\{error:"Kamu bukan anggota room ini\."/);
   assert.match(action, /if\(room\.status==="waiting"&&room\.host_player_id!==userData\.user\.id\)/);
   assert.match(action, /p_host_player_id:userData\.user\.id/);
-  assert.match(action, /const ownAttempt=\(session\.attempts\|\|\)\.find\(\(entry:\{playerId:string\}\)=>entry\.playerId===userData\.user\.id\)/);
+  assert.ok(action.includes("const ownAttempt=(session.attempts||[]).find((entry:{playerId:string})=>entry.playerId===userData.user.id)"));
   assert.match(action, /attemptId:ownAttempt\.attemptId[\s\S]*?question:publicQuestion\(ownAttempt\.question/);
   assert.doesNotMatch(action, /return reply\(\{[^}]*attempts:session\.attempts/);
 
@@ -126,10 +127,10 @@ test("Circuit room start/reconnect is membership-scoped and returns only the cal
 });
 
 test("Circuit room standings rank completed attempts only with deterministic tie-breaks", () => {
-  const viewStart = racingGame.indexOf("function roomView(");
-  const viewEnd = racingGame.indexOf("\nasync function getRoom", viewStart);
+  const viewStart = racingLobby.indexOf("function roomView(");
+  const viewEnd = racingLobby.indexOf("\nasync function getRoom", viewStart);
   assert.ok(viewStart >= 0 && viewEnd > viewStart);
-  const view = racingGame.slice(viewStart, viewEnd);
+  const view = racingLobby.slice(viewStart, viewEnd);
   assert.match(view, /raceAttempts\.filter\(a=>a\.status==="completed"\)/);
   assert.match(view, /b\.correct_count-a\.correct_count\|\|score\(b\)-score\(a\)\|\|elapsed\(a\)-elapsed\(b\)\|\|displayName\(a\)\.localeCompare\(displayName\(b\),"id"\)/);
   assert.match(view, /rank:rank\.get\(a\.player_id\)\?\?null/);
