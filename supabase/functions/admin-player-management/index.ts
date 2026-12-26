@@ -476,8 +476,11 @@ Deno.serve(async(req:Request)=>{
   return reply({classes:data??[]});
  }
  if(body.action==="create-class"){
-  const schoolName="Sekolah Utama",className=typeof body.className==="string"?body.className.trim():"";
+  const className=typeof body.className==="string"?body.className.trim():"";
   if(className.length<1||className.length>40)return reply({error:"Nama kelas harus 1–40 karakter."},400);
+  const {data:existingClass,error:schoolLookupError}=await admin.from("game_classes").select("school_name").order("created_at",{ascending:true}).limit(1).maybeSingle();
+  if(schoolLookupError)return reply({error:"Konteks kelas belum dapat dimuat."},500);
+  const schoolName=existingClass?.school_name??"Sekolah Utama";
   const {data,error}=await admin.from("game_classes").insert({school_name:schoolName,name:className}).select("id,name,created_at").single();
   if(error)return reply({error:error.code==="23505"?"Kelas tersebut sudah terdaftar.":"Kelas belum berhasil ditambahkan."},400);
   return reply({ok:true,class:data,message:"Kelas berhasil ditambahkan."});
