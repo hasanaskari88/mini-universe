@@ -58,7 +58,7 @@ function parseBasicArithmeticPrompt(value) {
     ?? prompt.match(/^(\d{1,3})\s*([×x*÷])\s*(\d{1,2})\s*(?:=\s*\?|[?.!]*)$/i);
   if (!match) return null;
   const first = Number(match[1]);
-  const operator = match[2] === "x" || match[2] === "*" ? "×" : match[2];
+  const operator = ["x", "X", "*"].includes(match[2]) ? "×" : match[2];
   const second = Number(match[3]);
   if (!Number.isInteger(first) || !Number.isInteger(second)) return null;
   if (operator === "×") {
@@ -79,9 +79,9 @@ export function normalizeTkaCircuitQuestion(payload) {
   const seen = new Set();
   for (const item of payload.options) {
     const value = plainText(item?.text);
-    if (!/^\d{1,3}$/.test(value)) return null;
+    if (!/^\d{1,3}$/.test(value) || !["A", "B", "C", "D"].includes(String(item?.key ?? "").trim().toUpperCase())) return null;
     const number = Number(value);
-    if (number < 0 || number > 100 || seen.has(number)) return null;
+    if (number < 0 || number > 100 || seen.has(number) || options.some((option) => option.key === String(item?.key ?? "").trim().toUpperCase())) return null;
     seen.add(number);
     options.push({ key: String(item?.key ?? "").trim().toUpperCase(), value: number });
   }
