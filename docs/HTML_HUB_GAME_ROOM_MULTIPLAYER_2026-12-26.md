@@ -23,10 +23,10 @@ Ini adalah **shared-room / simultaneous-start multiplayer**: pemain berkumpul di
 
 ## Pengujian kode
 Regression tests mengunci migration allowlist, otorisasi host, jumlah pemain, broadcast match ID, route semua pemain, fallback jika broadcast terlewat, pemakaian sesi/ledger yang sama, tombol kembali ke room, dan ketersediaan kedua game pada picker.
-CI PR dan main lulus: 218 game/regression tests, TypeScript, Production build, Supabase Functions CI, dan clean migration reset. Migration Production diterapkan dan diverifikasi; `racing-lobby` aktif versi 12. Vercel Production READY pada `dpl_2YrH96Zd6CkFteqyrZT313XKSjaV`; smoke route utama dan dua game HTML HTTP 200, runtime error scan satu jam bersih. Code Archive run #51899852458, artifact `17893645467` (715,184 bytes), SHA-256 `50435b4adce6d67c159c7359111e5588cfe5518d28d517deaeb3f7daa709a06a`, retained until 26 March 2027.
+CI PR dan main lulus: 218 game/regression tests (218 lulus, 0 gagal), TypeScript, Production build, Supabase Functions CI, dan clean migration reset. Migration Production diterapkan dan diverifikasi; `racing-lobby` aktif versi 12. Vercel Production READY pada `dpl_2YrH96Zd6CkFteqyrZT313XKSjaV`; smoke route utama dan dua game HTML HTTP 200, runtime error scan satu jam bersih. Code Archive run #51899852458, artifact `17893645467` (715,184 bytes), SHA-256 `50435b4adce6d67c159c7359111e5588cfe5518d28d517deaeb3f7daa709a06a`, retained until 26 March 2027.
 
 ## Catatan smoke test
-- Pemeriksaan Production menemukan route kembali ke `/lounge/room` tidak tersedia; PR #72 mengubahnya ke `/lounge`. Deployment perbaikan akan dicatat setelah CI dan rilis.
+- Pemeriksaan Production menemukan route kembali ke `/lounge/room` tidak tersedia; PR #72 mengubahnya ke `/lounge`. PR #72 CI lulus dan Production deploy `dpl_31hfcbjJ4UuRcV4DhJa72LFk9i99` READY pada commit `10ceecad`; smoke `/lounge` HTTP 200 dan seluruh route terkait HTTP 200. Runtime error scan satu jam bersih. Code Archive untuk commit 10ceecadffa5406270364f88510f89883f9d4c0f: artifact 17893965244, 715,178 bytes, SHA-256 3621e8180b4e8d64addc9ac55c1955f2144eed543ff6ed99bb7bfa77754e01ee, retensi sampai 26 Maret 2027.
 
 ## Belum diklaim
 Pengujian dua akun/perangkat sungguhan, kondisi reconnect Realtime nyata, dan verifikasi poin di akun siswa masih menunggu uji lapangan. CI statis bukan pengganti E2E tersebut.

@@ -1,3 +1,11 @@
+## Batch #72 — perbaikan return route dan rilis final room bridge — 26 Desember 2026
+- PR #72 merged, commit `10ceecadffa5406270364f88510f89883f9d4c0f`; satu regresi smoke yang ditemukan setelah PR #71 diperbaiki: route kembali sekarang `/lounge` (route aktual), bukan `/lounge/room`.
+- CI lulus: seluruh game/regression tests, Content Pack tests/validation, TypeScript, dan Production build. Suite game: 218 lulus, 0 gagal.
+- Vercel Production READY: `dpl_31hfcbjJ4UuRcV4DhJa72LFk9i99`, commit `10ceeca`; alias `https://mini-universe.vercel.app`. Smoke `/`, `/games`, `/lounge`, kedua route game player, kedua file HTML, `/login`: HTTP 200. Runtime error scan satu jam bersih.
+- Code Archive untuk commit 10ceecadffa5406270364f88510f89883f9d4c0f: artifact 17893965244, 715,178 bytes, SHA-256 3621e8180b4e8d64addc9ac55c1955f2144eed543ff6ed99bb7bfa77754e01ee, retensi sampai 26 Maret 2027.
+- PR #73 merged untuk menyamakan nama file migration dengan riwayat Production aktual `20261226045746_enable_html_hub_games_in_rooms`; isi SQL tidak berubah. Clean migration reset lulus.
+- Code Archive terbaru untuk commit docs 85d932d3974dcb61c61d7ab23e6c159edd1d4010: artifact 17893332925, 716,261 bytes, SHA-256 1c30c027176937fed74c8aadfa2036d87408338f7aa62f8fd2ff29728e1bd0f5, retensi sampai 26 Maret 2027.
+- Tidak ada perubahan runtime/DB pada PR #72/73 selain yang sudah dirilis pada batch #71. Tidak perlu migration tambahan atau Edge Function redeploy untuk hotfix return route.
 ## Rilis batch #71 — 26 Desember 2026
 - PR #71 merged, commit `cd782acb291c27d4d48e8f062f6f6f37a0687491`.
 - CI PR dan main lulus: 218 game/regression tests, TypeScript, Production build, Supabase Functions CI, dan clean migration reset.
