@@ -40,8 +40,8 @@ test("Circuit points use the server result and a unique attempt ledger key", asy
   assert.match(rpc, /status='completed'/i);
   assert.match(rpc, /'racing:'\|\|p_attempt_id::text/i);
   assert.match(rpc, /on conflict\(reference_key\) do nothing/i);
-  assert.match(rpc, /revoke all on function public\.complete_racing_attempt[\s\S]*?from public,anon,authenticated/i);
-  assert.match(rpc, /grant execute on function public\.complete_racing_attempt[\s\S]*?to service_role/i);
+  assert.match(migration, /revoke all on function public\.complete_racing_attempt[\s\S]*?from public,anon,authenticated/i);
+  assert.match(migration, /grant execute on function public\.complete_racing_attempt[\s\S]*?to service_role/i);
 });
 
 test("leaving or explicitly failing a Circuit attempt closes it without awarding completion points", async () => {
