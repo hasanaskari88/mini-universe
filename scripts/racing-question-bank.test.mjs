@@ -90,3 +90,17 @@ test("solo and room Circuit both use the same server-side question-pack loader",
 test("public Circuit question response never includes the answer or explanation", () => {
   assert.match(racingHandler, /function publicQuestion\(q:StoredQuestion,round:number\)\{return \{prompt:q\.prompt,choices:q\.choices,round,total:TOTAL\};\}/);
 });
+
+test("TKA adapter accepts the arithmetic wording already used by the live Circuit bank", () => {
+  const liveStyle = tkaArithmetic(90);
+  liveStyle.question_text = "<p>Berapakah hasil 7 × 8?</p>";
+  assert.equal(normalizeTkaCircuitQuestion(liveStyle)?.options[0], "56");
+
+  const withoutIntro = tkaArithmetic(91, 9, "×", 9);
+  withoutIntro.question_text = "Hasil 9 × 9 adalah ....";
+  assert.equal(normalizeTkaCircuitQuestion(withoutIntro)?.options[0], "81");
+
+  const directExpression = tkaArithmetic(92, 54, "÷", 6);
+  directExpression.question_text = "54 ÷ 6 = ?";
+  assert.equal(normalizeTkaCircuitQuestion(directExpression)?.options[0], "9");
+});
