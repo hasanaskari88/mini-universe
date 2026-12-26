@@ -72,7 +72,7 @@ function parseBasicArithmeticPrompt(value) {
 }
 
 export function normalizeTkaCircuitQuestion(payload) {
-  if (!payload || typeof payload !== "object" || payload.question_type && payload.question_type !== "multiple_choice") return null;
+  if (!payload || typeof payload !== "object" || payload.question_type !== "multiple_choice") return null;
   const arithmetic = parseBasicArithmeticPrompt(payload.question_text);
   if (!arithmetic || !Array.isArray(payload.options) || payload.options.length !== 4) return null;
   const options = [];
