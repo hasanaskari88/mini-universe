@@ -64,7 +64,7 @@ test("the browser quiz banks match the server snapshots question-for-question", 
   ];
   for (const [slug, file] of cases) {
     const html = await read(file);
-    const quizMatch = html.match(/const QUIZ_DATA = (\\[[\\s\\S]*?\\]);/);
+    const quizMatch = html.match(/const QUIZ_DATA = (\[[\s\S]*?\]);/);
     assert.ok(quizMatch, slug + " quiz data exists");
     const browserQuestions = JSON.parse(JSON.stringify(vm.runInNewContext("(" + quizMatch[1] + ")")));
     const seedMatch = migration.match(new RegExp("'" + slug + "'[\\s\\S]*?(\\[\\s*\\{[\\s\\S]*?\\}\\s*\\])'::jsonb"));
