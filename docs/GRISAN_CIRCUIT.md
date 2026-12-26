@@ -97,3 +97,7 @@ Database memastikan satu akun hanya tercatat di satu room pada satu waktu. Uniqu
 
 ### Catatan historis fondasi room — 22 Desember 2026
 Room memakai transaksi atomik untuk create/leave/host transfer, trigger database untuk perubahan roster, dan chat server-validated yang tidak disimpan. Pada tanggal catatan ini, balapan Circuit masih solo. Implementasi countdown, race session, attempt per pemain, dan broadcast posisi ditambahkan sesudahnya; E2E dua perangkat masih menunggu verifikasi.
+
+
+### Pemulihan jawaban ketika respons jaringan hilang — 26 Desember 2026
+Jika server sudah menyimpan jawaban tetapi respons tidak sampai ke browser, halaman Circuit meminta snapshot attempt milik pemain melalui aksi `resume`. UI melanjutkan ke ronde aktif berikutnya atau memulihkan hasil selesai tanpa mengirim jawaban ulang dan tanpa menggandakan poin. Jalur normal tidak menambah request/polling. Detail: `docs/CIRCUIT_ANSWER_RECOVERY_2026-12-26.md`. Circuit tetap nonaktif; uji dua perangkat nyata pending.
