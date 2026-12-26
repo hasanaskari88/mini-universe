@@ -38,6 +38,23 @@ test("new server-session game results appear with title and correct answer total
   assert.equal(row.status, "completed");
 });
 
+
+test("Misi Pulau room and solo point events retain their question totals in admin history", () => {
+  const row = mapGameHistory({
+    id: "misi-pulau-record-1",
+    player_id: "player-1",
+    points_delta: 260,
+    activity_type: "universe_game",
+    reason: "Misi Pulau: 20/20 soal, 42.5 detik, 1 jawaban salah",
+    created_at: "2026-12-26T04:00:00.000Z",
+  }, { username: "andi01", display_name: "Andi" }, { name: "6A", school_name: "SD Contoh" });
+
+  assert.equal(row.points, 260);
+  assert.equal(row.correct_count, 20);
+  assert.equal(row.total_questions, 20);
+  assert.equal(row.game_title, "Misi Pulau");
+});
+
 test("game history keeps safe fallbacks for legacy reason text", () => {
   const row = mapGameHistory({
     id: "game-legacy",
