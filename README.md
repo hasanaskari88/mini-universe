@@ -1,3 +1,12 @@
+## Hasil rilis Batch #111 — 26 Desember 2026
+
+- PR [#111](https://github.com/heins14/grisan-universe/pull/111) merged ke main; merge commit `f44c35af4a03a46fddb946258534ffcdf41ffe33`.
+- PR CI [#51936557707](https://github.com/heins14/grisan-universe/actions/runs/51936557707) SUCCESS dan Main CI [#51936665904](https://github.com/heins14/grisan-universe/actions/runs/51936665904) SUCCESS: 279/279 game/regression tests, 4/4 Content Pack tests, Content Pack validation, TypeScript check, dan Production build lulus.
+- Vercel Production deployment `dpl_8vQZnJuZtWzVTiVziU7sXG5cwQMY` READY; alias `https://mini-universe.vercel.app`. Target Production, bukan Preview.
+- Code Archive merge commit [#51936747926](https://github.com/heins14/grisan-universe/actions/runs/51936747926) SUCCESS; artifact `17908091122`, ukuran 801.981 byte, SHA-256 `c5654001096fa1c0d5ab96ece99e90f4c58b1446735a83c8d339a40c2664e90f`, retensi sampai 26 Maret 2027. Snapshot arsip final sesudah pembaruan dokumen batch ini dibuat otomatis oleh workflow Code Archive.
+- Tidak ada perubahan Supabase, database, migration, RPC, Auth/RLS, atau data.
+- Browser visual/WebGL smoke test perangkat nyata masih pending; kelulusan CI dan Production build tidak diklaim sebagai pengganti pengujian visual langsung.
+
 ## Batch #111 — Penyegaran visual Serpentine 3D dan Tantangan Ingatan 3D (26 Desember 2026)
 - Serpentine kini memakai karakter ular yang lebih terbaca (kepala, mata, lidah, badan bersegmen) dan target apel yang jelas dengan penanda; taman diberi detail 3D.
 - Tantangan Ingatan diperbarui menjadi papan 3D Three.js dengan ubin bertekstur, raycasting sentuh/klik, animasi reveal, timer dan aturan pasangan yang tetap sama.
