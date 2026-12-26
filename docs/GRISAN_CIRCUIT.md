@@ -152,3 +152,15 @@ Jika server sudah menyimpan jawaban tetapi respons tidak sampai ke browser, hala
 - E2E dua akun/perangkat (buat room, join, countdown, lima soal, finish, leaderboard, keluar) belum dilakukan secara nyata.
 - Visual QA WebGL lintas perangkat/browser belum dilakukan. Tidak mengklaim keduanya lulus.
 - Jika uji nyata menemukan masalah, perbaiki sebagai batch kecil dan simpan hasilnya; jangan mengubah database atau akun tanpa kebutuhan.
+
+
+## Perbaikan keluar dari balapan solo Circuit — 26 Desember 2026
+- Audit menemukan tautan utama ke Lounge pada halaman `/racing` dapat meninggalkan attempt solo yang belum selesai berstatus `active`. Backend sudah memiliki aksi `fail`, tetapi UI belum memanggilnya. Attempt aktif dapat menolak start berikutnya.
+- PR #88 merged ke `main`, commit `382195e72ce0735f271e938bb662cd1b1fb1372d`.
+- Semua tiga tautan navigasi utama kini memakai satu handler: solo yang belum selesai meminta konfirmasi lalu memanggil `racing-game action=fail`; bila penyimpanan gagal pemain tetap di halaman dan melihat error; attempt selesai tidak diubah menjadi gagal.
+- Keluar dari room tetap memakai `racing-lobby action=leave`; pemain yang sudah menyelesaikan attempt dapat kembali ke Lounge untuk melihat hasil sementara tanpa dikeluarkan dari room.
+- PR CI #51907751176 SUCCESS; Main CI #51907831402 SUCCESS: Content Pack tests, game/room/regression tests, Content Pack validation, TypeScript, dan Production build lulus.
+- Code Archive #51907831395 SUCCESS; artifact `17896132983`, 737.052 bytes, SHA-256 `c94f6a83fa6618813afc6450fc4ffbefb95ab7b6ba988c49559acf678f770fd6`, retensi sampai 26 Maret 2027.
+- Vercel Production deployment `dpl_EfYHVLg1KKXz1Xry8wz6u92PkoBh` READY untuk commit yang sama. Smoke `/`, `/lounge`, `/racing`, `/games`, `/login` seluruhnya HTTP 200; runtime error scan 1 jam bersih.
+- Tidak ada perubahan Supabase Edge Function, schema, migration, RPC, Auth, RLS, atau data pemain. Tidak ada Preview deploy.
+- Batas: smoke memeriksa route publik; alur login dan aksi keluar dengan akun nyata/two-device E2E belum dijalankan. Browser/tab ditutup paksa atau jaringan putus sebelum aksi keluar tetap bukan sesuatu yang dijamin oleh handler navigasi eksplisit.
