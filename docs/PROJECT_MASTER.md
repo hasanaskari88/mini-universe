@@ -1,3 +1,11 @@
+
+
+## Batch #78 — panel room lebih ringkas dan audit kesiapan Grisan Circuit — 26 Desember 2026
+- Tiga panel pemain/chat/klasemen disatukan dalam satu toolbar ringkas; label dipadatkan menjadi ikon + jumlah pemain/pesan dan POIN. Isi panel tetap tersedia saat dibuka, termasuk daftar pemain, kode room, chat, dan leaderboard.
+- Panel overlay desktop/mobile diposisikan relatif ke toolbar agar tidak menutupi kontrol gerak atau tombol mulai.
+- Audit Circuit: backend sudah memiliki pipeline lima soal, loader bank soal (TKA arithmetic dengan fallback curated bank), BOOST, attempt completion/failure, room start, pemeriksaan host/anggota, ranking, dan kart Broadcast. Namun Circuit masih nonaktif di universe_games, katalog room enabled=false, dan allowlist server belum memasukkan grisan-circuit.
+- Scene 3D masih menandai bahwa grid room 15 pemain belum dirender. Sebelum Circuit dibuka, batch berikutnya harus menyelesaikan tampilan peserta/kart dan menguji transisi finish/fail/reconnect. Tidak mengaktifkan hanya dengan mengubah flag.
+- Pengujian dua akun/perangkat nyata tetap pending. Tidak ada perubahan DB/flag Production pada audit ini.
 ## Batch #77 — sesi poin baru untuk setiap pengulangan HTML Hub Game — 26 Desember 2026
 - PR #77 merged ke `main`, commit `d184c075412bb8477ecfe85df4115d01e7414e29`.
 - Audit menemukan tombol `Main Lagi` pada Dikejar Macan dan Charlie Sirkus 3D hanya mereset gameplay di iframe; parent masih memakai `sessionId` yang sama. Karena sesi pertama sudah completed dan idempotent, ronde kedua dan berikutnya tidak dapat menambah rekap poin.
