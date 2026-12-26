@@ -238,7 +238,7 @@ Deno.serve(async(req:Request)=>{
   const attemptId=typeof body.attemptId==="string"?body.attemptId:"",choice=Number(body.choice),expectedRound=Number(body.round);
   if(!/^[0-9a-f-]{36}$/i.test(attemptId)||!Number.isInteger(choice)||!Number.isInteger(expectedRound))return reply({error:"Jawaban tidak valid."},400);
   let expired:string[]=[];
-  try { expired=await expireStaleAttempts(admin,{attemptId}); }
+  try { expired=await expireStaleAttempts(admin,{attemptId,playerId:userData.user.id}); }
   catch { return reply({error:"Status percobaan belum dapat diperiksa."},503); }
   if(expired.includes(attemptId))return reply({error:"Sesi balapan berakhir karena tidak ada aktivitas selama 2 jam. Mulai lagi dari Lounge."},409);
   const {data:attempt,error}=await admin.from("racing_attempts").select("id,player_id,room_id,attempt_type,current_round,correct_count,boost,question,status,updated_at,question_started_at").eq("id",attemptId).eq("player_id",userData.user.id).maybeSingle();
