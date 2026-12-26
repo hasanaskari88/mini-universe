@@ -3,7 +3,7 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 import { normalizeMessageText } from "../_shared/message-validation.js";
 
 // Keep this server-side allowlist aligned with lib/games/room-catalog.json.
-const SELECTABLE_ROOM_GAME_SLUGS = new Set(["misi-pulau", "dikejar-macan", "charlie-sirkus-3d"]);
+const SELECTABLE_ROOM_GAME_SLUGS = new Set(["grisan-circuit", "misi-pulau", "dikejar-macan", "charlie-sirkus-3d"]);
 function isSelectableRoomGame(slug: string) {
   return SELECTABLE_ROOM_GAME_SLUGS.has(slug);
 }
