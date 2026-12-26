@@ -95,5 +95,5 @@ Database memastikan satu akun hanya tercatat di satu room pada satu waktu. Uniqu
 - Batas: chat belum dimoderasi server-side; avatar eksternal bergantung pada DiceBear API. Avatar 3D dalam scene masih model low-poly generik dengan variasi warna.
 
 
-### Catatan fondasi room
-Room sekarang memakai transaksi atomik untuk create/leave/host transfer, trigger database untuk perubahan roster, dan chat server-validated yang tidak disimpan. Ini belum mengubah Grisan Circuit: balapan tetap solo sampai kontrak countdown dan race session lintas perangkat dirancang serta diuji.
+### Catatan historis fondasi room — 22 Desember 2026
+Room memakai transaksi atomik untuk create/leave/host transfer, trigger database untuk perubahan roster, dan chat server-validated yang tidak disimpan. Pada tanggal catatan ini, balapan Circuit masih solo. Implementasi countdown, race session, attempt per pemain, dan broadcast posisi ditambahkan sesudahnya; E2E dua perangkat masih menunggu verifikasi.
