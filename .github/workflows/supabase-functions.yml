@@ -46,6 +46,8 @@ jobs:
         run: deno check --node-modules-dir=auto supabase/functions/universe-games/index.ts
       - name: Type-check Universe broadcast
         run: deno check --node-modules-dir=auto supabase/functions/universe-broadcast/index.ts
+      - name: Test Circuit attempt recovery safeguards
+        run: node --test scripts/racing-attempt-recovery.test.mjs
       - name: Type-check racing game
         run: deno check --node-modules-dir=auto supabase/functions/racing-game/index.ts
       - name: Type-check leaderboard
