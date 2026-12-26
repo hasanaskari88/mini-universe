@@ -176,3 +176,22 @@ test("Circuit room activation never reports success when the conditional status 
   assert.ok(updateErrorCheck >= 0 && noRowCheck > updateErrorCheck && successReply > noRowCheck,
     "only a successful row update may return activated:true");
 });
+
+
+test("Circuit activation requires the caller's own room attempt to remain active, including idempotent retries", () => {
+  const start = racingGame.indexOf('if(body.action==="activate_room")');
+  const end = racingGame.indexOf('if(body.action==="start_room")', start);
+  assert.ok(start >= 0 && end > start);
+  const handler = racingGame.slice(start, end);
+  const membershipCheck = handler.indexOf('if(memberError||!member)return reply({error:"Kamu bukan anggota room ini."},403);');
+  const attemptLookup = handler.indexOf('from("racing_attempts")');
+  const activeGuard = handler.indexOf('if(!ownAttempt||ownAttempt.status!=="active")');
+  const alreadyRacing = handler.indexOf('if(room.status==="racing")return reply({activated:true});');
+  const conditionalActivation = handler.indexOf('.eq("status","starting").select("id").maybeSingle()');
+  assert.ok(membershipCheck >= 0 && attemptLookup > membershipCheck);
+  assert.match(handler, /\.select\("status"\)\.eq\("room_id",roomId\)\.eq\("player_id",userData\.user\.id\)\.eq\("attempt_type","race"\)\.maybeSingle\(\)/);
+  assert.ok(activeGuard > attemptLookup && alreadyRacing > activeGuard && conditionalActivation > activeGuard,
+    "attempt state must be checked before both idempotent success and starting-to-racing update");
+  assert.match(handler, /if\(ownAttemptError\)return reply\(\{error:"Status attempt balapan belum dapat diperiksa\."\},500\)/);
+  assert.match(handler, /if\(!ownAttempt\|\|ownAttempt\.status!=="active"\)return reply\(\{error:"Attempt balapan sudah selesai\. Kembali ke Lounge\."\},409\)/);
+});
