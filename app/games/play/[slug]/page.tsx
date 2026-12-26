@@ -32,7 +32,7 @@ export default function UniverseGamePlayerPage() {
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    setLaunch(params.get("launch") ?? "");
+    setLaunch(params.get("launch") || launchBySlug[slug] || "");
     const roomId = params.get("roomId") ?? "";
     if (uuidPattern.test(roomId)) setRoomReturnUrl("/lounge/room");
   }, []);
