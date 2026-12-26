@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { ROOM_GAME_OPTIONS, getRoomGame, isSelectableRoomGame } from "../lib/games/room-catalog.mjs";
 
 test("only games that have a working room launch are selectable", () => {
-  assert.equal(isSelectableRoomGame("grisan-circuit"), false);
+  assert.equal(isSelectableRoomGame("grisan-circuit"), true);
   assert.equal(isSelectableRoomGame("misi-pulau"), true);
   assert.equal(isSelectableRoomGame("dikejar-macan"), true);
   assert.equal(isSelectableRoomGame("charlie-sirkus-3d"), true);
@@ -12,11 +12,12 @@ test("only games that have a working room launch are selectable", () => {
 });
 
 test("catalog exposes the implemented cooperative room game", () => {
+  assert.equal(getRoomGame("grisan-circuit")?.title, "Grisan Circuit");
   assert.equal(getRoomGame("misi-pulau")?.title, "Misi Pulau");
   assert.equal(getRoomGame("dikejar-macan")?.title, "Dikejar Macan");
   assert.equal(getRoomGame("charlie-sirkus-3d")?.title, "Charlie Sirkus 3D");
   assert.equal(getRoomGame("unknown-game"), null);
-  assert.equal(ROOM_GAME_OPTIONS.filter((game) => game.enabled).length, 3);
+  assert.equal(ROOM_GAME_OPTIONS.filter((game) => game.enabled).length, 4);
 });
 
 test("catalog uses unique stable slugs", () => {
