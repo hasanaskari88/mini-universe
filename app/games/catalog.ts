@@ -48,7 +48,7 @@ export const universeGames: UniverseGame[] = [
     launchMode: "standalone",
     resultPolicy: "record-on-finish",
     enabled: true,
-  },,
+  },
   {
     id: "tantangan-ingatan",
     href: "/games/tantangan-ingatan.html",
