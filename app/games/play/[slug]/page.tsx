@@ -41,6 +41,7 @@ export default function UniverseGamePlayerPage() {
   const savingRef = useRef(false);
   const handledSessionsRef = useRef<Set<string>>(new Set());
   const pendingRef = useRef<GameResult | null>(null);
+  const activeSaveRef = useRef<Promise<boolean> | null>(null);
   const [sessionId, setSessionId] = useState("");
   const [starting, setStarting] = useState(true);
   const [sessionError, setSessionError] = useState("");
@@ -76,8 +77,9 @@ export default function UniverseGamePlayerPage() {
     return () => { active = false; };
   }, [safeLaunch, slug]);
 
-  const saveResult = useCallback(async (result: GameResult) => {
-    if (savingRef.current || handledSessionsRef.current.has(result.sessionId)) return;
+  const saveResult = useCallback(async (result: GameResult): Promise<boolean> => {
+    if (savingRef.current) return false;
+    if (handledSessionsRef.current.has(result.sessionId)) return true;
     savingRef.current = true;
     setSaved(null);
     pendingRef.current = result;
@@ -107,8 +109,10 @@ export default function UniverseGamePlayerPage() {
         totalQuestions: Number(response?.totalQuestions ?? result.answers.length),
       });
       setNotice("Poin permainan berhasil dicatat! Mau main lagi?");
+      return true;
     } catch {
       setNotice("Hasil belum tersimpan. Tekan Coba Simpan Lagi; permainan tidak perlu diulang.");
+      return false;
     } finally {
       savingRef.current = false;
       setSaving(false);
@@ -120,13 +124,56 @@ export default function UniverseGamePlayerPage() {
     const onMessage = (event: MessageEvent) => {
       if (event.origin !== window.location.origin) return;
       if (event.source !== iframeRef.current?.contentWindow) return;
-      const value = event.data as Partial<GameResult> | null;
-      if (!value || value.type !== "grisan-universe:game-complete") return;
+      const value = event.data as (Partial<GameResult> & { requestId?: string }) | null;
+      if (!value || typeof value !== "object") return;
+
+      if (value.type === "grisan-universe:game-next-round") {
+        if (value.slug !== slug || value.sessionId !== sessionId ||
+            typeof value.requestId !== "string" || value.requestId.length > 100) return;
+        void (async () => {
+          try {
+            const previousSave = activeSaveRef.current;
+            if (previousSave) await previousSave;
+            if (!handledSessionsRef.current.has(sessionId)) {
+              throw new Error("Hasil ronde sebelumnya belum tersimpan.");
+            }
+            const supabase = createClient();
+            const { data, error } = await supabase.functions.invoke("universe-games", {
+              body: { action: "start", slug },
+            });
+            if (error || !data || data.error ||
+                typeof data.sessionId !== "string" || !uuidPattern.test(data.sessionId)) {
+              throw new Error(data?.error || error?.message || "Sesi ronde baru belum tersedia.");
+            }
+            setSessionId(data.sessionId);
+            iframeRef.current?.contentWindow?.postMessage({
+              type: "grisan-universe:game-session",
+              slug,
+              sessionId: data.sessionId,
+              requestId: value.requestId,
+            }, window.location.origin);
+            setNotice("");
+          } catch {
+            iframeRef.current?.contentWindow?.postMessage({
+              type: "grisan-universe:game-session-error",
+              requestId: value.requestId,
+            }, window.location.origin);
+            setNotice("Ronde baru belum tersedia. Pastikan hasil sebelumnya tersimpan, lalu coba lagi.");
+          }
+        })();
+        return;
+      }
+
+      if (value.type !== "grisan-universe:game-complete") return;
       if (value.slug !== slug || value.sessionId !== sessionId) return;
       if (!Array.isArray(value.answers) || value.answers.length > 5 ||
           value.answers.some(answer => !Number.isInteger(answer) || answer < 0 || answer > 3)) return;
       if (value.score !== undefined && !Number.isInteger(value.score)) return;
-      void saveResult(value as GameResult);
+      const save = saveResult(value as GameResult);
+      activeSaveRef.current = save;
+      void save.finally(() => {
+        if (activeSaveRef.current === save) activeSaveRef.current = null;
+      });
     };
     window.addEventListener("message", onMessage);
     return () => window.removeEventListener("message", onMessage);
