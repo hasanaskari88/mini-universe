@@ -19,7 +19,7 @@ Menyambungkan hasil dua game HTML di Hub Game ke riwayat Poin Universe tanpa mem
 - Parser riwayat aktivitas admin diperbarui agar format alasan baru (`Game: 3/5 jawaban benar`) menampilkan judul game, jumlah benar, total soal, dan poin dengan benar. Leaderboard overall sudah menjumlahkan semua event pada ledger yang sama.
 - RPC legacy `record_universe_game_result` dicabut hak eksekusinya untuk semua role; jalur lama tidak lagi menjadi API reward browser.
 - Tidak ada tabel baru, tidak ada polling, dan tidak ada pencatatan gerakan/frame. Satu start dan satu complete per sesi normal.
-- Saat clean-reset CI dijalankan, satu policy Realtime lama perlu menyebut kolom `realtime.messages.extension` secara eksplisit agar resolusi kolom konsisten; perubahan hanya memperbaiki sumber migration untuk reset bersih. Migration itu sudah tercatat di Production, sehingga tidak mengubah schema/data Production.
+- Clean-reset CI juga menemukan policy Misi Pulau dibuat sebelum kolom `racing_rooms.game_slug` tersedia. Pembuatan policy dipindahkan ke migration sesudah penambahan kolom tersebut; policy lama dijatuhkan dan dibuat ulang dengan pembatasan `game_slug='misi-pulau'` yang sama. Kolom `realtime.messages.extension` disebut eksplisit. Ini merapikan urutan migration dan mempertahankan pembatasan room; tidak mengubah tabel atau data pemain.
 
 ## Multiplayer
 - Misi Pulau sudah memakai room Lounge/Realtime yang sama untuk petualangan bersama; tiap pemain menjalankan sesi lokal dan hasilnya dibandingkan di room.
