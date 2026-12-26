@@ -8,6 +8,7 @@ const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
 test("Hub Game result page creates and completes a server-owned session", async () => {
   const page = await read("../app/games/play/[slug]/page.tsx");
   assert.match(page, /action: "start", slug/);
+  assert.match(page, /launchBySlug\[slug\] === launch/);
   assert.match(page, /action: "complete", sessionId: result\.sessionId, answers: result\.answers/);
   assert.match(page, /value\.sessionId !== sessionId/);
   assert.match(page, /value\.answers\.length !== 5/);
