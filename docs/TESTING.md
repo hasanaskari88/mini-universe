@@ -707,7 +707,8 @@ Audit statis dan query Production read-only bukan bukti uji transaksi paralel at
 
 ## Batch #104 — Guard aktivasi room Circuit
 - [x] Regression test memastikan conditional update status starting wajib mengembalikan row sebelum handler melaporkan activated.
-- [ ] PR CI dan Main CI: game/room regression suite, Content Pack tests/validation, TypeScript, Production build.
-- [ ] Supabase Functions CI dan deploy racing-game setelah seluruh CI lulus.
-- [ ] Code Archive commit main setelah merge.
+- [x] PR Mini Universe CI #51918617054 dan Supabase Functions CI #51918617038 SUCCESS.
+- [x] Main Mini Universe CI #51918705949 dan Supabase Functions CI #51918705922 SUCCESS: 237 game/room regression tests, Content Pack tests/validation, TypeScript, Production build, dan Deno checks.
+- [x] Supabase Production racing-game ACTIVE v25; source pascadeploy diverifikasi memuat pemeriksaan `!updated` dan HTTP 409. Bundle SHA-256 `3a0f710d9d0a9fc3d95faf4b1e1c10378dea70a54134e2f6e0210d74710bbbf1`.
+- [x] Code Archive merge commit run #51918705901 SUCCESS, artifact `17899464750`, 765.007 byte, SHA-256 `64eb54c301a1893f178c473fca7e3d581ec68d2ac50ddd22887dd41891d74025`.
 - [ ] E2E dua akun/perangkat dan simulasi leave/finish bersamaan dengan aktivasi tetap pending.
