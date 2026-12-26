@@ -1451,3 +1451,10 @@ Menunggu PR CI dan Main CI. Production deployment hanya dilakukan setelah seluru
 - Detail: `docs/ROOM_GAME_ACTIVATION_GUARD_2026-12-26.md`. Catatan Circuit disegarkan di `docs/GRISAN_CIRCUIT.md`. E2E browser dua perangkat tetap pending.
 - Penyempurnaan batas: flag aktif hanya mengunci pembuatan attempt baru (solo/room), bukan aktivasi countdown atau jawaban attempt yang sudah dibuat. Ini mencegah perubahan status game memutus pemain yang sedang berlomba.
 - Pemeriksaan live menemukan tautan BALAPAN SOLO masih tampil saat Circuit nonaktif; tautan kini diganti label non-link `SEGERA HADIR` dan dilindungi regression test. Tidak ada perubahan backend/DB pada perbaikan kecil ini.
+
+## Rilis penguncian aktivasi Circuit — 26 Desember 2026
+- PR #62/#63 merged; inactive Circuit tidak bisa dibuat/dimulai melalui room atau solo, dan UI menampilkan SEGERA HADIR. Attempt yang sudah berjalan tetap dapat dilanjutkan; Misi Pulau tetap aktif.
+- PR/Main CI lulus; Supabase `racing-game` v20 dan `racing-lobby` v11 ACTIVE; Vercel Production READY deployment `dpl_EkCUymsjyrwAHf44BKv8vtwRRGH7`.
+- Smoke `/`, `/lounge`, `/racing`, `/login` HTTP 200; link solo Circuit tersembunyi; runtime error scan 1 jam bersih.
+- Code Archive artifact `17883060114`, SHA-256 `a36750584e8749d65a58759b59500ca04b5cdccbe2f9effb1d2d1c617299aba1`. E2E dua akun/perangkat tetap pending.
+- Detail: `docs/ROOM_GAME_ACTIVATION_GUARD_2026-12-26.md`.
