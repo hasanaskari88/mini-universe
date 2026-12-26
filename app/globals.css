@@ -1770,3 +1770,20 @@ html:has(.buto-playing),body:has(.buto-playing){height:100%;overflow:hidden}
 .misi-pulau-tka-options button:not(:disabled):hover{border-color:#48a77b;background:#eaf7f0}
 .misi-pulau-question-notice{position:absolute;top:76px;left:50%;z-index:12;transform:translateX(-50%);max-width:min(92vw,440px);padding:8px 13px;border:1px solid rgba(255,255,255,.75);border-radius:12px;background:rgba(18,67,57,.88);color:#fff;font-size:11px;font-weight:800;text-align:center;box-shadow:0 5px 18px rgba(0,0,0,.16)}
 @media(max-width:640px){.misi-pulau-tka-options button{min-height:48px;font-size:12px}.misi-pulau-question-notice{top:66px;font-size:10px}}
+
+
+/* Compact room tools: one tidy toolbar, panels open only when requested. */
+.lounge-room-tools{position:absolute;z-index:9;top:76px;right:18px;display:flex;align-items:flex-start;gap:7px;max-width:calc(100% - 36px)}
+.lounge-room-tools>details{position:relative;top:auto;right:auto;bottom:auto;flex:0 0 auto;width:auto;margin:0}
+.lounge-room-tools .lounge-dropdown-trigger{min-height:36px;padding:7px 11px;font-size:.62rem;white-space:nowrap;box-shadow:0 3px 12px #061b2440}
+.lounge-room-tools .lounge-dropdown-trigger::after{font-size:.72rem}
+.lounge-room-tools .lounge-room-sidebar,.lounge-room-tools .lounge-chat-panel{position:absolute;top:calc(100% + 7px);right:0;bottom:auto;width:min(290px,calc(100vw - 24px));max-height:min(52dvh,420px);margin:0}
+.lounge-room-tools .lounge-chat-panel{width:min(310px,calc(100vw - 24px));max-height:min(42dvh,340px)}
+.lounge-room-tools .lounge-leaderboard-dropdown>.lounge-leaderboard{position:absolute;top:calc(100% + 7px);right:0;width:min(340px,calc(100vw - 24px));max-height:min(55dvh,440px);overflow:auto;margin:0;padding:10px;border:1px solid #ffffff40;border-radius:16px;background:#0c2735ed;box-shadow:0 12px 30px #061b2455}
+.lounge-room-tools .lounge-leaderboard-dropdown[open]{padding:0;border:0;background:transparent}
+@media(max-width:760px){
+ .lounge-room-tools{top:68px;right:10px;gap:5px;max-width:calc(100% - 20px)}
+ .lounge-room-tools .lounge-dropdown-trigger{min-height:38px;padding:7px 9px;font-size:.64rem}
+ .lounge-room-tools .lounge-room-sidebar{max-height:min(48dvh,390px);padding:10px}
+ .lounge-room-tools .lounge-chat-panel{max-height:min(38dvh,300px)}
+}
