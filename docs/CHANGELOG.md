@@ -1405,3 +1405,13 @@ Menunggu PR CI dan Main CI. Production deployment hanya dilakukan setelah seluru
 - Field sekolah disembunyikan dari UI dan API list. Kolom database tetap dipertahankan; kelas baru memakai konteks school_name yang sudah ada agar tidak membuat duplikasi kelas placeholder.
 - Tes regresi UI/API ditambahkan. Tidak ada migration, perubahan RLS/Auth policy, secrets, dependency, impor roster TKA, atau perubahan progres game.
 - Detail: docs/PLAYER_MANAGER_BULK_SIMPLIFICATION_2026-12-26.md. PR CI, Main CI, dan deployment harus diverifikasi sebelum batch dinyatakan rilis.
+
+
+## Hasil verifikasi dan rilis — 26 Desember 2026
+- PR #56 merged ke `main`, commit `e8b71b8fcba6eadc86ff3f9931580c88b0133c29`.
+- PR CI Mini Universe #51869500959 dan Supabase Functions #51869500879 SUCCESS. Content Pack tests, seluruh game/protocol/regression tests, validasi Content Pack, TypeScript, Production build, test safeguards, dan seluruh Deno type-check Edge Functions lulus.
+- Main CI Mini Universe #51869598958 dan Supabase Functions #51869598977 SUCCESS.
+- Code Archive #51869598968 SUCCESS; artifact `17879804906`, 685.289 bytes, SHA-256 `8fcd38f0d9f0d49c42b6cb0228cefeeeac2628bac4db45695a691a0cafb8ef79`, retensi sampai 26 Maret 2027.
+- Vercel Production deployment `dpl_5ZxQHizeZjdGbLfnPRbr24PR6Pe9` READY untuk commit yang sama; alias `https://mini-universe.vercel.app` aktif (`aliasError=null`). Build Vercel selesai, TypeScript selesai, seluruh halaman statis terbangun.
+- Smoke check Production: `/`, `/login`, dan `/admin` mengembalikan HTTP 200; tanpa sesi, `/admin` diarahkan ke login. Runtime error scan 1 jam: tidak ditemukan error.
+- Batas: admin UI terautentikasi, submit batch akun dummy, verifikasi kartu PIN, login siswa, dan uji riwayat lintas perangkat belum dilakukan. E2E tersebut tetap pending dan tidak diklaim lulus.

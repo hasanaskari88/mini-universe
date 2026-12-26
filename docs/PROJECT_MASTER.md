@@ -2002,3 +2002,11 @@ Lounge browser memakai warna ceria, header identitas ringkas, dropdown Jelajahi 
 - Tambah massal mendukung paste spreadsheet dua kolom username/nama (tab atau pipe); PIN otomatis 8 digit unik dibuat server dan tersedia dalam kartu login cetak/salin. Kolom ketiga PIN khusus tetap kompatibel.
 - Sekolah disembunyikan dari UI dan proyeksi API. Kolom DB tetap ada; kelas baru mewarisi school_name internal dari kelas tertua (fallback hanya jika belum ada kelas), sehingga data SD NEGERI GETASAN yang ada tetap konsisten.
 - Detail dan gerbang test/deployment: docs/PLAYER_MANAGER_BULK_SIMPLIFICATION_2026-12-26.md.
+
+
+## Rilis batch Pengelola Peserta — 26 Desember 2026
+- PR #56 merged, commit runtime `e8b71b8fcba6eadc86ff3f9931580c88b0133c29`. PR CI dan Main CI (Mini Universe + Supabase Functions) SUCCESS; game/regression, Content Pack, TypeScript, Production build, serta Deno checks lulus.
+- Vercel Production deployment `dpl_5ZxQHizeZjdGbLfnPRbr24PR6Pe9` READY; alias utama `https://mini-universe.vercel.app` aktif. Smoke check homepage/login/admin HTTP 200 dan runtime error scan 1 jam bersih.
+- Code Archive #51869598968 artifact `17879804906`, SHA-256 `8fcd38f0d9f0d49c42b6cb0228cefeeeac2628bac4db45695a691a0cafb8ef79`.
+- E2E admin terautentikasi, pembuatan akun dummy, cetak kartu PIN, login siswa, dan verifikasi riwayat lintas perangkat masih pending.
+- Detail: docs/PLAYER_MANAGER_BULK_SIMPLIFICATION_2026-12-26.md.

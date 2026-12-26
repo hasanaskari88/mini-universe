@@ -33,3 +33,13 @@ Memudahkan admin membuat banyak akun siswa tanpa mengetik PIN satu per satu, sek
 
 ## Batas deployment
 Ini satu batch runtime kecil. Tidak ada impor roster TKA dan tidak ada perubahan Production database secara langsung. Merge/deployment hanya setelah seluruh PR CI lulus. Jika Main CI atau deployment gagal, hentikan batch berikutnya dan perbaiki pada commit terdekat.
+
+
+## Hasil verifikasi dan rilis — 26 Desember 2026
+- PR #56 merged ke `main`, commit `e8b71b8fcba6eadc86ff3f9931580c88b0133c29`.
+- PR CI Mini Universe #51869500959 dan Supabase Functions #51869500879 SUCCESS. Content Pack tests, seluruh game/protocol/regression tests, validasi Content Pack, TypeScript, Production build, test safeguards, dan seluruh Deno type-check Edge Functions lulus.
+- Main CI Mini Universe #51869598958 dan Supabase Functions #51869598977 SUCCESS.
+- Code Archive #51869598968 SUCCESS; artifact `17879804906`, 685.289 bytes, SHA-256 `8fcd38f0d9f0d49c42b6cb0228cefeeeac2628bac4db45695a691a0cafb8ef79`, retensi sampai 26 Maret 2027.
+- Vercel Production deployment `dpl_5ZxQHizeZjdGbLfnPRbr24PR6Pe9` READY untuk commit yang sama; alias `https://mini-universe.vercel.app` aktif (`aliasError=null`). Build Vercel selesai, TypeScript selesai, seluruh halaman statis terbangun.
+- Smoke check Production: `/`, `/login`, dan `/admin` mengembalikan HTTP 200; tanpa sesi, `/admin` diarahkan ke login. Runtime error scan 1 jam: tidak ditemukan error.
+- Batas: admin UI terautentikasi, submit batch akun dummy, verifikasi kartu PIN, login siswa, dan uji riwayat lintas perangkat belum dilakukan. E2E tersebut tetap pending dan tidak diklaim lulus.
