@@ -2048,3 +2048,4 @@ Lounge browser memakai warna ceria, header identitas ringkas, dropdown Jelajahi 
 - Tes regresi baru memeriksa jalur start, fail-closed, penyelesaian attempt lama, create/join/start Misi, filter room, dan sinkronisasi katalog/allowlist.
 - Detail: `docs/ROOM_GAME_ACTIVATION_GUARD_2026-12-26.md`. Catatan Circuit disegarkan di `docs/GRISAN_CIRCUIT.md`. E2E browser dua perangkat tetap pending.
 - Penyempurnaan batas: flag aktif hanya mengunci pembuatan attempt baru (solo/room), bukan aktivasi countdown atau jawaban attempt yang sudah dibuat. Ini mencegah perubahan status game memutus pemain yang sedang berlomba.
+- Pemeriksaan live menemukan tautan BALAPAN SOLO masih tampil saat Circuit nonaktif; tautan kini diganti label non-link `SEGERA HADIR` dan dilindungi regression test. Tidak ada perubahan backend/DB pada perbaikan kecil ini.
