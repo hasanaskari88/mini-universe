@@ -1,5 +1,13 @@
 ## Serpentine 3D — Batch #109
 - [x] Regression test logika soal, aritmetika, pilihan jawaban, gerak, batas arena, tabrakan, pertumbuhan, dan skor lokal ditambahkan ke `test:games`.
+- [x] CI PR #51932109520 SUCCESS dan Main CI #51932232066 SUCCESS: 269/269 game/regression tests, Content Pack tests/validation, TypeScript check, dan Production build.
+- [ ] Browser smoke test visual pada desktop dan HP/WebGL nyata.
+- [ ] E2E dua pemain/perangkat tidak berlaku untuk mode solo local-only.
+
+Detail: [laporan Serpentine 3D](SERPENTINE_3D_2026-12-26.md).
+
+## Serpentine 3D — Batch #109
+- [x] Regression test logika soal, aritmetika, pilihan jawaban, gerak, batas arena, tabrakan, pertumbuhan, dan skor lokal ditambahkan ke `test:games`.
 - [x] Uji integrasi source mengunci katalog, renderer Three.js, kontrol pointer/touch, keyboard, localStorage, dan larangan backend.
 - [ ] Browser smoke test visual pada desktop dan HP/WebGL nyata.
 - [ ] E2E dua pemain/perangkat tidak berlaku untuk mode solo local-only.
