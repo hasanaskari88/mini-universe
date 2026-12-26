@@ -1,3 +1,8 @@
+## Batch #104 — Guard aktivasi room Circuit (26 Desember 2026)
+- Menangani race condition ketika status room berubah dari `starting` sebelum conditional activation update berhasil. Handler sebelumnya tetap menjawab sukses meski update mengubah nol baris.
+- Handler sekarang mensyaratkan row hasil update ada; jika tidak, ia mengembalikan HTTP 409 agar browser tidak memulai balapan pada room yang sudah berubah/selesai.
+- Regression test baru mengunci cabang no-row. Detail: [laporan Batch #104](docs/CIRCUIT_ROOM_ACTIVATION_RACE_GUARD_2026-12-26.md).
+
 ## Batch #103 — Pengaman rollback start Hub Game (26 Desember 2026)
 - Audit menemukan rollback saat broadcast `game_start` Hub Game gagal belum mengunci `host_player_id`, tidak seperti rollback Misi Pulau yang diperbaiki pada Batch #102.
 - Jika host berpindah ketika broadcast sedang diproses, respons gagal dari host lama masih dapat mengembalikan room ke waiting walau host sudah berubah.
