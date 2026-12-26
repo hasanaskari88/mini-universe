@@ -2058,3 +2058,12 @@ Lounge browser memakai warna ceria, header identitas ringkas, dropdown Jelajahi 
 - Code Archive #51873034269 artifact `17883060114`, SHA-256 `a36750584e8749d65a58759b59500ca04b5cdccbe2f9effb1d2d1c617299aba1`.
 - Circuit tetap nonaktif; Misi Pulau aktif. E2E browser dua akun/perangkat masih pending.
 - Detail: `docs/ROOM_GAME_ACTIVATION_GUARD_2026-12-26.md`.
+
+
+## Batch pemulihan respons jawaban Grisan Circuit — 26 Desember 2026
+- Audit menemukan kondisi respons jaringan tidak pasti: server dapat menyimpan jawaban tetapi browser tidak menerima respons; retry ronde lama kemudian ditolak dan pemain berpotensi tertahan.
+- Ditambahkan aksi `resume` yang terikat ke attempt milik user dan mengembalikan hanya progres + satu soal publik aktif, tanpa answer key/pembahasan/sisa snapshot.
+- Browser merekonsiliasi ronde atau hasil selesai setelah respons `answer` gagal. Penyelesaian tidak dipanggil ulang sehingga poin tidak digandakan. Jika server belum menyimpan jawaban, pemain tetap dapat mencoba lagi.
+- Request pemulihan hanya terjadi pada jalur error; tidak ada polling. Tidak ada schema/migration/RPC/RLS/Auth/secret/dependency/data change.
+- Circuit tetap nonaktif. CI/PR/Production deploy dan Code Archive menunggu gerbang. E2E dua perangkat tetap pending.
+- Detail: `docs/CIRCUIT_ANSWER_RECOVERY_2026-12-26.md`.
