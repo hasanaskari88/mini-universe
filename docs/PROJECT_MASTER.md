@@ -1,3 +1,9 @@
+## Batch #110 — Tarik Tambang 3D Rebutan Kuis (26 Desember 2026)
+- Game kelas 3D Three.js dua tim pada satu layar: tombol rebutan, kuis matematika, jawaban benar menarik tali; salah memberi kesempatan mencuri kepada lawan.
+- Mode `cooperative` lokal satu perangkat dan hasil `local-only`; tidak mengubah backend, database, Auth, RLS, atau ledger.
+- Source: `public/games/tarik-tambang-3d.html`, `public/games/tarik-tambang-3d-core.mjs`; tes `scripts/tarik-tambang-3d.test.mjs`.
+- Detail: [laporan Batch #110](TARIK_TAMBANG_3D_2026-12-26.md). CI/deploy/archive dicatat setelah gerbang rilis.
+
 ## Batch #109 — Serpentine 3D Edukasi (26 Desember 2026)
 - Game baru 3D Three.js tersedia dari katalog Hub Game. Kontrol keyboard dan joystick sentuh; kuis matematika muncul saat apel dimakan; jawaban benar memberi skor dan menumbuhkan ular.
 - Skor/rekor hanya tersimpan lokal, tidak dicatat ke Supabase/leaderboard. Tidak ada perubahan backend atau skema.
@@ -5,12 +11,6 @@
 - Vercel Production final `dpl_E4wrtcqu4KxC4iYdDEqyPhZmSNez` READY pada commit `2299afec16f657d3e7ca1dfd562fb15df637dde3`; alias `https://mini-universe.vercel.app`.
 - Source: `public/games/serpentine-3d.html`, `public/games/serpentine-3d-core.mjs`; regression test `scripts/serpentine-3d.test.mjs`.
 - Detail: [laporan Batch #109](SERPENTINE_3D_2026-12-26.md). Browser smoke test desktop/HP masih pending.
-
-## Batch #109 — Serpentine 3D Edukasi (26 Desember 2026)
-- Game baru 3D Three.js tersedia dari katalog Hub Game. Kontrol keyboard dan joystick sentuh; kuis matematika muncul saat apel dimakan; jawaban benar memberi skor dan menumbuhkan ular.
-- Skor/rekor hanya tersimpan lokal, tidak dicatat ke Supabase/leaderboard. Tidak ada perubahan backend atau skema.
-- Source: `public/games/serpentine-3d.html`, `public/games/serpentine-3d-core.mjs`; regression test `scripts/serpentine-3d.test.mjs`.
-- Detail: [laporan Batch #109](SERPENTINE_3D_2026-12-26.md). CI/deploy/archive dicatat setelah gerbang rilis selesai.
 
 ## Batch #104 — Guard aktivasi room Circuit (26 Desember 2026)
 - Menangani race condition ketika status room berubah dari `starting` sebelum conditional activation update berhasil. Handler sebelumnya tetap menjawab sukses meski update mengubah nol baris.
