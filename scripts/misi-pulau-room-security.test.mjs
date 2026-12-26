@@ -51,7 +51,7 @@ test("Misi Pulau room finish remains host-only and idempotent",()=>{
  const finish=lobby.slice(lobby.indexOf('if (action === "finish_misi_pulau")'),lobby.indexOf('if (action === "chat")'));
  assert.ok(finish.includes("room.hostPlayerId !== userId"));
  assert.ok(finish.includes('if (room.status === "finished") return reply({ finished: true, duplicate: true })'));
- assert.ok(finish.includes('.eq("status", "starting").select("id").maybeSingle()'));
+ assert.ok(finish.includes('.eq("status", "starting").eq("host_player_id", userId).select("id").maybeSingle()'));
  assert.ok(finish.includes('.update({ status: "finished"'));
 });
 

@@ -313,7 +313,7 @@ Deno.serve(async (req: Request) => {
     const now = new Date().toISOString();
     const { data: changed, error: finishError } = await admin.from("racing_rooms")
       .update({ status: "finished", updated_at: now })
-      .eq("id", roomId).eq("status", "starting").select("id").maybeSingle();
+      .eq("id", roomId).eq("status", "starting").eq("host_player_id", userId).select("id").maybeSingle();
     if (finishError || !changed) return reply({ error: "Status selesai belum dapat disimpan." }, 409);
     const channel = admin.channel("racing-room:" + roomId, {
       config: { private: true, broadcast: { self: false } },
