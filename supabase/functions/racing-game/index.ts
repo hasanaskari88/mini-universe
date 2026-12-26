@@ -1,6 +1,7 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { createAttemptQuestion, nextAttemptQuestion, selectTkaCircuitQuestionPack } from "./question-bank.mjs";
+import { buildAttemptRecovery } from "./attempt-recovery.mjs";
 const cors = {"Access-Control-Allow-Origin":"*","Access-Control-Allow-Headers":"authorization, x-client-info, apikey, content-type","Access-Control-Allow-Methods":"POST, OPTIONS"};
 const reply=(body:Record<string,unknown>,status=200)=>new Response(JSON.stringify(body),{status,headers:{...cors,"Content-Type":"application/json"}});
 type StoredQuestion={prompt:string;answer:number;choices:number[];hint:string;grade:number;remainingQuestions?:StoredQuestion[]};
@@ -173,6 +174,18 @@ Deno.serve(async(req:Request)=>{
    else await notifyRoomChanged(admin,failedAttempt.room_id);
   }
   return reply({failed:true});
+ }
+ if(body.action==="resume"){
+  const attemptId=typeof body.attemptId==="string"?body.attemptId:"";
+  if(!/^[0-9a-f-]{36}$/i.test(attemptId))return reply({error:"Petualangan tidak valid."},400);
+  const {data:attempt,error}=await admin.from("racing_attempts")
+   .select("id,player_id,attempt_type,current_round,correct_count,boost,question,status")
+   .eq("id",attemptId).eq("player_id",userData.user.id).maybeSingle();
+  if(error)return reply({error:"Status balapan belum dapat dipulihkan. Coba lagi."},500);
+  if(!attempt)return reply({error:"Petualangan tidak ditemukan."},404);
+  const recovery=buildAttemptRecovery(attempt);
+  if(!recovery)return reply({error:"Data balapan tidak dapat dipulihkan. Hubungi pengelola."},409);
+  return reply({attemptId:attempt.id,...recovery});
  }
  if(body.action==="answer"){
   const attemptId=typeof body.attemptId==="string"?body.attemptId:"",choice=Number(body.choice),expectedRound=Number(body.round);

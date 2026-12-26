@@ -1458,3 +1458,10 @@ Menunggu PR CI dan Main CI. Production deployment hanya dilakukan setelah seluru
 - Smoke `/`, `/lounge`, `/racing`, `/login` HTTP 200; link solo Circuit tersembunyi; runtime error scan 1 jam bersih.
 - Code Archive artifact `17883060114`, SHA-256 `a36750584e8749d65a58759b59500ca04b5cdccbe2f9effb1d2d1c617299aba1`. E2E dua akun/perangkat tetap pending.
 - Detail: `docs/ROOM_GAME_ACTIVATION_GUARD_2026-12-26.md`.
+
+
+## Grisan Circuit — pemulihan respons jawaban — 26 Desember 2026
+- Menutup kondisi ketika jawaban sudah tersimpan di server tetapi respons hilang di jaringan: browser memuat ulang status attempt milik pemain, lalu melanjutkan ronde berikutnya atau memulihkan hasil selesai.
+- Payload pemulihan tidak memuat answer key, hint, atau remaining questions. Poin tidak dihitung/ditulis ulang; tidak ada polling dan request tambahan hanya terjadi saat respons jawaban tidak pasti.
+- Ditambahkan unit/regression tests dan integrasi ke CI Edge Functions. Tidak ada perubahan schema/RPC/RLS/Auth/dependency/data. Circuit tetap nonaktif; E2E dua perangkat pending.
+- Detail: `docs/CIRCUIT_ANSWER_RECOVERY_2026-12-26.md`.

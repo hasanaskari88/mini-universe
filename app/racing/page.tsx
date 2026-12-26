@@ -245,7 +245,36 @@ export default function RacingPage() {
       body: { action: "answer", attemptId, choice: value, round: question.round },
     });
     if (invokeError || !data || data.error) {
-      setError(data?.error || invokeError?.message || "Jawaban belum berhasil dikirim.");
+      // The server may have committed the answer even if its response was lost.
+      // Re-read only this player's attempt before allowing a retry.
+      const { data: recovered, error: recoveryError } = await supabase.functions.invoke("racing-game", {
+        body: { action: "resume", attemptId },
+      });
+      if (!recoveryError && recovered && !recovered.error) {
+        setCorrect(Number(recovered.correctCount || 0));
+        setBoost(Number(recovered.boost || 0));
+        if (recovered.status === "active" && recovered.currentRound > question.round && recovered.question) {
+          setQuestion(recovered.question as Question);
+          setAnswered(null);
+          setPendingQuestion(null);
+          setFeedback("Jawaban sebelumnya sudah tersimpan. Lanjutkan ke soal berikutnya!");
+          setError("");
+          setPaused(true);
+          setBusy(false);
+          return;
+        }
+        if (recovered.status === "completed") {
+          setFinished(true);
+          setPoints(Number(recovered.points || 0));
+          setPendingQuestion(null);
+          setFeedback("Jawaban terakhir sudah tersimpan. Hasil balapan berhasil dicatat!");
+          setError("");
+          setPaused(true);
+          setBusy(false);
+          return;
+        }
+      }
+      setError(data?.error || invokeError?.message || recoveryError?.message || "Jawaban belum berhasil dikirim. Coba lagi.");
       setBusy(false); return;
     }
     const result = data as AnswerResult;
