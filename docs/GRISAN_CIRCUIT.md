@@ -101,3 +101,14 @@ Room memakai transaksi atomik untuk create/leave/host transfer, trigger database
 
 ### Pemulihan jawaban ketika respons jaringan hilang — 26 Desember 2026
 Jika server sudah menyimpan jawaban tetapi respons tidak sampai ke browser, halaman Circuit meminta snapshot attempt milik pemain melalui aksi `resume`. UI melanjutkan ke ronde aktif berikutnya atau memulihkan hasil selesai tanpa mengirim jawaban ulang dan tanpa menggandakan poin. Jalur normal tidak menambah request/polling. Detail: `docs/CIRCUIT_ANSWER_RECOVERY_2026-12-26.md`. Circuit tetap nonaktif; uji dua perangkat nyata pending.
+
+
+## Audit multiplayer Circuit — 26 Desember 2026
+- Koreksi audit sebelumnya: komentar di scene yang menyebut grid 15 pemain belum dirender ternyata stale. Implementasi sudah membuat kart remote secara dinamis untuk setiap playerId segar, memetakan lajur, gridPosition, dan progress; kart yang sudah stale disembunyikan setelah data roster kedaluwarsa. AI lokal disembunyikan pada room race.
+- Kapasitas database room memang 15 pemain (migration 20261223010000_expand_racing_room_capacity_to_15.sql); setiap pemain memiliki kamera/scene lokal dan menerima broadcast posisi teman. Ini bukan kamera spectator atau satu simulasi server authoritative.
+- Ditambahkan regression contract untuk rendering peer, mapping posisi, cleanup peer stale, serta kapasitas 15. Ini mengunci perilaku kode, bukan pengganti uji WebGL dua perangkat.
+- Temuan aktivasi yang masih nyata: server allowlist SELECTABLE_ROOM_GAME_SLUGS belum memuat grisan-circuit; katalog room dan universe_games.is_active juga tetap nonaktif. Migration seed memiliki ON CONFLICT yang mengaktifkan game, jadi migration lama tidak boleh dijalankan ulang sebagai cara aktivasi. Aktivasi kelak harus memakai perubahan eksplisit kecil setelah gerbang akhir selesai.
+- Production read-only: grisan-circuit.is_active=false, bank lokal 20 soal tersedia. TKA belum di-assign; fallback lokal sesuai tujuan saat ini.
+- CI main untuk commit 9a5b66e telah selesai SUCCESS: seluruh job, termasuk test suite, TypeScript, dan Production build. UI toolbar PR #79 belum dideploy; tunggu gerbang deployment batch runtime berikutnya.
+- Pengujian lintas perangkat dan visual QA WebGL tetap pending.
+
