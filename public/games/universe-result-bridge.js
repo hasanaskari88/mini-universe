@@ -13,7 +13,7 @@
     submit(result) {
       if (window.parent === window || !activeSession || !result) return false;
       if (result.slug !== activeSession.slug || !Array.isArray(result.answers) ||
-          result.answers.length !== 5 ||
+          result.answers.length > 5 ||
           result.answers.some((answer) => !Number.isInteger(answer) || answer < 0 || answer > 3)) return false;
       window.parent.postMessage({
         type: "grisan-universe:game-complete",
