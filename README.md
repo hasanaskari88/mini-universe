@@ -4,6 +4,10 @@
 - Perbaikan menambahkan `.eq("host_player_id", userId)` ke conditional rollback yang sudah memeriksa room, status starting, dan active_match_id.
 - Regression test baru memastikan rollback mengikat room, status, match ID, dan host pemulai yang sama. Tidak ada perubahan UI/gameplay, schema/migration, RPC, Auth/RLS, atau data.
 - Detail: [laporan Batch #103](docs/HUB_GAME_START_ROLLBACK_HOST_GUARD_2026-12-26.md).
+- PR #103 merged ke `main`, commit `f1947270f91c0dcfe64a2ae5a16b1936556caa90`. PR Mini Universe CI #51917940805 dan Supabase Functions CI #51917940737 SUCCESS; Main Mini Universe CI #51918025293 dan Supabase Functions CI #51918025414 SUCCESS. Seluruh game/room regression tests, Content Pack tests/validation, TypeScript, Production build, dan Deno checks lulus.
+- Supabase Edge Function `racing-lobby` Production ACTIVE v17; source pascadeploy diverifikasi memuat filter `active_match_id` dan `host_player_id` pada rollback Hub Game. SHA bundle `5617e4c571b1eab102553544e90ce1945b5de08f6e7c44ef7b62acfe4fe373a1`.
+- Code Archive untuk commit merge: run #51918025340 SUCCESS, artifact `17900775711`, 762.521 byte, SHA-256 `c57a21cd8253cd349c3194a9fa9f4b2cca433009f2e019162849bd3fb4cb059f`, retensi sampai 26 Maret 2027.
+- Tidak ada perubahan schema/migration, RPC, Auth/RLS, data, UI, atau gameplay. Tidak perlu Vercel deploy. E2E dua akun/perangkat, kegagalan broadcast nyata, dan host handoff bersamaan tetap pending; tidak diklaim lulus.
 
 ## Batch #102 — Pengaman rollback start Misi Pulau (26 Desember 2026)
 - Audit room lifecycle menemukan rollback ketika broadcast game_start Misi Pulau gagal hanya difilter oleh room_id dan status starting. Filter itu belum mengikat rollback ke active_match_id dan host yang memulai sesi.
