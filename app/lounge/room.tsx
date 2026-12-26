@@ -525,8 +525,9 @@ export default function LoungeRoom() {
         </li>)}</ol>
       </section> : null}
 
+      <div className="lounge-room-tools" aria-label="Panel room">
       <details className="lounge-room-dropdown">
-        <summary className="lounge-dropdown-trigger">👥 PEMAIN · {room.players.length}/{room.maxPlayers}</summary>
+        <summary className="lounge-dropdown-trigger" aria-label="Lihat pemain room">👥 {room.players.length}</summary>
         <aside className="lounge-room-sidebar">
         <div className="lounge-sidebar-heading"><strong>PEMAIN ROOM</strong><span>{room.players.length}/{room.maxPlayers}</span></div>
         <button className="room-refresh-button" disabled={roomBusy} onClick={() => void refreshRoom(room.id)}>↻ SEGARKAN ROOM</button>
@@ -537,7 +538,7 @@ export default function LoungeRoom() {
         </aside>
       </details>
       <details className="lounge-chat-dropdown">
-        <summary className="lounge-dropdown-trigger">💬 CHAT ROOM · {chatMessages.length}</summary>
+        <summary className="lounge-dropdown-trigger" aria-label="Buka chat room">💬 {chatMessages.length}</summary>
       <section className="lounge-chat-panel" aria-label="Chat room">
         <div className="lounge-chat-heading"><strong>CHAT ROOM</strong><span>Hanya anggota room</span></div>
         <div className="lounge-chat-messages" aria-live="polite">
@@ -551,7 +552,8 @@ export default function LoungeRoom() {
         <small className="lounge-chat-note">{roomChannelReady ? "Pesan sementara · tanpa pesan pribadi atau tautan" : "Menghubungkan chat room..."}</small>
       </section>
       </details>
-      <details className="lounge-leaderboard-dropdown"><summary className="lounge-dropdown-trigger">🏆 KLASEMEN UNIVERSE</summary><LoungeLeaderboard/></details>
+      <details className="lounge-leaderboard-dropdown"><summary className="lounge-dropdown-trigger" aria-label="Buka klasemen Universe">🏆 POIN</summary><LoungeLeaderboard/></details>
+      </div>
       <div className="lounge-bottom lounge-game-controls">
         <div className="lounge-control-pad" aria-label="Kontrol gerak avatar"><button onPointerDown={(event) => startMove(event, "ArrowLeft")} onPointerUp={(event) => stopMove(event, "ArrowLeft")} onPointerCancel={(event) => stopMove(event, "ArrowLeft")} onLostPointerCapture={() => window.dispatchEvent(new KeyboardEvent("keyup", { key: "ArrowLeft" }))} aria-label="Bergerak kiri">←</button><button onPointerDown={(event) => startMove(event, "ArrowUp")} onPointerUp={(event) => stopMove(event, "ArrowUp")} onPointerCancel={(event) => stopMove(event, "ArrowUp")} onLostPointerCapture={() => window.dispatchEvent(new KeyboardEvent("keyup", { key: "ArrowUp" }))} aria-label="Bergerak maju">↑</button><button onPointerDown={(event) => startMove(event, "ArrowDown")} onPointerUp={(event) => stopMove(event, "ArrowDown")} onPointerCancel={(event) => stopMove(event, "ArrowDown")} onLostPointerCapture={() => window.dispatchEvent(new KeyboardEvent("keyup", { key: "ArrowDown" }))} aria-label="Bergerak mundur">↓</button><button onPointerDown={(event) => startMove(event, "ArrowRight")} onPointerUp={(event) => stopMove(event, "ArrowRight")} onPointerCancel={(event) => stopMove(event, "ArrowRight")} onLostPointerCapture={() => window.dispatchEvent(new KeyboardEvent("keyup", { key: "ArrowRight" }))} aria-label="Bergerak kanan">→</button></div>
         <span className="lounge-hint">GERAKKAN AVATAR · DEKATI PORTAL BIRU · TEKAN E</span>
