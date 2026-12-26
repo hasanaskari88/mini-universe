@@ -1,0 +1,85 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+
+const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
+
+test("Circuit awards points only after the fifth accepted answer", async () => {
+  const handler = await read("../supabase/functions/racing-game/index.ts");
+  const answerStart = handler.indexOf('if(body.action==="answer")');
+  assert.notEqual(answerStart, -1);
+  const answerAction = handler.slice(answerStart);
+  assert.match(answerAction, /const right=choice===q\.answer/);
+  assert.match(answerAction, /finished=attempt\.current_round>=TOTAL/);
+  assert.match(answerAction, /if\(finished\)\{[\s\S]*?admin\.rpc\("complete_racing_attempt"/);
+  assert.match(answerAction, /p_expected_round:expectedRound/);
+  assert.match(answerAction, /p_correct_count:correctCount,p_boost:boost/);
+  assert.match(answerAction, /if\(completeError\)/);
+  assert.match(answerAction, /return reply\(\{correct:right,gain,correctCount,boost,finished,points/);
+});
+
+test("the completion RPC locks the player's attempt and rejects stale or incomplete results", async () => {
+  const migration = await read("../supabase/migrations/20261224015819_add_universe_seasons_and_season_scoped_points.sql");
+  const start = migration.indexOf("create or replace function public.complete_racing_attempt");
+  const end = migration.indexOf("$function$;", start);
+  assert.ok(start >= 0 && end > start);
+  const rpc = migration.slice(start, end);
+  assert.match(rpc, /where id=p_attempt_id and player_id=p_player_id for update/i);
+  assert.match(rpc, /target\.status<>'active' or target\.current_round<>p_expected_round/i);
+  assert.match(rpc, /p_expected_round<>5/i);
+  assert.match(rpc, /p_correct_count<0 or p_correct_count>5 or p_boost<0 or p_boost>100/i);
+  assert.match(rpc, /if target\.attempt_type<>'qualification' then/i);
+});
+
+test("Circuit points use the server result and a unique attempt ledger key", async () => {
+  const migration = await read("../supabase/migrations/20261224015819_add_universe_seasons_and_season_scoped_points.sql");
+  const start = migration.indexOf("create or replace function public.complete_racing_attempt");
+  const end = migration.indexOf("$function$;", start);
+  const rpc = migration.slice(start, end);
+  assert.match(rpc, /reward_points:=p_correct_count\*10\+floor\(p_boost::numeric\/10\)::integer/i);
+  assert.match(rpc, /status='completed'/i);
+  assert.match(rpc, /'racing:'\|\|p_attempt_id::text/i);
+  assert.match(rpc, /on conflict\(reference_key\) do nothing/i);
+  assert.match(rpc, /revoke all on function public\.complete_racing_attempt[\s\S]*?from public,anon,authenticated/i);
+  assert.match(rpc, /grant execute on function public\.complete_racing_attempt[\s\S]*?to service_role/i);
+});
+
+test("leaving or explicitly failing a Circuit attempt closes it without awarding completion points", async () => {
+  const handler = await read("../supabase/functions/racing-game/index.ts");
+  const failStart = handler.indexOf('if(body.action==="fail")');
+  const answerStart = handler.indexOf('if(body.action==="answer")');
+  assert.ok(failStart >= 0 && answerStart > failStart);
+  const failAction = handler.slice(failStart, answerStart);
+  assert.match(failAction, /admin\.rpc\("fail_racing_attempt"/);
+  assert.match(failAction, /p_player_id:userData\.user\.id/);
+  assert.doesNotMatch(failAction, /player_point_events|complete_racing_attempt/);
+
+  const leave = await read("../supabase/migrations/20261223050000_allow_safe_room_exit_during_any_phase.sql");
+  const start = leave.toLowerCase().indexOf("create or replace function public.leave_racing_room");
+  const end = leave.indexOf("$$;", start);
+  const leaveRpc = leave.slice(start, end);
+  assert.match(leaveRpc, /update public\.racing_attempts[\s\S]*?status = 'failed'/i);
+  assert.match(leaveRpc, /delete from public\.racing_room_players/i);
+  assert.ok(leaveRpc.indexOf("update public.racing_attempts") < leaveRpc.indexOf("delete from public.racing_room_players"));
+  assert.doesNotMatch(leaveRpc, /insert into public\.player_point_events/i);
+});
+
+test("the Circuit finish screen is reached after the server records the fifth answer", async () => {
+  const page = await read("../app/racing/page.tsx");
+  const scene = await read("../app/components/three-racing-scene.tsx");
+  assert.match(page, /setFinished\(result\.finished\); setPoints\(result\.points\)/);
+  assert.match(page, /if \(finished\) \{ setFinishRun\(true\); setPaused\(false\); return; \}/);
+  assert.match(page, /onFinish=\{finishRace\}/);
+  assert.match(scene, /finishGate/);
+  assert.match(scene, /onFinish\?\.\(\)/);
+  assert.match(page, /\+\{points \?\? 0\} POIN/);
+});
+
+test("room exits use the safe lobby leave action and keep an actionable error state", async () => {
+  const page = await read("../app/racing/page.tsx");
+  assert.match(page, /body: \{ action: "leave", roomId \}/);
+  assert.match(page, /data\?\.left !== true/);
+  assert.match(page, /setRoomExitError\(data\?\.error/);
+  assert.match(page, /className="buto-room-exit"/);
+  assert.match(page, /onClick=\{\(\) => void leaveCurrentRoom\(\)\}/);
+});
