@@ -1,3 +1,11 @@
+## Rekonsiliasi hasil room setelah gangguan sementara — 26 Desember 2026
+- PR #95 memperbaiki sinkronisasi status room yang sebelumnya mengabaikan error query attempt dan update status. Error kini terdeteksi, bukan dianggap seolah sinkronisasi berhasil.
+- Jika jawaban terakhir sudah tersimpan, server tetap mengembalikan hasil pemain sebagai sukses; `roomSyncPending` menandai bahwa status room perlu direkonsiliasi.
+- Ketika anggota membuka ulang room aktif, `start_room` merekonsiliasi status walau tidak ada attempt stale. Dengan demikian room yang tertinggal `racing` dapat berubah menjadi `finished` setelah semua attempt selesai/gagal.
+- Edge Function `racing-game` Production ACTIVE v24. PR CI #51910472883, Supabase Functions CI #51910472881, Main CI #51910590602, dan Supabase Functions CI #51910590641 SUCCESS.
+- Code Archive artifact `17896419379`, 747,798 bytes, SHA-256 `46293a7923b978509111d7fe37aa48aaaa8396425a234575f729761a9190318f`, retensi sampai 26 Maret 2027.
+- Tidak ada schema/migration, Auth/RLS, data pemain, atau frontend/Vercel yang berubah. Reconnect browser dan dua perangkat masih menunggu E2E nyata.
+
 ## Pemulihan attempt idle setelah browser tertutup — 26 Desember 2026
 - Attempt aktif yang tidak mendapat aktivitas selama 2 jam sekarang dapat ditutup sebagai `failed` melalui `fail_racing_attempt`; tidak ada poin completion dan baris histori tetap dipertahankan.
 - Cleanup dipicu saat pemain memulai latihan, saat host/anggota memulai atau membuka ulang room, dan saat attempt di-resume/dijawab. Jika attempt room stale ditutup, status room disinkronkan ketika semua attempt sudah selesai/gagal.
