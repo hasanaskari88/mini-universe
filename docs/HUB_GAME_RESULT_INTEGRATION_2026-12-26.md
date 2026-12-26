@@ -12,7 +12,7 @@ Menyambungkan hasil dua game HTML di Hub Game ke riwayat Poin Universe tanpa mem
 ## Perubahan
 - Halaman game membuat sesi server sebelum memuat iframe.
 - Bridge iframe hanya menerima identitas sesi dari parent pada origin yang sama, lalu mengirim lima indeks jawaban; tidak lagi mengirim nilai reward.
-- `Dikejar Macan` menyimpan pilihan tiap pos kuis; `Charlie Sirkus 3D` menyimpan pilihan terakhir pada tiap pos (karena ring yang gagal dapat dicoba lagi).
+- `Dikejar Macan` menyimpan pilihan tiap pos kuis; `Charlie Sirkus 3D` menyimpan pilihan terakhir pada tiap pos (karena ring yang gagal dapat dicoba lagi). Kedua buffer jawaban direset saat pemain mengulang game setelah Game Over.
 - Halaman parent memvalidasi sumber pesan, origin, slug, session ID, jumlah jawaban, dan rentang indeks; lalu memanggil Edge Function `universe-games/complete`.
 - Reward dihitung server dari snapshot sesi dan ditulis ke ledger dengan reference key idempotent.
 - RPC legacy `record_universe_game_result` dicabut hak eksekusinya untuk semua role; jalur lama tidak lagi menjadi API reward browser.
