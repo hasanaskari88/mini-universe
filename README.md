@@ -1,9 +1,11 @@
 ## Batch #102 — Pengaman rollback start Misi Pulau (26 Desember 2026)
-- Audit room lifecycle menemukan rollback ketika broadcast game_start Misi Pulau gagal hanya difilter oleh room_id dan status starting. Berbeda dengan Hub Game, filter itu belum mengikat rollback ke active_match_id dan host yang memulai sesi.
-- Perbaikan: rollback kini mensyaratkan room_id, status=starting, active_match_id=matchId dan host_player_id=userId. Respons gagal dari sesi lama tidak dapat mengembalikan sesi baru atau sesi setelah perpindahan host ke status waiting.
-- Regression test memastikan start menyimpan match ID dan rollback memeriksa match ID serta host yang sama.
-- Dampak terbatas pada Supabase Edge Function racing-lobby; tidak ada perubahan gameplay, UI, database schema, migration, Auth/RLS, atau Vercel frontend.
-- Validasi CI dan deployment Edge Function dilakukan hanya setelah tes PR dan Main lulus. E2E dua perangkat/reconnect tetap pending dan tidak diklaim lulus.
+- Audit room lifecycle menemukan rollback ketika broadcast game_start Misi Pulau gagal hanya difilter oleh room_id dan status starting. Filter itu belum mengikat rollback ke active_match_id dan host yang memulai sesi.
+- Perbaikan: rollback mensyaratkan room_id, status=starting, active_match_id=matchId, dan host_player_id=userId.
+- Regression test baru memeriksa bahwa sesi yang gagal hanya dapat mengembalikan status untuk match ID dan host yang sama.
+- PR #102 merged pada commit 09518d7d52aa1b9b4080285f9c01565d36324b9d. PR Mini Universe CI #51917283935, PR Supabase Functions CI #51917283886, Main Mini Universe CI #51917385254, dan Main Supabase Functions CI #51917385209 seluruhnya SUCCESS. Game/room regression suite, Content Pack tests/validation, TypeScript, Production build, dan Deno type-check Edge Functions lulus.
+- Supabase Edge Function racing-lobby Production dideploy versi 16 ACTIVE. Source Production diverifikasi memuat filter active_match_id dan host pada rollback.
+- Code Archive run #51917385252 SUCCESS: artifact 17898899997, 760.402 byte, SHA-256 4bbcb6754ad6f530fdc8d92e34212ed59ccae9e7f99937a5c19ce3c79dca8e04, retensi sampai 26 Maret 2027.
+- Tidak ada schema/migration, Auth/RLS, UI/gameplay, atau Vercel deployment. E2E dua akun/perangkat, broadcast nyata, perpindahan host bersamaan, browser close, dan reconnect tetap pending.
 
 ## Audit akses reconnect dan hasil room Circuit — 26 Desember 2026
 - Pemeriksaan read-only pada source dan Supabase Production memastikan aksi start_room memverifikasi membership pemanggil; hanya host dapat memulai room waiting; reconnect pada room aktif hanya mengembalikan attempt milik pemanggil.
