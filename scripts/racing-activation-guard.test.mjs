@@ -49,10 +49,10 @@ test("inactive room games are hidden from room lists without blocking leave", ()
   assert.doesNotMatch(lobbyActionSection(racingLobby, "leave", "ready"), /requireActiveRoomGame/);
 });
 
-test("Circuit stays disabled in the room selector and the default chooses an enabled game", () => {
-  assert.equal(roomCatalog.find((game) => game.slug === "grisan-circuit")?.enabled, false);
+test("Circuit is selectable in the room selector after readiness gates pass", () => {
+  assert.equal(roomCatalog.find((game) => game.slug === "grisan-circuit")?.enabled, true);
   assert.equal(roomCatalog.find((game) => game.slug === "misi-pulau")?.enabled, true);
   assert.match(roomPage, /useState\(\(\) => ROOM_GAME_OPTIONS\.find\(\(game\) => game\.enabled\)\?\.slug \?\? ""\)/);
   assert.match(roomPage, /getRoomGame\("grisan-circuit"\)\?\.enabled \? <Link className="room-solo-button" href="\/racing">/);
-  assert.match(roomPage, /aria-disabled="true">🏎️ BALAPAN SOLO · SEGERA HADIR/);
+  assert.doesNotMatch(roomPage, /aria-disabled="true">🏎️ BALAPAN SOLO · SEGERA HADIR/);
 });
