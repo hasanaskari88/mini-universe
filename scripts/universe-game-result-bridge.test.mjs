@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
+import vm from "node:vm";
 
 const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
 
@@ -53,4 +54,39 @@ test("legacy browser-callable arbitrary-points RPC is revoked", async () => {
   const migration = await read("../supabase/migrations/20261226120000_revoke_untrusted_universe_game_result.sql");
   assert.match(migration, /revoke all on function public\.record_universe_game_result/);
   assert.match(migration, /from public, anon, authenticated, service_role/i);
+});
+
+test("the browser quiz banks match the server snapshots question-for-question", async () => {
+  const migration = await read("../supabase/migrations/20261224030000_add_dynamic_universe_game_registry.sql");
+  const cases = [
+    ["dikejar-macan", "../public/games/dikejar-macan.html"],
+    ["charlie-sirkus-3d", "../public/games/sirkus-3d.html"],
+  ];
+  for (const [slug, file] of cases) {
+    const html = await read(file);
+    const quizMatch = html.match(/const QUIZ_DATA = (\\[[\\s\\S]*?\\]);/);
+    assert.ok(quizMatch, slug + " quiz data exists");
+    const browserQuestions = vm.runInNewContext("(" + quizMatch[1] + ")");
+    const escapedSlug = slug.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\$&");
+    const seedMatch = migration.match(new RegExp("'" + escapedSlug + "'[\\s\\S]*?(\\[\\s*\\{[\\s\\S]*?\\}\\s*\\])'::jsonb"));
+    assert.ok(seedMatch, slug + " server question snapshot exists");
+    const serverQuestions = JSON.parse(seedMatch[1]);
+    assert.deepEqual(
+      browserQuestions.map(question => ({
+        prompt: question.question,
+        options: question.options,
+        answerIndex: question.answer,
+        explanation: question.explanation,
+      })),
+      serverQuestions,
+      slug + " browser and server questions stay aligned"
+    );
+  }
+});
+
+test("server completion computes correctness and reward from the stored question snapshot", async () => {
+  const sql = await read("../supabase/migrations/20261224030000_add_dynamic_universe_game_registry.sql");
+  assert.match(sql, /selected_index = \(question ->> 'answerIndex'\)::integer/);
+  assert.match(sql, /reward_points := correct_total \* target\.points_per_correct/);
+  assert.match(sql, /on conflict \(reference_key\) do nothing/);
 });
