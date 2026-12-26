@@ -9,7 +9,7 @@
 <div class="overlay hidden" id="finish"><div class="panel"><h1>🎉 Hebat Sekali!</h1><p id="finishDetail">Semua pasangan ditemukan.</p><button class="btn" id="again">MAIN LAGI</button></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script type="module">
-import {createMemoryDeck,isMatchingPair,formatElapsed} from "./tantangan-ingatan-core.mjs";
+import { createMemoryDeck, isMatchingPair, formatElapsed } from "./tantangan-ingatan-core.mjs";
 const $=id=>document.getElementById(id),canvas=$("world");
 let scene,camera,renderer,clock,raycaster,pointer,deck=[],tiles=[],opened=[],matched=new Set(),moves=0,locked=true,startedAt=0,timerId=null,mismatchTimer=null,elapsed=0,active=false;
 const colors=[0xffa94d,0x51b8db,0x9a82e8,0x62c98d,0xf07891,0x59b9a8,0xe5b94c,0x6c91d8];
@@ -23,7 +23,7 @@ function updateHud(){$("moves").textContent=moves;$("pairs").textContent=matched
 function startClock(){if(timerId)clearInterval(timerId);timerId=setInterval(updateHud,250)}
 function stopClock(){if(timerId){clearInterval(timerId);timerId=null}}
 function finish(){active=false;locked=true;elapsed=Date.now()-startedAt;stopClock();updateHud();$("finishDetail").textContent="Kamu menemukan 8 pasangan dalam "+moves+" langkah dan "+formatElapsed(elapsed)+"."; $("finish").classList.remove("hidden")}
-function reset(){if(mismatchTimer!==null){clearTimeout(mismatchTimer);mismatchTimer=null}stopClock();deck=createMemoryDeck(Date.now());tiles.forEach(t=>scene.remove(t));tiles=[];opened=[];matched=new Set();moves=0;locked=true;active=false;elapsed=0;if(scene)deck.forEach((card,i)=>makeTile(card,i));$("finish").classList.add("hidden");$("start").classList.remove("hidden");$("message").textContent="Sentuh kartu 3D untuk membukanya. Cocokkan soal dengan hasilnya!";updateHud()}
+function reset(){if(mismatchTimer!==null){clearTimeout(mismatchTimer);mismatchTimer=null;}stopClock();deck=createMemoryDeck(Date.now());tiles.forEach(t=>scene.remove(t));tiles=[];opened=[];matched=new Set();moves=0;locked=true;active=false;elapsed=0;if(scene)deck.forEach((card,i)=>makeTile(card,i));$("finish").classList.add("hidden");$("start").classList.remove("hidden");$("message").textContent="Sentuh kartu 3D untuk membukanya. Cocokkan soal dengan hasilnya!";updateHud()}
 function animate(){requestAnimationFrame(animate);const dt=Math.min(clock?.getDelta?.()||0,.05),time=performance.now()*.001;tiles.forEach((tile,i)=>{const d=tile.userData;d.flip+=(d.target-d.flip)*Math.min(1,dt*10);tile.scale.y=.18+Math.sin(d.flip*Math.PI)*.82;d.face.visible=d.flip>.5;d.back.visible=d.flip<=.5;tile.position.y=.15+Math.sin(time*1.8+i*.4)*.035;if(d.matched)tile.position.y=.24+Math.sin(time*2+i*.4)*.05});if(renderer)renderer.render(scene,camera)}
 $("play").addEventListener("click",()=>{active=true;locked=false;startedAt=Date.now();$("start").classList.add("hidden");startClock();updateHud()});$("again").addEventListener("click",reset);$("restart").addEventListener("click",reset);init();reset();
 </script></body></html>
