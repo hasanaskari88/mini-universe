@@ -1,3 +1,10 @@
+## Jalur onboarding game HTML mandiri — 26 Desember 2026
+- Game HTML tunggal dapat diintegrasikan tanpa ditulis ulang menjadi Next.js. Gunakan katalog `universe_games`, aset di `public/games/`, allowlist slug/path di `app/games/play/[slug]/page.tsx`, wrapper iframe, sesi `universe-games`, dan RPC ledger yang sudah dipakai game HTML saat ini.
+- Game kuis dengan jawaban pilihan cocok dengan kontrak yang tersedia: server menyimpan snapshot soal/kunci, browser mengirim indeks jawaban, dan parent menyelesaikan sesi satu kali. Hasil parsial/0 jawaban dan replay memakai session ID baru.
+- Game arcade yang hanya mengirim skor bebas belum boleh menambah leaderboard dari angka browser; perlu aturan reward yang dapat diverifikasi server atau adapter khusus. Jangan menaruh secret di HTML atau menyimpan skor per frame.
+- Batch onboarding: audit HTML/aset → wrapper/registry/allowlist → kontrak submit/replay + regression tests → CI/merge/Code Archive/Production smoke → uji akun/perangkat nyata. Multiplayer yang ada adalah shared-room/simultaneous-start, bukan sinkronisasi gerakan realtime.
+- Panduan lengkap: [Integrasi Game HTML Mandiri](STANDALONE_HTML_GAME_INTEGRATION.md). Ini mendokumentasikan fondasi yang sudah dipakai Dikejar Macan dan Charlie Sirkus 3D, bukan klaim semua game arbitrary langsung kompatibel.
+
 
 ## Audit multiplayer Circuit — 26 Desember 2026
 - Koreksi audit sebelumnya: komentar di scene yang menyebut grid 15 pemain belum dirender ternyata stale. Implementasi sudah membuat kart remote secara dinamis untuk setiap playerId segar, memetakan lajur, gridPosition, dan progress; kart yang sudah stale disembunyikan setelah data roster kedaluwarsa. AI lokal disembunyikan pada room race.
