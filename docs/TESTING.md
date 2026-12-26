@@ -689,6 +689,8 @@ Audit statis dan query Production read-only bukan bukti uji transaksi paralel at
 - Dampak terbatas pada Supabase Edge Function racing-lobby; tidak ada perubahan gameplay, UI, database schema, migration, Auth/RLS, atau Vercel frontend.
 - Validasi CI dan deployment Edge Function dilakukan hanya setelah tes PR dan Main lulus. E2E dua perangkat/reconnect tetap pending dan tidak diklaim lulus.
 
-- [ ] CI PR/Main: regression test rollback start Misi Pulau, semua game/protocol, TypeScript, Production build.
-- [ ] Deploy Supabase racing-lobby setelah CI lulus; verifikasi versi aktif dan source guard.
-- [ ] E2E dua akun/perangkat tetap pending.
+- [x] PR CI #51917283935 dan Main CI #51917385254 SUCCESS: seluruh game/room regression tests, Content Pack tests/validation, TypeScript, Production build.
+- [x] Supabase Functions CI #51917283886 dan #51917385209 SUCCESS: Deno type-check Edge Functions termasuk racing-lobby.
+- [x] Supabase Production racing-lobby versi 16 ACTIVE; source guard active_match_id + host diverifikasi.
+- [x] Code Archive #51917385252 artifact 17898899997, 760.402 byte, SHA-256 4bbcb6754ad6f530fdc8d92e34212ed59ccae9e7f99937a5c19ce3c79dca8e04.
+- [ ] E2E dua akun/perangkat, broadcast nyata, perpindahan host bersamaan, browser close, dan reconnect tetap pending.
