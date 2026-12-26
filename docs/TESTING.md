@@ -1,3 +1,11 @@
+## Serpentine 3D — Batch #109
+- [x] Regression test logika soal, aritmetika, pilihan jawaban, gerak, batas arena, tabrakan, pertumbuhan, dan skor lokal ditambahkan ke `test:games`.
+- [x] Uji integrasi source mengunci katalog, renderer Three.js, kontrol pointer/touch, keyboard, localStorage, dan larangan backend.
+- [ ] Browser smoke test visual pada desktop dan HP/WebGL nyata.
+- [ ] E2E dua pemain/perangkat tidak berlaku untuk mode solo local-only.
+
+Detail: [laporan Serpentine 3D](SERPENTINE_3D_2026-12-26.md).
+
 # Strategi Pengujian — status Production dan verifikasi lanjutan
 
 Sumber status: [Batch Room/Race](BATCH_REPAIR_STATUS_2026-12-24.md) dan [Audit Rilis Production](PRODUCTION_RELEASE_GAP_AUDIT_2026-12-24.md).
