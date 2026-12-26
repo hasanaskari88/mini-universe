@@ -1,0 +1,72 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { readFileSync } from "node:fs";
+
+const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
+const safeExitSql = read("../supabase/migrations/20261223050000_allow_safe_room_exit_during_any_phase.sql");
+const optionalReadySql = read("../supabase/migrations/20261224011037_make_room_ready_optional.sql");
+const roomBroadcastSql = read("../supabase/migrations/20261222041658_harden_room_lifecycle_and_server_broadcasts.sql");
+const lobby = read("../supabase/functions/racing-lobby/index.ts");
+const lounge = read("../app/lounge/room.tsx");
+const racing = read("../app/racing/page.tsx");
+
+function sqlFunction(source, name) {
+  const start = source.toLowerCase().indexOf("create or replace function public." + name);
+  assert.notEqual(start, -1, `missing SQL function ${name}`);
+  const end = source.indexOf("$$;", start);
+  assert.notEqual(end, -1, `unterminated SQL function ${name}`);
+  return source.slice(start, end + 3);
+}
+
+test("leaving any room phase closes the player's active attempt before membership removal", () => {
+  const leave = sqlFunction(safeExitSql, "leave_racing_room");
+  const failAttempt = leave.indexOf("update public.racing_attempts");
+  const removeMember = leave.indexOf("delete from public.racing_room_players");
+  assert.ok(failAttempt >= 0 && removeMember > failAttempt);
+  assert.match(leave, /status\s*=\s*'failed'/i);
+  assert.match(leave, /and status\s*=\s*'active'/i);
+  assert.match(leave, /and attempt_type in\s*\('qualification',\s*'race'\)/i);
+  assert.match(leave, /completed_at\s*=\s*leave_time/i);
+  assert.match(leave, /elapsed_ms\s*=\s*greatest/i);
+});
+
+test("host departure promotes the oldest remaining member or deletes an empty room", () => {
+  const leave = sqlFunction(safeExitSql, "leave_racing_room");
+  assert.match(leave, /if target_room\.host_player_id = p_player_id then/i);
+  assert.match(leave, /order by joined_at asc, player_id asc\s+limit 1/i);
+  assert.match(leave, /update public\.racing_rooms\s+set host_player_id = next_host/i);
+  assert.match(leave, /if next_host is null then\s+delete from public\.racing_rooms/i);
+});
+
+test("room becomes finished once no race attempts remain active", () => {
+  const leave = sqlFunction(safeExitSql, "leave_racing_room");
+  assert.match(leave, /target_room\.status in\s*\('starting',\s*'racing'\)/i);
+  assert.match(leave, /not exists\s*\([\s\S]*?attempt_type = 'race' and status = 'active'/i);
+  assert.match(leave, /set status = 'finished'/i);
+});
+
+test("room start is idempotent and readiness is intentionally not a start gate", () => {
+  const start = sqlFunction(optionalReadySql, "start_racing_room");
+  assert.match(start, /if target_room\.status in\s*\('starting',\s*'racing'\) then/i);
+  assert.match(start, /return jsonb_build_object\([\s\S]*?'attempts', result_rows/i);
+  assert.match(start, /if target_room\.host_player_id <> p_host_player_id then raise exception 'host_only'/i);
+  assert.match(start, /if member_count < 2 then raise exception 'minimum_two_players'/i);
+  assert.doesNotMatch(start, /is_ready|ready_count/i);
+});
+
+test("room changes broadcast invalidations and clients reload authoritative snapshots after reconnect", () => {
+  assert.match(roomBroadcastSql, /create trigger racing_room_players_broadcast_changes after insert or update or delete/i);
+  assert.match(roomBroadcastSql, /create trigger racing_rooms_broadcast_changes after update of host_player_id, status/i);
+  assert.match(roomBroadcastSql, /realtime\.send\([\s\S]*?'room_changed'/i);
+  assert.match(lobby, /if \(action === "leave"\)[\s\S]*?admin\.rpc\("leave_racing_room"/);
+  assert.match(lounge, /channel\.on\("broadcast", \{ event: "room_changed" \}/);
+  assert.match(lounge, /if \(status === "SUBSCRIBED"\)[\s\S]*?refreshRoom\(room\.id\)/);
+  assert.match(lounge, /if \(alive && channel\)[\s\S]*?channel\.presenceState\(\)/);
+});
+
+test("race clients restore peer kart positions through fresh periodic broadcasts after channel reconnect", () => {
+  assert.match(racing, /channel\.on\("broadcast", \{ event: "kart_position" \}/);
+  assert.match(racing, /channel\.subscribe\(status =>/);
+  assert.match(racing, /setInterval\(\(\) => \{[\s\S]*?channel\.send\([\s\S]*?event: "kart_position"/);
+  assert.match(racing, /setRemotePlayers\(current => current\.filter\(player => Date\.now\(\) - player\.updatedAt < 3000\)\)/);
+});
