@@ -9,6 +9,8 @@ const roomBroadcastSql = read("../supabase/migrations/20261222041658_harden_room
 const lobby = read("../supabase/functions/racing-lobby/index.ts");
 const lounge = read("../app/lounge/room.tsx");
 const racing = read("../app/racing/page.tsx");
+const racingGame = read("../supabase/functions/racing-game/index.ts");
+const racingLobby = read("../supabase/functions/racing-lobby/index.ts");
 
 function sqlFunction(source, name) {
   const start = source.toLowerCase().indexOf("create or replace function public." + name);
@@ -103,4 +105,34 @@ test("Misi Pulau finish re-checks current host atomically with the starting-to-f
   assert.ok(update, "finish handler must conditionally update the room");
   assert.match(update[0], /\.eq\("status", "starting"\)/);
   assert.match(update[0], /\.eq\("host_player_id", userId\)/);
+});
+
+
+test("Circuit room start/reconnect is membership-scoped and returns only the caller's attempt", () => {
+  const start = racingGame.indexOf('if(body.action==="start_room")');
+  const end = racingGame.indexOf('if(body.action==="start"){', start);
+  assert.ok(start >= 0 && end > start, "start_room action remains bounded before solo start");
+  const action = racingGame.slice(start, end);
+  assert.match(action, /from\("racing_room_players"\)[\s\S]*?\.eq\("room_id",roomId\)\.eq\("player_id",userData\.user\.id\)/);
+  assert.match(action, /if\(ownMemberError\|\|!ownMembership\)return reply\(\{error:"Kamu bukan anggota room ini\."/);
+  assert.match(action, /if\(room\.status==="waiting"&&room\.host_player_id!==userData\.user\.id\)/);
+  assert.match(action, /p_host_player_id:userData\.user\.id/);
+  assert.ok(action.includes("const ownAttempt=(session.attempts||[]).find((entry:{playerId:string})=>entry.playerId===userData.user.id)"));
+  assert.match(action, /attemptId:ownAttempt\.attemptId[\s\S]*?question:publicQuestion\(ownAttempt\.question/);
+  assert.doesNotMatch(action, /return reply\(\{[^}]*attempts:session\.attempts/);
+
+  const rpc = sqlFunction(optionalReadySql, "start_racing_room");
+  assert.ok(optionalReadySql.includes("revoke all on function public.start_racing_room(uuid, uuid, jsonb) from public, anon, authenticated;"));
+  assert.ok(optionalReadySql.includes("grant execute on function public.start_racing_room(uuid, uuid, jsonb) to service_role;"));
+});
+
+test("Circuit room standings rank completed attempts only with deterministic tie-breaks", () => {
+  const viewStart = racingLobby.indexOf("function roomView(");
+  const viewEnd = racingLobby.indexOf("\nasync function getRoom", viewStart);
+  assert.ok(viewStart >= 0 && viewEnd > viewStart);
+  const view = racingLobby.slice(viewStart, viewEnd);
+  assert.match(view, /raceAttempts\.filter\(a=>a\.status==="completed"\)/);
+  assert.match(view, /b\.correct_count-a\.correct_count\|\|score\(b\)-score\(a\)\|\|elapsed\(a\)-elapsed\(b\)\|\|displayName\(a\)\.localeCompare\(displayName\(b\),"id"\)/);
+  assert.match(view, /rank:rank\.get\(a\.player_id\)\?\?null/);
+  assert.match(view, /status:a\.status/);
 });

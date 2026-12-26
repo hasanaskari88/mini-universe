@@ -667,3 +667,16 @@ Catatan: validasi source/CI bukan bukti E2E. Tidak ada deployment Production/Pre
 - 4/4 Content Pack tests, validator, TypeScript, dan production build lulus.
 - Code Archive #1145 (run 51537764805) SUCCESS, artifact 17746884984, 513.105 byte, SHA-256 ba96f29c773aa057b62115b9d5078c665f826c869a872241739c02a51904fd42. Source SHA sama dengan commit kode yang diuji.
 - Belum ada deploy Production atau perubahan DB. E2E private Realtime dua perangkat tetap dicatat sebagai pending, bukan dianggap lulus.
+
+
+## Audit akses reconnect dan hasil room Circuit — 26 Desember 2026
+
+- [x] Production read-only: membership check pada start_room, host-only saat waiting, serta hasil reconnect dibatasi ke attempt milik pemanggil.
+- [x] Production read-only: RPC start_racing_room hanya dapat dieksekusi service_role (dan owner database); tidak dapat dieksekusi anon/authenticated.
+- [x] Production read-only: unique indexes satu attempt aktif per pemain dan satu attempt per room/pemain/jenis.
+- [x] Source audit: ranking completed-only dengan tie-break benar → skor → elapsed → nama; failed tampil tanpa rank.
+- [x] Source audit: room selesai setelah semua attempt race terminal; leave menutup attempt sebelum menghapus membership.
+- [ ] CI regression baru untuk akses reconnect dan tie-break ranking.
+- [ ] PostgreSQL concurrency/integration serta E2E dua akun/perangkat, browser close, dan reconnect jaringan tetap pending.
+
+Audit statis dan query Production read-only bukan bukti uji transaksi paralel atau E2E. Tidak ada deployment pada batch audit ini.
