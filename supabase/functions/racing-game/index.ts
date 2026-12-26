@@ -129,6 +129,10 @@ Deno.serve(async(req:Request)=>{
   if(room.game_slug!=="grisan-circuit")return reply({error:"Room ini bukan room Grisan Circuit."},409);
   const {data:member,error:memberError}=await admin.from("racing_room_players").select("player_id").eq("room_id",roomId).eq("player_id",userData.user.id).maybeSingle();
   if(memberError||!member)return reply({error:"Kamu bukan anggota room ini."},403);
+  const {data:ownAttempt,error:ownAttemptError}=await admin.from("racing_attempts")
+   .select("status").eq("room_id",roomId).eq("player_id",userData.user.id).eq("attempt_type","race").maybeSingle();
+  if(ownAttemptError)return reply({error:"Status attempt balapan belum dapat diperiksa."},500);
+  if(!ownAttempt||ownAttempt.status!=="active")return reply({error:"Attempt balapan sudah selesai. Kembali ke Lounge."},409);
   if(room.status==="racing")return reply({activated:true});
   if(room.status!=="starting"||!room.started_at||Date.parse(room.started_at)>Date.now())return reply({error:"Countdown belum selesai."},409);
   const {data:updated,error:updateError}=await admin.from("racing_rooms").update({status:"racing",updated_at:new Date().toISOString()}).eq("id",roomId).eq("status","starting").select("id").maybeSingle();
