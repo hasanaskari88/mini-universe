@@ -149,3 +149,16 @@ test("Misi Pulau failed-start rollback is scoped to the exact match and original
   assert.match(rollback[0], /\.eq\("active_match_id", matchId\)/);
   assert.match(rollback[0], /\.eq\("host_player_id", userId\)/);
 });
+
+
+test("Hub Game failed-start rollback is scoped to the exact match and original host", () => {
+  const start = lobby.indexOf('if (action === "start_hub_game_room")');
+  const end = lobby.indexOf('if (action === "start_misi_pulau")', start);
+  assert.ok(start >= 0 && end > start);
+  const handler = lobby.slice(start, end);
+  assert.match(handler, /\.update\(\{ status: "starting", started_at: startedAt, active_match_id: matchId/);
+  const rollback = handler.match(/\.update\(\{ status: "waiting", started_at: null, active_match_id: null[\s\S]*?\.eq\("status", "starting"\)[\s\S]*?;/);
+  assert.ok(rollback, "failed broadcast must use a conditional rollback");
+  assert.match(rollback[0], /\.eq\("active_match_id", matchId\)/);
+  assert.match(rollback[0], /\.eq\("host_player_id", userId\)/);
+});
