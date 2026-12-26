@@ -2079,3 +2079,11 @@ Lounge browser memakai warna ceria, header identitas ringkas, dropdown Jelajahi 
 - Code Archive #51877779427 SUCCESS; artifact `17884546735`, 701.779 bytes, SHA-256 `ac62e94d0ddea2d1c177797e8e0730932804f3c8a221c575846ce5c5c8730ccc`, retensi sampai 26 Maret 2027.
 - Batas: E2E browser dengan dua akun/perangkat dan simulasi respons jaringan hilang secara live belum dilakukan. Keduanya tetap pending dan tidak diklaim lulus.
 - Detail: `docs/CIRCUIT_ANSWER_RECOVERY_2026-12-26.md`.
+
+
+## Audit siklus room multiplayer — 26 Desember 2026
+- Audit room readiness, host handoff, idempotent start/countdown, safe exit, room finish, dan reconnect menemukan bahwa kontrak penting sudah ditangani oleh migrations `20261223050000`, `20261224011037`, serta trigger `room_changed`; tidak perlu perubahan runtime.
+- Khusus safe exit: attempt aktif diubah ke failed sebelum membership dihapus; host dipromosikan ke anggota tertua; room selesai ketika tidak ada attempt race aktif.
+- Ditambahkan `scripts/racing-room-lifecycle.test.mjs` ke `npm run test:games` untuk mencegah regresi kontrak tersebut.
+- Batch test/docs only: tidak ada deployment, schema, RPC, RLS, Auth, secret, dependency, atau data change. Circuit tetap nonaktif. PostgreSQL integration dan E2E dua perangkat masih pending.
+- Detail: `docs/RACING_ROOM_LIFECYCLE_AUDIT_2026-12-26.md`.
