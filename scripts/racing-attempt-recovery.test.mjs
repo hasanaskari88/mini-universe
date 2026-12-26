@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { buildAttemptRecovery } from "../supabase/functions/racing-game/attempt-recovery.mjs";
+import { readFileSync } from "node:fs";
 
 const activeAttempt = (overrides = {}) => ({
   status: "active",
@@ -56,4 +57,24 @@ test("failed and malformed attempts do not expose a resumable question", () => {
   assert.equal(buildAttemptRecovery(activeAttempt({ boost: 101 })), null);
   assert.equal(buildAttemptRecovery(activeAttempt({ question: { prompt: "bad", choices: [1, 2] } })), null);
   assert.equal(buildAttemptRecovery(null), null);
+});
+
+test("the authenticated resume action is owner-scoped and does not block in-flight Circuit attempts", () => {
+  const handler = readFileSync(new URL("../supabase/functions/racing-game/index.ts", import.meta.url), "utf8");
+  const resumeStart = handler.indexOf('if(body.action==="resume")');
+  const answerStart = handler.indexOf('if(body.action==="answer")', resumeStart);
+  assert.notEqual(resumeStart, -1);
+  assert.ok(answerStart > resumeStart);
+  const resumeAction = handler.slice(resumeStart, answerStart);
+  assert.match(resumeAction, /eq\("id",attemptId\)\.eq\("player_id",userData\.user\.id\)/);
+  assert.match(resumeAction, /buildAttemptRecovery\(attempt\)/);
+  assert.doesNotMatch(resumeAction, /requireActiveCircuit/);
+});
+
+test("the racing page reconciles uncertain answer responses before showing a retry", () => {
+  const page = readFileSync(new URL("../app/racing/page.tsx", import.meta.url), "utf8");
+  assert.match(page, /action: "resume", attemptId/);
+  assert.match(page, /recovered\.status === "active" && recovered\.currentRound > question\.round/);
+  assert.match(page, /recovered\.status === "completed"/);
+  assert.match(page, /Jawaban sebelumnya sudah tersimpan/);
 });
