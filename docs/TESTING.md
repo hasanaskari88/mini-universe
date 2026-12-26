@@ -3,7 +3,9 @@
 - [x] Tantangan Ingatan: deck 8 pasangan, aritmetika, shuffle, matching, timer, mismatch timer cleanup, Three.js renderer, BoxGeometry, CanvasTexture, raycaster, pointer interaction, animasi reveal, dan local-only.
 - [x] Kedua test terdaftar di `npm run test:games`.
 - [ ] Browser visual/WebGL smoke test desktop dan HP masih pending; tidak diklaim lulus.
-- [ ] CI PR/Main, Content Pack validation, TypeScript, Production build, archive dan Production deploy dicatat setelah hasil tersedia.
+- [x] PR CI #51936557707 dan Main CI #51936665904 SUCCESS: 279/279 game/regression tests, 4/4 Content Pack tests, validator, TypeScript, Production build.
+- [x] Vercel Production deployment `dpl_8vQZnJuZtWzVTiVziU7sXG5cwQMY` READY.
+- [x] Code Archive #51936747926 SUCCESS; artifact `17908091122`, SHA-256 `c5654001096fa1c0d5ab96ece99e90f4c58b1446735a83c8d339a40c2664e90f`. Arsip final setelah update catatan batch dibuat otomatis.
 - Detail: [laporan Batch #111](3D_VISUAL_REFRESH_2026-12-26.md).
 
 ## Tarik Tambang 3D — Batch #110
