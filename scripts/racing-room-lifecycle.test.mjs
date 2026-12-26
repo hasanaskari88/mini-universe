@@ -79,3 +79,16 @@ test("15-player room capacity is supported by the database contract and client p
   assert.ok(racing.includes("setRemotePlayers(current => [...current.filter(item => item.playerId !== remote.playerId), remote])"));
   assert.ok(racing.includes("Date.now() - player.updatedAt < 3000"));
 });
+
+
+test("Hub Game and Misi Pulau starts re-check current host atomically with the waiting-to-start transition", () => {
+  const starts = [...lobby.matchAll(/if \(action === "start_hub_game_room"\)[\\s\\S]*?if \(action === "start_misi_pulau"\)[\\s\\S]*?if \(action === "finish_misi_pulau"\)/g)];
+  assert.equal(starts.length, 1, "both start handlers remain in the expected lobby section");
+  const section = starts[0][0];
+  const updates = [...section.matchAll(/\.update\(\{ status: "starting"[\\s\\S]*?\.maybeSingle\(\);/g)];
+  assert.equal(updates.length, 2, "both room start handlers must use a conditional update");
+  for (const update of updates) {
+    assert.match(update[0], /\.eq\("status", "waiting"\)/);
+    assert.match(update[0], /\.eq\("host_player_id", userId\)/);
+  }
+});
