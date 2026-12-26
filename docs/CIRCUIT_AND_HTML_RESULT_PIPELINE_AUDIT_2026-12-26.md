@@ -61,3 +61,13 @@ Arah alternatif paling ringan bila kelak diminta: tambahkan konteks room/match o
 - Vercel Production deployment `dpl_EfYHVLg1KKXz1Xry8wz6u92PkoBh` READY untuk commit yang sama. Smoke `/`, `/lounge`, `/racing`, `/games`, `/login` seluruhnya HTTP 200; runtime error scan 1 jam bersih.
 - Tidak ada perubahan Supabase Edge Function, schema, migration, RPC, Auth, RLS, atau data pemain. Tidak ada Preview deploy.
 - Batas: smoke memeriksa route publik; alur login dan aksi keluar dengan akun nyata/two-device E2E belum dijalankan. Browser/tab ditutup paksa atau jaringan putus sebelum aksi keluar tetap bukan sesuatu yang dijamin oleh handler navigasi eksplisit.
+
+
+## Penyempurnaan pesan gagal saat keluar dari Circuit — 26 Desember 2026
+- PR #90 merged ke `main`, commit `04f005e6d7103291aeb7dbd175f0b0748e1cec68`.
+- Review PR #88 menemukan pesan kegagalan aksi `fail` pada solo masih berada dalam state `error` yang hanya dirender di panel soal. Pesan dipindah ke state `roomExitError` dan area alert di atas halaman, di luar panel soal, sehingga kegagalan penyimpanan terlihat saat balapan berlangsung.
+- Tes awal PR #90 menemukan asumsi posisi elemen yang keliru di regression test; test diperbaiki agar memastikan alert berada setelah cabang tautan navigasi dan sebelum header. PR CI #51908267299 SUCCESS setelah koreksi; Main CI #51908346245 SUCCESS: Content Pack tests, game/protocol/regression tests, Content Pack validation, TypeScript, dan Production build lulus.
+- Code Archive #51908346351 SUCCESS; artifact `17896238416`, 738.939 bytes, SHA-256 `d93953bd5d019a31ad67e203b4ad9f32c56c0e365cba43088da2247bf336dc9c`, retensi sampai 26 Maret 2027.
+- Vercel Production deployment `dpl_CpBszrnLYc6fN5q7Rgihc4QnU7qy` READY untuk commit yang sama, alias `https://mini-universe.vercel.app`. Smoke `/`, `/lounge`, `/racing`, `/games`, `/login` seluruhnya HTTP 200; runtime error scan 1 jam bersih.
+- Tidak ada perubahan backend, Supabase, DB, schema, RPC, Auth, RLS, atau data pemain. Tidak ada Preview deploy.
+- Batas verifikasi tetap: uji login/aksi keluar dengan akun nyata, browser/tab ditutup paksa, gangguan jaringan, E2E dua perangkat, dan visual QA WebGL belum dilakukan.
