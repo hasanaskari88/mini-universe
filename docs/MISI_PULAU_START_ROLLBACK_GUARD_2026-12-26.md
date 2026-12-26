@@ -16,3 +16,10 @@ Hanya Edge Function Supabase racing-lobby yang perlu diperbarui setelah CI PR da
 
 ## Batas verifikasi
 Uji source/CI bukan E2E. Dua akun/perangkat, broadcast nyata, perpindahan host bersamaan, browser close, dan reconnect tetap menunggu pengujian nyata.
+
+## Hasil akhir batch
+- PR #102 merged commit 09518d7d52aa1b9b4080285f9c01565d36324b9d.
+- PR CI #51917283935 dan Main CI #51917385254 SUCCESS; Supabase Functions CI #51917283886 dan #51917385209 SUCCESS.
+- Supabase Production racing-lobby v16 ACTIVE. Source aktif diverifikasi mengandung filter active_match_id=matchId dan host_player_id=userId pada rollback Misi Pulau.
+- Code Archive #51917385252: artifact 17898899997, 760.402 byte, SHA-256 4bbcb6754ad6f530fdc8d92e34212ed59ccae9e7f99937a5c19ce3c79dca8e04; retensi sampai 26 Maret 2027.
+- E2E dua perangkat dan skenario broadcast gagal/pergantian host bersamaan masih pending.
