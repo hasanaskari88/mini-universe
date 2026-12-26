@@ -22,7 +22,7 @@ test("3D memory board renders real Three.js tiles with raycast interaction and a
  assert.match(html,/new THREE\.CanvasTexture/);
  assert.match(html,/new THREE\.Raycaster/);
  assert.match(html,/canvas\.addEventListener\("pointerdown",onPointer\)/);
- assert.match(html,/tile\.rotation\.y=d\.flip\*Math\.PI/);
+ assert.match(html,/tile\.scale\.y=\.18\+Math\.sin\(d\.flip\*Math\.PI\)\*\.82/);
  assert.match(html,/d\.face\.visible=d\.flip>\.5/);
  assert.match(html,/mismatchTimer=setTimeout/);
  assert.doesNotMatch(html,/supabase|fetch\(|XMLHttpRequest|GrisanUniverseResult/);
