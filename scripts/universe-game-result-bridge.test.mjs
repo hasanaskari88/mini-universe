@@ -60,7 +60,7 @@ test("legacy browser-callable arbitrary-points RPC is revoked", async () => {
 });
 
 test("the browser quiz banks match the server snapshots question-for-question", async () => {
-  const migration = await read("../supabase/migrations/20261224030000_add_dynamic_universe_game_registry.sql");
+  const migration = await read("../supabase/migrations/20261224021438_add_dynamic_universe_game_registry.sql");
   const cases = [
     ["dikejar-macan", "../public/games/dikejar-macan.html"],
     ["charlie-sirkus-3d", "../public/games/sirkus-3d.html"],
@@ -86,7 +86,7 @@ test("the browser quiz banks match the server snapshots question-for-question", 
 });
 
 test("server completion computes correctness and reward from the stored question snapshot", async () => {
-  const sql = await read("../supabase/migrations/20261224030000_add_dynamic_universe_game_registry.sql");
+  const sql = await read("../supabase/migrations/20261224021438_add_dynamic_universe_game_registry.sql");
   assert.match(sql, /selected_index = \(question ->> 'answerIndex'\)::integer/);
   assert.match(sql, /reward_points := correct_total \* target\.points_per_correct/);
   assert.match(sql, /on conflict \(reference_key\) do nothing/);
