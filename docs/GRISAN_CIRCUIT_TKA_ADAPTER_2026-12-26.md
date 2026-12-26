@@ -25,3 +25,14 @@ Menghubungkan Grisan Circuit ke cache soal TKA tanpa mengubah mekanik balapan, l
 
 ## Batas rilis
 Tidak ada migration, schema, RLS, Auth, secrets, dependency, deployment function, atau aktivasi game pada batch ini. CI PR dan Main harus lulus sebelum merge. Production deployment hanya dilakukan setelah gerbang kode lulus; verifikasi browser nyata dua akun/perangkat tetap dicatat terpisah dan tidak diklaim oleh unit test.
+
+## Hasil verifikasi dan rilis — 26 Desember 2026
+- PR #58 merged ke main pada commit `ccd544085a533ad591b97d4321babbdccc713f26`.
+- PR Mini Universe CI #51870568503 dan Supabase Functions CI #51870568462 SUCCESS. Regression tests Circuit/TKA, seluruh game core/room protocol, Content Pack tests/validation, TypeScript, Production build, dan Deno type-check racing-game lulus.
+- Main CI Mini Universe #51870665574 dan Supabase Functions CI #51870665581 SUCCESS.
+- Code Archive #51870665765 SUCCESS: artifact `17880962890`, 690.379 bytes, SHA-256 `a8ae569b0333037710c8a881e7ff8212d6fb251f2f6e0c7360b38d9f43a623c7`, retensi sampai 26 Maret 2027.
+- Supabase Edge Function `racing-game` berhasil diperbarui ke versi 18, status ACTIVE. `verify_jwt=false` dipertahankan sesuai konfigurasi sebelumnya; autentikasi tetap diperiksa oleh handler melalui user session dan role profil.
+- Source hasil deploy diperiksa kembali melalui Supabase dan memuat loader serta normalizer TKA yang sama dengan main.
+- Tidak ada Vercel deployment karena tidak ada perubahan frontend; tidak ada migration/schema/RLS/Auth/secret/dependency atau perubahan data/assignment.
+- Pemeriksaan read-only sesudah deploy: belum ada assignment paket TKA untuk `grisan-circuit`; game masih `is_active=false`. Karena itu fitur belum diekspos/diaktifkan untuk pemain. Cache saat ini juga belum menyediakan lima soal aritmetika dasar yang lolos filter. Bank lokal tetap fallback.
+- Batas: belum ada pemanggilan Edge Function terautentikasi dari browser atau uji solo/room dua perangkat. CI, type-check, build, arsip, dan verifikasi source deploy lulus; E2E nyata tidak diklaim.
