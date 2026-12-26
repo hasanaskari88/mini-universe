@@ -20,6 +20,7 @@ Menyambungkan hasil dua game HTML di Hub Game ke riwayat Poin Universe tanpa mem
 - RPC legacy `record_universe_game_result` dicabut hak eksekusinya untuk semua role; jalur lama tidak lagi menjadi API reward browser.
 - Tidak ada tabel baru, tidak ada polling, dan tidak ada pencatatan gerakan/frame. Satu start dan satu complete per sesi normal.
 - Audit daftar migration Production menemukan delapan file migration yang sudah diterapkan memiliki timestamp repo berbeda dari versi yang tercatat di database. Nama file diselaraskan kembali ke versi Production agar `supabase db push` tidak menganggap migration lama sebagai migration baru dan mengulang perubahan yang sudah ada.
+- Resolver `latest` Supabase CLI sempat terkena GitHub release API rate limit pada CI. Workflow migration lokal dan Production kini memakai CLI versi tetap `3.8.0`, sehingga hasil reset/dry-run tidak bergantung pada pencarian release terbaru.
 - Clean-reset CI juga menemukan policy Misi Pulau dibuat sebelum kolom `racing_rooms.game_slug` tersedia. Pembuatan policy dipindahkan ke migration sesudah penambahan kolom tersebut; policy lama dijatuhkan dan dibuat ulang dengan pembatasan `game_slug='misi-pulau'` yang sama. Kolom `realtime.messages.extension` disebut eksplisit. Ini merapikan urutan migration dan mempertahankan pembatasan room; tidak mengubah tabel atau data pemain.
 
 ## Multiplayer
