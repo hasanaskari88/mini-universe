@@ -133,6 +133,7 @@ Deno.serve(async(req:Request)=>{
   if(room.status!=="starting"||!room.started_at||Date.parse(room.started_at)>Date.now())return reply({error:"Countdown belum selesai."},409);
   const {data:updated,error:updateError}=await admin.from("racing_rooms").update({status:"racing",updated_at:new Date().toISOString()}).eq("id",roomId).eq("status","starting").select("id").maybeSingle();
   if(updateError)return reply({error:"Status balapan belum dapat diperbarui."},500);
+  if(!updated)return reply({error:"Room sudah berubah atau balapan telah selesai. Kembali ke Lounge."},409);
   return reply({activated:true});
  }
  if(body.action==="start_room"){
