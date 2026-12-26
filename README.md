@@ -173,3 +173,6 @@ Rancangan room, tiga mode starting grid, attempt tunggal, countdown, Realtime, s
 
 
 Pengembangan terbaru: [Batch #105 — validasi attempt aktivasi room Circuit](docs/CIRCUIT_ROOM_ACTIVATION_ATTEMPT_GUARD_2026-12-26.md).
+
+
+Pengembangan terbaru: [Batch #106 — audit konsistensi finish/fail/leave room](docs/ROOM_FINISH_CONCURRENCY_AUDIT_2026-12-26.md).

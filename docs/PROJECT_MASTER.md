@@ -2354,3 +2354,10 @@ Arah alternatif paling ringan bila kelak diminta: tambahkan konteks room/match o
 - Supabase Production `racing-game` ACTIVE v26. Source pascadeploy diverifikasi memuat lookup attempt terikat ke room/pemain dan guard status `active`. Bundle SHA-256 `2e5a83eed2d5e6f34c9f75d5c7b33fb063b91a1c68ee0b4b413f743a50660a37`.
 - Code Archive otomatis untuk merge commit: run #51919378177 SUCCESS, artifact `17900149946`, 768.107 byte, SHA-256 `487e42fc59793afe34b4afd6dcd5a36320d3539e2aaa7a55c467b34c3040eb9e`, retensi sampai 26 Maret 2027. Arsip final setelah pembaruan catatan batch ini akan dibuat pada commit dokumentasi berikutnya.
 - Tidak ada Vercel deployment, perubahan frontend, schema/migration/RPC, Auth/RLS, atau data. E2E dua akun/perangkat dan uji sesi paralel nyata tetap pending; tidak diklaim lulus.
+
+
+## Batch #106 — Audit konsistensi finish/fail/leave room (26 Desember 2026)
+- Audit kode dan definisi RPC Production: completion mengunci row attempt, mensyaratkan status active + ronde yang diharapkan, menyimpan ledger poin secara idempoten, dan tidak mengunci row room setelah row attempt. Leave mengunci row room, menutup attempt yang masih active sebelum menghapus membership, lalu menandai room finished hanya bila tidak ada attempt race aktif. Sync Edge Function hanya mengakhiri room dengan minimal dua attempt terminal dan memeriksa error query/update.
+- Tidak ditemukan race condition baru yang terbukti pada jalur finish/fail/leave. Karena itu tidak mengubah runtime, SQL, schema, RPC, Edge Function, frontend, Auth/RLS, atau data. Batch ini memperkuat regression tests untuk mengunci urutan lock, idempotensi ledger, dan conditional status reconciliation.
+- Audit read-only Production tidak menemukan room pada saat pemeriksaan; hasil query agregasi kosong. Tidak ada simulasi transaksi paralel live dan E2E dua perangkat masih pending.
+- PR/CI dan Code Archive dicatat setelah pemeriksaan selesai. Tidak ada deployment Production yang diperlukan untuk batch test/docs-only.
