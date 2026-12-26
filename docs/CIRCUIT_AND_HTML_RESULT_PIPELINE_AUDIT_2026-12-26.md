@@ -1,3 +1,12 @@
+## Audit dan perbaikan attempt idle Circuit — 26 Desember 2026
+- Audit menemukan browser close/network drop sebelum leave dapat meninggalkan attempt aktif tanpa batas. Attempt solo bisa memblokir start berikutnya; attempt room dapat menahan status room dan hasil.
+- PR #93 menambahkan TTL inactivity 2 jam berdasarkan `updated_at` (timestamp diperbarui pada setiap jawaban yang diterima). Attempt stale ditutup memakai RPC `fail_racing_attempt`; histori tetap ada, tidak ada reward, dan room status disinkronkan jika attempt room ikut ditutup.
+- PR #94 memperbaiki satu call site pada action answer yang belum mengirim owner ID; sekarang action answer dan resume keduanya selalu menyertakan player ID dari Auth. Helper menolak cleanup attempt ID tanpa owner. Regression test mengunci dua call site dan menolak call unscoped.
+- Verifikasi final: PR #93 CI #51909397104 + Supabase Functions CI #51909397129 SUCCESS; Main CI #51909514652 + Supabase Functions CI #51909514642 SUCCESS. PR #94 CI #51909679312 + Supabase Functions CI #51909679350 SUCCESS; final Main CI #51909763986 + Supabase Functions CI #51909764098 SUCCESS.
+- Final main commit `48c658b0b03ded34bc554640492657f5ad434379`. Supabase `racing-game` ACTIVE v23, `verify_jwt=false`; source inspection after deploy confirms helper import and exactly two owner-scoped attempt-ID cleanup call sites.
+- Code Archive run #51909764006, artifact `17896902937`, 745,316 bytes, SHA-256 `7e4617126627bb962368a4774aa130aea4899ff038c6bd63baa9942bf9136b9b`, retained until 26 March 2027.
+- Tidak ada perubahan DB/schema/migration, Auth/RLS, data pemain, atau Vercel frontend. Tidak ada cron/polling: stale cleanup berjalan saat request relevan berikutnya datang. Uji nyata browser close, reconnect, dan dua perangkat tetap pending.
+
 # Audit pipeline hasil Grisan Circuit dan HTML Hub Game
 
 Diperbarui: 26 Desember 2026.
