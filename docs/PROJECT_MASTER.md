@@ -1,3 +1,10 @@
+## Batch #102 — Pengaman rollback start Misi Pulau (26 Desember 2026)
+- Audit room lifecycle menemukan rollback ketika broadcast game_start Misi Pulau gagal hanya difilter oleh room_id dan status starting. Berbeda dengan Hub Game, filter itu belum mengikat rollback ke active_match_id dan host yang memulai sesi.
+- Perbaikan: rollback kini mensyaratkan room_id, status=starting, active_match_id=matchId dan host_player_id=userId. Respons gagal dari sesi lama tidak dapat mengembalikan sesi baru atau sesi setelah perpindahan host ke status waiting.
+- Regression test memastikan start menyimpan match ID dan rollback memeriksa match ID serta host yang sama.
+- Dampak terbatas pada Supabase Edge Function racing-lobby; tidak ada perubahan gameplay, UI, database schema, migration, Auth/RLS, atau Vercel frontend.
+- Validasi CI dan deployment Edge Function dilakukan hanya setelah tes PR dan Main lulus. E2E dua perangkat/reconnect tetap pending dan tidak diklaim lulus.
+
 ## Audit akses reconnect dan hasil room Circuit — 26 Desember 2026
 - Pemeriksaan read-only pada source dan Supabase Production memastikan aksi start_room memverifikasi membership pemanggil; hanya host dapat memulai room waiting; reconnect pada room aktif hanya mengembalikan attempt milik pemanggil.
 - RPC start_racing_room memiliki cabang idempoten yang membaca seluruh attempt untuk kebutuhan server, tetapi EXECUTE Production hanya diberikan ke service_role dan owner database; PUBLIC, anon, dan authenticated tidak memiliki akses.
