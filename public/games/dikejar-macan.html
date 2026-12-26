@@ -982,8 +982,10 @@
       updateHUD();
     }
 
-    function startGame() {
+    async function startGame() {
       sfx.init();
+      const nextRoundReady = await window.GrisanUniverseResult?.requestNextRound?.();
+      if (nextRoundReady === false) return;
       sfx.playRoar();
       resetGame();
       gameState = 'playing';

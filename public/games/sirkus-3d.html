@@ -1230,8 +1230,10 @@
       sound.startMusic();
     }
 
-    function restartGame() {
+    async function restartGame() {
       sound.init();
+      const nextRoundReady = await window.GrisanUniverseResult?.requestNextRound?.();
+      if (nextRoundReady === false) return;
       document.getElementById('pause-screen').classList.add('hidden');
       document.getElementById('pause-screen').classList.remove('flex');
       document.getElementById('gameover-screen').classList.add('hidden');

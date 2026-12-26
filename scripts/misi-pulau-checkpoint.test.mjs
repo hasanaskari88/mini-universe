@@ -194,7 +194,8 @@ test("HTML games report one completion and the wrapper retries the identical pen
   assert.match(bridge, /activeSession = \{ slug: value\.slug, sessionId: value\.sessionId \}/);
   assert.match(wrapper, /pendingRef\.current = result/);
   assert.match(wrapper, /handledSessionsRef\.current\.add\(result\.sessionId\)/);
-  assert.match(wrapper, /saveResult\(pending\)/);
+  assert.match(wrapper, /trackSave\(pending\)/);
+  assert.match(wrapper, /grisan-universe:game-next-round/);
   assert.match(wrapper, /event\.source !== iframeRef\.current\?\.contentWindow/);
   assert.match(wrapper, /event\.origin !== window\.location\.origin/);
 });
