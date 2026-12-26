@@ -1,3 +1,8 @@
+## Panduan integrasi game HTML mandiri — 26 Desember 2026
+- Menambahkan panduan onboarding game HTML yang sudah ada agar dapat masuk Hub Game tanpa rewrite Next.js: registry, aset publik, allowlist wrapper, sesi server, kontrak postMessage, submit hasil, replay, dan pengujian.
+- Memisahkan game kuis yang dapat memakai snapshot soal server dari game arcade dengan skor bebas yang memerlukan aturan reward terverifikasi; skor browser tidak dipercaya.
+- Docs-only: tidak mengubah runtime, database, Auth/RLS, Edge Functions, atau Vercel Production.
+
 
 ## Audit multiplayer Circuit — 26 Desember 2026
 - Koreksi audit sebelumnya: komentar di scene yang menyebut grid 15 pemain belum dirender ternyata stale. Implementasi sudah membuat kart remote secara dinamis untuk setiap playerId segar, memetakan lajur, gridPosition, dan progress; kart yang sudah stale disembunyikan setelah data roster kedaluwarsa. AI lokal disembunyikan pada room race.
