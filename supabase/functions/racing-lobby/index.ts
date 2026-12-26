@@ -8,6 +8,14 @@ function isSelectableRoomGame(slug: string) {
   return SELECTABLE_ROOM_GAME_SLUGS.has(slug);
 }
 
+async function requireActiveRoomGame(admin: any, slug: string): Promise<Response | null> {
+  const { data: game, error } = await admin.from("universe_games")
+    .select("slug").eq("slug", slug).eq("is_active", true).maybeSingle();
+  if (error) return reply({ error: "Status game belum dapat diperiksa. Coba lagi." }, 503);
+  if (!game) return reply({ error: "Game ini belum tersedia untuk dimainkan." }, 409);
+  return null;
+}
+
 const cors = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
@@ -66,8 +74,9 @@ async function listRooms(admin: any) {
     .select("id,room_code,host_player_id,grade,game_slug,active_match_id,max_players,status,started_at,created_at,expires_at")
     .eq("status", "waiting").gt("expires_at", now).order("created_at", { ascending: false }).limit(12);
   if (error) throw new Error("room_list_failed");
-  if (!rooms?.length) return [];
-  const ids = rooms.map((room: RoomRow) => room.id);
+  const visibleRooms = (rooms || []).filter((room: RoomRow) => isSelectableRoomGame(room.game_slug));
+  if (!visibleRooms.length) return [];
+  const ids = visibleRooms.map((room: RoomRow) => room.id);
   const { data: members, error: memberError } = await admin.from("racing_room_players")
     .select("room_id,player_id,is_ready,joined_at").in("room_id", ids).order("joined_at", { ascending: true });
   if (memberError) throw new Error("member_list_failed");
@@ -76,7 +85,7 @@ async function listRooms(admin: any) {
     ? await admin.from("game_profiles").select("id,display_name,avatar_key,avatar_config").in("id", playerIds)
     : { data: [] as ProfileRow[], error: null };
   if (profileError) throw new Error("profile_list_failed");
-  return rooms.map((room: RoomRow) => roomView(
+  return visibleRooms.map((room: RoomRow) => roomView(
     room as RoomRow,
     ((members || []) as MemberRow[]).filter((member) => member.room_id === room.id),
     (profiles || []) as ProfileRow[],
@@ -158,6 +167,8 @@ Deno.serve(async (req: Request) => {
     const gameSlug = typeof body.gameSlug === "string" ? body.gameSlug : "";
     if (![3, 4, 5, 6].includes(grade)) return reply({ error: "Kelas room tidak valid." }, 400);
     if (!isSelectableRoomGame(gameSlug)) return reply({ error: "Game room belum tersedia untuk dimainkan." }, 400);
+    const inactiveGame = await requireActiveRoomGame(admin, gameSlug);
+    if (inactiveGame) return inactiveGame;
 
     for (let attempt = 0; attempt < 5; attempt++) {
       const { data: roomId, error } = await admin.rpc("create_racing_room", {
@@ -186,6 +197,8 @@ Deno.serve(async (req: Request) => {
     if (error) return reply({ error: "Room belum dapat diperiksa. Coba lagi." }, 500);
     if (!room) return reply({ error: "Room tidak ditemukan atau sudah ditutup." }, 404);
     if (!isSelectableRoomGame(room.game_slug)) return reply({ error: "Game pada room ini belum tersedia." }, 409);
+    const inactiveGame = await requireActiveRoomGame(admin, room.game_slug);
+    if (inactiveGame) return inactiveGame;
     const { data: joined, error: joinError } = await admin.rpc("join_racing_room", {
       p_room_id: room.id, p_player_id: userId,
     });
@@ -202,6 +215,8 @@ Deno.serve(async (req: Request) => {
     if (!/^[0-9a-f-]{36}$/i.test(roomId)) return reply({ error: "Room tidak valid." }, 400);
     const room = await getRoom(admin, roomId);
     if (!room || room.gameSlug !== "misi-pulau") return reply({ error: "Room Misi Pulau tidak ditemukan." }, 404);
+    const inactiveGame = await requireActiveRoomGame(admin, "misi-pulau");
+    if (inactiveGame) return inactiveGame;
     if (room.hostPlayerId !== userId || !room.players.some((member) => member.playerId === userId)) return reply({ error: "Hanya host room yang dapat memulai Misi Pulau." }, 403);
     if (room.status !== "waiting" || Date.parse(room.expiresAt) <= Date.now()) return reply({ error: "Room sudah dimulai, kedaluwarsa, atau ditutup." }, 409);
     if (room.players.length < 1 || room.players.length > 15) return reply({ error: "Misi Pulau mendukung 1–15 pemain." }, 409);
