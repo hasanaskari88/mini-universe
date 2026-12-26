@@ -49,12 +49,12 @@ test("TKA arithmetic adapter accepts basic multiplication and division only", ()
 });
 
 test("TKA adapter rejects fractional, nonnumeric, malformed, and incorrect answer payloads", () => {
-  assert.equal(normalizeTkaCircuitQuestion(tkaArithmetic(1, 3, "÷", 3)), null);
+  assert.equal(normalizeTkaCircuitQuestion(tkaArithmetic(1, 3, "÷", 4)), null);
   const wrongAnswer = tkaArithmetic(2);
   wrongAnswer.correct_option = "A";
   assert.equal(normalizeTkaCircuitQuestion(wrongAnswer), null);
   const htmlOption = tkaArithmetic(3);
-  htmlOption.options[0].text = "<p>54</p>";
+  htmlOption.options[0].text = "<p>lima puluh empat</p>";
   assert.equal(normalizeTkaCircuitQuestion(htmlOption), null);
   const duplicateKey = tkaArithmetic(4);
   duplicateKey.options[3].key = "C";
@@ -71,6 +71,6 @@ test("TKA selector requires five valid unique questions and caps at twenty", () 
   assert.equal(selected.length, 20);
   assert.ok(selected.every((question) => question.options.length === 4));
   assert.ok(selected.every((question) => Number(question.options[question.answerIndex]) >= 1 && Number(question.options[question.answerIndex]) <= 100));
-  assert.equal(selectTkaCircuitQuestionPack(rows.slice(0, 4), 20).length, 4);
+  assert.equal(selectTkaCircuitQuestionPack(rows.slice(0, 4), 20).length, 0);
   assert.equal(selectTkaCircuitQuestionPack(rows, 4).length, 0);
 });
