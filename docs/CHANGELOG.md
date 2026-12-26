@@ -1,3 +1,15 @@
+## Batch #77 — sesi poin baru untuk setiap pengulangan HTML Hub Game — 26 Desember 2026
+- PR #77 merged ke `main`, commit `d184c075412bb8477ecfe85df4115d01e7414e29`.
+- Audit menemukan tombol `Main Lagi` pada Dikejar Macan dan Charlie Sirkus 3D hanya mereset gameplay di iframe; parent masih memakai `sessionId` yang sama. Karena sesi pertama sudah completed dan idempotent, ronde kedua dan berikutnya tidak dapat menambah rekap poin.
+- Perbaikan: bridge iframe meminta `game-next-round`; parent menunggu hasil ronde sebelumnya tersimpan (termasuk retry), membuat sesi baru lewat aksi `start` Edge Function yang sama, lalu mengirim session ID baru kembali ke iframe. Game hanya reset setelah menerima sesi baru. Replay request dideduplikasi.
+- Setiap ronde tetap mengirim prefix jawaban/array kosong ke `complete_universe_game_session`; ledger tetap idempotent per session. Tidak ada tabel, migration, perubahan Auth/RLS, polling per soal, atau mekanisme anti-cheat baru.
+- Regression tests mencakup handshake bridge di VM, pergantian session ID, penolakan origin/window yang salah, parent menunggu save sebelumnya, kedua HTML menunggu sesi baru, dan test retry yang sudah ada.
+- PR CI lulus: 225 tes (225 lulus, 0 gagal), Content Pack validation, TypeScript, Production build. Main CI juga lulus pada commit rilis.
+- Vercel Production READY: `dpl_65uAuwn6iwVjzqh1XJkUE7m5jEMZ`, commit `d184c075`, alias `https://mini-universe.vercel.app`. Smoke 9 URL (home, lounge, games, dua player route, dua HTML, bridge JS, login) HTTP 200; bridge dan kedua HTML mengandung fungsi replay baru; runtime error scan satu jam bersih.
+- Code Archive run #51904098774, artifact `17894961848`, 722,815 bytes, SHA-256 `64b081bd094e0c77f290984c0b358649186f9b2e31ba819f2881f544643faf76`, retensi sampai 26 Maret 2027.
+- Tidak ada perubahan Supabase Production pada batch ini karena jalur RPC/session yang ada sudah mendukung sesi baru. Model multiplayer tetap shared room + shared start; tiap pemain memainkan ronde masing-masing.
+- Uji dua akun/perangkat nyata dan konfirmasi rekap pada akun siswa masih menunggu uji lapangan; tidak diklaim lulus oleh CI.
+
 ## Batch #75 — rekap hasil parsial HTML Hub Game — 26 Desember 2026
 - PR #75 merged, commit `7d6d317983bb1785718b61c5f26cd9af1b746253`.
 - Root cause: kedua game HTML hanya mengirim hasil jika semua lima soal dijawab. Sekarang Game Over/Victory selalu mengirim prefix jawaban yang sudah dikerjakan, termasuk array kosong; jawaban benar yang sudah dijawab tetap mendapat poin, soal yang belum dijawab tidak mendapat poin.
