@@ -2031,3 +2031,11 @@ Lounge browser memakai warna ceria, header identitas ringkas, dropdown Jelajahi 
 - Ditemukan ketidaksesuaian parser TKA: format “Berapakah hasil 7 × 8?” belum diterima karena parser mengharuskan kata “dari”. Parser diperluas tanpa melonggarkan batas operasi/opsi/kunci.
 - Regression tests mencakup format prompt yang benar-benar digunakan bank lokal. Tidak ada perubahan DB/assignment/status game; Circuit tetap nonaktif sampai gerbang aktivasi dipenuhi.
 - Detail: `docs/CIRCUIT_ARITHMETIC_PROMPT_COMPATIBILITY_2026-12-26.md`.
+
+## Rilis batch kompatibilitas parser aritmetika Circuit — 26 Desember 2026
+- PR #60 merged ke main (`4f885f55adfdd062172ae30fbfe05f06a1c12412`). PR CI dan Main CI untuk Mini Universe dan Supabase Functions semuanya SUCCESS; game regressions, Content Pack tests/validation, TypeScript, Production build, dan Deno checks lulus.
+- Bank lokal Production tervalidasi 20/20: prompt aritmetika, empat opsi angka unik, indeks kunci valid, hasil hitung cocok, prompt unik. Parser TKA menerima format kalimat yang sama dengan bank lokal.
+- Supabase Edge Function `racing-game` ACTIVE versi 19; parser baru diverifikasi pada source deployment. SHA `d6243a75eb19a7b62c6c76cf791c149c3d10c0977357d1e669ea36cfa54ccbc2`.
+- Code Archive run #51871546665, artifact `17881641992`, 692.907 byte, SHA-256 `19f4a00f7cdd0b74c5b50c55a1183ecf8d9898ca164214e487fedf07bd67acbc`.
+- Tidak ada Vercel deploy (frontend tidak berubah), DB/assignment/schema/RLS/Auth/secrets/dependency tidak berubah. Game tetap nonaktif dan assignment TKA belum ada; E2E browser/dua perangkat masih pending.
+- Detail: `docs/CIRCUIT_ARITHMETIC_PROMPT_COMPATIBILITY_2026-12-26.md`.
