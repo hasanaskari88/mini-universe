@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { createAttemptQuestion, nextAttemptQuestion, normalizeRacingQuestion } from "../supabase/functions/racing-game/question-bank.mjs";
+import { createAttemptQuestion, nextAttemptQuestion, normalizeRacingQuestion, normalizeTkaCircuitQuestion, selectTkaCircuitQuestionPack } from "../supabase/functions/racing-game/question-bank.mjs";
 
 const pack=Array.from({length:12},(_,i)=>({prompt:"Soal unik "+i,options:[String(i),String(i+20),String(i+40),String(i+60)],answerIndex:1,explanation:"Pembahasan "+i}));
 
@@ -23,7 +23,6 @@ test("invalid questions are rejected before a race can start",()=>{
  assert.throws(()=>createAttemptQuestion(pack.slice(0,4),3));
 });
 
-import { normalizeTkaCircuitQuestion, selectTkaCircuitQuestionPack } from "../supabase/functions/racing-game/question-bank.mjs";
 
 const tkaArithmetic = (index, first = 7, operator = "×", second = 8) => {
   const answer = operator === "÷" ? first / second : first * second;
@@ -41,7 +40,7 @@ const tkaArithmetic = (index, first = 7, operator = "×", second = 8) => {
 test("TKA arithmetic adapter accepts basic multiplication and division only", () => {
   const multiply = normalizeTkaCircuitQuestion(tkaArithmetic(1));
   const divide = normalizeTkaCircuitQuestion(tkaArithmetic(2, 72, "÷", 8));
-  assert.equal(multiply?.answerIndex, 2);
+  assert.equal(multiply?.answerIndex, 0);
   assert.equal(multiply?.options[multiply.answerIndex], "56");
   assert.equal(divide?.options[divide.answerIndex], "9");
   assert.equal(normalizeTkaCircuitQuestion(tkaArithmetic(3, 2, "×", 11)), null);
@@ -51,7 +50,7 @@ test("TKA arithmetic adapter accepts basic multiplication and division only", ()
 test("TKA adapter rejects fractional, nonnumeric, malformed, and incorrect answer payloads", () => {
   assert.equal(normalizeTkaCircuitQuestion(tkaArithmetic(1, 3, "÷", 4)), null);
   const wrongAnswer = tkaArithmetic(2);
-  wrongAnswer.correct_option = "A";
+  wrongAnswer.correct_option = "B";
   assert.equal(normalizeTkaCircuitQuestion(wrongAnswer), null);
   const htmlOption = tkaArithmetic(3);
   htmlOption.options[0].text = "<p>lima puluh empat</p>";
