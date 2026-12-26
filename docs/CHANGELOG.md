@@ -1,3 +1,13 @@
+## Batch #75 — rekap hasil parsial HTML Hub Game — 26 Desember 2026
+- PR #75 merged, commit `7d6d317983bb1785718b61c5f26cd9af1b746253`.
+- Root cause: kedua game HTML hanya mengirim hasil jika semua lima soal dijawab. Sekarang Game Over/Victory selalu mengirim prefix jawaban yang sudah dikerjakan, termasuk array kosong; jawaban benar yang sudah dijawab tetap mendapat poin, soal yang belum dijawab tidak mendapat poin.
+- `complete_universe_game_session` tetap memeriksa kepemilikan sesi, mengunci row, menghitung poin dari snapshot server, dan menghindari duplikasi. Response sekarang memberi penanda `duplicate` true/false agar UI tidak memberi kesan poin baru saat retry.
+- Migration `20261226052000_allow_partial_html_game_results.sql` diterapkan di Supabase Production. Query verifikasi: fungsi menerima array parsial, mengembalikan duplicate marker, `service_role` dapat execute, `authenticated` tidak dapat execute.
+- Edge Function `universe-games` aktif versi 7, `verify_jwt=true`; perubahan mempertahankan konfigurasi sebelumnya.
+- CI PR dan main lulus: 214 game/regression tests, TypeScript, Production build, Supabase Functions CI, dan clean migration reset.
+- Vercel Production READY: `dpl_FyMjcCqDZWSGxoSoQjcMuRP18KLs`, commit `7d6d317`; alias `https://mini-universe.vercel.app`. Smoke `/`, `/games`, `/lounge`, dua player route, dua file HTML, `/login`: HTTP 200. Runtime error scan satu jam bersih.
+- Code Archive run #51902296512, artifact `17893288935`, 719,811 bytes, SHA-256 `47913f6b4e5f4112ca14873fc1f5031daaeeeab6de65a7594bd6a9794aba7d71`, retensi sampai 26 Maret 2027.
+- Pengujian dua akun/perangkat nyata masih belum dilakukan; batch ini tidak mengklaim E2E multiplayer lulus. Tidak ada perubahan tabel, RLS, Auth, atau data pemain.
 ## Batch berikutnya — rekap ronde HTML yang berakhir lebih awal — 26 Desember 2026
 - Audit menemukan kedua HTML game hanya mengirim hasil jika kelima soal terjawab. Ronde yang berakhir Game Over lebih awal tidak tercatat sama sekali.
 - Perbaikan mempertahankan satu sesi per ronde dan satu pemanggilan `complete_universe_game_session`. Jawaban yang sudah dikerjakan tetap dihitung; soal yang belum dijawab tidak menambah poin. Ronde tanpa jawaban tetap ditutup sebagai sesi 0 poin.
