@@ -66,7 +66,7 @@ async function expireStaleAttempts(
  const cutoff=getStaleAttemptCutoff();
  let query=admin.from("racing_attempts").select("id,player_id,room_id")
   .eq("status","active").lt("updated_at",cutoff);
- if(filters.attemptId)query=query.eq("id",filters.attemptId).eq("player_id",filters.playerId);
+ if(filters.attemptId){if(!filters.playerId)return [];query=query.eq("id",filters.attemptId).eq("player_id",filters.playerId);}
  else if(filters.roomId)query=query.eq("room_id",filters.roomId).eq("attempt_type","race");
  else if(filters.playerIds?.length)query=query.in("player_id",filters.playerIds).is("room_id",null).eq("attempt_type","practice");
  else return [];
@@ -74,16 +74,18 @@ async function expireStaleAttempts(
  if(error)throw new Error("stale_attempt_lookup_failed");
  const expired:string[]=[];
  const affectedRooms=new Set<string>();
+ let closeFailed=false;
  for(const attempt of stale??[]){
   const {data:failed,error:failError}=await admin.rpc("fail_racing_attempt",{
    p_attempt_id:attempt.id,p_player_id:attempt.player_id,p_failed_at:new Date().toISOString(),
   });
-  if(failError)throw new Error("stale_attempt_close_failed");
+  if(failError){closeFailed=true;continue;}
   if(!failed)continue;
   expired.push(attempt.id);
   if(attempt.room_id)affectedRooms.add(attempt.room_id);
  }
  for(const roomId of affectedRooms)await syncRoomRaceStatus(admin,roomId);
+ if(closeFailed)throw new Error("stale_attempt_close_failed");
  return expired;
 }
 async function syncRoomRaceStatus(admin: any, roomId: string) {
