@@ -296,7 +296,7 @@ Deno.serve(async (req: Request) => {
     if (sent !== "ok") {
       await admin.from("racing_rooms")
         .update({ status: "waiting", started_at: null, active_match_id: null, updated_at: new Date().toISOString() })
-        .eq("id", roomId).eq("status", "starting");
+        .eq("id", roomId).eq("status", "starting").eq("active_match_id", matchId).eq("host_player_id", userId);
       return reply({ error: "Sinyal mulai belum terkirim. Room dikembalikan ke daftar tunggu; coba lagi." }, 503);
     }
     return reply({ started: true, roomId, matchId });
