@@ -680,3 +680,15 @@ Catatan: validasi source/CI bukan bukti E2E. Tidak ada deployment Production/Pre
 - [ ] PostgreSQL concurrency/integration serta E2E dua akun/perangkat, browser close, dan reconnect jaringan tetap pending.
 
 Audit statis dan query Production read-only bukan bukti uji transaksi paralel atau E2E. Tidak ada deployment pada batch audit ini.
+
+
+## Batch #102 — Pengaman rollback start Misi Pulau (26 Desember 2026)
+- Audit room lifecycle menemukan rollback ketika broadcast game_start Misi Pulau gagal hanya difilter oleh room_id dan status starting. Berbeda dengan Hub Game, filter itu belum mengikat rollback ke active_match_id dan host yang memulai sesi.
+- Perbaikan: rollback kini mensyaratkan room_id, status=starting, active_match_id=matchId dan host_player_id=userId. Respons gagal dari sesi lama tidak dapat mengembalikan sesi baru atau sesi setelah perpindahan host ke status waiting.
+- Regression test memastikan start menyimpan match ID dan rollback memeriksa match ID serta host yang sama.
+- Dampak terbatas pada Supabase Edge Function racing-lobby; tidak ada perubahan gameplay, UI, database schema, migration, Auth/RLS, atau Vercel frontend.
+- Validasi CI dan deployment Edge Function dilakukan hanya setelah tes PR dan Main lulus. E2E dua perangkat/reconnect tetap pending dan tidak diklaim lulus.
+
+- [ ] CI PR/Main: regression test rollback start Misi Pulau, semua game/protocol, TypeScript, Production build.
+- [ ] Deploy Supabase racing-lobby setelah CI lulus; verifikasi versi aktif dan source guard.
+- [ ] E2E dua akun/perangkat tetap pending.
