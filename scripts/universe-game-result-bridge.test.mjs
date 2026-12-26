@@ -31,6 +31,7 @@ test("both standalone games submit all five selected answer indexes, never clien
   assert.match(macan, /selectedAnswers\.push\(idx\)/);
   assert.match(macan, /selectedAnswers\.length !== 5/);
   assert.match(macan, /answers: selectedAnswers/);
+  assert.match(macan, /selectedAnswers\.length = 0/);
   assert.doesNotMatch(macan, /points: correctAnswers \* 10/);
 
   const sirkus = await read("../public/games/sirkus-3d.html");
@@ -38,6 +39,7 @@ test("both standalone games submit all five selected answer indexes, never clien
   assert.match(sirkus, /selectedAnswers\[nextQuizIndex\] = selectedIdx/);
   assert.match(sirkus, /selectedAnswers\.length !== 5/);
   assert.match(sirkus, /answers: selectedAnswers/);
+  assert.match(sirkus, /selectedAnswers\.length = 0/);
   assert.doesNotMatch(sirkus, /points: ringsCleared \* 10/);
 });
 
