@@ -1,6 +1,10 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { createAttemptQuestion, nextAttemptQuestion, normalizeRacingQuestion, normalizeTkaCircuitQuestion, selectTkaCircuitQuestionPack } from "../supabase/functions/racing-game/question-bank.mjs";
+
+const racingHandler = readFileSync(fileURLToPath(new URL("../supabase/functions/racing-game/index.ts", import.meta.url)), "utf8");
 
 const pack=Array.from({length:12},(_,i)=>({prompt:"Soal unik "+i,options:[String(i),String(i+20),String(i+40),String(i+60)],answerIndex:1,explanation:"Pembahasan "+i}));
 
@@ -72,4 +76,17 @@ test("TKA selector requires five valid unique questions and caps at twenty", () 
   assert.ok(selected.every((question) => Number(question.options[question.answerIndex]) >= 1 && Number(question.options[question.answerIndex]) <= 100));
   assert.equal(selectTkaCircuitQuestionPack(rows.slice(0, 4), 20).length, 0);
   assert.equal(selectTkaCircuitQuestionPack(rows, 4).length, 0);
+});
+
+
+test("solo and room Circuit both use the same server-side question-pack loader", () => {
+  assert.equal((racingHandler.match(/const questionPack=await loadCircuitQuestionPack\(admin\);/g) ?? []).length, 2);
+  assert.match(racingHandler, /eq\("game_id","grisan-circuit"\)/);
+  assert.match(racingHandler, /eq\("source_key","tka-platform"\)/);
+  assert.match(racingHandler, /adapted\.length>=5/);
+  assert.match(racingHandler, /select\("question_pack"\)\.eq\("slug","grisan-circuit"\)/);
+});
+
+test("public Circuit question response never includes the answer or explanation", () => {
+  assert.match(racingHandler, /function publicQuestion\(q:StoredQuestion,round:number\)\{return \{prompt:q\.prompt,choices:q\.choices,round,total:TOTAL\};\}/);
 });
