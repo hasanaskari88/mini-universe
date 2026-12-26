@@ -68,7 +68,7 @@ export default function ThreeRacingScene({
     const material = (color: string, roughness = .78) => new THREE.MeshStandardMaterial({ color, roughness });
     const grass = material("#64c879"), asphalt = material("#343e55"), line = material("#f7e8b1");
     const green = material("#45b86b"), yellow = material("#ffd34e"), red = material("#f16c65");
-    // Wider three-lane solo circuit. The 15-player room grid is planned, not rendered in this scene yet.
+    // Three-lane circuit. Room races render every fresh remote participant as a kart; each player keeps a local driving view.
     const laneX = (index: number) => (index - 1) * 5.5;
     const blue = material("#3c9ee8"), dark = material("#26364b"), tire = material("#202a35");
     const ground = new THREE.Mesh(new THREE.PlaneGeometry(180, 1200), grass);

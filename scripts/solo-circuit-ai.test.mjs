@@ -19,3 +19,18 @@ test("room Circuit keeps AI rivals hidden and uses real room participants", () =
   assert.match(scene, /if \(values\.current\.roomRace \|\| rival\.eliminated\) return/);
   assert.match(scene, /values\.current\.remotePlayers \|\| \[\]/);
 });
+
+test("room races render all fresh remote participants and position karts by lane, grid slot, and progress", () => {
+  assert.ok(scene.includes("const remoteKarts = new Map<string, THREE.Group>()"));
+  assert.ok(scene.includes("for (const remote of values.current.remotePlayers || [])"));
+  assert.ok(scene.includes("remoteKarts.set(remote.playerId, kart)"));
+  assert.ok(scene.includes("const gridOffset = (remote.gridPosition - (values.current.localGridPosition || 1)) * 2.35"));
+  assert.ok(scene.includes("const progressOffset = (elapsed - remote.progress) * 18"));
+  assert.ok(scene.includes("kart.visible = true"));
+  assert.ok(scene.includes("if (!activeRemoteIds.has(playerId)) kart.visible = false"));
+});
+
+test("room races hide solo AI rivals while solo mode retains its two AI rivals", () => {
+  assert.ok(scene.includes("rivals.forEach(rival => { rival.root.visible = !values.current.roomRace; })"));
+  assert.ok(scene.includes("if (values.current.roomRace || rival.eliminated) return"));
+});

@@ -70,3 +70,12 @@ test("race clients restore peer kart positions through fresh periodic broadcasts
   assert.match(racing, /setInterval\(\(\) => \{[\s\S]*?channel\.send\([\s\S]*?event: "kart_position"/);
   assert.match(racing, /setRemotePlayers\(current => current\.filter\(player => Date\.now\(\) - player\.updatedAt < 3000\)\)/);
 });
+
+test("15-player room capacity is supported by the database contract and client peer roster", () => {
+  const capacity = read("../supabase/migrations/20261223010000_expand_racing_room_capacity_to_15.sql");
+  assert.ok(capacity.includes("check (max_players between 2 and 15)"));
+  assert.ok(capacity.includes("values (p_room_code, p_host_player_id, p_grade, 15)"));
+  assert.ok(racing.includes("gridPosition: Math.max(1, Math.min(15, Number(payload.gridPosition) || 1))"));
+  assert.ok(racing.includes("setRemotePlayers(current => [...current.filter(item => item.playerId !== remote.playerId), remote])"));
+  assert.ok(racing.includes("Date.now() - player.updatedAt < 3000"));
+});
