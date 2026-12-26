@@ -2,6 +2,11 @@
 - Menangani race condition ketika status room berubah dari `starting` sebelum conditional activation update berhasil. Handler sebelumnya tetap menjawab sukses meski update mengubah nol baris.
 - Handler sekarang mensyaratkan row hasil update ada; jika tidak, ia mengembalikan HTTP 409 agar browser tidak memulai balapan pada room yang sudah berubah/selesai.
 - Regression test baru mengunci cabang no-row. Detail: [laporan Batch #104](docs/CIRCUIT_ROOM_ACTIVATION_RACE_GUARD_2026-12-26.md).
+- PR #104 merged ke `main`: commit `ca10b3cab218089fe11c7f133dcd5c41cc3243b2`; PR Mini Universe CI #51918617054 SUCCESS dan Supabase Functions CI #51918617038 SUCCESS. Main Mini Universe CI #51918705949 SUCCESS dan Supabase Functions CI #51918705922 SUCCESS.
+- Main CI meliputi 237 game/room regression tests (semua lulus), Content Pack tests/validation, TypeScript, Production build, serta Deno checks untuk Edge Functions.
+- Supabase Production Edge Function `racing-game` ACTIVE v25. Source pascadeploy diverifikasi memuat pemeriksaan `!updated` dan mengembalikan 409. Bundle SHA-256 `3a0f710d9d0a9fc3d95faf4b1e1c10378dea70a54134e2f6e0210d74710bbbf1`.
+- Code Archive awal untuk commit merge: run #51918705901 SUCCESS, artifact `17899464750`, 765.007 byte, SHA-256 `64eb54c301a1893f178c473fca7e3d581ec68d2ac50ddd22887dd41891d74025`, retensi sampai 26 Maret 2027. Arsip final dokumentasi setelah deployment akan dibuat pada commit berikutnya.
+- Tidak ada perubahan schema/migration/RPC/Auth/RLS/data, frontend, atau gameplay. Tidak ada Vercel deploy. E2E dua akun/perangkat dan simulasi race condition secara live tetap pending; tidak diklaim lulus.
 
 ## Batch #103 — Pengaman rollback start Hub Game (26 Desember 2026)
 - Audit menemukan rollback saat broadcast `game_start` Hub Game gagal belum mengunci `host_player_id`, tidak seperti rollback Misi Pulau yang diperbaiki pada Batch #102.
