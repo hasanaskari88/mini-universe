@@ -1,3 +1,10 @@
+## Circuit room result reconciliation — 26 Desember 2026
+- PR #95 memeriksa error baca/tulis pada sinkronisasi status room, menjaga respons sukses untuk hasil pemain yang sudah committed, dan merekonsiliasi ulang room saat anggota membuka kembali sesi.
+- Regression tests menutup skenario sinkronisasi sementara gagal dan reconnect tanpa attempt stale.
+- Main commit `fd5f63986cbe4f30de040bd8557636bf53676d46`; PR CI, Main CI, dan Supabase Functions CI SUCCESS. Supabase Edge Function `racing-game` Production ACTIVE v24.
+- Code Archive run #51910590636, artifact `17896419379`, 747,798 bytes, SHA-256 `46293a7923b978509111d7fe37aa48aaaa8396425a234575f729761a9190318f`, retensi sampai 26 Maret 2027.
+- Tidak ada Vercel deployment (frontend tidak berubah), schema/migration, Auth/RLS, atau data pemain. E2E lapangan tetap pending.
+
 ## Circuit stale-attempt recovery — 26 Desember 2026
 - PR #93 menutup attempt solo/room yang idle lebih dari 2 jam melalui RPC failure yang sudah ada, mempertahankan histori tanpa memberi poin. Cleanup berjalan saat request relevan; tidak ada polling, tabel, migration, atau perubahan Auth/RLS.
 - PR #94 memperbaiki dan mengunci owner scoping untuk jalur answer/resume agar hanya attempt milik user aktif yang dapat dibersihkan.
