@@ -23,6 +23,11 @@ Menyambungkan hasil dua game HTML di Hub Game ke riwayat Poin Universe tanpa mem
 - Resolver `latest` Supabase CLI sempat terkena GitHub release API rate limit pada CI. Workflow migration lokal dan Production kini memakai CLI versi tetap `3.8.0`, sehingga hasil reset/dry-run tidak bergantung pada pencarian release terbaru.
 - Clean-reset CI juga menemukan policy Misi Pulau dibuat sebelum kolom `racing_rooms.game_slug` tersedia. Pembuatan policy dipindahkan ke migration sesudah penambahan kolom tersebut; policy lama dijatuhkan dan dibuat ulang dengan pembatasan `game_slug='misi-pulau'` yang sama. Kolom `realtime.messages.extension` disebut eksplisit. Ini merapikan urutan migration dan mempertahankan pembatasan room; tidak mengubah tabel atau data pemain.
 
+## Kontrak untuk game Hub berikutnya
+- Daftarkan slug aktif dan `question_pack` server (prompt, urutan options, answerIndex) di `universe_games`.
+- Cocokkan prompt/options/answerIndex dengan bank kuis di game HTML; regression test parity wajib lulus.
+- Muat `universe-result-bridge.js`, catat lima indeks pilihan, kosongkan buffer saat retry, lalu panggil `GrisanUniverseResult.submit({ slug, answers, score })` setelah run selesai.
+- Jangan kirim `points`, `correctCount`, atau reward dari browser. Parent mengikat pesan ke slug dan session ID yang dibuat server.
 ## Multiplayer
 - Misi Pulau sudah memakai room Lounge/Realtime yang sama untuk petualangan bersama; tiap pemain menjalankan sesi lokal dan hasilnya dibandingkan di room.
 - Dua game HTML saat ini tetap mode solo. Constraint `racing_rooms.game_slug` dan allowlist Edge `racing-lobby` saat ini baru mengizinkan Grisan Circuit/Misi Pulau, jadi kedua slug HTML belum boleh masuk room.
