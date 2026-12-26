@@ -676,7 +676,7 @@ Catatan: validasi source/CI bukan bukti E2E. Tidak ada deployment Production/Pre
 - [x] Production read-only: unique indexes satu attempt aktif per pemain dan satu attempt per room/pemain/jenis.
 - [x] Source audit: ranking completed-only dengan tie-break benar → skor → elapsed → nama; failed tampil tanpa rank.
 - [x] Source audit: room selesai setelah semua attempt race terminal; leave menutup attempt sebelum menghapus membership.
-- [ ] CI regression baru untuk akses reconnect dan tie-break ranking.
+- [x] PR #101 CI #51915461766 dan Main CI #51915553338 SUCCESS: 247 game/regression tests, Content Pack tests/validation, TypeScript, Production build.
 - [ ] PostgreSQL concurrency/integration serta E2E dua akun/perangkat, browser close, dan reconnect jaringan tetap pending.
 
 Audit statis dan query Production read-only bukan bukti uji transaksi paralel atau E2E. Tidak ada deployment pada batch audit ini.
