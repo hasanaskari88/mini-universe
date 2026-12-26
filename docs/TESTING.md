@@ -1,3 +1,11 @@
+## Batch #112 — Snow Course & Memory Render Fix
+- [x] Serpentine: soal, gerak, batas, tabrakan, pertumbuhan, skor, kontras ular-jalur salju, pegunungan/pinus 3D, grid es, dekorasi di luar petak permainan.
+- [x] Memory: deck 16 kartu/8 pasangan, matching, timer, restart cleanup, deck tersedia sebelum `init()`, renderer clear color, error overlay WebGL/CDN, raycaster dan animasi ubin.
+- [x] Tes terdaftar dalam `npm run test:games`.
+- [ ] Browser visual/WebGL desktop dan HP tetap pending; jangan klaim sebagai lulus hanya dari tes kode.
+- [ ] CI PR/Main, TypeScript, Content Pack validation, Production build, Production deployment dan Code Archive dicatat setelah hasil tersedia.
+- Detail: [laporan Batch #112](BATCH_112_SNOW_AND_MEMORY_FIX_2026-12-26.md).
+
 ## Batch #111 — Visual refresh Serpentine dan Tantangan Ingatan 3D
 - [x] Serpentine: soal, pilihan, gerak, batas, tabrakan, pertumbuhan, skor, karakter kepala/mata/lidah, tubuh bersegmen, apel, pedestal, marker, dan local-only.
 - [x] Tantangan Ingatan: deck 8 pasangan, aritmetika, shuffle, matching, timer, mismatch timer cleanup, Three.js renderer, BoxGeometry, CanvasTexture, raycaster, pointer interaction, animasi reveal, dan local-only.
