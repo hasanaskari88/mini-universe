@@ -5,6 +5,7 @@ import { readFileSync } from "node:fs";
 const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
 const safeExitSql = read("../supabase/migrations/20261223050000_allow_safe_room_exit_during_any_phase.sql");
 const optionalReadySql = read("../supabase/migrations/20261224011037_make_room_ready_optional.sql");
+const completionSql = read("../supabase/migrations/20261222053651_atomic_racing_completion_and_five_question_limits.sql");
 const roomBroadcastSql = read("../supabase/migrations/20261222041658_harden_room_lifecycle_and_server_broadcasts.sql");
 const lobby = read("../supabase/functions/racing-lobby/index.ts");
 const lounge = read("../app/lounge/room.tsx");
@@ -194,4 +195,41 @@ test("Circuit activation requires the caller's own room attempt to remain active
     "attempt state must be checked before both idempotent success and starting-to-racing update");
   assert.match(handler, /if\(ownAttemptError\)return reply\(\{error:"Status attempt balapan belum dapat diperiksa\."\},500\)/);
   assert.match(handler, /if\(!ownAttempt\|\|ownAttempt\.status!=="active"\)return reply\(\{error:"Attempt balapan sudah selesai\. Kembali ke Lounge\."\},409\)/);
+});
+
+
+test("concurrent finish/fail and room leave keep attempt transitions atomic and idempotent", () => {
+  const complete = sqlFunction(completionSql, "complete_racing_attempt");
+  const leave = sqlFunction(safeExitSql, "leave_racing_room");
+
+  assert.match(complete, /where id\s*=\s*p_attempt_id and player_id\s*=\s*p_player_id for update/i);
+  assert.match(complete, /target\.status\s*<>\s*'active'/i);
+  assert.match(complete, /target\.current_round\s*<>\s*p_expected_round/i);
+  assert.match(complete, /status\s*=\s*'completed'/i);
+  assert.match(complete, /on conflict\s*\(reference_key\) do nothing/i);
+  assert.doesNotMatch(complete, /racing_rooms[\s\S]*?for update/i,
+    "completion must not acquire a room row lock after locking the attempt");
+
+  const roomLock = leave.indexOf("from public.racing_rooms");
+  const attemptTransition = leave.indexOf("update public.racing_attempts");
+  const membershipRemoval = leave.indexOf("delete from public.racing_room_players");
+  assert.ok(roomLock >= 0 && leave.indexOf("for update", roomLock) > roomLock);
+  assert.ok(attemptTransition > roomLock && membershipRemoval > attemptTransition,
+    "leave serializes on the room, closes active attempts, then removes membership");
+  assert.match(leave, /and status\s*=\s*'active'/i);
+  assert.match(leave, /not exists\s*\([\s\S]*?attempt_type = 'race' and status = 'active'/i);
+  assert.match(leave, /where id = p_room_id and status in\s*\('starting',\s*'racing'\)/i);
+});
+
+test("room status reconciliation is conditional, terminal-only, and reports database failures", () => {
+  const start = racingGame.indexOf("async function syncRoomRaceStatus");
+  const end = racingGame.indexOf("\nDeno.serve", start);
+  assert.ok(start >= 0 && end > start);
+  const sync = racingGame.slice(start, end);
+  assert.match(sync, /if\(roomError\)throw new Error\("room_status_lookup_failed"\)/);
+  assert.match(sync, /if\(updateError\)throw new Error\("room_start_sync_failed"\)/);
+  assert.match(sync, /if\(attemptError\)throw new Error\("room_attempt_lookup_failed"\)/);
+  assert.match(sync, /attempts\?\.length>=2&&attempts\.every\(\(item:\{status:string\}\)=>\["completed","failed"\]\.includes\(item\.status\)\)/);
+  assert.match(sync, /\.eq\("id",roomId\)\.in\("status",\["starting","racing"\]\)/);
+  assert.match(sync, /if\(finishError\)throw new Error\("room_finish_sync_failed"\)/);
 });
