@@ -2348,4 +2348,9 @@ Arah alternatif paling ringan bila kelak diminta: tambahkan konteks room/match o
 - Handler kini memuat attempt berdasarkan `room_id`, `player_id` terautentikasi, dan `attempt_type = race`; hanya attempt berstatus `active` yang boleh melewati aktivasi atau retry idempoten. Lookup error menghasilkan 500; attempt hilang/terminal menghasilkan 409 dan klien tidak memulai game lokal.
 - Regression test baru mengunci scope lookup dan memastikan validasi berjalan sebelum kedua jalur sukses.
 - Tidak ada perubahan UI, gameplay, schema/migration/RPC, Auth/RLS, atau data. Tidak ada Vercel deployment yang diperlukan.
-- Pengujian CI dan status deployment Supabase dicatat setelah gerbang CI lulus. E2E dua akun/perangkat tetap pending.
+- PR #105 merged ke `main`, commit `d34f5ad8936aa31f8e9b7d41535b05c81f2d6d27`.
+- PR CI: Mini Universe #51919281675 SUCCESS dan Supabase Functions #51919281734 SUCCESS. Main CI: Mini Universe #51919378193 SUCCESS dan Supabase Functions #51919378129 SUCCESS.
+- Main CI menjalankan 251 game/room/regression tests: 251 lulus, 0 gagal; Content Pack tests/validation, TypeScript, Production build, dan seluruh Supabase Edge Function Deno/type checks juga lulus.
+- Supabase Production `racing-game` ACTIVE v26. Source pascadeploy diverifikasi memuat lookup attempt terikat ke room/pemain dan guard status `active`. Bundle SHA-256 `2e5a83eed2d5e6f34c9f75d5c7b33fb063b91a1c68ee0b4b413f743a50660a37`.
+- Code Archive otomatis untuk merge commit: run #51919378177 SUCCESS, artifact `17900149946`, 768.107 byte, SHA-256 `487e42fc59793afe34b4afd6dcd5a36320d3539e2aaa7a55c467b34c3040eb9e`, retensi sampai 26 Maret 2027. Arsip final setelah pembaruan catatan batch ini akan dibuat pada commit dokumentasi berikutnya.
+- Tidak ada Vercel deployment, perubahan frontend, schema/migration/RPC, Auth/RLS, atau data. E2E dua akun/perangkat dan uji sesi paralel nyata tetap pending; tidak diklaim lulus.
